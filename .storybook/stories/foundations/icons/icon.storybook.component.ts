@@ -7,32 +7,32 @@
 
 import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
 import {
+  chartCollectionIcons,
   ClarityIcons,
   ClrIcon,
-  loadChartIconSet,
-  loadCommerceIconSet,
-  loadCoreIconSet,
-  loadEssentialIconSet,
-  loadMediaIconSet,
-  loadMiniIconSet,
-  loadSocialIconSet,
-  loadTechnologyIconSet,
-  loadTextEditIconSet,
-  loadTravelIconSet,
+  commerceCollectionIcons,
+  coreCollectionIcons,
+  essentialCollectionIcons,
+  IconShapeTuple,
+  mediaCollectionIcons,
+  miniCollectionIcons,
+  socialCollectionIcons,
+  technologyCollectionIcons,
+  textEditCollectionIcons,
+  travelCollectionIcons,
 } from '@clr/angular';
-import { GlobalStateService } from '@clr/angular/icon/services/global.service';
 
-const ICON_COLLECTIONS: { name: string; load: () => void }[] = [
-  { name: 'core', load: loadCoreIconSet },
-  { name: 'essential', load: loadEssentialIconSet },
-  { name: 'chart', load: loadChartIconSet },
-  { name: 'commerce', load: loadCommerceIconSet },
-  { name: 'media', load: loadMediaIconSet },
-  { name: 'mini', load: loadMiniIconSet },
-  { name: 'social', load: loadSocialIconSet },
-  { name: 'technology', load: loadTechnologyIconSet },
-  { name: 'text-edit', load: loadTextEditIconSet },
-  { name: 'travel', load: loadTravelIconSet },
+const ICON_COLLECTIONS: { name: string; icons: IconShapeTuple[] }[] = [
+  { name: 'core', icons: coreCollectionIcons },
+  { name: 'essential', icons: essentialCollectionIcons },
+  { name: 'chart', icons: chartCollectionIcons },
+  { name: 'commerce', icons: commerceCollectionIcons },
+  { name: 'media', icons: mediaCollectionIcons },
+  { name: 'mini', icons: miniCollectionIcons },
+  { name: 'social', icons: socialCollectionIcons },
+  { name: 'technology', icons: technologyCollectionIcons },
+  { name: 'text-edit', icons: textEditCollectionIcons },
+  { name: 'travel', icons: travelCollectionIcons },
 ];
 
 @Component({
@@ -81,12 +81,13 @@ export class IconCollectionStorybookComponent implements OnInit {
   icons: string[] = [];
 
   ngOnInit() {
-    // Resets icon registry to default
-    GlobalStateService.resetCDSGlobal();
     const collection = ICON_COLLECTIONS.find(c => c.name === this.collectionName);
-    collection?.load();
-    this.icons = Object.keys(ClarityIcons.registry)
-      .filter(name => name !== 'unknown')
-      .sort();
+    if (!collection) {
+      return;
+    }
+    // Register the shapes so they render, and list only this collection's icons:
+    // the shared registry also holds icons registered elsewhere.
+    ClarityIcons.addIcons(...collection.icons);
+    this.icons = collection.icons.map(([name]) => name).sort();
   }
 }

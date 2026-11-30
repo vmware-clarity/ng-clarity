@@ -67,6 +67,8 @@ ClarityIcons.addAliases(['home', ['dashboard']], ['cog', ['preferences']]);
 
 Shape names must be unique. Collections already register built-in aliases (e.g. `cog` as `settings`).
 
+There is no `window.CDS` global: the registry is not shared with `@cds/core`, so register every shape your app uses through Clarity.
+
 ## Accessibility
 
 ```html

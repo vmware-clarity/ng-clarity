@@ -10,6 +10,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { ElementRef } from '@angular/core';
 import * as i0 from '@angular/core';
 import * as i2 from '@angular/common';
+import { Observable } from 'rxjs';
 import { OnDestroy } from '@angular/core';
 import { OnInit } from '@angular/core';
 import { PipeTransform } from '@angular/core';
@@ -531,6 +532,7 @@ export class ClarityIcons {
     static getIconNameFromShape(iconShape: IconShapeTuple): string;
     static getIconShape(name: string): IconRegistrySources[string] | undefined;
     static get registry(): Readonly<IconRegistry>;
+    static get updates(): Observable<Readonly<IconRegistrySources>>;
 }
 
 // @public (undocumented)

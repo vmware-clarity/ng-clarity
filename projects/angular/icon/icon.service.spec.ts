@@ -8,15 +8,9 @@
 import { renderIcon } from './icon.renderer.js';
 import { ClarityIcons } from './icon.service.js';
 import { IconAlias, IconShapeTuple } from './interfaces/icon.interfaces.js';
-import { GlobalStateService } from './services/global.service.js';
 import { testIcons } from './utils/test-icons.js';
 
 describe('ClarityIcons service: ', () => {
-  // Before each test, reset the icon registry in the global state
-  beforeEach(() => {
-    GlobalStateService.setValue('iconRegistry', {});
-  });
-
   describe('addIcons: ', () => {
     it('should add icons to the registry using legacy call signature', () => {
       ClarityIcons.addIcons(['test01', 'testing']);
@@ -113,6 +107,34 @@ describe('ClarityIcons service: ', () => {
       expect(ClarityIcons.getIconShape('whut')).toEqual(theUnknownIcon);
       expect(ClarityIcons.getIconShape('huh')).toEqual(theUnknownIcon);
       expect(ClarityIcons.getIconShape('ItsAMystery')).toEqual(theUnknownIcon);
+    });
+  });
+
+  describe('registry state: ', () => {
+    it('does not create a window.CDS global', () => {
+      ClarityIcons.addIcons(['no-global-test', 'ohai']);
+      expect((window as any).CDS).toBeUndefined();
+    });
+
+    it('adds aliases for user-defined icon shapes', () => {
+      const [, outlineShape] = testIcons.justOutline;
+      ClarityIcons.addIcons(['custom-shape', outlineShape]);
+      ClarityIcons.addAliases(['custom-shape', ['custom-alias']]);
+      expect(ClarityIcons.getIconShape('custom-alias')).toEqual(renderIcon(outlineShape));
+    });
+
+    it('emits the registry on updates', () => {
+      const updates: Record<string, unknown>[] = [];
+      const subscription = ClarityIcons.updates.subscribe(update => updates.push(update));
+
+      ClarityIcons.addIcons(['updates-test', 'ohai']);
+      ClarityIcons.addAliases(['updates-test', ['updates-test-alias']]);
+
+      expect(updates.length).toBe(2);
+      expect(updates[0]).toEqual(expect.objectContaining({ 'updates-test': 'ohai' }));
+      expect(updates[0]).not.toHaveProperty('updates-test-alias');
+      expect(updates[1]).toEqual(expect.objectContaining({ 'updates-test': 'ohai', 'updates-test-alias': 'ohai' }));
+      subscription.unsubscribe();
     });
   });
 });
