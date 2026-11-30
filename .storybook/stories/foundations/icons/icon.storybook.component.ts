@@ -7,32 +7,43 @@
 
 import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
 import {
+  chartCollectionAliases,
   chartCollectionIcons,
   ClarityIcons,
   ClrIcon,
+  commerceCollectionAliases,
   commerceCollectionIcons,
+  coreCollectionAliases,
   coreCollectionIcons,
+  essentialCollectionAliases,
   essentialCollectionIcons,
+  IconAlias,
   IconShapeTuple,
+  mediaCollectionAliases,
   mediaCollectionIcons,
+  miniCollectionAliases,
   miniCollectionIcons,
+  socialCollectionAliases,
   socialCollectionIcons,
+  technologyCollectionAliases,
   technologyCollectionIcons,
+  textEditCollectionAliases,
   textEditCollectionIcons,
+  travelCollectionAliases,
   travelCollectionIcons,
 } from '@clr/angular';
 
-const ICON_COLLECTIONS: { name: string; icons: IconShapeTuple[] }[] = [
-  { name: 'core', icons: coreCollectionIcons },
-  { name: 'essential', icons: essentialCollectionIcons },
-  { name: 'chart', icons: chartCollectionIcons },
-  { name: 'commerce', icons: commerceCollectionIcons },
-  { name: 'media', icons: mediaCollectionIcons },
-  { name: 'mini', icons: miniCollectionIcons },
-  { name: 'social', icons: socialCollectionIcons },
-  { name: 'technology', icons: technologyCollectionIcons },
-  { name: 'text-edit', icons: textEditCollectionIcons },
-  { name: 'travel', icons: travelCollectionIcons },
+const ICON_COLLECTIONS: { name: string; icons: IconShapeTuple[]; aliases: IconAlias[] }[] = [
+  { name: 'core', icons: coreCollectionIcons, aliases: coreCollectionAliases },
+  { name: 'essential', icons: essentialCollectionIcons, aliases: essentialCollectionAliases },
+  { name: 'chart', icons: chartCollectionIcons, aliases: chartCollectionAliases },
+  { name: 'commerce', icons: commerceCollectionIcons, aliases: commerceCollectionAliases },
+  { name: 'media', icons: mediaCollectionIcons, aliases: mediaCollectionAliases },
+  { name: 'mini', icons: miniCollectionIcons, aliases: miniCollectionAliases },
+  { name: 'social', icons: socialCollectionIcons, aliases: socialCollectionAliases },
+  { name: 'technology', icons: technologyCollectionIcons, aliases: technologyCollectionAliases },
+  { name: 'text-edit', icons: textEditCollectionIcons, aliases: textEditCollectionAliases },
+  { name: 'travel', icons: travelCollectionIcons, aliases: travelCollectionAliases },
 ];
 
 @Component({
@@ -85,9 +96,13 @@ export class IconCollectionStorybookComponent implements OnInit {
     if (!collection) {
       return;
     }
-    // Register the shapes so they render, and list only this collection's icons:
-    // the shared registry also holds icons registered elsewhere.
+
     ClarityIcons.addIcons(...collection.icons);
-    this.icons = collection.icons.map(([name]) => name).sort();
+    ClarityIcons.addAliases(...collection.aliases);
+
+    this.icons = [
+      ...collection.icons.map(([name]) => name),
+      ...collection.aliases.flatMap(([, aliasNames]) => aliasNames),
+    ].sort();
   }
 }
