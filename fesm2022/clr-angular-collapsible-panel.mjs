@@ -1,7 +1,7 @@
 import * as i0 from "@angular/core";
 import { DestroyRef, Directive, EventEmitter, Injectable, afterNextRender, inject } from "@angular/core";
 import * as i2 from "@clr/angular/utils";
-import { animateHeight, defaultAnimationTiming, expandHeight, measureHeight, noopAnimations, uniqueIdFactory } from "@clr/angular/utils";
+import { animateHeight, expandHeight, measureHeight, noopAnimations, uniqueIdFactory } from "@clr/angular/utils";
 import { filter, map, tap } from "rxjs/operators";
 import { BehaviorSubject } from "rxjs";
 let panelGroupCount = 0;
@@ -129,9 +129,6 @@ var CollapsiblePanel = class CollapsiblePanel {
 	togglePanel() {
 		this.panelService.togglePanel(this.id);
 	}
-	collapsePanelOnAnimationDone(panel) {
-		if (!panel.open) this.ifExpandService.expanded = false;
-	}
 	expandContent(event) {
 		if (this.noopPanelAnimations) return;
 		this.collapsibleContent = event.target;
@@ -219,71 +216,6 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: i0.ChangeDetectorRef }
 	]
 });
-const skipInitialRenderTrigger = {
-	type: 7,
-	name: "skipInitialRender",
-	definitions: [{
-		type: 1,
-		expr: ":enter",
-		animation: [],
-		options: null
-	}],
-	options: {}
-};
-const panelExpandTransition = {
-	type: 1,
-	expr: "void => *",
-	animation: [{
-		type: 6,
-		styles: {
-			display: "block",
-			height: 0
-		},
-		offset: null
-	}, {
-		type: 4,
-		timings: defaultAnimationTiming,
-		styles: {
-			type: 6,
-			styles: { height: "*" },
-			offset: null
-		}
-	}],
-	options: null
-};
-const panelCollapseTransition = {
-	type: 1,
-	expr: "* => void",
-	animation: [{
-		type: 6,
-		styles: { display: "block" },
-		offset: null
-	}, {
-		type: 4,
-		timings: defaultAnimationTiming,
-		styles: {
-			type: 6,
-			styles: {
-				height: 0,
-				display: "none"
-			},
-			offset: null
-		}
-	}],
-	options: null
-};
-const collapsiblePanelExpandAnimation = [skipInitialRenderTrigger, {
-	type: 7,
-	name: "toggle",
-	definitions: [panelExpandTransition],
-	options: {}
-}];
-const collapsiblePanelAnimation = [skipInitialRenderTrigger, {
-	type: 7,
-	name: "toggle",
-	definitions: [panelExpandTransition, panelCollapseTransition],
-	options: {}
-}];
-export { CollapsiblePanel, CollapsiblePanelGroupModel, CollapsiblePanelModel, CollapsiblePanelService, collapsiblePanelAnimation, collapsiblePanelExpandAnimation, panelCollapseTransition, panelExpandTransition, skipInitialRenderTrigger };
+export { CollapsiblePanel, CollapsiblePanelGroupModel, CollapsiblePanelModel, CollapsiblePanelService };
 
 //# sourceMappingURL=clr-angular-collapsible-panel.mjs.map

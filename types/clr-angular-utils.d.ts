@@ -105,85 +105,6 @@ export declare class ClrHostWrappingModule {
 }
 export declare function assertNever(value: never): void;
 export declare function isBooleanAttributeSet(value: string | boolean): boolean;
-/**
- * Structural equivalents of the animation metadata produced by the `@angular/animations` package
- * (`style()`, `animate()`, `transition()`, ...).
- *
- * Clarity itself does not depend on `@angular/animations` anymore. The deprecated
- * animation helpers below keep producing the objects Angular's animation engine understands, so that applications
- * which still use the package can keep passing them to their own `trigger()` definitions.
- *
- * The numeric `type` codes match Angular's `AnimationMetadataType` enum.
- *
- * @deprecated Use CSS animations, for example the `clr-fade-*` and `clr-slide-*` classes, or `animateHeight()` instead.
- */
-type ClrAnimationStyles = '*' | {
-  [key: string]: string | number;
-} | Array<{
-  [key: string]: string | number;
-} | '*'>;
-/** @deprecated see {@link ClrAnimationStyles} */
-interface ClrAnimationOptions {
-  delay?: number | string;
-  params?: {
-    [name: string]: any;
-  };
-}
-/** @deprecated see {@link ClrAnimationStyles} */
-interface ClrAnimationStyleMetadata {
-  type: 6;
-  styles: ClrAnimationStyles;
-  offset: number | null;
-}
-/** @deprecated see {@link ClrAnimationStyles} */
-interface ClrAnimationAnimateMetadata {
-  type: 4;
-  timings: string | number;
-  styles: ClrAnimationStyleMetadata | null;
-}
-/** @deprecated see {@link ClrAnimationStyles} */
-interface ClrAnimationStateMetadata {
-  type: 0;
-  name: string;
-  styles: ClrAnimationStyleMetadata;
-  options?: {
-    params: {
-      [name: string]: any;
-    };
-  };
-}
-/** @deprecated see {@link ClrAnimationStyles} */
-interface ClrAnimationTransitionMetadata {
-  type: 1;
-  expr: string;
-  animation: ClrAnimationMetadata | ClrAnimationMetadata[];
-  options: ClrAnimationOptions | null;
-}
-/** @deprecated see {@link ClrAnimationStyles} */
-interface ClrAnimationReferenceMetadata {
-  type: 8;
-  animation: ClrAnimationMetadata | ClrAnimationMetadata[];
-  options: ClrAnimationOptions | null;
-}
-/** @deprecated see {@link ClrAnimationStyles} */
-interface ClrAnimationTriggerMetadata {
-  type: 7;
-  name: string;
-  definitions: ClrAnimationMetadata[];
-  options: {
-    params?: {
-      [name: string]: any;
-    };
-  } | null;
-}
-/** @deprecated see {@link ClrAnimationStyles} */
-type ClrAnimationMetadata = ClrAnimationStyleMetadata | ClrAnimationAnimateMetadata | ClrAnimationStateMetadata | ClrAnimationTransitionMetadata | ClrAnimationReferenceMetadata | ClrAnimationTriggerMetadata;
-/** @deprecated Clarity no longer uses Angular animations; use the `--cds-global-animation-*` tokens instead. */
-export declare const defaultAnimationTiming = "0.2s ease-in-out";
-/** @deprecated Clarity no longer uses Angular animations; see `ClrExpandableAnimation` and `clrExpandableAnimation`. */
-export declare const defaultExpandAnimation: ClrAnimationReferenceMetadata;
-/** @deprecated Clarity no longer uses Angular animations; use `animateHeight()` instead. */
-export declare function collapse(): ClrAnimationMetadata[];
 export declare class BaseExpandableAnimation {
   protected element: ElementRef<HTMLElement>;
   protected domAdapter: DomAdapter;
@@ -213,22 +134,7 @@ export declare class BaseExpandableAnimation {
 export declare class ClrExpandableAnimation extends BaseExpandableAnimation implements OnChanges {
   /** Animates the height of the element, from `startHeight` to its new height, each time it changes. */
   clrExpandTrigger: boolean;
-  /** @deprecated No longer used: the height animates without Angular animations. To be removed in a future major version. */
-  get expandAnimation(): {
-    value: boolean;
-    params: {
-      startHeight: number;
-    };
-  };
   ngOnChanges(changes: SimpleChanges): void;
-  /** @deprecated No longer called. To be removed in a future major version. */
-  animationStart(_event: {
-    fromState: string;
-  }): void;
-  /** @deprecated No longer called. To be removed in a future major version. */
-  animationDone(_event: {
-    fromState: string;
-  }): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrExpandableAnimation, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrExpandableAnimation, "clr-expandable-animation", never, {
     "clrExpandTrigger": {
@@ -237,21 +143,12 @@ export declare class ClrExpandableAnimation extends BaseExpandableAnimation impl
     };
   }, {}, never, ["*"], false, never>;
 }
-export declare class ClrExpandableAnimationDirective extends BaseExpandableAnimation implements OnChanges, OnDestroy {
+export declare class ClrExpandableAnimationDirective extends BaseExpandableAnimation implements OnChanges {
   /** Animates the height of the element, from `startHeight` to its new height, each time it changes. */
   expanded: boolean;
-  /**
-   * @param _builder Deprecated and ignored: the height no longer animates with Angular animations. Kept so that
-   * subclasses passing an `AnimationBuilder` still compile.
-   */
-  constructor(element: ElementRef<HTMLElement>, domAdapter: DomAdapter, renderer: Renderer2, _builder?: unknown);
   ngOnChanges(changes: SimpleChanges): void;
-  /** @deprecated Kept so that subclasses calling `super.ngOnDestroy()` still compile. */
-  ngOnDestroy(): void;
   playAnimation(): void;
-  static ɵfac: i0.ɵɵFactoryDeclaration<ClrExpandableAnimationDirective, [null, null, null, {
-    optional: true;
-  }]>;
+  static ɵfac: i0.ɵɵFactoryDeclaration<ClrExpandableAnimationDirective, never>;
   static ɵdir: i0.ɵɵDirectiveDeclaration<ClrExpandableAnimationDirective, "[clrExpandableAnimation]", never, {
     "expanded": {
       "alias": "clrExpandableAnimation";
@@ -265,10 +162,6 @@ export declare class ClrExpandableAnimationModule {
   static ɵmod: i0.ɵɵNgModuleDeclaration<ClrExpandableAnimationModule, [typeof ClrExpandableAnimation, typeof ClrExpandableAnimationDirective], [typeof i2.CommonModule], [typeof ClrExpandableAnimation, typeof ClrExpandableAnimationDirective]>;
   static ɵinj: i0.ɵɵInjectorDeclaration<ClrExpandableAnimationModule>;
 }
-/** @deprecated Clarity no longer uses Angular animations; use the `clr-fade-enter` and `clr-fade-leave` classes instead. */
-export declare function fade(opacity?: number): ClrAnimationMetadata[];
-/** @deprecated Clarity no longer uses Angular animations; use the `clr-fade-slide-<direction>-enter` / `-leave` classes instead. */
-export declare function fadeSlide(direction: string): ClrAnimationMetadata[];
 /** `animate.enter` handler expanding the added element from 0 to its natural height. */
 export declare function expandHeight({ target }: AnimationCallbackEvent): void;
 /**
@@ -298,8 +191,6 @@ export declare function measureHeight(element: HTMLElement): number;
  * as they did with `@angular/animations`. To be called in an injection context.
  */
 export declare function noopAnimations(): boolean;
-/** @deprecated Clarity no longer uses Angular animations; use the `clr-slide-<direction>-enter` / `-leave` classes instead. */
-export declare function slide(direction: string): ClrAnimationMetadata[];
 export interface ClrCommonStrings {
   /**
    * Open button
@@ -1059,4 +950,3 @@ export declare enum ClrPosition {
   LEFT_CENTER = 10,
   LEFT_TOP = 11
 }
-export type { ClrAnimationAnimateMetadata, ClrAnimationMetadata, ClrAnimationOptions, ClrAnimationReferenceMetadata, ClrAnimationStateMetadata, ClrAnimationStyleMetadata, ClrAnimationStyles, ClrAnimationTransitionMetadata, ClrAnimationTriggerMetadata };

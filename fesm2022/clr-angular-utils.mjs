@@ -464,62 +464,6 @@ function isBooleanAttributeSet(value) {
 	if (typeof value === "string") return value.length >= 0;
 	return typeof value === "boolean" ? value : false;
 }
-function animationStyle(styles) {
-	return {
-		type: 6,
-		styles,
-		offset: null
-	};
-}
-function animationAnimate(timings, styles = null) {
-	return {
-		type: 4,
-		styles,
-		timings
-	};
-}
-function animationState(name, styles, options) {
-	return {
-		type: 0,
-		name,
-		styles,
-		options
-	};
-}
-function animationTransition(expr, steps, options = null) {
-	return {
-		type: 1,
-		expr,
-		animation: steps,
-		options
-	};
-}
-function animationReference(steps, options = null) {
-	return {
-		type: 8,
-		animation: steps,
-		options
-	};
-}
-const defaultAnimationTiming = "0.2s ease-in-out";
-const defaultExpandAnimation = animationReference([animationStyle({ height: "{{ startHeight }}px" }), animationAnimate(defaultAnimationTiming, animationStyle({ height: "*" }))], { params: { startHeight: 0 } });
-function collapse() {
-	"use strict";
-	return [
-		animationState("true", animationStyle({
-			height: 0,
-			"overflow-y": "hidden"
-		})),
-		animationTransition("true => false", [animationAnimate(defaultAnimationTiming, animationStyle({
-			height: "*",
-			"overflow-y": "hidden"
-		}))]),
-		animationTransition("false => true", [animationStyle({
-			height: "*",
-			"overflow-y": "hidden"
-		}), animationAnimate(defaultAnimationTiming)])
-	];
-}
 function expandHeight({ target }) {
 	animateHeight(target, { from: 0 });
 }
@@ -644,17 +588,9 @@ var ClrExpandableAnimation = class ClrExpandableAnimation extends BaseExpandable
 		super(...arguments);
 		this.clrExpandTrigger = false;
 	}
-	get expandAnimation() {
-		return {
-			value: this.clrExpandTrigger,
-			params: { startHeight: this.startHeight }
-		};
-	}
 	ngOnChanges(changes) {
 		if (changes["clrExpandTrigger"] && !changes["clrExpandTrigger"].firstChange) Promise.resolve().then(() => this.animateFromStartHeight());
 	}
-	animationStart(_event) {}
-	animationDone(_event) {}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
@@ -704,16 +640,14 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	propDecorators: { clrExpandTrigger: [{ type: Input }] }
 });
-const UNUSED_ANIMATION_BUILDER = new InjectionToken("UNUSED_ANIMATION_BUILDER");
 var ClrExpandableAnimationDirective = class ClrExpandableAnimationDirective extends BaseExpandableAnimation {
-	constructor(element, domAdapter, renderer, _builder) {
-		super(element, domAdapter, renderer);
+	constructor() {
+		super(...arguments);
 		this.expanded = false;
 	}
 	ngOnChanges(changes) {
 		if (changes["expanded"] && !changes["expanded"].firstChange) Promise.resolve().then(() => this.playAnimation());
 	}
-	ngOnDestroy() {}
 	playAnimation() {
 		this.animateFromStartHeight();
 	}
@@ -723,15 +657,7 @@ var ClrExpandableAnimationDirective = class ClrExpandableAnimationDirective exte
 			version: "22.2.4",
 			ngImport: i0,
 			type: ClrExpandableAnimationDirective,
-			deps: [
-				{ token: i0.ElementRef },
-				{ token: DomAdapter },
-				{ token: i0.Renderer2 },
-				{
-					token: UNUSED_ANIMATION_BUILDER,
-					optional: true
-				}
-			],
+			deps: null,
 			target: i0.ɵɵFactoryTarget.Directive
 		});
 	}
@@ -771,18 +697,6 @@ i0.ɵɵngDeclareClassMetadata({
 			standalone: false
 		}]
 	}],
-	ctorParameters: () => [
-		{ type: i0.ElementRef },
-		{ type: DomAdapter },
-		{ type: i0.Renderer2 },
-		{
-			type: void 0,
-			decorators: [{ type: Optional }, {
-				type: Inject,
-				args: [UNUSED_ANIMATION_BUILDER]
-			}]
-		}
-	],
 	propDecorators: { expanded: [{
 		type: Input,
 		args: ["clrExpandableAnimation"]
@@ -835,33 +749,6 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}]
 });
-function fade(opacity = 1) {
-	return [animationTransition("void => *", [animationStyle({ opacity: 0 }), animationAnimate(defaultAnimationTiming, animationStyle({ opacity }))]), animationTransition("* => void", [animationAnimate(defaultAnimationTiming, animationStyle({ opacity: 0 }))])];
-}
-function fadeSlide(direction) {
-	let transform;
-	if (direction === "up") transform = "translate(0, 25%)";
-	else if (direction === "down") transform = "translate(0, -25%)";
-	else if (direction === "left") transform = "translate(25%, 0)";
-	else if (direction === "right") transform = "translate(-25%, 0)";
-	else throw new Error("Unknown direction " + direction + " for slide animation.");
-	return [animationTransition("void => *", [animationStyle({
-		opacity: 0,
-		transform
-	}), animationAnimate(defaultAnimationTiming)]), animationTransition("* => void", [animationAnimate(defaultAnimationTiming, animationStyle({
-		opacity: 0,
-		transform
-	}))])];
-}
-function slide(direction) {
-	let transform;
-	if (direction === "up") transform = "translate(0, 25%)";
-	else if (direction === "down") transform = "translate(0, -25%)";
-	else if (direction === "left") transform = "translate(25%, 0)";
-	else if (direction === "right") transform = "translate(-25%, 0)";
-	else throw new Error("Unknown direction " + direction + " for slide animation.");
-	return [animationTransition("void => *", [animationStyle({ transform }), animationAnimate(defaultAnimationTiming)]), animationTransition("* => void", [animationAnimate(defaultAnimationTiming, animationStyle({ transform }))])];
-}
 const commonStringsDefault = {
 	open: "Open",
 	close: "Close",
@@ -2185,6 +2072,6 @@ var ClrPosition;
 	ClrPosition[ClrPosition["LEFT_CENTER"] = 10] = "LEFT_CENTER";
 	ClrPosition[ClrPosition["LEFT_TOP"] = 11] = "LEFT_TOP";
 })(ClrPosition || (ClrPosition = {}));
-export { ArrowKeyDirection, BASIC_FOCUSABLE_ITEM_PROVIDER, BaseExpandableAnimation, BasicFocusableItem, CdkDragModule, CdkDragModule_CdkDrag, CdkTrapFocusModule, CdkTrapFocusModule_CdkTrapFocus, ClrCommonStringsService, ClrDestroyService, ClrExpandableAnimation, ClrExpandableAnimationDirective, ClrExpandableAnimationModule, ClrFocusOnViewInit, ClrFocusOnViewInitModule, ClrHostWrappingModule, ClrKeyFocus, ClrKeyFocusItem, ClrKeyFocusModule, ClrOutsideClickModule, ClrPosition, ClrRovingTabindex, ClrStandaloneCdkTrapFocus, ClrTemplateRefModule, DATEPICKER_ENABLE_BREAKPOINT, DomAdapter, EXPANDABLE_ANIMATION_DIRECTIVES, EXTRA_LARGE_BREAKPOINT, EmptyAnchor, FOCUS_ON_VIEW_INIT, FOCUS_ON_VIEW_INIT_DIRECTIVES, FOCUS_SERVICE_PROVIDER, FocusService, FocusableItem, HostWrapper, Keys, LARGE_BREAKPOINT, Linkers, MEDIUM_BREAKPOINT, MOCK_DOM_ADAPTER_PROVIDER, MockDomAdapter, MockFocusableItem, OUSTIDE_CLICK_DIRECTIVES, OutsideClick, SMALL_BREAKPOINT, ScrollingService, TemplateRefContainer, animateHeight, assertNever, clrFocusServiceFactory, collapse, commonStringsDefault, customFocusableItemProvider, defaultAnimationTiming, defaultExpandAnimation, expandHeight, fade, fadeSlide, isBooleanAttributeSet, isKeyEitherLetterOrNumber, measureHeight, noopAnimations, preventArrowKeyScroll, slide, triggerAllFormControlValidation, uniqueIdFactory, wrapObservable };
+export { ArrowKeyDirection, BASIC_FOCUSABLE_ITEM_PROVIDER, BaseExpandableAnimation, BasicFocusableItem, CdkDragModule, CdkDragModule_CdkDrag, CdkTrapFocusModule, CdkTrapFocusModule_CdkTrapFocus, ClrCommonStringsService, ClrDestroyService, ClrExpandableAnimation, ClrExpandableAnimationDirective, ClrExpandableAnimationModule, ClrFocusOnViewInit, ClrFocusOnViewInitModule, ClrHostWrappingModule, ClrKeyFocus, ClrKeyFocusItem, ClrKeyFocusModule, ClrOutsideClickModule, ClrPosition, ClrRovingTabindex, ClrStandaloneCdkTrapFocus, ClrTemplateRefModule, DATEPICKER_ENABLE_BREAKPOINT, DomAdapter, EXPANDABLE_ANIMATION_DIRECTIVES, EXTRA_LARGE_BREAKPOINT, EmptyAnchor, FOCUS_ON_VIEW_INIT, FOCUS_ON_VIEW_INIT_DIRECTIVES, FOCUS_SERVICE_PROVIDER, FocusService, FocusableItem, HostWrapper, Keys, LARGE_BREAKPOINT, Linkers, MEDIUM_BREAKPOINT, MOCK_DOM_ADAPTER_PROVIDER, MockDomAdapter, MockFocusableItem, OUSTIDE_CLICK_DIRECTIVES, OutsideClick, SMALL_BREAKPOINT, ScrollingService, TemplateRefContainer, animateHeight, assertNever, clrFocusServiceFactory, commonStringsDefault, customFocusableItemProvider, expandHeight, isBooleanAttributeSet, isKeyEitherLetterOrNumber, measureHeight, noopAnimations, preventArrowKeyScroll, triggerAllFormControlValidation, uniqueIdFactory, wrapObservable };
 
 //# sourceMappingURL=clr-angular-utils.mjs.map

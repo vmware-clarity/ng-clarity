@@ -1,6 +1,6 @@
 import * as i0 from "@angular/core";
 import { AnimationCallbackEvent, ChangeDetectorRef, EventEmitter, OnInit, SimpleChanges } from "@angular/core";
-import { ClrAnimationTransitionMetadata, ClrAnimationTriggerMetadata, IfExpandService } from "@clr/angular/utils";
+import { IfExpandService } from "@clr/angular/utils";
 import { BehaviorSubject, Observable } from "rxjs";
 export declare class CollapsiblePanelModel {
   id: string;
@@ -65,7 +65,6 @@ export declare abstract class CollapsiblePanel implements OnInit {
   abstract get disabled(): boolean;
   ngOnInit(): void;
   togglePanel(): void;
-  collapsePanelOnAnimationDone(panel: CollapsiblePanelModel): void;
   /** `animate.enter` handler of the content. */
   protected expandContent(event: AnimationCallbackEvent): void;
   protected handlePanelInputChanges(changes: SimpleChanges): void;
@@ -82,16 +81,3 @@ export declare abstract class CollapsiblePanel implements OnInit {
   static ɵfac: i0.ɵɵFactoryDeclaration<CollapsiblePanel, never>;
   static ɵdir: i0.ɵɵDirectiveDeclaration<CollapsiblePanel, never, never, {}, {}, never, never, true, never>;
 }
-/**
- * @deprecated Clarity panels no longer use Angular animations: bind `expandContent` of `CollapsiblePanel` to the
- * `animate.enter` of the panel content instead.
- */
-export declare const skipInitialRenderTrigger: ClrAnimationTriggerMetadata;
-/** @deprecated see {@link skipInitialRenderTrigger} */
-export declare const panelExpandTransition: ClrAnimationTransitionMetadata;
-/** @deprecated see {@link skipInitialRenderTrigger} */
-export declare const panelCollapseTransition: ClrAnimationTransitionMetadata;
-/** @deprecated see {@link skipInitialRenderTrigger} */
-export declare const collapsiblePanelExpandAnimation: ClrAnimationTriggerMetadata[];
-/** @deprecated see {@link skipInitialRenderTrigger} */
-export declare const collapsiblePanelAnimation: ClrAnimationTriggerMetadata[];
