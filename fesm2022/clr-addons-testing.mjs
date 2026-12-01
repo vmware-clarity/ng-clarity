@@ -1,5 +1,5 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, Directive, ElementRef, EventEmitter, Injectable, Input, NgModule, Output, Pipe, ViewChild, ViewContainerRef } from "@angular/core";
+import { ANIMATION_MODULE_TYPE, ChangeDetectionStrategy, Component, Directive, ElementRef, EventEmitter, Injectable, Input, NgModule, Output, Pipe, ViewChild, ViewContainerRef } from "@angular/core";
 import { ReplaySubject, of } from "rxjs";
 import { By } from "@angular/platform-browser";
 import { ClrDatagrid } from "@clr/angular/data/datagrid";
@@ -7,7 +7,6 @@ import { FilterMode } from "@clr/addons/datagrid-filters";
 import { StepValidationState } from "@clr/addons/var";
 import { PropertyViewModelType, PropertyViewStrings } from "@clr/addons/property-view";
 import { ClrTabs } from "@clr/angular/layout/tabs";
-import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { tap } from "rxjs/operators";
 var MockRequiredFieldLegendComponent = class MockRequiredFieldLegendComponent {
 	static {
@@ -2342,8 +2341,7 @@ var MockWorkflowTestModule = class MockWorkflowTestModule {
 			version: "22.2.4",
 			ngImport: i0,
 			type: MockWorkflowTestModule,
-			declarations: [InvalidMockComponent, MockStepComponent],
-			imports: [NoopAnimationsModule]
+			declarations: [InvalidMockComponent, MockStepComponent]
 		});
 	}
 	static {
@@ -2352,7 +2350,10 @@ var MockWorkflowTestModule = class MockWorkflowTestModule {
 			version: "22.2.4",
 			ngImport: i0,
 			type: MockWorkflowTestModule,
-			imports: [NoopAnimationsModule]
+			providers: [{
+				provide: ANIMATION_MODULE_TYPE,
+				useValue: "NoopAnimations"
+			}]
 		});
 	}
 };
@@ -2364,8 +2365,11 @@ i0.ɵɵngDeclareClassMetadata({
 	decorators: [{
 		type: NgModule,
 		args: [{
-			imports: [NoopAnimationsModule],
-			declarations: [InvalidMockComponent, MockStepComponent]
+			declarations: [InvalidMockComponent, MockStepComponent],
+			providers: [{
+				provide: ANIMATION_MODULE_TYPE,
+				useValue: "NoopAnimations"
+			}]
 		}]
 	}]
 });

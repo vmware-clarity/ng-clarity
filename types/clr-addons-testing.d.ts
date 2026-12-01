@@ -11,7 +11,6 @@ import { DefaultButton } from "@clr/addons/dialog";
 import { CloseHandler, ModelChange, OnStepActivate, OnStepValidate, Step, StepModel, StepValidationState, TabLayout, WorkflowModel } from "@clr/addons/var";
 import { PropertyViewMessageModel, PropertyViewPropertyModel, PropertyViewStrings } from "@clr/addons/property-view";
 import { ClrTab } from "@clr/angular/layout/tabs";
-import * as i1 from "@angular/platform-browser/animations";
 import { Reason } from "@clr/addons/wizard";
 export declare class MockRequiredFieldLegendComponent {
   static ɵfac: i0.ɵɵFactoryDeclaration<MockRequiredFieldLegendComponent, never>;
@@ -866,9 +865,10 @@ export declare class MockWorkflowConfigurationService {
   get debug(): boolean;
   set debug(newValue: boolean);
 }
+/** Turns Clarity's animations off, as `provideNoopAnimations()` does, without needing `@angular/animations`. */
 export declare class MockWorkflowTestModule {
   static ɵfac: i0.ɵɵFactoryDeclaration<MockWorkflowTestModule, never>;
-  static ɵmod: i0.ɵɵNgModuleDeclaration<MockWorkflowTestModule, [typeof InvalidMockComponent, typeof MockStepComponent], [typeof i1.NoopAnimationsModule], never>;
+  static ɵmod: i0.ɵɵNgModuleDeclaration<MockWorkflowTestModule, [typeof InvalidMockComponent, typeof MockStepComponent], never, never>;
   static ɵinj: i0.ɵɵInjectorDeclaration<MockWorkflowTestModule>;
 }
 export declare class MockAppfxWizardComponent {
