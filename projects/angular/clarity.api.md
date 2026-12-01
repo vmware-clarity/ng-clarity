@@ -4986,8 +4986,6 @@ export class ClrHeader implements OnDestroy {
     get responsiveOverflowCommonString(): string;
     // (undocumented)
     role: string;
-    // @deprecated (undocumented)
-    toggleNav(navLevel: number): void;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrHeader, "clr-header", never, {
         "role": {
