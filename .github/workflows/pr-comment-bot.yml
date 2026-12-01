@@ -31,18 +31,6 @@ jobs:
             const run = context.payload.workflow_run;
             let prNumber = run.pull_requests?.[0]?.number;
 
-            // workflow_run.pull_requests is empty for PRs opened from forks,
-            // so fall back to matching open PRs by head SHA.
-            if (!prNumber) {
-              const prs = await github.paginate(github.rest.pulls.list, {
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                state: 'open',
-                per_page: 100,
-              });
-              prNumber = prs.find(pr => pr.head.sha === run.head_sha)?.number;
-            }
-
             if (!prNumber) {
               core.setFailed(`No PR found for ${run.head_branch} (${run.head_sha})`);
               return;
@@ -50,7 +38,6 @@ jobs:
 
             core.info(`Found PR #${prNumber}`);
             core.setOutput('pullRequestNumber', prNumber);
-            core.setOutput('sourceHeadBranch', run.head_branch);
       - name: Find Comment
         id: find-comment
         uses: peter-evans/find-comment@v2
