@@ -5,7 +5,6 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { NgForOf, NgForOfContext } from '@angular/common';
 import {
   Directive,
   DoCheck,
@@ -17,6 +16,7 @@ import {
   TrackByFunction,
   ViewContainerRef,
 } from '@angular/core';
+import { ClrIterableContext, TemplateRepeater } from '@clr/angular/utils';
 import { Subscription } from 'rxjs';
 
 import { OptionSelectionService } from './providers/option-selection.service';
@@ -25,7 +25,7 @@ import { OptionSelectionService } from './providers/option-selection.service';
   standalone: false,
 })
 export class ClrOptionItems<T> implements DoCheck, OnDestroy {
-  private iterableProxy: NgForOf<T>;
+  private iterableProxy: TemplateRepeater<T>;
   private _rawItems?: T[];
   private filteredItems?: T[];
   private subscriptions: Subscription[] = [];
@@ -34,12 +34,12 @@ export class ClrOptionItems<T> implements DoCheck, OnDestroy {
   private differ: IterableDiffer<T> | null = null;
 
   constructor(
-    public template: TemplateRef<NgForOfContext<T>>,
+    public template: TemplateRef<ClrIterableContext<T>>,
     private differs: IterableDiffers,
     private optionService: OptionSelectionService<T>,
     vcr: ViewContainerRef
   ) {
-    this.iterableProxy = new NgForOf<T>(vcr, template, differs);
+    this.iterableProxy = new TemplateRepeater<T>(vcr, template, differs);
     this.subscriptions.push(
       optionService.inputChanged.subscribe(filter => {
         this.filter = filter;
@@ -56,7 +56,7 @@ export class ClrOptionItems<T> implements DoCheck, OnDestroy {
 
   @Input('clrOptionItemsTrackBy')
   set trackBy(value: TrackByFunction<T>) {
-    this.iterableProxy.ngForTrackBy = value;
+    this.iterableProxy.trackBy = value;
   }
 
   @Input('clrOptionItemsField')
@@ -72,12 +72,12 @@ export class ClrOptionItems<T> implements DoCheck, OnDestroy {
 
   ngDoCheck() {
     if (!this.differ) {
-      this.differ = this.differs.find(this.filteredItems).create(this.iterableProxy.ngForTrackBy);
+      this.differ = this.differs.find(this.filteredItems).create(this.iterableProxy.trackBy);
     }
     if (this.differ) {
       const changes = this.differ.diff(this.filteredItems);
       if (changes) {
-        this.iterableProxy.ngDoCheck();
+        this.iterableProxy.render();
       }
     }
   }
@@ -111,7 +111,7 @@ export class ClrOptionItems<T> implements DoCheck, OnDestroy {
         return objValues.length > 0;
       });
     }
-    this.iterableProxy.ngForOf = this.filteredItems;
+    this.iterableProxy.items = this.filteredItems;
   }
 }
 
