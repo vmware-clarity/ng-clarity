@@ -1,6 +1,6 @@
 ---
 name: clr-popover
-description: Clarity popover toolkit (`ClrPopoverModuleNext`, `clrPopoverOrigin`, `*clrPopoverContent`, `clrPopoverOpenCloseButton`, `clrPopoverCloseButton`, `ClrPopoverService`) from `@clr/angular` for building custom anchored overlays on the Angular CDK. Use when building a custom popover panel, a point-anchored context overlay via `openAtPoint()`, or an overlay that dropdown, signpost or tooltip cannot express.
+description: Clarity popover toolkit (`ClrPopoverCommonModule`, `clrPopoverOrigin`, `*clrPopoverContent`, `clrPopoverOpenCloseButton`, `clrPopoverCloseButton`, `ClrPopoverService`) from `@clr/angular` for building custom anchored overlays on the Angular CDK. Use when building a custom popover panel, a point-anchored context overlay via `openAtPoint()`, or an overlay that dropdown, signpost or tooltip cannot express.
 metadata:
   docs: /documentation/popover
 ---
@@ -17,12 +17,12 @@ metadata:
 
 ```ts
 import { A11yModule } from '@angular/cdk/a11y'; // for cdkTrapFocus
-import { ClrIcon, ClrPopoverModuleNext, ClrPopoverService } from '@clr/angular';
+import { ClrIcon, ClrPopoverCommonModule, ClrPopoverService } from '@clr/angular';
 
 @Component({
   selector: 'app-host-details',
   providers: [ClrPopoverService], // one instance per popover
-  imports: [ClrPopoverModuleNext, A11yModule, ClrIcon],
+  imports: [ClrPopoverCommonModule, A11yModule, ClrIcon],
   templateUrl: './host-details.component.html',
 })
 export class HostDetailsComponent {
@@ -31,7 +31,7 @@ export class HostDetailsComponent {
 }
 ```
 
-`ClrPopoverModuleNext` (NgModule) exports `clrPopoverOrigin`, `clrPopoverContent`, `clrPopoverOpenCloseButton`, `clrPopoverCloseButton` and `*clrIfOpen`. `ClrPopoverModule` only re-exports the dropdown, signpost and tooltip modules — it is the wrong import for a custom popover.
+`ClrPopoverCommonModule` (NgModule) exports `clrPopoverOrigin`, `clrPopoverContent`, `clrPopoverOpenCloseButton`, `clrPopoverCloseButton` and `*clrIfOpen`. `ClrPopoverModule` only re-exports the dropdown, signpost and tooltip modules — it is the wrong import for a custom popover.
 
 ## Basic popover
 

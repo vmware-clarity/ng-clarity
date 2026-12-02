@@ -11,8 +11,8 @@ import {
   ClrCommonFormsModule,
   ClrFormsModule,
   ClrIcon,
+  ClrPopoverCommonModule,
   ClrPopoverContent,
-  ClrPopoverModuleNext,
   ClrPopoverPosition,
   ClrPopoverService,
 } from '@clr/angular';
@@ -33,13 +33,13 @@ const HTML = `
 
 const CODE = `
 import { Component } from '@angular/core';
-import { ClrPopoverPosition, ClrPopoverService, ClrPopoverModuleNext } from '@clr/angular';
+import { ClrPopoverPosition, ClrPopoverService, ClrPopoverCommonModule } from '@clr/angular';
 
 @Component({
   selector: 'app-popover-positions',
   templateUrl: './popover-positions.component.html',
   providers: [ClrPopoverService],
-  imports: [ClrPopoverModuleNext],
+  imports: [ClrPopoverCommonModule],
 })
 export class PopoverPositionsComponent {
   open = false;
@@ -60,7 +60,7 @@ export class PopoverPositionsComponent {
     ClrCommonFormsModule,
     ClrFormsModule,
     FormsModule,
-    ClrPopoverModuleNext,
+    ClrPopoverCommonModule,
     StackblitzExampleComponent,
   ],
 })

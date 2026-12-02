@@ -60,7 +60,7 @@ Each guide is `references/<guide>.md`, next to this file. Design rules: https://
 | `clr-label`             | Colored tag/status labels (`clr-label`, `.label-*`), not form labels                                                                     |
 | `clr-modal`             | Modal dialogs (`[(clrModalOpen)]`, sizes, static backdrop, prevent close, stacked)                                                       |
 | `clr-navigation`        | Responsive navigation (`[clr-nav-level]` 1/2, hamburger and overflow triggers) and which nav levels to combine                           |
-| `clr-popover`           | Custom anchored overlays (`ClrPopoverModuleNext`, `ClrPopoverService`), open at a point                                                  |
+| `clr-popover`           | Custom anchored overlays (`ClrPopoverCommonModule`, `ClrPopoverService`), open at a point                                                |
 | `clr-progress-bar`      | Determinate/indeterminate progress bars (`clr-progress-bar`, `clrValue`, `clrLabeled`, `clrLoop`)                                        |
 | `clr-side-panel`        | Slide-in side panels (`clr-side-panel`, `[(clrSidePanelOpen)]`, pinnable, bottom)                                                        |
 | `clr-signpost`          | Click-triggered contextual help popovers (`clr-signpost`)                                                                                |

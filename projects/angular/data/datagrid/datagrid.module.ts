@@ -30,7 +30,7 @@ import {
   viewColumnsIcon,
   windowCloseIcon,
 } from '@clr/angular/icon';
-import { ClrPopoverModuleNext } from '@clr/angular/popover/common';
+import { ClrPopoverCommonModule } from '@clr/angular/popover/common';
 import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
 import {
@@ -154,7 +154,7 @@ const CLR_DATAGRID_SHARED_DIRECTIVES = [ClrIfExpanded];
     ClrOutsideClickModule,
     ClrExpandableAnimationModule,
     ClrSpinnerModule,
-    ClrPopoverModuleNext,
+    ClrPopoverCommonModule,
     ClrDropdownModule,
     ClrKeyFocusModule,
     CLR_DATAGRID_STANDALONE_DIRECTIVES,

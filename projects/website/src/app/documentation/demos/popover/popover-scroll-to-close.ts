@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
-import { ClrIcon, ClrPopoverContent, ClrPopoverModuleNext, ClrPopoverService } from '@clr/angular';
+import { ClrIcon, ClrPopoverCommonModule, ClrPopoverContent, ClrPopoverService } from '@clr/angular';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -39,13 +39,13 @@ const HTML = `
 
 const CODE = `
 import { Component } from '@angular/core';
-import { ClrPopoverService, ClrPopoverModuleNext } from '@clr/angular';
+import { ClrPopoverService, ClrPopoverCommonModule } from '@clr/angular';
 
 @Component({
   selector: 'app-popover-scroll',
   templateUrl: './popover-scroll.component.html',
   providers: [ClrPopoverService],
-  imports: [ClrPopoverModuleNext],
+  imports: [ClrPopoverCommonModule],
 })
 export class PopoverScrollComponent {
   open = false;
@@ -59,7 +59,7 @@ export class PopoverScrollComponent {
   encapsulation: ViewEncapsulation.None,
   providers: [ClrPopoverService],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrPopoverContent, ClrIcon, ClrPopoverModuleNext, StackblitzExampleComponent],
+  imports: [ClrPopoverContent, ClrIcon, ClrPopoverCommonModule, StackblitzExampleComponent],
 })
 export class PopoverScrollToCloseDemo {
   open = false;
