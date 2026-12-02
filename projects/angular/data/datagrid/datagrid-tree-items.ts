@@ -5,7 +5,6 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { NgForOf, NgForOfContext } from '@angular/common';
 import {
   booleanAttribute,
   Directive,
@@ -15,6 +14,7 @@ import {
   TemplateRef,
   ViewContainerRef,
 } from '@angular/core';
+import { ClrIterableContext, TemplateRepeater } from '@clr/angular/utils';
 
 import { DatagridTreeRenderer, FocusedCell } from './datagrid-tree-renderer';
 import { ClrDatagridTreeChildrenFunction } from './interfaces/tree-children-function.interface';
@@ -53,9 +53,9 @@ export class ClrDatagridTreeItems<T> extends DatagridTreeRenderer<T> {
    */
   @Input({ alias: 'clrDgTreeItemsCascadeSelection', transform: booleanAttribute }) cascadeSelection = false;
 
-  private iterableProxy = new NgForOf<T>(
+  private iterableProxy = new TemplateRepeater<T>(
     inject(ViewContainerRef),
-    inject<TemplateRef<NgForOfContext<T>>>(TemplateRef),
+    inject<TemplateRef<ClrIterableContext<T>>>(TemplateRef),
     inject(IterableDiffers)
   );
 
@@ -63,16 +63,16 @@ export class ClrDatagridTreeItems<T> extends DatagridTreeRenderer<T> {
     super();
     // Rows are tracked by the identity of the datagrid, so a refresh that returns new objects keeps
     // the rows, and with them the focus, instead of rendering them again.
-    this.iterableProxy.ngForTrackBy = (_index, item) => this.tree.identify(item);
+    this.iterableProxy.trackBy = (_index, item) => this.tree.identify(item);
   }
 
-  static ngTemplateContextGuard<T>(_dir: ClrDatagridTreeItems<T>, _ctx: unknown): _ctx is NgForOfContext<T> {
+  static ngTemplateContextGuard<T>(_dir: ClrDatagridTreeItems<T>, _ctx: unknown): _ctx is ClrIterableContext<T> {
     return true;
   }
 
   protected render(items: T[], focus: FocusedCell<T> | null, tabStop: T | undefined) {
-    this.iterableProxy.ngForOf = items;
-    this.iterableProxy.ngDoCheck();
+    this.iterableProxy.items = items;
+    this.iterableProxy.render();
     // The rows of a collapsed subtree go away, so the focus they had goes to the collapsed row.
     if (focus) {
       const target = this.nearestShown(focus.item, items);

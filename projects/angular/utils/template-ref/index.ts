@@ -7,3 +7,5 @@
 
 export * from './template-ref-container';
 export * from './template-ref.module';
+export * from './iterable-context';
+export * from './template-repeater';

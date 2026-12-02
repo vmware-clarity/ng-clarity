@@ -35,7 +35,6 @@ import { Injector } from '@angular/core';
 import { IterableDiffers } from '@angular/core';
 import { ListRange } from '@angular/cdk/collections';
 import { NgControl } from '@angular/forms';
-import { NgForOfContext } from '@angular/common';
 import { NgZone } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Observer } from 'rxjs';
@@ -872,16 +871,16 @@ export class ClrDatagridHideableColumn implements OnDestroy {
 
 // @public (undocumented)
 export class ClrDatagridItems<T> implements DoCheck, OnDestroy {
-    constructor(template: TemplateRef<NgForOfContext<T>>, differs: IterableDiffers, items: Items, vcr: ViewContainerRef);
+    constructor(template: TemplateRef<ClrIterableContext<T>>, differs: IterableDiffers, items: Items, vcr: ViewContainerRef);
     // (undocumented)
     ngDoCheck(): void;
     // (undocumented)
     ngOnDestroy(): void;
-    static ngTemplateContextGuard<T>(_dir: ClrDatagridItems<T>, _ctx: unknown): _ctx is NgForOfContext<T>;
+    static ngTemplateContextGuard<T>(_dir: ClrDatagridItems<T>, _ctx: unknown): _ctx is ClrIterableContext<T>;
     // (undocumented)
     set rawItems(items: T[]);
     // (undocumented)
-    template: TemplateRef<NgForOfContext<T>>;
+    template: TemplateRef<ClrIterableContext<T>>;
     // (undocumented)
     set trackBy(value: TrackByFunction<T>);
     // (undocumented)
@@ -1365,7 +1364,7 @@ export class ClrDatagridTreeItems<T> extends DatagridTreeRenderer<T> {
     // (undocumented)
     static ngAcceptInputType_cascadeSelection: unknown;
     // (undocumented)
-    static ngTemplateContextGuard<T>(_dir: ClrDatagridTreeItems<T>, _ctx: unknown): _ctx is NgForOfContext<T>;
+    static ngTemplateContextGuard<T>(_dir: ClrDatagridTreeItems<T>, _ctx: unknown): _ctx is ClrIterableContext<T>;
     // Warning: (ae-forgotten-export) The symbol "FocusedCell" needs to be exported by the entry point clr-angular-data.d.ts
     //
     // (undocumented)
@@ -1604,6 +1603,27 @@ export class ClrIfDetail implements OnInit, OnDestroy {
     }, never, never, false, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrIfDetail, never>;
+}
+
+// @public
+export class ClrIterableContext<T> {
+    // (undocumented)
+    $implicit: T;
+    constructor($implicit: T,
+    ngForOf: T[], index: number, count: number);
+    // (undocumented)
+    count: number;
+    // (undocumented)
+    get even(): boolean;
+    // (undocumented)
+    get first(): boolean;
+    // (undocumented)
+    index: number;
+    // (undocumented)
+    get last(): boolean;
+    ngForOf: T[];
+    // (undocumented)
+    get odd(): boolean;
 }
 
 // @public (undocumented)
@@ -2408,7 +2428,7 @@ export class WrappedRow implements AfterViewInit, OnDestroy {
 
 // Warnings were encountered during analysis:
 //
-// dist/clr-angular/types/clr-angular-data-datagrid.d.ts:1794:5 - (ae-forgotten-export) The symbol "i1_2" needs to be exported by the entry point clr-angular-data.d.ts
+// dist/clr-angular/types/clr-angular-data-datagrid.d.ts:1793:5 - (ae-forgotten-export) The symbol "i1_2" needs to be exported by the entry point clr-angular-data.d.ts
 
 // (No @packageDocumentation comment for this package)
 

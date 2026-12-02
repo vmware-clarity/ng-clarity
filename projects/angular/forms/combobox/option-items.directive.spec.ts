@@ -112,22 +112,22 @@ describe('Combobox component', () => {
         });
 
         it('will not filter on first open', () => {
-          expect(testContext.clarityDirective.iterableProxy._ngForOf).toEqual([0, 1, 2, 3]);
+          expect(testContext.clarityDirective.iterableProxy.items).toEqual([0, 1, 2, 3]);
           const optionService: OptionSelectionService<any> = TestBed.inject(OptionSelectionService);
           testContext.testComponent.numbers.push(12);
           optionService.currentInput = '1';
           renderFixture(testContext.fixture);
-          expect(testContext.clarityDirective.iterableProxy._ngForOf).toEqual([0, 1, 2, 3, 12]);
+          expect(testContext.clarityDirective.iterableProxy.items).toEqual([0, 1, 2, 3, 12]);
         });
 
         it('can filter out items based on the option service currentInput field', () => {
-          expect(testContext.clarityDirective.iterableProxy._ngForOf).toEqual([0, 1, 2, 3]);
+          expect(testContext.clarityDirective.iterableProxy.items).toEqual([0, 1, 2, 3]);
           const optionService: OptionSelectionService<any> = TestBed.inject(OptionSelectionService);
           optionService.showAllOptions = false;
           testContext.testComponent.numbers.push(12);
           optionService.currentInput = '1';
           renderFixture(testContext.fixture);
-          expect(testContext.clarityDirective.iterableProxy._ngForOf).toEqual([1, 12]);
+          expect(testContext.clarityDirective.iterableProxy.items).toEqual([1, 12]);
         });
 
         it('has case-insensitive filter', () => {
@@ -136,7 +136,7 @@ describe('Combobox component', () => {
           testContext.testComponent.numbers.push('Room', 'Broom');
           optionService.currentInput = 'ro';
           renderFixture(testContext.fixture);
-          expect(testContext.clarityDirective.iterableProxy._ngForOf).toEqual(['Room', 'Broom']);
+          expect(testContext.clarityDirective.iterableProxy.items).toEqual(['Room', 'Broom']);
         });
 
         it('has diacritic-insensitive filter', () => {
@@ -145,7 +145,7 @@ describe('Combobox component', () => {
           testContext.testComponent.numbers.push('Ardèche', 'Ardennes', 'Ariège');
           optionService.currentInput = 'arde';
           renderFixture(testContext.fixture);
-          expect(testContext.clarityDirective.iterableProxy._ngForOf).toEqual(['Ardèche', 'Ardennes']);
+          expect(testContext.clarityDirective.iterableProxy.items).toEqual(['Ardèche', 'Ardennes']);
         });
       });
 
@@ -167,7 +167,7 @@ describe('Combobox component', () => {
         });
 
         it('receives an input for the trackBy option', () => {
-          expect(testContext.clarityDirective.iterableProxy.ngForTrackBy).toBe(testContext.testComponent.trackBy);
+          expect(testContext.clarityDirective.iterableProxy.trackBy).toBe(testContext.testComponent.trackBy);
         });
 
         it('correctly mutates and resets an array with trackBy', () => {
@@ -235,7 +235,7 @@ describe('Combobox component', () => {
           testContext.testComponent.numbers.push({ a: 'Room' }, { a: 'Broom' });
           optionService.currentInput = 'ro';
           renderFixture(testContext.fixture);
-          expect(testContext.clarityDirective.iterableProxy._ngForOf).toEqual([{ a: 'Room' }, { a: 'Broom' }]);
+          expect(testContext.clarityDirective.iterableProxy.items).toEqual([{ a: 'Room' }, { a: 'Broom' }]);
         });
 
         it('has diacritic-insensitive filter', () => {

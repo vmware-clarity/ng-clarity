@@ -14,3 +14,5 @@ export * from './option-group';
 export * from './option-items.directive';
 export * from './option-selected.directive';
 export { ClrComboboxIdentityFunction, ClrComboboxResolverFunction } from './model/combobox.model';
+// Re-exported so that apps can import the template context type of *clrOptionItems from this entry point.
+export { ClrIterableContext } from '@clr/angular/utils';

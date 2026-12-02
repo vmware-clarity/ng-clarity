@@ -28,7 +28,6 @@ import { InjectionToken } from '@angular/core';
 import { Injector } from '@angular/core';
 import { IterableDiffers } from '@angular/core';
 import { NgControl } from '@angular/forms';
-import { NgForOfContext } from '@angular/common';
 import { NgZone } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Observer } from 'rxjs';
@@ -1421,6 +1420,27 @@ export class ClrInputModule {
     static ɵmod: i0.ɵɵNgModuleDeclaration<ClrInputModule, [typeof ClrInput, typeof ClrInputContainer], [typeof i1.CommonModule, typeof i9.FormsModule, typeof i12.ClrIcon, typeof i2.ClrCommonFormsModule], [typeof i2.ClrCommonFormsModule, typeof ClrInput, typeof ClrInputContainer]>;
 }
 
+// @public
+export class ClrIterableContext<T> {
+    // (undocumented)
+    $implicit: T;
+    constructor($implicit: T,
+    ngForOf: T[], index: number, count: number);
+    // (undocumented)
+    count: number;
+    // (undocumented)
+    get even(): boolean;
+    // (undocumented)
+    get first(): boolean;
+    // (undocumented)
+    index: number;
+    // (undocumented)
+    get last(): boolean;
+    ngForOf: T[];
+    // (undocumented)
+    get odd(): boolean;
+}
+
 // @public (undocumented)
 export class ClrLayout implements OnInit {
     constructor(layoutService: LayoutService);
@@ -1607,7 +1627,7 @@ export class ClrOptionGroup<T> {
 
 // @public (undocumented)
 export class ClrOptionItems<T> implements DoCheck, OnDestroy {
-    constructor(template: TemplateRef<NgForOfContext<T>>, differs: IterableDiffers, optionService: OptionSelectionService<T>, vcr: ViewContainerRef);
+    constructor(template: TemplateRef<ClrIterableContext<T>>, differs: IterableDiffers, optionService: OptionSelectionService<T>, vcr: ViewContainerRef);
     // (undocumented)
     set field(field: string);
     // (undocumented)
@@ -1619,7 +1639,7 @@ export class ClrOptionItems<T> implements DoCheck, OnDestroy {
     // (undocumented)
     set rawItems(items: T[]);
     // (undocumented)
-    template: TemplateRef<NgForOfContext<T>>;
+    template: TemplateRef<ClrIterableContext<T>>;
     // (undocumented)
     set trackBy(value: TrackByFunction<T>);
     // (undocumented)
@@ -2313,7 +2333,7 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, OnDestroy {
 
 // Warnings were encountered during analysis:
 //
-// dist/clr-angular/types/clr-angular-forms-combobox.d.ts:293:5 - (ae-forgotten-export) The symbol "i1_2" needs to be exported by the entry point clr-angular-forms.d.ts
+// dist/clr-angular/types/clr-angular-forms-combobox.d.ts:292:5 - (ae-forgotten-export) The symbol "i1_2" needs to be exported by the entry point clr-angular-forms.d.ts
 
 // (No @packageDocumentation comment for this package)
 

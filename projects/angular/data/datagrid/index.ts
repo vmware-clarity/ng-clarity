@@ -64,3 +64,5 @@ export { DatagridHeaderRenderer } from './render/header-renderer';
 export { DatagridCellRenderer } from './render/cell-renderer';
 export { DatagridRowRenderer } from './render/row-renderer';
 export { DatagridRowDetailRenderer } from './render/row-detail-renderer';
+// Re-exported so that apps can import the template context type of *clrDgItems and *clrDgTreeItems from this entry point.
+export { ClrIterableContext } from '@clr/angular/utils';

@@ -5,7 +5,6 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { NgForOf, NgForOfContext } from '@angular/common';
 import {
   Directive,
   DoCheck,
@@ -17,6 +16,7 @@ import {
   TrackByFunction,
   ViewContainerRef,
 } from '@angular/core';
+import { ClrIterableContext, TemplateRepeater } from '@clr/angular/utils';
 import { Subscription } from 'rxjs';
 
 import { Items } from './providers/items';
@@ -26,23 +26,23 @@ import { Items } from './providers/items';
   standalone: false,
 })
 export class ClrDatagridItems<T> implements DoCheck, OnDestroy {
-  private iterableProxy: NgForOf<T>;
+  private iterableProxy: TemplateRepeater<T>;
   private _rawItems!: T[];
   private differ: IterableDiffer<T> | null = null;
   private subscriptions: Subscription[] = [];
 
   constructor(
-    public template: TemplateRef<NgForOfContext<T>>,
+    public template: TemplateRef<ClrIterableContext<T>>,
     private differs: IterableDiffers,
     private items: Items,
     vcr: ViewContainerRef
   ) {
     items.smartenUp();
-    this.iterableProxy = new NgForOf<T>(vcr, template, differs);
+    this.iterableProxy = new TemplateRepeater<T>(vcr, template, differs);
     this.subscriptions.push(
       items.change.subscribe(newItems => {
-        this.iterableProxy.ngForOf = newItems;
-        this.iterableProxy.ngDoCheck();
+        this.iterableProxy.items = newItems;
+        this.iterableProxy.render();
       })
     );
   }
@@ -54,7 +54,7 @@ export class ClrDatagridItems<T> implements DoCheck, OnDestroy {
 
   @Input('clrDgItemsTrackBy')
   set trackBy(value: TrackByFunction<T>) {
-    this.iterableProxy.ngForTrackBy = value;
+    this.iterableProxy.trackBy = value;
   }
 
   /**
@@ -64,13 +64,13 @@ export class ClrDatagridItems<T> implements DoCheck, OnDestroy {
    * The presence of this method is a signal to the Ivy template type-check compiler that the
    * structural directive renders its template with a specific context type.
    */
-  static ngTemplateContextGuard<T>(_dir: ClrDatagridItems<T>, _ctx: unknown): _ctx is NgForOfContext<T> {
+  static ngTemplateContextGuard<T>(_dir: ClrDatagridItems<T>, _ctx: unknown): _ctx is ClrIterableContext<T> {
     return true;
   }
 
   ngDoCheck() {
     if (!this.differ) {
-      this.differ = this.differs.find(this._rawItems).create(this.iterableProxy.ngForTrackBy);
+      this.differ = this.differs.find(this._rawItems).create(this.iterableProxy.trackBy);
     }
     if (this.differ) {
       const changes = this.differ.diff(this._rawItems);

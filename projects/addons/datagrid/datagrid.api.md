@@ -48,7 +48,6 @@ import { IterableDiffers } from '@angular/core';
 import { ListRange } from '@angular/cdk/collections';
 import { ModuleWithProviders } from '@angular/core';
 import { NgControl } from '@angular/forms';
-import { NgForOfContext } from '@angular/common';
 import { NgModelGroup } from '@angular/forms';
 import { NgZone } from '@angular/core';
 import { Observable } from 'rxjs';

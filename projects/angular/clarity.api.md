@@ -41,7 +41,6 @@ import { IterableDiffers } from '@angular/core';
 import { ListRange } from '@angular/cdk/collections';
 import { NgControl } from '@angular/forms';
 import { NgForm } from '@angular/forms';
-import { NgForOfContext } from '@angular/common';
 import { NgModelGroup } from '@angular/forms';
 import { NgZone } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -3208,16 +3207,16 @@ export class ClrDatagridHideableColumn implements OnDestroy {
 
 // @public (undocumented)
 export class ClrDatagridItems<T> implements DoCheck, OnDestroy {
-    constructor(template: TemplateRef<NgForOfContext<T>>, differs: IterableDiffers, items: Items, vcr: ViewContainerRef);
+    constructor(template: TemplateRef<ClrIterableContext<T>>, differs: IterableDiffers, items: Items, vcr: ViewContainerRef);
     // (undocumented)
     ngDoCheck(): void;
     // (undocumented)
     ngOnDestroy(): void;
-    static ngTemplateContextGuard<T>(_dir: ClrDatagridItems<T>, _ctx: unknown): _ctx is NgForOfContext<T>;
+    static ngTemplateContextGuard<T>(_dir: ClrDatagridItems<T>, _ctx: unknown): _ctx is ClrIterableContext<T>;
     // (undocumented)
     set rawItems(items: T[]);
     // (undocumented)
-    template: TemplateRef<NgForOfContext<T>>;
+    template: TemplateRef<ClrIterableContext<T>>;
     // (undocumented)
     set trackBy(value: TrackByFunction<T>);
     // (undocumented)
@@ -3693,7 +3692,7 @@ export class ClrDatagridTreeItems<T> extends DatagridTreeRenderer<T> {
     // (undocumented)
     static ngAcceptInputType_cascadeSelection: unknown;
     // (undocumented)
-    static ngTemplateContextGuard<T>(_dir: ClrDatagridTreeItems<T>, _ctx: unknown): _ctx is NgForOfContext<T>;
+    static ngTemplateContextGuard<T>(_dir: ClrDatagridTreeItems<T>, _ctx: unknown): _ctx is ClrIterableContext<T>;
     // Warning: (ae-forgotten-export) The symbol "FocusedCell" needs to be exported by the entry point clr-angular.d.ts
     //
     // (undocumented)
@@ -5177,6 +5176,27 @@ export class ClrInputModule {
     static ɵmod: i0.ɵɵNgModuleDeclaration<ClrInputModule, [typeof ClrInput, typeof ClrInputContainer], [typeof i2.CommonModule, typeof i48.FormsModule, typeof i1.ClrIcon, typeof i6.ClrCommonFormsModule], [typeof i6.ClrCommonFormsModule, typeof ClrInput, typeof ClrInputContainer]>;
 }
 
+// @public
+export class ClrIterableContext<T> {
+    // (undocumented)
+    $implicit: T;
+    constructor($implicit: T,
+    ngForOf: T[], index: number, count: number);
+    // (undocumented)
+    count: number;
+    // (undocumented)
+    get even(): boolean;
+    // (undocumented)
+    get first(): boolean;
+    // (undocumented)
+    index: number;
+    // (undocumented)
+    get last(): boolean;
+    ngForOf: T[];
+    // (undocumented)
+    get odd(): boolean;
+}
+
 // @public (undocumented)
 export class ClrKeyFocus {
     constructor(elementRef: ElementRef<HTMLElement>);
@@ -5877,7 +5897,7 @@ export class ClrOptionGroup<T> {
 
 // @public (undocumented)
 export class ClrOptionItems<T> implements DoCheck, OnDestroy {
-    constructor(template: TemplateRef<NgForOfContext<T>>, differs: IterableDiffers, optionService: OptionSelectionService<T>, vcr: ViewContainerRef);
+    constructor(template: TemplateRef<ClrIterableContext<T>>, differs: IterableDiffers, optionService: OptionSelectionService<T>, vcr: ViewContainerRef);
     // (undocumented)
     set field(field: string);
     // (undocumented)
@@ -5889,7 +5909,7 @@ export class ClrOptionItems<T> implements DoCheck, OnDestroy {
     // (undocumented)
     set rawItems(items: T[]);
     // (undocumented)
-    template: TemplateRef<NgForOfContext<T>>;
+    template: TemplateRef<ClrIterableContext<T>>;
     // (undocumented)
     set trackBy(value: TrackByFunction<T>);
     // (undocumented)
@@ -11589,6 +11609,16 @@ export class TemplateRefContainer {
     static ɵcmp: i0.ɵɵComponentDeclaration<TemplateRefContainer, "ng-component", never, {}, {}, never, ["*"], false, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<TemplateRefContainer, never>;
+}
+
+// @public
+export class TemplateRepeater<T> {
+    constructor(viewContainer: ViewContainerRef, template: TemplateRef<ClrIterableContext<T>>, differs: IterableDiffers);
+    // (undocumented)
+    get items(): ReadonlyArray<T>;
+    set items(items: ReadonlyArray<T> | null | undefined);
+    render(): void;
+    trackBy?: TrackByFunction<T>;
 }
 
 // @public (undocumented)

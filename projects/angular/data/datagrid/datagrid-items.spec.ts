@@ -201,7 +201,7 @@ describe('Datagrid', () => {
         });
 
         it('receives an input for the trackBy option', () => {
-          expect(testContext.clarityDirective.iterableProxy.ngForTrackBy).toBe(testContext.testComponent.trackBy);
+          expect(testContext.clarityDirective.iterableProxy.trackBy).toBe(testContext.testComponent.trackBy);
         });
 
         it('correctly mutates and resets an array with trackBy', () => {
