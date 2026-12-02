@@ -62,7 +62,7 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-Then, in the same component that reads the page, plan and apply the operations the agent proposes:
+Then, in the same component that reads the page, apply the operations the agent proposes:
 
 ```ts
 import { ClrMutationService, ClrMutationOperation } from '@clr/angular/ai';
@@ -73,17 +73,16 @@ export class AssistantComponent {
 
   async act(operations: ClrMutationOperation[]) {
     // Refs from the latest snapshot, such as { operation: 'setValue', ref: 'e7mq2k4xa', value: 'web-01' }.
-    const plan = this.mutationEngine.plan(operations); // what each would do, nothing written
-    const report = await this.mutationEngine.apply(operations); // results, a fresh snapshot, what changed
-    return { plan, report };
+    const { results } = await this.mutationEngine.apply(operations);
+    return { results, page: await this.contextEngine.snapshot() }; // the page after, with fresh refs
   }
 }
 ```
 
-`apply()` resolves with each operation's result. A refused one carries `refused` (such as `redacted`,
-`unbound` or `unsupported`) and a `detail` saying why, so show those to the user rather than
-treating the call as done. The policy's optional `announce` receives the same report, for a log or a
-notification that does not depend on the caller.
+`apply()` resolves with each operation's result. A refused one carries `refused` (such as `unavailable`,
+`stale` or `unsupported`) and a `detail` saying why, so show those to the user rather than
+treating the call as done. A written one carries the form control's `status` and `errors`, so a value
+the control's validators reject is reported, not hidden.
 
 Never classify everything as reversible (`classify: () => 'reversible'`): anyone who can put words
 in front of the model could then fill any bound field on the page, including one moved off-screen.

@@ -7,9 +7,6 @@
 
 import { EnvironmentProviders, InjectionToken, makeEnvironmentProviders } from '@angular/core';
 
-import { ClrContextChange } from '../diff';
-import { ClrPageContext } from '../interfaces/context.interface';
-
 /** Gives a control a value, named by its snapshot `ref` (never a selector), in the agent's terms. */
 export interface ClrSetValueOperation {
   /** Gives a control a value. */
@@ -67,22 +64,16 @@ export interface ClrMutationTarget {
   url?: string;
   /** The query parameters the navigation would add; the agent chose them freely. */
   queryParams?: Record<string, string>;
-  /** The value about to be written, in the agent's terms; `null` or `[]` for a clear. Judge and show this one. */
+  /** The value the agent gave; `null` for a clear. */
   value?: unknown;
-  /** The value the form control will receive, for inspection only; absent where the component translates it. */
-  modelValue?: unknown;
 }
 
 /** What the engine may change. Without a policy, every operation is refused as `unclassified`. */
 export interface ClrMutationPolicy {
-  /** Milliseconds `confirm` may take before the operation is `declined`. Default 2 minutes; `0` waits forever. */
-  confirmTimeoutMs?: number;
   /** Declares what each operation would do. For a navigation, judge the whole `url`: query parameters act on load. */
   classify(target: ClrMutationTarget): ClrMutationConsequence;
   /** Asked before a `consequential` operation; resolving `false` refuses it. */
   confirm?(target: ClrMutationTarget): boolean | Promise<boolean>;
-  /** Told what an `apply()` did, so the application can announce it; the engine announces nothing itself. */
-  announce?(report: ClrMutationReport): void;
 }
 
 /** The application's {@link ClrMutationPolicy}; provide it at application level with `provideClrMutationPolicy`. */
@@ -98,21 +89,14 @@ export function provideClrMutationPolicy(policy: ClrMutationPolicy): Environment
   return makeEnvironmentProviders([{ provide: CLR_MUTATION_POLICY, useValue: policy }]);
 }
 
-/** Why an operation was not applied; each comes with a `detail` an agent can act on. */
+/**
+ * Why an operation was not applied; `detail` says more. `unclassified`: no policy. `forbidden`: the policy forbids it,
+ * or calls it consequential with no `confirm`. `declined`: `confirm` said no. `stale`: the ref names nothing now.
+ * `unavailable`: the control is hidden, disabled, read-only, redacted or outside the snapshot's scope. `unsupported`:
+ * the operation or the control is not one the engine handles. `invalid`: the value or the route is wrong.
+ */
 export type ClrMutationRefusal =
-  | 'unclassified'
-  | 'forbidden'
-  | 'unconfirmed'
-  | 'declined'
-  | 'stale'
-  | 'hidden'
-  | 'redacted'
-  | 'disabled'
-  | 'readOnly'
-  | 'unbound'
-  | 'unsupported'
-  | 'invalid'
-  | 'noRoute';
+  'unclassified' | 'forbidden' | 'declined' | 'stale' | 'unavailable' | 'unsupported' | 'invalid';
 
 /** What is true after an element operation: the value the control holds and its validity. */
 export interface ClrElementMutationResult {
@@ -136,19 +120,14 @@ export interface ClrElementMutationResult {
   detail?: string;
 }
 
-/** What a navigation led to, read from the router's events rather than its promise. */
-export type ClrNavigationOutcome = 'navigated' | 'redirected' | 'unchanged' | 'rejected' | 'superseded' | 'failed';
-
 /** What a navigate operation led to. */
 export interface ClrNavigationMutationResult {
   /** The operation this result is for. */
   operation: 'navigate';
   /** The route pattern the operation named. */
   path: string;
-  /** Whether the page moved, or was already where it was asked to go. */
+  /** What the router's `navigateByUrl` resolved to: `false` when a guard refused, or the page was already there. */
   applied: boolean;
-  /** What the navigation led to, when it ran. */
-  outcome?: ClrNavigationOutcome;
   /** The router URL now. */
   url?: string;
   /** Why the operation was not run, when it was not. */
@@ -160,29 +139,8 @@ export interface ClrNavigationMutationResult {
 /** What one operation did: {@link ClrElementMutationResult} or {@link ClrNavigationMutationResult}. */
 export type ClrMutationResult = ClrElementMutationResult | ClrNavigationMutationResult;
 
-/** What a batch changed, as {@link clrDiffContext} reports it, without the two snapshots. */
-export type ClrMutationChanges = Omit<ClrContextChange, 'previous' | 'current'>;
-
-/** What applying a plan did: per-operation results, a fresh snapshot and the difference from before. */
+/** What `apply()` did. */
 export interface ClrMutationReport {
   /** What each operation did, in the order given. */
   results: ClrMutationResult[];
-  /** The page after the operations, taken with the options given to `apply()`. */
-  snapshot: ClrPageContext;
-  /** What the operations changed: the difference between the page before and after, taken alike. */
-  changes: ClrMutationChanges;
-}
-
-/** What applying an operation would do, without doing it. */
-export interface ClrMutationPlanEntry {
-  /** The operation this entry is for. */
-  operation: ClrMutationOperation;
-  /** How the policy classified it, when it could be resolved. */
-  consequence?: ClrMutationConsequence;
-  /** What it would write to, and with what, when it could be resolved. */
-  target?: ClrMutationTarget;
-  /** The refusal it would meet, if any. */
-  refused?: ClrMutationRefusal;
-  /** What to do about that refusal. */
-  detail?: string;
 }

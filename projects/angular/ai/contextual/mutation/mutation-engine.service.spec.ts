@@ -323,10 +323,10 @@ describe('ClrMutationService', () => {
 
       it('takes a number for a number input and refuses anything else', async () => {
         const ref = refOf(snapshot(), 'Amount');
-        expect((await set(ref, '42')).value).toBe(42);
+        expect((await set(ref, 42)).value).toBe(42);
         expect(host.form.value.amount).toBe(42);
 
-        const refused = await set(ref, 'lots');
+        const refused = await set(ref, '43');
         expect(refused.applied).toBe(false);
         expect(refused.refused).toBe('invalid');
         expect(host.form.value.amount).toBe(42);
@@ -461,7 +461,7 @@ describe('ClrMutationService', () => {
         );
         await settle(fixture);
 
-        expect(report.results.map(result => result.refused)).toEqual(['hidden', 'hidden']);
+        expect(report.results.map(result => result.refused)).toEqual(['unavailable', 'unavailable']);
         expect(host.selectedHosts).toEqual([]);
         expect(host.form.value.cluster).not.toBe('beta');
       });
@@ -546,9 +546,9 @@ describe('ClrMutationService', () => {
 
       it('refuses a control without an Angular form binding, should a ref reach one', () => {
         const loose = fixture.nativeElement.querySelector('[aria-label="Loose"]') as HTMLInputElement;
-        const resolution = resolveWriteTarget({ elements: [loose], type: 'textbox', label: 'Loose' }, null);
+        const resolution = resolveWriteTarget({ elements: [loose], type: 'textbox', label: 'Loose' });
 
-        expect(resolution).toEqual({ refused: 'unbound', detail: expect.stringContaining('formControlName') });
+        expect(resolution).toEqual({ refused: 'unsupported', detail: expect.stringContaining('formControlName') });
       });
 
       it('refuses a control that became disabled or hidden since the snapshot', async () => {
@@ -559,11 +559,11 @@ describe('ClrMutationService', () => {
         host.hideGhost = true;
         await settle(fixture);
 
-        expect((await set(ghost, 'x')).refused).toBe('hidden');
-        expect((await set(frozen, 'x')).refused).toBe('disabled');
+        expect((await set(ghost, 'x')).refused).toBe('unavailable');
+        expect((await set(frozen, 'x')).refused).toBe('unavailable');
         // A ref names its element for as long as it is on the page; it is refused for what
         // is true of the element now, not for which snapshot came last.
-        expect((await set(ghost, 'x')).refused).toBe('hidden');
+        expect((await set(ghost, 'x')).refused).toBe('unavailable');
         expect(host.form.value.frozen).toBe('');
         expect(host.ghost.value).toBe('');
       });
@@ -675,7 +675,7 @@ describe('ClrMutationService', () => {
         });
         document.body.appendChild(dialog);
         try {
-          expect((await set(ref, 'Ada')).refused).toBe('hidden');
+          expect((await set(ref, 'Ada')).refused).toBe('unavailable');
           expect(asked).toBe(false);
         } finally {
           dialog.remove();
@@ -714,7 +714,7 @@ describe('ClrMutationService', () => {
         expect(host.form.value.name).toBe('seed');
       });
 
-      it('refuses as stale a select write whose option was bound to another value while the person was asked', async () => {
+      it('writes the option the agent named as it is bound once the person has answered', async () => {
         classify.mockReturnValue('consequential');
         const ref = refOf(snapshot(), 'Item');
         const replacement: Item = { id: 2, label: 'Two' };
@@ -728,8 +728,8 @@ describe('ClrMutationService', () => {
 
         const result = await set(ref, 'Two');
 
-        expect(result.refused).toBe('stale');
-        expect(host.form.value.item).not.toBe(replacement);
+        expect(result.applied).toBe(true);
+        expect(host.form.value.item).toBe(replacement);
       });
 
       it('treats a policy that throws as forbidding', async () => {
@@ -740,51 +740,26 @@ describe('ClrMutationService', () => {
       });
     });
 
-    describe('plan', () => {
-      it('says what would happen without doing it', () => {
-        classify.mockImplementation(target => (target.label === 'Agree' ? 'consequential' : 'reversible'));
-        const page = snapshot();
-
-        const plan = engine.plan([
-          { operation: 'setValue', ref: refOf(page, 'Name'), value: 'Ada' },
-          { operation: 'setValue', ref: refOf(page, 'Agree'), value: true },
-          { operation: 'setValue', ref: refOf(page, 'Cluster'), value: 'Nope' },
-        ]);
-
-        expect(plan[0].consequence).toBe('reversible');
-        expect(plan[0].target?.value).toBe('Ada');
-        expect(plan[1].consequence).toBe('consequential');
-        expect(plan[2].refused).toBe('invalid');
-        expect(host.form.value.name).toBe('seed');
-        expect(host.form.value.agree).toBe(false);
-      });
-
-      it('tolerates what is not a list of operations, as apply() does', async () => {
-        expect(engine.plan('nope' as unknown as [])).toEqual([]);
+    describe('report', () => {
+      it('tolerates what is not a list of operations', async () => {
         expect((await engine.apply('nope' as unknown as [])).results).toEqual([]);
       });
 
-      it('judges against the snapshot options apply() will get', () => {
+      it('carries only the results; the caller takes a snapshot when it wants one', async () => {
+        const report = await engine.apply([{ operation: 'setValue', ref: refOf(snapshot(), 'Name'), value: 'Ada' }]);
+
+        expect(Object.keys(report)).toEqual(['results']);
+        expect(report.results[0]).toEqual(expect.objectContaining({ applied: true, value: 'Ada' }));
+      });
+
+      it('judges against the snapshot options it is given', async () => {
         const ref = refOf(snapshot(), 'Name');
         const operation = { operation: 'setValue' as const, ref, value: 'Ada' };
 
-        expect(engine.plan([operation])[0].refused).toBeUndefined();
-        expect(engine.plan([operation], { excludeSelectors: ['form'] })[0].refused).toBe('hidden');
-      });
-    });
-
-    describe('report', () => {
-      it('carries a fresh snapshot with refs and the change from the one before', async () => {
-        const page = snapshot();
-        const ref = refOf(page, 'Name');
-
-        const report = await engine.apply([{ operation: 'setValue', ref, value: 'Ada' }]);
-
-        expect('previous' in report.changes).toBe(false);
-        expect('current' in report.changes).toBe(false);
-        const changed = report.changes.changed.find(change => change.after.ref === ref);
-        expect(changed?.after.state?.['value']).toBe('Ada');
-        expect(refOf(report.snapshot, 'Name')).toBe(ref);
+        expect((await engine.apply([operation], { excludeSelectors: ['form'] })).results[0].refused).toBe(
+          'unavailable'
+        );
+        expect((await engine.apply([operation])).results[0].refused).toBeUndefined();
       });
     });
   });

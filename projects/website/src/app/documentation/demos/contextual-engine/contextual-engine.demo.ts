@@ -261,8 +261,6 @@ bootstrapApplication(AppComponent, {
       // Asked before anything consequential is applied; resolving false refuses it.
       confirm: target =>
         window.confirm(target.url ? \`Go to \${target.url}?\` : \`Set \${target.label} to \${JSON.stringify(target.value)}?\`),
-      // Told what an apply() did, so the person learns it too — in the application's words.
-      announce: report => console.info(\`\${report.results.filter(result => result.applied).length} fields filled\`),
     }),
   ],
 });
@@ -279,7 +277,7 @@ const REFS_EXAMPLE = `
 `;
 
 const APPLY_EXAMPLE = `
-const report = await this.mutationEngine.apply([
+const { results } = await this.mutationEngine.apply([
   { operation: 'setValue', ref: 'e7mq2k4xa', value: 'Ada' },
   { operation: 'setValue', ref: 'e0c9h3tzp', value: 'Beta cluster' },
   { operation: 'setValue', ref: 'e5bw81nre', value: '2026-03-06' },
@@ -287,13 +285,8 @@ const report = await this.mutationEngine.apply([
   { operation: 'clear', ref: 'e9yx4q7lf' },
 ]);
 
-// What each operation did, then the page as it is now and what changed.
-report.results; // ClrMutationResult[]
-report.snapshot; // a fresh ClrPageContext, with refs to continue from
-report.changes; // clrDiffContext(before, after)
-
-// plan() resolves, classifies and coerces without writing anything.
-const plan = this.mutationEngine.plan(operations);
+// What each operation did: ClrMutationResult[]. Take a snapshot to see the page as it is now.
+const page = await this.context.snapshot();
 `;
 
 const RESULT_EXAMPLE = `
@@ -346,9 +339,8 @@ const report = await this.mutationEngine.apply([
 ]);
 
 report.results[0];
-// { operation: 'navigate', path: 'clusters/:id', applied: true, outcome: 'navigated', url: '/clusters/42?tab=hosts' }
-// or: { applied: true, outcome: 'redirected', url: '/login' }
-// or: { applied: false, outcome: 'rejected', url: '/', detail: 'A route guard refused the navigation.' }
+// { operation: 'navigate', path: 'clusters/:id', applied: true, url: '/clusters/42?tab=hosts' }
+// or, when a guard refused: { operation: 'navigate', path: 'clusters/:id', applied: false, url: '/' }
 `;
 
 @Component({

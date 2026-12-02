@@ -51,17 +51,17 @@ describe('publishElementMutator', () => {
     const options = [{ id: 1, label: 'One' }];
     const coerce = (proposed: unknown) => {
       const option = options.find(each => each.label === proposed);
-      return option ? { value: option.id, display: option.label } : { refused: 'No such option.' };
+      return option ? { value: option.id } : { refused: 'No such option.' };
     };
     const typed: ClrElementMutator = { coerce };
     publishElementMutator(host, {
       coerce: proposed => {
         const option = options.find(each => each.label === proposed);
-        return option ? { value: option.id, display: option.label } : { refused: 'No such option.' };
+        return option ? { value: option.id } : { refused: 'No such option.' };
       },
     });
 
-    expect(typed.coerce?.('One')).toEqual({ value: 1, display: 'One' });
+    expect(typed.coerce?.('One')).toEqual({ value: 1 });
     expect(readElementMutator(host)?.coerce?.('Two')).toEqual({ refused: 'No such option.' });
   });
 });
