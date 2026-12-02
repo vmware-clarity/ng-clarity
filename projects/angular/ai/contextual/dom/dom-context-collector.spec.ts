@@ -553,7 +553,7 @@ describe('DOM context collector - component-published context', () => {
     }));
     publishElementContext(root.querySelector('fake-grid') as Element, () => ({ state: { totalRows: 2 } }));
 
-    const json = JSON.stringify(collectComponents(root, { excludeCategories: ['collections', 'forms'] }));
+    const json = JSON.stringify(collectComponents(root, { excludeTypes: ['grid', 'combobox'] }));
 
     expect(json).not.toContain('combobox');
     expect(json).not.toContain('Apple');

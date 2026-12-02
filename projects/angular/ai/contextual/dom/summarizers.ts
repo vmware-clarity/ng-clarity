@@ -259,7 +259,7 @@ const ROW_CELL_SELECTOR = `${CELL_SELECTOR}, th, [role="rowheader"]`;
 
 function queryRole(element: Element, role: string, scope: SummaryScope): Element[] {
   // Items of an excluded role are left out of the summary as the walk leaves them out.
-  if (scope.options.excludeRoles.includes(role)) {
+  if (scope.options.excludeTypes.includes(role)) {
     return [];
   }
   const container = ITEM_CONTAINER_SELECTORS[role];

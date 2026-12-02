@@ -34,9 +34,6 @@ import { Type } from '@angular/core';
 import { ViewContainerRef } from '@angular/core';
 
 // @public
-export const CLR_CONTEXT_CATEGORIES: Readonly<Record<ClrContextCategory, readonly string[]>>;
-
-// @public
 export const CLR_CONTEXT_DEFAULT_OPTIONS: Readonly<Required<ClrContextSnapshotOptions>>;
 
 // @public
@@ -47,9 +44,6 @@ export const CLR_CONTEXT_IGNORE_ATTRIBUTE = "data-clr-context-ignore";
 
 // @public
 export const CLR_CONTEXT_LOADING_TYPE = "clr-loading";
-
-// @public
-export const CLR_CONTEXT_PRESETS: Readonly<Record<ClrContextPreset, Readonly<ClrContextSnapshotOptions>>>;
 
 // @public
 export const CLR_CONTEXT_REDACT_ATTRIBUTE = "data-clr-context-redact";
@@ -107,9 +101,6 @@ export interface ClrContextAsyncCollectOptions extends ClrContextCollectOptions 
 }
 
 // @public
-export type ClrContextCategory = 'layout' | 'actions' | 'forms' | 'headings' | 'collections' | 'dialogs' | 'status' | 'images' | 'text' | 'frames';
-
-// @public
 export interface ClrContextChange {
     added: ClrComponentContext[];
     changed: ClrComponentContextChange[];
@@ -130,7 +121,7 @@ export interface ClrContextCollectOptions {
 export interface ClrContextConfig {
     extractors?: ClrContextDomExtractor[];
     routes?: boolean;
-    scope?: ClrContextPreset | ClrContextSnapshotOptions;
+    scope?: ClrContextSnapshotOptions;
     timeoutMs?: number;
 }
 
@@ -166,9 +157,6 @@ export class ClrContextModule {
     // (undocumented)
     static ɵmod: i0.ɵɵNgModuleDeclaration<ClrContextModule, never, [typeof ClrContext, typeof i2.ClrContextIgnore, typeof i2.ClrContextRedact], [typeof ClrContext, typeof i2.ClrContextIgnore, typeof i2.ClrContextRedact]>;
 }
-
-// @public
-export type ClrContextPreset = 'full' | 'interactive' | 'minimal';
 
 // @public
 export interface ClrContextProvider {
@@ -221,8 +209,8 @@ export class ClrContextService {
 // @public
 export interface ClrContextSnapshotOptions {
     depth?: number;
-    excludeCategories?: ClrContextCategory[];
     excludeSelectors?: string[];
+    excludeTypes?: string[];
     root?: string;
 }
 

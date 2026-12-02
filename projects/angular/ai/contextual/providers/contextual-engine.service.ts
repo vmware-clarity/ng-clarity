@@ -24,10 +24,9 @@ import {
 import { jsonSafe, ROUTE_DATA_DEPTH } from '../json-safe';
 import { availableRoutes } from '../routes';
 import {
-  ClrContextPreset,
-  presetOrOptions,
   ResolvedSnapshotOptions,
   resolveSnapshotOptions,
+  warnIfExclusionsAreNotLists,
   withCallOptions,
 } from '../snapshot-options';
 
@@ -36,8 +35,8 @@ const DEFAULT_SOURCE_TIMEOUT_MS = 2000;
 
 /** How the application wants its context read; set once with `ClrContextService.configure`. */
 export interface ClrContextConfig {
-  /** What every snapshot reads: a preset name, or snapshot options. Default: the whole page. */
-  scope?: ClrContextPreset | ClrContextSnapshotOptions;
+  /** What every snapshot reads. Default: the whole page. */
+  scope?: ClrContextSnapshotOptions;
   /** List the router's routes in `availableRoutes`. Default `false`. */
   routes?: boolean;
   /** Describe markup with neither a role nor an accessible name, such as other libraries' components. */
@@ -71,7 +70,8 @@ export class ClrContextService {
       );
     }
     this.config = { ...config };
-    this.scope = presetOrOptions(config.scope);
+    warnIfExclusionsAreNotLists(config.scope);
+    this.scope = { ...config.scope };
     this.configured = true;
   }
 
