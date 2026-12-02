@@ -29,8 +29,8 @@ $imported-modules: () !default;
   outline: var(--cds-global-space-2) solid var(--cds-alias-object-interaction-focus-color);
   outline-offset: $offset;
 }
-// Focus ring inside an element that sits in a container (button group, menu, grid, nav), where an outside ring would
-// be clipped or cover a neighbour. It is 3px wide so it still covers the area of a 2px ring around the element
+// Focus ring inside an element that fills a container (menu, nav, grid, header), where an outside ring would be
+// clipped or land on another surface. It is 3px wide so it still covers the area of a 2px ring around the element
 // (WCAG 2.4.13). An element with a solid fill of its own passes a colour that contrasts with that fill.
 @mixin focus-outline-inset(
   $offset: var(--cds-alias-object-interaction-outline-offset-inset),
