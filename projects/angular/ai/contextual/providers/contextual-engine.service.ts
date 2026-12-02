@@ -33,7 +33,6 @@ import {
 } from '../interfaces/context.interface';
 import { jsonSafe, REGION_DEPTH, ROUTE_DATA_DEPTH } from '../json-safe';
 import { ContextRefRegistryService } from '../mutation/context-ref-registry.service';
-import { CLR_MUTATION_POLICY } from '../mutation/mutation.interface';
 import { availableRoutes, routePatternFor } from '../routes';
 import { CLR_PAGE_CONTEXT_SCHEMA_VERSION } from '../schema';
 import {
@@ -78,8 +77,6 @@ export class ClrContextService implements OnDestroy {
   private configured = false;
   private snapshotTaken = false;
   private readonly locationStrategy = inject(LocationStrategy, { optional: true });
-  // Refs are handed out only under a policy, so readers who never write pay nothing.
-  private readonly mutationPolicy = inject(CLR_MUTATION_POLICY, { optional: true });
   private readonly refs = inject(ContextRefRegistryService);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly document = inject(DOCUMENT);
@@ -294,7 +291,7 @@ export class ClrContextService implements OnDestroy {
     }
     if (isPlatformBrowser(this.platformId)) {
       // Untrusted callers never get refs: they cannot write.
-      const refs = !untrusted && this.mutationPolicy ? this.refs.begin() : null;
+      const refs = untrusted ? null : this.refs.begin();
       const tree = collectContextTreeWithin(this.document, resolved, this.config.extractors ?? [], refs);
       refs?.commit(tree.components);
       snapshot.components = tree.components;

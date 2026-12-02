@@ -10,7 +10,6 @@ import { AnimationCallbackEvent } from '@angular/core';
 import { CdkDrag } from '@angular/cdk/drag-drop';
 import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { ElementRef } from '@angular/core';
-import { EnvironmentProviders } from '@angular/core';
 import { EventEmitter } from '@angular/core';
 import { FactoryProvider } from '@angular/core';
 import { FormGroup } from '@angular/forms';
@@ -131,9 +130,6 @@ export const CLR_MUTATION_OPERATIONS_SCHEMA: {
 
 // @public
 export const CLR_MUTATION_OPERATIONS_SCHEMA_VERSION = "1";
-
-// @public
-export const CLR_MUTATION_POLICY: InjectionToken<ClrMutationPolicy>;
 
 // @public
 export const CLR_PAGE_CONTEXT_SCHEMA: {
@@ -534,19 +530,10 @@ export interface ClrElementMutationResult {
 export function clrIsEmptyContextChange(change: ClrContextChange): boolean;
 
 // @public
-export type ClrMutationConsequence = 'reversible' | 'consequential' | 'forbidden';
-
-// @public
 export type ClrMutationOperation = ClrSetValueOperation | ClrClearOperation | ClrNavigateOperation;
 
 // @public
-export interface ClrMutationPolicy {
-    classify(target: ClrMutationTarget): ClrMutationConsequence;
-    confirm?(target: ClrMutationTarget): boolean | Promise<boolean>;
-}
-
-// @public
-export type ClrMutationRefusal = 'unclassified' | 'forbidden' | 'declined' | 'stale' | 'unavailable' | 'unsupported' | 'invalid';
+export type ClrMutationRefusal = 'stale' | 'unavailable' | 'unsupported' | 'invalid';
 
 // @public
 export interface ClrMutationReport {
@@ -563,19 +550,6 @@ export class ClrMutationService {
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrMutationService, never>;
     // (undocumented)
     static ɵprov: i0.ɵɵInjectableDeclaration<any>;
-}
-
-// @public
-export interface ClrMutationTarget {
-    element?: Element;
-    label?: string;
-    operation: ClrMutationOperation['operation'];
-    path?: string;
-    queryParams?: Record<string, string>;
-    ref?: string;
-    type?: string;
-    url?: string;
-    value?: unknown;
 }
 
 // @public
@@ -636,9 +610,6 @@ export interface ClrSetValueOperation {
     ref: string;
     value: unknown;
 }
-
-// @public
-export function provideClrMutationPolicy(policy: ClrMutationPolicy): EnvironmentProviders;
 
 // (No @packageDocumentation comment for this package)
 

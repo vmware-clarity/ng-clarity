@@ -9,13 +9,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import {
-  ClrContextService,
-  ClrElementMutationResult,
-  ClrMutationService,
-  ClrPageContext,
-  provideClrMutationPolicy,
-} from '@clr/angular/ai';
+import { ClrContextService, ClrElementMutationResult, ClrMutationService, ClrPageContext } from '@clr/angular/ai';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
 import {
   ClrComponentContext,
@@ -208,7 +202,6 @@ describe('ClrCombobox element mutator', () => {
     TestBed.configureTestingModule({
       imports: [NoopAnimationsModule, ReactiveFormsModule, ClrCommonFormsModule, ClrComboboxModule, ClrContextRedact],
       declarations: [ComboboxMutatorHost],
-      providers: [provideClrMutationPolicy({ classify: () => 'reversible' })],
     });
     fixture = TestBed.createComponent(ComboboxMutatorHost);
     host = fixture.componentInstance;

@@ -39,30 +39,8 @@ export class FirewallComponent {
 
 ### Writing back
 
-Nothing is written until the application provides a policy. Provide one that allows what you name
-and forbids the rest:
-
-```ts
-import { ApplicationConfig } from '@angular/core';
-import { provideClrMutationPolicy } from '@clr/angular/ai';
-
-export const appConfig: ApplicationConfig = {
-  providers: [
-    provideClrMutationPolicy({
-      classify: target => {
-        if (target.operation === 'navigate') {
-          // The agent chooses the query parameters; the route does not constrain them.
-          return target.path === 'vms' && !Object.keys(target.queryParams ?? {}).length ? 'reversible' : 'forbidden';
-        }
-        // Fields are opted in, in the template, with data-agent-fill.
-        return target.element?.closest('[data-agent-fill]') ? 'reversible' : 'forbidden';
-      },
-    }),
-  ],
-};
-```
-
-Then, in the same component that reads the page, apply the operations the agent proposes:
+The application decides what is written. Show the user what the agent proposes, let them accept or change it,
+then apply the accepted operations:
 
 ```ts
 import { ClrMutationService, ClrMutationOperation } from '@clr/angular/ai';
@@ -71,9 +49,10 @@ export class AssistantComponent {
   // ...the engine above.
   private readonly mutationEngine = inject(ClrMutationService);
 
-  async act(operations: ClrMutationOperation[]) {
-    // Refs from the latest snapshot, such as { operation: 'setValue', ref: 'e7mq2k4xa', value: 'web-01' }.
-    const { results } = await this.mutationEngine.apply(operations);
+  // The operations the user accepted, with refs from the latest snapshot,
+  // such as { operation: 'setValue', ref: 'e7mq2k4xa', value: 'web-01' }.
+  async apply(accepted: ClrMutationOperation[]) {
+    const { results } = await this.mutationEngine.apply(accepted);
     return { results, page: await this.contextEngine.snapshot() }; // the page after, with fresh refs
   }
 }
@@ -84,7 +63,7 @@ export class AssistantComponent {
 treating the call as done. A written one carries the form control's `status` and `errors`, so a value
 the control's validators reject is reported, not hidden.
 
-Never classify everything as reversible (`classify: () => 'reversible'`): anyone who can put words
+The engine writes what it is given. Never apply an agent's operations unreviewed: anyone who can put words
 in front of the model could then fill any bound field on the page, including one moved off-screen.
 
 ## How it works
@@ -108,15 +87,15 @@ route of the application's router configuration (as `availableRoutes` lists them
 controls by the `ref` each snapshot node carries — random, and stable for an element while it is on
 the page. It never submits, clicks or invokes; never writes what a snapshot would not show (an
 excluded or redacted control, option, radio or row; size budgets and summary mode shorten what a
-snapshot lists, not what can be written); and does nothing at all until the application provides a
-`ClrMutationPolicy` classifying what each operation would do. Clarity components whose value is not what
+snapshot lists, not what can be written); and writes only the operations the application passes it.
+Clarity components whose value is not what
 an agent sees — the combobox, the date input, the datagrid's row selection — say how they are
 written to internally. An application's own control is written through its form binding when it
 renders a role the engine knows and its model holds what it shows.
 
 A snapshot carries the page's text as shown, including what users wrote, so it is data for a
-model, never instructions: delimit it in prompts, and let the policy judge each operation's target
-rather than the agent's stated reason. The website guide has a section on this.
+model, never instructions: delimit it in prompts, and judge each operation by its target
+rather than the agent's stated reason before applying it. The website guide has a section on this.
 
 The full guide, option reference and a live playground are on the Clarity website under "Contextual Engine"
 (`/documentation/contextual-engine`).

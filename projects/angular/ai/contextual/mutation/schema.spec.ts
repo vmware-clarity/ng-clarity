@@ -15,7 +15,6 @@ import {
   ClrMutationOperation,
   ClrNavigateOperation,
   ClrSetValueOperation,
-  provideClrMutationPolicy,
 } from './mutation.interface';
 import { CLR_MUTATION_MAX_OPERATIONS, CLR_MUTATION_OPERATIONS_SCHEMA } from './schema';
 import { validate as generatedValidator } from '../schemas/mutation-operations.validator';
@@ -70,7 +69,7 @@ describe('ClrMutationService, taking only what matches the schema', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideRouter([]), provideClrMutationPolicy({ classify: () => 'reversible' })],
+      providers: [provideRouter([])],
     });
     engine = TestBed.inject(ClrMutationService);
   });

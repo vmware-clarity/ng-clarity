@@ -46,8 +46,6 @@ export interface WriteTarget {
   ngControl: NgControl | null;
   mutator: ClrElementMutator | null;
   options?: ResolvedSnapshotOptions;
-  /** The only modal dialogs that count as obstacles, when not all open ones do. */
-  knownModals?: ReadonlySet<Element>;
 }
 
 export type TargetResolution = { target: WriteTarget } | { refused: ClrMutationRefusal; detail: string };
@@ -89,14 +87,10 @@ export function nameOf(elements: Element[]): string {
 }
 
 /** The outermost bound element is written to; the innermost is what the user sees. */
-export function resolveWriteTarget(
-  ref: ContextRefTarget,
-  options?: ResolvedSnapshotOptions,
-  knownModals?: ReadonlySet<Element>
-): TargetResolution {
+export function resolveWriteTarget(ref: ContextRefTarget, options?: ResolvedSnapshotOptions): TargetResolution {
   const { elements, type } = ref;
   const control = elements[elements.length - 1];
-  const obstacle = writeObstacle(control, knownModals);
+  const obstacle = writeObstacle(control);
   if (obstacle) {
     return { refused: 'unavailable', detail: OBSTACLE_DETAILS[obstacle] };
   }
@@ -107,7 +101,7 @@ export function resolveWriteTarget(
     ngControl: NgControl | null,
     mutator: ClrElementMutator | null
   ): TargetResolution => ({
-    target: { element, control, label, type, kind, ngControl, mutator, options, knownModals },
+    target: { element, control, label, type, kind, ngControl, mutator, options },
   });
 
   const element = boundElementOf(elements);
@@ -406,7 +400,7 @@ function coerceRadio(target: WriteTarget, proposed: unknown): Coerced {
   const radios = radiosOf(target.element).filter(radio => choiceShown(radio, target));
   const withheld = withheldBy(target.element, target.options);
   const radioLabel = (radio: HTMLInputElement) => radioLabelWithin(radio, withheld);
-  const usable = radios.filter(radio => !writeObstacle(radio, target.knownModals));
+  const usable = radios.filter(radio => !writeObstacle(radio));
   const chosen = radios.find(
     radio => typeof proposed === 'string' && normalizeContextText(radioLabel(radio)) === normalizeContextText(proposed)
   );
@@ -429,7 +423,7 @@ function coerceChoice(target: WriteTarget, proposed: unknown): Coerced {
   }
   const withheld = withheldBy(target.control, target.options);
   const shown = radios.filter(radio => choiceShown(radio, target));
-  const usable = shown.filter(radio => !writeObstacle(radio, target.knownModals));
+  const usable = shown.filter(radio => !writeObstacle(radio));
   const labelOfRadio = (radio: Element) => accessibleName(radio, 'radio', MAX_LABEL_LENGTH, withheld);
   const chosen = shown.find(
     radio =>

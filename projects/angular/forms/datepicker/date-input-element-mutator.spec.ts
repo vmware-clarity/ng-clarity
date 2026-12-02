@@ -10,13 +10,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import {
-  ClrContextService,
-  ClrElementMutationResult,
-  ClrMutationService,
-  ClrPageContext,
-  provideClrMutationPolicy,
-} from '@clr/angular/ai';
+import { ClrContextService, ClrElementMutationResult, ClrMutationService, ClrPageContext } from '@clr/angular/ai';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
 import { ClrComponentContext, ClrElementMutation, ClrElementMutator, elementMutatorOf } from '@clr/angular/utils';
 
@@ -157,7 +151,6 @@ describe('ClrDateInput element mutator', () => {
     TestBed.configureTestingModule({
       imports: [NoopAnimationsModule, ReactiveFormsModule, ClrCommonFormsModule, ClrDatepickerModule],
       declarations: [DateHost, NativeDateHost],
-      providers: [provideClrMutationPolicy({ classify: () => 'reversible' })],
     });
   }
 

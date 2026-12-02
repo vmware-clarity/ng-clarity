@@ -268,46 +268,6 @@ window.addEventListener('message', event => {
 parent.postMessage({ protocol: 'ui-context/v1', kind: 'context-request', requestId }, hostOrigin);
 `;
 
-const MUTATION_POLICY_EXAMPLE = `
-import { ClrMutationConsequence, ClrMutationTarget, provideClrMutationPolicy } from '@clr/angular/ai';
-
-// The routes an agent may go to, and what going there means. Every other route is forbidden.
-const AGENT_ROUTES = new Map<string, ClrMutationConsequence>([
-  ['vms', 'reversible'],
-  ['vms/:id', 'reversible'],
-  ['billing', 'consequential'],
-]);
-// The query parameters an agent may add. The agent chooses them; the route does not constrain them.
-const AGENT_QUERY_PARAMS = new Set(['tab', 'filter']);
-
-function classify(target: ClrMutationTarget): ClrMutationConsequence {
-  if (target.operation === 'navigate') {
-    const query = Object.keys(target.queryParams ?? {});
-    if (query.some(key => !AGENT_QUERY_PARAMS.has(key))) {
-      return 'forbidden';
-    }
-    return AGENT_ROUTES.get(target.path ?? '') ?? 'forbidden';
-  }
-  // Fields are opted in, in the template, with data-agent-fill or data-agent-confirm.
-  // Judge the element rather than its label: a label is translated, and can repeat.
-  if (target.element?.closest('[data-agent-confirm]')) {
-    return 'consequential';
-  }
-  return target.element?.closest('[data-agent-fill]') ? 'reversible' : 'forbidden';
-}
-
-bootstrapApplication(AppComponent, {
-  providers: [
-    provideClrMutationPolicy({
-      classify,
-      // Asked before anything consequential is applied; resolving false refuses it.
-      confirm: target =>
-        window.confirm(target.url ? \`Go to \${target.url}?\` : \`Set \${target.label} to \${JSON.stringify(target.value)}?\`),
-    }),
-  ],
-});
-`;
-
 const REFS_EXAMPLE = `
 {
   "type": "combobox",
@@ -417,7 +377,6 @@ export class ContextualEngineDemo extends ClarityDocComponent {
   extractorExample = EXTRACTOR_EXAMPLE;
   frameHostExample = FRAME_HOST_EXAMPLE;
   frameClientExample = FRAME_CLIENT_EXAMPLE;
-  mutationPolicyExample = MUTATION_POLICY_EXAMPLE;
   refsExample = REFS_EXAMPLE;
   applyExample = APPLY_EXAMPLE;
   resultExample = RESULT_EXAMPLE;

@@ -9,15 +9,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { DefaultUrlSerializer, provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import type { Mock } from 'vitest';
 
 import { ClrMutationService } from './mutation-engine.service';
-import {
-  ClrMutationConsequence,
-  ClrMutationTarget,
-  ClrNavigationMutationResult,
-  provideClrMutationPolicy,
-} from './mutation.interface';
+import { ClrNavigationMutationResult } from './mutation.interface';
 import { fillRoutePath, urlTreeFor } from './navigate';
 
 describe('fillRoutePath', () => {
@@ -67,16 +61,13 @@ describe('ClrMutationService navigate', () => {
   let harness: RouterTestingHarness;
   let engine: ClrMutationService;
   let router: Router;
-  let classify: Mock<(target: ClrMutationTarget) => ClrMutationConsequence>;
   let releaseSlowGuard: (allowed: boolean) => void;
   let slowGuard: Promise<boolean>;
 
   beforeEach(async () => {
-    classify = vi.fn().mockReturnValue('reversible');
     slowGuard = new Promise(resolve => (releaseSlowGuard = resolve));
     TestBed.configureTestingModule({
       providers: [
-        provideClrMutationPolicy({ classify: target => classify(target) }),
         provideRouter([
           { path: '', component: Routed },
           { path: 'hosts', component: Routed },
@@ -121,9 +112,6 @@ describe('ClrMutationService navigate', () => {
       })
     );
     expect(router.url).toBe('/clusters/42?tab=hosts');
-    expect(classify).toHaveBeenCalledWith(
-      expect.objectContaining({ operation: 'navigate', path: 'clusters/:id', url: '/clusters/42?tab=hosts' })
-    );
   });
 
   it('refuses a path the snapshot did not list, and a route missing a parameter', async () => {
@@ -187,11 +175,5 @@ describe('ClrMutationService navigate', () => {
 
   it('reports a navigation to the URL it is on as not applied, as the router does', async () => {
     expect(await navigate('/')).toEqual(expect.objectContaining({ applied: false, url: '/' }));
-  });
-
-  it('is subject to the policy like any other operation', async () => {
-    classify.mockReturnValue('forbidden');
-    expect((await navigate('hosts')).refused).toBe('forbidden');
-    expect(router.url).toBe('/');
   });
 });
