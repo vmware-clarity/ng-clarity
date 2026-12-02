@@ -154,6 +154,11 @@
 
         color: combobox-variables.$clr-combobox-pill-font-color;
         padding: 0;
+
+        // The text sits inside the pill, so its focus ring hugs it instead of crossing the pill border.
+        &:focus-visible {
+          @include mixins.include-outline-style-form-fields(0);
+        }
       }
 
       cds-icon[shape='window-close'],

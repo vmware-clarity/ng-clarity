@@ -65,6 +65,12 @@
         }
       }
 
+      // Without anything focusable in its rows, the browser makes the scrolling content a tab stop of its own. It fills
+      // the grid, so the focus ring stays inside it.
+      .datagrid-content-virtual:focus-visible {
+        @include mixins.focus-outline-inset();
+      }
+
       .datagrid-content-virtual .datagrid-rows {
         min-height: 100%;
 
@@ -772,6 +778,11 @@
           cursor: col-resize;
           height: 100%;
           z-index: map.get(variables.$clr-layers, datagrid-header);
+
+          // The handle straddles two header cells and fills their height, so the focus ring stays inside it.
+          &:focus-visible {
+            @include mixins.focus-outline-inset();
+          }
         }
 
         .datagrid-column-resize-tracker {
@@ -988,6 +999,12 @@
         }
       }
     }
+  }
+
+  // The footer is the last strip of the scrolling wrapper, and the compact one leaves only 2px around its controls,
+  // so their focus rings hug them instead of being clipped. :where() keeps menu items and groups on their own rules.
+  :where(.datagrid-footer) :focus-visible {
+    @include mixins.include-outline-style-form-fields(0);
   }
 
   .datagrid-footer {
