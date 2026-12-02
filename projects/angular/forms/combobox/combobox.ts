@@ -694,9 +694,9 @@ export class ClrCombobox<T>
     if (!this.multiSelect && hidden.length) {
       return { refused: 'The current choice is kept from agents, and cannot be changed by one.' };
     }
-    // The selection the agent was never shown stays in the value and out of the display.
+    // The selection the agent was never shown stays in the value.
     if (proposed === null || proposed === undefined || proposed === '') {
-      return { value: this.multiSelect ? hidden : null, display: this.multiSelect ? [] : null };
+      return { value: this.multiSelect ? hidden : null };
     }
     const proposals = Array.isArray(proposed) ? proposed : [proposed];
     if (!this.multiSelect && proposals.length > 1) {
@@ -706,11 +706,9 @@ export class ClrCombobox<T>
       option => this.optionShown(option, excluded) === 'shown'
     );
     const values: T[] = [...hidden];
-    const labels: string[] = [];
-    const choose = (value: T, label: string) => {
+    const choose = (value: T) => {
       if (!values.some(chosen => this.sameValue(chosen, value))) {
         values.push(value);
-        labels.push(label);
       }
     };
     for (const proposal of proposals) {
@@ -722,10 +720,9 @@ export class ClrCombobox<T>
       }
       const option = matches[0];
       if (option) {
-        choose(option.value, this.optionLabel(option, excluded));
+        choose(option.value);
       } else if (this.editable && typeof proposal === 'string' && proposal.trim()) {
-        const text = proposal.trim();
-        choose(this.optionSelectionService.editableResolver(text), text);
+        choose(this.optionSelectionService.editableResolver(proposal.trim()));
       } else if (!items.length) {
         return { refused: 'No options are loaded: the combobox loads them as the user types.' };
       } else {
@@ -733,7 +730,7 @@ export class ClrCombobox<T>
         return { refused: `No such option. The options are: ${named.join(', ')}.` };
       }
     }
-    return this.multiSelect ? { value: values, display: labels } : { value: values[0], display: labels[0] };
+    return { value: this.multiSelect ? values : values[0] };
   }
 
   private excludedBy(options?: ClrContextSnapshotOptions): string {

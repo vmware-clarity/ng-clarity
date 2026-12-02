@@ -13,10 +13,8 @@ import {
   CLR_MUTATION_POLICY,
   ClrClearOperation,
   ClrElementMutationResult,
-  ClrMutationChanges,
   ClrMutationConsequence,
   ClrMutationOperation,
-  ClrMutationPlanEntry,
   ClrMutationRefusal,
   ClrMutationReport,
   ClrMutationResult,
@@ -25,12 +23,11 @@ import {
   ClrNavigationMutationResult,
   ClrSetValueOperation,
 } from './mutation.interface';
-import { fillRoutePath, navigateAndReport, urlTreeFor } from './navigate';
+import { fillRoutePath, urlTreeFor } from './navigate';
 import { CLR_MUTATION_MAX_OPERATIONS } from './schema';
 import {
   coerceValue,
   markViewForCheck,
-  modelValueOf,
   nameOf,
   resolveWriteTarget,
   WriteOutcome,
@@ -39,7 +36,6 @@ import {
 } from './write';
 import { attempt } from '../attempt';
 import { SchemaValidator } from '../conform';
-import { ClrContextChange, clrDiffContext } from '../diff';
 import { isOutsideSnapshot, openModalDialogs } from '../dom/walk';
 import { ClrContextSnapshotOptions } from '../interfaces/context.interface';
 import { ClrContextService } from '../providers/contextual-engine.service';
@@ -47,7 +43,6 @@ import { availableRoutes } from '../routes';
 import { validate } from '../schemas/mutation-operations.validator';
 import { ResolvedSnapshotOptions } from '../snapshot-options';
 
-const CONFIRM_TIMEOUT_MS = 120_000;
 const STALE_REF =
   'The ref names nothing on the page now: the node is gone or changed since the snapshot. Take a new snapshot and use its refs.';
 
@@ -66,28 +61,7 @@ export class ClrMutationService {
   // Batches run one at a time so agent turns do not interleave.
   private queue: Promise<unknown> = Promise.resolve();
 
-  /** What applying the operations would do, without doing it. Pass the same `snapshotOptions` as `apply()`. */
-  plan(operations: ClrMutationOperation[], snapshotOptions?: ClrContextSnapshotOptions): ClrMutationPlanEntry[] {
-    const options = this.scopeOptions(snapshotOptions);
-    return listOf(operations).map((operation, index) => {
-      if (index >= CLR_MUTATION_MAX_OPERATIONS) {
-        return { operation, ...TOO_MANY };
-      }
-      const prepared = this.prepareSafely(operation, options);
-      if ('refused' in prepared) {
-        return { operation, refused: prepared.refused, detail: prepared.detail };
-      }
-      const entry: ClrMutationPlanEntry = { operation, target: prepared.target, consequence: prepared.consequence };
-      const blocked = this.verdict(prepared.consequence);
-      if (blocked) {
-        entry.refused = blocked.refused;
-        entry.detail = blocked.detail;
-      }
-      return entry;
-    });
-  }
-
-  /** Applies the operations in order and reports each result, a fresh snapshot and the changes. */
+  /** Applies the operations in order and reports what each did. Take a snapshot afterwards to see the page. */
   apply(operations: ClrMutationOperation[], snapshotOptions?: ClrContextSnapshotOptions): Promise<ClrMutationReport> {
     const run = this.queue.then(() => this.run(operations, snapshotOptions));
     this.queue = run.catch((): void => undefined);
@@ -98,7 +72,6 @@ export class ClrMutationService {
     operations: ClrMutationOperation[],
     snapshotOptions?: ClrContextSnapshotOptions
   ): Promise<ClrMutationReport> {
-    const before = await this.context.snapshot(snapshotOptions);
     const options = this.scopeOptions(snapshotOptions);
     const results: ClrMutationResult[] = [];
     for (const [index, operation] of listOf(operations).entries()) {
@@ -113,39 +86,7 @@ export class ClrMutationService {
       }
     }
     await this.catchUp();
-    const snapshot = await this.context.snapshot(snapshotOptions);
-    const report: ClrMutationReport = {
-      results,
-      snapshot,
-      changes: withoutSnapshots(clrDiffContext(before, snapshot)),
-    };
-    // The application's announcement failing must not lose the report.
-    attempt(() => this.policy?.announce?.(report), undefined);
-    return report;
-  }
-
-  /** Asks `confirm` for at most `confirmTimeoutMs`; the timer runs outside the zone so the app can stabilise. */
-  private async confirm(target: ClrMutationTarget): Promise<boolean | 'timeout'> {
-    const limit = this.policy?.confirmTimeoutMs;
-    const timeoutMs = typeof limit === 'number' && Number.isFinite(limit) && limit >= 0 ? limit : CONFIRM_TIMEOUT_MS;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const answer = Promise.resolve()
-      .then(() => this.policy?.confirm?.(target))
-      .then(
-        confirmed => confirmed === true,
-        () => false
-      );
-    const expiry =
-      timeoutMs > 0
-        ? new Promise<'timeout'>(resolve => {
-            this.zone.runOutsideAngular(() => (timer = setTimeout(() => resolve('timeout'), timeoutMs)));
-          })
-        : null;
-    try {
-      return await (expiry ? Promise.race([answer, expiry]) : answer);
-    } finally {
-      clearTimeout(timer);
-    }
+    return { results };
   }
 
   private async applyOne(
@@ -169,10 +110,10 @@ export class ClrMutationService {
     if (prepared.kind === 'navigate') {
       return this.navigate(prepared);
     }
-    const { write, coerced } = prepared;
+    const { write, value } = prepared;
     let outcome: WriteOutcome;
     try {
-      outcome = this.zone.run(() => writeValue(write, coerced));
+      outcome = this.zone.run(() => writeValue(write, value));
     } catch (error) {
       outcome = {
         applied: false,
@@ -184,7 +125,7 @@ export class ClrMutationService {
     return { operation: prepared.operation.operation, ref: prepared.operation.ref, ...outcome };
   }
 
-  /** Re-prepares after confirmation: the operation is written only if it is still exactly what was agreed to. */
+  /** Prepares again after confirmation: the operation runs only if it still writes to the same element or URL. */
   private async confirmAndRecheck(
     operation: ClrMutationOperation,
     prepared: Prepared,
@@ -194,19 +135,20 @@ export class ClrMutationService {
     const knownModals = new Set(
       prepared.kind === 'write' ? openModalDialogs(prepared.write.control.ownerDocument) : []
     );
-    const confirmed = await this.confirm(prepared.target);
+    const confirmed = await Promise.resolve()
+      .then(() => this.policy?.confirm?.(prepared.target))
+      .catch(() => false);
     if (confirmed !== true) {
-      return {
-        refused: 'declined',
-        detail:
-          confirmed === 'timeout'
-            ? 'The confirmation was not answered in time.'
-            : 'The application declined the operation.',
-      };
+      return { refused: 'declined', detail: 'The application declined the operation.' };
     }
     await this.catchUp();
     const again = this.prepare(operation, options, knownModals);
-    if ('refused' in again || sameOperation(prepared, again)) {
+    if (
+      'refused' in again ||
+      (again.consequence === prepared.consequence &&
+        again.target.element === prepared.target.element &&
+        again.target.url === prepared.target.url)
+    ) {
       return again;
     }
     return {
@@ -219,14 +161,6 @@ export class ClrMutationService {
   private async catchUp(): Promise<void> {
     this.zone.run(() => this.application.tick());
     await settle(this.zone);
-  }
-
-  private prepareSafely(operation: ClrMutationOperation, options: ResolvedSnapshotOptions): Prepared | Refused {
-    try {
-      return this.prepare(operation, options);
-    } catch (error) {
-      return { refused: 'unsupported', detail: unforeseen(error) };
-    }
   }
 
   private scopeOptions(snapshotOptions?: ClrContextSnapshotOptions): ResolvedSnapshotOptions {
@@ -269,7 +203,7 @@ export class ClrMutationService {
     if (!ref || nameOf(ref.elements) !== ref.name) {
       return { refused: 'stale', detail: STALE_REF };
     }
-    const resolution = resolveWriteTarget(ref, this.application, options, knownModals);
+    const resolution = resolveWriteTarget(ref, options, knownModals);
     if ('refused' in resolution) {
       return resolution;
     }
@@ -280,7 +214,7 @@ export class ClrMutationService {
       (write.control !== write.element && isOutsideSnapshot(write.control, options)) ||
       options.excludeRoles.includes(write.type)
     ) {
-      return { refused: 'hidden', detail: 'The control is outside what snapshots with these options describe.' };
+      return { refused: 'unavailable', detail: 'The control is outside what snapshots with these options describe.' };
     }
     const coerced = coerceValue(write, operation.operation === 'clear' ? null : operation.value);
     if (coerced.refused !== undefined) {
@@ -292,30 +226,19 @@ export class ClrMutationService {
       label: write.label,
       type: write.type,
       element: write.element,
-      value: coerced.display,
+      value: operation.operation === 'clear' ? null : operation.value,
     };
-    const modelValue = modelValueOf(write, coerced.value);
-    if (modelValue !== undefined) {
-      target.modelValue = modelValue;
-    }
-    return {
-      kind: 'write',
-      operation,
-      target,
-      consequence: this.classify(target),
-      write,
-      coerced: { value: coerced.value, display: coerced.display, bound: coerced.bound },
-    };
+    return { kind: 'write', operation, target, consequence: this.classify(target), write, value: coerced.value };
   }
 
   private prepareNavigation(operation: ClrNavigateOperation): PreparedNavigation | Refused {
     if (!this.router?.config.length) {
-      return { refused: 'noRoute', detail: 'The application has no routes.' };
+      return { refused: 'invalid', detail: 'The application has no routes.' };
     }
     const routes = availableRoutes(this.router.config);
     if (typeof operation.path !== 'string' || !routes.some(route => route.path === operation.path)) {
       return {
-        refused: 'noRoute',
+        refused: 'invalid',
         detail: 'The path is not a route of this application. Use a path as availableRoutes lists it.',
       };
     }
@@ -341,19 +264,13 @@ export class ClrMutationService {
 
   private async navigate(prepared: PreparedNavigation): Promise<ClrNavigationMutationResult> {
     const { operation, router, segments, target } = prepared;
-    const report = await this.zone.run(() =>
-      navigateAndReport(router, urlTreeFor(segments, target.queryParams), this.zone)
-    );
-    const result: ClrNavigationMutationResult = {
-      operation: 'navigate',
-      path: operation.path,
-      applied: report.outcome === 'navigated' || report.outcome === 'redirected' || report.outcome === 'unchanged',
-      outcome: report.outcome,
-      url: report.url,
-    };
-    if (report.detail) {
-      result.detail = report.detail;
+    const result: ClrNavigationMutationResult = { operation: 'navigate', path: operation.path, applied: false };
+    try {
+      result.applied = await this.zone.run(() => router.navigateByUrl(urlTreeFor(segments, target.queryParams)));
+    } catch (error) {
+      result.detail = error instanceof Error ? error.message : 'The navigation failed.';
     }
+    result.url = router.url;
     return result;
   }
 
@@ -368,7 +285,7 @@ export class ClrMutationService {
     }
     if (consequence === 'consequential' && !this.policy?.confirm) {
       return {
-        refused: 'unconfirmed',
+        refused: 'forbidden',
         detail: 'The application calls this consequential and has no way to confirm it.',
       };
     }
@@ -384,7 +301,8 @@ interface PreparedWrite {
   target: ClrMutationTarget;
   consequence: ClrMutationConsequence;
   write: WriteTarget;
-  coerced: { value: unknown; display: unknown; bound?: unknown[] };
+  /** What the form control is given. */
+  value: unknown;
 }
 
 interface PreparedNavigation {
@@ -403,50 +321,6 @@ interface Refused {
 
 function unforeseen(error: unknown): string {
   return `The operation could not be carried out: ${error instanceof Error ? error.message : 'an unexpected error'}.`;
-}
-
-function withoutSnapshots(change: ClrContextChange): ClrMutationChanges {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { previous, current, ...changes } = change;
-  return changes;
-}
-
-/** Same element, label and value; a relabelled node is refused as stale when prepared again. */
-function sameOperation(confirmed: Prepared, now: Prepared): boolean {
-  return (
-    confirmed.consequence === now.consequence &&
-    confirmed.target.element === now.target.element &&
-    confirmed.target.label === now.target.label &&
-    confirmed.target.type === now.target.type &&
-    confirmed.target.url === now.target.url &&
-    JSON.stringify(confirmed.target.value ?? null) === JSON.stringify(now.target.value ?? null) &&
-    sameValue(coercedValue(confirmed), coercedValue(now)) &&
-    sameBindings(confirmed, now)
-  );
-}
-
-/** The same option elements can be bound to other values by the time the user confirms. */
-function sameBindings(confirmed: Prepared, now: Prepared): boolean {
-  const before = confirmed.kind === 'write' ? (confirmed.coerced.bound ?? []) : [];
-  const after = now.kind === 'write' ? (now.coerced.bound ?? []) : [];
-  return before.length === after.length && before.every((value, index) => Object.is(value, after[index]));
-}
-
-function coercedValue(prepared: Prepared): unknown {
-  return prepared.kind === 'write' ? prepared.coerced.value : undefined;
-}
-
-/** Two options with the same label are different choices. */
-function sameValue(a: unknown, b: unknown): boolean {
-  if (Array.isArray(a) && Array.isArray(b)) {
-    return a.length === b.length && a.every((entry, index) => sameValue(entry, b[index]));
-  }
-  if (Object.is(a, b)) {
-    return true;
-  }
-  const plainData = (value: unknown) =>
-    value === null || typeof value !== 'object' || Object.getPrototypeOf(value) === Object.prototype;
-  return plainData(a) && plainData(b) && JSON.stringify(a) === JSON.stringify(b);
 }
 
 function refusal(operation: ClrMutationOperation, refused: ClrMutationRefusal, detail: string): ClrMutationResult {

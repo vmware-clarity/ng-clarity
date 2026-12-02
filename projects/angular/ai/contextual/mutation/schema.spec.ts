@@ -87,8 +87,8 @@ describe('ClrMutationService, taking only what matches the schema', () => {
     );
   });
 
-  it('refuses a value of the wrong type, naming its field', () => {
-    const [entry] = engine.plan([{ operation: 'navigate', path: 7 } as never]);
+  it('refuses a value of the wrong type, naming its field', async () => {
+    const [entry] = (await engine.apply([{ operation: 'navigate', path: 7 } as never])).results;
 
     expect(entry.refused).toBe('unsupported');
     expect(entry.detail).toContain('path must be string');
@@ -101,15 +101,12 @@ describe('ClrMutationService, taking only what matches the schema', () => {
     }));
 
     const results = (await engine.apply(operations)).results;
-    const planned = engine.plan(operations);
 
-    for (const outcomes of [results, planned]) {
-      expect(outcomes.length).toBe(operations.length);
-      expect(outcomes[CLR_MUTATION_MAX_OPERATIONS - 1].refused).toBe('stale');
-      expect(outcomes.slice(CLR_MUTATION_MAX_OPERATIONS).map(outcome => outcome.detail)).toEqual([
-        `One call takes at most ${CLR_MUTATION_MAX_OPERATIONS} operations.`,
-        `One call takes at most ${CLR_MUTATION_MAX_OPERATIONS} operations.`,
-      ]);
-    }
+    expect(results.length).toBe(operations.length);
+    expect(results[CLR_MUTATION_MAX_OPERATIONS - 1].refused).toBe('stale');
+    expect(results.slice(CLR_MUTATION_MAX_OPERATIONS).map(result => result.detail)).toEqual([
+      `One call takes at most ${CLR_MUTATION_MAX_OPERATIONS} operations.`,
+      `One call takes at most ${CLR_MUTATION_MAX_OPERATIONS} operations.`,
+    ]);
   });
 });

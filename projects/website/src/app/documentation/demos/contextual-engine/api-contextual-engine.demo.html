@@ -249,16 +249,9 @@
       <td class="left"><b cds-text="medium">apply(operations, snapshotOptions?)</b></td>
       <td class="left clr-hidden-xs-down"><code cds-text="code">Promise&lt;ClrMutationReport&gt;</code></td>
       <td class="left">
-        Runs the operations in order and returns a report: what each one did or why it was refused, a new snapshot, and
-        what changed. Show the refusals in the chat panel from this report. A refused operation does not stop the rest.
-      </td>
-    </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">plan(operations, snapshotOptions?)</b></td>
-      <td class="left clr-hidden-xs-down"><code cds-text="code">ClrMutationPlanEntry[]</code></td>
-      <td class="left">
-        Says what <code cds-text="code">apply()</code> would do, without doing it. Pass the same
-        <code cds-text="code">snapshotOptions</code> as to <code cds-text="code">apply()</code>.
+        Runs the operations in order and returns <code cds-text="code">&#123; results &#125;</code>: what each one did
+        or why it was refused. Show the refusals in the chat panel. A refused operation does not stop the rest. Take a
+        snapshot afterwards to see the page as it is now.
       </td>
     </tr>
   </tbody>
@@ -278,10 +271,9 @@
   >. It holds no references, so it fits a tool definition as
   <code cds-text="code"
     >&#123; type: 'object', properties: &#123; operations: CLR_MUTATION_OPERATIONS_SCHEMA &#125; &#125;</code
-  >, and a backend validates what a model proposes with it. <code cds-text="code">apply()</code> and
-  <code cds-text="code">plan()</code> refuse an operation that does not match it as
-  <code cds-text="code">unsupported</code>, naming the field, and every operation past the first
-  <code cds-text="code">CLR_MUTATION_MAX_OPERATIONS</code> (50).
+  >, and a backend validates what a model proposes with it. <code cds-text="code">apply()</code> refuses an operation
+  that does not match it as <code cds-text="code">unsupported</code>, naming the field, and every operation past the
+  first <code cds-text="code">CLR_MUTATION_MAX_OPERATIONS</code> (50).
 </p>
 <table class="table">
   <thead>
@@ -348,12 +340,11 @@
       <td class="left">The form control's validity and validation errors after the write.</td>
     </tr>
     <tr>
-      <td class="left"><b cds-text="medium">outcome, url</b></td>
+      <td class="left"><b cds-text="medium">url</b></td>
       <td class="left clr-hidden-xs-down">String</td>
       <td class="left">
-        For a navigation: <code cds-text="code">navigated</code>, <code cds-text="code">redirected</code>,
-        <code cds-text="code">unchanged</code>, <code cds-text="code">rejected</code>,
-        <code cds-text="code">superseded</code> or <code cds-text="code">failed</code>, and the URL the page is now at.
+        For a navigation, the URL the page is now at. <code cds-text="code">applied</code> is what the router's
+        <code cds-text="code">navigateByUrl</code> resolved to.
       </td>
     </tr>
     <tr>
@@ -361,11 +352,13 @@
       <td class="left clr-hidden-xs-down">String</td>
       <td class="left">
         Why the operation was refused (a <code cds-text="code">ClrMutationRefusal</code>), and a sentence saying what to
-        do about it. The most common are <code cds-text="code">unclassified</code> (no policy),
-        <code cds-text="code">forbidden</code> (the policy said no), <code cds-text="code">declined</code> (the user
-        said no), <code cds-text="code">redacted</code> (a password or secret field),
-        <code cds-text="code">unbound</code> (the field has no Angular form binding) and
-        <code cds-text="code">stale</code> (the node is gone or changed since the snapshot).
+        do about it: <code cds-text="code">unclassified</code> (no policy), <code cds-text="code">forbidden</code> (the
+        policy said no, or calls it consequential and cannot confirm), <code cds-text="code">declined</code> (the user
+        said no), <code cds-text="code">stale</code> (the node is gone or changed since the snapshot),
+        <code cds-text="code">unavailable</code> (the field is hidden, disabled, read-only, redacted or outside the
+        snapshot's scope), <code cds-text="code">unsupported</code> (an operation or a field the engine does not handle,
+        such as one without an Angular form binding) and <code cds-text="code">invalid</code> (a value or a route that
+        does not fit).
       </td>
     </tr>
   </tbody>
@@ -376,7 +369,7 @@
   Provided with <code cds-text="code">provideClrMutationPolicy(policy)</code> in the application's providers, not in a
   lazy route. It decides which writes are allowed and which need the user to confirm. Each method gets a
   <code cds-text="code">ClrMutationTarget</code>: the operation, the field's label, type and element, or the route, and
-  the value about to be written.
+  the value the agent gave.
 </p>
 <table class="table">
   <thead>
@@ -404,22 +397,6 @@
       <td class="left clr-hidden-xs-down"><code cds-text="code">boolean | Promise&lt;boolean&gt;</code></td>
       <td class="left">
         Optional. Asks the user before a consequential write. Without it, consequential writes are refused.
-      </td>
-    </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">confirmTimeoutMs</b></td>
-      <td class="left clr-hidden-xs-down">Number</td>
-      <td class="left">
-        Optional. How long <code cds-text="code">confirm</code> may wait before the write is refused. Two minutes by
-        default; <code cds-text="code">0</code> waits forever.
-      </td>
-    </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">announce(report)</b></td>
-      <td class="left clr-hidden-xs-down"><code cds-text="code">void</code></td>
-      <td class="left">
-        Optional. Called after every <code cds-text="code">apply()</code>, for an app-wide toast or log. A chat panel
-        can read the report that <code cds-text="code">apply()</code> returns instead.
       </td>
     </tr>
   </tbody>

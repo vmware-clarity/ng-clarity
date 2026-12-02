@@ -742,17 +742,13 @@ describe('ClrDatagrid element mutator', () => {
       expect(elementMutatorOf(element)).toBeUndefined();
     });
 
-    it('lets a plan see the refusal a selection would meet, without selecting anything', async () => {
+    it('refuses a row not on the page without selecting anything', async () => {
       const host = await create(MultiHost);
       const ref = String(grid().ref);
 
-      const [refused] = engine.plan([{ operation: 'setValue', ref, value: ['esx-09'] }]);
+      const [refused] = (await engine.apply([{ operation: 'setValue', ref, value: ['esx-09'] }])).results;
       expect(refused.refused).toBe('invalid');
       expect(refused.detail).toContain('No such row on this page');
-
-      const [planned] = engine.plan([{ operation: 'setValue', ref, value: ['esx-02'] }]);
-      expect(planned.refused).toBeUndefined();
-      expect(planned.target?.value).toEqual(['esx-02 | Running']);
       expect(names(host.selected)).toEqual([]);
     });
   });

@@ -117,7 +117,6 @@ describe('ClrMutationService navigate', () => {
         operation: 'navigate',
         path: 'clusters/:id',
         applied: true,
-        outcome: 'navigated',
         url: '/clusters/42?tab=hosts',
       })
     );
@@ -128,8 +127,8 @@ describe('ClrMutationService navigate', () => {
   });
 
   it('refuses a path the snapshot did not list, and a route missing a parameter', async () => {
-    expect(await navigate('/clusters/42')).toEqual(expect.objectContaining({ applied: false, refused: 'noRoute' }));
-    expect(await navigate('nowhere')).toEqual(expect.objectContaining({ applied: false, refused: 'noRoute' }));
+    expect(await navigate('/clusters/42')).toEqual(expect.objectContaining({ applied: false, refused: 'invalid' }));
+    expect(await navigate('nowhere')).toEqual(expect.objectContaining({ applied: false, refused: 'invalid' }));
     const missing = await navigate('clusters/:id');
     expect(missing.refused).toBe('invalid');
     expect(missing.detail).toContain('"id"');
@@ -139,7 +138,7 @@ describe('ClrMutationService navigate', () => {
   it('fills a parameter as one literal segment, whatever it contains', async () => {
     const result = await navigate('clusters/:id', { id: 'a/b ?c' });
 
-    expect(result.outcome).toBe('navigated');
+    expect(result.applied).toBe(true);
     expect(result.url).toBe('/clusters/a%2Fb%20%3Fc');
     expect(router.routerState.snapshot.root.firstChild?.params).toEqual({ id: 'a/b ?c' });
   });
@@ -154,21 +153,20 @@ describe('ClrMutationService navigate', () => {
   it('navigates to a route whose module has not loaded yet', async () => {
     const result = await navigate('billing');
 
-    expect(result).toEqual(expect.objectContaining({ applied: true, outcome: 'navigated', url: '/billing' }));
+    expect(result).toEqual(expect.objectContaining({ applied: true, url: '/billing' }));
   });
 
   it('reports where a guard redirect actually went', async () => {
     const result = await navigate('legacy');
 
-    expect(result.outcome).toBe('redirected');
-    expect(result.url).toBe('/hosts');
     expect(result.applied).toBe(true);
+    expect(result.url).toBe('/hosts');
   });
 
   it('reports a guard that refused', async () => {
     const result = await navigate('admin');
 
-    expect(result).toEqual(expect.objectContaining({ applied: false, outcome: 'rejected', url: '/' }));
+    expect(result).toEqual(expect.objectContaining({ applied: false, url: '/' }));
   });
 
   it('reports a navigation another one overtook', async () => {
@@ -177,20 +175,18 @@ describe('ClrMutationService navigate', () => {
     await router.navigateByUrl('/hosts');
     releaseSlowGuard(true);
 
-    expect(await pending).toEqual(expect.objectContaining({ applied: false, outcome: 'superseded' }));
+    expect(await pending).toEqual(expect.objectContaining({ applied: false }));
     expect(router.url).toBe('/hosts');
   });
 
   it('reports a navigation that failed, with the router’s reason', async () => {
     const result = await navigate('broken');
 
-    expect(result).toEqual(
-      expect.objectContaining({ applied: false, outcome: 'failed', detail: 'resolver broke', url: '/' })
-    );
+    expect(result).toEqual(expect.objectContaining({ applied: false, detail: 'resolver broke', url: '/' }));
   });
 
-  it('reports staying put', async () => {
-    expect((await navigate('/')).outcome).toBe('unchanged');
+  it('reports a navigation to the URL it is on as not applied, as the router does', async () => {
+    expect(await navigate('/')).toEqual(expect.objectContaining({ applied: false, url: '/' }));
   });
 
   it('is subject to the policy like any other operation', async () => {

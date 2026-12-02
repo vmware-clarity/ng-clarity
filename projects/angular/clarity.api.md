@@ -4602,12 +4602,10 @@ export type ClrElementContextCallback = (options?: Required<ClrContextSnapshotOp
 // @public
 export type ClrElementMutation = {
     value: unknown;
-    display?: unknown;
     refused?: undefined;
 } | {
     refused: string;
     value?: undefined;
-    display?: undefined;
 };
 
 // @public

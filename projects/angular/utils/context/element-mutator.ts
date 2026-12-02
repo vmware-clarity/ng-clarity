@@ -8,13 +8,8 @@
 import { ClrContextSnapshotOptions } from './context.interface';
 import { publishFor } from './publish';
 
-/**
- * A coerced or written value, or an actionable refusal. `display` is the value in agent terms, shown to
- * the policy, and must hold nothing the published context withholds.
- */
-export type ClrElementMutation =
-  | { value: unknown; display?: unknown; refused?: undefined }
-  | { refused: string; value?: undefined; display?: undefined };
+/** A coerced or written value, or an actionable refusal. */
+export type ClrElementMutation = { value: unknown; refused?: undefined } | { refused: string; value?: undefined };
 
 /**
  * How a component says it is written to, when its model is not what an agent sees (a combobox's option value, a
