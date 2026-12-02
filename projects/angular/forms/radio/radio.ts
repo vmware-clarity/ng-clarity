@@ -11,10 +11,7 @@ import { WrappedFormControl } from '@clr/angular/forms/common';
 
 import { ClrRadioWrapper } from './radio-wrapper';
 
-@Directive({
-  selector: '[clrRadio]',
-  standalone: false,
-})
+@Directive({ selector: '[clrRadio]' })
 export class ClrRadio extends WrappedFormControl<ClrRadioWrapper> {
   constructor(
     vcr: ViewContainerRef,

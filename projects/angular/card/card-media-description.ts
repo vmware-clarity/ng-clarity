@@ -12,6 +12,6 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   template: `<ng-content></ng-content>`,
   host: { '[class.card-media-description]': 'true', '[class.clr-card-media-description]': 'true' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false,
+  imports: [],
 })
 export class ClrCardMediaDescription {}

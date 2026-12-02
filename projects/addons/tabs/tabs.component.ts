@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgClass, NgFor, NgIf } from '@angular/common';
 import {
   AfterContentInit,
   AfterViewInit,
@@ -23,13 +24,15 @@ import {
   SimpleChanges,
   ViewChildren,
 } from '@angular/core';
-import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
+import { OverflowClrTabsDirective, ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
 import {
   InjectPropertiesResult,
   ModelChange,
   RelevanceService,
+  SpinnerComponent,
   Step,
   StepContainer,
+  StepContainerComponent,
   StepInternal,
   TabLayout,
   WorkflowConfigurationService,
@@ -37,9 +40,15 @@ import {
   WorkflowModelManager,
 } from '@clr/addons/var';
 import { WorkflowStrings } from '@clr/addons/workflow/strings';
-import { ClrTabLink } from '@clr/angular/layout/tabs';
+import { ClarityIcons, ClrIcon, exclamationCircleIcon } from '@clr/angular/icon';
+import { ClrTab, ClrTabContent, ClrTabLink, ClrTabs } from '@clr/angular/layout/tabs';
+import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
 import { combineLatest, Observable, of, ReplaySubject, Subject, Subscription } from 'rxjs';
 import { debounceTime, filter, map, shareReplay, switchMap, take, tap } from 'rxjs/operators';
+
+import { IfTabActiveDirective } from './if-tab-active/if-tab-active.directive';
+import { RenderAsButtonDirective } from './render-as-button/render-as-button.directive';
+import { TabLinksComponent } from './tab-links/tab-links.component';
 
 /**
  * Component used to render the composition of step components as tabs
@@ -59,10 +68,27 @@ import { debounceTime, filter, map, shareReplay, switchMap, take, tap } from 'rx
 @Component({
   selector: 'appfx-tabs',
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false,
   templateUrl: 'tabs.component.html',
   styleUrls: ['tabs.component.scss', 'tabs.a11y.scss'],
   providers: [RelevanceService, WorkflowModelManager],
+  imports: [
+    NgClass,
+    NgIf,
+    TabLinksComponent,
+    SpinnerComponent,
+    ClrStopEscapePropagationDirective,
+    ClrPopoverHostDirective,
+    ClrTabs,
+    OverflowClrTabsDirective,
+    NgFor,
+    ClrTab,
+    IfTabActiveDirective,
+    ClrTabLink,
+    RenderAsButtonDirective,
+    ClrIcon,
+    ClrTabContent,
+    StepContainerComponent,
+  ],
 })
 export class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterContentInit, OnDestroy {
   /** Disable the content of the tabs. */
@@ -123,6 +149,7 @@ export class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterCon
     public configService: WorkflowConfigurationService,
     @Optional() private zoomLevelService?: ZoomLevelService
   ) {
+    ClarityIcons.addIcons(exclamationCircleIcon);
     this.subscriptions.add(modelMgr.loading$.pipe(debounceTime(10)).subscribe(loading => (this.loading = loading)));
     this.subscriptions.add(
       modelMgr.onModelChange$.subscribe((changes: ModelChange[]) => {

@@ -54,8 +54,8 @@ describe('Datagrid', () => {
       function setup(animations: boolean) {
         tree = { setExpanded: vi.fn() };
         TestBed.configureTestingModule({
-          imports: [ClrIcon, ClrSpinnerModule, animations ? [NoopAnimationsModule] : []],
-          declarations: [ClrDatagridTreeToggleButton, TestComponent],
+          imports: [ClrIcon, ClrSpinnerModule, animations ? [NoopAnimationsModule] : [], ClrDatagridTreeToggleButton],
+          declarations: [TestComponent],
           providers: [{ provide: DatagridTreeService, useValue: tree }],
         });
         fixture = TestBed.createComponent(TestComponent);

@@ -22,7 +22,6 @@ import { DropdownFocusHandler } from './providers/dropdown-focus-handler.service
     '[attr.aria-haspopup]': '"menu"',
     '[attr.aria-expanded]': 'active',
   },
-  standalone: false,
 })
 export class ClrDropdownTrigger {
   isRootLevelToggle = true;

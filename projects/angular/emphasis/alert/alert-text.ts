@@ -11,8 +11,5 @@ import { Directive } from '@angular/core';
  * @remark
  * This directive is used only of selectin alert text.
  */
-@Directive({
-  selector: '.alert-text',
-  standalone: false,
-})
+@Directive({ selector: '.alert-text' })
 export class ClrAlertText {}

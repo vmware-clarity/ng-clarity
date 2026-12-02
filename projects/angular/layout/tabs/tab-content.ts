@@ -39,7 +39,6 @@ let nbTabContentComponents = 0;
       </section>
     </ng-template>
   `,
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrTabContent implements OnDestroy {

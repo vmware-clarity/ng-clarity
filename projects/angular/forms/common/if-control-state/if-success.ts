@@ -11,10 +11,7 @@ import { AbstractIfState } from './abstract-if-state';
 import { CONTROL_STATE } from './control-state.enum';
 import { NgControlService } from '../providers/ng-control.service';
 
-@Directive({
-  selector: '[clrIfSuccess]',
-  standalone: false,
-})
+@Directive({ selector: '[clrIfSuccess]' })
 export class ClrIfSuccess extends AbstractIfState {
   constructor(
     @Optional() ngControlService: NgControlService,

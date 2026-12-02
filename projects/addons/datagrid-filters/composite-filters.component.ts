@@ -5,6 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { CdkTrapFocus } from '@angular/cdk/a11y';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -26,15 +28,27 @@ import {
   ViewChild,
   ViewChildren,
 } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ClrLabel } from '@clr/angular/emphasis/label';
 import { ClrCombobox } from '@clr/angular/forms';
+import { ClrComboboxContainer, ClrOption, ClrOptionItems, ClrOptions } from '@clr/angular/forms/combobox';
+import { ClrControlLabel } from '@clr/angular/forms/common';
+import { angleIcon, checkIcon, ClarityIcons, ClrIcon, windowCloseIcon } from '@clr/angular/icon';
 import {
+  ClrPopoverContent,
   ClrPopoverHostDirective,
+  ClrPopoverOpenCloseButton,
+  ClrPopoverOrigin,
   ClrPopoverPosition,
   ClrPopoverService,
   ClrPopoverType,
+  ClrStopEscapePropagationDirective,
 } from '@clr/angular/popover/common';
+import { ClrTooltip, ClrTooltipContent, ClrTooltipTrigger } from '@clr/angular/popover/tooltip';
 import { uniqueIdFactory } from '@clr/angular/utils';
 
+import { FilterEditorComponent } from './advanced-filters/filter-editor.component';
+import { FilterFormComponent } from './advanced-filters/filter-form.component';
 import { DatagridFiltersStrings } from './datagrid-filters-strings.service';
 import { ManageFilterComponent } from './manage-filters/manage-filter.component';
 import { ComparisonOperator, LogicalOperator } from './model/datagrid-filters.enums';
@@ -69,11 +83,34 @@ function toToggleArray(value: ToggleFilter[] | null | undefined): ToggleFilter[]
  */
 @Component({
   selector: 'appfx-composite-filter',
-  standalone: false,
   templateUrl: 'composite-filters.component.html',
   styleUrls: ['composite-filters.component.scss', 'common-styles.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [ClrPopoverHostDirective],
+  imports: [
+    ClrLabel,
+    ClrStopEscapePropagationDirective,
+    ClrPopoverHostDirective,
+    ClrTooltip,
+    ClrTooltipTrigger,
+    ClrIcon,
+    ClrPopoverContent,
+    ClrTooltipContent,
+    ManageFilterComponent,
+    NgTemplateOutlet,
+    ClrPopoverOrigin,
+    ClrPopoverOpenCloseButton,
+    CdkTrapFocus,
+    ClrComboboxContainer,
+    ClrControlLabel,
+    ClrCombobox,
+    FormsModule,
+    ClrOptions,
+    ClrOptionItems,
+    ClrOption,
+    FilterFormComponent,
+    FilterEditorComponent,
+  ],
 })
 export class CompositeFiltersComponent implements OnInit, OnChanges {
   /**
@@ -192,7 +229,9 @@ export class CompositeFiltersComponent implements OnInit, OnChanges {
   constructor(
     public filterStrings: DatagridFiltersStrings,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) {
+    ClarityIcons.addIcons(angleIcon, checkIcon, windowCloseIcon);
+  }
 
   // Array of filterable properties
   @Input({ transform: toPropertyArray })

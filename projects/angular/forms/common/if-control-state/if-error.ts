@@ -12,10 +12,7 @@ import { AbstractIfState } from './abstract-if-state';
 import { CONTROL_STATE } from './control-state.enum';
 import { NgControlService } from '../providers/ng-control.service';
 
-@Directive({
-  selector: '[clrIfError]',
-  standalone: false,
-})
+@Directive({ selector: '[clrIfError]' })
 export class ClrIfError extends AbstractIfState {
   private _error = '';
   private embeddedViewRef: EmbeddedViewRef<any> | undefined;

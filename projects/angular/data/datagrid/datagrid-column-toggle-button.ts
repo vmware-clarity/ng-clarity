@@ -25,7 +25,6 @@ import { ColumnsService } from './providers/columns.service';
       {{ commonStrings.keys.selectAll }}
     </button>
   `,
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrDatagridColumnToggleButton {

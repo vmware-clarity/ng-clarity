@@ -4,83 +4,33 @@
 
 ```ts
 
-import { AbstractControl } from '@angular/forms';
-import { AfterContentInit } from '@angular/core';
 import { AfterViewInit } from '@angular/core';
-import { AnimationCallbackEvent } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
-import { CdkDrag } from '@angular/cdk/drag-drop';
-import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { ChangeDetectorRef } from '@angular/core';
 import { ConnectedPosition } from '@angular/cdk/overlay';
-import { ControlValueAccessor } from '@angular/forms';
-import { DatePipe } from '@angular/common';
-import { DoCheck } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
 import { ElementRef } from '@angular/core';
 import { EventEmitter } from '@angular/core';
-import { FactoryProvider } from '@angular/core';
 import { FlexibleConnectedPositionStrategyOrigin } from '@angular/cdk/overlay';
-import { FormArray } from '@angular/forms';
-import { FormBuilder } from '@angular/forms';
-import { FormControl } from '@angular/forms';
-import { FormGroup } from '@angular/forms';
 import * as i0 from '@angular/core';
-import * as i10 from '@angular/cdk/a11y';
-import * as i18 from '@angular/common';
-import * as i19 from '@angular/forms';
 import { InjectionToken } from '@angular/core';
-import { Injector } from '@angular/core';
-import { IterableDiffers } from '@angular/core';
-import { NgControl } from '@angular/forms';
-import { NgForOfContext } from '@angular/common';
 import { NgZone } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Observer } from 'rxjs';
 import { OnChanges } from '@angular/core';
 import { OnDestroy } from '@angular/core';
 import { OnInit } from '@angular/core';
 import { Overlay } from '@angular/cdk/overlay';
 import { OverlayContainer } from '@angular/cdk/overlay';
-import { PipeTransform } from '@angular/core';
-import { QueryList } from '@angular/core';
-import { Renderer2 } from '@angular/core';
-import { RendererFactory2 } from '@angular/core';
-import { SafeHtml } from '@angular/platform-browser';
-import { SelectMultipleControlValueAccessor } from '@angular/forms';
 import { SimpleChanges } from '@angular/core';
-import { Subject } from 'rxjs';
-import { Subscription } from 'rxjs';
 import { TemplateRef } from '@angular/core';
-import { TrackByFunction } from '@angular/core';
-import { Type as Type_2 } from '@angular/core';
-import { ValidationErrors } from '@angular/forms';
-import { Validator } from '@angular/forms';
 import { ViewContainerRef } from '@angular/core';
 
 // @public (undocumented)
 class AppfxDatagridFiltersModule {
-    constructor();
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<AppfxDatagridFiltersModule, never>;
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<AppfxDatagridFiltersModule>;
-    // Warning: (ae-forgotten-export) The symbol "DateTimeFilterComponent" needs to be exported by the entry point clr-addons-datagrid-filters.d.ts
-    // Warning: (ae-forgotten-export) The symbol "EnumFilterComponent" needs to be exported by the entry point clr-addons-datagrid-filters.d.ts
-    // Warning: (ae-forgotten-export) The symbol "FilterEditorComponent" needs to be exported by the entry point clr-addons-datagrid-filters.d.ts
-    // Warning: (ae-forgotten-export) The symbol "GeneralFilterComponent" needs to be exported by the entry point clr-addons-datagrid-filters.d.ts
-    // Warning: (ae-forgotten-export) The symbol "ManageFilterComponent" needs to be exported by the entry point clr-addons-datagrid-filters.d.ts
-    // Warning: (ae-forgotten-export) The symbol "UsersFilterComponent" needs to be exported by the entry point clr-addons-datagrid-filters.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i11" needs to be exported by the entry point clr-addons-datagrid-filters.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i12" needs to be exported by the entry point clr-addons-datagrid-filters.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i13" needs to be exported by the entry point clr-addons-datagrid-filters.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i14" needs to be exported by the entry point clr-addons-datagrid-filters.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i1" needs to be exported by the entry point clr-addons-datagrid-filters.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i16" needs to be exported by the entry point clr-addons-datagrid-filters.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i17" needs to be exported by the entry point clr-addons-datagrid-filters.d.ts
-    //
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxDatagridFiltersModule, [typeof CompositeFiltersComponent, typeof DataGridFiltersComponent, typeof DateTimeFilterComponent, typeof EnumFilterComponent, typeof FilterEditorComponent, typeof FilterFormComponent, typeof GeneralFilterComponent, typeof ManageFilterComponent, typeof UsersFilterComponent], [typeof i10.A11yModule, typeof i11.ClrBadge, typeof i12.ClrLabel, typeof i13.ClrCheckboxModule, typeof i13.ClrComboboxModule, typeof i13.ClrDatepickerModule, typeof i14.ClrIcon, typeof i13.ClrInputModule, typeof i13.ClrRadioModule, typeof i13.ClrSelectModule, typeof i1.ClrPopoverModuleNext, typeof i16.ClrSpinnerModule, typeof i17.ClrTooltipModule, typeof i18.CommonModule, typeof i19.FormsModule, typeof i19.ReactiveFormsModule], [typeof CompositeFiltersComponent, typeof DataGridFiltersComponent, typeof FilterFormComponent]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxDatagridFiltersModule, never, [typeof CompositeFiltersComponent, typeof DataGridFiltersComponent, typeof FilterFormComponent], [typeof CompositeFiltersComponent, typeof DataGridFiltersComponent, typeof FilterFormComponent]>;
 }
 export { AppfxDatagridFiltersModule }
 export { AppfxDatagridFiltersModule as DatagridFiltersModule }
@@ -257,7 +207,7 @@ export class CompositeFiltersComponent implements OnInit, OnChanges {
     }, {
         "clearAll": "clearAll";
         "propertyFiltersChange": "propertyFiltersChange";
-    }, never, never, false, [{
+    }, never, never, true, [{
         directive: typeof i1.ClrPopoverHostDirective;
         inputs: {};
         outputs: {};
@@ -346,7 +296,7 @@ export class DataGridFiltersComponent implements OnDestroy, AfterViewInit {
     }, {
         "searchTermChange": "searchTermChange";
         "propertyFiltersChange": "propertyFiltersChange";
-    }, never, never, false, never>;
+    }, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<DataGridFiltersComponent, never>;
 }
@@ -578,7 +528,7 @@ export class FilterFormComponent {
     }, {
         "cancel": "cancel";
         "apply": "apply";
-    }, never, ["*", "[filterActions]"], false, never>;
+    }, never, ["*", "[filterActions]"], true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<FilterFormComponent, never>;
 }
@@ -713,6 +663,10 @@ export enum Unit {
 export class UserPropertyDefinition extends FilterablePropertyDefinition {
     constructor(displayName: string, property: string);
 }
+
+// Warnings were encountered during analysis:
+//
+// dist/clr-addons/types/clr-addons-datagrid-filters.d.ts:726:5 - (ae-forgotten-export) The symbol "i1" needs to be exported by the entry point clr-addons-datagrid-filters.d.ts
 
 // (No @packageDocumentation comment for this package)
 

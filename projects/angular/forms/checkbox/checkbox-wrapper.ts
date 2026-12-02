@@ -41,8 +41,8 @@ export const IS_TOGGLE_PROVIDER = { provide: IS_TOGGLE, useFactory: isToggleFact
     '[class.clr-toggle-wrapper]': 'toggle',
   },
   providers: [ControlIdService, IS_TOGGLE_PROVIDER],
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrControlLabel],
 })
 export class ClrCheckboxWrapper implements OnInit, OnDestroy {
   @ContentChild(ClrControlLabel, { static: true }) label!: ClrControlLabel;

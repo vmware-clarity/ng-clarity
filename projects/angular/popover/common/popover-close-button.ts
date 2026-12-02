@@ -16,7 +16,6 @@ import { ClrPopoverService } from './providers/popover.service';
   host: {
     '[class.clr-smart-close-button]': 'true',
   },
-  standalone: false,
 })
 export class ClrPopoverCloseButton implements OnDestroy, AfterViewInit {
   @Output('clrPopoverOnCloseChange') closeChange = new EventEmitter<void>();

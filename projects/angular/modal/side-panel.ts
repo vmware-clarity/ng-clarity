@@ -18,9 +18,11 @@ import {
   Output,
   ViewChild,
 } from '@angular/core';
+import { ClarityIcons, ClrIcon, pinIcon, unpinIcon } from '@clr/angular/icon';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
 import { ClrModal } from './modal';
+import { ClrModalBody } from './modal-body';
 import { ClrModalConfigurationService } from './modal-configuration.service';
 
 @Component({
@@ -29,8 +31,8 @@ import { ClrModalConfigurationService } from './modal-configuration.service';
   host: {
     '[class.side-panel]': 'true',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrModal, ClrIcon, ClrModalBody],
 })
 export class ClrSidePanel implements OnInit, OnDestroy {
   @Output('clrSidePanelOpenChange') openChange = new EventEmitter<boolean>(false);
@@ -55,7 +57,9 @@ export class ClrSidePanel implements OnInit, OnDestroy {
     private element: ElementRef<HTMLElement>,
     private configuration: ClrModalConfigurationService,
     public commonStrings: ClrCommonStringsService
-  ) {}
+  ) {
+    ClarityIcons.addIcons(pinIcon, unpinIcon);
+  }
 
   @Input('clrSidePanelOpen')
   get _open(): boolean {

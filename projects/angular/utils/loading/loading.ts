@@ -16,10 +16,7 @@ export enum ClrLoadingState {
   ERROR,
 }
 
-@Directive({
-  selector: '[clrLoading]',
-  standalone: false,
-})
+@Directive({ selector: '[clrLoading]' })
 export class ClrLoading implements OnDestroy {
   static ngAcceptInputType_loadingState: boolean | ClrLoadingState | null | string;
 

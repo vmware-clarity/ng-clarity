@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgIf } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -27,6 +28,7 @@ import { ContainerService } from '../services/container.service';
 import { DragDropService } from '../services/dnd.service';
 import { LayoutService } from '../services/layout.service';
 import { PersistenceService } from '../services/persistence.service';
+import { AppfxCardContainerSettingsComponent } from '../settings/appfx-card-container-settings.component';
 import { AppfxCardContainerStore } from '../utils/appfx-card-container-store';
 
 /**
@@ -48,11 +50,11 @@ import { AppfxCardContainerStore } from '../utils/appfx-card-container-store';
  */
 @Component({
   selector: 'appfx-card-container',
-  standalone: false,
   templateUrl: 'appfx-card-container.component.html',
   styleUrls: ['appfx-card-container.component.scss'],
   providers: [A11yService, ContainerService, DragDropService, LayoutService, PersistenceService],
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgIf, AppfxCardContainerSettingsComponent],
 })
 export class AppfxCardContainerComponent implements OnInit, DoCheck {
   @Input() containerId!: string;

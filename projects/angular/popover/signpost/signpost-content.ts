@@ -21,6 +21,7 @@ import {
   PLATFORM_ID,
   ViewChild,
 } from '@angular/core';
+import { ClarityIcons, ClrIcon, windowCloseIcon } from '@clr/angular/icon';
 import {
   ClrPopoverContent,
   ClrPopoverPosition,
@@ -62,9 +63,9 @@ import { SignpostIdService } from './providers/signpost-id.service';
     '[id]': 'signpostContentId',
     role: 'dialog',
   },
-  standalone: false,
   hostDirectives: [ClrPopoverContent],
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrIcon],
 })
 export class ClrSignpostContent implements OnDestroy, AfterViewInit {
   @Input('clrSignpostCloseAriaLabel') signpostCloseAriaLabel?: string;
@@ -87,6 +88,7 @@ export class ClrSignpostContent implements OnDestroy, AfterViewInit {
     private popoverService: ClrPopoverService,
     private popoverContent: ClrPopoverContent
   ) {
+    ClarityIcons.addIcons(windowCloseIcon);
     if (!parentHost) {
       throw new Error('clr-signpost-content should only be used inside of a clr-signpost');
     }

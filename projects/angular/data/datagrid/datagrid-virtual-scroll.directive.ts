@@ -60,7 +60,6 @@ type CdkFixedSizeVirtualScrollInputs = Pick<CdkFixedSizeVirtualScroll, 'itemSize
 @Directive({
   selector: '[clrVirtualScroll],[ClrVirtualScroll]',
   providers: [Items],
-  standalone: false,
 })
 export class ClrDatagridVirtualScrollDirective<T> implements AfterViewInit, DoCheck, OnDestroy {
   @Output() renderedRangeChange = new EventEmitter<ListRange>();

@@ -6,6 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ClrForm, ClrLayout } from '@clr/angular/forms/common';
 
 import { DatagridFiltersStrings } from '../datagrid-filters-strings.service';
 
@@ -15,10 +17,10 @@ import { DatagridFiltersStrings } from '../datagrid-filters-strings.service';
  */
 @Component({
   selector: 'appfx-filter-form',
-  standalone: false,
   templateUrl: 'filter-form.component.html',
   styleUrls: ['../common-styles.scss', 'filter-form.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [FormsModule, ClrForm, ClrLayout],
 })
 export class FilterFormComponent {
   /**

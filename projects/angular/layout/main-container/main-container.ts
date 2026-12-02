@@ -12,7 +12,6 @@ import { Subscription } from 'rxjs';
 @Directive({
   selector: 'clr-main-container',
   host: { '[class.main-container]': 'true' },
-  standalone: false,
 })
 export class ClrMainContainer implements OnDestroy, OnInit {
   private _subscription!: Subscription;

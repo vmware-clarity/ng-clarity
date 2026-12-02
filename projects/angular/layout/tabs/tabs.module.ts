@@ -5,10 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule, Type } from '@angular/core';
-import { ClarityIcons, ClrIcon, ellipsisHorizontalIcon } from '@clr/angular/icon';
-import { ClrConditionalModule, ClrKeyFocusModule, ClrTemplateRefModule } from '@clr/angular/utils';
+import { ClrConditionalModule } from '@clr/angular/utils';
 
 import { ClrTab } from './tab';
 import { ClrTabAction } from './tab-action.directive';
@@ -29,12 +27,7 @@ export const CLR_TABS_DIRECTIVES: Type<any>[] = [
 ];
 
 @NgModule({
-  imports: [CommonModule, ClrConditionalModule, ClrIcon, ClrTemplateRefModule, ClrKeyFocusModule],
-  declarations: [CLR_TABS_DIRECTIVES],
+  imports: [CLR_TABS_DIRECTIVES],
   exports: [CLR_TABS_DIRECTIVES, ClrConditionalModule],
 })
-export class ClrTabsModule {
-  constructor() {
-    ClarityIcons.addIcons(ellipsisHorizontalIcon);
-  }
-}
+export class ClrTabsModule {}

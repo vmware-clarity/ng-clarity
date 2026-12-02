@@ -45,10 +45,7 @@ export const resources = {
  *    private _tabOverflowEl: HTMLElement;
  * </code>
  */
-@Directive({
-  selector: 'clr-tabs [appfxOverflowTabs]',
-  standalone: false,
-})
+@Directive({ selector: 'clr-tabs [appfxOverflowTabs]' })
 export class OverflowClrTabsDirective implements AfterViewInit, OnDestroy {
   private readonly subscription: Subscription = new Subscription();
   private parentElement!: HTMLElement;

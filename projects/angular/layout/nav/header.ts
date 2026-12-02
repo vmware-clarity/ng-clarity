@@ -40,7 +40,6 @@ import { ResponsiveNavCodes } from './responsive-nav-codes';
     <div class="header-backdrop" (click)="closeOpenNav()"></div>
   `,
   host: { '[class.header]': 'true' },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrHeader implements OnDestroy {

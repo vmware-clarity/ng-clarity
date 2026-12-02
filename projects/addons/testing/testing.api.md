@@ -235,7 +235,7 @@ export class InvalidMockComponent extends MockStepComponent {
     // (undocumented)
     validate(): Observable<boolean>;
     // (undocumented)
-    static ɵcmp: i0.ɵɵComponentDeclaration<InvalidMockComponent, "appfx-invalid-mock-page-page", never, {}, {}, never, never, false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<InvalidMockComponent, "appfx-invalid-mock-page-page", never, {}, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<InvalidMockComponent, never>;
 }
@@ -1160,7 +1160,7 @@ export class MockStepComponent implements OnStepValidate, OnStepActivate {
     // (undocumented)
     validate(): Observable<boolean>;
     // (undocumented)
-    static ɵcmp: i0.ɵɵComponentDeclaration<MockStepComponent, "appfx-mock-page-page", never, {}, {}, never, never, false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<MockStepComponent, "appfx-mock-page-page", never, {}, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<MockStepComponent, never>;
 }
@@ -1248,7 +1248,7 @@ export class MockWorkflowTestModule {
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<MockWorkflowTestModule>;
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<MockWorkflowTestModule, [typeof InvalidMockComponent, typeof MockStepComponent], never, never>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<MockWorkflowTestModule, never, [typeof InvalidMockComponent, typeof MockStepComponent], never>;
 }
 
 // @public (undocumented)

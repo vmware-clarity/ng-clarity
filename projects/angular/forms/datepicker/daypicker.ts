@@ -6,8 +6,10 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { angleIcon, ClarityIcons, ClrIcon, eventIcon } from '@clr/angular/icon';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
+import { ClrCalendar } from './calendar';
 import { DateNavigationService } from './providers/date-navigation.service';
 import { LocaleHelperService } from './providers/locale-helper.service';
 import { ViewManagerService } from './providers/view-manager.service';
@@ -16,8 +18,8 @@ import { ViewManagerService } from './providers/view-manager.service';
   selector: 'clr-daypicker',
   templateUrl: './daypicker.html',
   host: { '[class.daypicker]': 'true', role: 'application' },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrIcon, ClrCalendar],
 })
 export class ClrDaypicker {
   constructor(
@@ -25,7 +27,9 @@ export class ClrDaypicker {
     private _dateNavigationService: DateNavigationService,
     private _localeHelperService: LocaleHelperService,
     public commonStrings: ClrCommonStringsService
-  ) {}
+  ) {
+    ClarityIcons.addIcons(angleIcon, eventIcon);
+  }
 
   get monthAttrString(): string {
     return this.commonStrings.parse(this.commonStrings.keys.datepickerSelectMonthText, {

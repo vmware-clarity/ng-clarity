@@ -5,7 +5,6 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule, Type } from '@angular/core';
 
 import { ClrExpandableAnimation } from './expandable-animation';
@@ -14,8 +13,7 @@ import { ClrExpandableAnimationDirective } from './expandable-animation.directiv
 export const EXPANDABLE_ANIMATION_DIRECTIVES: Type<any>[] = [ClrExpandableAnimation, ClrExpandableAnimationDirective];
 
 @NgModule({
-  imports: [CommonModule],
-  declarations: [EXPANDABLE_ANIMATION_DIRECTIVES],
+  imports: [EXPANDABLE_ANIMATION_DIRECTIVES],
   exports: [EXPANDABLE_ANIMATION_DIRECTIVES],
 })
 export class ClrExpandableAnimationModule {}

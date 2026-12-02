@@ -17,7 +17,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   host: {
     '[class.datagrid-detail-body]': 'true',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [],
 })
 export class ClrDatagridDetailBody {}

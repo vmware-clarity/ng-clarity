@@ -22,7 +22,7 @@ describe('FocusableItemCollectorComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [FocusableItemCollectorComponent],
+      imports: [FocusableItemCollectorComponent],
       providers: [{ provide: ClrDropdownMenu, useValue: mockDropdownMenu }],
     });
 

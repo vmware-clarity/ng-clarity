@@ -9,26 +9,20 @@ import { AfterViewInit } from '@angular/core';
 import { ChangeDetectorRef } from '@angular/core';
 import { ComponentRef } from '@angular/core';
 import { ConnectedPosition } from '@angular/cdk/overlay';
-import { DomSanitizer } from '@angular/platform-browser';
 import { ElementRef } from '@angular/core';
 import { EventEmitter } from '@angular/core';
 import { FlexibleConnectedPositionStrategyOrigin } from '@angular/cdk/overlay';
 import * as i0 from '@angular/core';
-import * as i10 from '@angular/common';
 import { InjectionToken } from '@angular/core';
 import { NgZone } from '@angular/core';
 import { Observable } from 'rxjs';
 import { OnDestroy } from '@angular/core';
 import { OnInit } from '@angular/core';
-import { Optional } from '@angular/core';
 import { Overlay } from '@angular/cdk/overlay';
 import { OverlayContainer } from '@angular/cdk/overlay';
-import { PipeTransform } from '@angular/core';
 import { QueryList } from '@angular/core';
 import { Renderer2 } from '@angular/core';
-import { SafeHtml } from '@angular/platform-browser';
 import { TemplateRef } from '@angular/core';
-import { Type } from '@angular/core';
 import { ViewContainerRef } from '@angular/core';
 
 // @public (undocumented)
@@ -37,13 +31,8 @@ export class AppfxMenuModule {
     static ɵfac: i0.ɵɵFactoryDeclaration<AppfxMenuModule, never>;
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<AppfxMenuModule>;
-    // Warning: (ae-forgotten-export) The symbol "FocusableDropdownItemDirective" needs to be exported by the entry point clr-addons-menu.d.ts
-    // Warning: (ae-forgotten-export) The symbol "FocusableItemCollectorComponent" needs to be exported by the entry point clr-addons-menu.d.ts
-    // Warning: (ae-forgotten-export) The symbol "FocusableMenuDirective" needs to be exported by the entry point clr-addons-menu.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i9" needs to be exported by the entry point clr-addons-menu.d.ts
-    //
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxMenuModule, [typeof FocusableDropdownItemDirective, typeof FocusableItemCollectorComponent, typeof FocusableMenuDirective, typeof MenuActionComponent, typeof MenuComponent, typeof MenuHeaderComponent, typeof MenuOutletComponent, typeof MenuSeparatorComponent], [typeof i9.ClrDropdownModule, typeof i10.CommonModule], [typeof MenuActionComponent, typeof MenuComponent, typeof MenuHeaderComponent, typeof MenuOutletComponent, typeof MenuSeparatorComponent]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxMenuModule, never, [typeof MenuActionComponent, typeof MenuComponent, typeof MenuHeaderComponent, typeof MenuOutletComponent, typeof MenuSeparatorComponent], [typeof MenuActionComponent, typeof MenuComponent, typeof MenuHeaderComponent, typeof MenuOutletComponent, typeof MenuSeparatorComponent]>;
 }
 
 // @public
@@ -87,7 +76,7 @@ export class MenuActionComponent extends MenuItem {
         };
     }, {
         "handle": "handle";
-    }, never, never, false, never>;
+    }, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<MenuActionComponent, never>;
 }
@@ -148,7 +137,7 @@ export class MenuComponent extends NestedMenu implements Menu, OnInit, OnDestroy
     }, {
         "opened": "opened";
         "closed": "closed";
-    }, ["menuItems"], never, false, never>;
+    }, ["menuItems"], never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<MenuComponent, [null, {
         optional: true;
@@ -173,7 +162,7 @@ export class MenuHeaderComponent extends MenuItem {
             "alias": "text";
             "required": false;
         };
-    }, {}, never, never, false, never>;
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<MenuHeaderComponent, never>;
 }
@@ -211,7 +200,7 @@ export class MenuOutletComponent implements MenuOutlet, OnInit {
     // (undocumented)
     vc: ViewContainerRef;
     // (undocumented)
-    static ɵcmp: i0.ɵɵComponentDeclaration<MenuOutletComponent, "menu-outlet", never, {}, {}, never, never, false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<MenuOutletComponent, "menu-outlet", never, {}, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<MenuOutletComponent, never>;
 }
@@ -233,7 +222,7 @@ export class MenuSeparatorComponent extends MenuItem {
     // (undocumented)
     type: MenuItemType;
     // (undocumented)
-    static ɵcmp: i0.ɵɵComponentDeclaration<MenuSeparatorComponent, "appfx-menu-separator", never, {}, {}, never, never, false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<MenuSeparatorComponent, "appfx-menu-separator", never, {}, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<MenuSeparatorComponent, never>;
 }

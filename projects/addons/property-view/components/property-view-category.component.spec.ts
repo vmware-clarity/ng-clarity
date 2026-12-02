@@ -10,6 +10,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { renderFixture } from '@clr/angular/utils/testing';
 
+import { PropertyViewSectionComponent } from './property-view-section.component';
 import { MockPropertyViewStrings } from '../../testing';
 import { PropertyViewSectionsExpandedStateManager } from '../property-view-sections-expanded-state.manager';
 import { PropertyViewStrings } from '../property-view-strings.service';
@@ -18,7 +19,6 @@ import { PropertyViewCategoryComponent } from './property-view-category.componen
 
 @Component({
   selector: '[appfx-property-view-section]',
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
@@ -108,7 +108,7 @@ describe('PropertyViewCategoryComponent', () => {
       new PropertyViewCategoriesSectionsExpandedStateManagerMock() as never as PropertyViewSectionsExpandedStateManager;
 
     TestBed.configureTestingModule({
-      declarations: [PropertyViewCategoryComponent, PropertyViewSectionMockComponent],
+      imports: [PropertyViewCategoryComponent],
       providers: [
         {
           provide: PropertyViewSectionsExpandedStateManager,
@@ -119,6 +119,9 @@ describe('PropertyViewCategoryComponent', () => {
           useClass: MockPropertyViewStrings,
         },
       ],
+    }).overrideComponent(PropertyViewCategoryComponent, {
+      remove: { imports: [PropertyViewSectionComponent] },
+      add: { imports: [PropertyViewSectionMockComponent] },
     });
 
     testContext.fixture = TestBed.createComponent(PropertyViewCategoryComponent);

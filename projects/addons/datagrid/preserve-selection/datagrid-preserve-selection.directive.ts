@@ -74,10 +74,7 @@ export const appfxPreselectableComponentToken = new InjectionToken<Preselectable
  *
  * Where function receives as an argument datagrid item and returns unique identifier for it.
  */
-@Directive({
-  selector: '[appfxPreserveSelection]',
-  standalone: false,
-})
+@Directive({ selector: '[appfxPreserveSelection]' })
 export class DatagridPreserveSelectionDirective implements AfterViewInit, OnDestroy {
   /**
    * preserveSelection - needed mainly because of list-view component and

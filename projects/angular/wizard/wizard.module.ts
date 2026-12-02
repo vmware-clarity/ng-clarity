@@ -5,11 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ClrAlertModule } from '@clr/angular/emphasis/alert';
-import { ClarityIcons, ClrIcon, errorStandardIcon, successStandardIcon } from '@clr/angular/icon';
-import { ClrModalModule } from '@clr/angular/modal';
 
 import { ClrWizard } from './wizard';
 import { ClrWizardButton } from './wizard-button';
@@ -38,12 +34,7 @@ export const CLR_WIZARD_DIRECTIVES: any[] = [
 ];
 
 @NgModule({
-  imports: [CommonModule, ClrIcon, ClrModalModule, ClrAlertModule],
-  declarations: [CLR_WIZARD_DIRECTIVES],
+  imports: [CLR_WIZARD_DIRECTIVES],
   exports: [CLR_WIZARD_DIRECTIVES],
 })
-export class ClrWizardModule {
-  constructor() {
-    ClarityIcons.addIcons(errorStandardIcon, successStandardIcon);
-  }
-}
+export class ClrWizardModule {}

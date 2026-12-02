@@ -17,7 +17,7 @@ describe('MenuActionComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [MenuActionComponent],
+      imports: [MenuActionComponent],
     });
 
     fixture = TestBed.createComponent(MenuActionComponent);

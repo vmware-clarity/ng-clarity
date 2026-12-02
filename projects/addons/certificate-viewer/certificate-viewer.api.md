@@ -4,93 +4,22 @@
 
 ```ts
 
-import { AbstractControl } from '@angular/forms';
-import { AfterContentInit } from '@angular/core';
-import { AfterViewChecked } from '@angular/core';
-import { AfterViewInit } from '@angular/core';
-import { AnimationCallbackEvent } from '@angular/core';
-import { ApplicationRef } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
-import { CdkDrag } from '@angular/cdk/drag-drop';
-import { CdkFixedSizeVirtualScroll } from '@angular/cdk/scrolling';
-import { CdkTrapFocus } from '@angular/cdk/a11y';
-import { CdkVirtualForOf } from '@angular/cdk/scrolling';
-import { CdkVirtualForOfContext } from '@angular/cdk/scrolling';
 import { Certificate } from 'pkijs';
 import { ChangeDetectorRef } from '@angular/core';
-import { ConnectedPosition } from '@angular/cdk/overlay';
-import { ControlValueAccessor } from '@angular/forms';
-import { Directionality } from '@angular/cdk/bidi';
-import { DoCheck } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
-import { ElementRef } from '@angular/core';
-import { EmbeddedViewRef } from '@angular/core';
-import { EnvironmentInjector } from '@angular/core';
-import { EventEmitter } from '@angular/core';
 import { Extension } from 'pkijs';
-import { FactoryProvider } from '@angular/core';
-import { FlexibleConnectedPositionStrategyOrigin } from '@angular/cdk/overlay';
-import { FormGroup } from '@angular/forms';
-import { FormGroupDirective } from '@angular/forms';
-import { FormGroupName } from '@angular/forms';
 import * as i0 from '@angular/core';
-import * as i48 from '@angular/forms';
-import * as i7 from '@angular/common';
-import * as i8_4 from '@angular/router';
-import { InjectionToken } from '@angular/core';
-import { Injector } from '@angular/core';
-import { IterableDiffers } from '@angular/core';
-import { ListRange } from '@angular/cdk/collections';
-import { NgControl } from '@angular/forms';
-import { NgForm } from '@angular/forms';
-import { NgForOfContext } from '@angular/common';
-import { NgModelGroup } from '@angular/forms';
-import { NgZone } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Observer } from 'rxjs';
 import { OnChanges } from '@angular/core';
-import { OnDestroy } from '@angular/core';
-import { OnInit } from '@angular/core';
-import { Optional } from '@angular/core';
-import { Overlay } from '@angular/cdk/overlay';
-import { OverlayContainer } from '@angular/cdk/overlay';
-import { PipeTransform } from '@angular/core';
-import { QueryList } from '@angular/core';
-import { Renderer2 } from '@angular/core';
-import { RendererFactory2 } from '@angular/core';
-import { ReplaySubject } from 'rxjs';
-import { RouterLinkActive } from '@angular/router';
-import { SafeHtml } from '@angular/platform-browser';
-import { ScrollDispatcher } from '@angular/cdk/scrolling';
-import { SelectMultipleControlValueAccessor } from '@angular/forms';
-import { SimpleChange } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
-import { Subject } from 'rxjs';
-import { Subscription } from 'rxjs';
-import { TemplateRef } from '@angular/core';
-import { TrackByFunction } from '@angular/core';
-import { Type } from '@angular/core';
-import { ValidationErrors } from '@angular/forms';
-import { Validator } from '@angular/forms';
-import { ViewContainerRef } from '@angular/core';
-import { ViewportRuler } from '@angular/cdk/scrolling';
-import { WritableSignal } from '@angular/core';
 
 // @public (undocumented)
 class AppfxCertificateViewerModule {
-    constructor();
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<AppfxCertificateViewerModule, never>;
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<AppfxCertificateViewerModule>;
-    // Warning: (ae-forgotten-export) The symbol "CertificateViewerDetailsComponent" needs to be exported by the entry point clr-addons-certificate-viewer.d.ts
-    // Warning: (ae-forgotten-export) The symbol "CertificateViewerGeneralComponent" needs to be exported by the entry point clr-addons-certificate-viewer.d.ts
-    // Warning: (ae-forgotten-export) The symbol "CertificateViewerTranslateFieldPipe" needs to be exported by the entry point clr-addons-certificate-viewer.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i5" needs to be exported by the entry point clr-addons-certificate-viewer.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i6" needs to be exported by the entry point clr-addons-certificate-viewer.d.ts
-    //
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxCertificateViewerModule, [typeof CertificateViewerComponent, typeof CertificateViewerDetailsComponent, typeof CertificateViewerGeneralComponent, typeof CertificateViewerTranslateFieldPipe], [typeof i5.AppfxTranslateModule, typeof i6.ClrAlertModule, typeof i6.ClrSpinnerModule, typeof i6.ClrTabsModule, typeof i6.ClrTreeViewModule, typeof i7.CommonModule, typeof i8_4.RouterModule], [typeof CertificateViewerComponent]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxCertificateViewerModule, never, [typeof CertificateViewerComponent], [typeof CertificateViewerComponent]>;
 }
 export { AppfxCertificateViewerModule }
 export { AppfxCertificateViewerModule as CertificateViewerModule }
@@ -125,7 +54,7 @@ export class CertificateViewerComponent implements OnChanges {
             "alias": "topHeadingLevel";
             "required": false;
         };
-    }, {}, never, never, false, never>;
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<CertificateViewerComponent, never>;
 }

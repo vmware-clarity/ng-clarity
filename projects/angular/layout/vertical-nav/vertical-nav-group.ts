@@ -21,6 +21,7 @@ import {
   Output,
   ViewChild,
 } from '@angular/core';
+import { angleIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
 import {
   animateHeight,
   ClrCommonStringsService,
@@ -42,8 +43,8 @@ const COLLAPSED_STATE = 'collapsed';
   templateUrl: './vertical-nav-group.html',
   providers: [IfExpandService, VerticalNavGroupService],
   host: { class: 'nav-group' },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrIcon],
 })
 export class ClrVerticalNavGroup implements AfterContentInit, OnDestroy {
   @Output('clrVerticalNavGroupExpandedChange') expandedChange = new EventEmitter<boolean>(true);
@@ -70,6 +71,7 @@ export class ClrVerticalNavGroup implements AfterContentInit, OnDestroy {
     private _navService: VerticalNavService,
     public commonStrings: ClrCommonStringsService
   ) {
+    ClarityIcons.addIcons(angleIcon);
     _navGroupRegistrationService.registerNavGroup();
 
     // FIXME: This subscription handles a corner case

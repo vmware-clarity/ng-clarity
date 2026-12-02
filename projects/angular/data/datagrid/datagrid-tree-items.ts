@@ -39,10 +39,7 @@ import { ClrDatagridTreeChildrenFunction } from './interfaces/tree-children-func
  * tree and stable across refreshes: without it, a refresh that returns new objects closes every row
  * and drops the loaded children and the selection.
  */
-@Directive({
-  selector: '[clrDgTreeItems][clrDgTreeItemsOf]',
-  standalone: false,
-})
+@Directive({ selector: '[clrDgTreeItems][clrDgTreeItemsOf]' })
 export class ClrDatagridTreeItems<T> extends DatagridTreeRenderer<T> {
   @Input('clrDgTreeItemsOf') roots!: T[];
   @Input('clrDgTreeItemsGetChildren') getChildren!: ClrDatagridTreeChildrenFunction<T>;

@@ -10,7 +10,6 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'appfx-dialog-header',
-  standalone: false,
   template: `<ng-content></ng-content>`,
 })
 /**

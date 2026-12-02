@@ -21,7 +21,7 @@ import {
 import { DatalistIdService } from '@clr/angular/forms/datalist';
 import { ClrIcon } from '@clr/angular/icon';
 import { ClrPopoverContent } from '@clr/angular/popover';
-import { renderFixture } from '@clr/angular/utils/testing';
+import { declareForTesting, renderFixture } from '@clr/angular/utils/testing';
 
 export function ContainerNoLabelSpec(
   testContainer: Type<unknown>,
@@ -36,8 +36,10 @@ export function ContainerNoLabelSpec(
 
     beforeEach(() => {
       TestBed.configureTestingModule({
-        imports: [ClrIcon, ClrCommonFormsModule, FormsModule, ClrPopoverContent],
-        declarations: [testContainer, testControl, testComponent],
+        ...declareForTesting(
+          [testContainer, testControl, testComponent],
+          [ClrIcon, ClrCommonFormsModule, FormsModule, ClrPopoverContent]
+        ),
         providers: [NgControlService, LayoutService, MarkControlService],
       });
       fixture = TestBed.createComponent(testComponent);
@@ -97,8 +99,10 @@ function fullSpec(
     const directiveList = Array.isArray(directives) ? directives : [directives];
     beforeEach(() => {
       TestBed.configureTestingModule({
-        imports: [ClrIcon, ClrCommonFormsModule, FormsModule, ReactiveFormsModule, ClrPopoverContent],
-        declarations: [testContainer, ...directiveList, testComponent],
+        ...declareForTesting(
+          [testContainer, ...directiveList, testComponent],
+          [ClrIcon, ClrCommonFormsModule, FormsModule, ReactiveFormsModule, ClrPopoverContent]
+        ),
         providers: [NgControlService, LayoutService, MarkControlService, ControlIdService, DatalistIdService],
       });
       fixture = TestBed.createComponent(testComponent);

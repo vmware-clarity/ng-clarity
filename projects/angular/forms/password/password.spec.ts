@@ -78,8 +78,8 @@ describe('ClrPassword', () => {
 
       beforeEach(() => {
         TestBed.configureTestingModule({
-          imports: [ClrIcon, ClrCommonFormsModule, FormsModule],
-          declarations: [ClrPasswordContainer, ClrPassword, TemplateDrivenTest],
+          imports: [ClrIcon, ClrCommonFormsModule, FormsModule, ClrPasswordContainer, ClrPassword],
+          declarations: [TemplateDrivenTest],
           providers: [NgControlService, LayoutService],
         });
         fixture = TestBed.createComponent(TemplateDrivenTest);

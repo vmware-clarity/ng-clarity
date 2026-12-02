@@ -32,8 +32,8 @@ describe('FocusableMenuDirective', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [ClrDropdownModule],
-      declarations: [TestFocusableMenuComponent, FocusableMenuDirective],
+      imports: [ClrDropdownModule, FocusableMenuDirective],
+      declarations: [TestFocusableMenuComponent],
     });
 
     fixture = TestBed.createComponent(TestFocusableMenuComponent);

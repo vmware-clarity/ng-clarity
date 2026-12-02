@@ -5,10 +5,12 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ContentChild, Optional } from '@angular/core';
 import { SelectMultipleControlValueAccessor } from '@angular/forms';
 import {
   ClrAbstractContainer,
+  ClrControlLabel,
   ControlClassService,
   ControlIdService,
   LayoutService,
@@ -43,8 +45,8 @@ import {
     '[class.clr-row]': 'addGrid()',
   },
   providers: [NgControlService, ControlIdService, ControlClassService],
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrControlLabel, NgClass],
 })
 export class ClrSelectContainer extends ClrAbstractContainer {
   @ContentChild(SelectMultipleControlValueAccessor, { static: false }) multiple!: SelectMultipleControlValueAccessor;

@@ -5,7 +5,6 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule, Type } from '@angular/core';
 
 import { ClrIfActive } from './if-active.directive';
@@ -14,7 +13,7 @@ import { ClrIfExpanded } from './if-expanded.directive';
 export const CONDITIONAL_DIRECTIVES: Type<any>[] = [ClrIfActive, ClrIfExpanded];
 
 @NgModule({
-  imports: [CommonModule, CONDITIONAL_DIRECTIVES],
+  imports: [CONDITIONAL_DIRECTIVES],
   exports: [CONDITIONAL_DIRECTIVES],
 })
 export class ClrConditionalModule {}

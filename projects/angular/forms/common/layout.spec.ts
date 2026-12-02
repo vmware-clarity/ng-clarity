@@ -32,7 +32,7 @@ describe('Forms common utilities', () => {
   describe('ClrLayout', () => {
     it('sets the layout selection in LayoutService on init if provided', function () {
       const testClass = customTestComponentFactory();
-      TestBed.configureTestingModule({ declarations: [ClrLayout, testClass] });
+      TestBed.configureTestingModule({ imports: [ClrLayout], declarations: [testClass] });
       const fixture = TestBed.createComponent(testClass);
       const service = fixture.debugElement.injector.get(LayoutService);
       renderFixture(fixture);
@@ -42,7 +42,7 @@ describe('Forms common utilities', () => {
 
     it('accepts layout option through layout input binding', function () {
       const testClass = customTestComponentFactory();
-      TestBed.configureTestingModule({ declarations: [ClrLayout, testClass] });
+      TestBed.configureTestingModule({ imports: [ClrLayout], declarations: [testClass] });
       const fixture = TestBed.createComponent(testClass);
       const component = fixture.debugElement.query(By.directive(ClrLayout));
       const directive = component.injector.get(ClrLayout);
@@ -55,7 +55,7 @@ describe('Forms common utilities', () => {
 
     it('ignores invalid layout types', function () {
       const testClass = customTestComponentFactory('invalid' as ClrFormLayout);
-      TestBed.configureTestingModule({ declarations: [ClrLayout, testClass] });
+      TestBed.configureTestingModule({ imports: [ClrLayout], declarations: [testClass] });
       const fixture = TestBed.createComponent(testClass);
       const service = fixture.debugElement.injector.get(LayoutService);
       renderFixture(fixture);
@@ -65,7 +65,7 @@ describe('Forms common utilities', () => {
 
     it('label should have a default size of 2', () => {
       const testClass = customTestComponentFactory(ClrFormLayout.HORIZONTAL);
-      TestBed.configureTestingModule({ declarations: [ClrLayout, testClass] });
+      TestBed.configureTestingModule({ imports: [ClrLayout], declarations: [testClass] });
       const fixture = TestBed.createComponent(testClass);
       const service = fixture.debugElement.injector.get(LayoutService);
       renderFixture(fixture);
@@ -75,7 +75,7 @@ describe('Forms common utilities', () => {
 
     it('layout service should properly validate label sizes', () => {
       const testClass = customTestComponentFactory(ClrFormLayout.HORIZONTAL);
-      TestBed.configureTestingModule({ declarations: [ClrLayout, testClass] });
+      TestBed.configureTestingModule({ imports: [ClrLayout], declarations: [testClass] });
       const fixture = TestBed.createComponent(testClass);
       const service = fixture.debugElement.injector.get(LayoutService);
       renderFixture(fixture);
@@ -97,7 +97,7 @@ describe('Forms common utilities', () => {
 
     it('horizontal layout label that are out of (1, 12) range should default to size of 2', () => {
       const testClass = customTestComponentFactory(ClrFormLayout.HORIZONTAL, true, -1);
-      TestBed.configureTestingModule({ declarations: [ClrLayout, testClass] });
+      TestBed.configureTestingModule({ imports: [ClrLayout], declarations: [testClass] });
       const fixture = TestBed.createComponent(testClass);
       const service = fixture.debugElement.injector.get(LayoutService);
       renderFixture(fixture);
@@ -107,7 +107,7 @@ describe('Forms common utilities', () => {
 
     it('compact layout label that are out of (1, 12) range should default to size of 2', () => {
       const testClass = customTestComponentFactory(ClrFormLayout.COMPACT, true, -1);
-      TestBed.configureTestingModule({ declarations: [ClrLayout, testClass] });
+      TestBed.configureTestingModule({ imports: [ClrLayout], declarations: [testClass] });
       const fixture = TestBed.createComponent(testClass);
       const service = fixture.debugElement.injector.get(LayoutService);
       renderFixture(fixture);
@@ -117,7 +117,7 @@ describe('Forms common utilities', () => {
 
     it("vertical layout label shouldn't be able to set label size", () => {
       const testClass = customTestComponentFactory(ClrFormLayout.VERTICAL, true, 3);
-      TestBed.configureTestingModule({ declarations: [ClrLayout, testClass] });
+      TestBed.configureTestingModule({ imports: [ClrLayout], declarations: [testClass] });
       const fixture = TestBed.createComponent(testClass);
       const service = fixture.debugElement.injector.get(LayoutService);
       renderFixture(fixture);
@@ -127,7 +127,7 @@ describe('Forms common utilities', () => {
 
     it('ignores string label sizes for horizontal layout and defaults to 2', () => {
       const testClass = customTestComponentFactory(ClrFormLayout.HORIZONTAL, true, '2');
-      TestBed.configureTestingModule({ declarations: [ClrLayout, testClass] });
+      TestBed.configureTestingModule({ imports: [ClrLayout], declarations: [testClass] });
       const fixture = TestBed.createComponent(testClass);
       const service = fixture.debugElement.injector.get(LayoutService);
       renderFixture(fixture);
@@ -138,7 +138,7 @@ describe('Forms common utilities', () => {
 
     it('ignores boolean label sizes for horizontal layout and defaults to 2', () => {
       const testClass = customTestComponentFactory(ClrFormLayout.HORIZONTAL, true, true);
-      TestBed.configureTestingModule({ declarations: [ClrLayout, testClass] });
+      TestBed.configureTestingModule({ imports: [ClrLayout], declarations: [testClass] });
       const fixture = TestBed.createComponent(testClass);
       const service = fixture.debugElement.injector.get(LayoutService);
       renderFixture(fixture);
@@ -149,7 +149,7 @@ describe('Forms common utilities', () => {
 
     it('ignores object label sizes for horizontal layout and defaults to 2', () => {
       const testClass = customTestComponentFactory(ClrFormLayout.HORIZONTAL, true, new Object());
-      TestBed.configureTestingModule({ declarations: [ClrLayout, testClass] });
+      TestBed.configureTestingModule({ imports: [ClrLayout], declarations: [testClass] });
       const fixture = TestBed.createComponent(testClass);
       const service = fixture.debugElement.injector.get(LayoutService);
       renderFixture(fixture);
@@ -160,7 +160,7 @@ describe('Forms common utilities', () => {
 
     it('ignores null label sizes for horizontal layout and defaults to 2', () => {
       const testClass = customTestComponentFactory(ClrFormLayout.HORIZONTAL, true, null);
-      TestBed.configureTestingModule({ declarations: [ClrLayout, testClass] });
+      TestBed.configureTestingModule({ imports: [ClrLayout], declarations: [testClass] });
       const fixture = TestBed.createComponent(testClass);
       const service = fixture.debugElement.injector.get(LayoutService);
       renderFixture(fixture);
@@ -171,7 +171,7 @@ describe('Forms common utilities', () => {
 
     it('ignores undefined label sizes for horizontal layout and defaults to 2', () => {
       const testClass = customTestComponentFactory(ClrFormLayout.HORIZONTAL, true);
-      TestBed.configureTestingModule({ declarations: [ClrLayout, testClass] });
+      TestBed.configureTestingModule({ imports: [ClrLayout], declarations: [testClass] });
       const fixture = TestBed.createComponent(testClass);
       const service = fixture.debugElement.injector.get(LayoutService);
       renderFixture(fixture);
@@ -183,7 +183,7 @@ describe('Forms common utilities', () => {
 
     it('ignores string label sizes for compact layout and defaults to 2', () => {
       const testClass = customTestComponentFactory(ClrFormLayout.COMPACT, true, '2');
-      TestBed.configureTestingModule({ declarations: [ClrLayout, testClass] });
+      TestBed.configureTestingModule({ imports: [ClrLayout], declarations: [testClass] });
       const fixture = TestBed.createComponent(testClass);
       const service = fixture.debugElement.injector.get(LayoutService);
       renderFixture(fixture);
@@ -194,7 +194,7 @@ describe('Forms common utilities', () => {
 
     it('ignores boolean label sizes for compact layout and defaults to 2', () => {
       const testClass = customTestComponentFactory(ClrFormLayout.COMPACT, true, true);
-      TestBed.configureTestingModule({ declarations: [ClrLayout, testClass] });
+      TestBed.configureTestingModule({ imports: [ClrLayout], declarations: [testClass] });
       const fixture = TestBed.createComponent(testClass);
       const service = fixture.debugElement.injector.get(LayoutService);
       renderFixture(fixture);
@@ -205,7 +205,7 @@ describe('Forms common utilities', () => {
 
     it('ignores object label sizes for compact layout and defaults to 2', () => {
       const testClass = customTestComponentFactory(ClrFormLayout.COMPACT, true, new Object());
-      TestBed.configureTestingModule({ declarations: [ClrLayout, testClass] });
+      TestBed.configureTestingModule({ imports: [ClrLayout], declarations: [testClass] });
       const fixture = TestBed.createComponent(testClass);
       const service = fixture.debugElement.injector.get(LayoutService);
       renderFixture(fixture);
@@ -216,7 +216,7 @@ describe('Forms common utilities', () => {
 
     it('ignores null label sizes for compact layout and defaults to 2', () => {
       const testClass = customTestComponentFactory(ClrFormLayout.COMPACT, true, null);
-      TestBed.configureTestingModule({ declarations: [ClrLayout, testClass] });
+      TestBed.configureTestingModule({ imports: [ClrLayout], declarations: [testClass] });
       const fixture = TestBed.createComponent(testClass);
       const service = fixture.debugElement.injector.get(LayoutService);
       renderFixture(fixture);
@@ -227,7 +227,7 @@ describe('Forms common utilities', () => {
 
     it('ignores undefined label sizes for compact layout and defaults to 2', () => {
       const testClass = customTestComponentFactory(ClrFormLayout.COMPACT, true, undefined);
-      TestBed.configureTestingModule({ declarations: [ClrLayout, testClass] });
+      TestBed.configureTestingModule({ imports: [ClrLayout], declarations: [testClass] });
       const fixture = TestBed.createComponent(testClass);
       const service = fixture.debugElement.injector.get(LayoutService);
       renderFixture(fixture);

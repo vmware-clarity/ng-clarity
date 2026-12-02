@@ -247,17 +247,22 @@ describe('appfx-wizard', () => {
   const page4Title = 'Page 4 Title';
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [ClrAlertModule, ClrSignpostModule, ClrSpinnerModule, ClrWizardModule, ClrIcon, AppfxWizardTestModule],
-      declarations: [
+      imports: [
+        ClrAlertModule,
+        ClrSignpostModule,
+        ClrSpinnerModule,
+        ClrWizardModule,
+        ClrIcon,
+        AppfxWizardTestModule,
         Spinner,
         WizardComponent,
         StepContainer,
         ValidationBanner,
         ValidationBannerInternal,
         WorkflowModelMonitor,
-        MockPropertyViewComponent,
         SummaryComponent,
       ],
+      declarations: [MockPropertyViewComponent],
       providers: [
         {
           provide: WorkflowConfigurationService,

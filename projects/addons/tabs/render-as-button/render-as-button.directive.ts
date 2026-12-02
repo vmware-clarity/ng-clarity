@@ -18,10 +18,7 @@ const resources = {
  * Toggles CSS classes on a ClrTabLink to switch between default tab style and
  * a button-like appearance, enabling more versatile use of clr-tabs.
  */
-@Directive({
-  selector: '[renderAsButton]',
-  standalone: false,
-})
+@Directive({ selector: '[renderAsButton]' })
 export class RenderAsButtonDirective implements OnChanges, AfterViewInit {
   @Input() renderAsButton: boolean = true;
 

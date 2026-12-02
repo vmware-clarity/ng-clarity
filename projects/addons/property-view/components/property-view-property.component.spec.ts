@@ -157,8 +157,8 @@ describe('PropertyViewPropertyComponent', () => {
     };
 
     TestBed.configureTestingModule({
-      imports: [TestModule],
-      declarations: [PropertyViewPropertyComponent, PropertyViewPropertyValueContainerMockComponent],
+      imports: [TestModule, PropertyViewPropertyComponent],
+      declarations: [PropertyViewPropertyValueContainerMockComponent],
     });
 
     testContext.propertyViewConfigProvider = {

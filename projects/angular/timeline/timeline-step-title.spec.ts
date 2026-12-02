@@ -19,7 +19,8 @@ describe('Timeline', () => {
 
     beforeEach(() => {
       TestBed.configureTestingModule({
-        declarations: [ClrTimelineStepTitle, TestTimelineStepTitle],
+        imports: [ClrTimelineStepTitle],
+        declarations: [TestTimelineStepTitle],
         providers: [TimelineStepIdService],
       });
 

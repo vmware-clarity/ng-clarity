@@ -98,7 +98,8 @@ describe('Dropdown', () => {
       // applied after the template attribute and used to hard-code menuitem over it.
       it('takes the role written on the item', () => {
         TestBed.configureTestingModule({
-          declarations: [ClrDropdownItem, CustomRoleTest],
+          imports: [ClrDropdownItem],
+          declarations: [CustomRoleTest],
           providers: [{ provide: ClrDropdown, useValue: {} }, ROOT_DROPDOWN_PROVIDER],
         });
 

@@ -25,7 +25,6 @@ import { ColumnMoveDirection, DatagridColumnsOrderDirective } from './datagrid-c
 @Directive({
   selector: '[appfxColumnMoveAction]',
   exportAs: 'appfxColumnMoveAction',
-  standalone: false,
 })
 export class ColumnMoveActionDirective {
   @Input('appfxColumnMoveAction') direction!: ColumnMoveDirection;

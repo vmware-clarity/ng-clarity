@@ -6,6 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, Input, Optional } from '@angular/core';
+import { angleIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
 import { ClrCommonStringsService, HeadingLevel } from '@clr/angular/utils';
 
 import { ClrCard } from './card';
@@ -18,7 +19,7 @@ import { ClrCard } from './card';
     '[class.clr-card-header]': 'true',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false,
+  imports: [ClrIcon],
 })
 export class ClrCardHeader {
   /**
@@ -29,5 +30,7 @@ export class ClrCardHeader {
   constructor(
     @Optional() protected readonly card: ClrCard,
     protected readonly commonStrings: ClrCommonStringsService
-  ) {}
+  ) {
+    ClarityIcons.addIcons(angleIcon);
+  }
 }

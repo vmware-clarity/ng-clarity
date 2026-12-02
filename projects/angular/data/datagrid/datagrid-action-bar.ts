@@ -11,7 +11,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   selector: 'clr-dg-action-bar',
   template: `<ng-content></ng-content>`,
   host: { '[class.datagrid-action-bar]': 'true' },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [],
 })
 export class ClrDatagridActionBar {}

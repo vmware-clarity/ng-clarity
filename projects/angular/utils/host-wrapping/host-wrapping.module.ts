@@ -13,7 +13,7 @@ import { EmptyAnchor } from './empty-anchor';
  * Internal module, please do not export!
  */
 @NgModule({
-  declarations: [EmptyAnchor],
+  imports: [EmptyAnchor],
   exports: [EmptyAnchor],
 })
 export class ClrHostWrappingModule {}

@@ -12,7 +12,6 @@ import { AppfxTranslateService } from './translate.service';
 @Pipe({
   name: 'translate',
   pure: false,
-  standalone: false,
 })
 export class TranslatePipe implements PipeTransform {
   constructor(private readonly appfxTranslateService: AppfxTranslateService) {}

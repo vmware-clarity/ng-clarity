@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgClass } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -13,14 +14,18 @@ import {
   forwardRef,
   inject,
   Input,
+  Optional,
   ViewChild,
 } from '@angular/core';
 import {
   ClrAbstractContainer,
+  ClrControlLabel,
   ControlClassService,
   ControlIdService,
+  LayoutService,
   NgControlService,
 } from '@clr/angular/forms/common';
+import { ClarityIcons, ClrIcon, folderOpenIcon, timesIcon } from '@clr/angular/icon';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
 import { ClrFileInput } from './file-input';
@@ -99,8 +104,8 @@ import { ClrFileError, ClrFileSuccess } from './file-messages';
     '[class.clr-row]': 'addGrid()',
   },
   providers: [NgControlService, ControlIdService, ControlClassService],
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrControlLabel, NgClass, ClrIcon],
 })
 export class ClrFileInputContainer extends ClrAbstractContainer {
   @Input('clrButtonLabel') customButtonLabel?: string;
@@ -116,6 +121,15 @@ export class ClrFileInputContainer extends ClrAbstractContainer {
   @ContentChild(ClrFileError) private readonly fileErrorComponent!: ClrFileError;
 
   private readonly commonStrings = inject(ClrCommonStringsService);
+
+  constructor(
+    @Optional() layoutService: LayoutService,
+    controlClassService: ControlClassService,
+    ngControlService: NgControlService
+  ) {
+    super(layoutService, controlClassService, ngControlService);
+    ClarityIcons.addIcons(folderOpenIcon, timesIcon);
+  }
 
   protected get accept() {
     return this.fileInput.elementRef.nativeElement.accept;

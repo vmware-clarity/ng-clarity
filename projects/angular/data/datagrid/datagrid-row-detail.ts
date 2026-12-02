@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgTemplateOutlet } from '@angular/common';
 import {
   AfterContentInit,
   AfterViewChecked,
@@ -31,6 +32,7 @@ import { DisplayModeService } from './providers/display-mode.service';
 import { ExpandableRowsCount } from './providers/global-expandable-rows';
 import { RowActionService } from './providers/row-action-service';
 import { Selection } from './providers/selection';
+import { DatagridCellRenderer } from './render/cell-renderer';
 
 /**
  * Generic bland container serving various purposes for Datagrid.
@@ -78,8 +80,8 @@ import { Selection } from './providers/selection';
     '[attr.id]': 'expand.expandableId',
     role: 'row',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgTemplateOutlet, ClrDatagridCell, DatagridCellRenderer],
 })
 export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, AfterViewChecked, OnDestroy {
   @Input('clrRowDetailBeginningAriaText') _beginningOfExpandableContentAriaText?: string;

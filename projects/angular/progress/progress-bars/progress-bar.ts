@@ -16,7 +16,6 @@ import { isBooleanAttributeSet } from '@clr/angular/utils';
       <span>{{ displayValue }}</span>
     }
   `,
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrProgressBar {

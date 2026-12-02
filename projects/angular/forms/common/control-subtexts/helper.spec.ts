@@ -30,7 +30,8 @@ describe('Forms common utilities', () => {
 
       beforeEach(async function () {
         TestBed.configureTestingModule({
-          declarations: [ClrControlHelper, SimpleTest],
+          imports: [ClrControlHelper],
+          declarations: [SimpleTest],
           providers: [ControlIdService],
         }).compileComponents();
         fixture = TestBed.createComponent(SimpleTest);
@@ -58,7 +59,8 @@ describe('Forms common utilities', () => {
 
       beforeEach(async function () {
         TestBed.configureTestingModule({
-          declarations: [ClrControlHelper, SimpleTest],
+          imports: [ClrControlHelper],
+          declarations: [SimpleTest],
           providers: [ControlIdService, ContainerIdService],
         }).compileComponents();
         fixture = TestBed.createComponent(SimpleTest);

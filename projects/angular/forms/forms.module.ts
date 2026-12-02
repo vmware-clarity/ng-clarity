@@ -5,7 +5,6 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
 import { ClrComboboxModule } from '@clr/angular/forms/combobox';
@@ -22,7 +21,6 @@ import { ClrSelectModule } from '@clr/angular/forms/select';
 import { ClrTextareaModule } from '@clr/angular/forms/textarea';
 
 @NgModule({
-  imports: [CommonModule],
   exports: [
     ClrCommonFormsModule,
     ClrCheckboxModule,

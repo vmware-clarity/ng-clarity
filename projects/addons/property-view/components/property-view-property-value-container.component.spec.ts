@@ -27,8 +27,7 @@ describe('PropertyViewPropertyValueContainerComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [CommonModule, TestModule],
-      declarations: [PropertyViewPropertyValueContainerComponent],
+      imports: [CommonModule, TestModule, PropertyViewPropertyValueContainerComponent],
     });
     testContext.fixture = TestBed.createComponent<PropertyViewPropertyValueContainerComponent<MockModel>>(
       PropertyViewPropertyValueContainerComponent

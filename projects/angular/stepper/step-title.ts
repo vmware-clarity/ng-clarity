@@ -12,6 +12,6 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   template: `<ng-content></ng-content>`,
   host: { '[class.clr-stepper-title]': 'true' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false,
+  imports: [],
 })
 export class ClrStepTitle {}

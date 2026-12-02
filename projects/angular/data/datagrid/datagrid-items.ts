@@ -21,10 +21,7 @@ import { Subscription } from 'rxjs';
 
 import { Items } from './providers/items';
 
-@Directive({
-  selector: '[clrDgItems][clrDgItemsOf]',
-  standalone: false,
-})
+@Directive({ selector: '[clrDgItems][clrDgItemsOf]' })
 export class ClrDatagridItems<T> implements DoCheck, OnDestroy {
   private iterableProxy: NgForOf<T>;
   private _rawItems!: T[];

@@ -104,8 +104,16 @@ describe('GeneralFilterComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [ClrInputModule, ClrSelectModule, CommonModule, FormsModule, ReactiveFormsModule, ClrIcon],
-      declarations: [FilterFormComponent, GeneralFilterComponent],
+      imports: [
+        ClrInputModule,
+        ClrSelectModule,
+        CommonModule,
+        FormsModule,
+        ReactiveFormsModule,
+        ClrIcon,
+        FilterFormComponent,
+        GeneralFilterComponent,
+      ],
       providers: [DatagridFiltersStrings],
     });
     testContext.fixture = TestBed.createComponent(GeneralFilterComponent);

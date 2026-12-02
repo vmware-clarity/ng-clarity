@@ -83,8 +83,12 @@ describe('wizard-page-container.component.spec', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       // ErrorComponent and what its template uses are here because the container creates it on an activation error.
-      imports: [ClrAlertModule, ClrStackViewModule, ClrIcon, CommonModule, ThisTestModule],
-      declarations: [
+      imports: [
+        ClrAlertModule,
+        ClrStackViewModule,
+        ClrIcon,
+        CommonModule,
+        ThisTestModule,
         StepContainerComponent,
         ValidationBannerComponent,
         ValidationBannerInternalComponent,

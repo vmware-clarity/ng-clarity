@@ -12,7 +12,6 @@ import { DateTimeFormatOptions, DateTimeService } from './date-time.service';
 @Pipe({
   name: 'dateTime',
   pure: false,
-  standalone: false,
 })
 export class DateTimePipe implements PipeTransform {
   constructor(private readonly dateTimeService: DateTimeService) {}

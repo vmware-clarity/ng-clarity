@@ -43,8 +43,15 @@ describe('AppfxCardContainerComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [CommonModule, ClrDropdownModule, DragDropModule, AppfxTranslateModule],
-      declarations: [AppfxCardComponent, AppfxCardContainerComponent, AppfxCardContainerSettingsComponent],
+      imports: [
+        CommonModule,
+        ClrDropdownModule,
+        DragDropModule,
+        AppfxTranslateModule,
+        AppfxCardComponent,
+        AppfxCardContainerComponent,
+        AppfxCardContainerSettingsComponent,
+      ],
       providers: [
         DragAndDropGroupService,
         { provide: PersistenceService, useValue: {} },

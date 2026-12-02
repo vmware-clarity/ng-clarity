@@ -19,7 +19,6 @@ import { ClrDatagridColumnActions } from './datagrid-column-actions';
 @Directive({
   selector: '[clrDgColumnAction]',
   providers: [BASIC_FOCUSABLE_ITEM_PROVIDER],
-  standalone: false,
 })
 export class ClrDatagridColumnAction extends ClrDropdownItem {
   /**

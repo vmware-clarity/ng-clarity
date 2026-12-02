@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { AsyncPipe, NgClass, NgIf, NgStyle } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -19,20 +20,24 @@ import {
   ViewChild,
 } from '@angular/core';
 import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
-import { Tabs } from '@clr/addons/tabs';
+import { TabLinksComponent, Tabs, TabsComponent } from '@clr/addons/tabs';
 import {
   CloseHandler,
   formatError,
   modalServiceToken,
   ModelChange,
+  SpinnerComponent,
   Step,
   StepValidationState,
   TabLayout,
+  ValidationBannerComponent,
   WorkflowConfigurationService,
   WorkflowModel,
   WorkflowModelMonitor,
+  WorkflowModelMonitorComponent,
 } from '@clr/addons/var';
 import { WorkflowStrings } from '@clr/addons/workflow/strings';
+import { ClrModal, ClrModalBody } from '@clr/angular/modal';
 import { isObservable, Observable, of, Subscription } from 'rxjs';
 import { filter, take } from 'rxjs/operators';
 
@@ -67,9 +72,21 @@ import { DefaultButton, ModalSize } from './multi-page-dialog.model';
 @Component({
   selector: 'appfx-dialog',
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false,
   templateUrl: 'multi-page-dialog.component.html',
   styleUrls: ['multi-page-dialog.component.scss', 'multi-page-dialog.a11y.scss'],
+  imports: [
+    ClrModal,
+    NgClass,
+    NgIf,
+    WorkflowModelMonitorComponent,
+    TabLinksComponent,
+    ClrModalBody,
+    NgStyle,
+    SpinnerComponent,
+    ValidationBannerComponent,
+    TabsComponent,
+    AsyncPipe,
+  ],
 })
 export class DialogComponent implements OnInit, OnDestroy {
   /** The title of the dialog. */

@@ -5,21 +5,9 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
-import {
-  angleIcon,
-  ClarityIcons,
-  ClrIcon,
-  errorStandardIcon,
-  successStandardIcon,
-  windowCloseIcon,
-} from '@clr/angular/icon';
-import { ClrPopoverModuleNext } from '@clr/angular/popover/common';
-import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
-import { ClrConditionalModule, ClrKeyFocusModule } from '@clr/angular/utils';
+import { ClrConditionalModule } from '@clr/angular/utils';
 
 import { ClrCombobox } from './combobox';
 import { ClrComboboxContainer } from './combobox-container';
@@ -31,16 +19,6 @@ import { ClrOptions } from './options';
 
 @NgModule({
   imports: [
-    CommonModule,
-    FormsModule,
-    ClrIcon,
-    ClrKeyFocusModule,
-    ClrCommonFormsModule,
-    ClrConditionalModule,
-    ClrPopoverModuleNext,
-    ClrSpinnerModule,
-  ],
-  declarations: [
     ClrCombobox,
     ClrComboboxContainer,
     ClrOptions,
@@ -61,8 +39,4 @@ import { ClrOptions } from './options';
     ClrOptionItems,
   ],
 })
-export class ClrComboboxModule {
-  constructor() {
-    ClarityIcons.addIcons(successStandardIcon, errorStandardIcon, angleIcon, windowCloseIcon);
-  }
-}
+export class ClrComboboxModule {}

@@ -17,14 +17,23 @@ import {
   PLATFORM_ID,
   viewChild,
 } from '@angular/core';
+import { ClarityIcons, ClrIcon, ellipsisVerticalIcon } from '@clr/angular/icon';
 import {
+  ClrPopoverContent,
   ClrPopoverHostDirective,
+  ClrPopoverOpenCloseButton,
+  ClrPopoverOrigin,
   ClrPopoverPosition,
   ClrPopoverService,
   ClrPopoverType,
   mapPopoverKeyToPosition,
 } from '@clr/angular/popover/common';
-import { ClrCommonStringsService, ClrKeyFocus, uniqueIdFactory } from '@clr/angular/utils';
+import {
+  CdkTrapFocusModule_CdkTrapFocus,
+  ClrCommonStringsService,
+  ClrKeyFocus,
+  uniqueIdFactory,
+} from '@clr/angular/utils';
 import { Subscription } from 'rxjs';
 
 import { RowActionService } from './providers/row-action-service';
@@ -71,8 +80,15 @@ let clrDgActionId = 0;
       <ng-content></ng-content>
     </div>
   `,
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    ClrPopoverOrigin,
+    ClrPopoverOpenCloseButton,
+    ClrIcon,
+    ClrPopoverContent,
+    ClrKeyFocus,
+    CdkTrapFocusModule_CdkTrapFocus,
+  ],
 })
 export class ClrDatagridActionOverflow implements OnDestroy {
   @Input('clrDgActionOverflowButtonLabel') buttonLabel?: string;
@@ -98,6 +114,7 @@ export class ClrDatagridActionOverflow implements OnDestroy {
     @Inject(PLATFORM_ID) private platformId: any,
     private popoverService: ClrPopoverService
   ) {
+    ClarityIcons.addIcons(ellipsisVerticalIcon);
     rowActionService.register();
     this.subscriptions.push(
       popoverService.openChange.subscribe(openState => {

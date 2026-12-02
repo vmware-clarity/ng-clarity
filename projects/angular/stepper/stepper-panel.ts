@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { isPlatformBrowser } from '@angular/common';
+import { AsyncPipe, isPlatformBrowser, NgClass } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -22,6 +22,7 @@ import {
 } from '@angular/core';
 import { FormGroupName, NgModelGroup } from '@angular/forms';
 import { CollapsiblePanel } from '@clr/angular/collapsible-panel';
+import { angleIcon, ClarityIcons, ClrIcon, errorStandardIcon, successStandardIcon } from '@clr/angular/icon';
 import { ClrCommonStringsService, IfExpandService, triggerAllFormControlValidation } from '@clr/angular/utils';
 import { Observable, Subscription } from 'rxjs';
 import { filter, map, pairwise, startWith, tap } from 'rxjs/operators';
@@ -37,7 +38,7 @@ import { ClrStepDescription } from './step-description';
   host: { '[class.clr-stepper-panel]': 'true' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [IfExpandService],
-  standalone: false,
+  imports: [NgClass, ClrIcon, AsyncPipe],
 })
 export class ClrStepperPanel extends CollapsiblePanel implements OnInit {
   @ViewChild('headerButton') headerButton!: ElementRef<HTMLButtonElement>;
@@ -58,6 +59,7 @@ export class ClrStepperPanel extends CollapsiblePanel implements OnInit {
     ifExpandService: IfExpandService,
     cdr: ChangeDetectorRef
   ) {
+    ClarityIcons.addIcons(angleIcon, errorStandardIcon, successStandardIcon);
     if (!stepperService) {
       throw new Error('clr-stepper-panel should only be used inside of clrStepper');
     }

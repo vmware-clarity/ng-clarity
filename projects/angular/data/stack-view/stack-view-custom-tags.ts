@@ -8,10 +8,7 @@
 import { ChangeDetectionStrategy, Component, Directive, Input, OnInit } from '@angular/core';
 import { uniqueIdFactory } from '@clr/angular/utils';
 
-@Directive({
-  selector: 'clr-stack-content',
-  standalone: false,
-})
+@Directive({ selector: 'clr-stack-content' })
 export class ClrStackViewCustomTags {
   // No behavior
   // The only purpose is to "declare" the tag in Angular
@@ -23,8 +20,8 @@ export class ClrStackViewCustomTags {
   host: {
     '[attr.id]': 'id',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [],
 })
 export class ClrStackViewLabel implements OnInit {
   private _generatedId: string | null = null;

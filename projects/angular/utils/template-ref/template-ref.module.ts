@@ -5,14 +5,12 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 
 import { TemplateRefContainer } from './template-ref-container';
 
 @NgModule({
-  imports: [CommonModule],
-  declarations: [TemplateRefContainer],
+  imports: [TemplateRefContainer],
   exports: [TemplateRefContainer],
 })
 export class ClrTemplateRefModule {}

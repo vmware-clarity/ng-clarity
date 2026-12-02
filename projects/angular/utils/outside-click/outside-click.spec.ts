@@ -20,7 +20,7 @@ describe('Outside click', () => {
   let host: HTMLElement, button: HTMLElement, outside: HTMLElement;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ declarations: [OutsideClick, FullTest] });
+    TestBed.configureTestingModule({ imports: [OutsideClick], declarations: [FullTest] });
     fixture = TestBed.createComponent(FullTest);
     renderFixture(fixture);
     testComponent = fixture.componentInstance;

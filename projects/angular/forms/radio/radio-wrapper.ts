@@ -21,8 +21,8 @@ import { ClrControlLabel, ControlIdService } from '@clr/angular/forms/common';
     '[class.clr-radio-wrapper]': 'true',
   },
   providers: [ControlIdService],
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrControlLabel],
 })
 export class ClrRadioWrapper implements OnInit {
   @ContentChild(ClrControlLabel, { static: true }) label!: ClrControlLabel;

@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgComponentOutlet, NgFor, NgIf } from '@angular/common';
 import type { QueryList } from '@angular/core';
 import {
   AfterContentInit,
@@ -31,19 +32,38 @@ import {
   modalServiceToken,
   ModelChange,
   RelevanceService,
+  SpinnerComponent,
   Step,
   StepContainer,
+  StepContainerComponent,
   StepInternal,
   StepValidationState,
+  ValidationBannerComponent,
   WizardFooterConfig,
   WorkflowConfigurationService,
   WorkflowModel,
   WorkflowModelManager,
   WorkflowModelMonitor,
+  WorkflowModelMonitorComponent,
 } from '@clr/addons/var';
 import { WorkflowStrings } from '@clr/addons/workflow/strings';
-import { ClarityIcons, dotCircleIcon } from '@clr/angular/icon';
-import type { ClrWizard } from '@clr/angular/wizard';
+import {
+  angleIcon,
+  barsIcon,
+  ClarityIcons,
+  ClrIcon,
+  dotCircleIcon,
+  pencilIcon,
+  successStandardIcon,
+} from '@clr/angular/icon';
+import {
+  ClrWizard,
+  ClrWizardButton,
+  ClrWizardPage,
+  ClrWizardPageNavTitle,
+  ClrWizardPageTitle,
+  ClrWizardTitle,
+} from '@clr/angular/wizard';
 import { combineLatest, Observable, of, ReplaySubject, Subject, Subscription } from 'rxjs';
 import { filter, map, switchMap, take, tap } from 'rxjs/operators';
 
@@ -57,10 +77,25 @@ import { SummaryModel } from './summary/summary.model';
 @Component({
   selector: 'appfx-wizard',
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false,
   templateUrl: 'wizard.component.html',
   styleUrls: ['wizard.component.scss'],
   providers: [RelevanceService, WorkflowModelManager],
+  imports: [
+    ClrWizard,
+    NgIf,
+    ClrWizardTitle,
+    ClrIcon,
+    WorkflowModelMonitorComponent,
+    NgComponentOutlet,
+    ClrWizardButton,
+    ClrWizardPage,
+    ClrWizardPageTitle,
+    ValidationBannerComponent,
+    NgFor,
+    ClrWizardPageNavTitle,
+    StepContainerComponent,
+    SpinnerComponent,
+  ],
 })
 export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterContentInit {
   /**
@@ -156,6 +191,7 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
      */
     @Inject(modalServiceToken) @Optional() openModalComponent?: boolean
   ) {
+    ClarityIcons.addIcons(angleIcon, barsIcon, pencilIcon, successStandardIcon);
     if (openModalComponent === false) {
       // This means that the Wizard was opened using ModalService, but using wrong method.
       throw new Error('AppFx Wizard must be opened using ModalService.openModalComponent method.');

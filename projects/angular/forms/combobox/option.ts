@@ -18,6 +18,7 @@ import { ClrCommonStringsService, uniqueIdFactory } from '@clr/angular/utils';
 
 import { ComboboxFocusHandler, OptionData as OptionProxy } from './providers/combobox-focus-handler.service';
 import { OptionSelectionService } from './providers/option-selection.service';
+
 @Component({
   selector: 'clr-option',
   template: `
@@ -33,8 +34,8 @@ import { OptionSelectionService } from './providers/option-selection.service';
     '[attr.tabindex]': '-1',
     '[attr.id]': 'optionId',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [],
 })
 export class ClrOption<T> implements OnInit {
   // A proxy with only the necessary data to be used for a11y and the focus handler service.

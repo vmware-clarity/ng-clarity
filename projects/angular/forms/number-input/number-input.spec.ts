@@ -10,7 +10,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, FormsModule, NgControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
-import { renderFixture } from '@clr/angular/utils/testing';
+import { declareForTesting, renderFixture } from '@clr/angular/utils/testing';
 
 import { ClrNumberInput } from './number-input';
 import { ClrNumberInputContainer } from './number-input-container';
@@ -88,8 +88,8 @@ describe('Number Input component', () => {
 
       beforeEach(() => {
         TestBed.configureTestingModule({
-          imports: [FormsModule, ClrCommonFormsModule, ReactiveFormsModule],
-          declarations: [ClrNumberInputContainer, ClrNumberInput, NoFormControlTest],
+          imports: [FormsModule, ClrCommonFormsModule, ReactiveFormsModule, ClrNumberInputContainer, ClrNumberInput],
+          declarations: [NoFormControlTest],
         });
         fixture = TestBed.createComponent(NoFormControlTest);
         control = fixture.debugElement.query(By.directive(ClrNumberInput));
@@ -137,8 +137,10 @@ function inputSpec(
 
     beforeEach(() => {
       TestBed.configureTestingModule({
-        imports: [FormsModule, ClrCommonFormsModule, ReactiveFormsModule],
-        declarations: [testContainer, testControl, testComponent],
+        ...declareForTesting(
+          [testContainer, testControl, testComponent],
+          [FormsModule, ClrCommonFormsModule, ReactiveFormsModule]
+        ),
       });
       fixture = TestBed.createComponent(testComponent);
       control = fixture.debugElement.query(By.directive(testControl));

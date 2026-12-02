@@ -35,7 +35,6 @@ import { ClrStackView } from './stack-view';
       }
     `,
   ],
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrStackHeader {

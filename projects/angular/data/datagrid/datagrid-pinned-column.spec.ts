@@ -10,6 +10,7 @@ import {
   Component,
   Directive,
   Input,
+  OnDestroy,
   OnInit,
   TemplateRef,
   ViewContainerRef,
@@ -321,8 +322,10 @@ class RowDetailTest {
   selector: '[testFakeLoader]',
   standalone: false,
 })
-class TestFakeLoader implements OnInit {
+class TestFakeLoader implements OnInit, OnDestroy {
   @Input('testFakeLoader') slow = false;
+
+  private timer?: ReturnType<typeof setTimeout>;
 
   constructor(
     private template: TemplateRef<any>,
@@ -333,13 +336,18 @@ class TestFakeLoader implements OnInit {
   ngOnInit() {
     if (this.slow) {
       this.loading.loadingState = ClrLoadingState.LOADING;
-      setTimeout(() => {
+      this.timer = setTimeout(() => {
         this.container.createEmbeddedView(this.template);
         this.loading.loadingState = ClrLoadingState.DEFAULT;
       });
     } else {
       this.container.createEmbeddedView(this.template);
     }
+  }
+
+  // A test that ends while the cells are still loading must not create them in a destroyed view.
+  ngOnDestroy() {
+    clearTimeout(this.timer);
   }
 }
 

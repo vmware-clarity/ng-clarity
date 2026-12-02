@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgTemplateOutlet } from '@angular/common';
 import {
   AfterContentInit,
   ChangeDetectionStrategy,
@@ -19,6 +20,7 @@ import {
   ViewChild,
   ViewContainerRef,
 } from '@angular/core';
+import { ClarityIcons, ClrIcon, ellipsisHorizontalIcon } from '@clr/angular/icon';
 import { ClrPopoverHostDirective, ClrPopoverService } from '@clr/angular/popover/common';
 import { ClrCommonStringsService, ClrKeyFocus, IfActiveService } from '@clr/angular/utils';
 import { Subscription } from 'rxjs';
@@ -95,8 +97,8 @@ import { TABS_ID, TABS_ID_PROVIDER } from './tabs-id.provider';
   `,
   providers: [IfActiveService, TabsService, TABS_ID_PROVIDER],
   hostDirectives: [ClrPopoverHostDirective],
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrKeyFocus, NgTemplateOutlet, ClrIcon, ClrTabOverflowContent],
 })
 export class ClrTabs implements AfterContentInit, OnDestroy {
   tabLinkElements: HTMLElement[] = [];
@@ -120,7 +122,9 @@ export class ClrTabs implements AfterContentInit, OnDestroy {
     public tabsService: TabsService,
     @Inject(TABS_ID) public tabsId: number,
     public commonStrings: ClrCommonStringsService
-  ) {}
+  ) {
+    ClarityIcons.addIcons(ellipsisHorizontalIcon);
+  }
 
   @Input('clrLayout')
   get layout(): TabsLayout | string {

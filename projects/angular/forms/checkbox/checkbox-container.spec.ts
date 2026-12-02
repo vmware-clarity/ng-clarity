@@ -136,8 +136,8 @@ describe('Checkbox component', () => {
     describe('aria-labelledby', () => {
       function createFixture<T>(testComponent: Type<T>) {
         TestBed.configureTestingModule({
-          imports: [ClrIcon, ClrCommonFormsModule, FormsModule],
-          declarations: [ClrCheckboxContainer, ClrCheckboxWrapper, ClrCheckbox, testComponent],
+          imports: [ClrIcon, ClrCommonFormsModule, FormsModule, ClrCheckboxContainer, ClrCheckboxWrapper, ClrCheckbox],
+          declarations: [testComponent],
           providers: [NgControlService, LayoutService],
         });
         const fixture = TestBed.createComponent(testComponent);
@@ -180,8 +180,8 @@ describe('Checkbox component', () => {
 
       beforeEach(() => {
         TestBed.configureTestingModule({
-          imports: [ClrIcon, ClrCommonFormsModule, FormsModule],
-          declarations: [ClrCheckboxContainer, ClrCheckboxWrapper, ClrCheckbox, TemplateDrivenTest],
+          imports: [ClrIcon, ClrCommonFormsModule, FormsModule, ClrCheckboxContainer, ClrCheckboxWrapper, ClrCheckbox],
+          declarations: [TemplateDrivenTest],
           providers: [NgControlService, LayoutService],
         });
         fixture = TestBed.createComponent(TemplateDrivenTest);

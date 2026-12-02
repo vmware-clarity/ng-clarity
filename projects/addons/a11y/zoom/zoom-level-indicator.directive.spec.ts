@@ -41,7 +41,8 @@ describe('ZoomLevelIndicatorDirective', () => {
           useClass: ZoomLevelServiceMock,
         },
       ],
-      declarations: [ZoomLevelIndicatorDirective, DummyComponent],
+      imports: [ZoomLevelIndicatorDirective],
+      declarations: [DummyComponent],
     });
 
     testContext.fixture = TestBed.createComponent(DummyComponent);

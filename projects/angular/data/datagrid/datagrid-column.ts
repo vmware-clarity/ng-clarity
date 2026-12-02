@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgTemplateOutlet } from '@angular/common';
 import {
   booleanAttribute,
   ChangeDetectionStrategy,
@@ -27,15 +28,19 @@ import {
   ViewChild,
   ViewContainerRef,
 } from '@angular/core';
+import { arrowIcon, ClarityIcons, ClrIcon, pinIcon, twoWayArrowsIcon, unpinIcon } from '@clr/angular/icon';
 import { ClrPopoverHostDirective } from '@clr/angular/popover/common';
 import { ClrCommonStringsService, HostWrapper } from '@clr/angular/utils';
 import { BehaviorSubject, Subscription } from 'rxjs';
 
 import { DatagridPropertyComparator } from './built-in/comparators/datagrid-property-comparator';
+import { DatagridNumericFilter } from './built-in/filters/datagrid-numeric-filter';
 import { DatagridNumericFilterImpl } from './built-in/filters/datagrid-numeric-filter-impl';
 import { DatagridPropertyNumericFilter } from './built-in/filters/datagrid-property-numeric-filter';
 import { DatagridPropertyStringFilter } from './built-in/filters/datagrid-property-string-filter';
+import { DatagridStringFilter } from './built-in/filters/datagrid-string-filter';
 import { DatagridStringFilterImpl } from './built-in/filters/datagrid-string-filter-impl';
+import { ClrDatagridColumnSeparator } from './datagrid-column-separator';
 import { DatagridColumnChanges } from './enums/column-changes.enum';
 import { ClrDatagridAriaSortOrder, ClrDatagridSortOrder } from './enums/sort-order.enum';
 import { ColumnState } from './interfaces/column-state.interface';
@@ -129,7 +134,7 @@ import { WrappedColumn } from './wrapped-column';
     role: 'columnheader',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false,
+  imports: [NgTemplateOutlet, ClrIcon, DatagridStringFilter, DatagridNumericFilter, ClrDatagridColumnSeparator],
 })
 export class ClrDatagridColumn<T = any>
   extends DatagridFilterRegistrar<T, ClrDatagridFilterInterface<T>>
@@ -219,6 +224,7 @@ export class ClrDatagridColumn<T = any>
     @Optional() @Inject(COLUMN_STATE) private columnState: BehaviorSubject<ColumnState>
   ) {
     super(filters);
+    ClarityIcons.addIcons(arrowIcon, pinIcon, twoWayArrowsIcon, unpinIcon);
     this.subscriptions.push(this.listenForSortingChanges());
     this.subscriptions.push(this.listenForDetailPaneChanges());
   }

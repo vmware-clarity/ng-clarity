@@ -5,9 +5,22 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgClass, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { appfxMissingTranslationToken, AppfxTranslateService, appfxTranslationsToken } from '@clr/addons/translate';
+import {
+  appfxMissingTranslationToken,
+  AppfxTranslateService,
+  appfxTranslationsToken,
+  TranslatePipe,
+} from '@clr/addons/translate';
+import { ClrAlert, ClrAlertItem, ClrAlertText } from '@clr/angular/emphasis/alert';
+import { ClrTab, ClrTabContent, ClrTabLink, ClrTabs } from '@clr/angular/layout/tabs';
+import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
+import { ClrSpinner } from '@clr/angular/progress/spinner';
+import { ClrIfActive } from '@clr/angular/utils/conditional';
 
+import { CertificateViewerDetailsComponent } from '../certificate-viewer-details/certificate-viewer-details.component';
+import { CertificateViewerGeneralComponent } from '../certificate-viewer-general/certificate-viewer-general.component';
 import { translations } from '../certificate-viewer.l10n';
 import { KnownOids } from '../certificate.constants';
 import { arrayElementsEqual, missingTranslation } from '../certificate.util';
@@ -33,7 +46,6 @@ import { TopHeadingLevel } from '../models/heading-level.model';
  */
 @Component({
   selector: 'appfx-certificate-viewer',
-  standalone: false,
   templateUrl: 'certificate-viewer.component.html',
   styleUrls: ['certificate-viewer.component.scss'],
   providers: [
@@ -42,6 +54,28 @@ import { TopHeadingLevel } from '../models/heading-level.model';
     { provide: appfxTranslationsToken, useValue: translations },
   ],
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    NgIf,
+    ClrSpinner,
+    ClrAlert,
+    ClrAlertItem,
+    ClrAlertText,
+    NgTemplateOutlet,
+    ClrStopEscapePropagationDirective,
+    ClrPopoverHostDirective,
+    ClrTabs,
+    ClrTab,
+    ClrTabLink,
+    ClrIfActive,
+    ClrTabContent,
+    CertificateViewerGeneralComponent,
+    CertificateViewerDetailsComponent,
+    NgSwitch,
+    NgSwitchCase,
+    NgClass,
+    NgSwitchDefault,
+    TranslatePipe,
+  ],
 })
 export class CertificateViewerComponent implements OnChanges {
   readonly KnownOids = KnownOids;

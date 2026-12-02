@@ -41,8 +41,7 @@ describe('DatagridFilterComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [ClrInputModule],
-      declarations: [DatagridFilterComponent],
+      imports: [ClrInputModule, DatagridFilterComponent],
       providers: [
         { provide: DatagridStrings, useValue: {} },
         {

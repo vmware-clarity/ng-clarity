@@ -5,11 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule, Type } from '@angular/core';
-import { ClarityIcons, ClrIcon, infoCircleIcon, windowCloseIcon } from '@clr/angular/icon';
-import { ClrIfOpen, ClrPopoverModuleNext } from '@clr/angular/popover/common';
-import { ClrFocusOnViewInitModule } from '@clr/angular/utils';
+import { ClrIfOpen } from '@clr/angular/popover/common';
 
 import { ClrSignpost } from './signpost';
 import { ClrSignpostContent } from './signpost-content';
@@ -24,12 +21,7 @@ export const CLR_SIGNPOST_DIRECTIVES: Type<any>[] = [
 ];
 
 @NgModule({
-  imports: [CommonModule, ClrIcon, ClrFocusOnViewInitModule, ClrPopoverModuleNext, ClrIfOpen],
-  declarations: [CLR_SIGNPOST_DIRECTIVES],
+  imports: [CLR_SIGNPOST_DIRECTIVES, ClrIfOpen],
   exports: [CLR_SIGNPOST_DIRECTIVES, ClrIfOpen],
 })
-export class ClrSignpostModule {
-  constructor() {
-    ClarityIcons.addIcons(windowCloseIcon, infoCircleIcon);
-  }
-}
+export class ClrSignpostModule {}

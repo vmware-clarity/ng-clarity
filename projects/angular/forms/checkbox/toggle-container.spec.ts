@@ -103,8 +103,8 @@ describe('Checkbox component', () => {
 
       beforeEach(() => {
         TestBed.configureTestingModule({
-          imports: [ClrIcon, ClrCommonFormsModule, FormsModule],
-          declarations: [ClrCheckboxContainer, ClrCheckboxWrapper, ClrCheckbox, TemplateDrivenTest],
+          imports: [ClrIcon, ClrCommonFormsModule, FormsModule, ClrCheckboxContainer, ClrCheckboxWrapper, ClrCheckbox],
+          declarations: [TemplateDrivenTest],
           providers: [NgControlService, LayoutService],
         });
         fixture = TestBed.createComponent(TemplateDrivenTest);

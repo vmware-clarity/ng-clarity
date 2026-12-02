@@ -5,44 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule, Type } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
-import { ClrInputModule } from '@clr/angular/forms/input';
-import { ClrNumberInputModule } from '@clr/angular/forms/number-input';
-import { ClrRadioModule } from '@clr/angular/forms/radio';
-import { ClrSelectModule } from '@clr/angular/forms/select';
-import {
-  angleDoubleIcon,
-  arrowIcon,
-  ClarityIcons,
-  ClrIcon,
-  ellipsisGridCircleIcon,
-  ellipsisVerticalIcon,
-  filterGridCircleIcon,
-  filterGridIcon,
-  pinIcon,
-  stepForward2Icon,
-  timesIcon,
-  twoWayArrowsIcon,
-  unpinIcon,
-  viewColumnsIcon,
-  windowCloseIcon,
-} from '@clr/angular/icon';
-import { ClrPopoverModuleNext } from '@clr/angular/popover/common';
-import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
-import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
-import {
-  CdkDragModule,
-  CdkTrapFocusModule,
-  ClrConditionalModule,
-  ClrExpandableAnimationModule,
-  ClrIfExpanded,
-  ClrKeyFocusModule,
-  ClrLoadingModule,
-  ClrOutsideClickModule,
-} from '@clr/angular/utils';
+import { ClrIfExpanded } from '@clr/angular/utils';
 
 import { DatagridNumericFilter } from './built-in/filters/datagrid-numeric-filter';
 import { DatagridStringFilter } from './built-in/filters/datagrid-string-filter';
@@ -54,8 +18,6 @@ import { ClrDatagridColumn } from './datagrid-column';
 import { ClrDatagridColumnAction } from './datagrid-column-action';
 import { ClrDatagridColumnActions } from './datagrid-column-actions';
 import { ClrDatagridColumnSeparator } from './datagrid-column-separator';
-import { ClrDatagridColumnToggle } from './datagrid-column-toggle';
-import { ClrDatagridColumnToggleButton } from './datagrid-column-toggle-button';
 import { ClrDatagridDetail } from './datagrid-detail';
 import { ClrDatagridDetailBody } from './datagrid-detail-body';
 import { ClrDatagridDetailHeader } from './datagrid-detail-header';
@@ -73,7 +35,6 @@ import { ClrDatagridRowDetail } from './datagrid-row-detail';
 import { ClrDatagridSelectionCellDirective } from './datagrid-selection-cell.directive';
 import { ClrDatagridSingleSelectionValueAccessor } from './datagrid-single-selection.directive';
 import { ClrDatagridTreeItems } from './datagrid-tree-items';
-import { ClrDatagridTreeToggleButton } from './datagrid-tree-toggle-button';
 import { ClrDatagridVirtualScrollDirective } from './datagrid-virtual-scroll.directive';
 import { ClrDatagridVirtualTree } from './datagrid-virtual-tree.directive';
 import { DatagridCellRenderer } from './render/cell-renderer';
@@ -110,6 +71,7 @@ export const CLR_DATAGRID_DIRECTIVES: Type<any>[] = [
   ClrDatagridRow,
   ClrDatagridRowDetail,
   ClrDatagridSelectionCellDirective,
+  ClrDatagridSingleSelectionValueAccessor,
   ClrDatagridVirtualScrollDirective,
   ClrIfDetail,
   DatagridDetailRegisterer,
@@ -129,56 +91,8 @@ export const CLR_DATAGRID_DIRECTIVES: Type<any>[] = [
   DatagridStringFilter,
 ];
 
-const CLR_DATAGRID_INTERNAL_DIRECTIVES = [
-  ClrDatagridColumnToggle,
-  ClrDatagridColumnToggleButton,
-  ClrDatagridTreeToggleButton,
-];
-const CLR_DATAGRID_STANDALONE_DIRECTIVES = [ClrDatagridSingleSelectionValueAccessor];
-const CLR_DATAGRID_SHARED_DIRECTIVES = [ClrIfExpanded];
-
 @NgModule({
-  imports: [
-    CommonModule,
-    CdkDragModule,
-    CdkTrapFocusModule,
-    ClrIcon,
-    ClrInputModule,
-    ClrRadioModule,
-    ClrCheckboxModule,
-    ClrNumberInputModule,
-    ClrSelectModule,
-    FormsModule,
-    ClrLoadingModule,
-    ClrConditionalModule,
-    ClrOutsideClickModule,
-    ClrExpandableAnimationModule,
-    ClrSpinnerModule,
-    ClrPopoverModuleNext,
-    ClrDropdownModule,
-    ClrKeyFocusModule,
-    CLR_DATAGRID_STANDALONE_DIRECTIVES,
-    CLR_DATAGRID_SHARED_DIRECTIVES,
-  ],
-  declarations: [CLR_DATAGRID_DIRECTIVES, CLR_DATAGRID_INTERNAL_DIRECTIVES],
-  exports: [CLR_DATAGRID_DIRECTIVES, CLR_DATAGRID_STANDALONE_DIRECTIVES, CLR_DATAGRID_SHARED_DIRECTIVES],
+  imports: [CLR_DATAGRID_DIRECTIVES, ClrIfExpanded],
+  exports: [CLR_DATAGRID_DIRECTIVES, ClrIfExpanded],
 })
-export class ClrDatagridModule {
-  constructor() {
-    ClarityIcons.addIcons(
-      ellipsisVerticalIcon,
-      ellipsisGridCircleIcon,
-      viewColumnsIcon,
-      windowCloseIcon,
-      arrowIcon,
-      timesIcon,
-      twoWayArrowsIcon,
-      stepForward2Icon,
-      angleDoubleIcon,
-      filterGridCircleIcon,
-      filterGridIcon,
-      pinIcon,
-      unpinIcon
-    );
-  }
-}
+export class ClrDatagridModule {}

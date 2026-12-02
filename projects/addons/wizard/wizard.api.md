@@ -6,47 +6,15 @@
 
 import { AfterContentInit } from '@angular/core';
 import { AfterViewInit } from '@angular/core';
-import { AnimationCallbackEvent } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-import { CdkDrag } from '@angular/cdk/drag-drop';
-import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { ChangeDetectorRef } from '@angular/core';
-import { ConnectedPosition } from '@angular/cdk/overlay';
-import { DoCheck } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
-import { ElementRef } from '@angular/core';
 import { EventEmitter } from '@angular/core';
-import { FactoryProvider } from '@angular/core';
-import { FlexibleConnectedPositionStrategyOrigin } from '@angular/cdk/overlay';
-import { FormGroup } from '@angular/forms';
-import { FormGroupName } from '@angular/forms';
 import * as i0 from '@angular/core';
-import * as i7_2 from '@angular/common';
-import * as i8_2 from '@angular/forms';
-import { InjectionToken } from '@angular/core';
-import { Injector } from '@angular/core';
-import { IterableDiffers } from '@angular/core';
-import { NgModelGroup } from '@angular/forms';
-import { NgZone } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Observer } from 'rxjs';
-import { OnChanges } from '@angular/core';
 import { OnDestroy } from '@angular/core';
 import { OnInit } from '@angular/core';
-import { Optional } from '@angular/core';
-import { Overlay } from '@angular/cdk/overlay';
-import { OverlayContainer } from '@angular/cdk/overlay';
-import { PipeTransform } from '@angular/core';
-import { QueryList } from '@angular/core';
-import { Renderer2 } from '@angular/core';
-import { SafeHtml } from '@angular/platform-browser';
-import { SimpleChange } from '@angular/core';
-import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
-import { Subscription } from 'rxjs';
-import { TemplateRef } from '@angular/core';
 import { Type } from '@angular/core';
-import { ViewContainerRef } from '@angular/core';
 
 // @public (undocumented)
 export class AppfxWizardModule {
@@ -54,13 +22,8 @@ export class AppfxWizardModule {
     static ɵfac: i0.ɵɵFactoryDeclaration<AppfxWizardModule, never>;
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<AppfxWizardModule>;
-    // Warning: (ae-forgotten-export) The symbol "i3" needs to be exported by the entry point clr-addons-wizard.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i4" needs to be exported by the entry point clr-addons-wizard.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i5_2" needs to be exported by the entry point clr-addons-wizard.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i6" needs to be exported by the entry point clr-addons-wizard.d.ts
-    //
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxWizardModule, [typeof SummaryComponent, typeof WizardComponent], [typeof i3.AppfxPropertyViewModule, typeof i4.AppfxWorkflowCoreModule, typeof i5_2.ClrWizardModule, typeof i6.ClrIcon, typeof i7_2.CommonModule, typeof i8_2.FormsModule, typeof i8_2.ReactiveFormsModule], [typeof WizardComponent]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxWizardModule, never, [typeof WizardComponent], [typeof WizardComponent]>;
 }
 
 // @public
@@ -79,7 +42,7 @@ export class SummaryComponent implements StepModelHolder {
     // (undocumented)
     model: SummaryModel;
     // (undocumented)
-    static ɵcmp: i0.ɵɵComponentDeclaration<SummaryComponent, "appfx-summary", never, {}, {}, never, never, false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<SummaryComponent, "appfx-summary", never, {}, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<SummaryComponent, never>;
 }
@@ -225,7 +188,7 @@ class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterContentI
         "onModelChange": "onModelChange";
         "onFinish": "onFinish";
         "onClose": "onClose";
-    }, never, never, false, never>;
+    }, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<WizardComponent, [null, null, null, null, null, {
         optional: true;

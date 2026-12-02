@@ -14,7 +14,6 @@ import { ClrPopoverService } from './providers/popover.service';
   host: {
     '[class.clr-popover-origin]': 'true',
   },
-  standalone: false,
 })
 export class ClrPopoverOrigin {
   constructor(popoverService: ClrPopoverService, element: ElementRef<HTMLButtonElement>) {

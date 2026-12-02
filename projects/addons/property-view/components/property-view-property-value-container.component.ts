@@ -26,7 +26,6 @@ import { PropertyViewPropertyValueComponent } from '../property-view.model';
  */
 @Component({
   selector: 'appfx-property-view-property-value-component',
-  standalone: false,
   template: '',
   changeDetection: ChangeDetectionStrategy.Eager,
 })

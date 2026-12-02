@@ -21,7 +21,6 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       }
     `,
   ],
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrStackView {}

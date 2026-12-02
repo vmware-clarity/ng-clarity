@@ -38,7 +38,7 @@ const timeOptions: Intl.DateTimeFormatOptions = {
   second: 'numeric',
 };
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class DateTimeService {
   private readonly optionsMap: Readonly<Record<DateTimeKind, Intl.DateTimeFormatOptions>> = {
     [DateTimeKind.Date]: dateOptions,

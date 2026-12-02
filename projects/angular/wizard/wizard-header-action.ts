@@ -24,7 +24,6 @@ let wizardHeaderActionIndex = 0;
     </button>
   `,
   host: { class: 'clr-wizard-header-action-wrapper' },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrWizardHeaderAction {

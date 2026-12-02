@@ -47,8 +47,7 @@ describe('wizard-banner.spec', () => {
   describe('wizard-banner-internal', () => {
     beforeEach(() => {
       TestBed.configureTestingModule({
-        imports: [ClrAlertModule],
-        declarations: [ValidationBannerInternalComponent],
+        imports: [ClrAlertModule, ValidationBannerInternalComponent],
       });
 
       testContext.fixtureInternal = TestBed.createComponent(ValidationBannerInternalComponent);
@@ -90,8 +89,7 @@ describe('wizard-banner.spec', () => {
   describe('wizard-banner', () => {
     beforeEach(() => {
       TestBed.configureTestingModule({
-        imports: [ClrAlertModule],
-        declarations: [ValidationBannerInternalComponent, ValidationBannerComponent],
+        imports: [ClrAlertModule, ValidationBannerInternalComponent, ValidationBannerComponent],
       });
 
       testContext.fixture = TestBed.createComponent(ValidationBannerComponent);

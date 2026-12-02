@@ -5,11 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule, Type } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { angleIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
-import { ClrExpandableAnimationModule } from '@clr/angular/utils';
 
 import { ClrStackBlock } from './stack-block';
 import { ClrStackContentInput } from './stack-content-input';
@@ -27,12 +23,7 @@ export const CLR_STACK_VIEW_DIRECTIVES: Type<any>[] = [
 ];
 
 @NgModule({
-  imports: [CommonModule, FormsModule, ClrIcon, ClrExpandableAnimationModule],
-  declarations: [CLR_STACK_VIEW_DIRECTIVES],
+  imports: [CLR_STACK_VIEW_DIRECTIVES],
   exports: [CLR_STACK_VIEW_DIRECTIVES],
 })
-export class ClrStackViewModule {
-  constructor() {
-    ClarityIcons.addIcons(angleIcon);
-  }
-}
+export class ClrStackViewModule {}

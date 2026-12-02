@@ -5,15 +5,18 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Inject, InjectionToken, Input, Optional } from '@angular/core';
 import {
   ClrAbstractContainer,
+  ClrControlLabel,
   ControlClassService,
   ControlIdService,
   FormsFocusService,
   LayoutService,
   NgControlService,
 } from '@clr/angular/forms/common';
+import { ClarityIcons, ClrIcon, eyeHideIcon, eyeIcon } from '@clr/angular/icon';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 import { BehaviorSubject } from 'rxjs';
 
@@ -66,8 +69,8 @@ export const TOGGLE_SERVICE_PROVIDER = { provide: TOGGLE_SERVICE, useFactory: To
     '[class.clr-row]': 'addGrid()',
   },
   providers: [NgControlService, ControlIdService, ControlClassService, FormsFocusService, TOGGLE_SERVICE_PROVIDER],
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrControlLabel, NgClass, ClrIcon],
 })
 export class ClrPasswordContainer extends ClrAbstractContainer {
   show = false;
@@ -84,6 +87,7 @@ export class ClrPasswordContainer extends ClrAbstractContainer {
     public commonStrings: ClrCommonStringsService
   ) {
     super(layoutService, controlClassService, ngControlService);
+    ClarityIcons.addIcons(eyeHideIcon, eyeIcon);
 
     /* The unsubscribe is handle inside the ClrAbstractContainer */
     this.subscriptions.push(

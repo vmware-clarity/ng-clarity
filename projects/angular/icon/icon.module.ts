@@ -5,7 +5,6 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule, Type } from '@angular/core';
 
 import { CdsIconCustomTag, ClrIconCustomTag } from './icon';
@@ -14,8 +13,7 @@ export const CLR_ICON_DIRECTIVES: Type<any>[] = [ClrIconCustomTag, CdsIconCustom
 
 /** @deprecated since v18 in favor of ClrIcon, remove in v19 */
 @NgModule({
-  imports: [CommonModule],
-  declarations: [CLR_ICON_DIRECTIVES],
+  imports: [CLR_ICON_DIRECTIVES],
   exports: [CLR_ICON_DIRECTIVES],
 })
 export class ClrIconModule {}

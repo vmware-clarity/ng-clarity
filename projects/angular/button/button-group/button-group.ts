@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgClass, NgTemplateOutlet } from '@angular/common';
 import {
   AfterContentInit,
   AfterViewInit,
@@ -16,8 +17,12 @@ import {
   QueryList,
   ViewChild,
 } from '@angular/core';
+import { ClarityIcons, ClrIcon, ellipsisHorizontalIcon } from '@clr/angular/icon';
 import {
+  ClrPopoverContent,
   ClrPopoverHostDirective,
+  ClrPopoverOpenCloseButton,
+  ClrPopoverOrigin,
   ClrPopoverPosition,
   ClrPopoverService,
   ClrPopoverType,
@@ -45,8 +50,8 @@ import { ButtonInGroupService } from '../providers/button-in-group.service';
   providers: [ButtonInGroupService, ClrDestroyService, BUTTON_GROUP_FOCUS_HANDLER_PROVIDER, FOCUS_SERVICE_PROVIDER],
   hostDirectives: [ClrPopoverHostDirective],
   host: { '[class.btn-group]': 'true' },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgTemplateOutlet, NgClass, ClrPopoverOrigin, ClrPopoverOpenCloseButton, ClrIcon, ClrPopoverContent],
 })
 export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
   @Input('clrToggleButtonAriaLabel') clrToggleButtonAriaLabel: string = this.commonStrings.keys.rowActions;
@@ -70,7 +75,9 @@ export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
     public commonStrings: ClrCommonStringsService,
     private destroy$: ClrDestroyService,
     private focusHandler: ButtonGroupFocusHandler
-  ) {}
+  ) {
+    ClarityIcons.addIcons(ellipsisHorizontalIcon);
+  }
 
   @Input('clrMenuPosition')
   get menuPosition(): ClrPopoverPosition {

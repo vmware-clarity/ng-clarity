@@ -25,7 +25,7 @@ import { Injectable } from '@angular/core';
  * export class AppModule {}
  * ```
  */
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class DatagridStrings {
   /**
    * Text displayed inside the grid when the grid is empty.

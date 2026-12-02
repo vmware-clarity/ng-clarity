@@ -34,8 +34,8 @@ describe('CertificateViewerComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [AppfxTranslateModule, ClrTabsModule, ClrSpinnerModule],
-      declarations: [CertificateViewerComponent, CertificateViewerGeneralMockComponent],
+      imports: [AppfxTranslateModule, ClrTabsModule, ClrSpinnerModule, CertificateViewerComponent],
+      declarations: [CertificateViewerGeneralMockComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CertificateViewerComponent);

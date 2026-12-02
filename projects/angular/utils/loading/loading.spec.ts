@@ -20,7 +20,8 @@ describe('Loading directive', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ClrLoading, FullTest],
+      imports: [ClrLoading],
+      declarations: [FullTest],
       providers: [{ provide: LoadingListener, useClass: DummyListener }],
     });
     testContext.fixture = TestBed.createComponent(FullTest);
@@ -88,7 +89,8 @@ describe('Loading directive without listener', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ClrLoading, FullTest],
+      imports: [ClrLoading],
+      declarations: [FullTest],
     });
     testContext.fixture = TestBed.createComponent(FullTest);
     renderFixture(testContext.fixture);

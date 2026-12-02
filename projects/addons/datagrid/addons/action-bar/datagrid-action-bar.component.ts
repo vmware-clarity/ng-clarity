@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { AsyncPipe, NgClass } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -23,6 +24,14 @@ import {
   ViewChildren,
 } from '@angular/core';
 import { ElementResizeService } from '@clr/addons/a11y';
+import { angleIcon, ClarityIcons, ClrIcon, ellipsisHorizontalIcon } from '@clr/angular/icon';
+import {
+  ClrIfOpen,
+  ClrPopoverContent,
+  ClrPopoverHostDirective,
+  ClrStopEscapePropagationDirective,
+} from '@clr/angular/popover/common';
+import { ClrDropdown, ClrDropdownItem, ClrDropdownMenu, ClrDropdownTrigger } from '@clr/angular/popover/dropdown';
 import { BehaviorSubject, interval, Subscription } from 'rxjs';
 import { debounce } from 'rxjs/operators';
 
@@ -35,10 +44,22 @@ const resources = {
 
 @Component({
   selector: 'appfx-datagrid-action-bar',
-  standalone: false,
   templateUrl: 'datagrid-action-bar.component.html',
   styleUrls: ['datagrid-action-bar.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    NgClass,
+    ClrStopEscapePropagationDirective,
+    ClrPopoverHostDirective,
+    ClrDropdown,
+    ClrDropdownTrigger,
+    ClrIcon,
+    ClrIfOpen,
+    ClrPopoverContent,
+    ClrDropdownMenu,
+    ClrDropdownItem,
+    AsyncPipe,
+  ],
 })
 export class DatagridActionBarComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {
   @ViewChildren('actionBtn', { read: ElementRef }) queryActionBtnElementList!: QueryList<ElementRef<HTMLButtonElement>>;
@@ -63,7 +84,9 @@ export class DatagridActionBarComponent implements OnInit, OnChanges, AfterViewI
     private cdr: ChangeDetectorRef,
     private el: ElementRef<HTMLElement>,
     private elementResizeService: ElementResizeService
-  ) {}
+  ) {
+    ClarityIcons.addIcons(angleIcon, ellipsisHorizontalIcon);
+  }
 
   ngOnInit(): void {
     this.updateLayout();

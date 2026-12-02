@@ -5,14 +5,16 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgIf, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ClrSpinner } from '@clr/angular/progress/spinner';
 
 @Component({
   selector: 'appfx-spinner',
-  standalone: false,
   templateUrl: 'spinner.component.html',
   styleUrls: ['spinner.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgIf, NgTemplateOutlet, ClrSpinner],
 })
 export class SpinnerComponent {
   /**

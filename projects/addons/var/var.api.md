@@ -4,65 +4,33 @@
 
 ```ts
 
-import { AfterContentInit } from '@angular/core';
 import { AfterViewInit } from '@angular/core';
-import { AnimationCallbackEvent } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-import { CdkDrag } from '@angular/cdk/drag-drop';
-import { CdkTrapFocus } from '@angular/cdk/a11y';
-import { ChangeDetectorRef } from '@angular/core';
 import { ConnectedPosition } from '@angular/cdk/overlay';
-import { DoCheck } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
 import { ElementRef } from '@angular/core';
 import { EventEmitter } from '@angular/core';
-import { FactoryProvider } from '@angular/core';
 import { FlexibleConnectedPositionStrategyOrigin } from '@angular/cdk/overlay';
-import { FormGroup } from '@angular/forms';
-import { FormGroupName } from '@angular/forms';
 import * as i0 from '@angular/core';
-import * as i13 from '@angular/common';
-import * as i14 from '@angular/forms';
 import { InjectionToken } from '@angular/core';
-import { Injector } from '@angular/core';
-import { NgModelGroup } from '@angular/forms';
 import { NgZone } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Observer } from 'rxjs';
-import { OnChanges } from '@angular/core';
 import { OnDestroy } from '@angular/core';
 import { OnInit } from '@angular/core';
-import { Optional } from '@angular/core';
 import { Overlay } from '@angular/cdk/overlay';
 import { OverlayContainer } from '@angular/cdk/overlay';
-import { PipeTransform } from '@angular/core';
-import { QueryList } from '@angular/core';
-import { Renderer2 } from '@angular/core';
-import { SafeHtml } from '@angular/platform-browser';
-import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
-import { Subscription } from 'rxjs';
 import { TemplateRef } from '@angular/core';
 import { Type } from '@angular/core';
 import { ViewContainerRef } from '@angular/core';
 
 // @public (undocumented)
 export class AppfxWorkflowCoreModule {
-    constructor();
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<AppfxWorkflowCoreModule, never>;
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<AppfxWorkflowCoreModule>;
-    // Warning: (ae-forgotten-export) The symbol "i6" needs to be exported by the entry point clr-addons-var.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i7_2" needs to be exported by the entry point clr-addons-var.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i8" needs to be exported by the entry point clr-addons-var.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i9" needs to be exported by the entry point clr-addons-var.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i10" needs to be exported by the entry point clr-addons-var.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i11" needs to be exported by the entry point clr-addons-var.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i12" needs to be exported by the entry point clr-addons-var.d.ts
-    //
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxWorkflowCoreModule, [typeof ValidationBannerComponent, typeof ValidationBannerInternalComponent, typeof StepContainerComponent, typeof WorkflowModelMonitorComponent, typeof ErrorComponent, typeof SpinnerComponent], [typeof i6.AppfxPropertyViewModule, typeof i7_2.AppfxA11yModule, typeof i8.ClrAlertModule, typeof i9.ClrIcon, typeof i10.ClrSpinnerModule, typeof i11.ClrStackViewModule, typeof i12.ClrSignpostModule, typeof i13.CommonModule, typeof i14.FormsModule, typeof i14.ReactiveFormsModule], [typeof ValidationBannerComponent, typeof ValidationBannerInternalComponent, typeof StepContainerComponent, typeof WorkflowModelMonitorComponent, typeof ErrorComponent, typeof SpinnerComponent]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxWorkflowCoreModule, never, [typeof ValidationBannerComponent, typeof ValidationBannerInternalComponent, typeof StepContainerComponent, typeof WorkflowModelMonitorComponent, typeof ErrorComponent, typeof SpinnerComponent], [typeof ValidationBannerComponent, typeof ValidationBannerInternalComponent, typeof StepContainerComponent, typeof WorkflowModelMonitorComponent, typeof ErrorComponent, typeof SpinnerComponent]>;
 }
 
 // @public
@@ -100,7 +68,7 @@ export class ErrorComponent {
         };
     }, {
         "onRetry": "onRetry";
-    }, never, never, false, never>;
+    }, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ErrorComponent, never>;
 }
@@ -222,7 +190,7 @@ class SpinnerComponent {
         };
     }, {
         "actionClick": "actionClick";
-    }, never, never, false, never>;
+    }, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<SpinnerComponent, never>;
 }
@@ -278,7 +246,7 @@ class StepContainerComponent implements OnInit, OnDestroy {
         };
     }, {
         "onRetry": "onRetry";
-    }, never, never, false, never>;
+    }, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<StepContainerComponent, never>;
 }
@@ -362,7 +330,7 @@ class ValidationBannerComponent {
             "alias": "closable";
             "required": false;
         };
-    }, {}, never, never, false, never>;
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ValidationBannerComponent, never>;
 }
@@ -398,7 +366,7 @@ class ValidationBannerInternalComponent {
             "alias": "items";
             "required": false;
         };
-    }, {}, never, never, false, never>;
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ValidationBannerInternalComponent, never>;
 }
@@ -514,7 +482,7 @@ class WorkflowModelMonitorComponent implements OnInit, OnDestroy {
             "alias": "modelMgr";
             "required": false;
         };
-    }, {}, never, never, false, never>;
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<WorkflowModelMonitorComponent, never>;
 }

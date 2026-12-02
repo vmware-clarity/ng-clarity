@@ -5,15 +5,18 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Optional } from '@angular/core';
 import {
   ClrAbstractContainer,
+  ClrControlLabel,
   ControlClassService,
   ControlIdService,
   FormsFocusService,
   LayoutService,
   NgControlService,
 } from '@clr/angular/forms/common';
+import { angleIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
 
 import { DatalistIdService } from './providers/datalist-id.service';
 
@@ -49,8 +52,8 @@ import { DatalistIdService } from './providers/datalist-id.service';
     '[class.clr-row]': 'addGrid()',
   },
   providers: [ControlClassService, ControlIdService, FormsFocusService, NgControlService, DatalistIdService],
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrControlLabel, NgClass, ClrIcon],
 })
 export class ClrDatalistContainer extends ClrAbstractContainer {
   focus = false;
@@ -62,6 +65,7 @@ export class ClrDatalistContainer extends ClrAbstractContainer {
     focusService: FormsFocusService
   ) {
     super(layoutService, controlClassService, ngControlService);
+    ClarityIcons.addIcons(angleIcon);
 
     this.subscriptions.push(focusService.focusChange.subscribe(state => (this.focus = state)));
   }

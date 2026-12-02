@@ -41,8 +41,7 @@ describe('AppfxCardComponent', () => {
   let zoomLevelService: ZoomLevelService;
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [CommonModule, ClrIcon, DragDropModule, AppfxTranslateModule],
-      declarations: [AppfxCardComponent],
+      imports: [CommonModule, ClrIcon, DragDropModule, AppfxTranslateModule, AppfxCardComponent],
       providers: [
         DragAndDropGroupService,
         { provide: LayoutService, useClass: MockLayoutService },
@@ -211,8 +210,7 @@ describe('AppfxCardComponent animations', () => {
 
   function renderCard(noop: boolean): HTMLElement {
     TestBed.configureTestingModule({
-      imports: [CommonModule, ClrIcon, DragDropModule, AppfxTranslateModule],
-      declarations: [AppfxCardComponent],
+      imports: [CommonModule, ClrIcon, DragDropModule, AppfxTranslateModule, AppfxCardComponent],
       providers: [
         DragAndDropGroupService,
         { provide: LayoutService, useClass: MockLayoutService },

@@ -22,9 +22,8 @@ describe('DatagridColumnToggleComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [FormsModule, OverlayModule],
+      imports: [FormsModule, OverlayModule, DatagridColumnToggleComponent],
       providers: [{ provide: DatagridStrings, useClass: DatagridStrings }],
-      declarations: [DatagridColumnToggleComponent],
     });
 
     fixture = TestBed.createComponent<DatagridColumnToggleComponent>(DatagridColumnToggleComponent);

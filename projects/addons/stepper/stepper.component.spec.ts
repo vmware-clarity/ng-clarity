@@ -209,8 +209,12 @@ describe('Stepper', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [ClrSpinnerModule, ClrStepperModule, FormsModule, ReactiveFormsModule, AppfxStepperTestModule],
-      declarations: [
+      imports: [
+        ClrSpinnerModule,
+        ClrStepperModule,
+        FormsModule,
+        ReactiveFormsModule,
+        AppfxStepperTestModule,
         StepperComponent,
         StepContainer,
         ValidationBanner,

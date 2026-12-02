@@ -29,7 +29,7 @@ import { ComparisonOperator, LogicalOperator, TimeSpan, Unit } from './model/dat
  * export class AppModule {}
  * ```
  */
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class DatagridFiltersStrings {
   /** Clears the current filter's values while retaining a predefined pill. */
   readonly clearFilter: string = 'Clear filter';

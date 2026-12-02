@@ -12,7 +12,6 @@ import { CertificateField } from '../models/certificate-field.model';
 
 @Pipe({
   name: 'translateField',
-  standalone: false,
   pure: false,
 })
 export class CertificateViewerTranslateFieldPipe implements PipeTransform {

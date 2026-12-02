@@ -40,8 +40,7 @@ describe('WorkflowModelMonitor', () => {
     } as WorkflowModelManager;
 
     TestBed.configureTestingModule({
-      imports: [ClrSignpostModule],
-      declarations: [WorkflowModelMonitorComponent],
+      imports: [ClrSignpostModule, WorkflowModelMonitorComponent],
       providers: [{ provide: ClrSignpostContent, useValue: {} }],
     });
     fixture = TestBed.createComponent(WorkflowModelMonitorComponent);

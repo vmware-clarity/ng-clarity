@@ -21,7 +21,6 @@ type Spy<T extends (...args: any[]) => any = (...args: any[]) => any> = Mock<T>;
 
 @Component({
   selector: 'appfx-property-view-category',
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
@@ -111,7 +110,10 @@ describe('PropertyViewComponent', () => {
     };
 
     TestBed.configureTestingModule({
-      declarations: [PropertyViewComponent, PropertyViewCategoryMockComponent],
+      imports: [PropertyViewComponent],
+    }).overrideComponent(PropertyViewComponent, {
+      remove: { imports: [PropertyViewCategoryComponent] },
+      add: { imports: [PropertyViewCategoryMockComponent] },
     });
 
     testContext.expandedStateManager = new PropertyViewCategoriesSectionsExpandedStateManagerMock();

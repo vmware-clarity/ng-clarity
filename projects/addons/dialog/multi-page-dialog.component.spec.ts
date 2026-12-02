@@ -78,17 +78,20 @@ describe('Appfx Multi Page Dialog', () => {
     testContext.dialogModel = {};
 
     TestBed.configureTestingModule({
-      imports: [ClrAlertModule, ClrModalModule, ClrTabsModule, MockWorkflowTestModule],
-      declarations: [
+      imports: [
+        ClrAlertModule,
+        ClrModalModule,
+        ClrTabsModule,
+        MockWorkflowTestModule,
         DialogComponent,
         StepContainer,
         Tabs,
         TabLinksComponent,
-        RenderAsButtonDirective,
         IfTabActiveDirective,
         ValidationBannerComponent,
         ValidationBannerInternalComponent,
       ],
+      declarations: [RenderAsButtonDirective],
       providers: [
         { provide: ElementRef, useClass: MockElementRef },
         WorkflowStrings,

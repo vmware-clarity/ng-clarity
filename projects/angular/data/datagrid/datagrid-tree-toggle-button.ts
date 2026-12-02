@@ -6,6 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component, ElementRef, inject, Input, OnDestroy } from '@angular/core';
+import { angleIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
+import { ClrSpinner } from '@clr/angular/progress/spinner';
 import { ClrCommonStringsService, uniqueIdFactory } from '@clr/angular/utils';
 
 import { DatagridTreeNode } from './providers/tree-node.model';
@@ -37,8 +39,8 @@ import { DatagridTreeService } from './providers/tree.service';
     '(click)': 'toggle($event)',
     '(focus)': 'onFocus()',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrSpinner, ClrIcon],
 })
 export class ClrDatagridTreeToggleButton implements OnDestroy {
   @Input({ alias: 'clrDgTreeToggleButton', required: true }) node!: DatagridTreeNode<unknown>;
@@ -66,6 +68,10 @@ export class ClrDatagridTreeToggleButton implements OnDestroy {
    * take the button out of the page before it is destroyed, and then the focus has already gone to
    * the body: blur doesn't tell that apart from the user leaving the button.
    */
+  constructor() {
+    ClarityIcons.addIcons(angleIcon);
+  }
+
   ngOnDestroy() {
     const button = this.el.nativeElement;
     const active = button.ownerDocument.activeElement;

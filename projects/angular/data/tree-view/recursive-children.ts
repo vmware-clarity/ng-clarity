@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input, Optional } from '@angular/core';
 import { IfExpandService } from '@clr/angular/utils';
 import { Subscription } from 'rxjs';
@@ -28,8 +29,8 @@ import { TreeFeaturesService } from './tree-features.service';
   host: {
     '[attr.role]': 'role', // Safari + VO needs direct relationship between treeitem and group; no element should exist between them
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgTemplateOutlet],
 })
 /**
  * Internal component, do not export!

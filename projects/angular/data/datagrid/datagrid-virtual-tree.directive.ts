@@ -57,7 +57,6 @@ const FRAMES_TO_RENDER = 3;
   selector:
     '[ClrVirtualScroll][clrVirtualTreeOf],[clrVirtualScroll][clrVirtualTreeOf],' +
     '[ClrVirtualScroll][clrVirtualTreeDataRange],[clrVirtualScroll][clrVirtualTreeDataRange]',
-  standalone: false,
 })
 export class ClrDatagridVirtualTree<T> extends DatagridTreeRenderer<T> {
   @Input('clrVirtualTreeOf') roots: T[] | undefined;

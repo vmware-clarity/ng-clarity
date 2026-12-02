@@ -6,13 +6,12 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { AppfxTranslateService, appfxTranslationsToken } from '@clr/addons/translate';
+import { AppfxTranslateService, appfxTranslationsToken, TranslatePipe } from '@clr/addons/translate';
 
 import { translations } from './required-field-legend.l10n';
 
 @Component({
   selector: 'appfx-required-field-legend',
-  standalone: false,
   templateUrl: 'required-field-legend.component.html',
   styleUrls: ['required-field-legend.component.scss'],
   providers: [
@@ -23,5 +22,6 @@ import { translations } from './required-field-legend.l10n';
     },
   ],
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [TranslatePipe],
 })
 export class RequiredFieldLegendComponent {}

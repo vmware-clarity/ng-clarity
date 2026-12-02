@@ -13,7 +13,6 @@ import { tap } from 'rxjs/operators';
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'appfx-mock-page-page',
-  standalone: false,
   template: '<div>{{ model.mockPropertyValue }}</div>',
 })
 export class MockStepComponent implements OnStepValidate, OnStepActivate {
@@ -35,7 +34,6 @@ export class MockStepComponent implements OnStepValidate, OnStepActivate {
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'appfx-invalid-mock-page-page',
-  standalone: false,
   template: '<div></div>',
 })
 export class InvalidMockComponent extends MockStepComponent {
@@ -73,7 +71,7 @@ export class MockWorkflowConfigurationService {
 
 /** Turns Clarity's animations off, as `provideNoopAnimations()` does, without needing `@angular/animations`. */
 @NgModule({
-  declarations: [InvalidMockComponent, MockStepComponent],
+  imports: [InvalidMockComponent, MockStepComponent],
   providers: [{ provide: ANIMATION_MODULE_TYPE, useValue: 'NoopAnimations' }],
 })
 export class MockWorkflowTestModule {}

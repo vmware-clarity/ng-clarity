@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgFor, NgIf } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -23,14 +24,23 @@ import {
   FormBuilder,
   FormControl,
   FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
   ValidationErrors,
   ValidatorFn,
 } from '@angular/forms';
+import { ClrCheckbox, ClrCheckboxContainer, ClrCheckboxWrapper } from '@clr/angular/forms/checkbox';
+import { ClrControlLabel } from '@clr/angular/forms/common';
+import { ClrInput, ClrInputContainer } from '@clr/angular/forms/input';
+import { ClrSelect, ClrSelectContainer } from '@clr/angular/forms/select';
+import { ClarityIcons, ClrIcon, searchIcon, windowCloseIcon } from '@clr/angular/icon';
+import { ClrSpinner } from '@clr/angular/progress/spinner';
 import { Observable, of, Subject } from 'rxjs';
 import { catchError, debounceTime, switchMap, takeUntil, tap } from 'rxjs/operators';
 
 import { DatagridFiltersStrings } from '../datagrid-filters-strings.service';
 import { DatagridFiltersUserService } from '../datagrid-filters-user-service';
+import { FilterFormComponent } from './filter-form.component';
 import { ComparisonOperator, LogicalOperator } from '../model/datagrid-filters.enums';
 import { PropertyFilter, PropertyPredicate, UserPropertyDefinition } from '../model/datagrid-filters.interfaces';
 
@@ -41,10 +51,26 @@ export enum ErrorType {
 
 @Component({
   selector: 'appfx-users-filter',
-  standalone: false,
   templateUrl: 'users-filter.component.html',
   styleUrls: ['users-filter.component.scss', '../common-styles.scss', 'enum-filter.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    FilterFormComponent,
+    FormsModule,
+    ReactiveFormsModule,
+    NgIf,
+    ClrSpinner,
+    ClrSelectContainer,
+    ClrControlLabel,
+    ClrSelect,
+    NgFor,
+    ClrInputContainer,
+    ClrInput,
+    ClrIcon,
+    ClrCheckboxContainer,
+    ClrCheckboxWrapper,
+    ClrCheckbox,
+  ],
 })
 export class UsersFilterComponent implements OnInit, OnDestroy, OnChanges {
   @Input() filterProperty!: UserPropertyDefinition;
@@ -71,7 +97,9 @@ export class UsersFilterComponent implements OnInit, OnDestroy, OnChanges {
     private cdr: ChangeDetectorRef,
     public filterStrings: DatagridFiltersStrings,
     private userService: DatagridFiltersUserService
-  ) {}
+  ) {
+    ClarityIcons.addIcons(searchIcon, windowCloseIcon);
+  }
 
   get optionsFormArray(): FormArray {
     return this.usersSelectionForm?.get('options') as FormArray;

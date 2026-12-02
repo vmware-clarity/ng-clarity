@@ -20,10 +20,7 @@ import { DatagridCellRenderer } from './cell-renderer';
 import { DatagridRowDetailRenderer } from './row-detail-renderer';
 import { ColumnsService } from '../providers/columns.service';
 
-@Directive({
-  selector: 'clr-dg-row',
-  standalone: false,
-})
+@Directive({ selector: 'clr-dg-row' })
 export class DatagridRowRenderer implements AfterContentInit, OnDestroy {
   @ContentChildren(DatagridCellRenderer) cells!: QueryList<DatagridCellRenderer>;
   expandableRows: DatagridRowDetailRenderer[] = [];

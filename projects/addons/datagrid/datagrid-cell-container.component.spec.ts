@@ -37,7 +37,7 @@ describe('DatagridCellContainerComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [DatagridCellContainerComponent],
+      imports: [DatagridCellContainerComponent],
     });
 
     fixture = TestBed.createComponent(DatagridCellContainerComponent);

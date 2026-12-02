@@ -6,6 +6,7 @@
  */
 
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, ViewChild } from '@angular/core';
+import { ClarityIcons, ClrIcon, timesIcon } from '@clr/angular/icon';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
 import { DetailService } from './providers/detail.service';
@@ -30,8 +31,8 @@ import { DetailService } from './providers/detail.service';
       </button>
     </div>
   `,
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrIcon],
 })
 export class ClrDatagridDetailHeader implements AfterViewInit {
   @ViewChild('title') title!: ElementRef<HTMLElement>;
@@ -39,7 +40,9 @@ export class ClrDatagridDetailHeader implements AfterViewInit {
   constructor(
     public detailService: DetailService,
     public commonStrings: ClrCommonStringsService
-  ) {}
+  ) {
+    ClarityIcons.addIcons(timesIcon);
+  }
 
   get titleId() {
     return `${this.detailService.id}-title`;

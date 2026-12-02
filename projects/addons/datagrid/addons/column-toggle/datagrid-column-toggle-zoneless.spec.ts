@@ -36,8 +36,8 @@ describe(`Column toggle (zoneless, OnPush host)`, () => {
   let trigger: HTMLButtonElement;
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      declarations: [ToggleHost, DatagridColumnToggleComponent],
-      imports: [CommonModule, FormsModule, OverlayModule, A11yModule, ClarityModule],
+      declarations: [ToggleHost],
+      imports: [CommonModule, FormsModule, OverlayModule, A11yModule, ClarityModule, DatagridColumnToggleComponent],
       providers: [DatagridStrings],
     });
     fixture = TestBed.createComponent(ToggleHost);

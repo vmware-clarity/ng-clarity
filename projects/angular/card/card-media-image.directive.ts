@@ -10,6 +10,5 @@ import { Directive } from '@angular/core';
 @Directive({
   selector: 'img[clrCardMediaImage]',
   host: { '[class.card-media-image]': 'true' },
-  standalone: false,
 })
 export class ClrCardMediaImage {}

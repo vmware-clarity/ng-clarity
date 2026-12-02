@@ -13,10 +13,7 @@ import { DatagridRenderOrganizer } from './render-organizer';
 import { DatagridRenderStep } from '../enums/render-step.enum';
 import { ColumnState } from '../interfaces/column-state.interface';
 
-@Directive({
-  selector: 'clr-dg-cell',
-  standalone: false,
-})
+@Directive({ selector: 'clr-dg-cell' })
 export class DatagridCellRenderer implements OnDestroy {
   private stateSubscription?: Subscription;
   private subscriptions: Subscription[] = [];

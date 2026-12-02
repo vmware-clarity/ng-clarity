@@ -5,16 +5,17 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgClass, NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
 import { PropertyViewMessageModel } from '../property-view.model';
 
 @Component({
   selector: '[appfx-property-view-message]',
-  standalone: false,
   templateUrl: 'property-view-message.component.html',
   styleUrls: ['property-view-message.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgIf, NgClass],
 })
 export class PropertyViewMessageComponent {
   @Input() data!: PropertyViewMessageModel;

@@ -5,8 +5,10 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ContentChild, inject, Injector } from '@angular/core';
 import { NgControlService } from '@clr/angular/forms/common';
+import { ClarityIcons, ClrIcon, timesIcon } from '@clr/angular/icon';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
 import { ClrFileInputContainer } from './file-input-container';
@@ -59,8 +61,8 @@ import {
     '[attr.role]': '"list"',
     '[class.clr-file-list]': 'true',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgClass, ClrIcon, NgTemplateOutlet],
 })
 export class ClrFileList {
   @ContentChild(ClrFileMessagesTemplate) protected readonly fileMessagesTemplate!: ClrFileMessagesTemplate;
@@ -74,6 +76,7 @@ export class ClrFileList {
   private readonly fileInputContainer: ClrFileInputContainer;
 
   constructor() {
+    ClarityIcons.addIcons(timesIcon);
     const ngControlService = inject(NgControlService, { optional: true });
     const fileInputContainer = inject(ClrFileInputContainer, { optional: true });
 

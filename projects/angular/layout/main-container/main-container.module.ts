@@ -5,17 +5,14 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule, Type } from '@angular/core';
-import { ClrIcon } from '@clr/angular/icon';
 
 import { ClrMainContainer } from './main-container';
 
 export const CLR_LAYOUT_DIRECTIVES: Type<any>[] = [ClrMainContainer];
 
 @NgModule({
-  imports: [CommonModule, ClrIcon],
-  declarations: [CLR_LAYOUT_DIRECTIVES],
+  imports: [CLR_LAYOUT_DIRECTIVES],
   exports: [CLR_LAYOUT_DIRECTIVES],
 })
 export class ClrMainContainerModule {}

@@ -30,7 +30,6 @@ import { VerticalNavGroupService } from './providers/vertical-nav-group.service'
   host: {
     class: 'nav-link',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrVerticalNavLink implements OnDestroy {

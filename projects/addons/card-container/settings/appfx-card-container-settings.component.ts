@@ -5,14 +5,25 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgFor } from '@angular/common';
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import {
   appfxMissingTranslationToken,
   AppfxTranslateService,
   appfxTranslationsToken,
   defaultMissingTranslationHandler,
+  TranslatePipe,
 } from '@clr/addons/translate';
-import { ClarityIcons, cogIcon } from '@clr/angular/icon';
+import { ClrCheckbox, ClrCheckboxWrapper } from '@clr/angular/forms/checkbox';
+import { ClrControlLabel } from '@clr/angular/forms/common';
+import { ClarityIcons, ClrIcon, cogIcon } from '@clr/angular/icon';
+import {
+  ClrIfOpen,
+  ClrPopoverContent,
+  ClrPopoverHostDirective,
+  ClrStopEscapePropagationDirective,
+} from '@clr/angular/popover/common';
+import { ClrDropdown, ClrDropdownItem, ClrDropdownMenu, ClrDropdownTrigger } from '@clr/angular/popover/dropdown';
 
 import { AppfxCardInternal } from '../appfx-card-container.interface';
 import { translations } from '../appfx-card-container.l10n';
@@ -31,7 +42,6 @@ const sortCardsByTitleFn = (a: AppfxCardInternal, b: AppfxCardInternal) => {
  */
 @Component({
   selector: 'appfx-card-container-settings',
-  standalone: false,
   templateUrl: 'appfx-card-container-settings.component.html',
   styleUrls: ['appfx-card-container-settings.component.scss'],
   providers: [
@@ -46,6 +56,22 @@ const sortCardsByTitleFn = (a: AppfxCardInternal, b: AppfxCardInternal) => {
     },
   ],
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    ClrStopEscapePropagationDirective,
+    ClrPopoverHostDirective,
+    ClrDropdown,
+    ClrDropdownTrigger,
+    ClrIcon,
+    ClrIfOpen,
+    ClrPopoverContent,
+    ClrDropdownMenu,
+    NgFor,
+    ClrDropdownItem,
+    ClrCheckboxWrapper,
+    ClrCheckbox,
+    ClrControlLabel,
+    TranslatePipe,
+  ],
 })
 export class AppfxCardContainerSettingsComponent {
   cards: AppfxCardInternal[] = [];
@@ -56,6 +82,7 @@ export class AppfxCardContainerSettingsComponent {
   @Output() toggleCardVisibility: EventEmitter<string> = new EventEmitter();
 
   constructor() {
+    ClarityIcons.addIcons(cogIcon);
     ClarityIcons.addIcons(cogIcon);
   }
 

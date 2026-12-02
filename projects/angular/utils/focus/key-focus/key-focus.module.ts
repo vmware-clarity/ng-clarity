@@ -5,7 +5,6 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule, Type } from '@angular/core';
 
 import { ClrKeyFocus } from './key-focus';
@@ -15,8 +14,7 @@ import { ClrRovingTabindex } from './roving-tabindex';
 const KEY_FOCUS_DIRECTIVES: Type<any>[] = [ClrKeyFocus, ClrRovingTabindex, ClrKeyFocusItem];
 
 @NgModule({
-  imports: [CommonModule],
-  declarations: [KEY_FOCUS_DIRECTIVES],
+  imports: [KEY_FOCUS_DIRECTIVES],
   exports: [KEY_FOCUS_DIRECTIVES],
 })
 export class ClrKeyFocusModule {}

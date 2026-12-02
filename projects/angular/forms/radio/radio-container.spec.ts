@@ -123,8 +123,8 @@ describe('Radio component', () => {
     describe('aria-labelledby', () => {
       function createFixture<T>(testComponent: Type<T>) {
         TestBed.configureTestingModule({
-          imports: [ClrIcon, ClrCommonFormsModule, FormsModule],
-          declarations: [ClrRadioContainer, ClrRadioWrapper, ClrRadio, testComponent],
+          imports: [ClrIcon, ClrCommonFormsModule, FormsModule, ClrRadioContainer, ClrRadioWrapper, ClrRadio],
+          declarations: [testComponent],
           providers: [NgControlService, LayoutService],
         });
         const fixture = TestBed.createComponent(testComponent);
@@ -167,8 +167,8 @@ describe('Radio component', () => {
 
       beforeEach(() => {
         TestBed.configureTestingModule({
-          imports: [ClrIcon, ClrCommonFormsModule, FormsModule],
-          declarations: [ClrRadioContainer, ClrRadioWrapper, ClrRadio, TemplateDrivenTest],
+          imports: [ClrIcon, ClrCommonFormsModule, FormsModule, ClrRadioContainer, ClrRadioWrapper, ClrRadio],
+          declarations: [TemplateDrivenTest],
           providers: [NgControlService, LayoutService],
         });
         fixture = TestBed.createComponent(TemplateDrivenTest);

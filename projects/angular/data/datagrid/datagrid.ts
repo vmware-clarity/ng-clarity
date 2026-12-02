@@ -32,14 +32,19 @@ import {
   ViewChildren,
   ViewContainerRef,
 } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ClrControlLabel } from '@clr/angular/forms/common';
+import { ClrSpinner } from '@clr/angular/progress/spinner';
 import { ClrCommonStringsService, uniqueIdFactory } from '@clr/angular/utils';
 import { combineLatest, fromEvent, merge, of, Subscription } from 'rxjs';
 import { debounceTime, switchMap } from 'rxjs/operators';
 
+import { ClrDatagridCell } from './datagrid-cell';
 import { ClrDatagridColumn } from './datagrid-column';
 import { ClrDatagridItems } from './datagrid-items';
 import { ClrDatagridPlaceholder } from './datagrid-placeholder';
 import { ClrDatagridRow } from './datagrid-row';
+import { ClrDatagridSelectionCellDirective } from './datagrid-selection-cell.directive';
 import { ClrDatagridVirtualScrollDirective } from './datagrid-virtual-scroll.directive';
 import { DatagridDisplayMode } from './enums/display-mode.enum';
 import { SelectionType, selectionTypeAttribute } from './enums/selection-type';
@@ -58,7 +63,9 @@ import { StateDebouncer } from './providers/state-debouncer.provider';
 import { StateProvider } from './providers/state.provider';
 import { TableSizeService } from './providers/table-size.service';
 import { DatagridTreeService } from './providers/tree.service';
+import { DatagridCellRenderer } from './render/cell-renderer';
 import { DatagridRenderOrganizer } from './render/render-organizer';
+import { DatagridRowRenderer } from './render/row-renderer';
 import { CellCoordinates, KeyNavigationGridController } from './utils/key-navigation-grid.controller';
 
 @Component({
@@ -88,8 +95,18 @@ import { CellCoordinates, KeyNavigationGridController } from './utils/key-naviga
     '[class.datagrid-detail-overlay]': 'isDetailOverlay',
     '[class.datagrid-virtual-scroll]': '!!virtualScroll',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    ClrDatagridSelectionCellDirective,
+    FormsModule,
+    ClrControlLabel,
+    ClrDatagridRow,
+    DatagridRowRenderer,
+    ClrDatagridCell,
+    DatagridCellRenderer,
+    ClrSpinner,
+    ClrDatagridPlaceholder,
+  ],
 })
 export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, OnDestroy, DoCheck {
   @Input('clrLoadingMoreItems') loadingMoreItems = false;

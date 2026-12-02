@@ -27,7 +27,6 @@ import { Keys } from '../../enums/keys.enum';
 @Component({
   selector: '[clrKeyFocus]',
   template: '<ng-content></ng-content>',
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrKeyFocus {

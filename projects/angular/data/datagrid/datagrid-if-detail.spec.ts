@@ -22,7 +22,8 @@ describe('ClrIfDetail Directive', function () {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ClrIfDetail, IfDetailTest],
+      imports: [ClrIfDetail],
+      declarations: [IfDetailTest],
       providers: [DetailService],
     });
     fixture = TestBed.createComponent(IfDetailTest);

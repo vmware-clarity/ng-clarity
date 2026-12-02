@@ -19,6 +19,7 @@ import {
 import { Subscription } from 'rxjs';
 
 import { ClrAlert } from './alert';
+import { ClrAlertsPager } from './alerts-pager';
 import { MultiAlertService } from './providers/multi-alert.service';
 
 @Component({
@@ -34,8 +35,8 @@ import { MultiAlertService } from './providers/multi-alert.service';
     '[class.alert-neutral]': "this.currentAlertType == 'neutral'",
   },
   styles: [':host { display: block }'],
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrAlertsPager],
 })
 export class ClrAlerts implements AfterContentInit, OnDestroy {
   @Output('clrCurrentAlertChange') currentAlertChange = new EventEmitter<ClrAlert>(false);

@@ -6,6 +6,15 @@
  */
 
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { angleIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
+import {
+  ClrIfOpen,
+  ClrPopoverContent,
+  ClrPopoverHostDirective,
+  ClrStopEscapePropagationDirective,
+} from '@clr/angular/popover/common';
+import { ClrDropdown, ClrDropdownItem, ClrDropdownMenu, ClrDropdownTrigger } from '@clr/angular/popover/dropdown';
+import { ClrLoading } from '@clr/angular/utils/loading';
 
 import { ExportType } from './export-type';
 import { ExportStatus } from './export.interface';
@@ -13,10 +22,21 @@ import { DatagridStrings } from '../../i18n/datagrid-strings.service';
 
 @Component({
   selector: 'appfx-dg-export',
-  standalone: false,
   templateUrl: 'export-datagrid.component.html',
   styleUrls: ['export-datagrid.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    ClrStopEscapePropagationDirective,
+    ClrPopoverHostDirective,
+    ClrDropdown,
+    ClrDropdownTrigger,
+    ClrLoading,
+    ClrIcon,
+    ClrIfOpen,
+    ClrPopoverContent,
+    ClrDropdownMenu,
+    ClrDropdownItem,
+  ],
 })
 export class ExportDatagridComponent {
   /**
@@ -46,6 +66,7 @@ export class ExportDatagridComponent {
   exportStatus: ExportStatus = { inProgress: false, exportType: ExportType.ALL };
 
   constructor(public dgStrings: DatagridStrings) {
+    ClarityIcons.addIcons(angleIcon);
     this.exportType = ExportType;
   }
 

@@ -4,51 +4,21 @@
 
 ```ts
 
-import { AfterContentInit } from '@angular/core';
-import { AfterViewInit } from '@angular/core';
-import { ChangeDetectorRef } from '@angular/core';
-import { ConnectedPosition } from '@angular/cdk/overlay';
 import { DoCheck } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
 import { ElementRef } from '@angular/core';
-import { EventEmitter } from '@angular/core';
-import { FlexibleConnectedPositionStrategyOrigin } from '@angular/cdk/overlay';
 import * as i0 from '@angular/core';
-import * as i8 from '@angular/common';
-import { InjectionToken } from '@angular/core';
-import { NgZone } from '@angular/core';
 import { Observable } from 'rxjs';
-import { OnChanges } from '@angular/core';
-import { OnDestroy } from '@angular/core';
-import { OnInit } from '@angular/core';
-import { Optional } from '@angular/core';
-import { Overlay } from '@angular/cdk/overlay';
-import { OverlayContainer } from '@angular/cdk/overlay';
-import { PipeTransform } from '@angular/core';
 import { QueryList } from '@angular/core';
-import { Renderer2 } from '@angular/core';
-import { SafeHtml } from '@angular/platform-browser';
-import { SimpleChanges } from '@angular/core';
-import { TemplateRef } from '@angular/core';
 import { Type } from '@angular/core';
-import { ViewContainerRef } from '@angular/core';
 
 // @public (undocumented)
 class AppfxPropertyViewModule {
-    constructor();
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<AppfxPropertyViewModule, never>;
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<AppfxPropertyViewModule>;
-    // Warning: (ae-forgotten-export) The symbol "PropertyViewCategoryComponent" needs to be exported by the entry point clr-addons-property-view.d.ts
-    // Warning: (ae-forgotten-export) The symbol "PropertyViewMessageComponent" needs to be exported by the entry point clr-addons-property-view.d.ts
-    // Warning: (ae-forgotten-export) The symbol "PropertyViewPropertyComponent" needs to be exported by the entry point clr-addons-property-view.d.ts
-    // Warning: (ae-forgotten-export) The symbol "PropertyViewPropertyValueContainerComponent" needs to be exported by the entry point clr-addons-property-view.d.ts
-    // Warning: (ae-forgotten-export) The symbol "PropertyViewSectionComponent" needs to be exported by the entry point clr-addons-property-view.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i7" needs to be exported by the entry point clr-addons-property-view.d.ts
-    //
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxPropertyViewModule, [typeof PropertyViewCategoryComponent, typeof PropertyViewComponent, typeof PropertyViewMessageComponent, typeof PropertyViewPropertyComponent, typeof PropertyViewPropertyValueContainerComponent, typeof PropertyViewSectionComponent], [typeof i7.ClrDropdownModule, typeof i8.CommonModule], [typeof PropertyViewComponent]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxPropertyViewModule, never, [typeof PropertyViewComponent], [typeof PropertyViewComponent]>;
 }
 export { AppfxPropertyViewModule }
 export { AppfxPropertyViewModule as PropertyViewModule }
@@ -166,7 +136,7 @@ export class PropertyViewComponent implements DoCheck {
             "alias": "config";
             "required": false;
         };
-    }, {}, never, never, false, never>;
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<PropertyViewComponent, never>;
 }

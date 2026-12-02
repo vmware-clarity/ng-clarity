@@ -20,6 +20,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { ClrPopoverService, POPOVER_HOST_ORIGIN } from '@clr/angular/popover/common';
+import { ClrSpinner } from '@clr/angular/progress/spinner';
 import { ClrCommonStringsService, ClrLoadingState, IF_ACTIVE_ID, LoadingListener } from '@clr/angular/utils';
 import { Subscription } from 'rxjs';
 
@@ -80,8 +81,8 @@ export const SELECT_ALL_ID = 'select-all-id';
     '[attr.role]': '"listbox"',
     '[id]': 'optionsId',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrSpinner],
 })
 export class ClrOptions<T> implements AfterViewInit, LoadingListener, OnDestroy {
   @Input('id') optionsId = 'clr-options-' + nbOptionsComponents++;

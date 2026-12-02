@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -19,6 +20,7 @@ import {
 import { ClrSignpost } from '@clr/angular/popover/signpost';
 import { HostWrapper, uniqueIdFactory } from '@clr/angular/utils';
 
+import { ClrDatagridTreeToggleButton } from './datagrid-tree-toggle-button';
 import { DATAGRID_TREE_ROW } from './interfaces/tree-row.interface';
 import { DatagridTreeNode } from './providers/tree-node.model';
 import { WrappedCell } from './wrapped-cell';
@@ -46,8 +48,8 @@ import { WrappedCell } from './wrapped-cell';
     '[class.datagrid-signpost-trigger]': 'signpost.length > 0',
     role: 'gridcell',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrDatagridTreeToggleButton, NgTemplateOutlet],
 })
 export class ClrDatagridCell implements OnInit {
   /*********

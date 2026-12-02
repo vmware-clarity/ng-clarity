@@ -27,7 +27,7 @@ import { Injectable } from '@angular/core';
  * export class AppModule {}
  * ```
  */
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class WorkflowStrings {
   /**
    * Cancel button label.

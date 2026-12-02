@@ -25,8 +25,8 @@ describe('appfx-spinner', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [ClrSpinnerModule],
-      declarations: [SpinnerComponent, MockComponent],
+      imports: [ClrSpinnerModule, SpinnerComponent],
+      declarations: [MockComponent],
     });
     testContext.fixture = TestBed.createComponent(MockComponent);
     testContext.component = testContext.fixture.componentInstance;

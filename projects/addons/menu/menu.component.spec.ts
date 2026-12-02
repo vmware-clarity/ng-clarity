@@ -22,8 +22,7 @@ describe('MenuComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [ClrDropdownModule],
-      declarations: [MenuComponent],
+      imports: [ClrDropdownModule, MenuComponent],
       providers: [
         {
           provide: ZoomLevelService,

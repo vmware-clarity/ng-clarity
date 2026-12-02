@@ -6,6 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, ContentChild, Input } from '@angular/core';
+import { ClarityIcons, ClrIcon, infoCircleIcon } from '@clr/angular/icon';
 import { ClrPopoverHostDirective, ClrPopoverPoint, ClrPopoverService } from '@clr/angular/popover/common';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
@@ -32,8 +33,8 @@ import { ClrSignpostTrigger } from './signpost-trigger';
   host: { '[class.signpost]': 'true' },
   providers: [SignpostFocusManager, SignpostIdService],
   hostDirectives: [ClrPopoverHostDirective],
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrSignpostTrigger, ClrIcon],
 })
 
 /*********
@@ -65,7 +66,9 @@ export class ClrSignpost {
   constructor(
     public commonStrings: ClrCommonStringsService,
     private popoverService: ClrPopoverService
-  ) {}
+  ) {
+    ClarityIcons.addIcons(infoCircleIcon);
+  }
   /**********
    * @property signPostTrigger
    *

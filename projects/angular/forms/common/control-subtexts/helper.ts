@@ -18,8 +18,8 @@ import { ControlIdService } from '../providers/control-id.service';
     '[class.clr-subtext]': 'true',
     '[attr.id]': 'id',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [],
 })
 export class ClrControlHelper extends ClrAbstractControl {
   override controlIdSuffix = CONTROL_SUFFIX.HELPER;

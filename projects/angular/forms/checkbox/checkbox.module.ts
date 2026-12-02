@@ -5,23 +5,15 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
-import { ClarityIcons, ClrIcon, errorStandardIcon, successStandardIcon } from '@clr/angular/icon';
-import { ClrHostWrappingModule } from '@clr/angular/utils';
 
 import { ClrCheckbox } from './checkbox';
 import { ClrCheckboxContainer } from './checkbox-container';
 import { ClrCheckboxWrapper } from './checkbox-wrapper';
 
 @NgModule({
-  imports: [CommonModule, ClrIcon, ClrCommonFormsModule, ClrHostWrappingModule],
-  declarations: [ClrCheckbox, ClrCheckboxContainer, ClrCheckboxWrapper],
+  imports: [ClrCheckbox, ClrCheckboxContainer, ClrCheckboxWrapper],
   exports: [ClrCommonFormsModule, ClrCheckbox, ClrCheckboxContainer, ClrCheckboxWrapper],
 })
-export class ClrCheckboxModule {
-  constructor() {
-    ClarityIcons.addIcons(successStandardIcon, errorStandardIcon);
-  }
-}
+export class ClrCheckboxModule {}

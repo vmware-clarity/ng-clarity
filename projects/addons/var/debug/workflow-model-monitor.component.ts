@@ -5,8 +5,15 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgFor } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { ClrPopoverContent } from '@clr/angular/popover/common';
+import {
+  ClrIfOpen,
+  ClrPopoverContent,
+  ClrPopoverHostDirective,
+  ClrStopEscapePropagationDirective,
+} from '@clr/angular/popover/common';
+import { ClrSignpost, ClrSignpostContent } from '@clr/angular/popover/signpost';
 import { Subscription } from 'rxjs';
 import { bufferTime, map } from 'rxjs/operators';
 
@@ -20,10 +27,18 @@ import { ModelChange, StepWithChanges, WorkflowModelManager } from '../model/wor
  */
 @Component({
   selector: 'appfx-model-popup',
-  standalone: false,
   templateUrl: 'workflow-model-monitor.component.html',
   styleUrls: ['workflow-model-monitor.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    ClrStopEscapePropagationDirective,
+    ClrPopoverHostDirective,
+    ClrSignpost,
+    ClrIfOpen,
+    ClrPopoverContent,
+    ClrSignpostContent,
+    NgFor,
+  ],
 })
 export class WorkflowModelMonitorComponent implements OnInit, OnDestroy {
   @Input() modelMgr!: WorkflowModelManager;

@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CdkDrag, CdkDropList } from '@angular/cdk/drag-drop';
+import { CdkDrag, CdkDragHandle, CdkDragPlaceholder, CdkDropList } from '@angular/cdk/drag-drop';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -26,8 +26,9 @@ import {
   AppfxTranslateService,
   appfxTranslationsToken,
   defaultMissingTranslationHandler,
+  TranslatePipe,
 } from '@clr/addons/translate';
-import { ClarityIcons, dragHandleIcon } from '@clr/angular/icon';
+import { ClarityIcons, ClrIcon, dragHandleIcon } from '@clr/angular/icon';
 import { noopAnimations } from '@clr/angular/utils';
 import { Subscription } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
@@ -46,7 +47,6 @@ import { LayoutService } from '../services/layout.service';
  */
 @Component({
   selector: 'appfx-card',
-  standalone: false,
   templateUrl: 'appfx-card.component.html',
   styleUrls: ['appfx-card.component.scss'],
   providers: [
@@ -61,6 +61,7 @@ import { LayoutService } from '../services/layout.service';
     },
   ],
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [CdkDropList, CdkDrag, CdkDragPlaceholder, ClrIcon, CdkDragHandle, TranslatePipe],
 })
 export class AppfxCardComponent implements OnInit, AfterViewInit, OnDestroy {
   /**
@@ -100,6 +101,7 @@ export class AppfxCardComponent implements OnInit, AfterViewInit, OnDestroy {
     private changeDetector: ChangeDetectorRef,
     @Optional() private zoomLevelService: ZoomLevelService
   ) {
+    ClarityIcons.addIcons(dragHandleIcon);
     ClarityIcons.addIcons(dragHandleIcon);
   }
 

@@ -13,7 +13,6 @@ import { ChangeDetectionStrategy, Component, TemplateRef, ViewChild } from '@ang
       <ng-content></ng-content>
     </ng-template>
   `,
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class TemplateRefContainer {

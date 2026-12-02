@@ -5,7 +5,6 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule, Type } from '@angular/core';
 
 import { ClrSpinner } from './spinner';
@@ -13,8 +12,7 @@ import { ClrSpinner } from './spinner';
 export const CLR_SPINNER_DIRECTIVES: Type<any>[] = [ClrSpinner];
 
 @NgModule({
-  imports: [CommonModule],
-  declarations: [CLR_SPINNER_DIRECTIVES],
+  imports: [CLR_SPINNER_DIRECTIVES],
   exports: [CLR_SPINNER_DIRECTIVES],
 })
 export class ClrSpinnerModule {}

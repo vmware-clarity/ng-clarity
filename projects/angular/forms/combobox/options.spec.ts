@@ -147,7 +147,7 @@ describe('Combobox component', () => {
 
       describe('Error Condition', () => {
         it('throws an error when options menu is not used inside of clr-combobox', () => {
-          TestBed.configureTestingModule({ declarations: [ClrOptions, TestComponentWithError] });
+          TestBed.configureTestingModule({ imports: [ClrOptions], declarations: [TestComponentWithError] });
           expect(() => {
             TestBed.createComponent(TestComponentWithError);
           }).toThrowError('clr-options should only be used inside of a clr-combobox');

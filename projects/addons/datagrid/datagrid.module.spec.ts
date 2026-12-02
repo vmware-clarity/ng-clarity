@@ -8,8 +8,7 @@
 import { Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
-import { AppfxDatagridModule, datagridStringsServiceFactory } from './datagrid.module';
-import { DatagridStrings } from './i18n/datagrid-strings.service';
+import { AppfxDatagridModule } from './datagrid.module';
 import { ErrorNotifiable } from './interfaces/tokens';
 
 describe('AppfxDatagridModule', () => {
@@ -27,11 +26,5 @@ describe('AppfxDatagridModule', () => {
     const forRootResult = AppfxDatagridModule.forRoot(mockErrorService);
     expect(forRootResult).toBeDefined();
     expect(module).toBeTruthy();
-  });
-
-  it('provides filters strings service factory', () => {
-    const datagridStrings = new DatagridStrings();
-    const stringsServiceFactory = datagridStringsServiceFactory(datagridStrings);
-    expect(stringsServiceFactory).toEqual(datagridStrings);
   });
 });

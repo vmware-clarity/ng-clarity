@@ -14,9 +14,15 @@ import {
   OnDestroy,
   Output,
 } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ClrControlLabel } from '@clr/angular/forms/common';
+import { ClrInput, ClrInputContainer } from '@clr/angular/forms/input';
+import { ClrSelect, ClrSelectContainer } from '@clr/angular/forms/select';
+import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
 import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged, takeUntil } from 'rxjs/operators';
 
+import { CompositeFiltersComponent } from './composite-filters.component';
 import { DatagridFiltersStrings } from './datagrid-filters-strings.service';
 import { FilterMode } from './model/datagrid-filters.enums';
 import {
@@ -36,10 +42,20 @@ const searchTermDebounceTimeMs = 2000;
 
 @Component({
   selector: 'appfx-datagrid-filters',
-  standalone: false,
   templateUrl: 'datagrid-filters.component.html',
   styleUrls: ['datagrid-filters.component.scss', 'common-styles.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    ClrControlLabel,
+    ClrSelectContainer,
+    FormsModule,
+    ClrSelect,
+    ClrInputContainer,
+    ClrInput,
+    ClrStopEscapePropagationDirective,
+    ClrPopoverHostDirective,
+    CompositeFiltersComponent,
+  ],
 })
 export class DataGridFiltersComponent implements OnDestroy, AfterViewInit {
   readonly quickMode: FilterMode = FilterMode.Quick;

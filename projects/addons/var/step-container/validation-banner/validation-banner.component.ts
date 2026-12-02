@@ -5,13 +5,14 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgFor, NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ClrAlert, ClrAlertItem, ClrAlertText } from '@clr/angular/emphasis/alert';
 
 import { StepValidationState } from '../../model/step-validation-state';
 
 @Component({
   selector: 'appfx-validation-banner-internal',
-  standalone: false,
   template: ` <clr-alert
     role="alert"
     aria-live="polite"
@@ -25,6 +26,7 @@ import { StepValidationState } from '../../model/step-validation-state';
     </clr-alert-item>
   </clr-alert>`,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgIf, ClrAlert, NgFor, ClrAlertItem, ClrAlertText],
 })
 export class ValidationBannerInternalComponent {
   @Input() type!: string;
@@ -50,7 +52,6 @@ export class ValidationBannerInternalComponent {
 
 @Component({
   selector: 'appfx-validation-banner',
-  standalone: false,
   template: `
     <appfx-validation-banner-internal
       *ngIf="state && state.errors?.length"
@@ -83,6 +84,7 @@ export class ValidationBannerInternalComponent {
     `,
   ],
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgIf, ValidationBannerInternalComponent],
 })
 export class ValidationBannerComponent {
   @Input() state?: StepValidationState;

@@ -7,6 +7,7 @@
 
 /* eslint-disable @typescript-eslint/member-ordering */
 
+import { NgClass, NgFor, NgIf, NgSwitch, NgSwitchCase, NgTemplateOutlet } from '@angular/common';
 import {
   AfterContentInit,
   ChangeDetectionStrategy,
@@ -26,11 +27,21 @@ import {
   ViewChild,
 } from '@angular/core';
 import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
+import { angleIcon, ClarityIcons, ClrIcon, windowCloseIcon } from '@clr/angular/icon';
 import type { ClrPopoverPoint } from '@clr/angular/popover/common';
-import { ClrDropdown } from '@clr/angular/popover/dropdown';
+import {
+  ClrIfOpen,
+  ClrPopoverContent,
+  ClrPopoverHostDirective,
+  ClrStopEscapePropagationDirective,
+} from '@clr/angular/popover/common';
+import { ClrDropdown, ClrDropdownItem, ClrDropdownMenu, ClrDropdownTrigger } from '@clr/angular/popover/dropdown';
 import { Subscription } from 'rxjs';
 import { first } from 'rxjs/operators';
 
+import { FocusableDropdownItemDirective } from './a11y/focusable-dropdown-item.directive';
+import { FocusableItemCollectorComponent } from './a11y/focusable-item-collector.component';
+import { FocusableMenuDirective } from './a11y/focusable-menu.directive';
 import { Menu } from './menu.interface';
 import { MenuActionComponent } from './model/menu-action.component';
 import { MenuItem, MenuItemType } from './model/menu-item.token';
@@ -38,7 +49,6 @@ import { NestedMenu } from './model/nested-menu';
 
 @Component({
   selector: 'appfx-menu',
-  standalone: false,
   templateUrl: 'menu.component.html',
   styleUrls: ['menu.component.scss'],
   providers: [
@@ -48,6 +58,26 @@ import { NestedMenu } from './model/nested-menu';
     },
   ],
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    ClrStopEscapePropagationDirective,
+    ClrPopoverHostDirective,
+    ClrDropdown,
+    ClrDropdownTrigger,
+    ClrIfOpen,
+    ClrPopoverContent,
+    ClrDropdownMenu,
+    FocusableItemCollectorComponent,
+    NgIf,
+    ClrIcon,
+    NgFor,
+    NgSwitch,
+    NgSwitchCase,
+    NgClass,
+    ClrDropdownItem,
+    FocusableDropdownItemDirective,
+    FocusableMenuDirective,
+    NgTemplateOutlet,
+  ],
 })
 /**
  * A contextual menu based on `clr-dropdown`
@@ -91,6 +121,7 @@ export class MenuComponent extends NestedMenu implements Menu, OnInit, OnDestroy
     @Optional() private zoomLevelService?: ZoomLevelService
   ) {
     super();
+    ClarityIcons.addIcons(angleIcon, windowCloseIcon);
   }
 
   ngOnInit(): void {

@@ -5,7 +5,9 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, Input, OnDestroy, OnInit } from '@angular/core';
+import { ClarityIcons, ClrIcon, dotCircleIcon, errorStandardIcon, successStandardIcon } from '@clr/angular/icon';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 import { debounceTime, startWith, Subscription, tap } from 'rxjs';
 
@@ -58,8 +60,8 @@ import { ClrWizardPage } from './wizard-page';
     '[class.error]': 'hasError',
     '(focusin)': 'scrollIntoView()',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrIcon, NgTemplateOutlet],
 })
 export class ClrWizardStepnavItem implements OnInit, OnDestroy {
   @Input('page') page!: ClrWizardPage;
@@ -76,7 +78,9 @@ export class ClrWizardStepnavItem implements OnInit, OnDestroy {
     public pageCollection: PageCollectionService,
     public commonStrings: ClrCommonStringsService,
     readonly elementRef: ElementRef<HTMLElement>
-  ) {}
+  ) {
+    ClarityIcons.addIcons(dotCircleIcon, errorStandardIcon, successStandardIcon);
+  }
 
   get id(): string {
     this.pageGuard();

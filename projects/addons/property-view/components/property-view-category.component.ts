@@ -5,18 +5,20 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgFor, NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
 import { PropertyViewSectionsExpandedStateManager } from '../property-view-sections-expanded-state.manager';
 import { PropertyViewStrings } from '../property-view-strings.service';
 import { PropertyViewCategoryModel, PropertyViewModelType, PropertyViewSectionModel } from '../property-view.model';
+import { PropertyViewSectionComponent } from './property-view-section.component';
 
 @Component({
   selector: 'appfx-property-view-category',
-  standalone: false,
   templateUrl: 'property-view-category.component.html',
   styleUrls: ['property-view-category.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgIf, NgFor, PropertyViewSectionComponent],
 })
 export class PropertyViewCategoryComponent {
   readonly PropertyViewModelType = PropertyViewModelType;

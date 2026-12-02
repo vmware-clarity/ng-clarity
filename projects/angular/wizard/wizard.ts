@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser, NgClass, NgTemplateOutlet } from '@angular/common';
 import {
   AfterContentInit,
   ChangeDetectionStrategy,
@@ -24,6 +24,8 @@ import {
   QueryList,
   ViewChild,
 } from '@angular/core';
+import { ClarityIcons, ClrIcon, windowCloseIcon } from '@clr/angular/icon';
+import { ClrModal } from '@clr/angular/modal';
 import { ClrCommonStringsService, uniqueIdFactory } from '@clr/angular/utils';
 import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
@@ -37,6 +39,7 @@ import { WizardNavigationService } from './providers/wizard-navigation.service';
 import { ClrWizardButton } from './wizard-button';
 import { ClrWizardHeaderAction } from './wizard-header-action';
 import { ClrWizardPage } from './wizard-page';
+import { ClrWizardStepnav } from './wizard-stepnav';
 import { ClrWizardTitle } from './wizard-title';
 
 @Component({
@@ -52,8 +55,8 @@ import { ClrWizardTitle } from './wizard-title';
     '[class.wizard-in-page--fill-content-area]': 'inPage && inPageFillContentArea',
     '[class.wizard-horizontal]': 'stepnavLayout === ClrWizardStepnavLayout.HORIZONTAL',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgTemplateOutlet, ClrWizardStepnav, NgClass, ClrIcon, ClrModal],
 })
 export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
   /**
@@ -187,6 +190,7 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     private elementRef: ElementRef<HTMLElement>,
     differs: IterableDiffers
   ) {
+    ClarityIcons.addIcons(windowCloseIcon);
     this.subscriptions.push(
       this.listenForNextPageChanges(),
       this.listenForPreviousPageChanges(),

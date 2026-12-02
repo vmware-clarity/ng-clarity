@@ -17,7 +17,8 @@ describe('ModalHost for SidePanel', () => {
 
   beforeEach(function () {
     TestBed.configureTestingModule({
-      declarations: [ClrModalHostComponent, TestComponent],
+      imports: [ClrModalHostComponent],
+      declarations: [TestComponent],
     });
     fixture = TestBed.createComponent(TestComponent);
     renderFixture(fixture);

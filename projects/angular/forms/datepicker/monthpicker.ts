@@ -6,12 +6,14 @@
  */
 
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, HostListener } from '@angular/core';
+import { angleIcon, ClarityIcons, ClrIcon, eventIcon } from '@clr/angular/icon';
 import { ClrCommonStringsService, Keys } from '@clr/angular/utils';
 
 import { DateNavigationService } from './providers/date-navigation.service';
 import { DatepickerFocusService } from './providers/datepicker-focus.service';
 import { LocaleHelperService } from './providers/locale-helper.service';
 import { ViewManagerService } from './providers/view-manager.service';
+
 @Component({
   selector: 'clr-monthpicker',
   template: `
@@ -77,8 +79,8 @@ import { ViewManagerService } from './providers/view-manager.service';
     '[class.monthpicker]': 'true',
     role: 'application',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrIcon],
 })
 export class ClrMonthpicker implements AfterViewInit {
   /**
@@ -94,6 +96,7 @@ export class ClrMonthpicker implements AfterViewInit {
     private _viewManagerService: ViewManagerService,
     public commonStrings: ClrCommonStringsService
   ) {
+    ClarityIcons.addIcons(angleIcon, eventIcon);
     this._focusedMonthIndex = this.calendarMonthIndex;
   }
   /**

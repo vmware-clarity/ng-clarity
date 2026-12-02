@@ -8,10 +8,7 @@
 import { isPlatformBrowser } from '@angular/common';
 import { Directive, ElementRef, Inject, PLATFORM_ID } from '@angular/core';
 
-@Directive({
-  selector: '[clrKeyFocusItem]',
-  standalone: false,
-})
+@Directive({ selector: '[clrKeyFocusItem]' })
 export class ClrKeyFocusItem {
   constructor(
     private elementRef: ElementRef<HTMLElement>,

@@ -21,14 +21,13 @@ import {
 import { DatalistIdService } from '@clr/angular/forms/datalist';
 import { selectFiles } from '@clr/angular/forms/file-input';
 import { ClrIcon } from '@clr/angular/icon';
-import { renderFixture } from '@clr/angular/utils/testing';
+import { declareForTesting, renderFixture } from '@clr/angular/utils/testing';
 
 export function ControlStandaloneSpec(testComponent: Type<unknown>): void {
   describe('standalone use', () => {
     it('should not throw an error when used without a form control', () => {
       TestBed.configureTestingModule({
-        imports: [ClrIcon, ClrCommonFormsModule],
-        declarations: [testComponent],
+        ...declareForTesting([testComponent], [ClrIcon, ClrCommonFormsModule]),
       });
       expect(() => {
         const fixture = TestBed.createComponent(testComponent);
@@ -75,8 +74,10 @@ function fullTest(
       vi.spyOn(WrappedFormControl.prototype, 'ngOnInit');
       vi.spyOn(ControlClassService.prototype, 'initControlClass');
       TestBed.configureTestingModule({
-        imports: [FormsModule, ClrIcon, ClrCommonFormsModule, ReactiveFormsModule],
-        declarations: [testContainer, testControl, testComponent],
+        ...declareForTesting(
+          [testContainer, testControl, testComponent],
+          [FormsModule, ClrIcon, ClrCommonFormsModule, ReactiveFormsModule]
+        ),
         providers: [
           NgControlService,
           ControlIdService,

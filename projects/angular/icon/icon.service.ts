@@ -47,12 +47,14 @@ export class ClarityIcons {
   static addIcons(...shapes: IconShapeTuple[]) {
     // Use the static GlobalStateService
     const currentRegistry = GlobalStateService.state.iconRegistry;
+    // Filter out any icons that already exist. Components register their icons on every creation,
+    // so registering only known icons must stay cheap and must not trigger a registry update.
+    const newShapes = shapes.filter(([name]) => !currentRegistry[name]);
+    if (!newShapes.length) {
+      return;
+    }
 
-    GlobalStateService.setValue('iconRegistry', {
-      ...currentRegistry,
-      // Filter out any icons that already exist
-      ...Object.fromEntries(shapes.filter(([name]) => !currentRegistry[name])),
-    });
+    GlobalStateService.setValue('iconRegistry', { ...currentRegistry, ...Object.fromEntries(newShapes) });
   }
 
   /**

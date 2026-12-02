@@ -6,6 +6,7 @@
  */
 
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, HostListener } from '@angular/core';
+import { angleIcon, ClarityIcons, ClrIcon, eventIcon } from '@clr/angular/icon';
 import { ClrCommonStringsService, Keys } from '@clr/angular/utils';
 
 import { YearRangeModel } from './model/year-range.model';
@@ -77,8 +78,8 @@ import { ViewManagerService } from './providers/view-manager.service';
     '[class.yearpicker]': 'true',
     role: 'application',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrIcon],
 })
 export class ClrYearpicker implements AfterViewInit {
   /**
@@ -98,6 +99,7 @@ export class ClrYearpicker implements AfterViewInit {
     private _elRef: ElementRef<HTMLElement>,
     public commonStrings: ClrCommonStringsService
   ) {
+    ClarityIcons.addIcons(angleIcon, eventIcon);
     this.yearRangeModel = new YearRangeModel(this.calendarYear);
     this._focusedYear = this.calendarYear;
   }

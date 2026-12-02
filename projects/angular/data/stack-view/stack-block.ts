@@ -17,7 +17,8 @@ import {
   Output,
   SkipSelf,
 } from '@angular/core';
-import { ClrCommonStringsService, HeadingLevel, uniqueIdFactory } from '@clr/angular/utils';
+import { angleIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
+import { ClrCommonStringsService, ClrExpandableAnimation, HeadingLevel, uniqueIdFactory } from '@clr/angular/utils';
 
 import { ClrStackViewLabel } from './stack-view-custom-tags';
 
@@ -81,8 +82,8 @@ import { ClrStackViewLabel } from './stack-view-custom-tags';
     '[attr.role]': "ariaLevel ? 'heading' : null",
     '[attr.aria-level]': 'ariaLevel ? ariaLevel : null',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrIcon, ClrExpandableAnimation],
 })
 export class ClrStackBlock implements OnInit {
   @Input('clrSbExpanded') @HostBinding('class.stack-block-expanded') expanded = false;
@@ -115,6 +116,7 @@ export class ClrStackBlock implements OnInit {
     private parent: ClrStackBlock,
     public commonStrings: ClrCommonStringsService
   ) {
+    ClarityIcons.addIcons(angleIcon);
     if (parent) {
       parent.addChild();
     }

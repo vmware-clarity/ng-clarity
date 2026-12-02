@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { formatDate } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -19,14 +20,21 @@ import {
   Output,
   ViewChild,
 } from '@angular/core';
+import { ClrBadge } from '@clr/angular/emphasis/badge';
+import { ClrLabel } from '@clr/angular/emphasis/label';
+import { angleIcon, ClarityIcons, ClrIcon, windowCloseIcon } from '@clr/angular/icon';
 import {
+  ClrPopoverContent,
   ClrPopoverHostDirective,
   ClrPopoverPosition,
   ClrPopoverService,
   ClrPopoverType,
+  ClrStopEscapePropagationDirective,
 } from '@clr/angular/popover/common';
+import { ClrTooltip, ClrTooltipContent, ClrTooltipTrigger } from '@clr/angular/popover/tooltip';
 import { uniqueIdFactory } from '@clr/angular/utils';
 
+import { FilterEditorComponent } from '../advanced-filters/filter-editor.component';
 import { DatagridFiltersStrings } from '../datagrid-filters-strings.service';
 import { ComparisonOperator, TimeSpan } from '../model/datagrid-filters.enums';
 import {
@@ -40,11 +48,23 @@ import { dateTimeEditorState, parseLocalDateTime } from '../model/date-time-edit
 
 @Component({
   selector: 'appfx-manage-filter',
-  standalone: false,
   templateUrl: 'manage-filter.component.html',
   styleUrls: ['manage-filter.component.scss', '../common-styles.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [ClrPopoverHostDirective],
+  imports: [
+    ClrLabel,
+    ClrStopEscapePropagationDirective,
+    ClrPopoverHostDirective,
+    ClrTooltip,
+    ClrTooltipTrigger,
+    ClrBadge,
+    ClrIcon,
+    ClrPopoverContent,
+    ClrTooltipContent,
+    CdkTrapFocus,
+    FilterEditorComponent,
+  ],
 })
 export class ManageFilterComponent implements OnInit, OnChanges {
   // The filter to be managed
@@ -85,7 +105,9 @@ export class ManageFilterComponent implements OnInit, OnChanges {
     ComparisonOperator.LastYear,
   ];
 
-  constructor(public filterStrings: DatagridFiltersStrings) {}
+  constructor(public filterStrings: DatagridFiltersStrings) {
+    ClarityIcons.addIcons(angleIcon, windowCloseIcon);
+  }
 
   /**
    * The pill button sits inside clr-tooltip, which provides its own popover service.

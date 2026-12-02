@@ -89,8 +89,8 @@ describe('Combobox component', () => {
 
         beforeEach(() => {
           TestBed.configureTestingModule({
-            imports: [ClrIcon, ClrCommonFormsModule, FormsModule, ClrPopoverContent],
-            declarations: [ClrComboboxContainer, ClrCombobox, ReactiveTest, TemplateDrivenTest],
+            imports: [ClrIcon, ClrCommonFormsModule, FormsModule, ClrPopoverContent, ClrComboboxContainer, ClrCombobox],
+            declarations: [ReactiveTest, TemplateDrivenTest],
           });
           fixture = TestBed.createComponent(TemplateDrivenTest);
           containerDE = fixture.debugElement.query(By.directive(ClrComboboxContainer));

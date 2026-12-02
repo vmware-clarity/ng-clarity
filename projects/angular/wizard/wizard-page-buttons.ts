@@ -7,10 +7,7 @@
 
 import { Directive, TemplateRef } from '@angular/core';
 
-@Directive({
-  selector: '[clrPageButtons]',
-  standalone: false,
-})
+@Directive({ selector: '[clrPageButtons]' })
 export class ClrWizardPageButtons {
   constructor(public pageButtonsTemplateRef: TemplateRef<any>) {}
 }

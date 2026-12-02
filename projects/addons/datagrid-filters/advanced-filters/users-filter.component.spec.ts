@@ -53,7 +53,6 @@ describe('UsersFilterComponent', () => {
     };
 
     await TestBed.configureTestingModule({
-      declarations: [UsersFilterComponent, FilterFormComponent],
       imports: [
         ClrCheckboxModule,
         ClrRadioModule,
@@ -64,6 +63,8 @@ describe('UsersFilterComponent', () => {
         CommonModule,
         FormsModule,
         ReactiveFormsModule,
+        UsersFilterComponent,
+        FilterFormComponent,
       ],
       providers: [
         FormBuilder,

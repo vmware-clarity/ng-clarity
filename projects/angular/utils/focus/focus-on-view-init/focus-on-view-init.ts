@@ -25,10 +25,7 @@ import { FOCUS_ON_VIEW_INIT } from './focus-on-view-init.provider';
 
 /*  This directive is for guiding the document focus to the newly added content when its view is initialized
     so that assistive technologies can read its content. */
-@Directive({
-  selector: '[clrFocusOnViewInit]',
-  standalone: false,
-})
+@Directive({ selector: '[clrFocusOnViewInit]' })
 export class ClrFocusOnViewInit implements AfterViewInit, OnDestroy {
   private document: Document;
   private directFocus = true; // true if the element gets focused without need to set tabindex;

@@ -66,7 +66,8 @@ describe('Tree View', () => {
       // Can't use our helpers in their current state because it's a structural directive
       beforeEach(() => {
         TestBed.configureTestingModule({
-          declarations: [ClrRecursiveForOf, TestComponent],
+          imports: [ClrRecursiveForOf],
+          declarations: [TestComponent],
           providers: [TreeFeaturesService],
         });
         testContext.fixture = TestBed.createComponent(TestComponent);

@@ -22,7 +22,6 @@ import {
       <ng-content></ng-content>
     </ng-template>
   `,
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class WrappedColumn implements AfterViewInit, OnDestroy {

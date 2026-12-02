@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
 import {
   AfterContentInit,
   afterNextRender,
@@ -29,6 +29,7 @@ import {
   SkipSelf,
   ViewChild,
 } from '@angular/core';
+import { angleIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
 import {
   animateHeight,
   ClrCommonStringsService,
@@ -47,6 +48,7 @@ import { debounceTime, filter, skip } from 'rxjs/operators';
 import { DeclarativeTreeNodeModel } from './models/declarative-tree-node.model';
 import { ClrSelectedState } from './models/selected-state.enum';
 import { TreeNodeModel } from './models/tree-node.model';
+import { RecursiveChildren } from './recursive-children';
 import { TREE_FEATURES_PROVIDER, TreeFeaturesService } from './tree-features.service';
 import { TreeFocusManagerService } from './tree-focus-manager.service';
 import { ClrTreeNodeLink } from './tree-node-link';
@@ -65,8 +67,8 @@ const TREE_TYPE_AHEAD_TIMEOUT = 200;
     '[class.clr-tree-node]': 'true',
     '[class.disabled]': 'this._model.disabled',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrIcon, NgTemplateOutlet, RecursiveChildren],
 })
 export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, OnDestroy {
   // Allows the consumer to override our logic deciding if a node is expandable.
@@ -119,6 +121,7 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
     private elementRef: ElementRef<HTMLElement>,
     private injector: Injector
   ) {
+    ClarityIcons.addIcons(angleIcon);
     if (featuresService.recursion) {
       // I'm completely stuck, we have to hack into private properties until either
       // https://github.com/angular/angular/issues/14935 or https://github.com/angular/angular/issues/15998
