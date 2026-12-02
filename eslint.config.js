@@ -191,6 +191,24 @@ module.exports = [
     },
   },
 
+  // @clr/angular root imports and ClarityModule are deprecated since v19. Import from the entry points instead.
+  {
+    files: ['projects/demo/**/*.ts', 'projects/website/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@clr/angular',
+              message: 'Import from the @clr/angular entry points, e.g. @clr/angular/data/datagrid.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+
   // Specs may assert that a queried element or a test value exists: a wrong assertion fails the test.
   // TODO: turn the rule back on for specs once they assert through a helper that fails with a clear message instead of
   // using `!` (about 1000 places in 120 spec files).
