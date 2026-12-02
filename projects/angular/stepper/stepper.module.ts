@@ -15,10 +15,17 @@ import { ClrStepTitle } from './step-title';
 import { ClrStepper } from './stepper';
 import { ClrStepperPanel } from './stepper-panel';
 
-const declarations = [ClrStepper, ClrStepButton, ClrStepTitle, ClrStepDescription, ClrStepContent, ClrStepperPanel];
+const CLR_STEPPER_DIRECTIVES = [
+  ClrStepper,
+  ClrStepButton,
+  ClrStepTitle,
+  ClrStepDescription,
+  ClrStepContent,
+  ClrStepperPanel,
+];
 
 @NgModule({
-  imports: [...declarations, ClrIcon],
-  exports: [...declarations, ClrIcon],
+  imports: [...CLR_STEPPER_DIRECTIVES, ClrIcon],
+  exports: [...CLR_STEPPER_DIRECTIVES, ClrIcon],
 })
 export class ClrStepperModule {}

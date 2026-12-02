@@ -13,10 +13,16 @@ import { ClrAccordionDescription } from './accordion-description';
 import { ClrAccordionPanel } from './accordion-panel';
 import { ClrAccordionTitle } from './accordion-title';
 
-const declarations = [ClrAccordion, ClrAccordionPanel, ClrAccordionTitle, ClrAccordionDescription, ClrAccordionContent];
+const CLR_ACCORDION_DIRECTIVES = [
+  ClrAccordion,
+  ClrAccordionPanel,
+  ClrAccordionTitle,
+  ClrAccordionDescription,
+  ClrAccordionContent,
+];
 
 @NgModule({
-  imports: [...declarations],
-  exports: [...declarations],
+  imports: [...CLR_ACCORDION_DIRECTIVES],
+  exports: [...CLR_ACCORDION_DIRECTIVES],
 })
 export class ClrAccordionModule {}

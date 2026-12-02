@@ -71,6 +71,7 @@ export const CLR_DATAGRID_DIRECTIVES: Type<any>[] = [
   ClrDatagridRow,
   ClrDatagridRowDetail,
   ClrDatagridSelectionCellDirective,
+  ClrDatagridSingleSelectionValueAccessor,
   ClrDatagridVirtualScrollDirective,
   ClrIfDetail,
   DatagridDetailRegisterer,
@@ -90,11 +91,8 @@ export const CLR_DATAGRID_DIRECTIVES: Type<any>[] = [
   DatagridStringFilter,
 ];
 
-const CLR_DATAGRID_STANDALONE_DIRECTIVES = [ClrDatagridSingleSelectionValueAccessor];
-const CLR_DATAGRID_SHARED_DIRECTIVES = [ClrIfExpanded];
-
 @NgModule({
-  imports: [CLR_DATAGRID_DIRECTIVES, CLR_DATAGRID_STANDALONE_DIRECTIVES, CLR_DATAGRID_SHARED_DIRECTIVES],
-  exports: [CLR_DATAGRID_DIRECTIVES, CLR_DATAGRID_STANDALONE_DIRECTIVES, CLR_DATAGRID_SHARED_DIRECTIVES],
+  imports: [CLR_DATAGRID_DIRECTIVES, ClrIfExpanded],
+  exports: [CLR_DATAGRID_DIRECTIVES, ClrIfExpanded],
 })
 export class ClrDatagridModule {}
