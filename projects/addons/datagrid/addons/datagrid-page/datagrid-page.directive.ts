@@ -16,10 +16,7 @@ import { DatagridComponent } from '../../datagrid.component';
  * number when the page is change.
  * Supports this functionality for server side and client side grids.
  */
-@Directive({
-  selector: '[datagridPage]',
-  standalone: false,
-})
+@Directive({ selector: '[datagridPage]' })
 export class DatagridPageDirective implements AfterViewInit, OnDestroy {
   @Output() datagridPageChange = new EventEmitter<number>(false);
 

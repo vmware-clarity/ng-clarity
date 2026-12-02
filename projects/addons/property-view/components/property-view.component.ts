@@ -5,20 +5,22 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgClass, NgFor, NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DoCheck, ElementRef, Input, QueryList, ViewChildren } from '@angular/core';
 
 import { PropertyViewConfig } from '../property-view-config';
 import { PropertyViewConfigProvider } from '../property-view-config-provider';
 import { PropertyViewSectionsExpandedStateManager } from '../property-view-sections-expanded-state.manager';
 import { PropertyViewCategoryModel, PropertyViewModel } from '../property-view.model';
+import { PropertyViewCategoryComponent } from './property-view-category.component';
 
 @Component({
   selector: 'appfx-property-view',
-  standalone: false,
   templateUrl: 'property-view.component.html',
   styleUrls: ['property-view.component.scss'],
   providers: [PropertyViewConfigProvider, PropertyViewSectionsExpandedStateManager],
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgIf, NgFor, NgClass, PropertyViewCategoryComponent],
 })
 export class PropertyViewComponent implements DoCheck {
   private static idCounter = 0;

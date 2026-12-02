@@ -5,7 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CdkConnectedOverlay, ConnectionPositionPair } from '@angular/cdk/overlay';
+import { CdkTrapFocus } from '@angular/cdk/a11y';
+import { CdkConnectedOverlay, CdkOverlayOrigin, ConnectionPositionPair } from '@angular/cdk/overlay';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -18,6 +19,9 @@ import {
   signal,
   ViewChild,
 } from '@angular/core';
+import { ClrCheckbox, ClrCheckboxWrapper } from '@clr/angular/forms/checkbox';
+import { ClrControlLabel } from '@clr/angular/forms/common';
+import { ClarityIcons, ClrIcon, windowCloseIcon } from '@clr/angular/icon';
 
 import { DatagridStrings } from '../../i18n/datagrid-strings.service';
 import { ColumnHiddenState } from '../../interfaces/column-state';
@@ -25,10 +29,18 @@ import { ColumnDefinition } from '../../shared/column/column-definitions';
 
 @Component({
   selector: 'appfx-dg-column-toggle',
-  standalone: false,
   templateUrl: 'datagrid-column-toggle.component.html',
   styleUrls: ['datagrid-column-toggle.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    CdkOverlayOrigin,
+    CdkConnectedOverlay,
+    CdkTrapFocus,
+    ClrIcon,
+    ClrCheckboxWrapper,
+    ClrCheckbox,
+    ClrControlLabel,
+  ],
 })
 export class DatagridColumnToggleComponent implements OnDestroy {
   @HostBinding('class') layoutClass = 'column-switch-wrapper';
@@ -58,7 +70,9 @@ export class DatagridColumnToggleComponent implements OnDestroy {
 
   protected readonly viewId = signal<string | undefined>(undefined);
 
-  constructor(public dgStrings: DatagridStrings) {}
+  constructor(public dgStrings: DatagridStrings) {
+    ClarityIcons.addIcons(windowCloseIcon);
+  }
 
   get hasOnlyOneVisibleColumn(): boolean {
     const hideableColumns = this.hideableColumns();

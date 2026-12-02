@@ -193,8 +193,9 @@ describe('DateTimeFilterComponent', () => {
         FormsModule,
         ReactiveFormsModule,
         ClrIcon,
+        DateTimeFilterComponent,
+        FilterFormComponent,
       ],
-      declarations: [DateTimeFilterComponent, FilterFormComponent],
       providers: [DatagridFiltersStrings, DatePipe, ...providers],
     });
     testContext.fixture = TestBed.createComponent(DateTimeFilterComponent);

@@ -14,7 +14,6 @@ import { Keys } from '../../enums/keys.enum';
 @Component({
   selector: '[clrRovingTabindex]',
   template: '<ng-content></ng-content>',
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrRovingTabindex extends ClrKeyFocus {

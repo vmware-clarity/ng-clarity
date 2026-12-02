@@ -292,9 +292,11 @@ describe('Side Panel', () => {
   it('registers the pin and unpin icons', () => {
     vi.spyOn(ClarityIcons, 'addIcons').mockImplementation(() => undefined);
 
-    new ClrSidePanelModule();
+    const testFixture = TestBed.createComponent(TestComponent);
+    renderFixture(testFixture);
 
     expect(ClarityIcons.addIcons).toHaveBeenCalledWith(pinIcon, unpinIcon);
+    testFixture.destroy();
   });
 });
 

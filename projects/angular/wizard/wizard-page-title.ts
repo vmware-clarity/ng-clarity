@@ -8,10 +8,7 @@
 import { Directive, Input, TemplateRef } from '@angular/core';
 import { HeadingLevel } from '@clr/angular/utils';
 
-@Directive({
-  selector: '[clrPageTitle]',
-  standalone: false,
-})
+@Directive({ selector: '[clrPageTitle]' })
 export class ClrWizardPageTitle {
   @Input('clrHeadingLevel') headingLevel?: HeadingLevel;
 

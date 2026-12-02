@@ -5,18 +5,13 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 
 import { DateTimePipe } from './date-time.pipe';
-import { DateTimeService } from './date-time.service';
 import { TranslatePipe } from './translate.pipe';
-import { AppfxTranslateService } from './translate.service';
 
 @NgModule({
-  declarations: [DateTimePipe, TranslatePipe],
-  imports: [CommonModule],
+  imports: [DateTimePipe, TranslatePipe],
   exports: [DateTimePipe, TranslatePipe],
-  providers: [AppfxTranslateService, DateTimeService],
 })
 export class AppfxTranslateModule {}

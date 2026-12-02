@@ -22,11 +22,24 @@ import {
   ViewChildren,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormArray, FormBuilder, FormGroup, ValidatorFn, Validators } from '@angular/forms';
+import {
+  FormArray,
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  ValidatorFn,
+  Validators,
+} from '@angular/forms';
+import { ClrControlError, ClrControlLabel, ClrIfError } from '@clr/angular/forms/common';
+import { ClrInput, ClrInputContainer } from '@clr/angular/forms/input';
+import { ClrSelect, ClrSelectContainer } from '@clr/angular/forms/select';
+import { ClarityIcons, ClrIcon, windowCloseIcon } from '@clr/angular/icon';
 import { uniqueIdFactory } from '@clr/angular/utils';
 import { distinctUntilChanged, map } from 'rxjs';
 
 import { DatagridFiltersStrings } from '../datagrid-filters-strings.service';
+import { FilterFormComponent } from './filter-form.component';
 import { ComparisonOperator, LogicalOperator, Unit } from '../model/datagrid-filters.enums';
 import {
   ConditionControls,
@@ -47,10 +60,22 @@ const unmericPatternRegex = '^-?[0-9]+$';
 
 @Component({
   selector: 'appfx-general-filter',
-  standalone: false,
   templateUrl: 'general-filter.component.html',
   styleUrls: ['../common-styles.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    FilterFormComponent,
+    FormsModule,
+    ReactiveFormsModule,
+    ClrControlLabel,
+    ClrSelectContainer,
+    ClrSelect,
+    ClrInputContainer,
+    ClrInput,
+    ClrIfError,
+    ClrControlError,
+    ClrIcon,
+  ],
 })
 export class GeneralFilterComponent implements OnInit, OnChanges {
   readonly id = uniqueIdFactory();
@@ -82,6 +107,7 @@ export class GeneralFilterComponent implements OnInit, OnChanges {
     private formBuilder: FormBuilder,
     public filterStrings: DatagridFiltersStrings
   ) {
+    ClarityIcons.addIcons(windowCloseIcon);
     this.logicalOperators = [LogicalOperator.And, LogicalOperator.Or];
   }
 

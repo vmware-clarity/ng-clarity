@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { AsyncPipe, NgClass } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -21,6 +22,7 @@ import {
   SimpleChanges,
 } from '@angular/core';
 import { CollapsiblePanel, CollapsiblePanelModel, CollapsiblePanelService } from '@clr/angular/collapsible-panel';
+import { angleIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
 import { HeadingLevel, IfExpandService } from '@clr/angular/utils';
 
 import { ClrAccordionDescription } from './accordion-description';
@@ -32,7 +34,7 @@ import { AccordionService } from './providers/accordion.service';
   host: { '[class.clr-accordion-panel]': 'true' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [IfExpandService],
-  standalone: false,
+  imports: [NgClass, ClrIcon, AsyncPipe],
 })
 export class ClrAccordionPanel extends CollapsiblePanel implements OnChanges {
   @Input('clrAccordionPanelDisabled') @HostBinding('class.clr-accordion-panel-disabled') disabled = false;
@@ -51,6 +53,7 @@ export class ClrAccordionPanel extends CollapsiblePanel implements OnChanges {
     ifExpandService: IfExpandService,
     cdr: ChangeDetectorRef
   ) {
+    ClarityIcons.addIcons(angleIcon);
     if (!panelService) {
       throw new Error('clr-accordion-panel should only be used inside of clr-accordion');
     }

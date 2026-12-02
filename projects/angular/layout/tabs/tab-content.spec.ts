@@ -45,7 +45,8 @@ describe('TabContent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [TestComponent, TestWrapper, ClrTabContent],
+      imports: [ClrTabContent],
+      declarations: [TestComponent, TestWrapper],
       providers: [IfActiveService, IF_ACTIVE_ID_PROVIDER, TabsService],
     });
     fixture = TestBed.createComponent(TestComponent);

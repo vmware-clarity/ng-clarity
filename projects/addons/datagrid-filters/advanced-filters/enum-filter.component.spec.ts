@@ -82,8 +82,9 @@ describe('EnumFilterComponent', () => {
         CommonModule,
         FormsModule,
         ReactiveFormsModule,
+        EnumFilterComponent,
+        FilterFormComponent,
       ],
-      declarations: [EnumFilterComponent, FilterFormComponent],
       providers: [DatagridFiltersStrings],
     }).compileComponents();
   });

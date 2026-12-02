@@ -5,15 +5,18 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ContentChild, forwardRef, Optional } from '@angular/core';
 import {
   ClrAbstractContainer,
+  ClrControlLabel,
   ControlClassService,
   ControlIdService,
   FormsFocusService,
   LayoutService,
   NgControlService,
 } from '@clr/angular/forms/common';
+import { ClarityIcons, ClrIcon, minusIcon, plusIcon } from '@clr/angular/icon';
 
 import { ClrNumberInput } from './number-input';
 
@@ -67,8 +70,8 @@ import { ClrNumberInput } from './number-input';
     '[class.clr-row]': 'addGrid()',
   },
   providers: [FormsFocusService, NgControlService, ControlIdService, ControlClassService],
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrControlLabel, NgClass, ClrIcon],
 })
 export class ClrNumberInputContainer extends ClrAbstractContainer {
   focus = false;
@@ -82,6 +85,7 @@ export class ClrNumberInputContainer extends ClrAbstractContainer {
     focusService: FormsFocusService
   ) {
     super(layoutService, controlClassService, ngControlService);
+    ClarityIcons.addIcons(minusIcon, plusIcon);
 
     this.subscriptions.push(focusService.focusChange.subscribe(state => (this.focus = state)));
   }

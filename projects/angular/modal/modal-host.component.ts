@@ -15,7 +15,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       <ng-content></ng-content>
     </div>
   `,
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [],
 })
 export class ClrModalHostComponent {}

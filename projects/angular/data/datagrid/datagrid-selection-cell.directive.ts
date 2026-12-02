@@ -9,10 +9,7 @@ import { Directive, HostListener } from '@angular/core';
 
 import { Selection } from './providers/selection';
 
-@Directive({
-  selector: '.datagrid-select',
-  standalone: false,
-})
+@Directive({ selector: '.datagrid-select' })
 export class ClrDatagridSelectionCellDirective {
   constructor(private readonly selection: Selection) {}
 

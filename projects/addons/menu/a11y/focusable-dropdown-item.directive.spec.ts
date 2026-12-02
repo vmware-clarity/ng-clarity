@@ -37,7 +37,8 @@ describe('FocusableDropdownItemDirective', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [MockClrDropdownItemComponent, TestDropdownItemComponent, FocusableDropdownItemDirective],
+      imports: [FocusableDropdownItemDirective],
+      declarations: [MockClrDropdownItemComponent, TestDropdownItemComponent],
       providers: [
         FocusableDropdownItemDirective,
         { provide: ClrDropdownItem, useClass: MockClrDropdownItemComponent },

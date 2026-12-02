@@ -18,7 +18,6 @@ import { DatepickerFocusService } from './providers/datepicker-focus.service';
     '[class.clr-date-end-input]': 'true',
   },
   providers: [DatepickerFocusService],
-  standalone: false,
 })
 export class ClrEndDateInput extends ClrDateInputBase {
   @Output('clrEndDateChange') override dateChange = new EventEmitter<Date | null>(false);

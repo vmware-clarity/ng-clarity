@@ -15,6 +15,15 @@ import {
   Input,
   PLATFORM_ID,
 } from '@angular/core';
+import {
+  circleIcon,
+  ClarityIcons,
+  ClrIcon,
+  dotCircleIcon,
+  errorStandardIcon,
+  successStandardIcon,
+} from '@clr/angular/icon';
+import { ClrSpinner } from '@clr/angular/progress/spinner';
 
 import { ClrTimelineStepState } from './enums/timeline-step-state.enum';
 import { TimelineIconAttributeService } from './providers/timeline-icon-attribute.service';
@@ -36,8 +45,8 @@ import { ClrTimelineStepTitle } from './timeline-step-title';
     </div>
   `,
   host: { '[class.clr-timeline-step]': 'true', '[attr.role]': '"listitem"' },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrIcon, ClrSpinner],
 })
 export class ClrTimelineStep {
   @Input('clrState') state: ClrTimelineStepState = ClrTimelineStepState.NOT_STARTED;
@@ -49,7 +58,9 @@ export class ClrTimelineStep {
   constructor(
     private iconAttributeService: TimelineIconAttributeService,
     @Inject(PLATFORM_ID) private platformId: any
-  ) {}
+  ) {
+    ClarityIcons.addIcons(circleIcon, dotCircleIcon, errorStandardIcon, successStandardIcon);
+  }
 
   get iconAriaLabel(): string {
     return this.iconAttributeService.getAriaLabel(this.state);

@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgFor, NgIf } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -15,10 +16,27 @@ import {
   OnInit,
   Output,
 } from '@angular/core';
-import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, ValidatorFn } from '@angular/forms';
+import {
+  AbstractControl,
+  FormArray,
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  ValidatorFn,
+} from '@angular/forms';
+import { ClrCheckbox, ClrCheckboxContainer, ClrCheckboxWrapper } from '@clr/angular/forms/checkbox';
+import { ClrControlHelper, ClrControlLabel } from '@clr/angular/forms/common';
+import { ClrInput, ClrInputContainer } from '@clr/angular/forms/input';
+import { ClrRadio, ClrRadioContainer, ClrRadioWrapper } from '@clr/angular/forms/radio';
+import { ClrSelect, ClrSelectContainer } from '@clr/angular/forms/select';
+import { ClarityIcons, ClrIcon, searchIcon, windowCloseIcon } from '@clr/angular/icon';
+import { ClrSpinner } from '@clr/angular/progress/spinner';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 import { DatagridFiltersStrings } from '../datagrid-filters-strings.service';
+import { FilterFormComponent } from './filter-form.component';
 import { ComparisonOperator, LogicalOperator } from '../model/datagrid-filters.enums';
 import {
   EnumPropertyData,
@@ -34,10 +52,30 @@ import {
 
 @Component({
   selector: 'appfx-enum-filter',
-  standalone: false,
   templateUrl: 'enum-filter.component.html',
   styleUrls: ['enum-filter.component.scss', '../common-styles.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    FilterFormComponent,
+    FormsModule,
+    ReactiveFormsModule,
+    NgIf,
+    ClrSelectContainer,
+    ClrControlLabel,
+    ClrSelect,
+    NgFor,
+    ClrInputContainer,
+    ClrInput,
+    ClrIcon,
+    ClrControlHelper,
+    ClrSpinner,
+    ClrCheckboxContainer,
+    ClrCheckboxWrapper,
+    ClrCheckbox,
+    ClrRadioContainer,
+    ClrRadioWrapper,
+    ClrRadio,
+  ],
 })
 export class EnumFilterComponent implements OnInit, OnChanges {
   /**
@@ -72,7 +110,9 @@ export class EnumFilterComponent implements OnInit, OnChanges {
     private formBuilder: FormBuilder,
     public filterStrings: DatagridFiltersStrings,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) {
+    ClarityIcons.addIcons(searchIcon, windowCloseIcon);
+  }
 
   get additionalOperators(): boolean {
     return this.filterProperty.supportedOperators?.length === 2;

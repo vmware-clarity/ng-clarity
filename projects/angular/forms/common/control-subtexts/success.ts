@@ -6,6 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, Optional } from '@angular/core';
+import { ClarityIcons, ClrIcon, successStandardIcon } from '@clr/angular/icon';
 
 import { ClrAbstractControl, CONTROL_SUFFIX } from '../abstract-control';
 import { ContainerIdService } from '../providers/container-id.service';
@@ -24,8 +25,8 @@ import { ControlIdService } from '../providers/control-id.service';
     '[class.success]': 'true',
     '[attr.id]': 'id',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrIcon],
 })
 export class ClrControlSuccess extends ClrAbstractControl {
   override controlIdSuffix = CONTROL_SUFFIX.SUCCESS;
@@ -35,5 +36,6 @@ export class ClrControlSuccess extends ClrAbstractControl {
     @Optional() protected override containerIdService: ContainerIdService
   ) {
     super(controlIdService, containerIdService);
+    ClarityIcons.addIcons(successStandardIcon);
   }
 }

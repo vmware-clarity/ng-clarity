@@ -5,7 +5,6 @@
 ```ts
 
 import * as i0 from '@angular/core';
-import * as i3 from '@angular/common';
 import { InjectionToken } from '@angular/core';
 import { Observable } from 'rxjs';
 import { PipeTransform } from '@angular/core';
@@ -34,7 +33,7 @@ class AppfxTranslateModule {
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<AppfxTranslateModule>;
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxTranslateModule, [typeof DateTimePipe, typeof TranslatePipe], [typeof i3.CommonModule], [typeof DateTimePipe, typeof TranslatePipe]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxTranslateModule, never, [typeof DateTimePipe, typeof TranslatePipe], [typeof DateTimePipe, typeof TranslatePipe]>;
 }
 export { AppfxTranslateModule }
 export { AppfxTranslateModule as TranslateModule }
@@ -93,7 +92,7 @@ export class DateTimePipe implements PipeTransform {
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<DateTimePipe, never>;
     // (undocumented)
-    static ɵpipe: i0.ɵɵPipeDeclaration<DateTimePipe, "dateTime", false>;
+    static ɵpipe: i0.ɵɵPipeDeclaration<DateTimePipe, "dateTime", true>;
 }
 
 // @public (undocumented)
@@ -132,7 +131,7 @@ export class TranslatePipe implements PipeTransform {
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<TranslatePipe, never>;
     // (undocumented)
-    static ɵpipe: i0.ɵɵPipeDeclaration<TranslatePipe, "translate", false>;
+    static ɵpipe: i0.ɵɵPipeDeclaration<TranslatePipe, "translate", true>;
 }
 
 // (No @packageDocumentation comment for this package)

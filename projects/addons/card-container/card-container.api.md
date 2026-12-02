@@ -4,47 +4,19 @@
 
 ```ts
 
-import { AfterContentInit } from '@angular/core';
 import { AfterViewInit } from '@angular/core';
-import { AnimationCallbackEvent } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
-import { CdkDrag } from '@angular/cdk/drag-drop';
 import { CdkDropList } from '@angular/cdk/drag-drop';
-import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { ChangeDetectorRef } from '@angular/core';
-import { ConnectedPosition } from '@angular/cdk/overlay';
 import { DoCheck } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
 import { ElementRef } from '@angular/core';
 import { EmbeddedViewRef } from '@angular/core';
 import { EventEmitter } from '@angular/core';
-import { FactoryProvider } from '@angular/core';
-import { FlexibleConnectedPositionStrategyOrigin } from '@angular/cdk/overlay';
-import { FormGroup } from '@angular/forms';
 import * as i0 from '@angular/core';
-import * as i7 from '@angular/common';
-import * as i8 from '@angular/cdk/drag-drop';
-import { InjectionToken } from '@angular/core';
-import { Injector } from '@angular/core';
 import { IterableDiffers } from '@angular/core';
-import { NgControl } from '@angular/forms';
-import { NgZone } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Observer } from 'rxjs';
-import { OnChanges } from '@angular/core';
 import { OnDestroy } from '@angular/core';
 import { OnInit } from '@angular/core';
-import { Optional } from '@angular/core';
-import { Overlay } from '@angular/cdk/overlay';
-import { OverlayContainer } from '@angular/cdk/overlay';
-import { PipeTransform } from '@angular/core';
-import { QueryList } from '@angular/core';
 import { Renderer2 } from '@angular/core';
-import { SafeHtml } from '@angular/platform-browser';
-import { SimpleChanges } from '@angular/core';
-import { Subject } from 'rxjs';
-import { Subscription } from 'rxjs';
-import { TemplateRef } from '@angular/core';
 import { Type } from '@angular/core';
 import { ViewContainerRef } from '@angular/core';
 
@@ -112,7 +84,7 @@ export class AppfxCardComponent implements OnInit, AfterViewInit, OnDestroy {
             "alias": "dropGroup";
             "required": false;
         };
-    }, {}, never, never, false, never>;
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<AppfxCardComponent, [null, null, null, null, null, null, {
         optional: true;
@@ -164,7 +136,7 @@ export class AppfxCardContainerComponent implements OnInit, DoCheck {
             "alias": "dragDropEnabled";
             "required": false;
         };
-    }, {}, never, never, false, never>;
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<AppfxCardContainerComponent, never>;
 }
@@ -175,12 +147,8 @@ export class AppfxCardContainerModule {
     static ɵfac: i0.ɵɵFactoryDeclaration<AppfxCardContainerModule, never>;
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<AppfxCardContainerModule>;
-    // Warning: (ae-forgotten-export) The symbol "i4" needs to be exported by the entry point clr-addons-card-container.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i5" needs to be exported by the entry point clr-addons-card-container.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i6_2" needs to be exported by the entry point clr-addons-card-container.d.ts
-    //
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxCardContainerModule, [typeof AppfxCardComponent, typeof AppfxCardContainerComponent, typeof AppfxCardContainerSettingsComponent], [typeof i4.AppfxTranslateModule, typeof i5.ClrCheckboxModule, typeof i6_2.ClrDropdownModule, typeof i7.CommonModule, typeof i8.DragDropModule], [typeof AppfxCardComponent, typeof AppfxCardContainerComponent, typeof AppfxCardContainerSettingsComponent]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxCardContainerModule, never, [typeof AppfxCardComponent, typeof AppfxCardContainerComponent, typeof AppfxCardContainerSettingsComponent], [typeof AppfxCardComponent, typeof AppfxCardContainerComponent, typeof AppfxCardContainerSettingsComponent]>;
 }
 
 // @public
@@ -201,7 +169,7 @@ export class AppfxCardContainerSettingsComponent {
         };
     }, {
         "toggleCardVisibility": "toggleCardVisibility";
-    }, never, never, false, never>;
+    }, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<AppfxCardContainerSettingsComponent, never>;
 }

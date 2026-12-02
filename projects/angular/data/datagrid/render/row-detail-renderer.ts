@@ -10,10 +10,7 @@ import { Directive, ElementRef, OnDestroy } from '@angular/core';
 import { DatagridRowRenderer } from './row-renderer';
 import { ColumnsService } from '../providers/columns.service';
 
-@Directive({
-  selector: 'clr-dg-row-detail',
-  standalone: false,
-})
+@Directive({ selector: 'clr-dg-row-detail' })
 export class DatagridRowDetailRenderer extends DatagridRowRenderer implements OnDestroy {
   constructor(
     private parentRow: DatagridRowRenderer,

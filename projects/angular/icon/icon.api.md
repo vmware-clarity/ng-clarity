@@ -9,7 +9,6 @@ import { ChangeDetectorRef } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ElementRef } from '@angular/core';
 import * as i0 from '@angular/core';
-import * as i2 from '@angular/common';
 import { OnDestroy } from '@angular/core';
 import { OnInit } from '@angular/core';
 import { PipeTransform } from '@angular/core';
@@ -439,7 +438,7 @@ export const cdDvdIconName = "cd-dvd";
 // @public @deprecated (undocumented)
 export class CdsIconCustomTag {
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<CdsIconCustomTag, "cds-icon", never, {}, {}, never, never, false, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<CdsIconCustomTag, "cds-icon", never, {}, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<CdsIconCustomTag, never>;
 }
@@ -683,7 +682,7 @@ export class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
 // @public @deprecated (undocumented)
 export class ClrIconCustomTag {
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ClrIconCustomTag, "clr-icon", never, {}, {}, never, never, false, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ClrIconCustomTag, "clr-icon", never, {}, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrIconCustomTag, never>;
 }
@@ -695,7 +694,7 @@ export class ClrIconModule {
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<ClrIconModule>;
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrIconModule, [typeof ClrIconCustomTag, typeof CdsIconCustomTag], [typeof i2.CommonModule], [typeof ClrIconCustomTag, typeof CdsIconCustomTag]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrIconModule, never, [typeof ClrIconCustomTag, typeof CdsIconCustomTag], [typeof ClrIconCustomTag, typeof CdsIconCustomTag]>;
 }
 
 // @public (undocumented)

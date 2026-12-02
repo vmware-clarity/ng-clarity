@@ -41,7 +41,8 @@ describe('Datagrid', () => {
 
       beforeEach(function () {
         TestBed.configureTestingModule({
-          declarations: [TestComponent, ClrDatagridColumnSeparator],
+          imports: [ClrDatagridColumnSeparator],
+          declarations: [TestComponent],
           providers: [DomAdapter, DatagridRenderOrganizer],
         });
 

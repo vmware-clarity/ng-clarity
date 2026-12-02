@@ -29,7 +29,6 @@ import { ColumnFilter } from '../interfaces/column-filter';
  */
 @Component({
   selector: 'appfx-dg-filter-container',
-  standalone: false,
   template: ` <ng-template #filterContainer></ng-template>`,
   changeDetection: ChangeDetectionStrategy.Eager,
 })

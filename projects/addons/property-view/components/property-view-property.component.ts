@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgClass, NgFor, NgIf } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -27,13 +28,14 @@ import {
   PropertyViewPropertyValueComponentModel,
   PropertyViewPropertyValueModel,
 } from '../property-view.model';
+import { PropertyViewPropertyValueContainerComponent } from './property-view-property-value-container.component';
 
 @Component({
   selector: '[appfx-property-view-property]',
-  standalone: false,
   templateUrl: 'property-view-property.component.html',
   styleUrls: ['property-view-property.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgIf, NgClass, NgFor, PropertyViewPropertyValueContainerComponent],
 })
 export class PropertyViewPropertyComponent implements OnInit, OnChanges, OnDestroy {
   readonly PropertyViewModelType = PropertyViewModelType;

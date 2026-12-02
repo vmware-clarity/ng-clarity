@@ -5,16 +5,26 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ClrCheckbox, ClrCheckboxWrapper } from '@clr/angular/forms/checkbox';
+import { ClrControlLabel } from '@clr/angular/forms/common';
+import { ClarityIcons, ClrIcon, windowCloseIcon } from '@clr/angular/icon';
 import {
+  ClrPopoverCloseButton,
+  ClrPopoverContent,
   ClrPopoverHostDirective,
+  ClrPopoverOpenCloseButton,
+  ClrPopoverOrigin,
   ClrPopoverPosition,
   ClrPopoverService,
   ClrPopoverType,
 } from '@clr/angular/popover/common';
-import { ClrCommonStringsService, uniqueIdFactory } from '@clr/angular/utils';
+import { CdkTrapFocusModule_CdkTrapFocus, ClrCommonStringsService, uniqueIdFactory } from '@clr/angular/utils';
 import { Subscription } from 'rxjs';
 
+import { ClrDatagridColumnToggleButton } from './datagrid-column-toggle-button';
 import { columnToggleTrackByFn } from './datagrid-column-toggle-trackby';
 import { DatagridColumnChanges } from './enums/column-changes.enum';
 import { ColumnState } from './interfaces/column-state.interface';
@@ -88,8 +98,21 @@ import { ColumnsService } from './providers/columns.service';
   `,
   host: { '[class.column-switch-wrapper]': 'true', '[class.active]': 'openState' },
   hostDirectives: [ClrPopoverHostDirective],
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    ClrPopoverOrigin,
+    ClrPopoverOpenCloseButton,
+    ClrPopoverContent,
+    CdkTrapFocusModule_CdkTrapFocus,
+    ClrPopoverCloseButton,
+    ClrIcon,
+    ClrCheckboxWrapper,
+    FormsModule,
+    ClrCheckbox,
+    ClrControlLabel,
+    NgTemplateOutlet,
+    ClrDatagridColumnToggleButton,
+  ],
 })
 export class ClrDatagridColumnToggle implements OnDestroy {
   popoverId = uniqueIdFactory();
@@ -113,6 +136,7 @@ export class ClrDatagridColumnToggle implements OnDestroy {
     private columnsService: ColumnsService,
     popoverService: ClrPopoverService
   ) {
+    ClarityIcons.addIcons(windowCloseIcon);
     this.subscription = popoverService.openChange.subscribe(change => (this.openState = change));
   }
 

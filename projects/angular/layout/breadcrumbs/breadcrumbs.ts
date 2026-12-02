@@ -5,9 +5,13 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { SlicePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { ClarityIcons, ClrIcon, ellipsisHorizontalIcon } from '@clr/angular/icon';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
+import { ClrBreadcrumbItem } from './breadcrumb-item';
 import { MAX_DISPLAY_ITEMS } from './breadcrumbs.constants';
 import { BreadcrumbItem } from './model/breadcrumbs.model';
 
@@ -20,8 +24,8 @@ import { BreadcrumbItem } from './model/breadcrumbs.model';
     '[attr.aria-label]': 'commonStrings.keys.breadcrumbsLabel',
     '[attr.role]': '"navigation"',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrBreadcrumbItem, ClrIcon, RouterLink, SlicePipe],
 })
 export class ClrBreadcrumbs {
   isExpanded = false;
@@ -31,7 +35,9 @@ export class ClrBreadcrumbs {
   protected limit: number = MAX_DISPLAY_ITEMS;
   protected max: number = MAX_DISPLAY_ITEMS;
 
-  constructor(protected commonStrings: ClrCommonStringsService) {}
+  constructor(protected commonStrings: ClrCommonStringsService) {
+    ClarityIcons.addIcons(ellipsisHorizontalIcon);
+  }
 
   protected expand() {
     this.isExpanded = true;

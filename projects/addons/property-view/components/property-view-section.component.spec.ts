@@ -11,7 +11,8 @@ import { By } from '@angular/platform-browser';
 import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 import { renderFixture } from '@clr/angular/utils/testing';
 
-import { MockPropertyViewStrings } from '../../testing';
+import { PropertyViewMessageComponent } from './property-view-message.component';
+import { PropertyViewPropertyComponent } from './property-view-property.component';
 import { PropertyViewStrings } from '../property-view-strings.service';
 import {
   PropertyViewMessageModel,
@@ -20,10 +21,10 @@ import {
   PropertyViewSectionModel,
 } from '../property-view.model';
 import { PropertyViewSectionComponent } from './property-view-section.component';
+import { MockPropertyViewStrings } from '../../testing';
 
 @Component({
   selector: '[appfx-property-view-message]',
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
@@ -33,7 +34,6 @@ class PropertyViewMessageMockComponent {
 
 @Component({
   selector: '[appfx-property-view-property]',
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
@@ -111,14 +111,16 @@ describe('PropertyViewSectionComponent', () => {
     };
 
     TestBed.configureTestingModule({
-      imports: [ClrDropdownModule],
-      declarations: [PropertyViewSectionComponent, PropertyViewMessageMockComponent, PropertyViewPropertyMockComponent],
+      imports: [ClrDropdownModule, PropertyViewSectionComponent],
       providers: [
         {
           provide: PropertyViewStrings,
           useClass: MockPropertyViewStrings,
         },
       ],
+    }).overrideComponent(PropertyViewSectionComponent, {
+      remove: { imports: [PropertyViewMessageComponent, PropertyViewPropertyComponent] },
+      add: { imports: [PropertyViewMessageMockComponent, PropertyViewPropertyMockComponent] },
     });
 
     testContext.fixture = TestBed.createComponent(PropertyViewSectionComponent);

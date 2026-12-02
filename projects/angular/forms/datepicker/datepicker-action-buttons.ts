@@ -21,8 +21,8 @@ import { DateNavigationService } from './providers/date-navigation.service';
   host: {
     '[class.datepicker-actions]': 'true',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [],
 })
 export class ClrDatepickerActions {
   constructor(

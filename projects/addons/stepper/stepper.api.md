@@ -8,47 +8,25 @@ import { AfterContentInit } from '@angular/core';
 import { AfterViewInit } from '@angular/core';
 import { AnimationCallbackEvent } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-import { CdkDrag } from '@angular/cdk/drag-drop';
-import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { ChangeDetectorRef } from '@angular/core';
-import { ConnectedPosition } from '@angular/cdk/overlay';
-import { DoCheck } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
 import { ElementRef } from '@angular/core';
 import { EventEmitter } from '@angular/core';
-import { FactoryProvider } from '@angular/core';
-import { FlexibleConnectedPositionStrategyOrigin } from '@angular/cdk/overlay';
 import { FormGroup } from '@angular/forms';
 import { FormGroupDirective } from '@angular/forms';
 import { FormGroupName } from '@angular/forms';
 import * as i0 from '@angular/core';
-import * as i6 from '@angular/common';
-import * as i7_2 from '@angular/forms';
-import { InjectionToken } from '@angular/core';
-import { Injector } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { NgModelGroup } from '@angular/forms';
-import { NgZone } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Observer } from 'rxjs';
 import { OnChanges } from '@angular/core';
 import { OnDestroy } from '@angular/core';
 import { OnInit } from '@angular/core';
-import { Optional } from '@angular/core';
-import { Overlay } from '@angular/cdk/overlay';
-import { OverlayContainer } from '@angular/cdk/overlay';
-import { PipeTransform } from '@angular/core';
 import { QueryList } from '@angular/core';
-import { Renderer2 } from '@angular/core';
-import { SafeHtml } from '@angular/platform-browser';
 import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
-import { Subscription } from 'rxjs';
-import { TemplateRef } from '@angular/core';
 import { Type } from '@angular/core';
 import { UntypedFormBuilder } from '@angular/forms';
 import { UntypedFormGroup } from '@angular/forms';
-import { ViewContainerRef } from '@angular/core';
 
 // @public (undocumented)
 export class AppfxStepperModule {
@@ -56,13 +34,8 @@ export class AppfxStepperModule {
     static ɵfac: i0.ɵɵFactoryDeclaration<AppfxStepperModule, never>;
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<AppfxStepperModule>;
-    // Warning: (ae-forgotten-export) The symbol "i2" needs to be exported by the entry point clr-addons-stepper.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i3" needs to be exported by the entry point clr-addons-stepper.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i4" needs to be exported by the entry point clr-addons-stepper.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i5_2" needs to be exported by the entry point clr-addons-stepper.d.ts
-    //
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxStepperModule, [typeof StepperComponent], [typeof i2.AppfxPropertyViewModule, typeof i3.AppfxA11yModule, typeof i4.AppfxWorkflowCoreModule, typeof i5_2.ClrStepperModule, typeof i6.CommonModule, typeof i7_2.FormsModule, typeof i7_2.ReactiveFormsModule], [typeof StepperComponent]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxStepperModule, never, [typeof StepperComponent], [typeof StepperComponent]>;
 }
 
 // @public
@@ -163,7 +136,7 @@ class StepperComponent implements OnDestroy, AfterViewInit, AfterContentInit {
         "onModelChange": "onModelChange";
         "onFinish": "onFinish";
         "onCancel": "onCancel";
-    }, never, never, false, never>;
+    }, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<StepperComponent, never>;
 }

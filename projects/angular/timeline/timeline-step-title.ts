@@ -21,7 +21,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   selector: 'clr-timeline-step-title',
   template: `<ng-content></ng-content>`,
   host: { '[class.clr-timeline-step-title]': 'true', '[attr.aria-hidden]': 'true' },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [],
 })
 export class ClrTimelineStepTitle {}

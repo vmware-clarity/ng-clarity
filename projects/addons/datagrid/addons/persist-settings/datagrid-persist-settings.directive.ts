@@ -28,10 +28,7 @@ declare function setTimeout(handler: (...args: any[]) => void, timeout: number):
  * Reacts to user changes in the Clarity datagrid to notify the injected storage to persist the grid properties
  * So reloading the application in automatically restore these preferences as a convenience
  */
-@Directive({
-  selector: 'appfx-datagrid[appfxPersistDatagridSettings]',
-  standalone: false,
-})
+@Directive({ selector: 'appfx-datagrid[appfxPersistDatagridSettings]' })
 export class DatagridPersistSettingsDirective implements OnDestroy, AfterViewInit {
   private subs = new Subscription();
   private datagridKeyChange$ = new Subject<string>();

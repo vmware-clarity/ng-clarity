@@ -27,10 +27,7 @@ import { Subscription } from 'rxjs';
  * Note: this directive peers into Clarity tab internals and requires maintenance
  * if Clarity changes its internal structure.
  */
-@Directive({
-  selector: '[appfxIfTabActive]',
-  standalone: false,
-})
+@Directive({ selector: '[appfxIfTabActive]' })
 export class IfTabActiveDirective implements OnInit, OnDestroy {
   @Output() appfxIfTabActiveChange: EventEmitter<boolean> = new EventEmitter();
 

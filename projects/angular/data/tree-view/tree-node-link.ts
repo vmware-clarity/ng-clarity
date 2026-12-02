@@ -7,10 +7,7 @@
 
 import { Directive, ElementRef, HostBinding } from '@angular/core';
 
-@Directive({
-  selector: '.clr-treenode-link',
-  standalone: false,
-})
+@Directive({ selector: '.clr-treenode-link' })
 export class ClrTreeNodeLink {
   // The tree node's content container owns the roving tabindex for the whole treeitem, so
   // the link itself must be removed from the natural tab sequence to avoid a double Tab stop.

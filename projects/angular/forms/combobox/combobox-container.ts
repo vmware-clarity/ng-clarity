@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgClass } from '@angular/common';
 import {
   AfterContentInit,
   AfterViewInit,
@@ -16,6 +17,7 @@ import {
 } from '@angular/core';
 import {
   ClrAbstractContainer,
+  ClrControlLabel,
   ControlClassService,
   ControlIdService,
   LayoutService,
@@ -23,6 +25,7 @@ import {
 } from '@clr/angular/forms/common';
 
 import { ComboboxContainerService } from './providers/combobox-container.service';
+
 @Component({
   selector: 'clr-combobox-container',
   template: `
@@ -50,8 +53,8 @@ import { ComboboxContainerService } from './providers/combobox-container.service
     '[class.clr-row]': 'addGrid()',
   },
   providers: [NgControlService, ControlIdService, ControlClassService, ComboboxContainerService],
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrControlLabel, NgClass],
 })
 export class ClrComboboxContainer extends ClrAbstractContainer implements AfterContentInit, AfterViewInit {
   @ViewChild('controlContainer') controlContainer!: ElementRef<HTMLElement>;

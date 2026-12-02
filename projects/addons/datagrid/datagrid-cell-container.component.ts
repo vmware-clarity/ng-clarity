@@ -21,7 +21,6 @@ import { ColumnDefinition, ColumnRenderer } from './shared/column/column-definit
 
 @Component({
   selector: 'appfx-dg-cell-container',
-  standalone: false,
   template: `
     @if (!column.columnRenderer) {
       <span [title]="item?.[column.field] ?? null">{{ item?.[column.field] }}</span>

@@ -47,7 +47,7 @@ describe('PropertyViewMessageComponent', () => {
     };
 
     TestBed.configureTestingModule({
-      declarations: [PropertyViewMessageComponent],
+      imports: [PropertyViewMessageComponent],
       providers: [],
     });
 

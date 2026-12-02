@@ -9,10 +9,7 @@ import { Directive, Input, OnInit } from '@angular/core';
 
 import { ClrFormLayout, LayoutService } from './providers/layout.service';
 
-@Directive({
-  selector: '[clrForm][clrLayout]',
-  standalone: false,
-})
+@Directive({ selector: '[clrForm][clrLayout]' })
 export class ClrLayout implements OnInit {
   @Input('clrLayout') layout!: ClrFormLayout | string;
 

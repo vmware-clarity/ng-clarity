@@ -13,7 +13,6 @@ import { FocusableItemProvider } from './focusable-item-provider';
 
 @Component({
   selector: 'focusable-item-collector',
-  standalone: false,
   template: '<ng-content></ng-content>',
   changeDetection: ChangeDetectionStrategy.Eager,
 })

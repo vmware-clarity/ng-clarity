@@ -10,6 +10,5 @@ import { Directive } from '@angular/core';
 @Directive({
   selector: '[clrCardMediaTitle]',
   host: { '[class.card-media-title]': 'true' },
-  standalone: false,
 })
 export class ClrCardMediaTitle {}

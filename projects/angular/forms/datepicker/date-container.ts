@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgClass } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -17,22 +18,28 @@ import {
 } from '@angular/core';
 import {
   ClrAbstractContainer,
+  ClrControlLabel,
   ControlClassService,
   ControlIdService,
   FormsFocusService,
   LayoutService,
   NgControlService,
 } from '@clr/angular/forms/common';
+import { calendarIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
 import {
+  ClrPopoverContent,
   ClrPopoverHostDirective,
+  ClrPopoverOpenCloseButton,
+  ClrPopoverOrigin,
   ClrPopoverPosition,
   ClrPopoverService,
   ClrPopoverType,
   DROPDOWN_POSITIONS,
 } from '@clr/angular/popover/common';
-import { ClrCommonStringsService } from '@clr/angular/utils';
+import { CdkTrapFocusModule_CdkTrapFocus, ClrCommonStringsService } from '@clr/angular/utils';
 import { startWith } from 'rxjs/operators';
 
+import { ClrDatepickerViewManager } from './datepicker-view-manager';
 import { ClrWeekday } from './enums/weekday.enum';
 import { DateRangeOption } from './interfaces/date-range.interface';
 import { DayModel } from './model/day.model';
@@ -114,8 +121,17 @@ import { ViewManagerService } from './providers/view-manager.service';
     '[class.clr-form-control]': 'true',
     '[class.clr-row]': 'addGrid()',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    ClrControlLabel,
+    NgClass,
+    ClrPopoverOrigin,
+    ClrPopoverOpenCloseButton,
+    ClrIcon,
+    ClrPopoverContent,
+    ClrDatepickerViewManager,
+    CdkTrapFocusModule_CdkTrapFocus,
+  ],
 })
 export class ClrDateContainer extends ClrAbstractContainer implements AfterViewInit {
   focus = false;
@@ -140,6 +156,7 @@ export class ClrDateContainer extends ClrAbstractContainer implements AfterViewI
     private localeHelperService: LocaleHelperService
   ) {
     super(layoutService, controlClassService, ngControlService);
+    ClarityIcons.addIcons(calendarIcon);
 
     this.subscriptions.push(
       focusService.focusChange.subscribe(state => {

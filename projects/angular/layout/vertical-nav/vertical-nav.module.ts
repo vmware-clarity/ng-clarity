@@ -5,9 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule, Type } from '@angular/core';
-import { angleDoubleIcon, angleIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 import { ClrConditionalModule, ClrFocusOnViewInitModule } from '@clr/angular/utils';
 
 import { ClrVerticalNav } from './vertical-nav';
@@ -25,12 +24,7 @@ export const CLR_VERTICAL_NAV_DIRECTIVES: Type<any>[] = [
 ];
 
 @NgModule({
-  imports: [CommonModule, ClrIcon, ClrConditionalModule, ClrFocusOnViewInitModule],
-  declarations: [CLR_VERTICAL_NAV_DIRECTIVES],
+  imports: [CLR_VERTICAL_NAV_DIRECTIVES, ClrIcon],
   exports: [CLR_VERTICAL_NAV_DIRECTIVES, ClrConditionalModule, ClrIcon, ClrFocusOnViewInitModule],
 })
-export class ClrVerticalNavModule {
-  constructor() {
-    ClarityIcons.addIcons(angleIcon, angleDoubleIcon);
-  }
-}
+export class ClrVerticalNavModule {}

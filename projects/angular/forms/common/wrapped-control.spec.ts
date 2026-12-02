@@ -299,8 +299,16 @@ describe('Forms common utilities', () => {
 
     function setupTest<T>(testContext: TestContext, testComponent: Type<T>, testControl: any, includeProviders = true) {
       TestBed.configureTestingModule({
-        imports: [ClrIcon, WrappedFormControlTestModule, FormsModule, ReactiveFormsModule],
-        declarations: [testComponent, ClrControlError, ClrControlHelper, ClrControlSuccess],
+        imports: [
+          ClrIcon,
+          WrappedFormControlTestModule,
+          FormsModule,
+          ReactiveFormsModule,
+          ClrControlError,
+          ClrControlHelper,
+          ClrControlSuccess,
+        ],
+        declarations: [testComponent],
         providers: includeProviders ? [MarkControlService, ControlClassService, NgControlService, LayoutService] : [],
       });
       testContext.fixture = TestBed.createComponent(testComponent);

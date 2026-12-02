@@ -87,9 +87,6 @@ describe('FilterEditorComponent', () => {
         CommonModule,
         FormsModule,
         ReactiveFormsModule,
-      ],
-      declarations: [
-        EditorHostComponent,
         FilterEditorComponent,
         FilterFormComponent,
         GeneralFilterComponent,
@@ -97,6 +94,7 @@ describe('FilterEditorComponent', () => {
         DateTimeFilterComponent,
         UsersFilterComponent,
       ],
+      declarations: [EditorHostComponent],
       providers: [
         DatagridFiltersStrings,
         DatePipe,

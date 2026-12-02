@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgClass, NgTemplateOutlet } from '@angular/common';
 import {
   AfterContentInit,
   AfterViewInit,
@@ -32,6 +33,11 @@ import {
   ViewChild,
   ViewContainerRef,
 } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ClrControlLabel } from '@clr/angular/forms/common';
+import { ClrRadio, ClrRadioWrapper } from '@clr/angular/forms/radio';
+import { angleDoubleIcon, angleIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
+import { ClrSpinner } from '@clr/angular/progress/spinner';
 import {
   ClrCommonStringsService,
   ClrExpandableAnimationDirective,
@@ -43,6 +49,8 @@ import { combineLatest, ReplaySubject, Subscription } from 'rxjs';
 
 import { ClrDatagridCell } from './datagrid-cell';
 import { DatagridIfExpandService } from './datagrid-if-expanded.service';
+import { ClrDatagridSelectionCellDirective } from './datagrid-selection-cell.directive';
+import { ClrDatagridSingleSelectionValueAccessor } from './datagrid-single-selection.directive';
 import { DatagridDisplayMode } from './enums/display-mode.enum';
 import { SelectionType } from './enums/selection-type';
 import { DATAGRID_TREE_ROW, DatagridTreeRowCells } from './interfaces/tree-row.interface';
@@ -74,8 +82,20 @@ let nbRow = 0;
     { provide: LoadingListener, useExisting: DatagridIfExpandService },
     { provide: DATAGRID_TREE_ROW, useExisting: ClrDatagridRow },
   ],
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    ClrDatagridSelectionCellDirective,
+    NgClass,
+    FormsModule,
+    ClrControlLabel,
+    ClrRadioWrapper,
+    ClrDatagridSingleSelectionValueAccessor,
+    ClrRadio,
+    ClrIcon,
+    ClrSpinner,
+    ClrExpandableAnimationDirective,
+    NgTemplateOutlet,
+  ],
 })
 export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContentInit, AfterViewInit {
   @Output('clrDgSelectedChange') selectedChanged = new EventEmitter<boolean>(false);
@@ -170,6 +190,7 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
     @Optional() private columnsService: ColumnsService,
     @Inject(DOCUMENT) private document: any
   ) {
+    ClarityIcons.addIcons(angleDoubleIcon, angleIcon);
     if (
       !selection ||
       !rowActionService ||

@@ -5,16 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule, Type } from '@angular/core';
-import {
-  circleIcon,
-  ClarityIcons,
-  ClrIcon,
-  dotCircleIcon,
-  errorStandardIcon,
-  successStandardIcon,
-} from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
 
 import { ClrTimeline } from './timeline';
@@ -32,12 +24,7 @@ const CLR_TIMELINE_DIRECTIVES: Type<any>[] = [
 ];
 
 @NgModule({
-  imports: [CommonModule, ClrIcon, ClrSpinnerModule],
+  imports: [...CLR_TIMELINE_DIRECTIVES, ClrIcon],
   exports: [...CLR_TIMELINE_DIRECTIVES, ClrIcon, ClrSpinnerModule],
-  declarations: [CLR_TIMELINE_DIRECTIVES],
 })
-export class ClrTimelineModule {
-  constructor() {
-    ClarityIcons.addIcons(circleIcon, dotCircleIcon, errorStandardIcon, successStandardIcon);
-  }
-}
+export class ClrTimelineModule {}

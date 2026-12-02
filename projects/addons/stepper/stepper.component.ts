@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgClass, NgFor, NgIf } from '@angular/common';
 import type { QueryList } from '@angular/core';
 import {
   AfterContentInit,
@@ -19,20 +20,33 @@ import {
   ViewChild,
   ViewChildren,
 } from '@angular/core';
-import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule, UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
+import { OverrideClrStringsDirective } from '@clr/addons/a11y';
+import { PropertyViewComponent } from '@clr/addons/property-view';
 import {
   InjectPropertiesResult,
   ModelChange,
   RelevanceService,
+  SpinnerComponent,
   Step,
   StepContainer,
+  StepContainerComponent,
   StepInternal,
   WorkflowModel,
   WorkflowModelManager,
 } from '@clr/addons/var';
 import { WorkflowStrings } from '@clr/addons/workflow/strings';
 import { CollapsiblePanelModel } from '@clr/angular/collapsible-panel';
-import { ClrStepButton, ClrStepper, ClrStepperPanel, StepperPanelStatus, StepperService } from '@clr/angular/stepper';
+import {
+  ClrStepButton,
+  ClrStepContent,
+  ClrStepDescription,
+  ClrStepper,
+  ClrStepperPanel,
+  ClrStepTitle,
+  StepperPanelStatus,
+  StepperService,
+} from '@clr/angular/stepper';
 import type { ClrCommonStrings } from '@clr/angular/utils';
 import { BehaviorSubject, combineLatest, Observable, of, ReplaySubject, Subject, Subscription } from 'rxjs';
 import { filter, first, switchMap, take, tap } from 'rxjs/operators';
@@ -48,11 +62,27 @@ import { SummaryService } from './summary/summary.service';
  */
 @Component({
   selector: 'appfx-stepper',
-  standalone: false,
   templateUrl: 'stepper.component.html',
   styleUrls: ['stepper.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   providers: [RelevanceService, StepperStateService, SummaryService, WorkflowModelManager],
+  imports: [
+    FormsModule,
+    ClrStepper,
+    ReactiveFormsModule,
+    NgClass,
+    NgFor,
+    NgIf,
+    ClrStepperPanel,
+    OverrideClrStringsDirective,
+    ClrStepTitle,
+    ClrStepDescription,
+    PropertyViewComponent,
+    ClrStepContent,
+    StepContainerComponent,
+    ClrStepButton,
+    SpinnerComponent,
+  ],
 })
 export class StepperComponent implements OnDestroy, AfterViewInit, AfterContentInit {
   /**

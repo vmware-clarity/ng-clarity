@@ -7,11 +7,8 @@
 
 import { InjectionToken } from '@angular/core';
 
-export const FOCUS_ON_VIEW_INIT = new InjectionToken<boolean>('FOCUS_ON_VIEW_INIT');
-
-// This provider holds the default value for clrFocusOnViewInit directive's isEnabled property.
-// So users can interject this provider and set their own value for this provider.
-export const FOCUS_ON_VIEW_INIT_PROVIDER = {
-  provide: FOCUS_ON_VIEW_INIT,
-  useValue: true,
-};
+// Default for the clrFocusOnViewInit directive's isEnabled property. Provide FOCUS_ON_VIEW_INIT to change it.
+export const FOCUS_ON_VIEW_INIT = new InjectionToken<boolean>('FOCUS_ON_VIEW_INIT', {
+  providedIn: 'root',
+  factory: () => true,
+});

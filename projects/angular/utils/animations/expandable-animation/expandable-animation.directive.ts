@@ -17,7 +17,6 @@ import { DomAdapter } from '../../dom-adapter/dom-adapter';
     '[class.clr-expandable-animation]': 'true',
     '(animate.enter)': 'animates = !noopAnimations',
   },
-  standalone: false,
 })
 export class ClrExpandableAnimationDirective extends BaseExpandableAnimation implements OnChanges {
   /** Animates the height of the element, from `startHeight` to its new height, each time it changes. */

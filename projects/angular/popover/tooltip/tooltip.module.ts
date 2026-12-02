@@ -5,10 +5,9 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule, Type } from '@angular/core';
 import { ClrIcon } from '@clr/angular/icon';
-import { ClrIfOpen, ClrPopoverModuleNext } from '@clr/angular/popover/common';
+import { ClrIfOpen } from '@clr/angular/popover/common';
 
 import { ClrTooltip } from './tooltip';
 import { ClrTooltipContent } from './tooltip-content';
@@ -17,8 +16,7 @@ import { ClrTooltipTrigger } from './tooltip-trigger';
 export const CLR_TOOLTIP_DIRECTIVES: Type<any>[] = [ClrTooltip, ClrTooltipTrigger, ClrTooltipContent];
 
 @NgModule({
-  imports: [CommonModule, ClrIcon, ClrPopoverModuleNext],
-  declarations: [CLR_TOOLTIP_DIRECTIVES],
+  imports: [CLR_TOOLTIP_DIRECTIVES, ClrIfOpen, ClrIcon],
   exports: [CLR_TOOLTIP_DIRECTIVES, ClrIfOpen, ClrIcon],
 })
 export class ClrTooltipModule {}

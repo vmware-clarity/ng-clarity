@@ -19,8 +19,8 @@ export type ClrTabsActionsPosition = 'left' | 'right';
   host: {
     '[class.tabs-actions]': 'true',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [],
 })
 export class ClrTabsActions {
   @Input()

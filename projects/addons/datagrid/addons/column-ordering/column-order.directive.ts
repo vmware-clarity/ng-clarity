@@ -24,10 +24,7 @@ import { getDatagridKeyNavigationController, isEqualColumns } from './datagrid-c
 import { DatagridColumnsOrderService } from './datagrid-columns-order.service';
 import { ColumnDefinition } from '../../shared/column/column-definitions';
 
-@Directive({
-  selector: 'clr-dg-column[appfxColumnOrder]',
-  standalone: false,
-})
+@Directive({ selector: 'clr-dg-column[appfxColumnOrder]' })
 export class ColumnOrderDirective implements OnDestroy, OnInit {
   @HostBinding('class.grabbed') isGrabbed = false;
 

@@ -39,7 +39,8 @@ describe('ClrModalBody Directive', () => {
   beforeEach(function () {
     resizeObserverCallback = () => {};
     TestBed.configureTestingModule({
-      declarations: [ClrModalBody, TestComponent],
+      imports: [ClrModalBody],
+      declarations: [TestComponent],
     });
     fixture = TestBed.createComponent(TestComponent);
     renderFixture(fixture);

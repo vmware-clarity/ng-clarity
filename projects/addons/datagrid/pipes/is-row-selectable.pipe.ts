@@ -18,7 +18,7 @@ import { Pipe, PipeTransform } from '@angular/core';
  * Usage:
  *    rowItem | isRowSelectable: isLockedFunction : disabled
  */
-@Pipe({ name: 'isRowSelectable', standalone: false })
+@Pipe({ name: 'isRowSelectable' })
 export class IsRowSelectablePipe implements PipeTransform {
   transform(rowItem: any, isLocked?: (rowItem: any) => boolean, disabled?: boolean): boolean {
     if (disabled) {

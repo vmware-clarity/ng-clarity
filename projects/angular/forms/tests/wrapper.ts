@@ -11,7 +11,7 @@ import { FormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { ClrCommonFormsModule, LayoutService, NgControlService } from '@clr/angular/forms/common';
 import { ClrIcon } from '@clr/angular/icon';
-import { renderFixture } from '@clr/angular/utils/testing';
+import { declareForTesting, renderFixture } from '@clr/angular/utils/testing';
 
 export function WrapperNoLabelSpec(
   testContainer: Type<unknown>,
@@ -25,8 +25,7 @@ export function WrapperNoLabelSpec(
 
     beforeEach(() => {
       TestBed.configureTestingModule({
-        imports: [ClrIcon, ClrCommonFormsModule, FormsModule],
-        declarations: [testContainer, testControl, testComponent],
+        ...declareForTesting([testContainer, testControl, testComponent], [ClrIcon, ClrCommonFormsModule, FormsModule]),
         providers: [NgControlService, LayoutService],
       });
       fixture = TestBed.createComponent(testComponent);
@@ -56,8 +55,7 @@ export function WrapperFullSpec(
 
     beforeEach(() => {
       TestBed.configureTestingModule({
-        imports: [ClrIcon, ClrCommonFormsModule, FormsModule],
-        declarations: [testContainer, testControl, testComponent],
+        ...declareForTesting([testContainer, testControl, testComponent], [ClrIcon, ClrCommonFormsModule, FormsModule]),
         providers: [NgControlService, LayoutService],
       });
       fixture = TestBed.createComponent(testComponent);
@@ -103,8 +101,10 @@ export function WrapperContainerSpec(
 
     beforeEach(() => {
       TestBed.configureTestingModule({
-        imports: [ClrIcon, ClrCommonFormsModule, FormsModule],
-        declarations: [testContainer, testWrapper, testControl, testComponent],
+        ...declareForTesting(
+          [testContainer, testWrapper, testControl, testComponent],
+          [ClrIcon, ClrCommonFormsModule, FormsModule]
+        ),
         providers: [NgControlService, LayoutService],
       });
       fixture = TestBed.createComponent(testComponent);

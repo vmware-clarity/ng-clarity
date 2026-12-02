@@ -12,6 +12,6 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   template: `<ng-content></ng-content>`,
   host: { '[class.card-footer]': 'true', '[class.clr-card-footer]': 'true' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false,
+  imports: [],
 })
 export class ClrCardFooter {}

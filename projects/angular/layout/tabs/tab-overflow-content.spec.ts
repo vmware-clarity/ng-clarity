@@ -24,7 +24,8 @@ describe('TabOverflowContent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ClrTabOverflowContent, TestComponent],
+      imports: [ClrTabOverflowContent],
+      declarations: [TestComponent],
       providers: [ClrPopoverService],
     });
 

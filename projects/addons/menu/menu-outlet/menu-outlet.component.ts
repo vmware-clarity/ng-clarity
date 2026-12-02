@@ -12,7 +12,6 @@ import { MenuOutletService } from './menu-outlet.service';
 
 @Component({
   selector: 'menu-outlet',
-  standalone: false,
   template: ` <ng-container #vc></ng-container>`,
   changeDetection: ChangeDetectionStrategy.Eager,
 })

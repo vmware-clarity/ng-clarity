@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgClass } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -17,6 +18,7 @@ import {
   QueryList,
   ViewChildren,
 } from '@angular/core';
+import { angleIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
 import { startWith, Subscription } from 'rxjs';
 
 import { ClrWizardStepnavLayout } from './interfaces/wizard-stepnav-layout';
@@ -67,8 +69,8 @@ import { ClrWizardStepnavItem } from './wizard-stepnav-item';
     }
   `,
   host: { class: 'clr-wizard-stepnav' },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrIcon, NgClass, ClrWizardStepnavItem],
 })
 export class ClrWizardStepnav implements AfterViewInit, OnDestroy {
   @Input() label?: string;
@@ -89,7 +91,9 @@ export class ClrWizardStepnav implements AfterViewInit, OnDestroy {
     public pageService: PageCollectionService,
     private navService: WizardNavigationService,
     private elementRef: ElementRef<HTMLElement>
-  ) {}
+  ) {
+    ClarityIcons.addIcons(angleIcon);
+  }
 
   protected get stepnavLayout() {
     return this.navService.stepnavLayout;

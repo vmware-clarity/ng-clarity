@@ -13,7 +13,6 @@ import { EventEmitter } from '@angular/core';
 import { FactoryProvider } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import * as i0 from '@angular/core';
-import * as i2 from '@angular/common';
 import { InjectionToken } from '@angular/core';
 import { Injector } from '@angular/core';
 import { NgZone } from '@angular/core';
@@ -111,14 +110,14 @@ export class CdkDragModule {
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<CdkDragModule>;
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<CdkDragModule, [typeof CdkDragModule_CdkDrag], never, [typeof CdkDragModule_CdkDrag]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<CdkDragModule, never, [typeof CdkDragModule_CdkDrag], [typeof CdkDragModule_CdkDrag]>;
 }
 
 // @public
 export class CdkDragModule_CdkDrag extends CdkDrag {
     constructor();
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<CdkDragModule_CdkDrag, "[cdkDrag]", never, {}, {}, never, never, false, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<CdkDragModule_CdkDrag, "[cdkDrag]", never, {}, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<CdkDragModule_CdkDrag, never>;
 }
@@ -130,14 +129,14 @@ export class CdkTrapFocusModule {
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<CdkTrapFocusModule>;
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<CdkTrapFocusModule, [typeof CdkTrapFocusModule_CdkTrapFocus], never, [typeof CdkTrapFocusModule_CdkTrapFocus]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<CdkTrapFocusModule, never, [typeof CdkTrapFocusModule_CdkTrapFocus], [typeof CdkTrapFocusModule_CdkTrapFocus]>;
 }
 
 // @public
 export class CdkTrapFocusModule_CdkTrapFocus extends CdkTrapFocus {
     constructor();
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<CdkTrapFocusModule_CdkTrapFocus, "[cdkTrapFocus]", never, {}, {}, never, never, false, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<CdkTrapFocusModule_CdkTrapFocus, "[cdkTrapFocus]", never, {}, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<CdkTrapFocusModule_CdkTrapFocus, never>;
 }
@@ -337,7 +336,7 @@ export class ClrConditionalModule {
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<ClrConditionalModule>;
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrConditionalModule, never, [typeof i2.CommonModule, typeof ClrIfActive, typeof ClrIfExpanded], [typeof ClrIfActive, typeof ClrIfExpanded]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrConditionalModule, never, [typeof ClrIfActive, typeof ClrIfExpanded], [typeof ClrIfActive, typeof ClrIfExpanded]>;
 }
 
 // @public
@@ -361,7 +360,7 @@ export class ClrExpandableAnimation extends BaseExpandableAnimation implements O
             "alias": "clrExpandTrigger";
             "required": false;
         };
-    }, {}, never, ["*"], false, never>;
+    }, {}, never, ["*"], true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrExpandableAnimation, never>;
 }
@@ -379,7 +378,7 @@ export class ClrExpandableAnimationDirective extends BaseExpandableAnimation imp
             "alias": "clrExpandableAnimation";
             "required": false;
         };
-    }, {}, never, never, false, never>;
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrExpandableAnimationDirective, never>;
 }
@@ -391,7 +390,7 @@ export class ClrExpandableAnimationModule {
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<ClrExpandableAnimationModule>;
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrExpandableAnimationModule, [typeof ClrExpandableAnimation, typeof ClrExpandableAnimationDirective], [typeof i2.CommonModule], [typeof ClrExpandableAnimation, typeof ClrExpandableAnimationDirective]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrExpandableAnimationModule, never, [typeof ClrExpandableAnimation, typeof ClrExpandableAnimationDirective], [typeof ClrExpandableAnimation, typeof ClrExpandableAnimationDirective]>;
 }
 
 // @public (undocumented)
@@ -409,7 +408,7 @@ export class ClrFocusOnViewInit implements AfterViewInit, OnDestroy {
             "alias": "clrFocusOnViewInit";
             "required": false;
         };
-    }, {}, never, never, false, never>;
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrFocusOnViewInit, never>;
 }
@@ -421,7 +420,7 @@ export class ClrFocusOnViewInitModule {
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<ClrFocusOnViewInitModule>;
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrFocusOnViewInitModule, [typeof ClrFocusOnViewInit], [typeof i2.CommonModule], [typeof ClrFocusOnViewInit]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrFocusOnViewInitModule, never, [typeof ClrFocusOnViewInit], [typeof ClrFocusOnViewInit]>;
 }
 
 // @public (undocumented)
@@ -434,7 +433,7 @@ export class ClrHostWrappingModule {
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<ClrHostWrappingModule>;
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrHostWrappingModule, [typeof EmptyAnchor], never, [typeof EmptyAnchor]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrHostWrappingModule, never, [typeof EmptyAnchor], [typeof EmptyAnchor]>;
 }
 
 // @public (undocumented)
@@ -551,7 +550,7 @@ export class ClrKeyFocus {
         };
     }, {
         "focusChange": "clrFocusChange";
-    }, ["clrKeyFocusItems"], ["*"], false, never>;
+    }, ["clrKeyFocusItems"], ["*"], true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrKeyFocus, never>;
 }
@@ -564,7 +563,7 @@ export class ClrKeyFocusItem {
     // (undocumented)
     get nativeElement(): HTMLElement;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ClrKeyFocusItem, "[clrKeyFocusItem]", never, {}, {}, never, never, false, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ClrKeyFocusItem, "[clrKeyFocusItem]", never, {}, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrKeyFocusItem, never>;
 }
@@ -576,7 +575,7 @@ export class ClrKeyFocusModule {
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<ClrKeyFocusModule>;
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrKeyFocusModule, [typeof ClrKeyFocus, typeof ClrRovingTabindex, typeof ClrKeyFocusItem], [typeof i2.CommonModule], [typeof ClrKeyFocus, typeof ClrRovingTabindex, typeof ClrKeyFocusItem]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrKeyFocusModule, never, [typeof ClrKeyFocus, typeof ClrRovingTabindex, typeof ClrKeyFocusItem], [typeof ClrKeyFocus, typeof ClrRovingTabindex, typeof ClrKeyFocusItem]>;
 }
 
 // @public (undocumented)
@@ -595,7 +594,7 @@ export class ClrLoading implements OnDestroy {
             "alias": "clrLoading";
             "required": false;
         };
-    }, {}, never, never, false, never>;
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrLoading, [{
         optional: true;
@@ -609,7 +608,7 @@ export class ClrLoadingModule {
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<ClrLoadingModule>;
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrLoadingModule, [typeof ClrLoading], [typeof i2.CommonModule], [typeof ClrLoading]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrLoadingModule, never, [typeof ClrLoading], [typeof ClrLoading]>;
 }
 
 // @public (undocumented)
@@ -631,7 +630,7 @@ export class ClrOutsideClickModule {
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<ClrOutsideClickModule>;
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrOutsideClickModule, [typeof OutsideClick], [typeof i2.CommonModule], [typeof OutsideClick]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrOutsideClickModule, never, [typeof OutsideClick], [typeof OutsideClick]>;
 }
 
 // @public
@@ -686,7 +685,7 @@ export class ClrRovingTabindex extends ClrKeyFocus {
             "alias": "clrRovingTabindexDisabled";
             "required": false;
         };
-    }, {}, never, ["*"], false, never>;
+    }, {}, never, ["*"], true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrRovingTabindex, never>;
 }
@@ -707,7 +706,7 @@ export class ClrTemplateRefModule {
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<ClrTemplateRefModule>;
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrTemplateRefModule, [typeof TemplateRefContainer], [typeof i2.CommonModule], [typeof TemplateRefContainer]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrTemplateRefModule, never, [typeof TemplateRefContainer], [typeof TemplateRefContainer]>;
 }
 
 // @public (undocumented)
@@ -750,7 +749,7 @@ export class DomAdapter {
 // @public (undocumented)
 export class EmptyAnchor {
     // (undocumented)
-    static ɵcmp: i0.ɵɵComponentDeclaration<EmptyAnchor, "ng-component", never, {}, {}, never, never, false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<EmptyAnchor, "ng-component", never, {}, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<EmptyAnchor, never>;
 }
@@ -1015,7 +1014,7 @@ export class OutsideClick implements OnDestroy {
         };
     }, {
         "outsideClick": "clrOutsideClick";
-    }, never, never, false, never>;
+    }, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<OutsideClick, never>;
 }
@@ -1044,7 +1043,7 @@ export class TemplateRefContainer {
     // (undocumented)
     template: TemplateRef<any>;
     // (undocumented)
-    static ɵcmp: i0.ɵɵComponentDeclaration<TemplateRefContainer, "ng-component", never, {}, {}, never, ["*"], false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<TemplateRefContainer, "ng-component", never, {}, {}, never, ["*"], true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<TemplateRefContainer, never>;
 }

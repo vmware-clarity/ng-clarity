@@ -36,7 +36,6 @@ import { DateNavigationService } from './providers/date-navigation.service';
     </button>
   `,
   host: { '[class.day]': 'true' },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrDay {

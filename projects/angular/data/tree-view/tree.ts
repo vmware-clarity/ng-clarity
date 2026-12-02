@@ -20,6 +20,7 @@ import {
 import { fromEvent, Subscription } from 'rxjs';
 
 import { TreeNodeModel } from './models/tree-node.model';
+import { RecursiveChildren } from './recursive-children';
 import { TREE_FEATURES_PROVIDER, TreeFeaturesService } from './tree-features.service';
 import { TreeFocusManagerService } from './tree-focus-manager.service';
 import { ClrTreeNode } from './tree-node';
@@ -37,8 +38,8 @@ import { ClrTreeNode } from './tree-node';
     tabindex: '0',
     '[attr.role]': '"tree"',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [RecursiveChildren],
 })
 export class ClrTree<T> implements AfterContentInit, OnDestroy {
   @ContentChildren(ClrTreeNode) private rootNodes!: QueryList<ClrTreeNode<T>>;

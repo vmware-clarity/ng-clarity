@@ -44,7 +44,6 @@ export enum ColumnMoveDirection {
 @Directive({
   selector: 'clr-datagrid[appfxDgColumnsOrder]',
   providers: [DatagridColumnsOrderService],
-  standalone: false,
 })
 export class DatagridColumnsOrderDirective implements OnInit, OnDestroy, OnChanges {
   @Input() dgColumnsOrderColumns!: ColumnDefinition<any>[];

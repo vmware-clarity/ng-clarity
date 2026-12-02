@@ -6,6 +6,9 @@
  */
 
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ClrCheckbox, ClrCheckboxWrapper } from '@clr/angular/forms/checkbox';
+import { ClrControlLabel } from '@clr/angular/forms/common';
 
 /**
  * A toggle with a label control that can be used in the
@@ -14,9 +17,9 @@ import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from 
 @Component({
   selector: 'appfx-toggle',
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false,
   templateUrl: 'toggle.component.html',
   styleUrls: ['toggle.component.scss'],
+  imports: [ClrControlLabel, ClrCheckboxWrapper, FormsModule, ClrCheckbox],
 })
 export class ToggleComponent {
   private static instanceCount = 0;

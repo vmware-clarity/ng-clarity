@@ -36,7 +36,7 @@ class GeneralSuccessTest {}
 describe('ClrIfSuccess', () => {
   describe('invalid use', () => {
     it('throws error when used outside of a control container', () => {
-      TestBed.configureTestingModule({ declarations: [ClrIfSuccess, InvalidUseTest] });
+      TestBed.configureTestingModule({ imports: [ClrIfSuccess], declarations: [InvalidUseTest] });
       expect(() => {
         const fixture = TestBed.createComponent(InvalidUseTest);
         renderFixture(fixture);
@@ -50,8 +50,8 @@ describe('ClrIfSuccess', () => {
 
     beforeEach(() => {
       TestBed.configureTestingModule({
-        imports: [ClrIcon, FormsModule],
-        declarations: [ClrInput, ClrControlSuccess, ClrInputContainer, ClrIfSuccess, GeneralSuccessTest],
+        imports: [ClrIcon, FormsModule, ClrInput, ClrControlSuccess, ClrInputContainer, ClrIfSuccess],
+        declarations: [GeneralSuccessTest],
       });
       fixture = TestBed.createComponent(GeneralSuccessTest);
       renderFixture(fixture);

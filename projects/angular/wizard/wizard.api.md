@@ -6,43 +6,17 @@
 
 import { AfterContentInit } from '@angular/core';
 import { AfterViewInit } from '@angular/core';
-import { AnimationCallbackEvent } from '@angular/core';
-import { CdkDrag } from '@angular/cdk/drag-drop';
-import { CdkTrapFocus } from '@angular/cdk/a11y';
-import { ChangeDetectorRef } from '@angular/core';
-import { ConnectedPosition } from '@angular/cdk/overlay';
 import { DoCheck } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
 import { ElementRef } from '@angular/core';
 import { EventEmitter } from '@angular/core';
-import { FactoryProvider } from '@angular/core';
-import { FlexibleConnectedPositionStrategyOrigin } from '@angular/cdk/overlay';
-import { FormGroup } from '@angular/forms';
 import * as i0 from '@angular/core';
-import * as i12 from '@angular/common';
-import { InjectionToken } from '@angular/core';
-import { Injector } from '@angular/core';
 import { IterableDiffers } from '@angular/core';
-import { NgZone } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Observer } from 'rxjs';
-import { OnChanges } from '@angular/core';
 import { OnDestroy } from '@angular/core';
 import { OnInit } from '@angular/core';
-import { Optional } from '@angular/core';
-import { Overlay } from '@angular/cdk/overlay';
-import { OverlayContainer } from '@angular/cdk/overlay';
-import { PipeTransform } from '@angular/core';
 import { QueryList } from '@angular/core';
-import { Renderer2 } from '@angular/core';
-import { SafeHtml } from '@angular/platform-browser';
-import { SimpleChange } from '@angular/core';
-import { SimpleChanges } from '@angular/core';
-import { Subject } from 'rxjs';
 import { Subscription } from 'rxjs';
 import { TemplateRef } from '@angular/core';
-import { Type } from '@angular/core';
-import { ViewContainerRef } from '@angular/core';
 
 // @public (undocumented)
 export const CLR_WIZARD_DIRECTIVES: any[];
@@ -225,7 +199,7 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
         "currentPageChange": "clrWizardCurrentPageChange";
         "onMoveNext": "clrWizardOnNext";
         "onMovePrevious": "clrWizardOnPrevious";
-    }, ["wizardTitle", "pages", "wizardButtons", "headerActions"], ["*", "clr-wizard-button", "clr-wizard-title", "clr-wizard-header-action"], false, never>;
+    }, ["wizardTitle", "pages", "wizardButtons", "headerActions"], ["*", "clr-wizard-button", "clr-wizard-title", "clr-wizard-header-action"], true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrWizard, never>;
 }
@@ -281,7 +255,7 @@ export class ClrWizardButton {
         };
     }, {
         "wasClicked": "clrWizardButtonClicked";
-    }, never, ["*"], false, never>;
+    }, never, ["*"], true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrWizardButton, never>;
 }
@@ -324,24 +298,19 @@ export class ClrWizardHeaderAction {
         };
     }, {
         "headerActionClicked": "actionClicked";
-    }, never, ["*"], false, never>;
+    }, never, ["*"], true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrWizardHeaderAction, never>;
 }
 
 // @public (undocumented)
 export class ClrWizardModule {
-    constructor();
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrWizardModule, never>;
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<ClrWizardModule>;
-    // Warning: (ae-forgotten-export) The symbol "i13" needs to be exported by the entry point clr-angular-wizard.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i14" needs to be exported by the entry point clr-angular-wizard.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i15" needs to be exported by the entry point clr-angular-wizard.d.ts
-    //
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrWizardModule, [typeof ClrWizard, typeof ClrWizardPage, typeof ClrWizardStepnav, typeof ClrWizardStepnavItem, typeof ClrWizardButton, typeof ClrWizardHeaderAction, typeof ClrWizardTitle, typeof ClrWizardPageTitle, typeof ClrWizardPageNavTitle, typeof ClrWizardPageButtons, typeof ClrWizardPageHeaderActions], [typeof i12.CommonModule, typeof i13.ClrIcon, typeof i14.ClrModalModule, typeof i15.ClrAlertModule], [typeof ClrWizard, typeof ClrWizardPage, typeof ClrWizardStepnav, typeof ClrWizardStepnavItem, typeof ClrWizardButton, typeof ClrWizardHeaderAction, typeof ClrWizardTitle, typeof ClrWizardPageTitle, typeof ClrWizardPageNavTitle, typeof ClrWizardPageButtons, typeof ClrWizardPageHeaderActions]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrWizardModule, never, [typeof ClrWizard, typeof ClrWizardPage, typeof ClrWizardStepnav, typeof ClrWizardStepnavItem, typeof ClrWizardButton, typeof ClrWizardHeaderAction, typeof ClrWizardTitle, typeof ClrWizardPageTitle, typeof ClrWizardPageNavTitle, typeof ClrWizardPageButtons, typeof ClrWizardPageHeaderActions], [typeof ClrWizard, typeof ClrWizardPage, typeof ClrWizardStepnav, typeof ClrWizardStepnavItem, typeof ClrWizardButton, typeof ClrWizardHeaderAction, typeof ClrWizardTitle, typeof ClrWizardPageTitle, typeof ClrWizardPageNavTitle, typeof ClrWizardPageButtons, typeof ClrWizardPageHeaderActions]>;
 }
 
 // @public
@@ -441,7 +410,7 @@ export class ClrWizardPage implements OnInit {
         "dangerButtonClicked": "clrWizardPageDanger";
         "primaryButtonClicked": "clrWizardPagePrimary";
         "customButtonClicked": "clrWizardPageCustomButton";
-    }, ["pageTitle", "pageNavTitle", "_buttons", "_headerActions"], ["*"], false, never>;
+    }, ["pageTitle", "pageNavTitle", "_buttons", "_headerActions"], ["*"], true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrWizardPage, never>;
 }
@@ -452,7 +421,7 @@ export class ClrWizardPageButtons {
     // (undocumented)
     pageButtonsTemplateRef: TemplateRef<any>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ClrWizardPageButtons, "[clrPageButtons]", never, {}, {}, never, never, false, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ClrWizardPageButtons, "[clrPageButtons]", never, {}, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrWizardPageButtons, never>;
 }
@@ -463,7 +432,7 @@ export class ClrWizardPageHeaderActions {
     // (undocumented)
     pageHeaderActionsTemplateRef: TemplateRef<any>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ClrWizardPageHeaderActions, "[clrPageHeaderActions]", never, {}, {}, never, never, false, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ClrWizardPageHeaderActions, "[clrPageHeaderActions]", never, {}, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrWizardPageHeaderActions, never>;
 }
@@ -474,7 +443,7 @@ export class ClrWizardPageNavTitle {
     // (undocumented)
     pageNavTitleTemplateRef: TemplateRef<any>;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ClrWizardPageNavTitle, "[clrPageNavTitle]", never, {}, {}, never, never, false, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ClrWizardPageNavTitle, "[clrPageNavTitle]", never, {}, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrWizardPageNavTitle, never>;
 }
@@ -494,7 +463,7 @@ export class ClrWizardPageTitle {
             "alias": "clrHeadingLevel";
             "required": false;
         };
-    }, {}, never, never, false, never>;
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrWizardPageTitle, never>;
 }
@@ -526,7 +495,7 @@ export class ClrWizardStepnav implements AfterViewInit, OnDestroy {
             "alias": "label";
             "required": false;
         };
-    }, {}, never, never, false, never>;
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrWizardStepnav, never>;
 }
@@ -587,7 +556,7 @@ export class ClrWizardStepnavItem implements OnInit, OnDestroy {
             "alias": "page";
             "required": false;
         };
-    }, {}, never, ["*"], false, never>;
+    }, {}, never, ["*"], true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrWizardStepnavItem, never>;
 }
@@ -610,7 +579,7 @@ export class ClrWizardTitle {
             "alias": "clrHeadingLevel";
             "required": false;
         };
-    }, {}, never, never, false, never>;
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrWizardTitle, never>;
 }

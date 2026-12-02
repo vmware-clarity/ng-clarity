@@ -6,7 +6,6 @@
  */
 
 import { NgModule } from '@angular/core';
-import { AppfxTranslateModule } from '@clr/addons/translate';
 
 import { OverrideClrStringsDirective } from './clr-stepper-panel/override-clr-strings.directive';
 import { OverflowClrTabsDirective } from './clr-tabs/overflow-clr-tabs.directive';
@@ -18,13 +17,12 @@ import { ZoomLevelService } from './zoom/zoom-level.service';
  * Provides accessibility related services.
  */
 @NgModule({
-  declarations: [
+  imports: [
     OverflowClrTabsDirective,
     OverrideClrStringsDirective,
     RequiredFieldLegendComponent,
     ZoomLevelIndicatorDirective,
   ],
-  imports: [AppfxTranslateModule],
   exports: [
     OverflowClrTabsDirective,
     OverrideClrStringsDirective,

@@ -5,9 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { angleIcon, ClarityIcons, ClrIcon, errorStandardIcon, successStandardIcon } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 
 import { ClrStepButton } from './step-button';
 import { ClrStepContent } from './step-content';
@@ -19,12 +18,7 @@ import { ClrStepperPanel } from './stepper-panel';
 const declarations = [ClrStepper, ClrStepButton, ClrStepTitle, ClrStepDescription, ClrStepContent, ClrStepperPanel];
 
 @NgModule({
-  imports: [CommonModule, ClrIcon],
-  declarations: [...declarations],
+  imports: [...declarations, ClrIcon],
   exports: [...declarations, ClrIcon],
 })
-export class ClrStepperModule {
-  constructor() {
-    ClarityIcons.addIcons(angleIcon, successStandardIcon, errorStandardIcon);
-  }
-}
+export class ClrStepperModule {}

@@ -198,8 +198,8 @@ describe('Datagrid', () => {
 
         beforeEach(async function () {
           await TestBed.configureTestingModule({
-            imports: [ClarityModule],
-            declarations: [FullTest, ClrDatagridVirtualScrollDirective],
+            imports: [ClarityModule, ClrDatagridVirtualScrollDirective],
+            declarations: [FullTest],
             schemas: [CUSTOM_ELEMENTS_SCHEMA],
             providers: DATAGRID_SPEC_PROVIDERS,
           }).compileComponents();

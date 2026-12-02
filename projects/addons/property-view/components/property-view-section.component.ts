@@ -5,17 +5,43 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgClass, NgFor, NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { angleIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
+import {
+  ClrIfOpen,
+  ClrPopoverContent,
+  ClrPopoverHostDirective,
+  ClrStopEscapePropagationDirective,
+} from '@clr/angular/popover/common';
+import { ClrDropdown, ClrDropdownItem, ClrDropdownMenu, ClrDropdownTrigger } from '@clr/angular/popover/dropdown';
 
 import { PropertyViewStrings } from '../property-view-strings.service';
 import { PropertyViewActionModel, PropertyViewModelType, PropertyViewSectionModel } from '../property-view.model';
+import { PropertyViewMessageComponent } from './property-view-message.component';
+import { PropertyViewPropertyComponent } from './property-view-property.component';
 
 @Component({
   selector: '[appfx-property-view-section]',
-  standalone: false,
   templateUrl: 'property-view-section.component.html',
   styleUrls: ['property-view-section.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    NgIf,
+    ClrIcon,
+    NgClass,
+    ClrStopEscapePropagationDirective,
+    ClrPopoverHostDirective,
+    ClrDropdown,
+    ClrDropdownTrigger,
+    ClrIfOpen,
+    ClrPopoverContent,
+    ClrDropdownMenu,
+    NgFor,
+    ClrDropdownItem,
+    PropertyViewMessageComponent,
+    PropertyViewPropertyComponent,
+  ],
 })
 export class PropertyViewSectionComponent {
   readonly PropertyViewModelType = PropertyViewModelType;
@@ -29,6 +55,7 @@ export class PropertyViewSectionComponent {
   @Output() expandedChange: EventEmitter<boolean>;
 
   constructor(public propertyViewStrings: PropertyViewStrings) {
+    ClarityIcons.addIcons(angleIcon);
     this.expandedChange = new EventEmitter<boolean>();
   }
 

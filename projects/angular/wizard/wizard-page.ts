@@ -46,8 +46,8 @@ let wizardPageIndex = 0;
     '[class.active]': 'current',
     '[class.clr-wizard-page]': 'true',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [],
 })
 export class ClrWizardPage implements OnInit {
   /**

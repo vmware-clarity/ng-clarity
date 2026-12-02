@@ -6,42 +6,18 @@
 
 import { AfterContentInit } from '@angular/core';
 import { AfterViewInit } from '@angular/core';
-import { AnimationCallbackEvent } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-import { CdkDrag } from '@angular/cdk/drag-drop';
-import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { ChangeDetectorRef } from '@angular/core';
-import { ConnectedPosition } from '@angular/cdk/overlay';
-import { DoCheck } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
 import { ElementRef } from '@angular/core';
 import { EventEmitter } from '@angular/core';
-import { FactoryProvider } from '@angular/core';
-import { FlexibleConnectedPositionStrategyOrigin } from '@angular/cdk/overlay';
-import { FormGroup } from '@angular/forms';
-import { FormGroupName } from '@angular/forms';
 import * as i0 from '@angular/core';
-import * as i10_2 from '@angular/forms';
-import * as i9 from '@angular/common';
-import { InjectionToken } from '@angular/core';
-import { Injector } from '@angular/core';
-import { NgModelGroup } from '@angular/forms';
-import { NgZone } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Observer } from 'rxjs';
 import { OnChanges } from '@angular/core';
 import { OnDestroy } from '@angular/core';
 import { OnInit } from '@angular/core';
-import { Optional } from '@angular/core';
-import { Overlay } from '@angular/cdk/overlay';
-import { OverlayContainer } from '@angular/cdk/overlay';
-import { PipeTransform } from '@angular/core';
-import { QueryList } from '@angular/core';
 import { Renderer2 } from '@angular/core';
-import { SafeHtml } from '@angular/platform-browser';
 import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
-import { Subscription } from 'rxjs';
 import { TemplateRef } from '@angular/core';
 import { Type } from '@angular/core';
 import { ViewContainerRef } from '@angular/core';
@@ -52,14 +28,8 @@ export class AppfxTabsModule {
     static ɵfac: i0.ɵɵFactoryDeclaration<AppfxTabsModule, never>;
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<AppfxTabsModule>;
-    // Warning: (ae-forgotten-export) The symbol "RenderAsButtonDirective" needs to be exported by the entry point clr-addons-tabs.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i5" needs to be exported by the entry point clr-addons-tabs.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i6_2" needs to be exported by the entry point clr-addons-tabs.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i7_2" needs to be exported by the entry point clr-addons-tabs.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i8" needs to be exported by the entry point clr-addons-tabs.d.ts
-    //
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxTabsModule, [typeof TabsComponent, typeof TabLinksComponent, typeof IfTabActiveDirective, typeof RenderAsButtonDirective], [typeof i5.AppfxWorkflowCoreModule, typeof i6_2.AppfxA11yModule, typeof i7_2.ClrTabsModule, typeof i8.ClrIcon, typeof i9.CommonModule, typeof i10_2.FormsModule, typeof i10_2.ReactiveFormsModule], [typeof TabsComponent, typeof TabLinksComponent, typeof IfTabActiveDirective]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxTabsModule, never, [typeof TabsComponent, typeof TabLinksComponent, typeof IfTabActiveDirective], [typeof TabsComponent, typeof TabLinksComponent, typeof IfTabActiveDirective]>;
 }
 
 // @public
@@ -90,7 +60,7 @@ class IfTabActiveDirective implements OnInit, OnDestroy {
         };
     }, {
         "appfxIfTabActiveChange": "appfxIfTabActiveChange";
-    }, never, never, false, never>;
+    }, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<IfTabActiveDirective, [{
         host: true;
@@ -131,7 +101,7 @@ class TabLinksComponent {
         };
     }, {
         "openedChange": "openedChange";
-    }, never, never, false, never>;
+    }, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<TabLinksComponent, never>;
 }
@@ -256,7 +226,7 @@ class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterContentIni
         "onModelChange": "onModelChange";
         "tabLinksOpenedChange": "tabLinksOpenedChange";
         "activeTabChange": "activeTabChange";
-    }, never, never, false, never>;
+    }, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<TabsComponent, [null, null, null, null, null, {
         optional: true;

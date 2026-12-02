@@ -5,8 +5,12 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input, OnChanges, SimpleChanges, TemplateRef } from '@angular/core';
+import { TranslatePipe } from '@clr/addons/translate';
+import { ClrRecursiveForOf, ClrTree, ClrTreeNode, ClrTreeNodeLink } from '@clr/angular/data/tree-view';
 
+import { CertificateViewerTranslateFieldPipe } from '../certificate-viewer-translate-field/certificate-viewer-translate-field.pipe';
 import { CertificateChain } from '../models/certificate-chain.model';
 import { CertificateField } from '../models/certificate-field.model';
 import { Certificate } from '../models/certificate.model';
@@ -26,10 +30,18 @@ import { TopHeadingLevel } from '../models/heading-level.model';
  */
 @Component({
   selector: 'appfx-certificate-viewer-details',
-  standalone: false,
   templateUrl: 'certificate-viewer-details.component.html',
   styleUrls: ['certificate-viewer-details.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    NgTemplateOutlet,
+    ClrTree,
+    ClrRecursiveForOf,
+    ClrTreeNode,
+    ClrTreeNodeLink,
+    TranslatePipe,
+    CertificateViewerTranslateFieldPipe,
+  ],
 })
 export class CertificateViewerDetailsComponent implements OnChanges {
   @Input() certificateChain?: CertificateChain;

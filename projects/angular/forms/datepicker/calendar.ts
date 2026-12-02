@@ -10,6 +10,7 @@ import { ClrPopoverService } from '@clr/angular/popover/common';
 import { Keys } from '@clr/angular/utils';
 import { Subscription } from 'rxjs';
 
+import { ClrDay } from './day';
 import { DateRangeInput } from './interfaces/date-range.interface';
 import { ClrDayOfWeek } from './interfaces/day-of-week.interface';
 import { CalendarViewModel } from './model/calendar-view.model';
@@ -25,8 +26,8 @@ import { NO_OF_DAYS_IN_A_WEEK } from './utils/constants';
 @Component({
   selector: 'clr-calendar',
   templateUrl: './calendar.html',
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrDay],
 })
 export class ClrCalendar implements OnDestroy {
   /**

@@ -11,10 +11,7 @@ import { Directive, NgModule } from '@angular/core';
 /**
  * This is just a copy of CdkTrapFocus so it can be used independent of the rest of the A11yModule.
  */
-@Directive({
-  selector: '[cdkTrapFocus]',
-  standalone: false,
-})
+@Directive({ selector: '[cdkTrapFocus]' })
 export class CdkTrapFocusModule_CdkTrapFocus extends CdkTrapFocus {
   /**
    * The base class resolves its dependencies with `inject()`, so it takes no constructor arguments
@@ -31,7 +28,7 @@ export class CdkTrapFocusModule_CdkTrapFocus extends CdkTrapFocus {
  * This module allows us to avoid importing all of A11yModule which results in a smaller application bundle.
  */
 @NgModule({
-  declarations: [CdkTrapFocusModule_CdkTrapFocus],
+  imports: [CdkTrapFocusModule_CdkTrapFocus],
   exports: [CdkTrapFocusModule_CdkTrapFocus],
 })
 export class CdkTrapFocusModule {}

@@ -34,6 +34,7 @@ import {
   MockWorkflowTestModule,
   TabsHelper,
 } from '../testing';
+import { IfTabActiveDirective } from './if-tab-active/if-tab-active.directive';
 import { RenderAsButtonDirective } from './render-as-button/render-as-button.directive';
 import { TabLinksComponent } from './tab-links/tab-links.component';
 import { TabsComponent } from './tabs.component';
@@ -67,7 +68,6 @@ class MockElementRef extends ElementRef {
 // step-validation assertions below.
 @Directive({
   selector: '[appfxIfTabActive]',
-  standalone: false,
 })
 class DummyIfTabActiveDirective {
   @Input() activeClass: string;
@@ -107,13 +107,14 @@ describe('Appfx Tabs', () => {
     testContext.tabsModel = {};
 
     TestBed.configureTestingModule({
-      imports: [ClrTabsModule, ClrIcon, MockWorkflowTestModule],
-      declarations: [
+      imports: [
+        ClrTabsModule,
+        ClrIcon,
+        MockWorkflowTestModule,
         TabsComponent,
         StepContainer,
         TabLinksComponent,
         RenderAsButtonDirective,
-        DummyIfTabActiveDirective,
       ],
       providers: [
         WorkflowStrings,
@@ -128,6 +129,9 @@ describe('Appfx Tabs', () => {
           useClass: ZoomLevelServiceMock,
         },
       ],
+    }).overrideComponent(TabsComponent, {
+      remove: { imports: [IfTabActiveDirective] },
+      add: { imports: [DummyIfTabActiveDirective] },
     });
     testContext.fixture = TestBed.createComponent(TabsComponent);
 

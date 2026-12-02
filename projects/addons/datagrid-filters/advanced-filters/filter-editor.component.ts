@@ -5,8 +5,13 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, TemplateRef } from '@angular/core';
 
+import { DateTimeFilterComponent } from './date-time-filter.component';
+import { EnumFilterComponent } from './enum-filter.component';
+import { GeneralFilterComponent } from './general-filter.component';
+import { UsersFilterComponent } from './users-filter.component';
 import {
   DateTimePropertyDefinition,
   EnumPropertyDefinition,
@@ -23,10 +28,16 @@ import {
  */
 @Component({
   selector: 'appfx-filter-editor',
-  standalone: false,
   templateUrl: 'filter-editor.component.html',
   styleUrls: ['filter-editor.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    GeneralFilterComponent,
+    NgTemplateOutlet,
+    EnumFilterComponent,
+    DateTimeFilterComponent,
+    UsersFilterComponent,
+  ],
 })
 export class FilterEditorComponent {
   /** The field to edit. */

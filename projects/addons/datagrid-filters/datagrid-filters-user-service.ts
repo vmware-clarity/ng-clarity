@@ -21,7 +21,7 @@ import { Observable, of } from 'rxjs';
  * export class AppModule {}
  * ```
  */
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class DatagridFiltersUserService {
   getDomains(): Observable<string[]> {
     return of([]);

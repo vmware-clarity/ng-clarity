@@ -11,7 +11,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   selector: 'clr-signpost-title',
   template: `<ng-content></ng-content>`,
   host: { '[class.signpost-title]': 'true' },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [],
 })
 export class ClrSignpostTitle {}

@@ -21,7 +21,6 @@ import { RootDropdownService } from './providers/dropdown.service';
     '[attr.id]': 'dropdownItemId',
   },
   providers: [BASIC_FOCUSABLE_ITEM_PROVIDER],
-  standalone: false,
 })
 export class ClrDropdownItem {
   /**

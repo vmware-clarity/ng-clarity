@@ -6,8 +6,12 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ClrCheckbox, ClrCheckboxWrapper } from '@clr/angular/forms/checkbox';
+import { ClrControlLabel } from '@clr/angular/forms/common';
+import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
+import { ClrDatagridColumnToggle } from './datagrid-column-toggle';
 import { SelectionType } from './enums/selection-type';
 import { ColumnsService } from './providers/columns.service';
 import { DetailService } from './providers/detail.service';
@@ -38,8 +42,15 @@ import { Selection } from './providers/selection';
   host: {
     '[class.datagrid-footer]': 'true',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    ClrCheckboxWrapper,
+    ClrCheckbox,
+    ClrControlLabel,
+    ClrStopEscapePropagationDirective,
+    ClrPopoverHostDirective,
+    ClrDatagridColumnToggle,
+  ],
 })
 export class ClrDatagridFooter<T = any> {
   /* reference to the enum so that template can access */

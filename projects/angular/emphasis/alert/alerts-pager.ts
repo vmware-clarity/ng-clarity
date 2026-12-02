@@ -6,6 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { angleIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 import { Subscription } from 'rxjs';
 
@@ -16,8 +17,8 @@ import { MultiAlertService } from './providers/multi-alert.service';
   selector: 'clr-alerts-pager',
   templateUrl: './alerts-pager.html',
   host: { '[class.alerts-pager]': 'true' },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrIcon],
 })
 export class ClrAlertsPager implements OnInit, OnDestroy {
   @Output('clrCurrentAlertChange') currentAlertChange = new EventEmitter<ClrAlert>(false);
@@ -28,7 +29,9 @@ export class ClrAlertsPager implements OnInit, OnDestroy {
   constructor(
     public multiAlertService: MultiAlertService,
     public commonStrings: ClrCommonStringsService
-  ) {}
+  ) {
+    ClarityIcons.addIcons(angleIcon);
+  }
 
   /**
    * Input/Output to support two way binding on current alert instance

@@ -12,10 +12,7 @@ import { appfxDatagridUserPreferencesToken } from './appfx-datagrid-user-prefere
 import { DatagridUserPreferencesService } from './datagrid-user-preferences.interfaces';
 import { DatagridComponent } from '../../datagrid.component';
 
-@Directive({
-  selector: 'appfx-datagrid',
-  standalone: false,
-})
+@Directive({ selector: 'appfx-datagrid' })
 export class DatagridContentNoWrapDirective implements OnDestroy {
   private subs = new Subscription();
 

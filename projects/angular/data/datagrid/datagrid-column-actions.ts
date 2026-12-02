@@ -23,10 +23,24 @@ import {
   SkipSelf,
   ViewChild,
 } from '@angular/core';
-import { ClrPopoverContent, ClrPopoverService } from '@clr/angular/popover/common';
+import {
+  arrowIcon,
+  ClarityIcons,
+  ClrIcon,
+  ellipsisGridCircleIcon,
+  ellipsisVerticalIcon,
+  filterGridCircleIcon,
+  filterGridIcon,
+  pinIcon,
+  timesIcon,
+  unpinIcon,
+} from '@clr/angular/icon';
+import { ClrIfOpen, ClrPopoverContent, ClrPopoverService } from '@clr/angular/popover/common';
 import {
   ClrDropdown,
+  ClrDropdownItem,
   ClrDropdownMenu,
+  ClrDropdownTrigger,
   DropdownFocusHandler,
   ROOT_DROPDOWN_PROVIDER,
   RootDropdownService,
@@ -176,7 +190,7 @@ import { FiltersProvider } from './providers/filters';
     { provide: ClrDropdown, useExisting: ClrDatagridColumnActions },
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false,
+  imports: [ClrDropdownTrigger, ClrIcon, ClrIfOpen, ClrPopoverContent, ClrDropdownMenu, ClrDropdownItem],
 })
 export class ClrDatagridColumnActions extends ClrDropdown implements AfterViewInit, OnDestroy {
   // Exposed so the template can compare against the enum.
@@ -209,6 +223,16 @@ export class ClrDatagridColumnActions extends ClrDropdown implements AfterViewIn
     dropdownService: RootDropdownService
   ) {
     super(parent, popoverService, focusHandler, changeDetectorRef, dropdownService);
+    ClarityIcons.addIcons(
+      arrowIcon,
+      ellipsisGridCircleIcon,
+      ellipsisVerticalIcon,
+      filterGridCircleIcon,
+      filterGridIcon,
+      pinIcon,
+      timesIcon,
+      unpinIcon
+    );
 
     this.isMenuClosable = false;
 

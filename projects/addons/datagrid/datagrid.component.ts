@@ -6,7 +6,8 @@
  */
 
 import { ListRange } from '@angular/cdk/collections';
-import { CdkDropList } from '@angular/cdk/drag-drop';
+import { CdkDrag, CdkDragHandle, CdkDragPlaceholder, CdkDragPreview, CdkDropList } from '@angular/cdk/drag-drop';
+import { NgClass, NgIf, NgTemplateOutlet } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -28,24 +29,76 @@ import {
   TrackByFunction,
   ViewChild,
 } from '@angular/core';
-import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
-import { FilterablePropertyDefinition, FilterMode, PropertyFilter } from '@clr/addons/datagrid-filters';
+import { ZoomLevel, ZoomLevelIndicatorDirective, ZoomLevelService } from '@clr/addons/a11y';
+import {
+  DataGridFiltersComponent,
+  FilterablePropertyDefinition,
+  FilterMode,
+  PropertyFilter,
+} from '@clr/addons/datagrid-filters';
 import { DragAndDropGroupService } from '@clr/addons/drag-and-drop';
 import {
   ClrDatagrid,
+  ClrDatagridActionBar,
+  ClrDatagridActionOverflow,
+  ClrDatagridCell,
+  ClrDatagridColumn,
+  ClrDatagridColumnAction,
+  ClrDatagridColumnActions,
+  ClrDatagridDetail,
+  ClrDatagridDetailBody,
+  ClrDatagridDetailHeader,
+  ClrDatagridFilter,
+  ClrDatagridFooter,
+  ClrDatagridItems,
+  ClrDatagridPageSize,
   ClrDatagridPagination,
+  ClrDatagridPlaceholder,
+  ClrDatagridRow,
+  ClrDatagridRowDetail,
   ClrDatagridSortOrder,
   ClrDatagridStateInterface,
+  ClrDatagridTreeItems,
+  ClrDatagridVirtualScrollDirective,
   ClrDatagridVirtualScrollRangeInterface,
+  ClrDatagridVirtualTree,
+  ClrIfDetail,
+  DatagridCellRenderer,
+  DatagridDetailRegisterer,
+  DatagridHeaderRenderer,
+  DatagridMainRenderer,
+  DatagridRowDetailRenderer,
+  DatagridRowRenderer,
   SelectionType,
   selectionTypeAttribute,
 } from '@clr/angular/data/datagrid';
+import { ClrControlLabel } from '@clr/angular/forms/common';
+import { angleIcon, banIcon, ClarityIcons, ClrIcon, dragHandleIcon, plusIcon } from '@clr/angular/icon';
+import {
+  ClrIfOpen,
+  ClrPopoverContent,
+  ClrPopoverHostDirective,
+  ClrStopEscapePropagationDirective,
+} from '@clr/angular/popover/common';
+import { ClrDropdown, ClrDropdownItem, ClrDropdownMenu, ClrDropdownTrigger } from '@clr/angular/popover/dropdown';
+import { ClrIfExpanded } from '@clr/angular/utils/conditional';
 import { Subject, Subscription } from 'rxjs';
 import { filter, takeUntil } from 'rxjs/operators';
 
-import { ColumnMoveDirection } from './addons/column-ordering/datagrid-columns-order.directive';
+import { DatagridActionBarComponent } from './addons/action-bar/datagrid-action-bar.component';
+import { ColumnMoveActionDirective } from './addons/column-ordering/column-move-action.directive';
+import { ColumnOrderDirective } from './addons/column-ordering/column-order.directive';
+import {
+  ColumnMoveDirection,
+  DatagridColumnsOrderDirective,
+} from './addons/column-ordering/datagrid-columns-order.directive';
+import { DatagridColumnToggleComponent } from './addons/column-toggle/datagrid-column-toggle.component';
+import { ExportDatagridComponent } from './addons/export/export-datagrid.component';
 import { ExportProviderService } from './addons/export/export-provider.service';
 import { ClientSideExportConfig, DatagridItemSet, ExportStatus } from './addons/export/export.interface';
+import { DatagridCellContainerComponent } from './datagrid-cell-container.component';
+import { DatagridFilterContainerComponent } from './filters/datagrid-filter-container.component';
+import { DatagridFilterComponent } from './filters/datagrid-filter.component';
 import { DatagridStrings } from './i18n/datagrid-strings.service';
 import { uniqueIdProvider, uniqueIdToken } from './id-generator/id-generator';
 import {
@@ -59,6 +112,7 @@ import {
 import { ContextMenuEvent } from './interfaces/context-menu-event';
 import { DatagridDragConfig } from './interfaces/datagrid-drag-config';
 import { DatagridTreeConfig, TreeExpandedState } from './interfaces/datagrid-tree-config';
+import { IsRowSelectablePipe } from './pipes/is-row-selectable.pipe';
 import {
   appfxPreselectableComponentToken,
   PreselectableComponent,
@@ -179,7 +233,6 @@ export interface GridFooterModel {
  */
 @Component({
   selector: 'appfx-datagrid',
-  standalone: false,
   templateUrl: 'datagrid.component.html',
   styleUrls: ['datagrid.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -190,6 +243,67 @@ export interface GridFooterModel {
       provide: appfxPreselectableComponentToken,
       useExisting: forwardRef(() => DatagridComponent),
     },
+  ],
+  imports: [
+    ClrDatagrid,
+    DatagridMainRenderer,
+    DatagridColumnsOrderDirective,
+    ZoomLevelIndicatorDirective,
+    CdkDropList,
+    NgClass,
+    NgIf,
+    ClrDatagridActionBar,
+    DatagridActionBarComponent,
+    DataGridFiltersComponent,
+    ClrStopEscapePropagationDirective,
+    ClrPopoverHostDirective,
+    ClrDatagridColumn,
+    DatagridHeaderRenderer,
+    ColumnOrderDirective,
+    CdkDrag,
+    ClrDatagridFilter,
+    DatagridFilterComponent,
+    DatagridFilterContainerComponent,
+    ClrDatagridColumnActions,
+    ClrDatagridColumnAction,
+    ColumnMoveActionDirective,
+    ClrIcon,
+    ClrDropdown,
+    ClrDropdownTrigger,
+    ClrIfOpen,
+    ClrPopoverContent,
+    ClrDropdownMenu,
+    ClrDropdownItem,
+    ClrDatagridPlaceholder,
+    ClrDatagridVirtualScrollDirective,
+    ClrDatagridVirtualTree,
+    ClrDatagridRow,
+    DatagridRowRenderer,
+    ClrDatagridCell,
+    DatagridCellRenderer,
+    NgTemplateOutlet,
+    DatagridCellContainerComponent,
+    ClrDatagridTreeItems,
+    ClrDatagridActionOverflow,
+    DatagridDetailRegisterer,
+    ClrIfExpanded,
+    ClrDatagridRowDetail,
+    DatagridRowDetailRenderer,
+    ClrDatagridItems,
+    ClrIfDetail,
+    ClrDatagridDetail,
+    ClrDatagridDetailHeader,
+    ClrDatagridDetailBody,
+    ClrDatagridFooter,
+    DatagridColumnToggleComponent,
+    ExportDatagridComponent,
+    ClrDatagridPagination,
+    ClrDatagridPageSize,
+    ClrControlLabel,
+    CdkDragHandle,
+    CdkDragPlaceholder,
+    CdkDragPreview,
+    IsRowSelectablePipe,
   ],
 })
 export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, OnChanges, PreselectableComponent {
@@ -603,6 +717,7 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
     @Optional() private readonly groupService: DragAndDropGroupService,
     @Optional() private readonly zoomLevelService: ZoomLevelService
   ) {
+    ClarityIcons.addIcons(angleIcon, banIcon, dragHandleIcon, plusIcon);
     this.dgStrings = {
       ...datagridStrings,
     };

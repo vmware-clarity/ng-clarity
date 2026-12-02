@@ -20,10 +20,7 @@ import { Subscription } from 'rxjs';
 
 import { DetailService } from './providers/detail.service';
 
-@Directive({
-  selector: '[clrIfDetail]',
-  standalone: false,
-})
+@Directive({ selector: '[clrIfDetail]' })
 export class ClrIfDetail implements OnInit, OnDestroy {
   @Output('clrIfDetailChange') stateChange = new EventEmitter<any>(false);
 

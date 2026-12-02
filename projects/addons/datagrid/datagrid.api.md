@@ -4,80 +4,35 @@
 
 ```ts
 
-import { AbstractControl } from '@angular/forms';
-import { AfterContentInit } from '@angular/core';
-import { AfterViewChecked } from '@angular/core';
 import { AfterViewInit } from '@angular/core';
-import { AnimationCallbackEvent } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-import { CdkConnectedOverlay } from '@angular/cdk/overlay';
-import { CdkDrag } from '@angular/cdk/drag-drop';
 import { CdkDropList } from '@angular/cdk/drag-drop';
-import { CdkFixedSizeVirtualScroll } from '@angular/cdk/scrolling';
-import { CdkTrapFocus } from '@angular/cdk/a11y';
-import { CdkVirtualForOf } from '@angular/cdk/scrolling';
-import { CdkVirtualForOfContext } from '@angular/cdk/scrolling';
 import { ChangeDetectorRef } from '@angular/core';
 import { ConnectedPosition } from '@angular/cdk/overlay';
-import { ConnectionPositionPair } from '@angular/cdk/overlay';
-import { ControlValueAccessor } from '@angular/forms';
-import { DatePipe } from '@angular/common';
-import { Directionality } from '@angular/cdk/bidi';
-import { DoCheck } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
 import { ElementRef } from '@angular/core';
-import { EmbeddedViewRef } from '@angular/core';
-import { EnvironmentInjector } from '@angular/core';
 import { EventEmitter } from '@angular/core';
-import { FactoryProvider } from '@angular/core';
 import { FlexibleConnectedPositionStrategyOrigin } from '@angular/cdk/overlay';
-import { FormArray } from '@angular/forms';
-import { FormBuilder } from '@angular/forms';
-import { FormControl } from '@angular/forms';
-import { FormGroup } from '@angular/forms';
-import { FormGroupName } from '@angular/forms';
 import * as i0 from '@angular/core';
-import * as i15 from '@angular/cdk/a11y';
-import * as i17_2 from '@angular/cdk/overlay';
-import * as i25 from '@angular/forms';
-import * as i5_2 from '@angular/common';
-import * as i6_2 from '@angular/cdk/drag-drop';
 import { InjectionToken } from '@angular/core';
-import { Injector } from '@angular/core';
-import { IterableDiffers } from '@angular/core';
 import { ListRange } from '@angular/cdk/collections';
 import { ModuleWithProviders } from '@angular/core';
 import { NgControl } from '@angular/forms';
-import { NgForOfContext } from '@angular/common';
-import { NgModelGroup } from '@angular/forms';
 import { NgZone } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Observer } from 'rxjs';
 import { OnChanges } from '@angular/core';
 import { OnDestroy } from '@angular/core';
 import { OnInit } from '@angular/core';
-import { Optional } from '@angular/core';
 import { Overlay } from '@angular/cdk/overlay';
 import { OverlayContainer } from '@angular/cdk/overlay';
-import { PipeTransform } from '@angular/core';
 import { QueryList } from '@angular/core';
 import { Renderer2 } from '@angular/core';
-import { RendererFactory2 } from '@angular/core';
-import { ReplaySubject } from 'rxjs';
-import { SafeHtml } from '@angular/platform-browser';
-import { ScrollDispatcher } from '@angular/cdk/scrolling';
-import { SelectMultipleControlValueAccessor } from '@angular/forms';
 import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
 import { Subscription } from 'rxjs';
 import { TemplateRef } from '@angular/core';
 import { TrackByFunction } from '@angular/core';
 import { Type } from '@angular/core';
-import { ValidationErrors } from '@angular/forms';
-import { Validator } from '@angular/forms';
 import { ViewContainerRef } from '@angular/core';
-import { ViewportRuler } from '@angular/cdk/scrolling';
-import { WritableSignal } from '@angular/core';
 
 // @public
 export enum ActionBarLayout {
@@ -119,29 +74,14 @@ export const appfxDatagridErrorNotifiableToken: InjectionToken<ErrorNotifiable>;
 
 // @public (undocumented)
 export class AppfxDatagridModule {
-    constructor();
     // (undocumented)
     static forRoot(errorNotifiableService: Type<ErrorNotifiable>): ModuleWithProviders<AppfxDatagridModule>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<AppfxDatagridModule, never>;
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<AppfxDatagridModule>;
-    // Warning: (ae-forgotten-export) The symbol "DatagridCellContainerComponent" needs to be exported by the entry point clr-addons-datagrid.d.ts
-    // Warning: (ae-forgotten-export) The symbol "DatagridColumnToggleComponent" needs to be exported by the entry point clr-addons-datagrid.d.ts
-    // Warning: (ae-forgotten-export) The symbol "DatagridFilterContainerComponent" needs to be exported by the entry point clr-addons-datagrid.d.ts
-    // Warning: (ae-forgotten-export) The symbol "ExportDatagridComponent" needs to be exported by the entry point clr-addons-datagrid.d.ts
-    // Warning: (ae-forgotten-export) The symbol "IsRowSelectablePipe" needs to be exported by the entry point clr-addons-datagrid.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i13" needs to be exported by the entry point clr-addons-datagrid.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i14" needs to be exported by the entry point clr-addons-datagrid.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i18" needs to be exported by the entry point clr-addons-datagrid.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i4_2" needs to be exported by the entry point clr-addons-datagrid.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i20" needs to be exported by the entry point clr-addons-datagrid.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i21" needs to be exported by the entry point clr-addons-datagrid.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i22" needs to be exported by the entry point clr-addons-datagrid.d.ts
-    // Warning: (ae-forgotten-export) The symbol "DatagridColumnsOrderModule" needs to be exported by the entry point clr-addons-datagrid.d.ts
-    //
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxDatagridModule, [typeof DatagridComponent, typeof DatagridActionBarComponent, typeof DatagridFilterComponent, typeof DatagridPageDirective, typeof DatagridPersistSettingsDirective, typeof DatagridPreserveSelectionDirective, typeof DatagridContentNoWrapDirective, typeof DatagridCellContainerComponent, typeof DatagridColumnToggleComponent, typeof DatagridFilterContainerComponent, typeof ExportDatagridComponent, typeof IsRowSelectablePipe], [typeof i13.AppfxA11yModule, typeof i14.AppfxDatagridFiltersModule, typeof i15.A11yModule, typeof i6_2.DragDropModule, typeof i17_2.OverlayModule, typeof i18.ClrCheckboxModule, typeof i4_2.ClrDatagridModule, typeof i20.ClrDropdownModule, typeof i21.ClrIcon, typeof i18.ClrInputModule, typeof i22.ClrLoadingModule, typeof i5_2.CommonModule, typeof DatagridColumnsOrderModule, typeof i25.FormsModule], [typeof DatagridComponent, typeof DatagridActionBarComponent, typeof DatagridFilterComponent, typeof DatagridPageDirective, typeof DatagridPersistSettingsDirective, typeof DatagridPreserveSelectionDirective, typeof DatagridContentNoWrapDirective]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxDatagridModule, never, [typeof DatagridComponent, typeof DatagridActionBarComponent, typeof DatagridFilterComponent, typeof DatagridPageDirective, typeof DatagridPersistSettingsDirective, typeof DatagridPreserveSelectionDirective, typeof DatagridContentNoWrapDirective], [typeof DatagridComponent, typeof DatagridActionBarComponent, typeof DatagridFilterComponent, typeof DatagridPageDirective, typeof DatagridPersistSettingsDirective, typeof DatagridPreserveSelectionDirective, typeof DatagridContentNoWrapDirective]>;
 }
 
 // @public (undocumented)
@@ -333,7 +273,7 @@ export class DatagridActionBarComponent implements OnInit, OnChanges, AfterViewI
         };
     }, {
         "invokeAction": "invokeAction";
-    }, never, never, false, never>;
+    }, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<DatagridActionBarComponent, never>;
 }
@@ -720,7 +660,7 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
         "openContextMenu": "openContextMenu";
         "columnOrderChange": "columnOrderChange";
         "treeExpandedChange": "treeExpandedChange";
-    }, never, [".custom-placeholder-content", ".custom-footer-content", "*"], false, never>;
+    }, never, [".custom-placeholder-content", ".custom-footer-content", "*"], true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<DatagridComponent<any>, [null, null, null, null, {
         optional: true;
@@ -735,7 +675,7 @@ export class DatagridContentNoWrapDirective implements OnDestroy {
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<DatagridContentNoWrapDirective, "appfx-datagrid", never, {}, {}, never, never, false, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<DatagridContentNoWrapDirective, "appfx-datagrid", never, {}, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<DatagridContentNoWrapDirective, [{
         host: true;
@@ -804,7 +744,7 @@ export class DatagridFilterComponent implements ClrDatagridFilterInterface<any>,
         };
     }, {
         "filterValueChange": "filterValueChange";
-    }, never, never, false, never>;
+    }, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<DatagridFilterComponent, never>;
 }
@@ -838,7 +778,7 @@ export class DatagridPageDirective implements AfterViewInit, OnDestroy {
         };
     }, {
         "datagridPageChange": "datagridPageChange";
-    }, never, never, false, never>;
+    }, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<DatagridPageDirective, [{
         host: true;
@@ -869,7 +809,7 @@ export class DatagridPersistSettingsDirective implements OnDestroy, AfterViewIni
             "alias": "persistSortOrder";
             "required": false;
         };
-    }, {}, never, never, false, never>;
+    }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<DatagridPersistSettingsDirective, [{
         host: true;
@@ -900,7 +840,7 @@ export class DatagridPreserveSelectionDirective implements AfterViewInit, OnDest
         };
     }, {
         "selectedItemsUpdated": "selectedItemsUpdated";
-    }, never, never, false, never>;
+    }, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<DatagridPreserveSelectionDirective, [{
         host: true;

@@ -6,6 +6,17 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import {
+  ClarityIcons,
+  ClrIcon,
+  errorStandardIcon,
+  helpIcon,
+  infoStandardIcon,
+  noteIcon,
+  successStandardIcon,
+  warningStandardIcon,
+} from '@clr/angular/icon';
+import { ClrSpinner } from '@clr/angular/progress/spinner';
 
 import { AlertIconAndTypesService } from './providers/icon-and-types.service';
 
@@ -28,9 +39,18 @@ import { AlertIconAndTypesService } from './providers/icon-and-types.service';
     <ng-content></ng-content>
   `,
   host: { class: 'alert-item' },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrSpinner, ClrIcon],
 })
 export class ClrAlertItem {
-  constructor(public iconService: AlertIconAndTypesService) {}
+  constructor(public iconService: AlertIconAndTypesService) {
+    ClarityIcons.addIcons(
+      errorStandardIcon,
+      helpIcon,
+      infoStandardIcon,
+      noteIcon,
+      successStandardIcon,
+      warningStandardIcon
+    );
+  }
 }

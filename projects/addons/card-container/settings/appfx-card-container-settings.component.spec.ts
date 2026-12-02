@@ -22,8 +22,7 @@ describe('AppfxCardContainerSettingsComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [ClrDropdownModule, ClrCheckboxModule, AppfxTranslateModule],
-      declarations: [AppfxCardContainerSettingsComponent],
+      imports: [ClrDropdownModule, ClrCheckboxModule, AppfxTranslateModule, AppfxCardContainerSettingsComponent],
     });
     fixture = TestBed.createComponent(AppfxCardContainerSettingsComponent);
     component = fixture.componentInstance;

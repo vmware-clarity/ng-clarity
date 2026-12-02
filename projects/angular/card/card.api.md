@@ -4,18 +4,8 @@
 
 ```ts
 
-import { AfterViewInit } from '@angular/core';
-import { ChangeDetectorRef } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
-import { ElementRef } from '@angular/core';
 import { EventEmitter } from '@angular/core';
 import * as i0 from '@angular/core';
-import * as i14 from '@angular/common';
-import { OnDestroy } from '@angular/core';
-import { OnInit } from '@angular/core';
-import { PipeTransform } from '@angular/core';
-import { SafeHtml } from '@angular/platform-browser';
-import { Type } from '@angular/core';
 
 // @public (undocumented)
 export class ClrCard {
@@ -56,7 +46,7 @@ export class ClrCard {
         };
     }, {
         "expandedChange": "clrCardExpandedChange";
-    }, never, ["clr-card-header", "*", "clr-card-footer"], false, never>;
+    }, never, ["clr-card-header", "*", "clr-card-footer"], true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrCard, never>;
 }
@@ -64,7 +54,7 @@ export class ClrCard {
 // @public (undocumented)
 export class ClrCardBody {
     // (undocumented)
-    static ɵcmp: i0.ɵɵComponentDeclaration<ClrCardBody, "clr-card-body", never, {}, {}, never, ["*"], false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ClrCardBody, "clr-card-body", never, {}, {}, never, ["*"], true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrCardBody, never>;
 }
@@ -72,7 +62,7 @@ export class ClrCardBody {
 // @public (undocumented)
 export class ClrCardBodyText {
     // (undocumented)
-    static ɵcmp: i0.ɵɵComponentDeclaration<ClrCardBodyText, "clr-card-body-text", never, {}, {}, never, ["*"], false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ClrCardBodyText, "clr-card-body-text", never, {}, {}, never, ["*"], true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrCardBodyText, never>;
 }
@@ -87,7 +77,7 @@ export class ClrCardBodyTitle {
             "alias": "clrHeadingLevel";
             "required": false;
         };
-    }, {}, never, ["*"], false, never>;
+    }, {}, never, ["*"], true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrCardBodyTitle, never>;
 }
@@ -95,7 +85,7 @@ export class ClrCardBodyTitle {
 // @public (undocumented)
 export class ClrCardDivider {
     // (undocumented)
-    static ɵcmp: i0.ɵɵComponentDeclaration<ClrCardDivider, "clr-card-divider", never, {}, {}, never, ["*"], false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ClrCardDivider, "clr-card-divider", never, {}, {}, never, ["*"], true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrCardDivider, never>;
 }
@@ -103,7 +93,7 @@ export class ClrCardDivider {
 // @public (undocumented)
 export class ClrCardFooter {
     // (undocumented)
-    static ɵcmp: i0.ɵɵComponentDeclaration<ClrCardFooter, "clr-card-footer", never, {}, {}, never, ["*"], false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ClrCardFooter, "clr-card-footer", never, {}, {}, never, ["*"], true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrCardFooter, never>;
 }
@@ -124,7 +114,7 @@ export class ClrCardHeader {
             "alias": "clrHeadingLevel";
             "required": false;
         };
-    }, {}, never, ["*"], false, never>;
+    }, {}, never, ["*"], true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrCardHeader, [{
         optional: true;
@@ -134,7 +124,7 @@ export class ClrCardHeader {
 // @public (undocumented)
 export class ClrCardImage {
     // (undocumented)
-    static ɵcmp: i0.ɵɵComponentDeclaration<ClrCardImage, "clr-card-image", never, {}, {}, never, ["*"], false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ClrCardImage, "clr-card-image", never, {}, {}, never, ["*"], true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrCardImage, never>;
 }
@@ -151,7 +141,7 @@ export class ClrCardMediaBlock {
             "alias": "clrCardMediaWrap";
             "required": false;
         };
-    }, {}, never, ["*"], false, never>;
+    }, {}, never, ["*"], true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrCardMediaBlock, never>;
 }
@@ -159,7 +149,7 @@ export class ClrCardMediaBlock {
 // @public (undocumented)
 export class ClrCardMediaDescription {
     // (undocumented)
-    static ɵcmp: i0.ɵɵComponentDeclaration<ClrCardMediaDescription, "clr-card-media-description", never, {}, {}, never, ["*"], false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<ClrCardMediaDescription, "clr-card-media-description", never, {}, {}, never, ["*"], true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrCardMediaDescription, never>;
 }
@@ -167,7 +157,7 @@ export class ClrCardMediaDescription {
 // @public (undocumented)
 export class ClrCardMediaImage {
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ClrCardMediaImage, "img[clrCardMediaImage]", never, {}, {}, never, never, false, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ClrCardMediaImage, "img[clrCardMediaImage]", never, {}, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrCardMediaImage, never>;
 }
@@ -175,7 +165,7 @@ export class ClrCardMediaImage {
 // @public (undocumented)
 export class ClrCardMediaText {
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ClrCardMediaText, "[clrCardMediaText]", never, {}, {}, never, never, false, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ClrCardMediaText, "[clrCardMediaText]", never, {}, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrCardMediaText, never>;
 }
@@ -183,22 +173,19 @@ export class ClrCardMediaText {
 // @public (undocumented)
 export class ClrCardMediaTitle {
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ClrCardMediaTitle, "[clrCardMediaTitle]", never, {}, {}, never, never, false, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ClrCardMediaTitle, "[clrCardMediaTitle]", never, {}, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrCardMediaTitle, never>;
 }
 
 // @public (undocumented)
 export class ClrCardModule {
-    constructor();
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrCardModule, never>;
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<ClrCardModule>;
-    // Warning: (ae-forgotten-export) The symbol "i15" needs to be exported by the entry point clr-angular-card.d.ts
-    //
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrCardModule, [typeof ClrCard, typeof ClrCardHeader, typeof ClrCardBody, typeof ClrCardBodyTitle, typeof ClrCardBodyText, typeof ClrCardFooter, typeof ClrCardImage, typeof ClrCardDivider, typeof ClrCardMediaBlock, typeof ClrCardMediaDescription, typeof ClrCardMediaImage, typeof ClrCardMediaTitle, typeof ClrCardMediaText], [typeof i14.CommonModule, typeof i15.ClrIcon], [typeof ClrCard, typeof ClrCardHeader, typeof ClrCardBody, typeof ClrCardBodyTitle, typeof ClrCardBodyText, typeof ClrCardFooter, typeof ClrCardImage, typeof ClrCardDivider, typeof ClrCardMediaBlock, typeof ClrCardMediaDescription, typeof ClrCardMediaImage, typeof ClrCardMediaTitle, typeof ClrCardMediaText]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrCardModule, never, [typeof ClrCard, typeof ClrCardHeader, typeof ClrCardBody, typeof ClrCardBodyTitle, typeof ClrCardBodyText, typeof ClrCardFooter, typeof ClrCardImage, typeof ClrCardDivider, typeof ClrCardMediaBlock, typeof ClrCardMediaDescription, typeof ClrCardMediaImage, typeof ClrCardMediaTitle, typeof ClrCardMediaText], [typeof ClrCard, typeof ClrCardHeader, typeof ClrCardBody, typeof ClrCardBodyTitle, typeof ClrCardBodyText, typeof ClrCardFooter, typeof ClrCardImage, typeof ClrCardDivider, typeof ClrCardMediaBlock, typeof ClrCardMediaDescription, typeof ClrCardMediaImage, typeof ClrCardMediaTitle, typeof ClrCardMediaText]>;
 }
 
 // (No @packageDocumentation comment for this package)

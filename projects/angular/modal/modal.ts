@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgTemplateOutlet } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -24,7 +25,14 @@ import {
   TemplateRef,
   ViewChild,
 } from '@angular/core';
-import { ClrCommonStringsService, noopAnimations, ScrollingService, uniqueIdFactory } from '@clr/angular/utils';
+import { ClarityIcons, ClrIcon, windowCloseIcon } from '@clr/angular/icon';
+import {
+  CdkTrapFocusModule_CdkTrapFocus,
+  ClrCommonStringsService,
+  noopAnimations,
+  ScrollingService,
+  uniqueIdFactory,
+} from '@clr/angular/utils';
 
 import { ClrModalConfigurationService } from './modal-configuration.service';
 import { ModalStackService } from './modal-stack.service';
@@ -50,8 +58,8 @@ const FADE_MOVE_ENTER_CLASSES: Record<string, string> = {
       }
     `,
   ],
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [CdkTrapFocusModule_CdkTrapFocus, ClrIcon, NgTemplateOutlet],
 })
 export class ClrModal implements OnChanges, OnDestroy {
   modalId = uniqueIdFactory();
@@ -95,7 +103,9 @@ export class ClrModal implements OnChanges, OnDestroy {
     public commonStrings: ClrCommonStringsService,
     private modalStackService: ModalStackService,
     private configuration: ClrModalConfigurationService
-  ) {}
+  ) {
+    ClarityIcons.addIcons(windowCloseIcon);
+  }
 
   get fadeMove(): string {
     return this.skipAnimation ? '' : this.configuration.fadeMove;

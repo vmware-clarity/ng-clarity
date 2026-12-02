@@ -11,10 +11,7 @@ import { Directive, NgModule } from '@angular/core';
 /**
  * This is just a copy of CdkDrag so it can be used independent of the rest of the CdkDragDropModule.
  */
-@Directive({
-  selector: '[cdkDrag]',
-  standalone: false,
-})
+@Directive({ selector: '[cdkDrag]' })
 export class CdkDragModule_CdkDrag extends CdkDrag {
   /**
    * The base class resolves its dependencies with `inject()`, so it takes no constructor arguments
@@ -31,7 +28,7 @@ export class CdkDragModule_CdkDrag extends CdkDrag {
  * This module allows us to avoid importing all of CdkDragDropModule which results in a smaller application bundle.
  */
 @NgModule({
-  declarations: [CdkDragModule_CdkDrag],
+  imports: [CdkDragModule_CdkDrag],
   exports: [CdkDragModule_CdkDrag],
 })
 export class CdkDragModule {}

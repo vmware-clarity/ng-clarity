@@ -19,7 +19,7 @@ describe('MenuOutletComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [MenuOutletComponent],
+      imports: [MenuOutletComponent],
       providers: [MenuOutletService],
     });
 

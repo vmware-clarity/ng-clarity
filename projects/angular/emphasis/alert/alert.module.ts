@@ -5,21 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule, Type } from '@angular/core';
-import {
-  ClarityIcons,
-  ClrIcon,
-  errorStandardIcon,
-  helpIcon,
-  infoStandardIcon,
-  noteIcon,
-  successStandardIcon,
-  warningStandardIcon,
-  windowCloseIcon,
-} from '@clr/angular/icon';
-import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
-import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
 
 import { ClrAlert } from './alert';
 import { ClrAlertItem } from './alert-item';
@@ -30,20 +16,7 @@ import { ClrAlertsPager } from './alerts-pager';
 export const CLR_ALERT_DIRECTIVES: Type<any>[] = [ClrAlert, ClrAlertItem, ClrAlerts, ClrAlertsPager, ClrAlertText];
 
 @NgModule({
-  imports: [CommonModule, ClrIcon, ClrDropdownModule, ClrSpinnerModule],
-  declarations: [CLR_ALERT_DIRECTIVES],
+  imports: [CLR_ALERT_DIRECTIVES],
   exports: [CLR_ALERT_DIRECTIVES],
 })
-export class ClrAlertModule {
-  constructor() {
-    ClarityIcons.addIcons(
-      errorStandardIcon,
-      helpIcon,
-      infoStandardIcon,
-      noteIcon,
-      successStandardIcon,
-      warningStandardIcon,
-      windowCloseIcon
-    );
-  }
-}
+export class ClrAlertModule {}

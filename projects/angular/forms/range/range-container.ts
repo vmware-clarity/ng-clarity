@@ -5,9 +5,11 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input, Optional, Renderer2 } from '@angular/core';
 import {
   ClrAbstractContainer,
+  ClrControlLabel,
   ControlClassService,
   ControlIdService,
   LayoutService,
@@ -45,8 +47,8 @@ import {
     '[class.clr-row]': 'addGrid()',
   },
   providers: [NgControlService, ControlIdService, ControlClassService],
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrControlLabel, NgClass],
 })
 export class ClrRangeContainer extends ClrAbstractContainer {
   private _hasProgress = false;

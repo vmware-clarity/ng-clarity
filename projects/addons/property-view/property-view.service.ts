@@ -9,7 +9,7 @@ import { Injectable } from '@angular/core';
 
 import { PropertyViewBuilder } from './builders/property-view-builder';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class PropertyViewService {
   createPropertyViewBuilder(): PropertyViewBuilder {
     return new PropertyViewBuilder();

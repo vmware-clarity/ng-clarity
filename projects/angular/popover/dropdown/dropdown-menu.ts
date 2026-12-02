@@ -38,9 +38,9 @@ import { DropdownFocusHandler } from './providers/dropdown-focus-handler.service
     '[class.dropdown-menu]': 'true',
     '[attr.role]': '"menu"',
   },
-  standalone: false,
   hostDirectives: [ClrPopoverContent],
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [],
 })
 export class ClrDropdownMenu implements AfterContentInit, OnDestroy {
   @ContentChildren(FocusableItem) items!: QueryList<FocusableItem>;

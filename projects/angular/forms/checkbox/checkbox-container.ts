@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgClass } from '@angular/common';
 import {
   AfterContentInit,
   ChangeDetectionStrategy,
@@ -16,6 +17,7 @@ import {
 } from '@angular/core';
 import {
   ClrAbstractContainer,
+  ClrControlLabel,
   ContainerIdService,
   ControlClassService,
   LayoutService,
@@ -55,8 +57,8 @@ import { ClrCheckbox } from './checkbox';
     '[attr.aria-labelledby]': 'ariaLabelledBy',
   },
   providers: [NgControlService, ControlClassService, ContainerIdService],
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrControlLabel, NgClass],
 })
 export class ClrCheckboxContainer extends ClrAbstractContainer implements AfterContentInit {
   role: string | null = null;

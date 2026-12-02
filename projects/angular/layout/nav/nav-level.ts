@@ -32,7 +32,6 @@ import { ResponsiveNavCodes } from './responsive-nav-codes';
 @Directive({
   selector: '[clr-nav-level]',
   hostDirectives: [ClrStandaloneCdkTrapFocus],
-  standalone: false,
 })
 export class ClrNavLevel implements OnInit {
   @Input('clr-nav-level') _level!: number;

@@ -17,6 +17,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { ClrDatagridFilterInterface, ClrDatagridStringFilterInterface } from '@clr/angular/data/datagrid';
+import { ClrInput, ClrInputContainer } from '@clr/angular/forms/input';
 import { ClrPopoverService } from '@clr/angular/popover/common';
 import { asyncScheduler, Subject } from 'rxjs';
 import { observeOn } from 'rxjs/operators';
@@ -25,7 +26,6 @@ import { DatagridStrings } from '../i18n/datagrid-strings.service';
 
 @Component({
   selector: 'appfx-datagrid-filter',
-  standalone: false,
   template: `
     <clr-input-container>
       <input
@@ -42,6 +42,7 @@ import { DatagridStrings } from '../i18n/datagrid-strings.service';
     </clr-input-container>
   `,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrInputContainer, ClrInput],
 })
 export class DatagridFilterComponent implements ClrDatagridFilterInterface<any>, OnInit, AfterViewInit {
   @Input() filterValue: any;

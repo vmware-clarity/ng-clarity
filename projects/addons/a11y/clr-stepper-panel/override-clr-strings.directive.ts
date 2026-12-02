@@ -43,10 +43,7 @@ import { ClrCommonStrings, ClrCommonStringsService } from '@clr/angular/utils';
  *    };
  * </code>
  */
-@Directive({
-  selector: 'clr-stepper-panel [appfxOverrideClrStrings]',
-  standalone: false,
-})
+@Directive({ selector: 'clr-stepper-panel [appfxOverrideClrStrings]' })
 export class OverrideClrStringsDirective implements OnInit {
   @Input() appfxOverrideClrStrings: Partial<ClrCommonStrings> = {};
 

@@ -5,7 +5,6 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule, Type } from '@angular/core';
 import { ClrIcon } from '@clr/angular/icon';
 import { ClrIfOpen } from '@clr/angular/popover/common';
@@ -18,8 +17,7 @@ import { ClrDropdownTrigger } from './dropdown-trigger';
 export const CLR_DROPDOWN_DIRECTIVES: Type<any>[] = [ClrDropdown, ClrDropdownMenu, ClrDropdownTrigger, ClrDropdownItem];
 
 @NgModule({
-  imports: [CommonModule, ClrIcon, ClrIfOpen],
-  declarations: [CLR_DROPDOWN_DIRECTIVES],
+  imports: [CLR_DROPDOWN_DIRECTIVES, ClrIfOpen, ClrIcon],
   exports: [CLR_DROPDOWN_DIRECTIVES, ClrIfOpen, ClrIcon],
 })
 export class ClrDropdownModule {}

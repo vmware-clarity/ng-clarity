@@ -5,8 +5,9 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input, TemplateRef } from '@angular/core';
-import { DateTimeFormatOptions } from '@clr/addons/translate';
+import { DateTimeFormatOptions, DateTimePipe, TranslatePipe } from '@clr/addons/translate';
 
 import { KnownOids } from '../certificate.constants';
 import { dateTimeFormat } from '../certificate.util';
@@ -26,10 +27,10 @@ import { TopHeadingLevel } from '../models/heading-level.model';
  */
 @Component({
   selector: 'appfx-certificate-viewer-general',
-  standalone: false,
   templateUrl: 'certificate-viewer-general.component.html',
   styleUrls: ['certificate-viewer-general.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgTemplateOutlet, DateTimePipe, TranslatePipe],
 })
 export class CertificateViewerGeneralComponent {
   readonly KnownOids = KnownOids;

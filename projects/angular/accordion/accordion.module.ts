@@ -5,9 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { angleIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
 
 import { ClrAccordion } from './accordion';
 import { ClrAccordionContent } from './accordion-content';
@@ -18,12 +16,7 @@ import { ClrAccordionTitle } from './accordion-title';
 const declarations = [ClrAccordion, ClrAccordionPanel, ClrAccordionTitle, ClrAccordionDescription, ClrAccordionContent];
 
 @NgModule({
-  imports: [CommonModule, ClrIcon],
-  declarations: [...declarations],
+  imports: [...declarations],
   exports: [...declarations],
 })
-export class ClrAccordionModule {
-  constructor() {
-    ClarityIcons.addIcons(angleIcon);
-  }
-}
+export class ClrAccordionModule {}

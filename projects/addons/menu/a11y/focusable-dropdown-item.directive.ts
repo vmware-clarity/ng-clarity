@@ -13,7 +13,6 @@ import { FocusableItemProvider } from './focusable-item-provider';
 
 @Directive({
   selector: '[clrDropdownItem][appfxFocusableDropdownItem]',
-  standalone: false,
   providers: [{ provide: FocusableItemProvider, useExisting: FocusableDropdownItemDirective }],
 })
 /**

@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgIf } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -24,15 +25,16 @@ import { ActivationError } from '../error/interfaces';
 import { StepInternal } from '../model/step';
 import { ModelChanges } from '../model/step-interfaces';
 import { StepModel } from '../model/step.model';
+import { ValidationBannerComponent } from './validation-banner/validation-banner.component';
 
 /**
  * Dynamically renders a step component specified by the step descriptor.
  */
 @Component({
   selector: 'appfx-step-container',
-  standalone: false,
   templateUrl: 'step-container.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgIf, ValidationBannerComponent],
 })
 export class StepContainerComponent implements OnInit, OnDestroy {
   @Input() step!: StepInternal;

@@ -7,10 +7,7 @@
 
 import { Directive, TemplateRef } from '@angular/core';
 
-@Directive({
-  selector: '[clrPageNavTitle]',
-  standalone: false,
-})
+@Directive({ selector: '[clrPageNavTitle]' })
 export class ClrWizardPageNavTitle {
   constructor(public pageNavTitleTemplateRef: TemplateRef<any>) {}
 }

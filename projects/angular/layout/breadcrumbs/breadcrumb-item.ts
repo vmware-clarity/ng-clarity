@@ -14,7 +14,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     class: 'clr-breadcrumb-item',
     '[attr.role]': '"list-item"',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [],
 })
 export class ClrBreadcrumbItem {}

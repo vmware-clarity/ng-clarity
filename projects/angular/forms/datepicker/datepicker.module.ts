@@ -5,21 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule, Type } from '@angular/core';
-import { ClrCommonFormsModule } from '@clr/angular/forms/common';
-import {
-  angleIcon,
-  calendarIcon,
-  ClarityIcons,
-  ClrIcon,
-  errorStandardIcon,
-  eventIcon,
-  successStandardIcon,
-} from '@clr/angular/icon';
-import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
-import { ClrPopoverModuleNext } from '@clr/angular/popover/common';
-import { CdkTrapFocusModule, ClrConditionalModule, ClrHostWrappingModule } from '@clr/angular/utils';
 
 import { ClrCalendar } from './calendar';
 import { ClrDateContainer } from './date-container';
@@ -52,21 +38,7 @@ export const CLR_DATEPICKER_DIRECTIVES: Type<any>[] = [
 ];
 
 @NgModule({
-  imports: [
-    CommonModule,
-    CdkTrapFocusModule,
-    ClrHostWrappingModule,
-    ClrConditionalModule,
-    ClrPopoverModuleNext,
-    ClrIcon,
-    ClrCommonFormsModule,
-    ClrVerticalNavModule,
-  ],
-  declarations: [CLR_DATEPICKER_DIRECTIVES],
+  imports: [CLR_DATEPICKER_DIRECTIVES],
   exports: [CLR_DATEPICKER_DIRECTIVES],
 })
-export class ClrDatepickerModule {
-  constructor() {
-    ClarityIcons.addIcons(successStandardIcon, errorStandardIcon, angleIcon, eventIcon, calendarIcon);
-  }
-}
+export class ClrDatepickerModule {}

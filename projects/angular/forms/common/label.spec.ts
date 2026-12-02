@@ -122,7 +122,7 @@ class ExplicitControlIdTest {}
 describe('Forms common utilities', () => {
   describe('ClrControlLabel', () => {
     it("doesn't crash if it is not used in an Angular form", function () {
-      TestBed.configureTestingModule({ declarations: [ClrControlLabel, NoForTest] });
+      TestBed.configureTestingModule({ imports: [ClrControlLabel], declarations: [NoForTest] });
       expect(() => {
         const fixture = TestBed.createComponent(NoForTest);
         renderFixture(fixture);
@@ -130,7 +130,7 @@ describe('Forms common utilities', () => {
     });
 
     it("doesn't set the the class unless its inside of a container", function () {
-      TestBed.configureTestingModule({ declarations: [ClrControlLabel, NoForTest] });
+      TestBed.configureTestingModule({ imports: [ClrControlLabel], declarations: [NoForTest] });
       const fixture = TestBed.createComponent(NoForTest);
       renderFixture(fixture);
       expect(fixture.debugElement.query(By.css('label')).nativeElement.classList.contains('clr-control-label')).toBe(
@@ -140,8 +140,8 @@ describe('Forms common utilities', () => {
 
     it('does set the the class when its inside of a container', function () {
       TestBed.configureTestingModule({
-        imports: [ClrIcon],
-        declarations: [ClrControlLabel, ContainerizedTest],
+        imports: [ClrIcon, ClrControlLabel],
+        declarations: [ContainerizedTest],
       });
       const fixture = TestBed.createComponent(ContainerizedTest);
       renderFixture(fixture);
@@ -152,8 +152,8 @@ describe('Forms common utilities', () => {
 
     it('does set the class when its inside of a wrapper', function () {
       TestBed.configureTestingModule({
-        imports: [ClrIcon],
-        declarations: [ClrControlLabel, WrapperTest],
+        imports: [ClrIcon, ClrControlLabel],
+        declarations: [WrapperTest],
       });
       const fixture = TestBed.createComponent(WrapperTest);
       renderFixture(fixture);
@@ -163,7 +163,11 @@ describe('Forms common utilities', () => {
     });
 
     it('sets the for attribute to the id given by the service', function () {
-      TestBed.configureTestingModule({ declarations: [ClrControlLabel, NoForTest], providers: [ControlIdService] });
+      TestBed.configureTestingModule({
+        imports: [ClrControlLabel],
+        declarations: [NoForTest],
+        providers: [ControlIdService],
+      });
       const fixture = TestBed.createComponent(NoForTest);
       renderFixture(fixture);
       const controlIdService = fixture.debugElement.injector.get(ControlIdService);
@@ -176,8 +180,8 @@ describe('Forms common utilities', () => {
 
     it('adds the grid classes for non-vertical layouts', function () {
       TestBed.configureTestingModule({
-        imports: [ClrIcon],
-        declarations: [ClrControlLabel, ClrInputContainer, ContainerizedTest],
+        imports: [ClrIcon, ClrControlLabel, ClrInputContainer],
+        declarations: [ContainerizedTest],
         providers: [LayoutService],
       });
       const fixture = TestBed.createComponent(ContainerizedTest);
@@ -191,8 +195,8 @@ describe('Forms common utilities', () => {
 
     it('adds the grid classes for non-vertical non-default layouts', function () {
       TestBed.configureTestingModule({
-        imports: [ClrIcon],
-        declarations: [ClrControlLabel, ClrInputContainer, ContainerizedTest],
+        imports: [ClrIcon, ClrControlLabel, ClrInputContainer],
+        declarations: [ContainerizedTest],
         providers: [LayoutService],
       });
       const fixture = TestBed.createComponent(ContainerizedTest);
@@ -207,8 +211,8 @@ describe('Forms common utilities', () => {
 
     it('disables adding the grid classes when manually disabled', function () {
       TestBed.configureTestingModule({
-        imports: [ClrIcon],
-        declarations: [ClrControlLabel, ClrInputContainer, ContainerizedTest],
+        imports: [ClrIcon, ClrControlLabel, ClrInputContainer],
+        declarations: [ContainerizedTest],
         providers: [LayoutService],
       });
       const fixture = TestBed.createComponent(ContainerizedTest);
@@ -223,7 +227,8 @@ describe('Forms common utilities', () => {
 
     it('leaves the grid classes untouched if they exist', function () {
       TestBed.configureTestingModule({
-        declarations: [ClrControlLabel, ExistingGridTest],
+        imports: [ClrControlLabel],
+        declarations: [ExistingGridTest],
         providers: [ControlIdService],
       });
       const fixture = TestBed.createComponent(ExistingGridTest);
@@ -235,7 +240,8 @@ describe('Forms common utilities', () => {
 
     it('leaves the for attribute untouched if it exists', function () {
       TestBed.configureTestingModule({
-        declarations: [ClrControlLabel, ExplicitForTest],
+        imports: [ClrControlLabel],
+        declarations: [ExplicitForTest],
         providers: [ControlIdService],
       });
       const fixture = TestBed.createComponent(ExplicitForTest);
@@ -246,7 +252,8 @@ describe('Forms common utilities', () => {
 
     it('provides a host binding on the for attribute', function () {
       TestBed.configureTestingModule({
-        declarations: [ClrControlLabel, ExplicitForTest],
+        imports: [ClrControlLabel],
+        declarations: [ExplicitForTest],
         providers: [ControlIdService],
       });
       const fixture = TestBed.createComponent(ExplicitForTest);
@@ -259,7 +266,8 @@ describe('Forms common utilities', () => {
 
     it('leaves the id attribute untouched if it exists (with control id service)', function () {
       TestBed.configureTestingModule({
-        declarations: [ClrControlLabel, ExplicitIdTest],
+        imports: [ClrControlLabel],
+        declarations: [ExplicitIdTest],
         providers: [ControlIdService],
       });
       const fixture = TestBed.createComponent(ExplicitIdTest);
@@ -269,7 +277,7 @@ describe('Forms common utilities', () => {
     });
 
     it('leaves the id attribute untouched if it exists (without control id service)', function () {
-      TestBed.configureTestingModule({ declarations: [ClrControlLabel, ExplicitIdTest] });
+      TestBed.configureTestingModule({ imports: [ClrControlLabel], declarations: [ExplicitIdTest] });
       const fixture = TestBed.createComponent(ExplicitIdTest);
       renderFixture(fixture);
       const label = fixture.nativeElement.querySelector('label');
@@ -277,7 +285,10 @@ describe('Forms common utilities', () => {
     });
 
     it('uses the control id when present', function () {
-      TestBed.configureTestingModule({ declarations: [ClrControlLabel, ClrInputContainer, ClrInput, ControlIdTest] });
+      TestBed.configureTestingModule({
+        imports: [ClrControlLabel, ClrInputContainer, ClrInput],
+        declarations: [ControlIdTest],
+      });
       const fixture = TestBed.createComponent(ControlIdTest);
       renderFixture(fixture);
       const input = fixture.nativeElement.querySelector('input');
@@ -287,7 +298,8 @@ describe('Forms common utilities', () => {
 
     it('uses an explicit control id when present', function () {
       TestBed.configureTestingModule({
-        declarations: [ClrControlLabel, ClrInputContainer, ClrInput, ExplicitControlIdTest],
+        imports: [ClrControlLabel, ClrInputContainer, ClrInput],
+        declarations: [ExplicitControlIdTest],
       });
       const fixture = TestBed.createComponent(ExplicitControlIdTest);
       renderFixture(fixture);
@@ -298,8 +310,8 @@ describe('Forms common utilities', () => {
 
     it('signposts work inside labels', function () {
       TestBed.configureTestingModule({
-        imports: [ClrSignpostModule, ClrIcon],
-        declarations: [ClrControlLabel, SignpostTest],
+        imports: [ClrSignpostModule, ClrIcon, ClrControlLabel],
+        declarations: [SignpostTest],
       });
       const fixture = TestBed.createComponent(SignpostTest);
       renderFixture(fixture);
@@ -311,7 +323,8 @@ describe('Forms common utilities', () => {
 
     it('focus input on label click', function () {
       TestBed.configureTestingModule({
-        declarations: [ClrControlLabel, DefaultClickBehaviorTest],
+        imports: [ClrControlLabel],
+        declarations: [DefaultClickBehaviorTest],
       });
       const fixture = TestBed.createComponent(DefaultClickBehaviorTest);
       renderFixture(fixture);

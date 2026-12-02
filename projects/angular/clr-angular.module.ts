@@ -25,7 +25,7 @@ import { ClrConditionalModule, ClrFocusOnViewInitModule, ClrLoadingModule } from
 import { ClrWizardModule } from '@clr/angular/wizard';
 
 @NgModule({
-  imports: [ClrIcon],
+  imports: [ClrIcon, ClrPopoverModuleNext],
   exports: [
     ClrEmphasisModule,
     ClrDataModule,

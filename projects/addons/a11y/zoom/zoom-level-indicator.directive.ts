@@ -11,7 +11,7 @@ import { Subscription } from 'rxjs';
 import { ZoomLevel } from './zoom-level.model';
 import { ZoomLevelService } from './zoom-level.service';
 
-@Directive({ selector: '[zoomLevelIndicator]', standalone: false })
+@Directive({ selector: '[zoomLevelIndicator]' })
 export class ZoomLevelIndicatorDirective implements OnInit, OnDestroy {
   @HostBinding('class') zoomLevel?: ZoomLevel;
 

@@ -114,8 +114,16 @@ describe('ClrFileInputContainer', () => {
       beforeEach(() => {
         TestBed.resetTestingModule();
         TestBed.configureTestingModule({
-          imports: [FormsModule, ReactiveFormsModule, ClrCommonFormsModule, ClrIcon],
-          declarations: [ClrFileInputContainer, ClrFileInput, ClrFileInputValueAccessor, ReactiveTest],
+          imports: [
+            FormsModule,
+            ReactiveFormsModule,
+            ClrCommonFormsModule,
+            ClrIcon,
+            ClrFileInputContainer,
+            ClrFileInput,
+            ClrFileInputValueAccessor,
+          ],
+          declarations: [ReactiveTest],
         });
 
         fixture = TestBed.createComponent(ReactiveTest);
@@ -157,8 +165,16 @@ describe('ClrFileInputContainer', () => {
       beforeEach(() => {
         TestBed.resetTestingModule();
         TestBed.configureTestingModule({
-          imports: [FormsModule, ReactiveFormsModule, ClrCommonFormsModule, ClrIcon],
-          declarations: [ClrFileInputContainer, ClrFileInput, ClrFileInputValueAccessor, TemplateDrivenTest],
+          imports: [
+            FormsModule,
+            ReactiveFormsModule,
+            ClrCommonFormsModule,
+            ClrIcon,
+            ClrFileInputContainer,
+            ClrFileInput,
+            ClrFileInputValueAccessor,
+          ],
+          declarations: [TemplateDrivenTest],
         });
 
         fixture = TestBed.createComponent(TemplateDrivenTest);
@@ -198,8 +214,16 @@ describe('ClrFileInputContainer', () => {
     beforeEach(() => {
       TestBed.resetTestingModule();
       TestBed.configureTestingModule({
-        imports: [FormsModule, ReactiveFormsModule, ClrCommonFormsModule, ClrIcon],
-        declarations: [ClrFileInputContainer, ClrFileInput, ClrFileInputValueAccessor, NoNgControlTest],
+        imports: [
+          FormsModule,
+          ReactiveFormsModule,
+          ClrCommonFormsModule,
+          ClrIcon,
+          ClrFileInputContainer,
+          ClrFileInput,
+          ClrFileInputValueAccessor,
+        ],
+        declarations: [NoNgControlTest],
       });
 
       fixture = TestBed.createComponent(NoNgControlTest);
@@ -226,8 +250,16 @@ function fileInputSpec(testComponent: Type<TestComponent>) {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [FormsModule, ReactiveFormsModule, ClrCommonFormsModule, ClrIcon],
-      declarations: [ClrFileInputContainer, ClrFileInput, ClrFileInputValueAccessor, testComponent],
+      imports: [
+        FormsModule,
+        ReactiveFormsModule,
+        ClrCommonFormsModule,
+        ClrIcon,
+        ClrFileInputContainer,
+        ClrFileInput,
+        ClrFileInputValueAccessor,
+      ],
+      declarations: [testComponent],
     });
 
     fixture = TestBed.createComponent(testComponent);

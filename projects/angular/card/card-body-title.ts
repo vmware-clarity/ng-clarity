@@ -18,7 +18,7 @@ import { HeadingLevel } from '@clr/angular/utils';
     '[attr.aria-level]': 'explicitHeadingLevel ? explicitHeadingLevel : null',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false,
+  imports: [],
 })
 export class ClrCardBodyTitle {
   /**

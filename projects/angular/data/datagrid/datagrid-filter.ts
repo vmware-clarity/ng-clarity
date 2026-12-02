@@ -17,8 +17,17 @@ import {
   Output,
   ViewChild,
 } from '@angular/core';
-import { ClrPopoverPosition, ClrPopoverService, ClrPopoverType } from '@clr/angular/popover/common';
-import { ClrCommonStringsService, uniqueIdFactory } from '@clr/angular/utils';
+import { ClarityIcons, ClrIcon, filterGridCircleIcon, filterGridIcon, windowCloseIcon } from '@clr/angular/icon';
+import {
+  ClrPopoverCloseButton,
+  ClrPopoverContent,
+  ClrPopoverOpenCloseButton,
+  ClrPopoverOrigin,
+  ClrPopoverPosition,
+  ClrPopoverService,
+  ClrPopoverType,
+} from '@clr/angular/popover/common';
+import { CdkTrapFocusModule_CdkTrapFocus, ClrCommonStringsService, uniqueIdFactory } from '@clr/angular/utils';
 import { Subscription } from 'rxjs';
 
 import { ClrDatagridFilterInterface } from './interfaces/filter.interface';
@@ -80,8 +89,15 @@ import { KeyNavigationGridController } from './utils/key-navigation-grid.control
       <ng-content></ng-content>
     </div>
   `,
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    ClrPopoverOrigin,
+    ClrPopoverOpenCloseButton,
+    ClrIcon,
+    ClrPopoverContent,
+    CdkTrapFocusModule_CdkTrapFocus,
+    ClrPopoverCloseButton,
+  ],
 })
 export class ClrDatagridFilter<T = any>
   extends DatagridFilterRegistrar<T, ClrDatagridFilterInterface<T>>
@@ -108,6 +124,7 @@ export class ClrDatagridFilter<T = any>
     @Optional() protected columnActions: ColumnActionsService
   ) {
     super(_filters);
+    ClarityIcons.addIcons(filterGridCircleIcon, filterGridIcon, windowCloseIcon);
     this.subs.push(
       popoverService.openChange.subscribe(change => {
         this.ariaExpanded = change;

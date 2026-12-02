@@ -89,7 +89,7 @@ const placeholderRegex = /{{\s*?([^{}\s]*?)\s*?}}/g;
  * })
  * export class TranslateDemoComponent {}
  */
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class AppfxTranslateService {
   private static readonly localeSubject = new BehaviorSubject<AppfxLocale>(AppfxLocale.En);
 

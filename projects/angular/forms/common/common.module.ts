@@ -5,9 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ClarityIcons, ClrIcon, errorStandardIcon, successStandardIcon } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 
 import { ClrControl } from './control';
 import { ClrControlContainer } from './control-container';
@@ -21,8 +20,7 @@ import { ClrControlLabel } from './label';
 import { ClrLayout } from './layout';
 
 @NgModule({
-  imports: [CommonModule, ClrIcon],
-  declarations: [
+  imports: [
     ClrControlLabel,
     ClrControlError,
     ClrControlSuccess,
@@ -33,6 +31,7 @@ import { ClrLayout } from './layout';
     ClrLayout,
     ClrControlContainer,
     ClrControl,
+    ClrIcon,
   ],
   exports: [
     ClrControlLabel,
@@ -48,8 +47,4 @@ import { ClrLayout } from './layout';
     ClrIcon,
   ],
 })
-export class ClrCommonFormsModule {
-  constructor() {
-    ClarityIcons.addIcons(successStandardIcon, errorStandardIcon);
-  }
-}
+export class ClrCommonFormsModule {}

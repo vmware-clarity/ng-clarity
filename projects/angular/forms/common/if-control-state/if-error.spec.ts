@@ -105,7 +105,7 @@ describe('Forms common utilities', () => {
   describe('ClrIfError', () => {
     describe('invalid use', () => {
       it('throws error when used outside of a control container', () => {
-        TestBed.configureTestingModule({ declarations: [ClrIfError, InvalidUseTest] });
+        TestBed.configureTestingModule({ imports: [ClrIfError], declarations: [InvalidUseTest] });
         expect(() => {
           const fixture = TestBed.createComponent(InvalidUseTest);
           renderFixture(fixture);
@@ -119,8 +119,8 @@ describe('Forms common utilities', () => {
 
       beforeEach(() => {
         TestBed.configureTestingModule({
-          imports: [ClrIcon, FormsModule],
-          declarations: [ClrInput, ClrControlError, ClrInputContainer, ClrIfError, GeneralErrorTest],
+          imports: [ClrIcon, FormsModule, ClrInput, ClrControlError, ClrInputContainer, ClrIfError],
+          declarations: [GeneralErrorTest],
         });
         fixture = TestBed.createComponent(GeneralErrorTest);
         renderFixture(fixture);
@@ -149,8 +149,8 @@ describe('Forms common utilities', () => {
 
       beforeEach(() => {
         TestBed.configureTestingModule({
-          imports: [ClrIcon, FormsModule],
-          declarations: [ClrInput, ClrControlError, ClrInputContainer, ClrIfError, SpecificErrorTest],
+          imports: [ClrIcon, FormsModule, ClrInput, ClrControlError, ClrInputContainer, ClrIfError],
+          declarations: [SpecificErrorTest],
         });
         fixture = TestBed.createComponent(SpecificErrorTest);
         renderFixture(fixture);
@@ -254,8 +254,17 @@ describe('Forms common utilities', () => {
 
       beforeEach(() => {
         TestBed.configureTestingModule({
-          imports: [ClrIcon, FormsModule, ReactiveFormsModule],
-          declarations: [ClrForm, ClrInput, ClrControlError, ClrInputContainer, ClrIfError, DynamicErrorTypeTest],
+          imports: [
+            ClrIcon,
+            FormsModule,
+            ReactiveFormsModule,
+            ClrForm,
+            ClrInput,
+            ClrControlError,
+            ClrInputContainer,
+            ClrIfError,
+          ],
+          declarations: [DynamicErrorTypeTest],
         });
         fixture = TestBed.createComponent(DynamicErrorTypeTest);
         component = fixture.componentInstance;

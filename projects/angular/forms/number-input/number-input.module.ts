@@ -5,22 +5,14 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
-import { ClarityIcons, ClrIcon, errorStandardIcon, minusIcon, plusIcon, successStandardIcon } from '@clr/angular/icon';
 
 import { ClrNumberInput } from './number-input';
 import { ClrNumberInputContainer } from './number-input-container';
 
 @NgModule({
-  imports: [CommonModule, FormsModule, ClrIcon, ClrCommonFormsModule],
-  declarations: [ClrNumberInput, ClrNumberInputContainer],
+  imports: [ClrNumberInput, ClrNumberInputContainer],
   exports: [ClrCommonFormsModule, ClrNumberInput, ClrNumberInputContainer],
 })
-export class ClrNumberInputModule {
-  constructor() {
-    ClarityIcons.addIcons(successStandardIcon, errorStandardIcon, minusIcon, plusIcon);
-  }
-}
+export class ClrNumberInputModule {}

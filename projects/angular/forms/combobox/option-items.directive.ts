@@ -20,10 +20,7 @@ import {
 import { Subscription } from 'rxjs';
 
 import { OptionSelectionService } from './providers/option-selection.service';
-@Directive({
-  selector: '[clrOptionItems][clrOptionItemsOf]',
-  standalone: false,
-})
+@Directive({ selector: '[clrOptionItems][clrOptionItemsOf]' })
 export class ClrOptionItems<T> implements DoCheck, OnDestroy {
   private iterableProxy: NgForOf<T>;
   private _rawItems?: T[];

@@ -5,14 +5,20 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ClrVerticalNav, ClrVerticalNavLink } from '@clr/angular/layout/vertical-nav';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
+import { ClrDatepickerActions } from './datepicker-action-buttons';
+import { ClrDaypicker } from './daypicker';
 import { DateRangeOption } from './interfaces/date-range.interface';
+import { ClrMonthpicker } from './monthpicker';
 import { DateIOService } from './providers/date-io.service';
 import { DateNavigationService } from './providers/date-navigation.service';
 import { DatepickerFocusService } from './providers/datepicker-focus.service';
 import { ViewManagerService } from './providers/view-manager.service';
+import { ClrYearpicker } from './yearpicker';
 
 @Component({
   selector: 'clr-datepicker-view-manager',
@@ -26,8 +32,16 @@ import { ViewManagerService } from './providers/view-manager.service';
     '[attr.aria-label]': 'commonStrings.keys.datepickerDialogLabel',
     role: 'dialog',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    ClrVerticalNav,
+    ClrVerticalNavLink,
+    NgTemplateOutlet,
+    ClrMonthpicker,
+    ClrYearpicker,
+    ClrDaypicker,
+    ClrDatepickerActions,
+  ],
 })
 export class ClrDatepickerViewManager {
   constructor(

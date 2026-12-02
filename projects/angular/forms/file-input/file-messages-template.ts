@@ -21,10 +21,7 @@ export interface ClrFileMessagesTemplateContext {
   errors: ClrSingleFileValidationErrors;
 }
 
-@Directive({
-  selector: 'ng-template[clr-file-messages]',
-  standalone: false,
-})
+@Directive({ selector: 'ng-template[clr-file-messages]' })
 export class ClrFileMessagesTemplate {
   readonly templateRef: TemplateRef<ClrFileMessagesTemplateContext> = inject(TemplateRef);
 

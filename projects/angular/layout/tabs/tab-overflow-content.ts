@@ -13,7 +13,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   host: {
     '[class.dropdown-menu]': 'true',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [],
 })
 export class ClrTabOverflowContent {}

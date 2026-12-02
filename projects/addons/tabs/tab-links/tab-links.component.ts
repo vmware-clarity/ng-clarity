@@ -16,13 +16,14 @@ import {
 } from '@angular/core';
 import { ZoomLevel } from '@clr/addons/a11y';
 import { WorkflowStrings } from '@clr/addons/workflow/strings';
+import { angleIcon, barsIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'appfx-tab-links',
-  standalone: false,
   templateUrl: 'tab-links.component.html',
   styleUrls: ['tab-links.component.scss'],
+  imports: [ClrIcon],
 })
 export class TabLinksComponent {
   @Input()
@@ -38,7 +39,9 @@ export class TabLinksComponent {
   constructor(
     public workflowStrings: WorkflowStrings,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) {
+    ClarityIcons.addIcons(angleIcon, barsIcon);
+  }
 
   changeOpened(opened: boolean) {
     this.opened = opened;

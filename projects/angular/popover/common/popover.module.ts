@@ -14,8 +14,7 @@ import { ClrPopoverOpenCloseButton } from './popover-open-close-button';
 import { ClrPopoverOrigin } from './popover-origin';
 
 @NgModule({
-  imports: [ClrPopoverContent, ClrIfOpen],
-  declarations: [ClrPopoverOrigin, ClrPopoverCloseButton, ClrPopoverOpenCloseButton],
+  imports: [ClrPopoverOrigin, ClrPopoverCloseButton, ClrPopoverOpenCloseButton, ClrPopoverContent, ClrIfOpen],
   exports: [ClrPopoverOrigin, ClrPopoverCloseButton, ClrPopoverOpenCloseButton, ClrPopoverContent, ClrIfOpen],
 })
 export class ClrPopoverModuleNext {}

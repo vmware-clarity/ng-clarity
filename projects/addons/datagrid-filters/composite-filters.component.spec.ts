@@ -160,17 +160,14 @@ describe('CompositeFiltersComponent', () => {
         ReactiveFormsModule,
         CdkA11yModule,
         ClrIcon,
-      ],
-      declarations: [
         CompositeFiltersComponent,
-        CompositeFiltersHostComponent,
-        TwoWayHostComponent,
         EnumFilterComponent,
         FilterEditorComponent,
         FilterFormComponent,
         ManageFilterComponent,
         GeneralFilterComponent,
       ],
+      declarations: [CompositeFiltersHostComponent, TwoWayHostComponent],
       providers: [DatagridFiltersStrings],
     });
     testContext.fixture = TestBed.createComponent(CompositeFiltersComponent);

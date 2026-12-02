@@ -16,7 +16,7 @@ describe('MenuHeaderComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [MenuHeaderComponent],
+      imports: [MenuHeaderComponent],
     });
 
     fixture = TestBed.createComponent(MenuHeaderComponent);

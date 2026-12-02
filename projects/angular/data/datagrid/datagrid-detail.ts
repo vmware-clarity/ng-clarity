@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, ContentChild, Input } from '@angular/core';
-import { ClrCommonStringsService } from '@clr/angular/utils';
+import { CdkTrapFocusModule_CdkTrapFocus, ClrCommonStringsService } from '@clr/angular/utils';
 
 import { ClrDatagridDetailHeader } from './datagrid-detail-header';
 import { DEFAULT_DETAIL_WIDTH, DetailService, MAX_DETAIL_WIDTH, MIN_DETAIL_WIDTH } from './providers/detail.service';
@@ -38,8 +38,8 @@ import { DEFAULT_DETAIL_WIDTH, DetailService, MAX_DETAIL_WIDTH, MIN_DETAIL_WIDTH
       </div>
     }
   `,
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [CdkTrapFocusModule_CdkTrapFocus],
 })
 export class ClrDatagridDetail {
   @Input('clrDetailAriaLabelledBy') ariaLabelledBy?: string;

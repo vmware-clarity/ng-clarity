@@ -43,9 +43,9 @@ const defaultSize = 'sm';
     '[attr.role]': '"tooltip"',
     '[id]': 'id',
   },
-  standalone: false,
   hostDirectives: [ClrPopoverContent],
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [],
 })
 export class ClrTooltipContent implements OnInit {
   private _id!: string;

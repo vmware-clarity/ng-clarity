@@ -8,10 +8,7 @@
 import { Directive, Input } from '@angular/core';
 import { HeadingLevel } from '@clr/angular/utils';
 
-@Directive({
-  selector: 'clr-wizard-title',
-  standalone: false,
-})
+@Directive({ selector: 'clr-wizard-title' })
 export class ClrWizardTitle {
   @Input('clrHeadingLevel') headingLevel?: HeadingLevel;
 }

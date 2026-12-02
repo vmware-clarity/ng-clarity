@@ -16,7 +16,7 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, Input } from '@an
     '[class.wrap]': 'clrCardMediaWrap',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false,
+  imports: [],
 })
 export class ClrCardMediaBlock {
   @Input({ alias: 'clrCardMediaWrap', transform: booleanAttribute }) clrCardMediaWrap = false;

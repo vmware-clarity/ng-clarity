@@ -6,6 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnDestroy, Output } from '@angular/core';
+import { angleDoubleIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
 import { ClrCommonStringsService, uniqueIdFactory } from '@clr/angular/utils';
 import { Subscription } from 'rxjs';
 
@@ -23,8 +24,8 @@ import { VerticalNavService } from './providers/vertical-nav.service';
     '[class.has-nav-groups]': 'hasNavGroups',
     '[class.has-icons]': 'hasIcons',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrIcon],
 })
 export class ClrVerticalNav implements OnDestroy {
   @Input('clrVerticalNavToggleLabel') toggleLabel?: string;
@@ -40,6 +41,7 @@ export class ClrVerticalNav implements OnDestroy {
     private _navGroupRegistrationService: VerticalNavGroupRegistrationService,
     public commonStrings: ClrCommonStringsService
   ) {
+    ClarityIcons.addIcons(angleDoubleIcon);
     this._sub = _navService.collapsedChanged.subscribe(value => {
       this._collapsedChanged.emit(value);
     });

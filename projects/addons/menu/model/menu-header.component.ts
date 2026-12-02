@@ -11,7 +11,6 @@ import { MenuItem, MenuItemType } from './menu-item.token';
 
 @Component({
   selector: 'appfx-menu-header',
-  standalone: false,
   template: '',
   providers: [
     {

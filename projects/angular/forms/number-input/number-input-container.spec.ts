@@ -106,8 +106,8 @@ describe('Number Input component', () => {
 
       beforeEach(() => {
         TestBed.configureTestingModule({
-          imports: [ClrIcon, ClrCommonFormsModule, FormsModule, ClrPopoverContent],
-          declarations: [ClrNumberInputContainer, NoInputTest],
+          imports: [ClrIcon, ClrCommonFormsModule, FormsModule, ClrPopoverContent, ClrNumberInputContainer],
+          declarations: [NoInputTest],
           providers: [NgControlService, LayoutService, MarkControlService, ControlIdService],
         });
         fixture = TestBed.createComponent(NoInputTest);

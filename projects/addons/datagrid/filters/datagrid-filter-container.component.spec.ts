@@ -31,7 +31,8 @@ describe('DatagridFilterContainer', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      declarations: [DatagridFilterContainerComponent, MockFilterComponent],
+      imports: [DatagridFilterContainerComponent],
+      declarations: [MockFilterComponent],
       providers: [
         {
           provide: ClrDatagridFilter,

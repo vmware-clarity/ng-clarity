@@ -18,8 +18,8 @@ describe('CertificateViewerGeneralComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [AppfxTranslateModule],
-      declarations: [CertificateViewerGeneralComponent, CertificateViewerTranslateFieldPipeMock],
+      imports: [AppfxTranslateModule, CertificateViewerGeneralComponent],
+      declarations: [CertificateViewerTranslateFieldPipeMock],
     }).compileComponents();
   });
 

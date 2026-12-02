@@ -45,8 +45,9 @@ describe('AriaCurrentLink Directive', () => {
           { path: 'home', component: TestComponent },
           { path: 'patterns', component: TestComponent },
         ]),
+        ClrAriaCurrentLink,
       ],
-      declarations: [TestComponent, ClrAriaCurrentLink],
+      declarations: [TestComponent],
     });
 
     fixture = TestBed.createComponent(TestComponent);

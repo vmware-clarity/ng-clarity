@@ -7,10 +7,7 @@
 
 import { Directive, Input, TemplateRef } from '@angular/core';
 
-@Directive({
-  selector: '[clrOptionSelected]',
-  standalone: false,
-})
+@Directive({ selector: '[clrOptionSelected]' })
 export class ClrOptionSelected<T> {
   @Input('clrOptionSelected') selected?: T;
 

@@ -22,7 +22,6 @@ import { DomAdapter } from '../../dom-adapter/dom-adapter';
   ],
   providers: [DomAdapter],
   host: { '(animate.enter)': 'animates = !noopAnimations' },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrExpandableAnimation extends BaseExpandableAnimation implements OnChanges {

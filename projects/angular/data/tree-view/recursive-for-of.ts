@@ -19,10 +19,7 @@ export interface ClrRecursiveForOfContext<T> {
   clrModel: TreeNodeModel<T>;
 }
 
-@Directive({
-  selector: '[clrRecursiveFor][clrRecursiveForOf]',
-  standalone: false,
-})
+@Directive({ selector: '[clrRecursiveFor][clrRecursiveForOf]' })
 export class ClrRecursiveForOf<T> implements OnChanges, OnDestroy {
   // TODO: accept NgIterable<T>
   @Input('clrRecursiveForOf') nodes!: T | T[];

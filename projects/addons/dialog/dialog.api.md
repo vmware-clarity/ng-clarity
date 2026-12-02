@@ -6,47 +6,17 @@
 
 import { AfterContentInit } from '@angular/core';
 import { AfterViewInit } from '@angular/core';
-import { AnimationCallbackEvent } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-import { CdkDrag } from '@angular/cdk/drag-drop';
-import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { ChangeDetectorRef } from '@angular/core';
-import { ConnectedPosition } from '@angular/cdk/overlay';
-import { DoCheck } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
-import { ElementRef } from '@angular/core';
 import { EventEmitter } from '@angular/core';
-import { FactoryProvider } from '@angular/core';
-import { FlexibleConnectedPositionStrategyOrigin } from '@angular/cdk/overlay';
-import { FormGroup } from '@angular/forms';
-import { FormGroupName } from '@angular/forms';
 import * as i0 from '@angular/core';
-import * as i8 from '@angular/common';
-import * as i9 from '@angular/forms';
-import { InjectionToken } from '@angular/core';
-import { Injector } from '@angular/core';
-import { NgControl } from '@angular/forms';
-import { NgModelGroup } from '@angular/forms';
-import { NgZone } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Observer } from 'rxjs';
 import { OnChanges } from '@angular/core';
 import { OnDestroy } from '@angular/core';
 import { OnInit } from '@angular/core';
-import { Optional } from '@angular/core';
-import { Overlay } from '@angular/cdk/overlay';
-import { OverlayContainer } from '@angular/cdk/overlay';
-import { PipeTransform } from '@angular/core';
-import { QueryList } from '@angular/core';
-import { Renderer2 } from '@angular/core';
-import { SafeHtml } from '@angular/platform-browser';
-import { SimpleChange } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
-import { Subscription } from 'rxjs';
-import { TemplateRef } from '@angular/core';
 import { Type } from '@angular/core';
-import { ViewContainerRef } from '@angular/core';
 
 // @public (undocumented)
 export class AppfxMultiPageDialogModule {
@@ -54,13 +24,8 @@ export class AppfxMultiPageDialogModule {
     static ɵfac: i0.ɵɵFactoryDeclaration<AppfxMultiPageDialogModule, never>;
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<AppfxMultiPageDialogModule>;
-    // Warning: (ae-forgotten-export) The symbol "i4" needs to be exported by the entry point clr-addons-dialog.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i5" needs to be exported by the entry point clr-addons-dialog.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i6_3" needs to be exported by the entry point clr-addons-dialog.d.ts
-    // Warning: (ae-forgotten-export) The symbol "i7_3" needs to be exported by the entry point clr-addons-dialog.d.ts
-    //
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxMultiPageDialogModule, [typeof DialogComponent, typeof DialogHeaderComponent, typeof ToggleComponent], [typeof i4.AppfxTabsModule, typeof i5.AppfxWorkflowCoreModule, typeof i6_3.ClrCheckboxModule, typeof i7_3.ClrModalModule, typeof i8.CommonModule, typeof i9.FormsModule, typeof i9.ReactiveFormsModule], [typeof DialogComponent, typeof DialogHeaderComponent, typeof ToggleComponent]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxMultiPageDialogModule, never, [typeof DialogComponent, typeof DialogHeaderComponent, typeof ToggleComponent], [typeof DialogComponent, typeof DialogHeaderComponent, typeof ToggleComponent]>;
 }
 
 // @public
@@ -215,7 +180,7 @@ class DialogComponent implements OnInit, OnDestroy {
         "onModelChange": "onModelChange";
         "onClose": "onClose";
         "openedChange": "openedChange";
-    }, never, ["appfx-dialog-header"], false, never>;
+    }, never, ["appfx-dialog-header"], true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<DialogComponent, [null, null, null, {
         optional: true;
@@ -229,7 +194,7 @@ export { DialogComponent }
 // @public (undocumented)
 class DialogHeaderComponent {
     // (undocumented)
-    static ɵcmp: i0.ɵɵComponentDeclaration<DialogHeaderComponent, "appfx-dialog-header", never, {}, {}, never, ["*"], false, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<DialogHeaderComponent, "appfx-dialog-header", never, {}, {}, never, ["*"], true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<DialogHeaderComponent, never>;
 }
@@ -283,7 +248,7 @@ class ToggleComponent {
         };
     }, {
         "toggleStateChange": "toggleStateChange";
-    }, never, never, false, never>;
+    }, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ToggleComponent, never>;
 }

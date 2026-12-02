@@ -5,23 +5,15 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
-import { ClarityIcons, ClrIcon, errorStandardIcon, successStandardIcon } from '@clr/angular/icon';
-import { ClrHostWrappingModule } from '@clr/angular/utils';
 
 import { ClrRadio } from './radio';
 import { ClrRadioContainer } from './radio-container';
 import { ClrRadioWrapper } from './radio-wrapper';
 
 @NgModule({
-  imports: [CommonModule, ClrCommonFormsModule, ClrHostWrappingModule, ClrIcon],
-  declarations: [ClrRadio, ClrRadioContainer, ClrRadioWrapper],
+  imports: [ClrRadio, ClrRadioContainer, ClrRadioWrapper],
   exports: [ClrCommonFormsModule, ClrRadio, ClrRadioContainer, ClrRadioWrapper],
 })
-export class ClrRadioModule {
-  constructor() {
-    ClarityIcons.addIcons(successStandardIcon, errorStandardIcon);
-  }
-}
+export class ClrRadioModule {}

@@ -52,6 +52,25 @@ its configuration argument. `ConfigurableFocusTrapFactory` has a zero-argument c
 through Angular dependency injection and call `create(element, config)` instead of passing dependencies
 to the factory constructor. Clarity's website focus-trap override has been adapted to the new signature.
 
+## Standalone components
+
+All components, directives and pipes in `@clr/angular` and `@clr/addons` are standalone. Standalone components can
+import them directly, for example `imports: [ClrAlert]`. The NgModules (`ClarityModule`, `ClrDatagridModule`,
+`AppfxDatagridModule`, ...) still exist and export the same components, so applications that import them do not need
+to change.
+
+- **Icons.** Each component registers the icons it renders. NgModules no longer register icons in their constructors.
+  If your own templates show a shape that a Clarity module used to register for you, such as `angle`,
+  `ellipsis-horizontal` or `success-standard`, register it with `ClarityIcons.addIcons()` or load an icon collection.
+- **Declarations.** Clarity components can no longer be listed in an NgModule's or `TestBed`'s `declarations`. Move
+  them to `imports`.
+- **Test mocks.** Tests that replaced a Clarity child component by declaring a mock with the same selector must now
+  swap it with `TestBed.overrideComponent(Parent, { remove: { imports: [Child] }, add: { imports: [MockChild] } })`.
+- **Services.** `AppfxTranslateService`, `DateTimeService`, `DatagridStrings`, `DatagridFiltersStrings`,
+  `DatagridFiltersUserService`, `PropertyViewStrings`, `PropertyViewService`, `WorkflowStrings` and
+  `WorkflowConfigurationService` are provided in the root injector instead of by their NgModules. Providing your own
+  implementation still overrides them. `FOCUS_ON_VIEW_INIT` defaults to `true` without `ClrFocusOnViewInitModule`.
+
 ## Enum declarations
 
 The exported `Reason` enum in `@clr/addons/wizard` is now a regular enum rather than a const enum, so
@@ -135,9 +154,9 @@ the two conditions to **And** / **Or** buttons next to the field, and applies to
 `[data-test-id="logical-operator"]` is now a `div` with the operator in uppercase text followed by a line, instead of
 the radio buttons (or, when the field fixes the operator, a `span`).
 
-`AppfxDatagridFiltersModule` no longer registers the `filter-grid` icon (`filterGridIcon`), because the filter bar no
-longer uses it. Apps that show it with `<clr-icon shape="filter-grid">` need to register it themselves, unless they also
-import `ClrDatagridModule`, which registers it.
+The filter bar no longer registers the `filter-grid` icon (`filterGridIcon`), because it no longer uses it. Apps that
+show it with `<clr-icon shape="filter-grid">` need to register it themselves, unless a datagrid filter (`clr-dg-filter`)
+on the page registers it.
 
 ## Removed animation helpers
 

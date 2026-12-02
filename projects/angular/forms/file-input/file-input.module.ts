@@ -5,10 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
-import { ClarityIcons, ClrIcon, errorStandardIcon, folderOpenIcon, successStandardIcon } from '@clr/angular/icon';
 
 import { ClrFileInput } from './file-input';
 import { ClrFileInputContainer } from './file-input-container';
@@ -19,8 +17,7 @@ import { ClrFileError, ClrFileInfo, ClrFileSuccess } from './file-messages';
 import { ClrFileMessagesTemplate } from './file-messages-template';
 
 @NgModule({
-  imports: [CommonModule, ClrIcon, ClrCommonFormsModule],
-  declarations: [
+  imports: [
     ClrFileInput,
     ClrFileInputContainer,
     ClrFileInputValidator,
@@ -44,8 +41,4 @@ import { ClrFileMessagesTemplate } from './file-messages-template';
     ClrFileError,
   ],
 })
-export class ClrFileInputModule {
-  constructor() {
-    ClarityIcons.addIcons(folderOpenIcon, successStandardIcon, errorStandardIcon);
-  }
-}
+export class ClrFileInputModule {}

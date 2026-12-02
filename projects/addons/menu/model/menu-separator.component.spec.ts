@@ -16,7 +16,7 @@ describe('MenuSeparatorComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [MenuSeparatorComponent],
+      imports: [MenuSeparatorComponent],
     });
 
     fixture = TestBed.createComponent(MenuSeparatorComponent);

@@ -17,6 +17,7 @@ import {
   Output,
   ViewChild,
 } from '@angular/core';
+import { angleIcon, ClarityIcons, ClrIcon, stepForward2Icon } from '@clr/angular/icon';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 import { Subscription } from 'rxjs';
 
@@ -128,8 +129,8 @@ import { Page } from './providers/page';
     }
   `,
   host: { '[class.pagination]': 'true' },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrIcon],
 })
 export class ClrDatagridPagination implements OnDestroy, OnInit {
   @Input('clrDgPageInputDisabled') disableCurrentPageInput = false;
@@ -150,6 +151,7 @@ export class ClrDatagridPagination implements OnDestroy, OnInit {
     public commonStrings: ClrCommonStringsService,
     public detailService: DetailService
   ) {
+    ClarityIcons.addIcons(angleIcon, stepForward2Icon);
     page.activated = true;
   }
 

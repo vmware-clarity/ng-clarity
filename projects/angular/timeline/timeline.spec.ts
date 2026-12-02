@@ -26,7 +26,8 @@ describe('Timeline', () => {
 
       beforeEach(() => {
         TestBed.configureTestingModule({
-          declarations: [ClrTimeline, TestTimeline],
+          imports: [ClrTimeline],
+          declarations: [TestTimeline],
         });
 
         fixture = TestBed.createComponent(TestTimeline);

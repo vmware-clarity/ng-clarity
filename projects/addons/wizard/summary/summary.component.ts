@@ -5,7 +5,9 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { PropertyViewComponent } from '@clr/addons/property-view';
 import { StepModelHolder } from '@clr/addons/var';
 
 import { SummaryModel } from './summary.model';
@@ -17,9 +19,9 @@ import { SummaryModel } from './summary.model';
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'appfx-summary',
-  standalone: false,
   templateUrl: 'summary.component.html',
   styleUrls: ['summary.component.scss'],
+  imports: [NgIf, PropertyViewComponent],
 })
 export class SummaryComponent implements StepModelHolder {
   model!: SummaryModel;

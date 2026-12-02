@@ -19,6 +19,9 @@ import {
   Output,
   ViewChild,
 } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ClrControlLabel } from '@clr/angular/forms/common';
+import { ClrInput, ClrInputContainer } from '@clr/angular/forms/input';
 import { ClrPopoverService } from '@clr/angular/popover/common';
 import { ClrCommonStringsService, DomAdapter } from '@clr/angular/utils';
 import { Subscription } from 'rxjs';
@@ -50,8 +53,8 @@ import { DatagridFilterRegistrar } from '../../utils/datagrid-filter-registrar';
       </clr-input-container>
     </clr-dg-filter>
   `,
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrDatagridFilter, ClrInputContainer, ClrControlLabel, FormsModule, ClrInput],
 })
 export class DatagridStringFilter<T = any>
   extends DatagridFilterRegistrar<T, DatagridStringFilterImpl<T>>

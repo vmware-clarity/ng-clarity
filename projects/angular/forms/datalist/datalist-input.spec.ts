@@ -85,8 +85,8 @@ describe('ClrDatalist', () => {
 
       beforeEach(() => {
         TestBed.configureTestingModule({
-          imports: [ClrIcon, ClrCommonFormsModule, FormsModule],
-          declarations: [ClrDatalistContainer, ClrDatalistInput, TemplateDrivenTest],
+          imports: [ClrIcon, ClrCommonFormsModule, FormsModule, ClrDatalistContainer, ClrDatalistInput],
+          declarations: [TemplateDrivenTest],
           providers: [NgControlService, LayoutService],
         });
         fixture = TestBed.createComponent(TemplateDrivenTest);

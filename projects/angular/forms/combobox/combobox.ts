@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser, NgTemplateOutlet, SlicePipe } from '@angular/common';
 import {
   AfterContentInit,
   afterNextRender,
@@ -33,17 +33,22 @@ import {
   ViewChildren,
   ViewContainerRef,
 } from '@angular/core';
-import { ControlValueAccessor, NgControl } from '@angular/forms';
+import { ControlValueAccessor, FormsModule, NgControl } from '@angular/forms';
 import { WrappedFormControl } from '@clr/angular/forms/common';
+import { angleIcon, ClarityIcons, ClrIcon, windowCloseIcon } from '@clr/angular/icon';
 import {
+  ClrPopoverContent,
   ClrPopoverHostDirective,
+  ClrPopoverOrigin,
   ClrPopoverPosition,
   ClrPopoverService,
   ClrPopoverType,
 } from '@clr/angular/popover/common';
 import {
   ClrCommonStringsService,
+  ClrKeyFocusItem,
   ClrLoadingState,
+  ClrRovingTabindex,
   FOCUS_SERVICE_PROVIDER,
   IF_ACTIVE_ID_PROVIDER,
   Keys,
@@ -77,8 +82,17 @@ import { OptionSelectionService } from './providers/option-selection.service';
     '[class.clr-combobox]': 'true',
     '[class.clr-combobox-disabled]': 'control?.disabled',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    ClrPopoverOrigin,
+    ClrRovingTabindex,
+    ClrKeyFocusItem,
+    NgTemplateOutlet,
+    ClrIcon,
+    FormsModule,
+    ClrPopoverContent,
+    SlicePipe,
+  ],
 })
 export class ClrCombobox<T>
   extends WrappedFormControl<ClrComboboxContainer>
@@ -144,6 +158,7 @@ export class ClrCombobox<T>
     @Optional() @Host() private container: ClrComboboxContainer
   ) {
     super(vcr, ClrComboboxContainer, injector, control, renderer, el);
+    ClarityIcons.addIcons(angleIcon, windowCloseIcon);
     if (control) {
       control.valueAccessor = this;
     }

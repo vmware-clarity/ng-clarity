@@ -14,7 +14,6 @@ import { isBooleanAttributeSet } from '@clr/angular/utils';
   host: {
     '[attr.aria-busy]': 'true',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrSpinner {

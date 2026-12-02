@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { NgClass } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -18,6 +19,7 @@ import {
   Output,
   Renderer2,
 } from '@angular/core';
+import { ClarityIcons, ClrIcon, timesIcon } from '@clr/angular/icon';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 import { Subscription } from 'rxjs';
 
@@ -28,8 +30,8 @@ import { MultiAlertService } from './providers/multi-alert.service';
   selector: 'clr-alert',
   providers: [AlertIconAndTypesService],
   templateUrl: './alert.html',
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgClass, ClrIcon],
 })
 export class ClrAlert implements OnInit, OnDestroy {
   @Input('clrAlertSizeSmall') isSmall = false;
@@ -53,7 +55,9 @@ export class ClrAlert implements OnInit, OnDestroy {
     private commonStrings: ClrCommonStringsService,
     private renderer: Renderer2,
     private hostElement: ElementRef<HTMLElement>
-  ) {}
+  ) {
+    ClarityIcons.addIcons(timesIcon);
+  }
 
   @Input('clrAlertLightweight')
   get isLightweight(): boolean {

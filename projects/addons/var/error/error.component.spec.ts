@@ -39,8 +39,7 @@ describe('ErrorComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [ClrStackViewModule, ClrIcon, CommonModule],
-      declarations: [ErrorComponent],
+      imports: [ClrStackViewModule, ClrIcon, CommonModule, ErrorComponent],
       providers: [WorkflowStrings],
     });
     testContext.fixture = TestBed.createComponent(ErrorComponent);

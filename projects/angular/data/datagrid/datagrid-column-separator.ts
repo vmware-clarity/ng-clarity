@@ -17,7 +17,7 @@ import {
   Renderer2,
   ViewChild,
 } from '@angular/core';
-import { ClrCommonStringsService, Keys, uniqueIdFactory } from '@clr/angular/utils';
+import { CdkDragModule_CdkDrag, ClrCommonStringsService, Keys, uniqueIdFactory } from '@clr/angular/utils';
 
 import { ColumnResizerService } from './providers/column-resizer.service';
 import { TableSizeService } from './providers/table-size.service';
@@ -48,8 +48,8 @@ const KEYBOARD_RESIZE_LENGTH = 12;
   host: {
     '[class.datagrid-column-separator]': 'true',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [CdkDragModule_CdkDrag],
 })
 export class ClrDatagridColumnSeparator implements AfterViewInit, OnDestroy {
   columnSeparatorId = uniqueIdFactory();

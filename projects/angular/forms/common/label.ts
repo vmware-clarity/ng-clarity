@@ -24,10 +24,7 @@ import { ControlIdService } from './providers/control-id.service';
 import { LayoutService } from './providers/layout.service';
 import { NgControlService } from './providers/ng-control.service';
 
-@Directive({
-  selector: 'label',
-  standalone: false,
-})
+@Directive({ selector: 'label' })
 export class ClrControlLabel implements OnInit, OnDestroy {
   @Input('id') idInput?: string;
   @HostBinding('attr.id') idAttr?: string;

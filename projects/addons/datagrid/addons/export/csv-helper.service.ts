@@ -12,7 +12,7 @@ import { ExportColumnDefinition } from './export.interface';
 /**
  * Helper functions to convert data into CSV format
  */
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class CsvHelperService {
   getData(rows: any[], columns: ExportColumnDefinition[]): string {
     let columnCsvData = '',

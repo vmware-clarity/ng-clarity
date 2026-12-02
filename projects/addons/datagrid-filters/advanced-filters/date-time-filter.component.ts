@@ -26,13 +26,30 @@ import {
   FormBuilder,
   FormControl,
   FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
   ValidationErrors,
   ValidatorFn,
   Validators,
 } from '@angular/forms';
 import { ClrLocaleDateFormat, DateRangeOption } from '@clr/angular/forms';
+import { ClrControlError, ClrControlLabel, ClrIfError } from '@clr/angular/forms/common';
+import {
+  ClrDateContainer,
+  ClrDateInput,
+  ClrDateInputValidator,
+  ClrEndDateInput,
+  ClrEndDateInputValidator,
+  ClrStartDateInput,
+  ClrStartDateInputValidator,
+} from '@clr/angular/forms/datepicker';
+import { ClrInput, ClrInputContainer } from '@clr/angular/forms/input';
+import { ClrSelect, ClrSelectContainer } from '@clr/angular/forms/select';
+import { ClarityIcons, ClrIcon, windowCloseIcon } from '@clr/angular/icon';
+import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
 
 import { DatagridFiltersStrings } from '../datagrid-filters-strings.service';
+import { FilterFormComponent } from './filter-form.component';
 import { ComparisonOperator, LogicalOperator, TimeSpan } from '../model/datagrid-filters.enums';
 import {
   DateTimePropertyDefinition,
@@ -66,10 +83,32 @@ const requiredValidators: ValidatorFn[] = [Validators.required];
 
 @Component({
   selector: 'appfx-datetime-filter',
-  standalone: false,
   templateUrl: 'date-time-filter.component.html',
   styleUrls: ['date-time-filter.component.scss', '../common-styles.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [DatePipe],
+  imports: [
+    FilterFormComponent,
+    FormsModule,
+    ReactiveFormsModule,
+    ClrSelectContainer,
+    ClrControlLabel,
+    ClrSelect,
+    ClrStopEscapePropagationDirective,
+    ClrPopoverHostDirective,
+    ClrDateContainer,
+    ClrDateInputValidator,
+    ClrStartDateInput,
+    ClrStartDateInputValidator,
+    ClrEndDateInput,
+    ClrEndDateInputValidator,
+    ClrIfError,
+    ClrControlError,
+    ClrDateInput,
+    ClrInputContainer,
+    ClrInput,
+    ClrIcon,
+  ],
 })
 export class DateTimeFilterComponent implements OnInit, OnChanges {
   readonly timeSpans: TimeSpan[];
@@ -136,6 +175,7 @@ export class DateTimeFilterComponent implements OnInit, OnChanges {
     private datePipe: DatePipe,
     public filterStrings: DatagridFiltersStrings
   ) {
+    ClarityIcons.addIcons(windowCloseIcon);
     this.timeSpans = [TimeSpan.Minutes, TimeSpan.Hours, TimeSpan.Days, TimeSpan.Weeks, TimeSpan.Months, TimeSpan.Years];
   }
 

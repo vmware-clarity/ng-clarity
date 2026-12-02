@@ -34,7 +34,7 @@ describe('Datagrid', () => {
       });
 
       beforeEach(() => {
-        TestBed.configureTestingModule({ declarations: [WrappedCell, WrappedCellTest] });
+        TestBed.configureTestingModule({ imports: [WrappedCell], declarations: [WrappedCellTest] });
         testContext.fixture = TestBed.createComponent(WrappedCellTest);
         testContext.wrapper = testContext.fixture.componentInstance.wrapper;
         renderFixture(testContext.fixture);

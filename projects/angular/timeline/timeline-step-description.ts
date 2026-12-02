@@ -11,7 +11,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   selector: 'clr-timeline-step-description',
   template: `<ng-content></ng-content>`,
   host: { '[class.clr-timeline-step-description]': 'true' },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [],
 })
 export class ClrTimelineStepDescription {}

@@ -27,8 +27,7 @@ describe('TabLinks', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [ClrIcon],
-      declarations: [TabLinksComponent],
+      imports: [ClrIcon, TabLinksComponent],
       providers: [WorkflowStrings],
     });
   });

@@ -19,8 +19,7 @@ describe('ToggleComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [FormsModule, ClrCheckboxModule],
-      declarations: [ToggleComponent],
+      imports: [FormsModule, ClrCheckboxModule, ToggleComponent],
     });
     fixture = TestBed.createComponent(ToggleComponent);
     component = fixture.componentInstance;

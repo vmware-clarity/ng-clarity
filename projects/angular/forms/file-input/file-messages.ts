@@ -6,6 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, inject, InjectionToken } from '@angular/core';
+import { ClarityIcons, ClrIcon, errorStandardIcon, successStandardIcon } from '@clr/angular/icon';
 
 import { ClrFileMessagesTemplateContext } from './file-messages-template';
 
@@ -23,8 +24,8 @@ export const CLR_FILE_MESSAGES_TEMPLATE_CONTEXT = new InjectionToken<ClrFileMess
   host: {
     '[class.clr-subtext-wrapper]': 'true',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [],
 })
 export class ClrFileInfo {}
 
@@ -44,11 +45,15 @@ export class ClrFileInfo {}
     '[class.clr-subtext-wrapper]': 'true',
     '[class.success]': 'true',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrIcon],
 })
 export class ClrFileSuccess {
   protected readonly context: ClrFileMessagesTemplateContext = inject(CLR_FILE_MESSAGES_TEMPLATE_CONTEXT);
+
+  constructor() {
+    ClarityIcons.addIcons(successStandardIcon);
+  }
 }
 
 @Component({
@@ -64,7 +69,11 @@ export class ClrFileSuccess {
     '[class.clr-subtext-wrapper]': 'true',
     '[class.error]': 'true',
   },
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrIcon],
 })
-export class ClrFileError {}
+export class ClrFileError {
+  constructor() {
+    ClarityIcons.addIcons(errorStandardIcon);
+  }
+}

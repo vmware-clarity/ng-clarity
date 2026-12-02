@@ -5,9 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { angleIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
 
 import { ClrCard } from './card';
 import { ClrCardBody } from './card-body';
@@ -40,12 +38,7 @@ const declarations = [
 ];
 
 @NgModule({
-  imports: [CommonModule, ClrIcon],
-  declarations: [...declarations],
+  imports: [...declarations],
   exports: [...declarations],
 })
-export class ClrCardModule {
-  constructor() {
-    ClarityIcons.addIcons(angleIcon);
-  }
-}
+export class ClrCardModule {}

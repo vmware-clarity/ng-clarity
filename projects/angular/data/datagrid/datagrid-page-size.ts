@@ -6,6 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, Input, ViewChild } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { ClrControlLabel } from '@clr/angular/forms/common';
 import { uniqueIdFactory } from '@clr/angular/utils';
 
@@ -23,8 +24,8 @@ import { Page } from './providers/page';
       </select>
     </div>
   `,
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClrControlLabel, FormsModule],
 })
 export class ClrDatagridPageSize {
   @Input('clrPageSizeOptions') pageSizeOptions: number[] = [];

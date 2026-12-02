@@ -120,9 +120,9 @@ describe('Timeline', () => {
 
       beforeEach(() => {
         TestBed.configureTestingModule({
-          declarations: [ClrTimelineStep, TestTimelineStep],
+          declarations: [TestTimelineStep],
           providers: [TimelineIconAttributeService, ClrCommonStringsService],
-          imports: [ClrIcon, ClrSpinnerModule],
+          imports: [ClrIcon, ClrSpinnerModule, ClrTimelineStep],
         });
 
         fixture = TestBed.createComponent(TestTimelineStep);

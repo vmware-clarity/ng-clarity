@@ -5,18 +5,13 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { RouterModule } from '@angular/router';
 import { ClrIcon } from '@clr/angular/icon';
-import { ClrHostWrappingModule } from '@clr/angular/utils';
 
-import { ClrBreadcrumbItem } from './breadcrumb-item';
 import { ClrBreadcrumbs } from './breadcrumbs';
 
 @NgModule({
-  declarations: [ClrBreadcrumbs, ClrBreadcrumbItem],
   exports: [ClrBreadcrumbs, ClrIcon],
-  imports: [CommonModule, ClrIcon, ClrHostWrappingModule, RouterModule],
+  imports: [ClrBreadcrumbs, ClrIcon],
 })
 export class ClrBreadcrumbsModule {}

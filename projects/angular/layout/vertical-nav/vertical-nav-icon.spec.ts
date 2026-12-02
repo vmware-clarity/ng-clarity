@@ -20,7 +20,8 @@ describe('Vertical Nav', () => {
 
       beforeEach(() => {
         TestBed.configureTestingModule({
-          declarations: [ClrVerticalNavIcon, TestComponent],
+          imports: [ClrVerticalNavIcon],
+          declarations: [TestComponent],
           providers: [VerticalNavIconService],
         });
         verticalNavIconService = TestBed.inject(VerticalNavIconService);

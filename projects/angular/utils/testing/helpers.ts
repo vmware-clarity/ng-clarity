@@ -5,11 +5,22 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CUSTOM_ELEMENTS_SCHEMA, DebugElement, InjectionToken, Type } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, DebugElement, InjectionToken, isStandalone, Type } from '@angular/core';
 import { ComponentFixture, TestBed, TestModuleMetadata } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ClarityModule } from '@clr/angular';
 
+/**
+ * Testing module metadata for the given types: standalone components, directives and pipes are imported,
+ * the others are declared.
+ */
+export function declareForTesting(types: (Type<unknown> | Type<unknown>[])[], imports: unknown[] = []) {
+  const all = types.flat();
+  return {
+    imports: [...imports, ...all.filter(type => isStandalone(type))],
+    declarations: all.filter(type => !isStandalone(type)),
+  };
+}
 /** Explicit legacy unit-test render; use fixture.whenStable() to test application notifications. */
 export function renderFixture(fixture: ComponentFixture<unknown>): void {
   fixture.changeDetectorRef.markForCheck();
@@ -102,7 +113,10 @@ export function spec<C, H>(
     if (moduleMetadata && moduleMetadata.declarations) {
       declarations.push(...moduleMetadata.declarations);
     }
-    const testingModule = TestBed.configureTestingModule({ ...moduleMetadata, imports, declarations });
+    const testingModule = TestBed.configureTestingModule({
+      ...moduleMetadata,
+      ...declareForTesting(declarations, imports),
+    });
     context = new TestContext(clarityDirectiveType, testComponentType, false);
     context.testingModule = testingModule;
     if (autoInit) {
@@ -130,8 +144,7 @@ export function createTestHelpers() {
     extraDirectives: Type<any>[] = []
   ) => {
     TestBed.configureTestingModule({
-      imports: [ClarityModule],
-      declarations: [testComponent, ...extraDirectives],
+      ...declareForTesting([testComponent, ...extraDirectives], [ClarityModule]),
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
       providers: providers,
     });
@@ -147,7 +160,7 @@ export function createTestHelpers() {
     extraDirectives: Type<any>[] = []
   ) => {
     TestBed.configureTestingModule({
-      declarations: [clarityDirective, testComponent, ...extraDirectives],
+      ...declareForTesting([clarityDirective, testComponent, ...extraDirectives]),
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
       providers: providers,
     });
@@ -164,8 +177,7 @@ export function createTestHelpers() {
     serviceOverrides: any[]
   ) => {
     TestBed.configureTestingModule({
-      imports: [ClarityModule],
-      declarations: [testComponent, ...extraDirectives],
+      ...declareForTesting([testComponent, ...extraDirectives], [ClarityModule]),
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
       providers: providers,
     }).overrideComponent(clarityDirective, {
@@ -186,8 +198,7 @@ export function createTestHelpers() {
     serviceOverrides: any[]
   ) => {
     TestBed.configureTestingModule({
-      imports: [ClarityModule],
-      declarations: [testComponent, ...extraDirectives],
+      ...declareForTesting([testComponent, ...extraDirectives], [ClarityModule]),
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
       providers: providers,
     }).overrideDirective(clarityDirective, {

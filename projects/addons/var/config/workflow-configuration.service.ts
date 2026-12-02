@@ -7,7 +7,7 @@
 
 import { Injectable } from '@angular/core';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class WorkflowConfigurationService {
   private readonly debugLocalStorageKey = 'clr-addons-var.debug';
   private readonly localStorage: LocalStorage | undefined;
