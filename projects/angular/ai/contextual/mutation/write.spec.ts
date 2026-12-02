@@ -14,7 +14,6 @@ import {
   FormGroup,
   FormsModule,
   NG_VALUE_ACCESSOR,
-  NgControl,
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
@@ -31,7 +30,6 @@ import { ClrMutationService } from './mutation-engine.service';
 import {
   ClrElementMutationResult,
   ClrMutationConsequence,
-  ClrMutationReport,
   ClrMutationTarget,
   provideClrMutationPolicy,
 } from './mutation.interface';
@@ -266,13 +264,6 @@ class AppSize extends KeptValue<unknown> {
           <label>Premium</label>
         </clr-radio-wrapper>
       </clr-radio-container>
-      <label for="due">Due</label>
-      <input id="due" type="date" formControlName="due" />
-      <label for="tint">Tint</label>
-      <!-- A colour input has no role of its own; one given a role is offered for writing. -->
-      <input id="tint" type="color" role="textbox" formControlName="tint" />
-      <label for="volume">Volume</label>
-      <input id="volume" type="range" min="0" max="10" step="2" formControlName="volume" />
       <label for="cpus">CPU count</label>
       <input id="cpus" type="number" min="1" max="64" formControlName="cpus" />
       <label for="locked">Locked</label>
@@ -342,9 +333,6 @@ class Host {
     region: new FormControl('eu', { updateOn: 'submit' }),
     office: new FormControl('ber'),
     tier: new FormControl('basic'),
-    due: new FormControl(''),
-    tint: new FormControl('#000000'),
-    volume: new FormControl(4),
     cpus: new FormControl(2),
     locked: new FormControl({ value: 'fixed', disabled: true }),
     code: new FormControl(''),
@@ -375,12 +363,10 @@ describe('ClrMutationService write path', () => {
   let engine: ClrMutationService;
   let classify: Mock<(target: ClrMutationTarget) => ClrMutationConsequence>;
   let confirm: Mock<(target: ClrMutationTarget) => boolean | Promise<boolean>>;
-  let announce: Mock<(report: ClrMutationReport) => void>;
 
   beforeEach(async () => {
     classify = vi.fn().mockReturnValue('reversible');
     confirm = vi.fn().mockReturnValue(true);
-    announce = vi.fn();
     TestBed.configureTestingModule({
       imports: [
         NoopAnimationsModule,
@@ -396,8 +382,6 @@ describe('ClrMutationService write path', () => {
         provideClrMutationPolicy({
           classify: target => classify(target),
           confirm: target => confirm(target),
-          announce: report => announce(report),
-          confirmTimeoutMs: 200,
         }),
       ],
     });
@@ -433,23 +417,6 @@ describe('ClrMutationService write path', () => {
       expect(result.refused).toBe('unsupported');
       expect(result.detail).toContain('renders no role the engine can write');
       expect(host.form.value.rating).toBe(3);
-    });
-
-    it('refuses a number outside the bounds a custom slider or spinbutton states through ARIA', async () => {
-      const page = contextEngine['read'](undefined);
-      expect(findNode(page.components, node => node.label === 'Stars')?.state).toEqual(
-        expect.objectContaining({ min: 1, max: 5 })
-      );
-
-      const high = await set('Stars', 9);
-      expect(high.refused).toBe('invalid');
-      expect(high.detail).toBe('The number must be at least 1 and at most 5.');
-      expect((await set('Count', -1)).detail).toBe('The number must be at least 0 and at most 10.');
-      expect(host.form.value.stars).toBe(3);
-      expect(host.form.value.count).toBe(2);
-
-      expect((await set('Stars', 5)).applied).toBe(true);
-      expect(host.form.value.stars).toBe(5);
     });
 
     it('refuses to write text over a custom control holding an object', async () => {
@@ -542,7 +509,7 @@ describe('ClrMutationService write path', () => {
       host.form.controls.tier.disable();
       await settle(fixture);
 
-      expect((await set('Tier', 'Basic')).refused).toBe('disabled');
+      expect((await set('Tier', 'Basic')).refused).toBe('unavailable');
     });
 
     it('takes a select value that updates on blur, and reads it back from the model', async () => {
@@ -560,18 +527,6 @@ describe('ClrMutationService write path', () => {
       expect(host.form.value.plan).toBe('team');
     });
 
-    it("relies on Angular's select accessors keeping onChange and onTouched", () => {
-      // Not documented API: should Angular rename them, every select write is refused as
-      // unsupported, and this says why.
-      const select = fixture.debugElement.query(
-        debug => debug.nativeElement.getAttribute?.('formControlName') === 'plan'
-      );
-      const accessor = select.injector.get(NgControl).valueAccessor as unknown as Record<string, unknown>;
-
-      expect(typeof accessor['onChange']).toBe('function');
-      expect(typeof accessor['onTouched']).toBe('function');
-    });
-
     it('clears a select with no empty option to nothing, never to its first option', async () => {
       const ref = refOf(contextEngine['read'](undefined), 'Office');
       const report = await engine.apply([{ operation: 'clear', ref }]);
@@ -584,35 +539,18 @@ describe('ClrMutationService write path', () => {
       expect(fixture.nativeElement.querySelector('select[formControlName="office"]').selectedIndex).toBe(-1);
     });
 
-    it('refuses a select that applies its value only on submit', async () => {
-      const result = await set('Region', 'Americas');
-
-      expect(result.refused).toBe('unsupported');
-      expect(host.form.getRawValue().region).toBe('eu');
+    it('sets a select that updates on submit through its form control', async () => {
+      expect((await set('Region', 'Americas')).applied).toBe(true);
+      expect(host.form.getRawValue().region).toBe('us');
     });
   });
 
-  describe('typed and bounded values', () => {
-    it('takes a date input only in the format the browser accepts', async () => {
-      expect((await set('Due', 'next Tuesday')).refused).toBe('invalid');
-      expect(host.form.value.due).toBe('');
-      expect((await set('Due', '2026-03-06')).applied).toBe(true);
-      expect(host.form.value.due).toBe('2026-03-06');
-    });
+  describe('validation', () => {
+    it('reports a number outside the input’s bounds through the form control’s own errors', async () => {
+      const result = await set('CPU count', 100);
 
-    it('takes a colour in either case, as the lower-case value the field shows', async () => {
-      const result = await set('Tint', '#AABBCC');
-
-      expect(result).toEqual(expect.objectContaining({ applied: true, value: '#aabbcc' }));
-      expect(host.form.value.tint).toBe('#aabbcc');
-      expect((await set('Tint', 'teal')).refused).toBe('invalid');
-    });
-
-    it('refuses a number outside the input’s bounds or off its step', async () => {
-      expect((await set('Volume', 20)).detail).toContain('at most 10');
-      expect((await set('Volume', 3)).detail).toContain('multiple of 2');
-      expect((await set('Volume', 8)).applied).toBe(true);
-      expect(host.form.value.volume).toBe(8);
+      expect(result).toEqual(expect.objectContaining({ applied: true, status: 'INVALID' }));
+      expect(result.errors).toEqual({ max: { max: 64, actual: 100 } });
     });
 
     it('reports a number field as a number in the snapshot, the result and the snapshot after', async () => {
@@ -620,23 +558,20 @@ describe('ClrMutationService write path', () => {
       expect(valueOf(contextEngine['read'](undefined))?.['value']).toBe(2);
 
       const ref = refOf(contextEngine['read'](undefined), 'CPU count');
-      const report = await engine.apply([{ operation: 'setValue', ref, value: '8' }]);
+      const report = await engine.apply([{ operation: 'setValue', ref, value: 8 }]);
       await settle(fixture);
 
       expect(report.results[0]).toEqual(expect.objectContaining({ applied: true, value: 8, previous: 2 }));
-      expect(valueOf(report.snapshot)?.['value']).toBe(8);
       expect(valueOf(contextEngine['read'](undefined))?.['value']).toBe(8);
       expect(host.form.value.cpus).toBe(8);
     });
 
-    it('refuses text longer than the field lets a person type', async () => {
+    it('reports text longer than the field’s maxlength through the form control’s own errors', async () => {
       const long = await set('Code', 'ABCDE');
-      expect(long.refused).toBe('invalid');
-      expect(long.detail).toContain('at most 4 characters');
-      expect(host.form.value.code).toBe('');
 
-      expect((await set('Code', 'ABCD')).applied).toBe(true);
-      expect(host.form.value.code).toBe('ABCD');
+      expect(long).toEqual(expect.objectContaining({ applied: true, status: 'INVALID' }));
+      expect(long.errors).toEqual({ maxlength: { requiredLength: 4, actualLength: 5 } });
+      expect((await set('Code', 'ABCD')).status).toBe('VALID');
     });
   });
 
@@ -649,13 +584,6 @@ describe('ClrMutationService write path', () => {
       subscription.unsubscribe();
 
       expect(emitted).toEqual(['Ada']);
-    });
-
-    it('tells the application what an apply did', async () => {
-      await set('Name', 'Ada');
-
-      expect(announce).toHaveBeenCalledTimes(1);
-      expect(announce.mock.lastCall[0].results[0].applied).toBe(true);
     });
   });
 
@@ -751,9 +679,9 @@ describe('ClrMutationService write path', () => {
       const write = async (snapshotOptions: ClrContextSnapshotOptions) =>
         (await engine.apply([{ operation: 'setValue', ref, value: 'Ada' }], snapshotOptions)).results[0];
 
-      expect((await write({ excludeSelectors: ['clr-input-container'] })).refused).toBe('hidden');
-      expect((await write({ excludeCategories: ['forms'] })).refused).toBe('hidden');
-      expect((await write({ root: 'clr-select-container' })).refused).toBe('hidden');
+      expect((await write({ excludeSelectors: ['clr-input-container'] })).refused).toBe('unavailable');
+      expect((await write({ excludeCategories: ['forms'] })).refused).toBe('unavailable');
+      expect((await write({ root: 'clr-select-container' })).refused).toBe('unavailable');
       expect(host.form.value.name).toBe('');
 
       expect((await write({})).applied).toBe(true);
@@ -767,7 +695,7 @@ describe('ClrMutationService write path', () => {
       expect(JSON.stringify(contextEngine['read'](options).components)).not.toContain('Enabled');
       const report = await engine.apply([{ operation: 'setValue', ref, value: false }], options);
 
-      expect(report.results[0].refused).toBe('hidden');
+      expect(report.results[0].refused).toBe('unavailable');
       expect(host.form.value.enabled).toBe(true);
     });
 
@@ -786,7 +714,7 @@ describe('ClrMutationService write path', () => {
         },
       ]);
 
-      expect(report.results[0].refused).toBe('hidden');
+      expect(report.results[0].refused).toBe('unavailable');
       expect(report.results[1].applied).toBe(true);
       expect(host.inside.value).toBe('y');
     });
@@ -842,40 +770,14 @@ describe('ClrMutationService write path', () => {
   });
 
   describe('policy', () => {
-    it('shows the policy the value in a person’s terms and the model value apart', async () => {
-      await set('Plan', 'Team');
+    it('shows the policy the value the agent gave', async () => {
+      await set('Plan', 'team');
 
-      expect(classify).toHaveBeenCalledWith(expect.objectContaining({ value: 'Team', label: 'Plan' }));
-      // A native select's model value is only known once Angular's accessor maps the option.
-      expect('modelValue' in classify.mock.lastCall[0]).toBe(false);
-
-      await set('Tier', 'Basic');
-      expect(classify.mock.lastCall[0]).toEqual(expect.objectContaining({ value: 'Basic', modelValue: 'basic' }));
+      expect(classify).toHaveBeenCalledWith(expect.objectContaining({ value: 'team', label: 'Plan' }));
+      expect(host.form.value.plan).toBe('team');
     });
 
-    it('refuses as stale a choice whose option was replaced by another with the same label while confirming', async () => {
-      classify.mockReturnValue('consequential');
-      let answer: (value: boolean) => void = () => undefined;
-      confirm.mockReturnValue(new Promise<boolean>(resolve => (answer = resolve)));
-      const ref = refOf(contextEngine['read'](undefined), 'Plan');
-
-      const pending = engine.apply([{ operation: 'setValue', ref, value: 'Team' }]);
-      await new Promise(resolve => setTimeout(resolve));
-      const select = fixture.nativeElement.querySelector('select[formControlName="plan"]') as HTMLSelectElement;
-      const impostor = document.createElement('option');
-      impostor.value = 'enterprise';
-      impostor.textContent = 'Team';
-      select.replaceChild(
-        impostor,
-        Array.from(select.options).find(option => option.value === 'team') as HTMLOptionElement
-      );
-      answer(true);
-
-      expect((await pending).results[0].refused).toBe('stale');
-      expect(host.form.value.plan).toBe('free');
-    });
-
-    it('refuses a consequential operation when the policy cannot confirm, in plan() and apply() alike', async () => {
+    it('refuses a consequential operation when the policy cannot confirm', async () => {
       fixture.destroy();
       TestBed.resetTestingModule();
       TestBed.configureTestingModule({
@@ -898,8 +800,7 @@ describe('ClrMutationService write path', () => {
       const mutation = TestBed.inject(ClrMutationService);
       const operation = { operation: 'setValue' as const, ref: refOf(page, 'Name'), value: 'x' };
 
-      expect(mutation.plan([operation])[0].refused).toBe('unconfirmed');
-      expect((await mutation.apply([operation])).results[0].refused).toBe('unconfirmed');
+      expect((await mutation.apply([operation])).results[0].refused).toBe('forbidden');
       expect(unconfirmed.componentInstance.form.value.name).toBe('');
       unconfirmed.destroy();
     });
@@ -911,21 +812,6 @@ describe('ClrMutationService write path', () => {
 
       classify.mockReturnValue('maybe' as never);
       expect((await set('Name', 'x')).refused).toBe('forbidden');
-      expect(host.form.value.name).toBe('');
-    });
-
-    it('declines an operation whose confirmation is not answered in time, and goes on with the next call', async () => {
-      classify.mockImplementation(target => (target.label === 'Name' ? 'consequential' : 'reversible'));
-      confirm.mockReturnValue(new Promise<boolean>(() => undefined));
-      const page = contextEngine['read'](undefined);
-
-      const stuck = engine.apply([{ operation: 'setValue', ref: refOf(page, 'Name'), value: 'x' }]);
-      const next = engine.apply([{ operation: 'setValue', ref: refOf(page, 'Enabled'), value: false }]);
-
-      const declined = (await stuck).results[0];
-      expect(declined.refused).toBe('declined');
-      expect(declined.detail).toContain('not answered in time');
-      expect((await next).results[0].applied).toBe(true);
       expect(host.form.value.name).toBe('');
     });
 
@@ -941,7 +827,7 @@ describe('ClrMutationService write path', () => {
       await settle(fixture);
       answer(true);
 
-      expect((await pending).results[0].refused).toBe('disabled');
+      expect((await pending).results[0].refused).toBe('unavailable');
       expect(host.form.getRawValue().name).toBe('');
     });
   });

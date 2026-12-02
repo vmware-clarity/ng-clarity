@@ -351,14 +351,17 @@ export abstract class ClrDateInputBase
     this.teardownElementMutator = publishElementMutator(this.el.nativeElement, {
       coerce: (proposed: unknown): ClrElementMutation => {
         if (proposed === null || proposed === '') {
-          return { value: '', display: '' };
+          return { value: '' };
         }
         const date = this.dateFromProposal(proposed);
         if (!date) {
           return { refused: `A date is expected: ${this.dateIOService.placeholderText}, or ISO YYYY-MM-DD.` };
         }
-        const display = this.dateIOService.toLocaleDisplayFormatString(date);
-        return { value: this.usingNativeDatepicker() ? isoDateString(date) : display, display };
+        return {
+          value: this.usingNativeDatepicker()
+            ? isoDateString(date)
+            : this.dateIOService.toLocaleDisplayFormatString(date),
+        };
       },
     });
   }

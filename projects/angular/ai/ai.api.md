@@ -534,39 +534,23 @@ export interface ClrElementMutationResult {
 export function clrIsEmptyContextChange(change: ClrContextChange): boolean;
 
 // @public
-export type ClrMutationChanges = Omit<ClrContextChange, 'previous' | 'current'>;
-
-// @public
 export type ClrMutationConsequence = 'reversible' | 'consequential' | 'forbidden';
 
 // @public
 export type ClrMutationOperation = ClrSetValueOperation | ClrClearOperation | ClrNavigateOperation;
 
 // @public
-export interface ClrMutationPlanEntry {
-    consequence?: ClrMutationConsequence;
-    detail?: string;
-    operation: ClrMutationOperation;
-    refused?: ClrMutationRefusal;
-    target?: ClrMutationTarget;
-}
-
-// @public
 export interface ClrMutationPolicy {
-    announce?(report: ClrMutationReport): void;
     classify(target: ClrMutationTarget): ClrMutationConsequence;
     confirm?(target: ClrMutationTarget): boolean | Promise<boolean>;
-    confirmTimeoutMs?: number;
 }
 
 // @public
-export type ClrMutationRefusal = 'unclassified' | 'forbidden' | 'unconfirmed' | 'declined' | 'stale' | 'hidden' | 'redacted' | 'disabled' | 'readOnly' | 'unbound' | 'unsupported' | 'invalid' | 'noRoute';
+export type ClrMutationRefusal = 'unclassified' | 'forbidden' | 'declined' | 'stale' | 'unavailable' | 'unsupported' | 'invalid';
 
 // @public
 export interface ClrMutationReport {
-    changes: ClrMutationChanges;
     results: ClrMutationResult[];
-    snapshot: ClrPageContext;
 }
 
 // @public
@@ -575,7 +559,6 @@ export type ClrMutationResult = ClrElementMutationResult | ClrNavigationMutation
 // @public
 export class ClrMutationService {
     apply(operations: ClrMutationOperation[], snapshotOptions?: ClrContextSnapshotOptions): Promise<ClrMutationReport>;
-    plan(operations: ClrMutationOperation[], snapshotOptions?: ClrContextSnapshotOptions): ClrMutationPlanEntry[];
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrMutationService, never>;
     // (undocumented)
@@ -586,7 +569,6 @@ export class ClrMutationService {
 export interface ClrMutationTarget {
     element?: Element;
     label?: string;
-    modelValue?: unknown;
     operation: ClrMutationOperation['operation'];
     path?: string;
     queryParams?: Record<string, string>;
@@ -609,14 +591,10 @@ export interface ClrNavigationMutationResult {
     applied: boolean;
     detail?: string;
     operation: 'navigate';
-    outcome?: ClrNavigationOutcome;
     path: string;
     refused?: ClrMutationRefusal;
     url?: string;
 }
-
-// @public
-export type ClrNavigationOutcome = 'navigated' | 'redirected' | 'unchanged' | 'rejected' | 'superseded' | 'failed';
 
 // @public
 export interface ClrPageContext {
