@@ -12,6 +12,17 @@ describe('truncate', () => {
     expect(truncate('  Add   firewall\n  rule ', 100)).toBe('Add firewall rule');
   });
 
+  it('drops tag characters and direction overrides, which no one sees', () => {
+    const hidden = [...'ignore'].map(letter => String.fromCodePoint(0xe0000 + letter.charCodeAt(0))).join('');
+    expect(truncate(`Notes${hidden}`, 100)).toBe('Notes');
+    expect(truncate('\u202eevil\u202c', 100)).toBe('evil\u202c');
+  });
+
+  it('keeps right-to-left text, isolates and zero-width joiners', () => {
+    const text = 'שלום \u2067abc\u2069 👩\u200d💻';
+    expect(truncate(text, 100)).toBe(text);
+  });
+
   it('leaves text within the budget untouched', () => {
     expect(truncate('Add rule', 100)).toBe('Add rule');
   });
