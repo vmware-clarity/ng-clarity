@@ -8,12 +8,7 @@
 import { ClrComponentContext, ClrPublishedContext } from '@clr/angular/utils';
 
 /** Re-exported from `@clr/angular/utils`, so components can publish without depending on this entry point. */
-export type {
-  ClrComponentContext,
-  ClrContextCategory,
-  ClrContextSnapshotOptions,
-  ClrPublishedContext,
-} from '@clr/angular/utils';
+export type { ClrComponentContext, ClrContextSnapshotOptions, ClrPublishedContext } from '@clr/angular/utils';
 
 /** The active route, when the application uses the Angular router. */
 export interface ClrRouteContext {

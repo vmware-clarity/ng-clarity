@@ -24,7 +24,7 @@ function useContainer(): void {
   afterEach(() => container.remove());
 }
 
-/** Resolved options with internal ones (`excludeRoles`, `rootSelector`...) set directly, to test the walk itself. */
+/** Resolved options with internal ones (`excludeTypes`, `rootSelector`...) set directly, to test the walk itself. */
 function budgets(overrides: Partial<ResolvedSnapshotOptions> = {}): ResolvedSnapshotOptions {
   return { ...resolveSnapshotOptions(), ...overrides };
 }
@@ -529,7 +529,7 @@ describe('collectContextTreeWithin, what a summary must not hide', () => {
   it('leaves out an element of an excluded role before an extractor describes it as something else', () => {
     container.innerHTML = '<nav aria-label="Main"><a href="/hosts">Hosts</a></nav>';
     const extractor = { selector: 'nav', extract: () => ({ type: 'group', label: 'Navigation menu' }) };
-    const tree = collectContextTreeWithin(container, budgets({ excludeRoles: ['navigation'] }), [extractor]);
+    const tree = collectContextTreeWithin(container, budgets({ excludeTypes: ['navigation'] }), [extractor]);
     expect(tree.components).toEqual([]);
   });
 
@@ -537,7 +537,7 @@ describe('collectContextTreeWithin, what a summary must not hide', () => {
     const nodes = collect(
       `<p>Total due <span role="note">internal ref 77</span></p>
        <ul aria-label="Hosts"><li>alpha</li><li>beta</li></ul>`,
-      { excludeRoles: ['note', 'listitem'] }
+      { excludeTypes: ['note', 'listitem'] }
     );
     expect(JSON.stringify(nodes)).not.toMatch(/internal ref|alpha|beta/);
     expect(JSON.stringify(nodes)).toContain('Total due');
@@ -565,7 +565,7 @@ describe('collectContextTreeWithin, what a summary must not hide', () => {
       ],
     }));
 
-    const [tree] = collectContextTreeWithin(container, budgets({ excludeRoles: ['table'] })).components;
+    const [tree] = collectContextTreeWithin(container, budgets({ excludeTypes: ['table'] })).components;
 
     expect(tree.children).toEqual([{ type: 'row', label: 'Kept' }]);
   });
@@ -881,7 +881,7 @@ describe('collectContextTreeWithin, choosing what to collect', () => {
     <footer>v2.0</footer>`;
 
   it('leaves out whole subtrees by role, which is how the page layout is dropped', () => {
-    const { components } = collectTree(PAGE, { excludeRoles: ['navigation', 'contentinfo'] });
+    const { components } = collectTree(PAGE, { excludeTypes: ['navigation', 'contentinfo'] });
     expect(types(components)).toEqual(['banner', 'main']);
     expect(components[0].children).toBeUndefined();
     expect(types(components[1].children)).toEqual(['heading', 'paragraph', 'form']);
@@ -1029,13 +1029,13 @@ describe('collectContextTreeWithin, choosing what to collect', () => {
 
   it('does not let a root selector reach into a region of an excluded role', () => {
     const html = `${PAGE}<aside><form class="x"><button>Aside</button></form></aside>`;
-    expect(collectTree(html, { rootSelector: 'form.x', excludeRoles: ['complementary'] }).components).toEqual([]);
+    expect(collectTree(html, { rootSelector: 'form.x', excludeTypes: ['complementary'] }).components).toEqual([]);
   });
 
   it('does not let modal focus reach into a region of an excluded role', () => {
     const result = collectTree(
       `${PAGE}<aside><div role="dialog" aria-modal="true" aria-label="Panel"><button>Hidden</button></div></aside>`,
-      { focus: 'modal', excludeRoles: ['complementary'] }
+      { focus: 'modal', excludeTypes: ['complementary'] }
     );
     expect(result.modal).toBeUndefined();
     expect(types(result.components)).toEqual(['banner', 'main', 'contentinfo']);
@@ -1080,21 +1080,21 @@ describe('collectContextTreeWithin, leaving out whole kinds of content', () => {
     <div role="alert">Disk full</div>
     <ul><li><a href="/a">a</a></li></ul>`;
 
-  it('drops every button, link and menu with the actions category', () => {
-    const found = collectTypes(PAGE, { excludeCategories: ['actions'] });
+  it('drops every node of an excluded type', () => {
+    const found = collectTypes(PAGE, { excludeTypes: ['button', 'link'] });
     expect(found).not.toContain('button');
     expect(found).not.toContain('link');
     expect(found).toContain('textbox');
     expect(found).toContain('heading');
   });
 
-  it('drops forms with their controls, headings, status and collections by category', () => {
-    const found = collectTypes(PAGE, { excludeCategories: ['forms', 'headings', 'status', 'collections'] });
+  it('drops a form with its controls, and a list with its items', () => {
+    const found = collectTypes(PAGE, { excludeTypes: ['form', 'heading', 'alert', 'list'] });
     expect(found).toEqual(['paragraph', 'link']);
   });
 
-  it('drops prose with the text category', () => {
-    expect(collectTypes(PAGE, { excludeCategories: ['text'] })).not.toContain('text');
+  it('drops loose prose with the text type', () => {
+    expect(collectTypes(PAGE, { excludeTypes: ['text'] })).not.toContain('text');
   });
 });
 
@@ -1283,7 +1283,7 @@ describe('collectContextTreeWithin, markup it did not expect', () => {
       expect(json).toContain('secret-row-1');
 
       const excluded = JSON.stringify(
-        collectContextTreeWithin(container, budgets({ excludeRoles: ['grid'] })).components
+        collectContextTreeWithin(container, budgets({ excludeTypes: ['grid'] })).components
       );
       expect(excluded).not.toContain('secret-row');
       // A component that holds the excluded role only inside another component still speaks.
