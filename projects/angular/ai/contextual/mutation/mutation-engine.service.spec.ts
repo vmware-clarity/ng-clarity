@@ -19,7 +19,7 @@ import { ClrPasswordModule } from '@clr/angular/forms/password';
 import { ClrRadioModule } from '@clr/angular/forms/radio';
 import { ClrSelectModule } from '@clr/angular/forms/select';
 
-import { allNodes, findNode, nodeOf, refOf, settle } from './helpers.mock';
+import { allNodes, allRefs, findNode, nodeOf, refOf, settle } from './helpers.mock';
 import { ClrMutationService } from './mutation-engine.service';
 import { ClrElementMutationResult } from './mutation.interface';
 import { resolveWriteTarget } from './write';
