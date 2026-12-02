@@ -8,7 +8,11 @@
 const sortingTS = `
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { ClrDatagridComparatorInterface, ClrDatagridModule, ClrDatagridSortOrder } from '@clr/angular/data/datagrid';
+import {
+  ClrDatagridComparatorInterface,
+  ClrDatagridModule,
+  ClrDatagridSortOrder,
+} from '@clr/angular/data/datagrid';
 import { Inventory } from './inventory/inventory';
 import { User } from './inventory/user';
 

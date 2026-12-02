@@ -81,7 +81,15 @@ const BASIC_ICONS_TEMPLATE = `
 
 const BASIC_ICONS_CLASS = `
 import { Component } from '@angular/core';
-import { ClarityIcons, ClrIcon, homeIcon, cogIcon, userIcon, bellIcon, searchIcon } from '@clr/angular/icon';
+import {
+  ClarityIcons,
+  ClrIcon,
+  homeIcon,
+  cogIcon,
+  userIcon,
+  bellIcon,
+  searchIcon,
+} from '@clr/angular/icon';
 
 @Component({
   selector: 'app-example',

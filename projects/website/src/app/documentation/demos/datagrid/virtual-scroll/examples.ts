@@ -361,7 +361,11 @@ import { AsyncPipe, DatePipe } from '@angular/common';
 import { ListRange } from '@angular/cdk/collections';
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrDatagridItemsIdentityFunction, ClrDatagridModule, ClrDatagridStateInterface } from '@clr/angular/data/datagrid';
+import {
+  ClrDatagridItemsIdentityFunction,
+  ClrDatagridModule,
+  ClrDatagridStateInterface,
+} from '@clr/angular/data/datagrid';
 import { ClrFormsModule } from '@clr/angular/forms';
 import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
 import { ClrRadioModule } from '@clr/angular/forms/radio';
@@ -513,7 +517,11 @@ import { DatePipe } from '@angular/common';
 import { ListRange } from '@angular/cdk/collections';
 import { ChangeDetectorRef, Component, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrDatagridItemsIdentityFunction, ClrDatagridModule, ClrDatagridStateInterface } from '@clr/angular/data/datagrid';
+import {
+  ClrDatagridItemsIdentityFunction,
+  ClrDatagridModule,
+  ClrDatagridStateInterface,
+} from '@clr/angular/data/datagrid';
 import { ClrFormsModule } from '@clr/angular/forms';
 import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
 import { ClrRadioModule } from '@clr/angular/forms/radio';
@@ -657,7 +665,12 @@ import { DatePipe, JsonPipe } from '@angular/common';
 import { ListRange } from '@angular/cdk/collections';
 import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrDatagrid, ClrDatagridItemsIdentityFunction, ClrDatagridModule, ClrDatagridStateInterface } from '@clr/angular/data/datagrid';
+import {
+  ClrDatagrid,
+  ClrDatagridItemsIdentityFunction,
+  ClrDatagridModule,
+  ClrDatagridStateInterface,
+} from '@clr/angular/data/datagrid';
 import { ClrFormsModule } from '@clr/angular/forms';
 import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
 import { ClrDropdownModule } from '@clr/angular/popover/dropdown';

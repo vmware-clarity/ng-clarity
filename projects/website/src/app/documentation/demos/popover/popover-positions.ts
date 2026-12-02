@@ -33,7 +33,11 @@ const HTML = `
 
 const CODE = `
 import { Component } from '@angular/core';
-import { ClrPopoverPosition, ClrPopoverService, ClrPopoverCommonModule } from '@clr/angular/popover/common';
+import {
+  ClrPopoverPosition,
+  ClrPopoverService,
+  ClrPopoverCommonModule,
+} from '@clr/angular/popover/common';
 
 @Component({
   selector: 'app-popover-positions',

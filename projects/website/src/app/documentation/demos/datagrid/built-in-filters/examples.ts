@@ -22,7 +22,11 @@ const stringFilterInput = `
 const filterTS = `
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { ClrDatagridModule, ClrDatagridStringFilterInterface, ClrDatagridNumericFilterInterface } from '@clr/angular/data/datagrid';
+import {
+  ClrDatagridModule,
+  ClrDatagridStringFilterInterface,
+  ClrDatagridNumericFilterInterface,
+} from '@clr/angular/data/datagrid';
 import { Inventory } from './inventory/inventory';
 import { User } from './inventory/user';
 
