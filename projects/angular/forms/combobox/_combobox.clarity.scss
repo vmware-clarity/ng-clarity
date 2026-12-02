@@ -107,6 +107,8 @@
     border-color: combobox-variables.$clr-combobox-border-color;
     border-radius: combobox-variables.$clr-combobox-border-radius;
 
+    @include styles-mixins.focus-ring-around-field();
+
     // the border color is on the component; we don't want it on the input itself
     .clr-input.clr-combobox-input:focus {
       background: none;

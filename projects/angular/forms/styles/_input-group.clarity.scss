@@ -21,6 +21,8 @@
     max-height: forms-variables.$clr-forms-input-wrapper-height;
     padding-right: density.$clr-base-horizontal-offset-xs;
 
+    @include forms-mixins.focus-ring-around-field();
+
     &.clr-focus {
       width: auto;
     }

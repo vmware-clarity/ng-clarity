@@ -34,10 +34,9 @@
 
     @include mixins.generate-typography-token('SECONDARY-13-RG-STD');
 
-    // Like every text field, the border is the focus indicator.
+    // The focus ring comes from the global default; the border keeps its focus colour.
     &.clr-focus,
     &:focus {
-      outline: none;
       border-color: forms-variables.$clr-forms-focused-color;
     }
 

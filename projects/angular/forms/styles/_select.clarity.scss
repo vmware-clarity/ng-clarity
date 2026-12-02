@@ -29,9 +29,7 @@
         @include forms-mixins.input-border-bottom-animation();
       }
 
-      // Like every text field, the border is the focus indicator.
       &[multiple]:focus {
-        outline: none;
         border-color: forms-variables.$clr-forms-focused-color;
       }
 
