@@ -19,7 +19,7 @@ const UNTRUSTED_ROOTS: readonly string[] = ['page', 'modal'];
 /** Snapshot options a caller the application does not control may set; content rules are not negotiable. */
 export const CLR_CONTEXT_UNTRUSTED_OPTION_KEYS: readonly (keyof ClrContextSnapshotOptions)[] = Object.freeze([
   'depth',
-  'excludeCategories',
+  'excludeTypes',
   'root',
 ] as OptionKey[]);
 
@@ -48,7 +48,7 @@ function acceptedValue(key: OptionKey, value: unknown): unknown {
   if (typeof value === 'string') {
     return key === 'root' && UNTRUSTED_ROOTS.includes(value) ? value : undefined;
   }
-  if (Array.isArray(value) && key === 'excludeCategories') {
+  if (Array.isArray(value) && key === 'excludeTypes') {
     return value
       .filter(entry => typeof entry === 'string' && entry.length <= MAX_NAME_LENGTH)
       .slice(0, MAX_LIST_ENTRIES);
