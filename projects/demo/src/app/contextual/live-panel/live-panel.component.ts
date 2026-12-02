@@ -8,13 +8,20 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ClarityModule } from '@clr/angular';
-import {
-  CLR_CONTEXT_PRESETS,
-  ClrContextIgnore,
-  ClrContextPreset,
-  ClrContextService,
-  ClrPageContext,
-} from '@clr/angular/ai';
+import { ClrContextIgnore, ClrContextService, ClrContextSnapshotOptions, ClrPageContext } from '@clr/angular/ai';
+
+const LEAN: ClrContextSnapshotOptions = {
+  excludeTypes: ['banner', 'navigation', 'contentinfo', 'complementary', 'paragraph', 'text'],
+};
+
+/** The same page collected three ways, to compare the size. */
+const PROFILES = {
+  full: {},
+  lean: LEAN,
+  modal: { ...LEAN, root: 'modal' },
+} satisfies Record<string, ClrContextSnapshotOptions>;
+
+type Profile = keyof typeof PROFILES;
 
 /** A snapshot of the page, read again on Refresh; `clrContextIgnore` keeps it out of the context. */
 @Component({
@@ -31,7 +38,7 @@ export class ContextLivePanelComponent implements OnInit {
   snapshotCount = 0;
   snapshotTruncated = false;
   snapshotModal = false;
-  profile: ClrContextPreset = 'full';
+  profile: Profile = 'full';
 
   constructor(private readonly context: ClrContextService) {}
 
@@ -39,7 +46,7 @@ export class ContextLivePanelComponent implements OnInit {
     this.refreshNow();
   }
 
-  setProfile(profile: ClrContextPreset): void {
+  setProfile(profile: Profile): void {
     this.profile = profile;
     this.refreshNow();
   }
@@ -56,7 +63,7 @@ export class ContextLivePanelComponent implements OnInit {
     this.snapshotJson = JSON.stringify(snapshot, null, 2);
   }
 
-  private options() {
-    return CLR_CONTEXT_PRESETS[this.profile];
+  private options(): ClrContextSnapshotOptions {
+    return PROFILES[this.profile];
   }
 }

@@ -29,10 +29,9 @@ import { jsonSafe, REGION_DEPTH, ROUTE_DATA_DEPTH } from '../json-safe';
 import { availableRoutes } from '../routes';
 import { CLR_PAGE_CONTEXT_SCHEMA_VERSION } from '../schema';
 import {
-  ClrContextPreset,
-  presetOrOptions,
   ResolvedSnapshotOptions,
   resolveSnapshotOptions,
+  warnIfExclusionsAreNotLists,
   withCallOptions,
 } from '../snapshot-options';
 
@@ -48,8 +47,8 @@ export interface ClrContextConfig {
    * `[clrContext]`, and reports the others as `enabled: false`, with nothing about the page.
    */
   views?: 'all' | 'enabled';
-  /** What every snapshot reads: a preset name, or snapshot options. Default: the whole page. */
-  scope?: ClrContextPreset | ClrContextSnapshotOptions;
+  /** What every snapshot reads. Default: the whole page. */
+  scope?: ClrContextSnapshotOptions;
   /** List the router's routes in `availableRoutes`. Default `false`. */
   routes?: boolean;
   /** Describe markup with neither a role nor an accessible name, such as other libraries' components. */
@@ -88,7 +87,8 @@ export class ClrContextService {
       );
     }
     this.config = { ...config };
-    this.scope = presetOrOptions(config.scope);
+    warnIfExclusionsAreNotLists(config.scope);
+    this.scope = { ...config.scope };
     this.configured = true;
   }
 

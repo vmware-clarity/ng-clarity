@@ -70,8 +70,8 @@
   <tbody>
     <tr>
       <td class="left"><b cds-text="medium">scope</b></td>
-      <td class="left clr-hidden-xs-down"><code cds-text="code">'full'</code></td>
-      <td class="left">What every snapshot reads: a preset name or snapshot options (see Snapshot options below).</td>
+      <td class="left clr-hidden-xs-down">the whole page</td>
+      <td class="left">What every snapshot reads, as snapshot options (see Snapshot options below).</td>
     </tr>
     <tr>
       <td class="left"><b cds-text="medium">routes</b></td>
@@ -261,15 +261,15 @@
       </td>
     </tr>
     <tr>
-      <td class="left"><b cds-text="medium">excludeCategories</b></td>
+      <td class="left"><b cds-text="medium">excludeTypes</b></td>
       <td class="left clr-hidden-xs-down"><code cds-text="code">[]</code></td>
       <td class="left clr-hidden-xs-down">Adds to the application's</td>
       <td class="left">
-        Kinds of content to leave out: <code cds-text="code">layout</code> (header, navigation, footer, side panels),
-        <code cds-text="code">actions</code>, <code cds-text="code">forms</code>, <code cds-text="code">headings</code>,
-        <code cds-text="code">collections</code>, <code cds-text="code">dialogs</code>,
-        <code cds-text="code">status</code>, <code cds-text="code">images</code>,
-        <code cds-text="code">text</code> (paragraphs and other plain text), <code cds-text="code">frames</code>.
+        Node types to leave out with everything inside them, as a snapshot names them in
+        <code cds-text="code">type</code>: for example <code cds-text="code">navigation</code>,
+        <code cds-text="code">banner</code> (the header), <code cds-text="code">contentinfo</code> (the footer),
+        <code cds-text="code">button</code>, <code cds-text="code">grid</code>, <code cds-text="code">paragraph</code>,
+        <code cds-text="code">text</code> (loose prose) or <code cds-text="code">frame</code>.
       </td>
     </tr>
     <tr>
@@ -293,11 +293,6 @@
     </tr>
   </tbody>
 </table>
-<p class="clr-mt-16px" cds-text="body">
-  Presets for <code cds-text="code">scope</code>: <code cds-text="code">'full'</code> (the defaults),
-  <code cds-text="code">'interactive'</code> (no plain text, no layout) and <code cds-text="code">'minimal'</code> (also
-  <code cds-text="code">root: 'modal'</code>).
-</p>
 
 <h2 id="context-shape" cds-text="title" class="clr-mt-48px">Snapshot</h2>
 <p class="clr-mt-16px" cds-text="body">
@@ -503,12 +498,8 @@
       </td>
     </tr>
     <tr>
-      <td class="left"><b cds-text="medium">CLR_CONTEXT_PRESETS, CLR_CONTEXT_DEFAULT_OPTIONS</b></td>
-      <td class="left">The options each preset stands for, and the defaults.</td>
-    </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">CLR_CONTEXT_CATEGORIES</b></td>
-      <td class="left">The roles each <code cds-text="code">excludeCategories</code> entry stands for.</td>
+      <td class="left"><b cds-text="medium">CLR_CONTEXT_DEFAULT_OPTIONS</b></td>
+      <td class="left">The default snapshot options.</td>
     </tr>
     <tr>
       <td class="left"><b cds-text="medium">CLR_CONTEXT_LOADING_TYPE, CLR_CONTEXT_UNAVAILABLE_TYPE</b></td>

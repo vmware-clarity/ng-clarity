@@ -179,35 +179,16 @@
 
     <h3 data-toc-item id="choosing" class="clr-mt-32px" cds-text="section">Step 5: Send less</h3>
     <p class="clr-mt-16px" cds-text="body">
-      A whole page can cost thousands of tokens. Choose a preset once, when the application starts:
+      A whole page can cost thousands of tokens. Leave out what the agent does not need once, when the application
+      starts. <code cds-text="code">excludeTypes</code> takes the node types as a snapshot names them in
+      <code cds-text="code">type</code>:
     </p>
     <div class="clr-mt-16px">
       <app-code-snippet [code]="provideExample" language="typescript"></app-code-snippet>
     </div>
-    <table class="table clr-mt-16px">
-      <thead>
-        <tr>
-          <th class="left">Preset</th>
-          <th class="left">What it sends</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="left"><code cds-text="code">full</code></td>
-          <td class="left">Everything. This is the default.</td>
-        </tr>
-        <tr>
-          <td class="left"><code cds-text="code">interactive</code></td>
-          <td class="left">No prose, and no header, navigation or footer.</td>
-        </tr>
-        <tr>
-          <td class="left"><code cds-text="code">minimal</code></td>
-          <td class="left">
-            What <code cds-text="code">interactive</code> sends, and only the open modal while one is open.
-          </td>
-        </tr>
-      </tbody>
-    </table>
+    <p class="clr-mt-16px" cds-text="body">
+      Add <code cds-text="code">root: 'modal'</code> to describe only the open modal while one is open.
+    </p>
     <p class="clr-mt-16px" cds-text="body">
       One call can ask for less again. Its exclusions add to the configured ones, and its other options replace them:
     </p>
