@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+@use 'sass:list';
 @use 'sass:meta';
 @use '../styles/mixins';
 @use 'variables.buttons' as buttons-variables;
@@ -93,10 +94,17 @@
     #{$style}: getSassButtonColor($button-type, $styleNickname);
   }
 }
+// Button types with a solid fill. A focus ring drawn on the fill takes the label colour, which contrasts with it.
+$filled-button-types: (primary, info, success, warning, danger, neutral);
+
 @mixin populateButtonProperties($button-type: default) {
   @include button-css-var($button-type, border-color);
   @include button-css-var($button-type, background-color, bg-color);
   @include button-css-var($button-type, color);
+
+  @if list.index($filled-button-types, $button-type) {
+    --clr-btn-focus-color: currentColor;
+  }
 
   cds-icon,
   clr-icon {
@@ -147,6 +155,8 @@
   input[type='#{$type}']:checked + label {
     @include button-css-var($button-type, background-color, checked-bg-color);
     @include button-css-var($button-type, color, checked-color);
+
+    --clr-btn-focus-color: currentColor;
 
     // override icon colors on inverted backgrounds
     & > clr-icon,

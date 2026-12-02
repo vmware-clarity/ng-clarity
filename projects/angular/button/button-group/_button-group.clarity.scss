@@ -65,11 +65,15 @@
       }
     }
 
-    // Buttons in a group touch their neighbours, so the focus ring sits inside the focused one, in its label colour.
-    // Checkbox and radio buttons draw it on the label, which sits inside the button border.
+    // Buttons in a group touch their neighbours, so the focus ring sits inside the focused one, in the page ink like
+    // every other focus ring. Filled buttons (solid types, checked checkbox and radio) set --clr-btn-focus-color to
+    // their label colour, which contrasts with the fill. Checkbox and radio buttons draw the ring on the label, which
+    // sits inside the button border.
     .btn:focus-visible,
     .btn > input:focus-visible + label {
-      @include mixins.focus-outline-inset($color: currentColor);
+      @include mixins.focus-outline-inset(
+        $color: var(--clr-btn-focus-color, var(--cds-alias-object-interaction-focus-color))
+      );
     }
 
     .btn > input:focus-visible + label {
