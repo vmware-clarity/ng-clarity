@@ -5,13 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-<<<<<<< HEAD
 import { Component, OnInit } from '@angular/core';
-import { ClarityIcons, ClrIcon, landscapeIcon } from '@clr/angular';
-=======
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { ClarityIcons, ClrIcon, portraitIcon } from '@clr/angular';
->>>>>>> ce86ab326 (chore(website): align density docs and sizes with regular and compact (#2907))
 
 type DensityType = '' | 'compact';
 
