@@ -149,10 +149,10 @@ describe('Context frame bridge', () => {
     });
 
     it('only forwards known snapshot options from the embedded frame', () => {
-      dispatchRequest(frameRequest('request-2', { depth: 2, excludeCategories: ['text'], injected: 'nope' }));
+      dispatchRequest(frameRequest('request-2', { depth: 2, excludeTypes: ['text'], injected: 'nope' }));
 
       const requested = getSnapshot.mock.lastCall[0];
-      expect(requested).toEqual(expect.objectContaining({ depth: 2, excludeCategories: ['text'] }));
+      expect(requested).toEqual(expect.objectContaining({ depth: 2, excludeTypes: ['text'] }));
       expect('injected' in requested).toBe(false);
     });
 

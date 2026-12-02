@@ -73,7 +73,7 @@ const MAX_ELEMENTS_VISITED = 25_000;
 interface Walk {
   readonly options: ResolvedSnapshotOptions;
   readonly extractors: ClrContextDomExtractor[];
-  readonly excludeRoles: ReadonlySet<string>;
+  readonly excludeTypes: ReadonlySet<string>;
   readonly excludeRoleCandidates: string;
   readonly excludeSelector: string;
   /** Ids that `aria-describedby` and `aria-labelledby` point at, per document or shadow root. */
@@ -109,12 +109,12 @@ export function collectContextTreeWithin(
   options: ResolvedSnapshotOptions,
   extractors: ClrContextDomExtractor[] = []
 ): ClrContextTreeResult {
-  const excludeRoles = new Set(options.excludeRoles);
+  const excludeTypes = new Set(options.excludeTypes);
   const walk: Walk = {
     options,
     extractors: extractors.filter(extractor => usableSelectors(root, [extractor.selector])),
-    excludeRoles,
-    excludeRoleCandidates: roleCandidateSelector(excludeRoles),
+    excludeTypes,
+    excludeRoleCandidates: roleCandidateSelector(excludeTypes),
     excludeSelector: usableSelectors(root, options.excludeSelectors),
     referencedIds: new Map(),
     truncated: false,
@@ -166,7 +166,7 @@ export interface ClrContextScope {
 /** The whole page, the `rootSelector` roots, or with modal focus the topmost open dialog inside them. */
 export function engineScope(root: ParentNode, options: ResolvedSnapshotOptions): ClrContextScope {
   const excludeSelector = usableSelectors(root, options.excludeSelectors);
-  const excludedRoles = new Set(options.excludeRoles);
+  const excludedRoles = new Set(options.excludeTypes);
   const roots = options.rootSelector ? selectedRoots(root, options.rootSelector, excludeSelector, excludedRoles) : null;
   if (options.focus === 'modal') {
     const dialogs = openModalDialogs(root, excludeSelector).filter(
@@ -395,7 +395,7 @@ function describeElement(element: Element, walk: Walk, owner: Element | null): C
 function describeVisible(element: Element, walk: Walk, owner: Element | null): ClrComponentContext[] {
   // An excluded role is left out before an extractor could describe the element as something else.
   const role = resolveRole(element);
-  if (role && walk.excludeRoles.has(role)) {
+  if (role && walk.excludeTypes.has(role)) {
     return [];
   }
   // Like published context, an extractor's state is not read inside a redacted region.
@@ -804,12 +804,12 @@ function finish(
   // Published context is not merged inside a redacted region: it would carry the component's state straight out.
   let described =
     redacted || !published ? node : mergeElementContext(node, element, walk.options, annotationOf(element, walk));
-  if (walk.excludeRoles.has(described.type)) {
+  if (walk.excludeTypes.has(described.type)) {
     return null;
   }
   // Published children are not walked, so excluded categories are dropped from them here.
   if (described.children && (foreign || described.children !== node.children)) {
-    described = { ...described, children: withoutTypes(described.children, walk.excludeRoles) };
+    described = { ...described, children: withoutTypes(described.children, walk.excludeTypes) };
   }
   const unpruned = foreign || described !== node;
 
@@ -848,8 +848,8 @@ function topOf(root: ParentNode): Element[] {
 
 /** Whether a label read from content leaves the element out: only its resolved role counts, not any `role`. */
 function isExcludedRole(element: Element, walk: Walk): boolean {
-  const role = walk.excludeRoles.size ? resolveRole(element) : null;
-  return !!role && walk.excludeRoles.has(role);
+  const role = walk.excludeTypes.size ? resolveRole(element) : null;
+  return !!role && walk.excludeTypes.has(role);
 }
 
 function listOf(node: ClrComponentContext | null): ClrComponentContext[] {
@@ -868,7 +868,7 @@ function holdsExcludedRole(element: Element, walk: Walk, renderedOnly = false): 
     const role = resolveRole(descendant);
     return (
       !!role &&
-      walk.excludeRoles.has(role) &&
+      walk.excludeTypes.has(role) &&
       !isLeftOutAnyway(descendant, walk.excludeSelector) &&
       (!renderedOnly || isRenderedBy(descendant, element))
     );

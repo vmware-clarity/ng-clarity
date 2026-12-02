@@ -25,10 +25,6 @@ export interface ClrPublishedContext extends ClrComponentContext {
   children?: ClrPublishedContext[];
 }
 
-/** Kinds of content a snapshot can leave out wholesale; each expands to the ARIA roles it covers. */
-export type ClrContextCategory =
-  'layout' | 'actions' | 'forms' | 'headings' | 'collections' | 'dialogs' | 'status' | 'images' | 'text' | 'frames';
-
 /** What a snapshot describes. */
 export interface ClrContextSnapshotOptions {
   /**
@@ -41,8 +37,11 @@ export interface ClrContextSnapshotOptions {
    * within one tree, so `main .secret` does not reach into a shadow root; select the host instead. Default none.
    */
   excludeSelectors?: string[];
-  /** Kinds of content to leave out, e.g. `['layout', 'text']`. Default none. */
-  excludeCategories?: ClrContextCategory[];
+  /**
+   * Node types to leave out with their subtree, as a snapshot names them in `type`, e.g.
+   * `['navigation', 'banner', 'paragraph', 'text']`. Default none.
+   */
+  excludeTypes?: string[];
   /**
    * How many levels of the snapshot tree below `root` to describe: `1` describes only the top-level nodes, `2` their
    * children too. Default: no limit.

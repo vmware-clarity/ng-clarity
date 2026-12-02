@@ -34,9 +34,6 @@ import { Type } from '@angular/core';
 import { ViewContainerRef } from '@angular/core';
 
 // @public
-export const CLR_CONTEXT_CATEGORIES: Readonly<Record<ClrContextCategory, readonly string[]>>;
-
-// @public
 export const CLR_CONTEXT_DEFAULT_OPTIONS: Readonly<Required<ClrContextSnapshotOptions>>;
 
 // @public
@@ -47,9 +44,6 @@ export const CLR_CONTEXT_IGNORE_ATTRIBUTE = "data-clr-context-ignore";
 
 // @public
 export const CLR_CONTEXT_LOADING_TYPE = "clr-loading";
-
-// @public
-export const CLR_CONTEXT_PRESETS: Readonly<Record<ClrContextPreset, Readonly<ClrContextSnapshotOptions>>>;
 
 // @public
 export const CLR_CONTEXT_PROTOCOL = "ui-context/v1";
@@ -269,9 +263,6 @@ export interface ClrContextAsyncCollectOptions extends ClrContextCollectOptions 
 }
 
 // @public
-export type ClrContextCategory = 'layout' | 'actions' | 'forms' | 'headings' | 'collections' | 'dialogs' | 'status' | 'images' | 'text' | 'frames';
-
-// @public
 export interface ClrContextChange {
     added: ClrComponentContext[];
     changed: ClrComponentContextChange[];
@@ -294,7 +285,7 @@ export interface ClrContextConfig {
     application?: ClrApplicationContext;
     extractors?: ClrContextDomExtractor[];
     routes?: boolean;
-    scope?: ClrContextPreset | ClrContextSnapshotOptions;
+    scope?: ClrContextSnapshotOptions;
     timeoutMs?: number;
     views?: 'all' | 'enabled';
 }
@@ -367,9 +358,6 @@ export class ClrContextModule {
 }
 
 // @public
-export type ClrContextPreset = 'full' | 'interactive' | 'minimal';
-
-// @public
 export interface ClrContextProvider {
     getClrContext(): ClrPublishedContext | null | Promise<ClrPublishedContext | null>;
 }
@@ -425,8 +413,8 @@ export class ClrContextService implements OnDestroy {
 // @public
 export interface ClrContextSnapshotOptions {
     depth?: number;
-    excludeCategories?: ClrContextCategory[];
     excludeSelectors?: string[];
+    excludeTypes?: string[];
     root?: string;
 }
 
