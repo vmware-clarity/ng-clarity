@@ -185,10 +185,10 @@ export function isOutsideSnapshot(element: Element, options: ResolvedSnapshotOpt
   if (excludeSelector && closestAcrossShadow(element, excludeSelector)) {
     return true;
   }
-  if (options.excludeRoles.length) {
-    const excludeRoles = new Set(options.excludeRoles);
-    const excluding = { excludeRoles, excludeRoleCandidates: roleCandidateSelector(excludeRoles), excludeSelector };
-    if (hasExcludedRole(element, excludeRoles) || holdsExcludedRole(element, excluding, true)) {
+  if (options.excludeTypes.length) {
+    const excludeTypes = new Set(options.excludeTypes);
+    const excluding = { excludeTypes, excludeRoleCandidates: roleCandidateSelector(excludeTypes), excludeSelector };
+    if (hasExcludedRole(element, excludeTypes) || holdsExcludedRole(element, excluding, true)) {
       return true;
     }
   }
@@ -942,7 +942,7 @@ function listOf(node: ClrComponentContext | null): ClrComponentContext[] {
  */
 function holdsExcludedRole(
   element: Element,
-  walk: Pick<Walk, 'excludeRoles' | 'excludeRoleCandidates' | 'excludeSelector'>,
+  walk: Pick<Walk, 'excludeTypes' | 'excludeRoleCandidates' | 'excludeSelector'>,
   renderedOnly = false
 ): boolean {
   if (!walk.excludeRoleCandidates) {

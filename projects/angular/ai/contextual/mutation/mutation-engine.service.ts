@@ -159,7 +159,7 @@ export class ClrMutationService {
     if (
       isOutsideSnapshot(write.element, options) ||
       (write.control !== write.element && isOutsideSnapshot(write.control, options)) ||
-      options.excludeRoles.includes(write.type)
+      options.excludeTypes.includes(write.type)
     ) {
       return { refused: 'unavailable', detail: 'The control is outside what snapshots with these options describe.' };
     }

@@ -663,7 +663,7 @@ describe('ClrMutationService write path', () => {
         (await engine.apply([{ operation: 'setValue', ref, value: 'Ada' }], snapshotOptions)).results[0];
 
       expect((await write({ excludeSelectors: ['clr-input-container'] })).refused).toBe('unavailable');
-      expect((await write({ excludeCategories: ['forms'] })).refused).toBe('unavailable');
+      expect((await write({ excludeTypes: ['textbox'] })).refused).toBe('unavailable');
       expect((await write({ root: 'clr-select-container' })).refused).toBe('unavailable');
       expect(host.form.value.name).toBe('');
 
