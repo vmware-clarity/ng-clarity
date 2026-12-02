@@ -31,7 +31,7 @@ $imported-modules: () !default;
 }
 // Focus ring inside an element that sits in a container (button group, menu, grid, nav), where an outside ring would
 // be clipped or cover a neighbour. It is 3px wide so it still covers the area of a 2px ring around the element
-// (WCAG 2.4.13). Pass `currentColor` for elements with a solid fill of their own, such as grouped buttons.
+// (WCAG 2.4.13). An element with a solid fill of its own passes a colour that contrasts with that fill.
 @mixin focus-outline-inset(
   $offset: var(--cds-alias-object-interaction-outline-offset-inset),
   $color: var(--cds-alias-object-interaction-focus-color)

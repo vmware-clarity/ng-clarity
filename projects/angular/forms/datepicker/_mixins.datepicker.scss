@@ -43,9 +43,8 @@
     background: tokens.$cds-alias-object-interaction-background-hover;
   }
 
-  // A selected day has a solid fill, so the ring takes the day's text colour.
   &:focus-visible {
-    @include mixins.focus-outline-inset($color: currentColor);
+    @include mixins.focus-outline-inset();
   }
 
   &:active {
@@ -65,6 +64,9 @@
   &.is-end-range {
     background: datepicker-variables.$clr-calendar-active-cell-background-color;
     color: datepicker-variables.$clr-calendar-active-cell-color;
+
+    // A selected day has its own fill, so its focus ring follows its text colour.
+    --cds-alias-object-interaction-focus-color: currentColor;
   }
 
   &.is-start-range:not(.is-end-range) {
