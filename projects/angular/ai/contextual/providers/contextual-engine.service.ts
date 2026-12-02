@@ -27,7 +27,6 @@ import {
 } from '../interfaces/context.interface';
 import { jsonSafe, REGION_DEPTH, ROUTE_DATA_DEPTH } from '../json-safe';
 import { ContextRefRegistryService } from '../mutation/context-ref-registry.service';
-import { CLR_MUTATION_POLICY } from '../mutation/mutation.interface';
 import { availableRoutes } from '../routes';
 import { CLR_PAGE_CONTEXT_SCHEMA_VERSION } from '../schema';
 import {
@@ -68,7 +67,6 @@ export class ClrContextService {
   private configured = false;
   private snapshotTaken = false;
   // Refs are handed out only under a policy, so readers who never write pay nothing.
-  private readonly mutationPolicy = inject(CLR_MUTATION_POLICY, { optional: true });
   private readonly refs = inject(ContextRefRegistryService);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly document = inject(DOCUMENT);
@@ -231,9 +229,9 @@ export class ClrContextService {
       snapshot.availableRoutes = availableRoutes(this.router.config);
     }
     if (isPlatformBrowser(this.platformId)) {
-      const refs = this.mutationPolicy ? this.refs.begin() : null;
+      const refs = this.refs.begin();
       const tree = collectContextTreeWithin(this.document, resolved, this.config.extractors ?? [], refs);
-      refs?.commit(tree.components);
+      refs.commit(tree.components);
       snapshot.components = tree.components;
       if (tree.truncated) {
         snapshot.truncated = true;

@@ -10,9 +10,8 @@
   page's snapshot; pick one, propose a value the way an agent would — text, a number,
   <code class="clr-code">true</code>, an option's label, a date such as <code class="clr-code">2026-03-06</code>, a row
   such as <code class="clr-code">esx-prod-03</code> — and the engine writes it through the form control, or says why
-  not. Try a label no option has, or clear the required field, and read the result beside the form. Only the fields on
-  the right can be written: this application's policy allows what it marks and forbids the rest. Navigation asks first:
-  this application classifies leaving the page as consequential.
+  not. Try a label no option has, or clear the required field, and read the result beside the form. Picking and pressing
+  the button stands for the user accepting what an agent proposed: the engine writes what it is given.
 </p>
 
 <div class="clr-row">
@@ -65,8 +64,7 @@
     </div>
   </div>
 
-  <!-- data-agent-fill: the application's policy lets an agent fill only what is inside. -->
-  <div class="clr-col-lg-7 clr-col-12" data-agent-fill>
+  <div class="clr-col-lg-7 clr-col-12">
     <h3>What the agent writes to</h3>
     <section [clrContext]="requestContext">
       <h4>Hosts</h4>

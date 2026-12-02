@@ -23,16 +23,10 @@ import { ClrInputModule } from '@clr/angular/forms/input';
 import { ClrRadioModule } from '@clr/angular/forms/radio';
 import { ClrSelectModule } from '@clr/angular/forms/select';
 import { publishElementContext } from '@clr/angular/utils';
-import type { Mock } from 'vitest';
 
 import { allRefs, findNode, refOf, settle } from './helpers.mock';
 import { ClrMutationService } from './mutation-engine.service';
-import {
-  ClrElementMutationResult,
-  ClrMutationConsequence,
-  ClrMutationTarget,
-  provideClrMutationPolicy,
-} from './mutation.interface';
+import { ClrElementMutationResult } from './mutation.interface';
 import { ClrContextSnapshotOptions, ClrPageContext } from '../interfaces/context.interface';
 import { ClrContextService } from '../providers/contextual-engine.service';
 
@@ -361,12 +355,8 @@ describe('ClrMutationService write path', () => {
   let host: Host;
   let contextEngine: ClrContextService;
   let engine: ClrMutationService;
-  let classify: Mock<(target: ClrMutationTarget) => ClrMutationConsequence>;
-  let confirm: Mock<(target: ClrMutationTarget) => boolean | Promise<boolean>>;
 
   beforeEach(async () => {
-    classify = vi.fn().mockReturnValue('reversible');
-    confirm = vi.fn().mockReturnValue(true);
     TestBed.configureTestingModule({
       imports: [
         NoopAnimationsModule,
@@ -378,12 +368,6 @@ describe('ClrMutationService write path', () => {
         ClrRadioModule,
       ],
       declarations: DECLARATIONS,
-      providers: [
-        provideClrMutationPolicy({
-          classify: target => classify(target),
-          confirm: target => confirm(target),
-        }),
-      ],
     });
     fixture = TestBed.createComponent(Host);
     host = fixture.componentInstance;
@@ -534,7 +518,6 @@ describe('ClrMutationService write path', () => {
       const result = report.results[0] as ClrElementMutationResult;
 
       expect(result).toEqual(expect.objectContaining({ applied: true, value: null, previous: 'Berlin' }));
-      expect(classify).toHaveBeenCalledWith(expect.objectContaining({ label: 'Office', value: null }));
       expect(host.form.value.office).toBeNull();
       expect(fixture.nativeElement.querySelector('select[formControlName="office"]').selectedIndex).toBe(-1);
     });
@@ -766,69 +749,6 @@ describe('ClrMutationService write path', () => {
       expect(refs.length).toBeGreaterThan(3);
       expect(refs.every(ref => /^e[0-9a-z]{8}$/.test(ref))).toBe(true);
       expect(refs).not.toContain('e1');
-    });
-  });
-
-  describe('policy', () => {
-    it('shows the policy the value the agent gave', async () => {
-      await set('Plan', 'team');
-
-      expect(classify).toHaveBeenCalledWith(expect.objectContaining({ value: 'team', label: 'Plan' }));
-      expect(host.form.value.plan).toBe('team');
-    });
-
-    it('refuses a consequential operation when the policy cannot confirm', async () => {
-      fixture.destroy();
-      TestBed.resetTestingModule();
-      TestBed.configureTestingModule({
-        imports: [
-          NoopAnimationsModule,
-          ReactiveFormsModule,
-          FormsModule,
-          ClrCommonFormsModule,
-          ClrInputModule,
-          ClrSelectModule,
-          ClrRadioModule,
-        ],
-        declarations: DECLARATIONS,
-        providers: [provideClrMutationPolicy({ classify: () => 'consequential' })],
-      });
-      const unconfirmed = TestBed.createComponent(Host);
-      unconfirmed.detectChanges();
-      await unconfirmed.whenStable();
-      const page = TestBed.inject(ClrContextService)['read'](undefined);
-      const mutation = TestBed.inject(ClrMutationService);
-      const operation = { operation: 'setValue' as const, ref: refOf(page, 'Name'), value: 'x' };
-
-      expect((await mutation.apply([operation])).results[0].refused).toBe('forbidden');
-      expect(unconfirmed.componentInstance.form.value.name).toBe('');
-      unconfirmed.destroy();
-    });
-
-    it('treats a confirmation that throws as declined, and an unknown verdict as forbidden', async () => {
-      classify.mockReturnValue('consequential');
-      confirm.mockImplementation(() => Promise.reject(new Error('dialog failed')));
-      expect((await set('Name', 'x')).refused).toBe('declined');
-
-      classify.mockReturnValue('maybe' as never);
-      expect((await set('Name', 'x')).refused).toBe('forbidden');
-      expect(host.form.value.name).toBe('');
-    });
-
-    it('checks the field again after confirmation, and does not write one disabled meanwhile', async () => {
-      classify.mockReturnValue('consequential');
-      let answer: (value: boolean) => void = () => undefined;
-      confirm.mockReturnValue(new Promise<boolean>(resolve => (answer = resolve)));
-      const ref = refOf(contextEngine['read'](undefined), 'Name');
-
-      const pending = engine.apply([{ operation: 'setValue', ref, value: 'written too late' }]);
-      await new Promise(resolve => setTimeout(resolve));
-      host.form.controls.name.disable();
-      await settle(fixture);
-      answer(true);
-
-      expect((await pending).results[0].refused).toBe('unavailable');
-      expect(host.form.getRawValue().name).toBe('');
     });
   });
 });

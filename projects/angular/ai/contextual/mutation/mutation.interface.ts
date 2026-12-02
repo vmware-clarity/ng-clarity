@@ -5,8 +5,6 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { EnvironmentProviders, InjectionToken, makeEnvironmentProviders } from '@angular/core';
-
 /** Gives a control a value, named by its snapshot `ref` (never a selector), in the agent's terms. */
 export interface ClrSetValueOperation {
   /** Gives a control a value. */
@@ -33,7 +31,7 @@ export interface ClrNavigateOperation {
   path: string;
   /** Values for the pattern's parameters, e.g. `{ id: '42' }`; each fills one segment, and `.`/`..` are refused. */
   params?: Record<string, string>;
-  /** Query parameters to add, unconstrained by the route; classify on `ClrMutationTarget.queryParams`. */
+  /** Query parameters to add, unconstrained by the route. */
   queryParams?: Record<string, string>;
 }
 
@@ -41,62 +39,11 @@ export interface ClrNavigateOperation {
 export type ClrMutationOperation = ClrSetValueOperation | ClrClearOperation | ClrNavigateOperation;
 
 /**
- * What an operation would do: `reversible` is applied, `consequential` needs `confirm`, `forbidden` never.
- * Only the application knows which is which; the engine never infers it.
+ * Why an operation was not applied; `detail` says more. `stale`: the ref names nothing now. `unavailable`: the
+ * control is hidden, disabled, read-only, redacted, behind an open modal or outside the snapshot's scope.
+ * `unsupported`: the operation or the control is not one the engine handles. `invalid`: the value or the route is wrong.
  */
-export type ClrMutationConsequence = 'reversible' | 'consequential' | 'forbidden';
-
-/** What an operation is about to do, as given to the policy. */
-export interface ClrMutationTarget {
-  /** The operation being judged. */
-  operation: ClrMutationOperation['operation'];
-  /** The node's `ref`, for element operations. */
-  ref?: string;
-  /** The node's accessible name, for element operations. */
-  label?: string;
-  /** The node's role — `textbox`, `combobox`, `grid` — for element operations. */
-  type?: string;
-  /** The element the operation would write to, for element operations. */
-  element?: Element;
-  /** The route pattern, for navigation. */
-  path?: string;
-  /** The URL the navigation would go to, query string included. */
-  url?: string;
-  /** The query parameters the navigation would add; the agent chose them freely. */
-  queryParams?: Record<string, string>;
-  /** The value the agent gave; `null` for a clear. */
-  value?: unknown;
-}
-
-/** What the engine may change. Without a policy, every operation is refused as `unclassified`. */
-export interface ClrMutationPolicy {
-  /** Declares what each operation would do. For a navigation, judge the whole `url`: query parameters act on load. */
-  classify(target: ClrMutationTarget): ClrMutationConsequence;
-  /** Asked before a `consequential` operation; resolving `false` refuses it. */
-  confirm?(target: ClrMutationTarget): boolean | Promise<boolean>;
-}
-
-/** The application's {@link ClrMutationPolicy}; provide it at application level with `provideClrMutationPolicy`. */
-export const CLR_MUTATION_POLICY = new InjectionToken<ClrMutationPolicy>('CLR_MUTATION_POLICY');
-
-/**
- * Enables the mutation engine with the application's policy. Provide it at application level, not in a lazy route.
- * ```ts
- * provideClrMutationPolicy({ classify: t => (t.operation === 'navigate' ? 'consequential' : 'reversible') });
- * ```
- */
-export function provideClrMutationPolicy(policy: ClrMutationPolicy): EnvironmentProviders {
-  return makeEnvironmentProviders([{ provide: CLR_MUTATION_POLICY, useValue: policy }]);
-}
-
-/**
- * Why an operation was not applied; `detail` says more. `unclassified`: no policy. `forbidden`: the policy forbids it,
- * or calls it consequential with no `confirm`. `declined`: `confirm` said no. `stale`: the ref names nothing now.
- * `unavailable`: the control is hidden, disabled, read-only, redacted or outside the snapshot's scope. `unsupported`:
- * the operation or the control is not one the engine handles. `invalid`: the value or the route is wrong.
- */
-export type ClrMutationRefusal =
-  'unclassified' | 'forbidden' | 'declined' | 'stale' | 'unavailable' | 'unsupported' | 'invalid';
+export type ClrMutationRefusal = 'stale' | 'unavailable' | 'unsupported' | 'invalid';
 
 /** What is true after an element operation: the value the control holds and its validity. */
 export interface ClrElementMutationResult {

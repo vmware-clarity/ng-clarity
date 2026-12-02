@@ -18,17 +18,10 @@ import { ClrInputModule } from '@clr/angular/forms/input';
 import { ClrPasswordModule } from '@clr/angular/forms/password';
 import { ClrRadioModule } from '@clr/angular/forms/radio';
 import { ClrSelectModule } from '@clr/angular/forms/select';
-import type { Mock } from 'vitest';
 
-import { allNodes, allRefs, findNode, nodeOf, refOf, settle } from './helpers.mock';
+import { allNodes, findNode, nodeOf, refOf, settle } from './helpers.mock';
 import { ClrMutationService } from './mutation-engine.service';
-import {
-  ClrElementMutationResult,
-  ClrMutationConsequence,
-  ClrMutationPolicy,
-  ClrMutationTarget,
-  provideClrMutationPolicy,
-} from './mutation.interface';
+import { ClrElementMutationResult } from './mutation.interface';
 import { resolveWriteTarget } from './write';
 import { ClrPageContext } from '../interfaces/context.interface';
 import { ClrContextService } from '../providers/contextual-engine.service';
@@ -185,48 +178,14 @@ const IMPORTS = [
 ];
 
 describe('ClrMutationService', () => {
-  describe('without a policy', () => {
-    let fixture: ComponentFixture<Host>;
-
-    beforeEach(async () => {
-      TestBed.configureTestingModule({ imports: IMPORTS, declarations: [Host] });
-      fixture = TestBed.createComponent(Host);
-      await settle(fixture);
-    });
-
-    afterEach(() => fixture.destroy());
-
-    it('hands out no refs and refuses everything as unclassified', async () => {
-      const snapshot = TestBed.inject(ClrContextService)['read'](undefined);
-      expect(allRefs(snapshot.components)).toEqual([]);
-
-      const report = await TestBed.inject(ClrMutationService).apply([
-        { operation: 'setValue', ref: 'e1', value: 'x' },
-        { operation: 'navigate', path: '/' },
-      ]);
-
-      expect(report.results.map(result => result.refused)).toEqual(['unclassified', 'unclassified']);
-      expect(report.results.every(result => !result.applied)).toBe(true);
-    });
-  });
-
-  describe('with a policy', () => {
+  describe('apply', () => {
     let fixture: ComponentFixture<Host>;
     let host: Host;
     let contextEngine: ClrContextService;
     let engine: ClrMutationService;
-    let classify: Mock<(target: ClrMutationTarget) => ClrMutationConsequence>;
-    let confirm: Mock<(target: ClrMutationTarget) => boolean | Promise<boolean>>;
 
     beforeEach(async () => {
-      classify = vi.fn().mockReturnValue('reversible');
-      confirm = vi.fn().mockReturnValue(true);
-      const policy: ClrMutationPolicy = { classify: target => classify(target), confirm: target => confirm(target) };
-      TestBed.configureTestingModule({
-        imports: IMPORTS,
-        declarations: [Host],
-        providers: [provideClrMutationPolicy(policy)],
-      });
+      TestBed.configureTestingModule({ imports: IMPORTS, declarations: [Host] });
       fixture = TestBed.createComponent(Host);
       host = fixture.componentInstance;
       await settle(fixture);
@@ -601,142 +560,33 @@ describe('ClrMutationService', () => {
       });
     });
 
-    describe('policy', () => {
-      it('gives the policy the resolved target', async () => {
-        const ref = refOf(snapshot(), 'Cluster');
-        await set(ref, 'Alpha cluster');
-
-        expect(classify).toHaveBeenCalledWith(
-          expect.objectContaining({
-            operation: 'setValue',
-            ref,
-            label: 'Cluster',
-            type: 'combobox',
-            value: 'Alpha cluster',
-          })
-        );
-        // A component that translates the value itself keeps its model to itself.
-        expect('modelValue' in classify.mock.lastCall[0]).toBe(false);
-      });
-
-      it('refuses what the policy forbids', async () => {
-        classify.mockReturnValue('forbidden');
-        const result = await set(refOf(snapshot(), 'Name'), 'x');
-
-        expect(result.refused).toBe('forbidden');
-        expect(host.form.value.name).toBe('seed');
-      });
-
-      it('asks before a consequential operation and honours the answer', async () => {
-        classify.mockReturnValue('consequential');
-        const ref = refOf(snapshot(), 'Name');
-
-        confirm.mockReturnValue(Promise.resolve(false));
-        expect((await set(ref, 'x')).refused).toBe('declined');
-        expect(host.form.value.name).toBe('seed');
-
-        confirm.mockReturnValue(true);
-        expect((await set(ref, 'Ada')).applied).toBe(true);
-        expect(confirm).toHaveBeenCalledWith(expect.objectContaining({ ref, value: 'Ada' }));
-      });
-
-      it('writes what the person confirmed in a modal dialog of the application, while that dialog is still leaving', async () => {
-        classify.mockReturnValue('consequential');
-        const ref = refOf(snapshot(), 'Name');
-        const dialog = document.createElement('div');
-        dialog.setAttribute('role', 'dialog');
-        dialog.setAttribute('aria-modal', 'true');
-        dialog.textContent = 'Change the name?';
-        // The application asks in its own modal, and answers before the dialog is gone.
-        confirm.mockImplementation(() => {
-          document.body.appendChild(dialog);
-          return Promise.resolve(true);
-        });
-        try {
-          const result = await set(ref, 'Ada');
-          expect(result.applied).toBe(true);
-          expect(host.form.value.name).toBe('Ada');
-        } finally {
-          dialog.remove();
-        }
-      });
-
-      it('still refuses a write behind a modal dialog that was open before the question', async () => {
-        classify.mockReturnValue('consequential');
+    describe('page changes', () => {
+      it('refuses a write behind an open modal dialog', async () => {
         const ref = refOf(snapshot(), 'Name');
         const dialog = document.createElement('div');
         dialog.setAttribute('role', 'dialog');
         dialog.setAttribute('aria-modal', 'true');
         dialog.textContent = 'Session expiring';
-        let asked = false;
-        confirm.mockImplementation(() => {
-          asked = true;
-          return true;
-        });
         document.body.appendChild(dialog);
         try {
           expect((await set(ref, 'Ada')).refused).toBe('unavailable');
-          expect(asked).toBe(false);
+          expect(host.form.value.name).toBe('seed');
         } finally {
           dialog.remove();
         }
       });
 
-      it('refuses as stale a write whose field was renamed while the person was asked', async () => {
-        classify.mockReturnValue('consequential');
-        const ref = refOf(snapshot(), 'Name');
+      it('refuses as stale a write whose field was renamed since the snapshot, read again or not', async () => {
         const label = fixture.nativeElement.querySelector('clr-input-container label') as HTMLLabelElement;
-        // The field is relabelled in place while the question is open, and the page is read again.
-        confirm.mockImplementation(() => {
-          label.textContent = 'My name';
-          snapshot();
-          return true;
-        });
-
-        const result = await set(ref, 'Ada');
-
-        expect(result.refused).toBe('stale');
-        expect(host.form.value.name).toBe('seed');
-      });
-
-      it('refuses as stale a write whose field was renamed while the person was asked, with no new snapshot', async () => {
-        classify.mockReturnValue('consequential');
         const ref = refOf(snapshot(), 'Name');
-        const label = fixture.nativeElement.querySelector('clr-input-container label') as HTMLLabelElement;
-        confirm.mockImplementation(() => {
-          label.textContent = 'Account name';
-          return true;
-        });
+        label.textContent = 'Account name';
+        expect((await set(ref, 'Ada')).refused).toBe('stale');
 
-        const result = await set(ref, 'Ada');
-
-        expect(result.refused).toBe('stale');
+        const again = refOf(snapshot(), 'Account name');
+        label.textContent = 'My name';
+        snapshot();
+        expect((await set(again, 'Ada')).refused).toBe('stale');
         expect(host.form.value.name).toBe('seed');
-      });
-
-      it('writes the option the agent named as it is bound once the person has answered', async () => {
-        classify.mockReturnValue('consequential');
-        const ref = refOf(snapshot(), 'Item');
-        const replacement: Item = { id: 2, label: 'Two' };
-        confirm.mockImplementation(() => {
-          // Tracked by id, the option element stays and only its ngValue changes.
-          host.items = [ITEMS[0], replacement];
-          fixture.changeDetectorRef.markForCheck();
-          fixture.detectChanges();
-          return true;
-        });
-
-        const result = await set(ref, 'Two');
-
-        expect(result.applied).toBe(true);
-        expect(host.form.value.item).toBe(replacement);
-      });
-
-      it('treats a policy that throws as forbidding', async () => {
-        classify.mockImplementation(() => {
-          throw new Error('boom');
-        });
-        expect((await set(refOf(snapshot(), 'Name'), 'x')).refused).toBe('forbidden');
       });
     });
 

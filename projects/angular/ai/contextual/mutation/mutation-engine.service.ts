@@ -6,19 +6,16 @@
  */
 
 import { ApplicationRef, inject, Injectable, NgZone } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, UrlTree } from '@angular/router';
 
 import { ContextRefRegistryService } from './context-ref-registry.service';
 import {
-  CLR_MUTATION_POLICY,
   ClrClearOperation,
   ClrElementMutationResult,
-  ClrMutationConsequence,
   ClrMutationOperation,
   ClrMutationRefusal,
   ClrMutationReport,
   ClrMutationResult,
-  ClrMutationTarget,
   ClrNavigateOperation,
   ClrNavigationMutationResult,
   ClrSetValueOperation,
@@ -34,9 +31,8 @@ import {
   WriteTarget,
   writeValue,
 } from './write';
-import { attempt } from '../attempt';
 import { SchemaValidator } from '../conform';
-import { isOutsideSnapshot, openModalDialogs } from '../dom/walk';
+import { isOutsideSnapshot } from '../dom/walk';
 import { ClrContextSnapshotOptions } from '../interfaces/context.interface';
 import { ClrContextService } from '../providers/contextual-engine.service';
 import { availableRoutes } from '../routes';
@@ -47,14 +43,14 @@ const STALE_REF =
   'The ref names nothing on the page now: the node is gone or changed since the snapshot. Take a new snapshot and use its refs.';
 
 /**
- * Fills form controls and navigates for an AI agent, from the refs and routes in snapshots; never submits or clicks.
+ * Fills form controls and navigates, from the refs and routes in snapshots; never submits or clicks. It writes what
+ * it is given: the application decides which operations to apply and asks the user first where it wants to.
  * For application code only: results carry the page's values.
  */
 @Injectable({ providedIn: 'root' })
 export class ClrMutationService {
   private readonly context = inject(ClrContextService);
   private readonly refs = inject(ContextRefRegistryService);
-  private readonly policy = inject(CLR_MUTATION_POLICY, { optional: true });
   private readonly router = inject(Router, { optional: true });
   private readonly zone = inject(NgZone);
   private readonly application = inject(ApplicationRef);
@@ -93,19 +89,9 @@ export class ClrMutationService {
     operation: ClrMutationOperation,
     options: ResolvedSnapshotOptions
   ): Promise<ClrMutationResult> {
-    let prepared = this.prepare(operation, options);
+    const prepared = this.prepare(operation, options);
     if ('refused' in prepared) {
       return refusal(operation, prepared.refused, prepared.detail);
-    }
-    const blocked = this.verdict(prepared.consequence);
-    if (blocked) {
-      return refusal(operation, blocked.refused, blocked.detail);
-    }
-    if (prepared.consequence === 'consequential') {
-      prepared = await this.confirmAndRecheck(operation, prepared, options);
-      if ('refused' in prepared) {
-        return refusal(operation, prepared.refused, prepared.detail);
-      }
     }
     if (prepared.kind === 'navigate') {
       return this.navigate(prepared);
@@ -125,38 +111,6 @@ export class ClrMutationService {
     return { operation: prepared.operation.operation, ref: prepared.operation.ref, ...outcome };
   }
 
-  /** Prepares again after confirmation: the operation runs only if it still writes to the same element or URL. */
-  private async confirmAndRecheck(
-    operation: ClrMutationOperation,
-    prepared: Prepared,
-    options: ResolvedSnapshotOptions
-  ): Promise<Prepared | Refused> {
-    // Modals open now are obstacles; one the application opens to ask the person is not.
-    const knownModals = new Set(
-      prepared.kind === 'write' ? openModalDialogs(prepared.write.control.ownerDocument) : []
-    );
-    const confirmed = await Promise.resolve()
-      .then(() => this.policy?.confirm?.(prepared.target))
-      .catch(() => false);
-    if (confirmed !== true) {
-      return { refused: 'declined', detail: 'The application declined the operation.' };
-    }
-    await this.catchUp();
-    const again = this.prepare(operation, options, knownModals);
-    if (
-      'refused' in again ||
-      (again.consequence === prepared.consequence &&
-        again.target.element === prepared.target.element &&
-        again.target.url === prepared.target.url)
-    ) {
-      return again;
-    }
-    return {
-      refused: 'stale',
-      detail: 'The page changed while the operation waited for confirmation. Take a new snapshot and ask again.',
-    };
-  }
-
   /** Checks every view (zoneless apps, writes outside the zone) and lets scheduled work run. */
   private async catchUp(): Promise<void> {
     this.zone.run(() => this.application.tick());
@@ -167,14 +121,7 @@ export class ClrMutationService {
     return this.context.resolveScope(snapshotOptions);
   }
 
-  private prepare(
-    operation: ClrMutationOperation,
-    options: ResolvedSnapshotOptions,
-    knownModals?: ReadonlySet<Element>
-  ): Prepared | Refused {
-    if (!this.policy) {
-      return { refused: 'unclassified', detail: 'The application has not provided a mutation policy.' };
-    }
+  private prepare(operation: ClrMutationOperation, options: ResolvedSnapshotOptions): Prepared | Refused {
     if (!operation || typeof operation !== 'object') {
       return { refused: 'unsupported', detail: 'An operation is expected.' };
     }
@@ -203,7 +150,7 @@ export class ClrMutationService {
     if (!ref || nameOf(ref.elements) !== ref.name) {
       return { refused: 'stale', detail: STALE_REF };
     }
-    const resolution = resolveWriteTarget(ref, options, knownModals);
+    const resolution = resolveWriteTarget(ref, options);
     if ('refused' in resolution) {
       return resolution;
     }
@@ -220,15 +167,7 @@ export class ClrMutationService {
     if (coerced.refused !== undefined) {
       return { refused: 'invalid', detail: coerced.refused };
     }
-    const target: ClrMutationTarget = {
-      operation: operation.operation,
-      ref: operation.ref,
-      label: write.label,
-      type: write.type,
-      element: write.element,
-      value: operation.operation === 'clear' ? null : operation.value,
-    };
-    return { kind: 'write', operation, target, consequence: this.classify(target), write, value: coerced.value };
+    return { kind: 'write', operation, write, value: coerced.value };
   }
 
   private prepareNavigation(operation: ClrNavigateOperation): PreparedNavigation | Refused {
@@ -249,47 +188,24 @@ export class ClrMutationService {
     if (filled.invalid !== undefined) {
       return { refused: 'invalid', detail: `The "${filled.invalid}" parameter cannot be "." or "..".` };
     }
-    const queryParams = plainStrings(operation.queryParams);
-    const url = this.router.serializeUrl(urlTreeFor(filled.segments, queryParams));
-    const target: ClrMutationTarget = { operation: 'navigate', path: operation.path, url, queryParams };
     return {
       kind: 'navigate',
       operation,
-      target,
-      consequence: this.classify(target),
       router: this.router,
-      segments: filled.segments,
+      url: urlTreeFor(filled.segments, plainStrings(operation.queryParams)),
     };
   }
 
   private async navigate(prepared: PreparedNavigation): Promise<ClrNavigationMutationResult> {
-    const { operation, router, segments, target } = prepared;
+    const { operation, router, url } = prepared;
     const result: ClrNavigationMutationResult = { operation: 'navigate', path: operation.path, applied: false };
     try {
-      result.applied = await this.zone.run(() => router.navigateByUrl(urlTreeFor(segments, target.queryParams)));
+      result.applied = await this.zone.run(() => router.navigateByUrl(url));
     } catch (error) {
       result.detail = error instanceof Error ? error.message : 'The navigation failed.';
     }
     result.url = router.url;
     return result;
-  }
-
-  private classify(target: ClrMutationTarget): ClrMutationConsequence {
-    const verdict = attempt(() => this.policy?.classify(target), 'forbidden');
-    return verdict === 'reversible' || verdict === 'consequential' ? verdict : 'forbidden';
-  }
-
-  private verdict(consequence: ClrMutationConsequence): Refused | null {
-    if (consequence === 'forbidden') {
-      return { refused: 'forbidden', detail: 'The application forbids this operation.' };
-    }
-    if (consequence === 'consequential' && !this.policy?.confirm) {
-      return {
-        refused: 'forbidden',
-        detail: 'The application calls this consequential and has no way to confirm it.',
-      };
-    }
-    return null;
   }
 }
 
@@ -298,8 +214,6 @@ type Prepared = PreparedWrite | PreparedNavigation;
 interface PreparedWrite {
   kind: 'write';
   operation: ClrSetValueOperation | ClrClearOperation;
-  target: ClrMutationTarget;
-  consequence: ClrMutationConsequence;
   write: WriteTarget;
   /** What the form control is given. */
   value: unknown;
@@ -308,10 +222,8 @@ interface PreparedWrite {
 interface PreparedNavigation {
   kind: 'navigate';
   operation: ClrNavigateOperation;
-  target: ClrMutationTarget;
-  consequence: ClrMutationConsequence;
   router: Router;
-  segments: string[];
+  url: UrlTree;
 }
 
 interface Refused {

@@ -10,13 +10,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import {
-  ClrContextService,
-  ClrElementMutationResult,
-  ClrMutationService,
-  ClrPageContext,
-  provideClrMutationPolicy,
-} from '@clr/angular/ai';
+import { ClrContextService, ClrElementMutationResult, ClrMutationService, ClrPageContext } from '@clr/angular/ai';
 import { ClrComponentContext, ClrContextIgnore, ClrContextRedact, elementMutatorOf } from '@clr/angular/utils';
 
 import { ClrDatagrid } from './datagrid';
@@ -357,7 +351,6 @@ describe('ClrDatagrid element mutator', () => {
         ExpandedDetailHost,
         NumberedHost,
       ],
-      providers: [provideClrMutationPolicy({ classify: () => 'reversible' })],
     });
   });
 

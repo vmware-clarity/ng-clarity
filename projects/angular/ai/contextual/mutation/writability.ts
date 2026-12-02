@@ -12,13 +12,13 @@ export type ClrWriteObstacle = 'hidden' | 'redacted' | 'disabled' | 'readOnly';
 
 /**
  * Why the engine must not write to this element, or `null`: what a snapshot would not show, behind a modal,
- * or disabled. `knownModals` excludes the dialog the application used to ask for confirmation.
+ * or disabled.
  */
-export function writeObstacle(element: Element, knownModals?: ReadonlySet<Element>): ClrWriteObstacle | null {
+export function writeObstacle(element: Element): ClrWriteObstacle | null {
   if (isHiddenFromEngine(element)) {
     return 'hidden';
   }
-  const modal = topmostModal(element.ownerDocument, knownModals);
+  const modal = topmostModal(element.ownerDocument);
   if (modal && !modal.contains(element)) {
     return 'hidden';
   }
@@ -37,7 +37,7 @@ export function writeObstacle(element: Element, knownModals?: ReadonlySet<Elemen
   return null;
 }
 
-export function topmostModal(document: Document, knownModals?: ReadonlySet<Element>): Element | null {
-  const modals = openModalDialogs(document).filter(dialog => !knownModals || knownModals.has(dialog));
+export function topmostModal(document: Document): Element | null {
+  const modals = openModalDialogs(document);
   return modals[modals.length - 1] ?? null;
 }
