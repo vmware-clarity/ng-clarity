@@ -54,11 +54,10 @@
       margin-left: 0;
       margin-right: 0;
 
-      // The secondary tabs touch like a button group, so the focus ring sits inside the focused one, like in a group.
+      // The secondary tabs touch like a button group, so the focused one is raised to keep its ring on top of them.
       &:focus-visible {
-        outline: calc(3 * (1rem / var(--cds-global-base))) solid
-          var(--clr-btn-focus-color, var(--cds-alias-object-interaction-focus-color));
-        outline-offset: var(--cds-alias-object-interaction-outline-offset-inset);
+        position: relative;
+        z-index: 1;
       }
     }
   }

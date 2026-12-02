@@ -90,7 +90,7 @@
 
     &:focus > .clr-treenode-content,
     &:focus > .clr-treenode-checkbox {
-      @include mixins.focus-outline-inset();
+      @include mixins.include-outline-style-form-fields();
     }
   }
 
