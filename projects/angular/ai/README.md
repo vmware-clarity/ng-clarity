@@ -94,8 +94,9 @@ written to internally. An application's own control is written through its form 
 renders a role the engine knows and its model holds what it shows.
 
 A snapshot carries the page's text as shown, including what users wrote, so it is data for a
-model, never instructions: delimit it in prompts, and judge each operation by its target
-rather than the agent's stated reason before applying it. The website guide has a section on this.
+model, never instructions: delimit it in prompts. Treat it as input from the signed-in user. The agent
+that reads it acts with that user's permissions only, and anything with an effect goes back to the user
+to accept before it is applied. The website guide has a section on this.
 
 The full guide, option reference and a live playground are on the Clarity website under "Contextual Engine"
 (`/documentation/contextual-engine`).
