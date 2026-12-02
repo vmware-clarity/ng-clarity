@@ -6,7 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { ClrIcon, ClrIconModule, ClrVerticalNavModule } from '@clr/angular';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 
 @Component({
   selector: 'clr-collapsible-vertical-nav-demo',

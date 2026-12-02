@@ -15,7 +15,9 @@ import {
   PropertyViewModel,
   PropertyViewSectionBuilder,
 } from '@clr/addons/property-view';
-import { ClarityModule } from '@clr/angular';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { angleIcon, ClarityIcons } from '@clr/angular/icon';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 
 import { AiSkillComponent } from '../../../shared/ai-skill/ai-skill.component';
 import { CodeSnippetComponent } from '../../../shared/code-snippet/code-snippet.component';
@@ -48,7 +50,8 @@ export class MyModule {}
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
-    ClarityModule,
+    ClrCheckboxModule,
+    ClrDropdownModule,
     FormsModule,
     AppfxPropertyViewModule,
     CodeSnippetComponent,
@@ -74,6 +77,7 @@ export class PropertyViewAddonDemoComponent extends ClarityDocComponent implemen
   private newCategoryId = 0;
 
   constructor() {
+    ClarityIcons.addIcons(angleIcon);
     super('property-view');
   }
 

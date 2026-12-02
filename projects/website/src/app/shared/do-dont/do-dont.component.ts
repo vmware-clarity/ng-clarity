@@ -7,7 +7,7 @@
 
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input, Input } from '@angular/core';
-import { checkIcon, ClarityIcons, ClrIcon, timesIcon, warningStandardIcon } from '@clr/angular';
+import { checkIcon, ClarityIcons, ClrIcon, timesIcon, warningStandardIcon } from '@clr/angular/icon';
 
 const TYPE_DISPLAY_TEXT = {
   do: 'Do',

@@ -8,7 +8,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { LayoutUtilitiesDemo } from './layout-utilities.demo';
 import { CodeSnippetComponent } from '../../../shared/code-snippet/code-snippet.component';
@@ -17,7 +16,6 @@ import { DocTabsModule } from '../../../shared/doc-tabs/doc-tabs.module';
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     DocTabsModule,
     CodeSnippetComponent,
     RouterModule.forChild([{ path: '', component: LayoutUtilitiesDemo }]),

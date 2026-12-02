@@ -8,7 +8,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { BasicNavDemo } from './basic-nav/basic-nav';
 import { BasicNavUsage } from './basic-nav-usage/basic-nav-usage';
@@ -435,7 +434,6 @@ const routes: Routes = [
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     DocTabsModule,
     RouterModule.forChild(routes),
     DoDontComponent,

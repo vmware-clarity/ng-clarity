@@ -8,7 +8,8 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { AppfxCertificateViewerModule } from '@clr/addons/certificate-viewer';
-import { ClarityModule } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrModalModule } from '@clr/angular/modal';
 
 import googleCerts from './google-certs.json';
 
@@ -27,7 +28,7 @@ export interface HostEntry {
   styleUrls: ['./certificate-viewer.demo.scss'],
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, ClarityModule, AppfxCertificateViewerModule],
+  imports: [CommonModule, ClrDatagridModule, ClrModalModule, AppfxCertificateViewerModule],
 })
 export class CertificateViewerDemoComponent {
   readonly googleChainPems: string[] = googleCerts;

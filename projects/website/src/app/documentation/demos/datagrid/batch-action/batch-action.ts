@@ -7,16 +7,15 @@
 
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
 import {
-  ClrDatagridModule,
-  ClrDropdownModule,
-  ClrIcon,
-  ClrIconModule,
   ClrIfOpen,
   ClrPopoverContent,
   ClrPopoverHostDirective,
   ClrStopEscapePropagationDirective,
-} from '@clr/angular';
+} from '@clr/angular/popover/common';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 
 import { StackblitzExampleComponent } from '../../../../shared/stackblitz-example/stackblitz-example.component';
 import { Inventory } from '../inventory/inventory';
@@ -128,7 +127,8 @@ import { DatePipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { Inventory } from './inventory/inventory';
 import { User } from './inventory/user';
-import { ClrDatagridModule, ClrDropdownModule } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 
 @Component({
   selector: 'app-example',

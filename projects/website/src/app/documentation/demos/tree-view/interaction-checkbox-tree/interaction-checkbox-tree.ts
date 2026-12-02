@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrSelectedState, ClrTreeViewModule } from '@clr/angular';
+import { ClrSelectedState, ClrTreeViewModule } from '@clr/angular/data/tree-view';
 
 @Component({
   selector: 'app-interaction-checkbox-tree-demo',

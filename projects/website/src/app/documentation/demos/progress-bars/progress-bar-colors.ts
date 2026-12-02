@@ -7,7 +7,7 @@
 
 import { NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrIcon, ClrIconModule } from '@clr/angular';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
 
 import { ProgBarExample } from './progbar-example';
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';

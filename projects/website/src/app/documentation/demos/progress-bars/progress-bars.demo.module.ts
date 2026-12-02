@@ -8,7 +8,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { ProgressBarAnimationsDemo } from './progress-bar-animations';
 import { ProgressBarCardsDemo } from './progress-bar-cards';
@@ -30,7 +29,6 @@ import { StyleDocsComponent } from '../../../shared/style-docs/style-docs.compon
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     DocTabsModule,
     RouterModule.forChild([{ path: '', component: ProgressBarsDemo }]),
     StyleDocsComponent,

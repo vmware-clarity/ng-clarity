@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { ClarityIcons, ClrIcon, portraitIcon } from '@clr/angular';
+import { ClarityIcons, ClrIcon, portraitIcon } from '@clr/angular/icon';
 
 type DensityType = '' | 'compact';
 

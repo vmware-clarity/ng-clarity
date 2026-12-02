@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrDatagridComparatorInterface } from '@clr/angular';
+import { ClrDatagridComparatorInterface } from '@clr/angular/data/datagrid';
 
 import { User } from '../inventory/user';
 

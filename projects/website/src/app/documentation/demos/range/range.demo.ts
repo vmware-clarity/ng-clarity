@@ -8,7 +8,8 @@
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
 import { FormsModule, NgModel } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { ClrCommonFormsModule, ClrRangeModule } from '@clr/angular';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrRangeModule } from '@clr/angular/forms/range';
 
 import { RangeBasicDemo } from './range-basic.demo';
 import { DocTabActiveDirective } from '../../../shared/doc-tabs/doc-tab-active.directive';

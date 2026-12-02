@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
-import { ClrWizard, ClrWizardPage } from '@clr/angular';
+import { ClrWizard, ClrWizardPage } from '@clr/angular/wizard';
 
 @Component({
   selector: 'clr-wizard-jump-to',

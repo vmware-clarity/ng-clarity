@@ -8,7 +8,7 @@
 const sortingTS = `
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { ClrDatagridComparatorInterface, ClrDatagridModule, ClrDatagridSortOrder } from '@clr/angular';
+import { ClrDatagridComparatorInterface, ClrDatagridModule, ClrDatagridSortOrder } from '@clr/angular/data/datagrid';
 import { Inventory } from './inventory/inventory';
 import { User } from './inventory/user';
 
@@ -84,7 +84,7 @@ const sortingHTML = `
 const preSortTS = `
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { ClrDatagridModule, ClrDatagridSortOrder } from '@clr/angular';
+import { ClrDatagridModule, ClrDatagridSortOrder } from '@clr/angular/data/datagrid';
 import { Inventory } from './inventory/inventory';
 import { User } from './inventory/user';
 

@@ -8,13 +8,10 @@
 import { JsonPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  ClrAlertModule,
-  ClrCommonFormsModule,
-  ClrDatepickerModule,
-  ClrPopoverHostDirective,
-  ClrStopEscapePropagationDirective,
-} from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrDatepickerModule } from '@clr/angular/forms/datepicker';
+import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
 
 import { StackblitzExampleComponent } from '../../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -32,7 +29,7 @@ const HTML_EXAMPLE = `
 const TS_EXAMPLE = `
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { ClrFormsModule } from '@clr/angular';
+import { ClrFormsModule } from '@clr/angular/forms';
 
 @Component({
   selector: 'app-example',

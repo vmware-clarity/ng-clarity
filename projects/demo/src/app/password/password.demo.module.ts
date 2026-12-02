@@ -7,13 +7,14 @@
 
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrPasswordModule } from '@clr/angular/forms/password';
 
 import { PasswordDemo } from './password.demo';
 import { ROUTING } from './password.demo.routing';
 
 @NgModule({
-  imports: [ClarityModule, FormsModule, ROUTING],
+  imports: [ClrCheckboxModule, ClrPasswordModule, FormsModule, ROUTING],
   declarations: [PasswordDemo],
 })
 export class PasswordDemoModule {}

@@ -6,7 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
-import { ClrSpinnerModule, ClrStackBlock, ClrStackViewModule } from '@clr/angular';
+import { ClrStackBlock, ClrStackViewModule } from '@clr/angular/data/stack-view';
+import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
 
 import { RemoveStackViewHeadingsDirective } from './remove-stack-view-headings.directive';
 import { StackViewNgDemo } from './stack-view-ng-demo';
@@ -54,7 +55,9 @@ const EXAMPLE = `
 const CODE = `
 import { Component, ViewChild, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrModalModule, ClrSpinnerModule, ClrStackBlock, ClrStackViewModule } from '@clr/angular';
+import { ClrStackBlock, ClrStackViewModule } from '@clr/angular/data/stack-view';
+import { ClrModalModule } from '@clr/angular/modal';
+import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
 
 @Component({
   selector: 'app-example',

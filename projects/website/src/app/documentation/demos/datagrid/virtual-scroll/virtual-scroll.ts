@@ -10,22 +10,23 @@ import { AsyncPipe, DatePipe, JsonPipe } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
-  ClrCommonFormsModule,
   ClrDatagrid,
   ClrDatagridItemsIdentityFunction,
   ClrDatagridModule,
   ClrDatagridStateInterface,
-  ClrDropdownModule,
-  ClrIcon,
-  ClrIconModule,
-  ClrIfExpanded,
+} from '@clr/angular/data/datagrid';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrNumberInputModule } from '@clr/angular/forms/number-input';
+import { ClrRadioModule } from '@clr/angular/forms/radio';
+import { ClarityIcons, ClrIcon, ClrIconModule, noteIcon } from '@clr/angular/icon';
+import {
   ClrIfOpen,
-  ClrNumberInputModule,
   ClrPopoverContent,
   ClrPopoverHostDirective,
-  ClrRadioModule,
   ClrStopEscapePropagationDirective,
-} from '@clr/angular';
+} from '@clr/angular/popover/common';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
+import { ClrIfExpanded } from '@clr/angular/utils/conditional';
 import { Observable, Subscription } from 'rxjs';
 
 import { Examples } from './examples';
@@ -106,6 +107,7 @@ export class DatagridVirtualScrollDemo implements OnInit, OnDestroy {
     public inventory: Inventory,
     private cdr: ChangeDetectorRef
   ) {
+    ClarityIcons.addIcons(noteIcon);
     // server side at beginning
     inventory.size = this.currentPageSize * 3;
     inventory.latency = 500;

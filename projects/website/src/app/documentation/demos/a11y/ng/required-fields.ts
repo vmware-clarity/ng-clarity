@@ -8,7 +8,9 @@
 import { A11yModule } from '@angular/cdk/a11y';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ClrCommonFormsModule, ClrInputModule, ClrTabsModule } from '@clr/angular';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrTabsModule } from '@clr/angular/layout/tabs';
 
 @Component({
   selector: 'app-example',

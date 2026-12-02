@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ClrIcon } from '@clr/angular/icon';
+import { angleIcon, ClarityIcons, ClrIcon, infoCircleIcon } from '@clr/angular/icon';
 
 import { IconShapesComponent } from './icon-shapes/icon-shapes.component';
 import { AiSkillComponent } from '../../../shared/ai-skill/ai-skill.component';
@@ -81,7 +81,7 @@ const BASIC_ICONS_TEMPLATE = `
 
 const BASIC_ICONS_CLASS = `
 import { Component } from '@angular/core';
-import { ClarityIcons, ClrIcon, homeIcon, cogIcon, userIcon, bellIcon, searchIcon } from '@clr/angular';
+import { ClarityIcons, ClrIcon, homeIcon, cogIcon, userIcon, bellIcon, searchIcon } from '@clr/angular/icon';
 
 @Component({
   selector: 'app-example',
@@ -205,7 +205,7 @@ const CUSTOM_ALIASES_TEMPLATE = `
 
 const CUSTOM_ALIASES_CLASS = `
 import { Component } from '@angular/core';
-import { ClarityIcons, ClrIcon, homeIcon, userIcon } from '@clr/angular';
+import { ClarityIcons, ClrIcon, homeIcon, userIcon } from '@clr/angular/icon';
 
 @Component({
   selector: 'app-example',
@@ -260,6 +260,7 @@ export class IconsDemo extends ClarityDocComponent {
   customAliasesClass = CUSTOM_ALIASES_CLASS;
 
   constructor() {
+    ClarityIcons.addIcons(angleIcon, infoCircleIcon);
     super('icons');
   }
 }

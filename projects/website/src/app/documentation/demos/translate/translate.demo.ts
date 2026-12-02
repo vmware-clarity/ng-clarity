@@ -18,18 +18,19 @@ import {
   DateTimeKind,
   HourFormat,
 } from '@clr/addons/translate';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrSelectModule } from '@clr/angular/forms/select';
 import {
   circleIcon,
   ClarityIcons,
-  ClrAlertModule,
-  ClrCommonFormsModule,
   ClrIcon,
   ClrIconModule,
-  ClrSelectModule,
   dotCircleIcon,
   errorStandardIcon,
+  infoCircleIcon,
   successStandardIcon,
-} from '@clr/angular';
+} from '@clr/angular/icon';
 
 import { AiSkillComponent } from '../../../shared/ai-skill/ai-skill.component';
 import { DocTabComponent } from '../../../shared/doc-tabs/doc-tab.component';
@@ -103,7 +104,7 @@ export class TranslateAddonDemo extends ClarityDocComponent {
 
   constructor(readonly translateService: AppfxTranslateService) {
     super('translate');
-    ClarityIcons.addIcons(circleIcon, dotCircleIcon, successStandardIcon, errorStandardIcon);
+    ClarityIcons.addIcons(infoCircleIcon, circleIcon, dotCircleIcon, successStandardIcon, errorStandardIcon);
   }
 
   getNow(): Date {

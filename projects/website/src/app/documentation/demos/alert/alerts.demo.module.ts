@@ -8,7 +8,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { AlertsDemo } from './alerts.demo';
 import { AlertAngularAppLevelDemo } from './angular/alert-angular-app-level';
@@ -34,7 +33,6 @@ import { ThemedImageComponent } from '../../../shared/themed-image/themed-image.
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     DocTabsModule,
     StyleDocsComponent,
     NestingTableComponent,

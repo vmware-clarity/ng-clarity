@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrFocusOnViewInitModule } from '@clr/angular';
+import { ClrFocusOnViewInitModule } from '@clr/angular/utils';
 
 import { CodeSnippetComponent } from '../../../../../shared/code-snippet/code-snippet.component';
 

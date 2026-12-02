@@ -8,7 +8,9 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, viewChild } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ClrAlertModule, ClrForm, ClrFormsModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrFormsModule } from '@clr/angular/forms';
+import { ClrForm } from '@clr/angular/forms/common';
 
 @Component({
   selector: 'app-example',

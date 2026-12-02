@@ -8,7 +8,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { ColorTypeDemo } from './color-type/color-type.demo';
 import { ColorizeCapitalizeLettersPipe } from './colorize-capitalized-letters.pipe';
@@ -21,7 +20,6 @@ import { ThemedImageComponent } from '../../../shared/themed-image/themed-image.
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     DocTabsModule,
     RouterModule.forChild([{ path: '', component: TypographyDemo }]),
     DoDontComponent,

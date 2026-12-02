@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, TrackByFunction } from '@angular/core';
-import { ClrDatagridItemsIdentityFunction, ClrDatagridStateInterface } from '@clr/angular';
+import { ClrDatagridItemsIdentityFunction, ClrDatagridStateInterface } from '@clr/angular/data/datagrid';
 
 import { Inventory } from '../inventory/inventory';
 import { User } from '../inventory/user';

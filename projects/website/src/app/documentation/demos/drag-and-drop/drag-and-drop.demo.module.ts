@@ -9,7 +9,6 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { DragAndDropDemo } from './drag-and-drop.demo';
 import { CodeSnippetComponent } from '../../../shared/code-snippet/code-snippet.component';
@@ -22,7 +21,6 @@ import { ThemedImageComponent } from '../../../shared/themed-image/themed-image.
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     FormsModule,
     RouterModule.forChild([{ path: '', component: DragAndDropDemo }]),
     DocTabsModule,

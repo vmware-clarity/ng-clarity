@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
-import { ClrLoadingState } from '@clr/angular';
+import { ClrLoadingState } from '@clr/angular/utils/loading';
 
 @Component({
   selector: 'clr-buttons-demo-button-loading',

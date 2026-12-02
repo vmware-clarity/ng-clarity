@@ -7,7 +7,9 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLinkActive } from '@angular/router';
-import { ClrCommonFormsModule, ClrIcon, ClrIconModule, ClrVerticalNavModule } from '@clr/angular';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 
 @Component({
   selector: 'clr-layout-large-screen-nav',

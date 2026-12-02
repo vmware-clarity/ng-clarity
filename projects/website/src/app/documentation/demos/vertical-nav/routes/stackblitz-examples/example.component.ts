@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ClrVerticalNavModule } from '@clr/angular';
+import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 
 @Component({
   selector: 'app-example',

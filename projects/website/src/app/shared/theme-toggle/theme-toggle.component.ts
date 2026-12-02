@@ -14,7 +14,8 @@ import {
   OnDestroy,
   OnInit,
 } from '@angular/core';
-import { ClarityIcons, ClrIcon, moonIcon, sunIcon, ThemeType } from '@clr/angular';
+import { ClarityIcons, ClrIcon, moonIcon, sunIcon } from '@clr/angular/icon';
+import { ThemeType } from '@clr/angular/utils';
 import { Observable, Subscription } from 'rxjs';
 
 import { ThemeLockService } from './theme-lock.service';

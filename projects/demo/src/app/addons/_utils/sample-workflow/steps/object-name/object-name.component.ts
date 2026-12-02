@@ -8,7 +8,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { OnStepActivate, OnStepValidate, StepModelHolder } from '@clr/addons/var';
-import { ClarityModule } from '@clr/angular';
+import { ClrInputModule } from '@clr/angular/forms/input';
 import { delay, filter, first, interval, map, Observable, of, race, Subject, tap } from 'rxjs';
 
 import { ObjectNameModel } from './object-name.model';
@@ -16,7 +16,7 @@ import { ObjectNameModel } from './object-name.model';
 @Component({
   selector: 'clr-demo-object-name',
   standalone: true,
-  imports: [ClarityModule, FormsModule],
+  imports: [ClrInputModule, FormsModule],
   templateUrl: 'object-name.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
 })

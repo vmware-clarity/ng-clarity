@@ -8,7 +8,8 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ClarityIcons, ClrDatagridModule, ClrIcon, pencilIcon, trashIcon } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClarityIcons, ClrIcon, pencilIcon, trashIcon } from '@clr/angular/icon';
 
 import { EXAMPLES } from './examples';
 import { StackblitzExampleComponent } from '../../../../shared/stackblitz-example/stackblitz-example.component';

@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrAlertModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
 
 import { ModalAngularAlternateCloseDemo } from './modal-angular-alt-close-demo';
 import { ModalAngularNotClosableDemo } from './modal-angular-not-closable';

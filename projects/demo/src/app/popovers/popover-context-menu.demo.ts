@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrPopoverCommonModule, ClrPopoverService } from '@clr/angular';
+import { ClrPopoverCommonModule, ClrPopoverService } from '@clr/angular/popover/common';
 
 @Component({
   selector: 'clr-popover-context-menu-demo',

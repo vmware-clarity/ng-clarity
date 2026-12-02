@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, input, Input } from '@angular/core';
-import { ClrAlertModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
 
 export interface ComponentList {
   component: string;

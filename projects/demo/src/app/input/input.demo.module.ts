@@ -7,13 +7,13 @@
 
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrInputModule } from '@clr/angular/forms/input';
 
 import { InputDemo } from './input.demo';
 import { ROUTING } from './input.demo.routing';
 
 @NgModule({
-  imports: [ClarityModule, FormsModule, ROUTING],
+  imports: [ClrInputModule, FormsModule, ROUTING],
   declarations: [InputDemo],
 })
 export class InputDemoModule {}

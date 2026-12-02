@@ -8,13 +8,13 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrSelectModule } from '@clr/angular/forms/select';
 
 import { SelectsDemo } from './selects.demo';
 import { ROUTING } from './selects.demo.routing';
 
 @NgModule({
-  imports: [CommonModule, ClarityModule, FormsModule, ROUTING],
+  imports: [CommonModule, ClrSelectModule, FormsModule, ROUTING],
   declarations: [SelectsDemo],
   exports: [SelectsDemo],
 })

@@ -6,7 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
-import { ClrIcon, ClrPopoverCommonModule, ClrPopoverContent, ClrPopoverService } from '@clr/angular';
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrPopoverCommonModule, ClrPopoverContent, ClrPopoverService } from '@clr/angular/popover/common';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -41,13 +42,8 @@ const EXAMPLE = `
 
 const EXAMPLE_TS = `
 import { Component } from '@angular/core';
-import {
-  ClarityIcons,
-  ClrPopoverService,
-  homeIcon,
-  timesIcon,
-  ClrPopoverCommonModule,
-} from '@clr/angular';
+import { ClarityIcons, homeIcon, timesIcon } from '@clr/angular/icon';
+import { ClrPopoverService, ClrPopoverCommonModule } from '@clr/angular/popover/common';
 
 @Component({
   selector: 'app-popover-example',

@@ -7,7 +7,8 @@
 
 import { ConnectedPosition } from '@angular/cdk/overlay';
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
-import { ClrIcon, ClrPopoverCommonModule, ClrPopoverContent, ClrPopoverService } from '@clr/angular';
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrPopoverCommonModule, ClrPopoverContent, ClrPopoverService } from '@clr/angular/popover/common';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -38,7 +39,7 @@ const HTML = `
 const CODE = `
 import { ConnectedPosition } from '@angular/cdk/overlay';
 import { Component } from '@angular/core';
-import { ClrPopoverService, ClrPopoverCommonModule } from '@clr/angular';
+import { ClrPopoverService, ClrPopoverCommonModule } from '@clr/angular/popover/common';
 
 @Component({
   selector: 'app-popover-fallback',

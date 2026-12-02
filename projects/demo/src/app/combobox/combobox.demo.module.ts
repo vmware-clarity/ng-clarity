@@ -8,13 +8,14 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrComboboxModule } from '@clr/angular/forms/combobox';
+import { ClrLoadingModule } from '@clr/angular/utils/loading';
 
 import { ComboboxDemo } from './combobox.demo';
 import { ROUTING } from './combobox.demo.routing';
 
 @NgModule({
-  imports: [CommonModule, ClarityModule, FormsModule, ReactiveFormsModule, ROUTING],
+  imports: [CommonModule, ClrComboboxModule, ClrLoadingModule, FormsModule, ReactiveFormsModule, ROUTING],
   declarations: [ComboboxDemo],
   exports: [ComboboxDemo],
 })

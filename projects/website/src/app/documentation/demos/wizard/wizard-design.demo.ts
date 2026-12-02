@@ -7,20 +7,17 @@
 
 import { ChangeDetectionStrategy, Component, viewChild, viewChildren } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrSelectModule } from '@clr/angular/forms/select';
 import {
   boltIcon,
   bullseyeIcon,
   ClarityIcons,
   cloudIcon,
-  ClrAlertModule,
-  ClrCommonFormsModule,
   ClrIcon,
   ClrIconModule,
-  ClrInputModule,
-  ClrSelectModule,
-  ClrWizard,
-  ClrWizardModule,
-  ClrWizardPage,
   dashboardIcon,
   flameIcon,
   happyFaceIcon,
@@ -33,7 +30,8 @@ import {
   talkBubblesIcon,
   uploadCloudIcon,
   wifiIcon,
-} from '@clr/angular';
+} from '@clr/angular/icon';
+import { ClrWizard, ClrWizardModule, ClrWizardPage } from '@clr/angular/wizard';
 
 import { WizardBasic } from './wizard-basic.demo';
 import { disableFocusTrapProvider } from '../../../shared/disable-focus-trap/disable-focus-trap.provider';

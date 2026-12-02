@@ -7,7 +7,8 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrCommonFormsModule, ClrRangeModule } from '@clr/angular';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrRangeModule } from '@clr/angular/forms/range';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -50,13 +51,13 @@ const rangeChangeHTML = `
 const CODE1 = `
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrRangeModule } from '@clr/angular/forms/range';
 @Component({
   selector: 'app-example',
   templateUrl: './example.component.html',
   styleUrl: './example.component.scss',
 
-  imports: [ClarityModule, FormsModule],
+  imports: [ClrRangeModule, FormsModule],
 })
 export class ExampleComponent {
   input = {
@@ -70,13 +71,13 @@ export class ExampleComponent {
 const CODE2 = `
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrRangeModule } from '@clr/angular/forms/range';
 @Component({
   selector: 'app-example',
   templateUrl: './example.component.html',
   styleUrl: './example.component.scss',
 
-  imports: [ClarityModule, FormsModule],
+  imports: [ClrRangeModule, FormsModule],
 })
 export class ExampleComponent {
   rangeInput = 36;

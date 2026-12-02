@@ -8,7 +8,11 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrRadioModule } from '@clr/angular/forms/radio';
+import { ClrSelectModule } from '@clr/angular/forms/select';
 
 import { IconColorsDemo } from './icon-colors';
 import { IconInverseColorDemo } from './icon-inverse-color';
@@ -22,7 +26,16 @@ import { ROUTING } from './iconography.demo.routing';
 import { IconsViewBoxTestDemo } from './icons-view-box-test.demo';
 
 @NgModule({
-  imports: [CommonModule, ClarityModule, FormsModule, ROUTING],
+  imports: [
+    CommonModule,
+    ClrAlertModule,
+    ClrCheckboxModule,
+    ClrInputModule,
+    ClrRadioModule,
+    ClrSelectModule,
+    FormsModule,
+    ROUTING,
+  ],
   declarations: [
     IconsDemo,
     IconColorsDemo,

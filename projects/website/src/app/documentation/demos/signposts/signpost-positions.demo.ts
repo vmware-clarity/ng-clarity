@@ -7,15 +7,15 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrSelectModule } from '@clr/angular/forms/select';
 import {
-  ClrCommonFormsModule,
   ClrIfOpen,
   ClrPopoverContent,
   ClrPopoverHostDirective,
-  ClrSelectModule,
-  ClrSignpostModule,
   ClrStopEscapePropagationDirective,
-} from '@clr/angular';
+} from '@clr/angular/popover/common';
+import { ClrSignpostModule } from '@clr/angular/popover/signpost';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -41,7 +41,8 @@ const html = `
 const code = `
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrSelectModule, ClrSignpostModule } from '@clr/angular';
+import { ClrSelectModule } from '@clr/angular/forms/select';
+import { ClrSignpostModule } from '@clr/angular/popover/signpost';
 
 @Component({
   selector: 'app-example',

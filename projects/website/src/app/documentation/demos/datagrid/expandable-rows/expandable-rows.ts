@@ -8,19 +8,14 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  ClrAlertModule,
-  ClrCheckboxModule,
-  ClrCommonFormsModule,
-  ClrDatagridModule,
-  ClrDatagridStringFilterInterface,
-  ClrIcon,
-  ClrIconModule,
-  ClrIfExpanded,
-  ClrPopoverHostDirective,
-  ClrRadioModule,
-  ClrStopEscapePropagationDirective,
-} from '@clr/angular';
+import { ClrDatagridModule, ClrDatagridStringFilterInterface } from '@clr/angular/data/datagrid';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrRadioModule } from '@clr/angular/forms/radio';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
+import { ClrIfExpanded } from '@clr/angular/utils/conditional';
 
 import { EXAMPLES } from './examples';
 import { CodeSnippetComponent } from '../../../../shared/code-snippet/code-snippet.component';

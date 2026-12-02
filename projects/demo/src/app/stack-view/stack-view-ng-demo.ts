@@ -6,7 +6,7 @@
  */
 
 import { Directive, signal, ViewChild } from '@angular/core';
-import { ClrStackBlock } from '@clr/angular';
+import { ClrStackBlock } from '@clr/angular/data/stack-view';
 
 @Directive()
 export class StackViewNgDemo {

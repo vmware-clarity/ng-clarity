@@ -7,8 +7,7 @@
 
 import { ChangeDetectionStrategy, Component, OnDestroy, signal } from '@angular/core';
 import { AppfxDatagridModule, ColumnDefinition, DatagridTreeConfig, TreeExpandedState } from '@clr/addons/datagrid';
-import { ClrDatagridStateInterface } from '@clr/angular';
-import { SelectionType } from '@clr/angular/data/datagrid';
+import { ClrDatagridStateInterface, SelectionType } from '@clr/angular/data/datagrid';
 import { Observable, of, Subscription } from 'rxjs';
 import { delay } from 'rxjs/operators';
 
