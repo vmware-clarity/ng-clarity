@@ -16,6 +16,7 @@ import * as i0 from '@angular/core';
 import * as i2 from '@angular/common';
 import { InjectionToken } from '@angular/core';
 import { Injector } from '@angular/core';
+import { IterableDiffers } from '@angular/core';
 import { NgZone } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Observer } from 'rxjs';
@@ -28,6 +29,7 @@ import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
 import { Subscription } from 'rxjs';
 import { TemplateRef } from '@angular/core';
+import { TrackByFunction } from '@angular/core';
 import { Type } from '@angular/core';
 import { ViewContainerRef } from '@angular/core';
 
@@ -484,6 +486,27 @@ export class ClrIfExpanded implements OnInit, OnDestroy {
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrIfExpanded, [{
         optional: true;
     }, null, null, null, null]>;
+}
+
+// @public
+export class ClrIterableContext<T> {
+    // (undocumented)
+    $implicit: T;
+    constructor($implicit: T,
+    ngForOf: T[], index: number, count: number);
+    // (undocumented)
+    count: number;
+    // (undocumented)
+    get even(): boolean;
+    // (undocumented)
+    get first(): boolean;
+    // (undocumented)
+    index: number;
+    // (undocumented)
+    get last(): boolean;
+    ngForOf: T[];
+    // (undocumented)
+    get odd(): boolean;
 }
 
 // @public (undocumented)
@@ -1047,6 +1070,16 @@ export class TemplateRefContainer {
     static ɵcmp: i0.ɵɵComponentDeclaration<TemplateRefContainer, "ng-component", never, {}, {}, never, ["*"], false, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<TemplateRefContainer, never>;
+}
+
+// @public
+export class TemplateRepeater<T> {
+    constructor(viewContainer: ViewContainerRef, template: TemplateRef<ClrIterableContext<T>>, differs: IterableDiffers);
+    // (undocumented)
+    get items(): ReadonlyArray<T>;
+    set items(items: ReadonlyArray<T> | null | undefined);
+    render(): void;
+    trackBy?: TrackByFunction<T>;
 }
 
 // @public (undocumented)
