@@ -410,7 +410,7 @@ describe('ClrMutationService', () => {
         expect(refused.detail).toContain('"esx-01 | Running"');
       });
 
-      it('writes nothing to a component whose category the options exclude, published or rendered', async () => {
+      it('writes nothing to a component whose type the options exclude, published or rendered', async () => {
         const page = snapshot();
         const grid = nodeOf(
           page,
@@ -424,7 +424,7 @@ describe('ClrMutationService', () => {
             { operation: 'setValue', ref: String(grid.ref), value: ['esx-02'] },
             { operation: 'setValue', ref: cluster, value: 'Beta cluster' },
           ],
-          { excludeCategories: ['collections', 'forms'] }
+          { excludeTypes: ['grid', 'combobox', 'listbox', 'textbox'] }
         );
         await settle(fixture);
 

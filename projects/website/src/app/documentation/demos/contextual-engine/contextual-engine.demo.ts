@@ -110,8 +110,12 @@ import { ClrContextService } from '@clr/angular/ai';
 
 export const appConfig = {
   providers: [
-    // Every snapshot starts from this scope.
-    provideAppInitializer(() => inject(ClrContextService).configure({ scope: 'interactive' })),
+    // Every snapshot starts from this scope: no header, navigation, footer or prose.
+    provideAppInitializer(() =>
+      inject(ClrContextService).configure({
+        scope: { excludeTypes: ['banner', 'navigation', 'contentinfo', 'paragraph', 'text'] },
+      })
+    ),
   ],
 };
 `;
@@ -119,7 +123,7 @@ export const appConfig = {
 const OPTIONS_EXAMPLE = `
 const page = await this.context.snapshot({
   root: 'main', // describe only what is inside <main>
-  excludeCategories: ['actions'], // no buttons, links or menus
+  excludeTypes: ['button', 'link'], // no buttons or links
   depth: 2, // the top-level nodes and their children, nothing deeper
 });
 `;

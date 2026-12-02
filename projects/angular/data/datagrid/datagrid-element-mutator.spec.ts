@@ -16,6 +16,9 @@ import { ClrComponentContext, ClrContextIgnore, ClrContextRedact, elementMutator
 import { ClrDatagrid } from './datagrid';
 import { ClrDatagridModule } from './datagrid.module';
 
+/** The form and its controls, as a snapshot names their types. */
+const FORM_TYPES = ['form', 'textbox', 'combobox', 'listbox', 'checkbox', 'radio', 'radiogroup', 'switch'];
+
 interface Server {
   id: number;
   name: string;
@@ -433,9 +436,9 @@ describe('ClrDatagrid element mutator', () => {
       ['ign-', 'inert-', 'int-', 'typed-'].forEach(text => expect(JSON.stringify(refused)).not.toContain(text));
     });
 
-    it('keeps its state and its selection writable when forms are excluded', async () => {
+    it('keeps its state and its selection writable when form controls are excluded', async () => {
       const host = await create(MultiHost);
-      const options = { excludeCategories: ['forms' as const] };
+      const options = { excludeTypes: FORM_TYPES };
       const node = gridOf(contextEngine['read'](options));
 
       // The select-all checkbox is in the grid's ignored header: it is no form inside the grid.
@@ -447,9 +450,9 @@ describe('ClrDatagrid element mutator', () => {
       expect(names(host.selected)).toEqual(['esx-02']);
     });
 
-    it('keeps its selection writable when forms are excluded and a cell holds a field', async () => {
+    it('keeps its selection writable when form controls are excluded and a cell holds a field', async () => {
       const host = await create(InputHost);
-      const options = { excludeCategories: ['forms' as const] };
+      const options = { excludeTypes: FORM_TYPES };
       const node = gridOf(contextEngine['read'](options));
 
       // The input belongs to its cell, the application's content: the snapshot still shows the grid.

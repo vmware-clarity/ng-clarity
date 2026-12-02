@@ -7,11 +7,9 @@
 
 import {
   capSnapshotOptions,
-  CLR_CONTEXT_CATEGORIES,
   CLR_CONTEXT_DEFAULT_OPTIONS,
-  CLR_CONTEXT_PRESETS,
-  presetOrOptions,
   resolveSnapshotOptions,
+  warnIfExclusionsAreNotLists,
   withCallOptions,
 } from './snapshot-options';
 import { CLR_CONTEXT_UNTRUSTED_OPTION_KEYS, sanitizeUntrustedSnapshotOptions } from './untrusted-options';
@@ -30,7 +28,7 @@ describe('snapshot options', () => {
       expect(resolved.includeText).toBe(true);
       expect(resolved.includeFrames).toBe(true);
       expect(resolved.depth).toBe(Infinity);
-      expect(resolved.excludeRoles).toEqual([]);
+      expect(resolved.excludeTypes).toEqual([]);
       expect(resolved.maxTextLength).toBe(100);
     });
 
@@ -59,56 +57,26 @@ describe('snapshot options', () => {
       expect(resolveSnapshotOptions({ root: 7 as unknown as string }).root).toBe('page');
     });
 
-    it('keeps only usable selectors and known categories', () => {
+    it('keeps only usable selectors and types', () => {
       const resolved = resolveSnapshotOptions({
         excludeSelectors: [' .ads ', '', 7 as unknown as string],
-        excludeCategories: ['layout', 'nonsense' as never],
+        excludeTypes: [' navigation ', '', 7 as unknown as string],
       });
       expect(resolved.excludeSelectors).toEqual(['.ads']);
-      expect(resolved.excludeCategories).toEqual(['layout']);
+      expect(resolved.excludeTypes).toEqual(['navigation']);
     });
   });
 
-  describe('categories', () => {
-    it('expand into the roles they stand for', () => {
-      expect(resolveSnapshotOptions({ excludeCategories: ['layout', 'headings'] }).excludeRoles).toEqual([
-        ...CLR_CONTEXT_CATEGORIES.layout,
-        'heading',
-      ]);
-    });
-
-    it('leave out prose and frames', () => {
-      const resolved = resolveSnapshotOptions({ excludeCategories: ['text', 'frames'] });
+  describe('types', () => {
+    it('leave out prose and frames by their types', () => {
+      const resolved = resolveSnapshotOptions({ excludeTypes: ['text', 'frame'] });
       expect(resolved.includeText).toBe(false);
       expect(resolved.includeFrames).toBe(false);
-      expect(resolved.excludeRoles).toEqual([]);
-    });
-  });
-
-  describe('presets', () => {
-    it('narrow from the full defaults', () => {
-      expect(CLR_CONTEXT_PRESETS.full).toEqual({});
-      expect(CLR_CONTEXT_PRESETS.interactive).toEqual({ excludeCategories: ['layout', 'text'] });
-      expect(resolveSnapshotOptions(CLR_CONTEXT_PRESETS.minimal)).toEqual(
-        expect.objectContaining({ focus: 'modal', excludeRoles: [...CLR_CONTEXT_CATEGORIES.layout] })
-      );
-    });
-
-    it('are handed out as copies the caller may change', () => {
-      const options = presetOrOptions('interactive');
-      options.depth = 1;
-      expect(CLR_CONTEXT_PRESETS.interactive.depth).toBeUndefined();
-    });
-
-    it('report a name that is not a preset, and give no options for it', () => {
-      const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-      expect(presetOrOptions('everything' as never)).toEqual({});
-      expect(warn).toHaveBeenCalledTimes(1);
     });
 
     it('say that an exclusion list given as something else will be ignored', () => {
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-      presetOrOptions({ excludeSelectors: '.secret' as unknown as string[] });
+      warnIfExclusionsAreNotLists({ excludeSelectors: '.secret' as unknown as string[] });
       expect(warn).toHaveBeenCalledExactlyOnceWith(
         'Clarity context options: excludeSelectors must be a list, so ".secret" was ignored.'
       );
@@ -138,10 +106,10 @@ describe('snapshot options', () => {
     });
 
     it('adds a call’s exclusions to the application’s, so an empty list removes none', () => {
-      const application = { excludeSelectors: ['nav'], excludeCategories: ['layout' as const] };
-      expect(withCallOptions(application, { excludeSelectors: ['aside'], excludeCategories: [] })).toEqual({
+      const application = { excludeSelectors: ['nav'], excludeTypes: ['navigation'] };
+      expect(withCallOptions(application, { excludeSelectors: ['aside'], excludeTypes: [] })).toEqual({
         excludeSelectors: ['nav', 'aside'],
-        excludeCategories: ['layout'],
+        excludeTypes: ['navigation'],
       });
     });
 
@@ -181,8 +149,8 @@ describe('snapshot options', () => {
     });
 
     it('adds exclusions up and keeps the ceiling’s exclusions when the request’s list is not one', () => {
-      expect(capSnapshotOptions({ excludeCategories: ['text'] }, { excludeCategories: ['layout'] })).toEqual({
-        excludeCategories: ['layout', 'text'],
+      expect(capSnapshotOptions({ excludeTypes: ['text'] }, { excludeTypes: ['navigation'] })).toEqual({
+        excludeTypes: ['navigation', 'text'],
       });
       expect(
         capSnapshotOptions({ excludeSelectors: 'x' as unknown as string[] }, { excludeSelectors: ['nav'] })
@@ -197,35 +165,34 @@ describe('snapshot options', () => {
   });
 
   describe('sanitizeUntrustedSnapshotOptions', () => {
-    it('takes the depth, categories and the page or modal scope only', () => {
-      expect(CLR_CONTEXT_UNTRUSTED_OPTION_KEYS).toEqual(['depth', 'excludeCategories', 'root']);
+    it('takes the depth, excluded types and the page or modal scope only', () => {
+      expect(CLR_CONTEXT_UNTRUSTED_OPTION_KEYS).toEqual(['depth', 'excludeTypes', 'root']);
       expect(
         sanitizeUntrustedSnapshotOptions({
           depth: 2,
-          excludeCategories: ['layout', 7, 'x'.repeat(40)],
+          excludeTypes: ['navigation', 7, 'x'.repeat(40)],
           excludeSelectors: ['nav'],
           root: 'modal',
         })
-      ).toEqual({ depth: 2, excludeCategories: ['layout'], root: 'modal' });
+      ).toEqual({ depth: 2, excludeTypes: ['navigation'], root: 'modal' });
       expect(sanitizeUntrustedSnapshotOptions({ depth: 0 })).toEqual({});
     });
 
     it('refuses a selector as the scope, and a value of the wrong kind', () => {
-      expect(sanitizeUntrustedSnapshotOptions({ root: 'main', depth: '5', excludeCategories: 'text' })).toEqual({});
+      expect(sanitizeUntrustedSnapshotOptions({ root: 'main', depth: '5', excludeTypes: 'text' })).toEqual({});
       expect(sanitizeUntrustedSnapshotOptions('nonsense')).toBeUndefined();
     });
 
-    it('bounds the category list an untrusted caller may send', () => {
+    it('bounds the type list an untrusted caller may send', () => {
       const junk = Array.from({ length: 60 }, (_, index) => `junk-${index}`);
-      expect(sanitizeUntrustedSnapshotOptions({ excludeCategories: junk })?.excludeCategories?.length).toBe(50);
+      expect(sanitizeUntrustedSnapshotOptions({ excludeTypes: junk })?.excludeTypes?.length).toBe(50);
     });
   });
 
   describe('the exported constants', () => {
     it('cannot be changed by an application, since they decide what every snapshot and caller gets', () => {
       expect(Object.isFrozen(CLR_CONTEXT_DEFAULT_OPTIONS)).toBe(true);
-      expect(Object.isFrozen(CLR_CONTEXT_PRESETS.minimal)).toBe(true);
-      expect(Object.isFrozen(CLR_CONTEXT_CATEGORIES.layout)).toBe(true);
+      expect(Object.isFrozen(CLR_CONTEXT_DEFAULT_OPTIONS.excludeTypes)).toBe(true);
       expect(Object.isFrozen(CLR_CONTEXT_UNTRUSTED_OPTION_KEYS)).toBe(true);
     });
   });

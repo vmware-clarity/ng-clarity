@@ -4,7 +4,6 @@
 
 ```ts
 
-import { AbstractControl } from '@angular/forms';
 import { AfterViewInit } from '@angular/core';
 import { AnimationCallbackEvent } from '@angular/core';
 import { CdkDrag } from '@angular/cdk/drag-drop';
@@ -35,9 +34,6 @@ import { Type } from '@angular/core';
 import { ViewContainerRef } from '@angular/core';
 
 // @public
-export const CLR_CONTEXT_CATEGORIES: Readonly<Record<ClrContextCategory, readonly string[]>>;
-
-// @public
 export const CLR_CONTEXT_DEFAULT_OPTIONS: Readonly<Required<ClrContextSnapshotOptions>>;
 
 // @public
@@ -50,19 +46,10 @@ export const CLR_CONTEXT_IGNORE_ATTRIBUTE = "data-clr-context-ignore";
 export const CLR_CONTEXT_LOADING_TYPE = "clr-loading";
 
 // @public
-export const CLR_CONTEXT_PRESETS: Readonly<Record<ClrContextPreset, Readonly<ClrContextSnapshotOptions>>>;
-
-// @public
-export const CLR_CONTEXT_PROTOCOL = "ui-context/v1";
-
-// @public
 export const CLR_CONTEXT_REDACT_ATTRIBUTE = "data-clr-context-redact";
 
 // @public
 export const CLR_CONTEXT_UNAVAILABLE_TYPE = "clr-unavailable";
-
-// @public
-export const CLR_CONTEXT_UNTRUSTED_OPTION_KEYS: readonly (keyof ClrContextSnapshotOptions)[];
 
 // @public
 export const CLR_MUTATION_MAX_OPERATIONS = 50;
@@ -347,9 +334,6 @@ export interface ClrContextAsyncCollectOptions extends ClrContextCollectOptions 
 }
 
 // @public
-export type ClrContextCategory = 'layout' | 'actions' | 'forms' | 'headings' | 'collections' | 'dialogs' | 'status' | 'images' | 'text' | 'frames';
-
-// @public
 export interface ClrContextChange {
     added: ClrComponentContext[];
     changed: ClrComponentContextChange[];
@@ -372,7 +356,7 @@ export interface ClrContextConfig {
     application?: ClrApplicationContext;
     extractors?: ClrContextDomExtractor[];
     routes?: boolean;
-    scope?: ClrContextPreset | ClrContextSnapshotOptions;
+    scope?: ClrContextSnapshotOptions;
     timeoutMs?: number;
     views?: 'all' | 'enabled';
 }
@@ -381,40 +365,6 @@ export interface ClrContextConfig {
 export interface ClrContextDomExtractor {
     extract(element: HTMLElement, options: Required<ClrContextSnapshotOptions>): ClrPublishedContext | null;
     selector: string;
-}
-
-// @public
-export interface ClrContextFrameHostOptions {
-    allowAnyOrigin?: boolean;
-    allowedOrigins?: string[];
-    minRequestIntervalMs?: number;
-    shareFormValues?: boolean;
-    shareFullUrl?: boolean;
-    snapshot?: ClrContextSnapshotOptions;
-}
-
-// @public
-export interface ClrContextFrameRequest {
-    kind: 'context-request';
-    options?: ClrContextSnapshotOptions;
-    protocol: typeof CLR_CONTEXT_PROTOCOL;
-    requestId: string;
-}
-
-// @public
-export interface ClrContextFrameRequestOptions {
-    hostOrigin?: string;
-    options?: ClrContextSnapshotOptions;
-    targetWindow?: Window;
-    timeoutMs?: number;
-}
-
-// @public
-export interface ClrContextFrameResponse {
-    context: ClrPageContext;
-    kind: 'context-response';
-    protocol: typeof CLR_CONTEXT_PROTOCOL;
-    requestId: string;
 }
 
 // @public
@@ -443,9 +393,6 @@ export class ClrContextModule {
     // (undocumented)
     static ɵmod: i0.ɵɵNgModuleDeclaration<ClrContextModule, never, [typeof ClrContext, typeof i2.ClrContextIgnore, typeof i2.ClrContextRedact], [typeof ClrContext, typeof i2.ClrContextIgnore, typeof i2.ClrContextRedact]>;
 }
-
-// @public
-export type ClrContextPreset = 'full' | 'interactive' | 'minimal';
 
 // @public
 export interface ClrContextProvider {
@@ -485,14 +432,9 @@ export class ClrContextRegistryService {
 }
 
 // @public
-export class ClrContextService implements OnDestroy {
+export class ClrContextService {
     configure(config: ClrContextConfig): void;
-    disableFrameBridge(): void;
-    enableFrameBridge(options?: ClrContextFrameHostOptions): void;
-    // (undocumented)
-    ngOnDestroy(): void;
     publish(element: Element, read: () => Partial<ClrPublishedContext> | null | undefined): () => void;
-    requestHostContext(options?: ClrContextFrameRequestOptions): Promise<ClrPageContext | null>;
     // @internal
     resolveScope(options?: ClrContextSnapshotOptions): ResolvedSnapshotOptions;
     snapshot(options?: ClrContextSnapshotOptions): Promise<ClrPageContext>;
@@ -505,8 +447,8 @@ export class ClrContextService implements OnDestroy {
 // @public
 export interface ClrContextSnapshotOptions {
     depth?: number;
-    excludeCategories?: ClrContextCategory[];
     excludeSelectors?: string[];
+    excludeTypes?: string[];
     root?: string;
 }
 
@@ -591,9 +533,6 @@ export interface ClrPageContext {
 export interface ClrPublishedContext extends ClrComponentContext {
     children?: ClrPublishedContext[];
 }
-
-// @public
-export function clrRequestHostContext(options?: ClrContextFrameRequestOptions): Promise<ClrPageContext | null>;
 
 // @public
 export interface ClrRouteContext {

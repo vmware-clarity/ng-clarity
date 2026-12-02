@@ -16,13 +16,7 @@ import { ClrContextRegistryService } from './context-registry.service';
 import { ClrContextConfig, ClrContextService } from './contextual-engine.service';
 import { annotate } from '../dom/annotations';
 import { CLR_CONTEXT_PROTOCOL, ClrContextFrameHostOptions } from '../iframe/context-frame-bridge';
-import {
-  ClrComponentContext,
-  ClrContextCategory,
-  ClrContextSnapshotOptions,
-  ClrPageContext,
-} from '../interfaces/context.interface';
-import { CLR_CONTEXT_CATEGORIES, CLR_CONTEXT_PRESETS } from '../snapshot-options';
+import { ClrComponentContext, ClrContextSnapshotOptions, ClrPageContext } from '../interfaces/context.interface';
 
 @Component({ template: '', changeDetection: ChangeDetectionStrategy.Eager })
 class RoutedComponent {}
@@ -306,8 +300,8 @@ describe('ClrContextService, configured once for the application', () => {
     return snapshot.components.map(node => node.type);
   }
 
-  it('applies a preset configured for the whole application', async () => {
-    const engine = engineWith({ scope: 'interactive' });
+  it('applies the scope configured for the whole application', async () => {
+    const engine = engineWith({ scope: { excludeTypes: ['navigation', 'paragraph', 'text'] } });
     const snapshot = await engine.snapshot({ root: 'main, nav' });
     expect(types(snapshot)).toEqual(['main']);
     expect(snapshot.components[0].children?.map(node => node.type)).toEqual(['button']);
@@ -321,21 +315,21 @@ describe('ClrContextService, configured once for the application', () => {
 
   it('adds a call’s exclusions to the application’s rather than replacing them', async () => {
     const engine = engineWith({
-      scope: { ...CLR_CONTEXT_PRESETS.interactive, root: 'main, nav', excludeSelectors: ['nav'] },
+      scope: { excludeTypes: ['paragraph', 'text'], root: 'main, nav', excludeSelectors: ['nav'] },
     });
-    expect(types(await engine.snapshot({ excludeCategories: [], excludeSelectors: [] }))).toEqual(['main']);
-    expect((await engine.snapshot({ excludeCategories: ['actions'] })).components[0].children).toBeUndefined();
+    expect(types(await engine.snapshot({ excludeTypes: [], excludeSelectors: [] }))).toEqual(['main']);
+    expect((await engine.snapshot({ excludeTypes: ['button'] })).components[0].children).toBeUndefined();
   });
 
   it('narrows to the open modal and says so', async () => {
-    const engine = engineWith({ scope: 'minimal' });
+    const engine = engineWith({ scope: { root: 'modal' } });
     const snapshot = await engine.snapshot();
     expect(snapshot.modal).toBe(true);
     expect(types(snapshot)).toEqual(['dialog']);
   });
 
-  it('accepts the options themselves, not only a preset name', async () => {
-    const engine = engineWith({ scope: { root: 'main', excludeCategories: ['text'] } });
+  it('leaves out prose by its types', async () => {
+    const engine = engineWith({ scope: { root: 'main', excludeTypes: ['paragraph', 'text'] } });
     const snapshot = await engine.snapshot();
     expect(types(snapshot)).toEqual(['main']);
     expect(snapshot.components[0].children?.map(node => node.type)).toEqual(['button']);
@@ -347,8 +341,8 @@ describe('ClrContextService, configured once for the application', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
 
     await engine.snapshot();
-    engine.configure({ scope: 'interactive' });
-    engine.configure({ scope: 'minimal' });
+    engine.configure({ scope: { depth: 2 } });
+    engine.configure({ scope: { root: 'modal' } });
 
     expect(warn.mock.calls).toEqual([
       ['ClrContextService.configure: called after a snapshot was taken; that snapshot used the defaults.'],
@@ -356,45 +350,35 @@ describe('ClrContextService, configured once for the application', () => {
     ]);
   });
 
-  it('warns about an unknown preset and reads the whole page', async () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-    const engine = engineWith({ scope: 'everything' as never });
-
-    expect(warn).toHaveBeenCalledExactlyOnceWith(
-      'Clarity context options: "everything" is not a preset; use one of full, interactive, minimal.'
-    );
-    expect(types(await engine.snapshot())).toContain('main');
-  });
-
   it('holds a caller the application does not control to the application options', async () => {
     const engine = engineWith({
-      scope: { excludeCategories: ['text', 'layout'], root: 'main, nav', depth: 2 },
+      scope: { excludeTypes: ['paragraph', 'text', 'navigation'], root: 'main, nav', depth: 2 },
     });
-    const snapshot = await frameAccessor(engine)({ excludeCategories: [], root: 'page', depth: 10 });
+    const snapshot = await frameAccessor(engine)({ excludeTypes: [], root: 'page', depth: 10 });
     expect(types(snapshot)).toEqual(['main']);
     expect(snapshot.components[0].children?.map(node => node.type)).toEqual(['button']);
   });
 
   it('does not let an untrusted caller set off a warning about the application’s options', async () => {
-    const engine = engineWith({ scope: { excludeCategories: ['layout'], root: 'main, nav' } });
+    const engine = engineWith({ scope: { excludeTypes: ['navigation'], root: 'main, nav' } });
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-    expect(types(await frameAccessor(engine)({ excludeCategories: true, excludeSelectors: 1 }))).toEqual(['main']);
+    expect(types(await frameAccessor(engine)({ excludeTypes: true, excludeSelectors: 1 }))).toEqual(['main']);
     expect(warn).not.toHaveBeenCalled();
   });
 
   it('keeps the application exclusions when a frame sends as many of its own as a list may hold', async () => {
-    const engine = engineWith({ scope: { excludeCategories: ['layout'], root: 'main, nav' } });
-    const ask = frameAccessor(engine, { snapshot: { excludeCategories: ['dialogs'] } });
+    const engine = engineWith({ scope: { excludeTypes: ['navigation'], root: 'main, nav' } });
+    const ask = frameAccessor(engine, { snapshot: { excludeTypes: ['dialog'] } });
     const junk = Array.from({ length: 60 }, (_, index) => `junk-${index}`);
 
-    expect(types(await ask({ excludeCategories: junk }))).toEqual(['main']);
+    expect(types(await ask({ excludeTypes: junk }))).toEqual(['main']);
   });
 
   it('ignores an exclusion list or a selector a frame sends, rather than failing', async () => {
-    const engine = engineWith({ scope: { excludeCategories: ['layout'], root: 'main, nav' } });
-    const ask = frameAccessor(engine, { snapshot: { excludeCategories: ['dialogs'] } });
+    const engine = engineWith({ scope: { excludeTypes: ['navigation'], root: 'main, nav' } });
+    const ask = frameAccessor(engine, { snapshot: { excludeTypes: ['dialog'] } });
 
-    expect(types(await ask({ excludeCategories: 'text', root: 'nav' }))).toEqual(['main']);
+    expect(types(await ask({ excludeTypes: 'text', root: 'nav' }))).toEqual(['main']);
   });
 });
 
@@ -638,7 +622,7 @@ function configuredService(config: ClrContextConfig): ClrContextService {
 }
 
 describe('ClrContextService, identifying the application and view', () => {
-  const quiet = { excludeCategories: Object.keys(CLR_CONTEXT_CATEGORIES) as ClrContextCategory[] };
+  const quiet: ClrContextSnapshotOptions = { depth: 1 };
   const annotations: (() => void)[] = [];
   let page: HTMLElement;
 
@@ -788,7 +772,7 @@ describe('ClrContextService, reading only enabled views', () => {
 });
 
 describe('ClrContextService, a view that changes while providers answer', () => {
-  const quiet = { excludeCategories: Object.keys(CLR_CONTEXT_CATEGORIES) as ClrContextCategory[] };
+  const quiet: ClrContextSnapshotOptions = { depth: 1 };
 
   it('describes the new view instead of mixing answers from the old one into it', async () => {
     let view = 'hosts';
@@ -858,7 +842,8 @@ describe('ClrContextService, an unrecognised views setting', () => {
 describe('ClrContextService, asynchronous providers', () => {
   let engine: ClrContextService;
   let registry: ClrContextRegistryService;
-  const quiet = { excludeCategories: Object.keys(CLR_CONTEXT_CATEGORIES) as ClrContextCategory[] };
+  // No page content, so only the providers' regions are read.
+  const quiet: ClrContextSnapshotOptions = { excludeSelectors: ['body > *'] };
 
   beforeEach(() => {
     TestBed.configureTestingModule({});

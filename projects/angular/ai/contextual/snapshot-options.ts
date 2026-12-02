@@ -7,15 +7,13 @@
 
 import { isDevMode } from '@angular/core';
 
-import { WRITABLE_ROLES } from './dom/tables/roles';
-import { ClrContextCategory, ClrContextSnapshotOptions } from './interfaces/context.interface';
-import { ownEntry } from './lookup';
+import { ClrContextSnapshotOptions } from './interfaces/context.interface';
 
 /** Default snapshot options. */
 export const CLR_CONTEXT_DEFAULT_OPTIONS: Readonly<Required<ClrContextSnapshotOptions>> = deepFreeze({
   root: 'page',
   excludeSelectors: [],
-  excludeCategories: [],
+  excludeTypes: [],
   depth: Infinity,
 });
 
@@ -28,32 +26,14 @@ export interface ResolvedSnapshotOptions extends Required<ClrContextSnapshotOpti
   focus: 'page' | 'modal';
   /** The selector `root` names, or empty for the page and the modal. */
   rootSelector: string;
-  /** The roles the excluded categories stand for. */
-  excludeRoles: string[];
-  /** `false` when the `text` category is excluded. */
+  /** `false` when `text` is excluded. */
   includeText: boolean;
-  /** `false` when the `frames` category is excluded. */
+  /** `false` when `frame` is excluded. */
   includeFrames: boolean;
   maxTextLength: number;
 }
 
-/** The roles each category stands for. `text` and `frames` leave out prose and frames. */
-export const CLR_CONTEXT_CATEGORIES: Readonly<Record<ClrContextCategory, readonly string[]>> = deepFreeze({
-  layout: ['navigation', 'banner', 'contentinfo', 'complementary'],
-  actions: ['button', 'link', 'menu', 'menubar', 'menuitem', 'menuitemcheckbox', 'menuitemradio'],
-  forms: ['form', ...WRITABLE_ROLES],
-  headings: ['heading'],
-  collections: ['grid', 'treegrid', 'table', 'list', 'tablist', 'tree'],
-  dialogs: ['dialog', 'alertdialog'],
-  status: ['alert', 'status', 'progressbar', 'meter'],
-  images: ['img', 'figure'],
-  text: [],
-  frames: [],
-});
-
-const CATEGORY_NAMES = Object.keys(CLR_CONTEXT_CATEGORIES) as ClrContextCategory[];
-
-const EXCLUSION_KEYS = ['excludeCategories', 'excludeSelectors'] as const;
+const EXCLUSION_KEYS = ['excludeTypes', 'excludeSelectors'] as const;
 
 function isExclusionKey(key: string): key is (typeof EXCLUSION_KEYS)[number] {
   return (EXCLUSION_KEYS as readonly string[]).includes(key);
@@ -105,45 +85,6 @@ function describeValue(value: unknown): string {
   return typeof value === 'object' ? 'an object' : `a ${typeof value}`;
 }
 
-function categoryRoles(categories: readonly ClrContextCategory[]): string[] {
-  return [...new Set(categories.flatMap(category => ownEntry(CLR_CONTEXT_CATEGORIES, category) ?? []))];
-}
-
-/** Named option bundles for common ways of consuming context. */
-export type ClrContextPreset = 'full' | 'interactive' | 'minimal';
-
-/** Presets from most to least verbose: `full`, `interactive` (no prose or layout) and `minimal`. */
-export const CLR_CONTEXT_PRESETS: Readonly<Record<ClrContextPreset, Readonly<ClrContextSnapshotOptions>>> = deepFreeze({
-  full: {},
-  interactive: {
-    excludeCategories: ['layout', 'text'],
-  },
-  minimal: {
-    excludeCategories: ['layout', 'text'],
-    root: 'modal',
-  },
-});
-
-/** A preset's options, or `options` as given; an unknown preset name is reported and ignored. */
-export function presetOrOptions(
-  scope: ClrContextPreset | ClrContextSnapshotOptions | undefined
-): ClrContextSnapshotOptions {
-  if (typeof scope !== 'string') {
-    warnIfExclusionsAreNotLists(scope);
-    return { ...scope };
-  }
-  const options = ownEntry(CLR_CONTEXT_PRESETS, scope);
-  if (!options) {
-    if (isDevMode()) {
-      console.warn(
-        `Clarity context options: "${scope}" is not a preset; use one of ${Object.keys(CLR_CONTEXT_PRESETS).join(', ')}.`
-      );
-    }
-    return {};
-  }
-  return { ...options };
-}
-
 /**
  * One call's options over the application's: a call's root and depth replace the application's, and its exclusion
  * lists add to them, so a call can only leave out more. A call value of the wrong type is ignored, keeping the
@@ -183,11 +124,8 @@ export function resolveSnapshotOptions(options?: ClrContextSnapshotOptions): Res
   if (Array.isArray(options?.excludeSelectors)) {
     resolved.excludeSelectors = stringList(options.excludeSelectors);
   }
-  if (Array.isArray(options?.excludeCategories)) {
-    // Validated before bounding, so junk entries cannot push real categories out.
-    resolved.excludeCategories = stringList(
-      options.excludeCategories.filter(name => CATEGORY_NAMES.includes(name as ClrContextCategory))
-    ) as ClrContextCategory[];
+  if (Array.isArray(options?.excludeTypes)) {
+    resolved.excludeTypes = stringList(options.excludeTypes);
   }
   if (typeof options?.root === 'string' && options.root.trim()) {
     resolved.root = options.root.trim();
@@ -197,9 +135,8 @@ export function resolveSnapshotOptions(options?: ClrContextSnapshotOptions): Res
     ...resolved,
     focus: resolved.root === 'modal' ? 'modal' : 'page',
     rootSelector: isSelector ? resolved.root : '',
-    excludeRoles: categoryRoles(resolved.excludeCategories),
-    includeText: !resolved.excludeCategories.includes('text'),
-    includeFrames: !resolved.excludeCategories.includes('frames'),
+    includeText: !resolved.excludeTypes.includes('text'),
+    includeFrames: !resolved.excludeTypes.includes('frame'),
     maxTextLength: MAX_TEXT_LENGTH,
   };
 }
