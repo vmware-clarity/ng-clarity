@@ -9,30 +9,13 @@ import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ClarityModule } from '@clr/angular';
 import {
-  CLR_CONTEXT_DEFAULT_OPTIONS,
-  CLR_CONTEXT_PRESETS,
-  ClrContextCategory,
   ClrContextChange,
   ClrContextIgnore,
-  ClrContextPreset,
   ClrContextService,
   ClrContextSnapshotOptions,
   clrDiffContext,
   ClrPageContext,
 } from '@clr/angular/ai';
-
-const CATEGORIES: { name: ClrContextCategory; covers: string }[] = [
-  { name: 'layout', covers: 'header, navigation, footer, side panels' },
-  { name: 'actions', covers: 'buttons, links, menus' },
-  { name: 'forms', covers: 'forms and every control' },
-  { name: 'headings', covers: 'headings' },
-  { name: 'collections', covers: 'grids, tables, lists, tabs, trees' },
-  { name: 'dialogs', covers: 'dialogs' },
-  { name: 'status', covers: 'alerts, status, progress' },
-  { name: 'images', covers: 'images, figures' },
-  { name: 'text', covers: 'prose with no role' },
-  { name: 'frames', covers: 'embedded frames' },
-];
 
 /** Live playground for the snapshot options; marked `clrContextIgnore` so it never describes itself. */
 @Component({
@@ -46,13 +29,10 @@ const CATEGORIES: { name: ClrContextCategory; covers: string }[] = [
   styleUrls: ['./context-playground.component.scss'],
 })
 export class ContextPlaygroundComponent implements OnInit {
-  readonly categories = CATEGORIES;
-
-  preset: ClrContextPreset | 'custom' = 'full';
   /** Empty describes every level. */
   depth: number | null = null;
   root = '';
-  excluded: Record<string, boolean> = {};
+  excludeTypes = '';
   excludeSelectors = '';
 
   snapshotJson = '';
@@ -71,27 +51,6 @@ export class ContextPlaygroundComponent implements OnInit {
     this.run();
   }
 
-  applyPreset(preset: ClrContextPreset | 'custom'): void {
-    this.preset = preset;
-    if (preset === 'custom') {
-      return;
-    }
-    const options = { ...CLR_CONTEXT_DEFAULT_OPTIONS, ...CLR_CONTEXT_PRESETS[preset] };
-    this.depth = Number.isFinite(options.depth) ? options.depth : null;
-    this.root = options.root === 'page' ? '' : options.root;
-    const categories = new Set<string>(options.excludeCategories);
-    for (const { name } of CATEGORIES) {
-      this.excluded[name] = categories.has(name);
-    }
-    this.excludeSelectors = options.excludeSelectors.join(', ');
-    this.run();
-  }
-
-  edited(): void {
-    this.preset = 'custom';
-    this.run();
-  }
-
   currentOptions(): ClrContextSnapshotOptions {
     const options: ClrContextSnapshotOptions = {};
     if (this.depth) {
@@ -100,9 +59,9 @@ export class ContextPlaygroundComponent implements OnInit {
     if (this.root.trim()) {
       options.root = this.root.trim();
     }
-    const categories = CATEGORIES.map(({ name }) => name).filter(name => this.excluded[name]);
-    if (categories.length) {
-      options.excludeCategories = categories;
+    const types = list(this.excludeTypes);
+    if (types.length) {
+      options.excludeTypes = types;
     }
     const selectors = list(this.excludeSelectors);
     if (selectors.length) {

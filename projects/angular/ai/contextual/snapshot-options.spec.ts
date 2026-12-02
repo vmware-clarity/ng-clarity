@@ -6,11 +6,9 @@
  */
 
 import {
-  CLR_CONTEXT_CATEGORIES,
   CLR_CONTEXT_DEFAULT_OPTIONS,
-  CLR_CONTEXT_PRESETS,
-  presetOrOptions,
   resolveSnapshotOptions,
+  warnIfExclusionsAreNotLists,
   withCallOptions,
 } from './snapshot-options';
 
@@ -28,7 +26,7 @@ describe('snapshot options', () => {
       expect(resolved.includeText).toBe(true);
       expect(resolved.includeFrames).toBe(true);
       expect(resolved.depth).toBe(Infinity);
-      expect(resolved.excludeRoles).toEqual([]);
+      expect(resolved.excludeTypes).toEqual([]);
       expect(resolved.maxTextLength).toBe(100);
     });
 
@@ -57,56 +55,26 @@ describe('snapshot options', () => {
       expect(resolveSnapshotOptions({ root: 7 as unknown as string }).root).toBe('page');
     });
 
-    it('keeps only usable selectors and known categories', () => {
+    it('keeps only usable selectors and types', () => {
       const resolved = resolveSnapshotOptions({
         excludeSelectors: [' .ads ', '', 7 as unknown as string],
-        excludeCategories: ['layout', 'nonsense' as never],
+        excludeTypes: [' navigation ', '', 7 as unknown as string],
       });
       expect(resolved.excludeSelectors).toEqual(['.ads']);
-      expect(resolved.excludeCategories).toEqual(['layout']);
+      expect(resolved.excludeTypes).toEqual(['navigation']);
     });
   });
 
-  describe('categories', () => {
-    it('expand into the roles they stand for', () => {
-      expect(resolveSnapshotOptions({ excludeCategories: ['layout', 'headings'] }).excludeRoles).toEqual([
-        ...CLR_CONTEXT_CATEGORIES.layout,
-        'heading',
-      ]);
-    });
-
-    it('leave out prose and frames', () => {
-      const resolved = resolveSnapshotOptions({ excludeCategories: ['text', 'frames'] });
+  describe('types', () => {
+    it('leave out prose and frames by their types', () => {
+      const resolved = resolveSnapshotOptions({ excludeTypes: ['text', 'frame'] });
       expect(resolved.includeText).toBe(false);
       expect(resolved.includeFrames).toBe(false);
-      expect(resolved.excludeRoles).toEqual([]);
-    });
-  });
-
-  describe('presets', () => {
-    it('narrow from the full defaults', () => {
-      expect(CLR_CONTEXT_PRESETS.full).toEqual({});
-      expect(CLR_CONTEXT_PRESETS.interactive).toEqual({ excludeCategories: ['layout', 'text'] });
-      expect(resolveSnapshotOptions(CLR_CONTEXT_PRESETS.minimal)).toEqual(
-        expect.objectContaining({ focus: 'modal', excludeRoles: [...CLR_CONTEXT_CATEGORIES.layout] })
-      );
-    });
-
-    it('are handed out as copies the caller may change', () => {
-      const options = presetOrOptions('interactive');
-      options.depth = 1;
-      expect(CLR_CONTEXT_PRESETS.interactive.depth).toBeUndefined();
-    });
-
-    it('report a name that is not a preset, and give no options for it', () => {
-      const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-      expect(presetOrOptions('everything' as never)).toEqual({});
-      expect(warn).toHaveBeenCalledTimes(1);
     });
 
     it('say that an exclusion list given as something else will be ignored', () => {
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-      presetOrOptions({ excludeSelectors: '.secret' as unknown as string[] });
+      warnIfExclusionsAreNotLists({ excludeSelectors: '.secret' as unknown as string[] });
       expect(warn).toHaveBeenCalledExactlyOnceWith(
         'Clarity context options: excludeSelectors must be a list, so ".secret" was ignored.'
       );
@@ -136,10 +104,10 @@ describe('snapshot options', () => {
     });
 
     it('adds a call’s exclusions to the application’s, so an empty list removes none', () => {
-      const application = { excludeSelectors: ['nav'], excludeCategories: ['layout' as const] };
-      expect(withCallOptions(application, { excludeSelectors: ['aside'], excludeCategories: [] })).toEqual({
+      const application = { excludeSelectors: ['nav'], excludeTypes: ['navigation'] };
+      expect(withCallOptions(application, { excludeSelectors: ['aside'], excludeTypes: [] })).toEqual({
         excludeSelectors: ['nav', 'aside'],
-        excludeCategories: ['layout'],
+        excludeTypes: ['navigation'],
       });
     });
 
@@ -164,11 +132,10 @@ describe('snapshot options', () => {
     });
   });
 
-  describe('the exported constants', () => {
+  describe('the exported defaults', () => {
     it('cannot be changed by an application, since they decide what every snapshot gets', () => {
       expect(Object.isFrozen(CLR_CONTEXT_DEFAULT_OPTIONS)).toBe(true);
-      expect(Object.isFrozen(CLR_CONTEXT_PRESETS.minimal)).toBe(true);
-      expect(Object.isFrozen(CLR_CONTEXT_CATEGORIES.layout)).toBe(true);
+      expect(Object.isFrozen(CLR_CONTEXT_DEFAULT_OPTIONS.excludeTypes)).toBe(true);
     });
   });
 });

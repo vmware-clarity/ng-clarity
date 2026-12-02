@@ -461,9 +461,6 @@ export class ClrConditionalModule {
 }
 
 // @public
-export type ClrContextCategory = 'layout' | 'actions' | 'forms' | 'headings' | 'collections' | 'dialogs' | 'status' | 'images' | 'text' | 'frames';
-
-// @public
 export class ClrContextIgnore {
     readonly clrContextIgnore: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
@@ -499,8 +496,8 @@ export class ClrContextRedact {
 // @public
 export interface ClrContextSnapshotOptions {
     depth?: number;
-    excludeCategories?: ClrContextCategory[];
     excludeSelectors?: string[];
+    excludeTypes?: string[];
     root?: string;
 }
 
