@@ -139,6 +139,23 @@ the radio buttons (or, when the field fixes the operator, a `span`).
 longer uses it. Apps that show it with `<clr-icon shape="filter-grid">` need to register it themselves, unless they also
 import `ClrDatagridModule`, which registers it.
 
+## Datagrid set-up (Addons)
+
+`AppfxDatagridModule.forRoot()` has been removed. Set up `appfx-datagrid` with `provideAppfxDatagrid()` from
+`@clr/addons/datagrid` in the application providers instead, and keep importing `AppfxDatagridModule` where the
+datagrid is used:
+
+```ts
+// Before
+imports: [AppfxDatagridModule.forRoot(MyErrorNotifier)];
+
+// After
+providers: [provideAppfxDatagrid({ errorNotifiable: MyErrorNotifier })];
+```
+
+`provideAppfxDatagrid()` also takes `strings`, a subclass of `DatagridStrings` that replaces the default strings.
+Providing `DatagridStrings` yourself still works.
+
 ## Removed animation helpers
 
 Clarity animates with CSS and the Web Animations API and does not use `@angular/animations`. The

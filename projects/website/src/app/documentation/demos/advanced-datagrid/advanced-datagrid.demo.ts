@@ -93,6 +93,28 @@ export class ExampleComponent {
 }
 `;
 
+const APP_SETUP_EXAMPLE = `
+import { ErrorNotifiable, provideAppfxDatagrid } from '@clr/addons/datagrid';
+
+@Injectable()
+export class MyErrorNotifier implements ErrorNotifiable {
+  notifyError(title: string, message: string): void {
+    // Show the error to the user.
+  }
+}
+
+// Standalone application
+bootstrapApplication(AppComponent, {
+  providers: [provideAppfxDatagrid({ errorNotifiable: MyErrorNotifier })],
+});
+
+// NgModule application
+@NgModule({
+  providers: [provideAppfxDatagrid({ errorNotifiable: MyErrorNotifier })],
+})
+export class AppModule {}
+`;
+
 const additionalFiles = {
   'inventory/inventory.ts': require('!raw-loader!./ng/inventory/inventory.ts').default,
   'inventory/values.ts': require('!raw-loader!./ng/inventory/values.ts').default,
@@ -202,6 +224,7 @@ class DemoTextRendererComponent implements ColumnRenderer<unknown>, OnInit {
   treeDataTs = TreeDataTs;
 
   basicDatagridExample = BASIC_DATAGRID_EXAMPLE;
+  appSetupExample = APP_SETUP_EXAMPLE;
   readonly patternLinks: LinkCardsLink[] = [multiStepPatternLink];
 
   constructor() {

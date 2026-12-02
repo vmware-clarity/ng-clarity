@@ -240,6 +240,45 @@ describe('ExportProviderService', () => {
     expect(exportProviderService['showExportError']).toHaveBeenCalled();
   });
 
+  it('tells the error notifier when the CSV data cannot be created', () => {
+    const exportProviderService = TestBed.inject(ExportProviderService);
+    const notifier = TestBed.inject(appfxDatagridErrorNotifiableToken);
+    const strings = TestBed.inject(DatagridStrings);
+    const exportStatus: ExportStatus = { inProgress: false, exportType: ExportType.ALL };
+    vi.spyOn(TestBed.inject(CsvHelperService), 'getData').mockImplementation(() => {
+      throw new Error('Test error');
+    });
+    const notifyError = vi.spyOn(notifier, 'notifyError');
+
+    exportProviderService.exportUIOnlyData(testContext.exportProperties, exportStatus, testContext.datagridItemSet);
+
+    expect(notifyError).toHaveBeenCalledOnce();
+    expect(notifyError).toHaveBeenCalledWith(strings.exportErrorTitle, strings.exportErrorMessage);
+    expect(exportStatus.inProgress).toBe(false);
+  });
+
+  it('tells the error notifier when the sort function of the export fails', () => {
+    const exportProviderService = TestBed.inject(ExportProviderService);
+    const notifier = TestBed.inject(appfxDatagridErrorNotifiableToken);
+    const strings = TestBed.inject(DatagridStrings);
+    const exportStatus: ExportStatus = { inProgress: false, exportType: ExportType.ALL };
+    const notifyError = vi.spyOn(notifier, 'notifyError');
+
+    exportProviderService.exportUIOnlyData(
+      {
+        ...testContext.exportProperties,
+        sort: true,
+        sortFunction: () => {
+          throw new Error('Simulated export failure');
+        },
+      },
+      exportStatus,
+      testContext.datagridItemSet
+    );
+
+    expect(notifyError).toHaveBeenCalledWith(strings.exportErrorTitle, strings.exportErrorMessage);
+  });
+
   it('should sort items when sort configuration is provided', () => {
     const exportProviderService = TestBed.inject(ExportProviderService);
     const csvHelperService = TestBed.inject(CsvHelperService);
