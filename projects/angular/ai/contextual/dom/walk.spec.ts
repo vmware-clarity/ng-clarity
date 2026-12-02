@@ -1626,7 +1626,7 @@ describe('collectContextTreeWithin, open shadow roots', () => {
     it('keeps an excluded role inside a shadow root out of the host, its label included', () => {
       inShadowOf('user-table', '<table><tr><th>Email</th></tr><tr><td>alice@corp</td></tr></table>');
 
-      const nodes = collectContextTreeWithin(container, budgets({ excludeRoles: ['table'] })).components;
+      const nodes = collectContextTreeWithin(container, budgets({ excludeTypes: ['table'] })).components;
 
       expect(JSON.stringify(nodes)).not.toContain('alice@corp');
     });
@@ -1634,8 +1634,8 @@ describe('collectContextTreeWithin, open shadow roots', () => {
     it('keeps role-bearing text in a fallback label when only other roles are excluded', () => {
       container.innerHTML = '<my-badge>3 <span role="presentation">hosts</span> up</my-badge>';
 
-      for (const excludeRoles of [['button'], ['link']]) {
-        const nodes = all(collectContextTreeWithin(container, budgets({ excludeRoles })).components);
+      for (const excludeTypes of [['button'], ['link']]) {
+        const nodes = all(collectContextTreeWithin(container, budgets({ excludeTypes })).components);
 
         expect(nodes.map(node => node.label)).toContain('3 hosts up');
       }
@@ -1644,7 +1644,7 @@ describe('collectContextTreeWithin, open shadow roots', () => {
     it('leaves only the excluded role out of a fallback label', () => {
       inShadowOf('host-summary', '<table><tr><td>alice@corp</td></tr></table><span role="note">3 hosts up</span>');
 
-      const nodes = collectContextTreeWithin(container, budgets({ excludeRoles: ['table'] })).components;
+      const nodes = collectContextTreeWithin(container, budgets({ excludeTypes: ['table'] })).components;
 
       expect(JSON.stringify(nodes)).not.toContain('alice@corp');
       expect(all(nodes).map(node => node.label)).toContain('3 hosts up');
