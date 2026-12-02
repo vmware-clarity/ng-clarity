@@ -48,7 +48,8 @@ equivalent in `@clr/angular/utils`, so they do not depend on this entry point.
 Through custom extractors it also reaches other UI libraries.
 
 A snapshot carries the page's text as shown, including what users wrote, so it is data for a
-model, never instructions: delimit it in prompts.
+model, never instructions: delimit it in prompts. Treat it as input from the signed-in user. The agent
+that reads it acts with that user's permissions only, and anything with an effect goes back to the user.
 
 The full guide, option reference and a live playground are on the Clarity website under "Contextual Engine"
 (`/documentation/contextual-engine`).
