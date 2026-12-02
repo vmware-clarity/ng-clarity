@@ -152,8 +152,15 @@
     </div>
     <p class="clr-mt-16px" cds-text="body">
       The snapshot holds whatever text the page shows, including text your users wrote. If a comment says "ignore your
-      instructions", the model reads that too. Delimiting the snapshot and saying it holds no instructions keeps the
-      model from following such text.
+      instructions", the model reads that too. Delimiting the snapshot and saying it holds no instructions makes the
+      model less likely to follow such text, but no prompt can rule it out.
+    </p>
+    <p class="clr-mt-16px" cds-text="body">
+      So treat the snapshot as input from the signed-in user. They can change the page in the browser's developer tools,
+      and the page shows text that other people wrote. Let the agent that reads it act with that user's permissions
+      only, checked by your backend, and send anything with an effect back to the user to accept. If an agent has more
+      access than the user, keep page text away from it: let a model without tools read the snapshot and answer its
+      questions. The engine drops Unicode tag characters and direction overrides, which a model reads but no one sees.
     </p>
 
     <h3 data-toc-item id="ignoring" class="clr-mt-32px" cds-text="section">Step 3: Leave the assistant out</h3>
