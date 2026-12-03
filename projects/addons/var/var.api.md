@@ -84,7 +84,8 @@ export class ErrorComponent {
     // Warning: (ae-forgotten-export) The symbol "ActivationError" needs to be exported by the entry point clr-addons-var.d.ts
     //
     // (undocumented)
-    error?: ActivationError;
+    get error(): ActivationError | undefined;
+    set error(error: ActivationError | undefined);
     // (undocumented)
     onRetry: EventEmitter<any>;
     // (undocumented)
@@ -186,15 +187,21 @@ export class RelevanceService {
 
 // @public (undocumented)
 class SpinnerComponent {
-    actionButtonLabel: string;
+    get actionButtonLabel(): string;
+    set actionButtonLabel(actionButtonLabel: string);
     actionClick: EventEmitter<void>;
     // (undocumented)
     invokeAction(): void;
-    isModal: boolean;
-    message: string;
-    politeness: 'assertive' | 'polite' | 'off';
-    progressDetails: string;
-    showActionButton: boolean;
+    get isModal(): boolean;
+    set isModal(isModal: boolean);
+    get message(): string;
+    set message(message: string);
+    get politeness(): 'assertive' | 'polite' | 'off';
+    set politeness(politeness: 'assertive' | 'polite' | 'off');
+    get progressDetails(): string;
+    set progressDetails(progressDetails: string);
+    get showActionButton(): boolean;
+    set showActionButton(showActionButton: boolean);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<SpinnerComponent, "appfx-spinner", never, {
         "message": {
@@ -510,6 +517,8 @@ class WorkflowModelMonitorComponent implements OnInit, OnDestroy {
     //
     // (undocumented)
     set popoverContent(popoverContent: ClrPopoverContent);
+    // (undocumented)
+    protected trackByName(_index: number, entry: NameValue): string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<WorkflowModelMonitorComponent, "appfx-model-popup", never, {
         "modelMgr": {

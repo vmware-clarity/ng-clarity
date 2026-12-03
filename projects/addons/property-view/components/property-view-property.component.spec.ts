@@ -719,12 +719,12 @@ class TestModule {}
 describe('PropertyViewPropertyComponent API compatibility', () => {
   const configProvider = {} as PropertyViewConfigProvider;
 
-  it('tolerates a ZoomLevelService test double without `level`', () => {
+  it('follows `onChange` of a ZoomLevelService test double without `level`', () => {
     const component = new PropertyViewPropertyComponent(configProvider, {
       onChange: of(ZoomLevel.x4),
     } as unknown as ZoomLevelService);
 
-    expect(component.is4xZoomed).toBe(false);
+    expect(component.is4xZoomed).toBe(true);
   });
 
   it('keeps `is4xZoomed` writable and the lifecycle methods callable', () => {

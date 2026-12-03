@@ -7,6 +7,7 @@
 
 import { ChangeDetectionStrategy, Component, Input, signal, TemplateRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { AppfxTranslateModule } from '@clr/addons/translate';
 import { ClrAlertModule, ClrSpinnerModule, ClrTabsModule } from '@clr/angular';
 import { renderFixture } from '@clr/angular/utils/testing';
@@ -143,6 +144,18 @@ describe('CertificateViewerComponent in an OnPush host', () => {
     await render(Promise.reject(new Error('Invalid PEM')));
 
     await vi.waitFor(() => expect(fixture.nativeElement.querySelector('.alert-text')?.textContent).toBe('Invalid PEM'));
+  });
+
+  it('renders a heading level written from code', async () => {
+    await render(Promise.resolve(chainOf('first.example.com')));
+    await vi.waitFor(() => expect(title()).toContain('first.example.com'));
+    const viewer = fixture.debugElement.query(By.directive(CertificateViewerComponent))
+      .componentInstance as CertificateViewerComponent;
+
+    viewer.topHeadingLevel = 3;
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.querySelector('h3.certificate-viewer-title')).not.toBeNull();
   });
 
   it('renders a new chain given after the first one', async () => {

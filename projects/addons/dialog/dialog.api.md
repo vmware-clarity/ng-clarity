@@ -260,11 +260,15 @@ export const notDisplayedError: Object;
 class ToggleComponent {
     constructor();
     // (undocumented)
-    disabled: boolean;
-    label: string;
+    get disabled(): boolean;
+    set disabled(disabled: boolean);
+    get label(): string;
+    set label(label: string);
     onToggleStateChanged(state: boolean): void;
-    toggleId: string;
-    toggleState: boolean;
+    get toggleId(): string;
+    set toggleId(toggleId: string);
+    get toggleState(): boolean;
+    set toggleState(toggleState: boolean);
     toggleStateChange: EventEmitter<boolean>;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ToggleComponent, "appfx-toggle", never, {

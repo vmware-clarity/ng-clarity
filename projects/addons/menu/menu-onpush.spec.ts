@@ -6,15 +6,7 @@
  */
 
 import { OverlayContainer } from '@angular/cdk/overlay';
-import {
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  Injector,
-  runInInjectionContext,
-  signal,
-  ViewChild,
-} from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, signal, ViewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
 import { ZoomLevelServiceMock } from '@clr/addons/testing';
@@ -23,6 +15,7 @@ import { of } from 'rxjs';
 import { AppfxMenuModule } from './appfx-menu.module';
 import { MenuComponent } from './menu.component';
 import { MenuActionComponent } from './model/menu-action.component';
+import { MenuHeaderComponent } from './model/menu-header.component';
 
 @Component({
   imports: [AppfxMenuModule],
@@ -47,6 +40,8 @@ class OnPushHost {
   readonly nested = signal('Nested');
 
   @ViewChild(MenuComponent) menu: MenuComponent;
+  @ViewChild(MenuHeaderComponent) headerItem: MenuHeaderComponent;
+  @ViewChild(MenuActionComponent) actionItem: MenuActionComponent;
 }
 
 describe('MenuComponent in an OnPush host', () => {
@@ -102,6 +97,35 @@ describe('MenuComponent in an OnPush host', () => {
     expect(document.querySelector('button.menu-item-action[data-test-id="Paste"]')?.classList).toContain('disabled');
   });
 
+  it('renders item inputs written from code while it is open', async () => {
+    await open();
+
+    host.headerItem.text = 'Clipboard';
+    host.actionItem.text = 'Paste';
+    host.actionItem.shortcut = 'Ctrl+V';
+    host.actionItem.enabled = false;
+    await fixture.whenStable();
+
+    expect(texts('.dropdown-header .title-text')).toEqual(['Clipboard']);
+    expect(texts('.menu-item-action .menu-item-text')).toEqual(['Paste', 'Nested']);
+    expect(texts('.menu-item-shortcut')).toEqual(['Ctrl+V', '']);
+    expect(document.querySelector('button.menu-item-action[data-test-id="Paste"]')?.classList).toContain('disabled');
+  });
+
+  it('renders an item hidden from code while it is open', async () => {
+    await open();
+
+    host.actionItem.hidden = true;
+    await fixture.whenStable();
+
+    expect(texts('.menu-item-action .menu-item-text')).toEqual(['Nested']);
+
+    host.actionItem.hidden = false;
+    await fixture.whenStable();
+
+    expect(texts('.menu-item-action .menu-item-text')).toEqual(['Copy', 'Nested']);
+  });
+
   it('renders input changes of a nested menu and its items', async () => {
     await open();
 
@@ -152,16 +176,21 @@ describe('MenuComponent in an OnPush host', () => {
       @if (showSeparator()) {
         <appfx-menu-separator></appfx-menu-separator>
       }
-      <appfx-menu-action #cut text="Cut"></appfx-menu-action>
+      <appfx-menu text="More">
+        <appfx-menu-action text="Cut"></appfx-menu-action>
+        @if (showNested()) {
+          <appfx-menu-action text="Delete"></appfx-menu-action>
+        }
+      </appfx-menu>
     </appfx-menu>
   `,
 })
 class OnPushItemSetHost {
   readonly showPaste = signal(true);
   readonly showSeparator = signal(false);
+  readonly showNested = signal(false);
 
   @ViewChild(MenuComponent) menu: MenuComponent;
-  @ViewChild('cut') cut: MenuActionComponent;
 }
 
 describe('MenuComponent item set changes in an OnPush host', () => {
@@ -219,37 +248,36 @@ describe('MenuComponent item set changes in an OnPush host', () => {
     expect(document.querySelectorAll('.dropdown-divider').length).toBe(1);
   });
 
-  it('renders an item hidden while it is open', async () => {
-    host.cut.hidden = true;
-    await fixture.whenStable();
+  it('renders an item added to a nested menu while it is open', async () => {
+    await changeItemSet(() => host.showNested.set(true));
 
-    expect(texts('.menu-item-action .menu-item-text')).toEqual(['Copy', 'Paste']);
-
-    host.cut.hidden = false;
-    await fixture.whenStable();
-
-    expect(texts('.menu-item-action .menu-item-text')).toEqual(['Copy', 'Paste', 'Cut']);
+    expect(texts('.menu-item-action .menu-item-text')).toEqual(['Copy', 'Paste', 'Cut', 'Delete']);
   });
 });
 
 describe('MenuComponent API compatibility', () => {
-  function create(cdr: ChangeDetectorRef | undefined, zoomLevelService: unknown): MenuComponent {
-    const injector = Injector.create({
-      providers: [{ provide: ChangeDetectorRef, useValue: { markForCheck: (): void => undefined } }],
-      parent: TestBed.inject(Injector),
-    });
-    return runInInjectionContext(injector, () => new MenuComponent(cdr, zoomLevelService as ZoomLevelService));
-  }
+  const cdr = { markForCheck: (): void => undefined } as ChangeDetectorRef;
 
-  it('tolerates a ZoomLevelService test double without `level`', () => {
-    expect(create(undefined, { onChange: of(ZoomLevel.x4) }).currentZoomLevel).toBeUndefined();
+  it('can be constructed outside an injection context', () => {
+    expect(() => new MenuComponent(cdr, new ZoomLevelServiceMock() as unknown as ZoomLevelService)).not.toThrow();
+    expect(() => new MenuActionComponent()).not.toThrow();
+    expect(() => new MenuHeaderComponent()).not.toThrow();
   });
 
-  it('keeps `currentZoomLevel` writable and accepts the deprecated leading ChangeDetectorRef', () => {
-    const menu = create({} as ChangeDetectorRef, new ZoomLevelServiceMock());
-
-    menu.currentZoomLevel = ZoomLevel.x4;
+  it('follows `onChange` of a ZoomLevelService test double without `level`', () => {
+    const menu = new MenuComponent(cdr, { onChange: of(ZoomLevel.x4) } as unknown as ZoomLevelService);
 
     expect(menu.currentZoomLevel).toBe(ZoomLevel.x4);
+  });
+
+  it('keeps a `currentZoomLevel` set from code until the next zoom change', () => {
+    const zoomLevelService = new ZoomLevelServiceMock();
+    const menu = new MenuComponent(cdr, zoomLevelService as unknown as ZoomLevelService);
+
+    menu.currentZoomLevel = ZoomLevel.x4;
+    expect(menu.currentZoomLevel).toBe(ZoomLevel.x4);
+
+    zoomLevelService.resizeSubject.next(ZoomLevel.x2);
+    expect(menu.currentZoomLevel).toBe(ZoomLevel.x2);
   });
 });

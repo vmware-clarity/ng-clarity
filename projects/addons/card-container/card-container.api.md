@@ -188,7 +188,8 @@ export class AppfxCardContainerModule {
 export class AppfxCardContainerSettingsComponent {
     constructor();
     // (undocumented)
-    cards: AppfxCardInternal[];
+    get cards(): AppfxCardInternal[];
+    set cards(cards: AppfxCardInternal[]);
     set containerCards(cards: AppfxCardInternal[]);
     toggleCardVisibility: EventEmitter<string>;
     toggleShowHide(card: AppfxCardInternal): void;

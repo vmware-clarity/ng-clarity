@@ -18,7 +18,6 @@ import * as i10 from '@angular/common';
 import { InjectionToken } from '@angular/core';
 import { NgZone } from '@angular/core';
 import { Observable } from 'rxjs';
-import { OnChanges } from '@angular/core';
 import { OnDestroy } from '@angular/core';
 import { OnInit } from '@angular/core';
 import { Optional } from '@angular/core';
@@ -56,19 +55,21 @@ export interface Menu {
 }
 
 // @public (undocumented)
-export class MenuActionComponent extends MenuItem implements OnChanges {
+export class MenuActionComponent extends MenuItem {
     // (undocumented)
-    enabled?: boolean;
+    get enabled(): boolean | undefined;
+    set enabled(enabled: boolean | undefined);
     // (undocumented)
     handle: EventEmitter<void>;
     // (undocumented)
-    iconClass?: string;
+    get iconClass(): string | undefined;
+    set iconClass(iconClass: string | undefined);
     // (undocumented)
-    ngOnChanges(): void;
+    get shortcut(): string | undefined;
+    set shortcut(shortcut: string | undefined);
     // (undocumented)
-    shortcut?: string;
-    // (undocumented)
-    text?: string;
+    get text(): string | undefined;
+    set text(text: string | undefined);
     // (undocumented)
     type: MenuItemType;
     // (undocumented)
@@ -97,10 +98,9 @@ export class MenuActionComponent extends MenuItem implements OnChanges {
 }
 
 // @public (undocumented)
-export class MenuComponent extends NestedMenu implements Menu, OnChanges, OnInit, OnDestroy, AfterContentInit {
+export class MenuComponent extends NestedMenu implements Menu, OnInit, OnDestroy, AfterContentInit {
     // Warning: (ae-forgotten-export) The symbol "ZoomLevelService" needs to be exported by the entry point clr-addons-menu.d.ts
-    constructor(
-    _cdr?: ChangeDetectorRef, zoomLevelService?: ZoomLevelService);
+    constructor(cdr: ChangeDetectorRef, zoomLevelService?: ZoomLevelService, parentMenu?: MenuComponent);
     // Warning: (ae-forgotten-export) The symbol "ClrPopoverPoint" needs to be exported by the entry point clr-addons-menu.d.ts
     //
     // (undocumented)
@@ -125,8 +125,6 @@ export class MenuComponent extends NestedMenu implements Menu, OnChanges, OnInit
     // (undocumented)
     handleAction(actionItem: MenuActionComponent): void;
     // (undocumented)
-    itemChanged(): void;
-    // (undocumented)
     itemTypes: typeof MenuItemType;
     // (undocumented)
     protected menuHasIcons(menuItems: Iterable<MenuItem>): boolean;
@@ -135,8 +133,6 @@ export class MenuComponent extends NestedMenu implements Menu, OnChanges, OnInit
     // (undocumented)
     ngAfterContentInit(): void;
     // (undocumented)
-    ngOnChanges(): void;
-    // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
     ngOnInit(): void;
@@ -144,7 +140,8 @@ export class MenuComponent extends NestedMenu implements Menu, OnChanges, OnInit
     opened: EventEmitter<void>;
     // (undocumented)
     show(e: Event, x: number, y: number, trigger?: HTMLElement): void;
-    text: string;
+    get text(): string;
+    set text(text: string);
     // Warning: (ae-forgotten-export) The symbol "ZoomLevel" needs to be exported by the entry point clr-addons-menu.d.ts
     //
     // (undocumented)
@@ -160,21 +157,22 @@ export class MenuComponent extends NestedMenu implements Menu, OnChanges, OnInit
         "closed": "closed";
     }, ["menuItems"], never, false, never>;
     // (undocumented)
-    static ɵfac: i0.ɵɵFactoryDeclaration<MenuComponent, [{
+    static ɵfac: i0.ɵɵFactoryDeclaration<MenuComponent, [null, {
         optional: true;
     }, {
         optional: true;
+        skipSelf: true;
     }]>;
 }
 
 // @public (undocumented)
-export class MenuHeaderComponent extends MenuItem implements OnChanges {
+export class MenuHeaderComponent extends MenuItem {
     // (undocumented)
-    iconClass: string;
+    get iconClass(): string;
+    set iconClass(iconClass: string);
     // (undocumented)
-    ngOnChanges(): void;
-    // (undocumented)
-    text: string;
+    get text(): string;
+    set text(text: string);
     // (undocumented)
     type: MenuItemType;
     // (undocumented)
@@ -255,12 +253,13 @@ export class MenuSeparatorComponent extends MenuItem {
 // @public
 export class NestedMenu extends MenuItem {
     // (undocumented)
-    iconClass?: string;
-    itemChanged(): void;
+    get iconClass(): string | undefined;
+    set iconClass(iconClass: string | undefined);
     // (undocumented)
     menuItems: Iterable<MenuItem>;
     // (undocumented)
-    text?: string;
+    get text(): string | undefined;
+    set text(text: string | undefined);
     // (undocumented)
     type: MenuItemType;
 }

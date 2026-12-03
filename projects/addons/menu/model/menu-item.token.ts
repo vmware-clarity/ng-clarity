@@ -21,7 +21,7 @@ export abstract class MenuItem {
   readonly #hidden = signal(false);
 
   /**
-   * Hides the item. Signal-backed, so that an OnPush menu renders a change made while it is open.
+   * Hides the item. A change renders also while the menu is open.
    */
   get hidden(): boolean {
     return this.#hidden();

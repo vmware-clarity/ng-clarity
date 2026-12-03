@@ -158,6 +158,17 @@ describe('appfx-spinner in an OnPush host', () => {
     expect(fixture.nativeElement.querySelector('.progress-item').textContent.trim()).toBe('2 of 3');
   });
 
+  it('renders inputs written from code', async () => {
+    const spinner = fixture.debugElement.query(By.directive(SpinnerComponent)).componentInstance as SpinnerComponent;
+
+    spinner.message = 'Saving';
+    spinner.progressDetails = '2 of 3';
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.querySelector('clr-spinner').textContent.trim()).toBe('Saving');
+    expect(fixture.nativeElement.querySelector('.progress-item').textContent.trim()).toBe('2 of 3');
+  });
+
   it('emits the action click', () => {
     fixture.nativeElement.querySelector('button').click();
 

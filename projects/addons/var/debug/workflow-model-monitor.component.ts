@@ -58,6 +58,10 @@ export class WorkflowModelMonitorComponent implements OnInit, OnDestroy {
     this.subscriptions.unsubscribe();
   }
 
+  protected trackByName(_index: number, entry: NameValue): string {
+    return entry.name;
+  }
+
   private bindModelChangeListeners(): void {
     this.subscriptions.add(
       // There could be a burst of onModelChange$ events on the same property

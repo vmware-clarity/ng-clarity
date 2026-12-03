@@ -101,6 +101,20 @@ describe('ToggleComponent in an OnPush host', () => {
     expect(fixture.nativeElement.querySelector('label.toggle-label').textContent.trim()).toBe('Expert');
   });
 
+  it('renders inputs written from code', async () => {
+    // Let ngModel finish its asynchronous first write, so that only the writes below can render.
+    await new Promise(resolve => setTimeout(resolve));
+    await fixture.whenStable();
+    const toggle = fixture.debugElement.query(By.directive(ToggleComponent)).componentInstance as ToggleComponent;
+
+    toggle.label = 'Expert';
+    toggle.toggleState = true;
+    await fixture.whenStable();
+
+    expect(input.checked).toBe(true);
+    expect(fixture.nativeElement.querySelector('label.toggle-label').textContent.trim()).toBe('Expert');
+  });
+
   it('reports a click to the host', async () => {
     input.click();
     await fixture.whenStable();
