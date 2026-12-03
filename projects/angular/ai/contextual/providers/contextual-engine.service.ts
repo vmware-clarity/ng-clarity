@@ -101,7 +101,7 @@ export class ClrContextService {
     this.snapshotTaken = true;
     const snapshot = this.emptySnapshot();
     const resolved = resolveSnapshotOptions(withCallOptions(this.scope, options));
-    const regions = this.contextRegistry.collect({ limits: resolved });
+    const regions = this.contextRegistry.collect(resolved.maxTextLength);
     return this.describePage(snapshot, resolved, regions);
   }
 
