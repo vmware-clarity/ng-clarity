@@ -34,6 +34,8 @@ export class ClrControlLabel implements OnInit, OnDestroy {
 
   @ContentChild(ClrSignpost, { read: ElementRef }) private signpost?: ElementRef;
   private enableGrid = true;
+  // False when the consumer set its own `clr-col` classes.
+  private useGridClasses = false;
   private subscriptions: Subscription[] = [];
 
   // Containers and the id service write these after the label's view was checked.
@@ -69,6 +71,16 @@ export class ClrControlLabel implements OnInit, OnDestroy {
     return this.el.nativeElement && this.el.nativeElement.textContent;
   }
 
+  // Follows the layout and the label size set after the first render.
+  @HostBinding('class')
+  private get gridClasses(): string {
+    if (!this.useGridClasses || this.layoutService.isVertical()) {
+      return '';
+    }
+
+    return `clr-col-12 clr-col-md-${this.layoutService.labelSize}`;
+  }
+
   ngOnInit() {
     // Prevent id attributes from being removed by the `undefined` host binding.
     // This happens when a `label` is used outside of a control container and other use cases.
@@ -79,16 +91,8 @@ export class ClrControlLabel implements OnInit, OnDestroy {
       this.renderer.addClass(this.el.nativeElement, 'clr-control-label');
     }
     // Only set the grid column classes if we are in the right context and if they aren't already set
-    if (
-      this.enableGrid &&
-      this.layoutService &&
-      !this.layoutService.isVertical() &&
-      this.el.nativeElement &&
-      this.el.nativeElement.className.indexOf('clr-col') < 0
-    ) {
-      this.renderer.addClass(this.el.nativeElement, 'clr-col-12');
-      this.renderer.addClass(this.el.nativeElement, `clr-col-md-${this.layoutService.labelSize}`);
-    }
+    this.useGridClasses =
+      this.enableGrid && !!this.layoutService && this.el.nativeElement.className.indexOf('clr-col') < 0;
     if (this.controlIdService && !this.forAttr) {
       this.subscriptions.push(
         this.controlIdService.idChange.subscribe(id => {

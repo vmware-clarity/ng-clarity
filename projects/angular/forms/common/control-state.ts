@@ -27,14 +27,14 @@ export interface ControlState {
   readonly touched: boolean;
 }
 
-export const NO_CONTROL_STATE: ControlState = {
+export const NO_CONTROL_STATE: ControlState = Object.freeze({
   value: null,
   errors: null,
   status: null,
   disabled: false,
   invalid: false,
   touched: false,
-};
+});
 
 export function readControlState(ngControl: NgControl): ControlState {
   const control = ngControl.control;
