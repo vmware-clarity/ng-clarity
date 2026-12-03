@@ -106,6 +106,7 @@ export interface ClrContextConfig {
     extractors?: ClrContextDomExtractor[];
     routes?: boolean;
     scope?: ClrContextSnapshotOptions;
+    timeoutMs?: number;
 }
 
 // @public
@@ -143,7 +144,7 @@ export class ClrContextModule {
 
 // @public
 export interface ClrContextProvider {
-    getClrContext(): ClrPublishedContext | null;
+    getClrContext(): ClrPublishedContext | null | Promise<ClrPublishedContext | null>;
 }
 
 // @public
@@ -165,6 +166,8 @@ export class ClrContextRedact {
 export class ClrContextRegistryService {
     // @internal
     collect(maxTextLength?: number): ClrComponentContext[];
+    // @internal
+    collectAsync(maxTextLength?: number, timeout?: number): Promise<ClrComponentContext[]>;
     register(provider: ClrContextProvider): () => void;
     unregister(provider: ClrContextProvider): void;
     // (undocumented)
