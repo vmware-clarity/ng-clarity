@@ -39,6 +39,7 @@ import { PipeTransform } from '@angular/core';
 import { QueryList } from '@angular/core';
 import { Renderer2 } from '@angular/core';
 import { SafeHtml } from '@angular/platform-browser';
+import { Signal } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
 import { Subscription } from 'rxjs';
@@ -83,7 +84,8 @@ export class ErrorComponent {
     // Warning: (ae-forgotten-export) The symbol "ActivationError" needs to be exported by the entry point clr-addons-var.d.ts
     //
     // (undocumented)
-    error?: ActivationError;
+    get error(): ActivationError | undefined;
+    set error(error: ActivationError | undefined);
     // (undocumented)
     onRetry: EventEmitter<any>;
     // (undocumented)
@@ -173,8 +175,8 @@ export class RelevanceService {
     checkComplete$(): Observable<Step[]>;
     // (undocumented)
     destroy(): void;
-    // (undocumented)
-    loading: boolean;
+    get loading(): boolean;
+    set loading(loading: boolean);
     onStepRelevanceChange$(): Observable<StepInternal>;
     set steps(steps: Step[]);
     // (undocumented)
@@ -185,15 +187,21 @@ export class RelevanceService {
 
 // @public (undocumented)
 class SpinnerComponent {
-    actionButtonLabel: string;
+    get actionButtonLabel(): string;
+    set actionButtonLabel(actionButtonLabel: string);
     actionClick: EventEmitter<void>;
     // (undocumented)
     invokeAction(): void;
-    isModal: boolean;
-    message: string;
-    politeness: 'assertive' | 'polite' | 'off';
-    progressDetails: string;
-    showActionButton: boolean;
+    get isModal(): boolean;
+    set isModal(isModal: boolean);
+    get message(): string;
+    set message(message: string);
+    get politeness(): 'assertive' | 'polite' | 'off';
+    set politeness(politeness: 'assertive' | 'polite' | 'off');
+    get progressDetails(): string;
+    set progressDetails(progressDetails: string);
+    get showActionButton(): boolean;
+    set showActionButton(showActionButton: boolean);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<SpinnerComponent, "appfx-spinner", never, {
         "message": {
@@ -311,7 +319,7 @@ export interface StepModelHolder {
     model: StepModel;
 }
 
-// @public (undocumented)
+// @public
 export class StepValidationState {
     constructor(errors?: string[], warnings?: string[], infos?: string[]);
     // (undocumented)
@@ -495,7 +503,8 @@ class WorkflowModelMonitorComponent implements OnInit, OnDestroy {
     // Warning: (ae-forgotten-export) The symbol "NameValue" needs to be exported by the entry point clr-addons-var.d.ts
     //
     // (undocumented)
-    debugModel: NameValue[];
+    get debugModel(): NameValue[];
+    set debugModel(entries: NameValue[]);
     // (undocumented)
     isOpen: boolean;
     // (undocumented)
@@ -508,6 +517,8 @@ class WorkflowModelMonitorComponent implements OnInit, OnDestroy {
     //
     // (undocumented)
     set popoverContent(popoverContent: ClrPopoverContent);
+    // (undocumented)
+    protected trackByName(_index: number, entry: NameValue): string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<WorkflowModelMonitorComponent, "appfx-model-popup", never, {
         "modelMgr": {

@@ -77,6 +77,7 @@ Step components and models are written as for `appfx-tabs` (`StepModelHolder`, `
 - `onSubmit` must return an `Observable`; the dialog closes when it completes and stays open showing the error if it errors.
 - Create a fresh model (and steps) when reopening for a different object.
 - Pass translated `title`, `okButtonLabel`, `cancelButtonLabel`, and `Step.title`.
+- Step components follow the `appfx-tabs` change detection rules: assign new message lists, and in an OnPush host or a zoneless app call `markForCheck()` after a step's own async field changes.
 
 ## References
 

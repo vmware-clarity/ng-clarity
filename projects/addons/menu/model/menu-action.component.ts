@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, EventEmitter, forwardRef, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, forwardRef, Input, Output, signal } from '@angular/core';
 
 import { MenuItem, MenuItemType } from './menu-item.token';
 
@@ -19,18 +19,52 @@ import { MenuItem, MenuItemType } from './menu-item.token';
       useExisting: forwardRef(() => MenuActionComponent),
     },
   ],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MenuActionComponent extends MenuItem {
   override type = MenuItemType.action;
 
-  @Input() iconClass?: string;
-
-  @Input() text?: string;
-
-  @Input() shortcut?: string;
-
-  @Input() enabled?: boolean = true;
-
   @Output() handle: EventEmitter<void> = new EventEmitter<void>(true);
+
+  // The menu renders this item, so the inputs are signals: a change renders also when it is written from code.
+  readonly #iconClass = signal<string | undefined>(undefined);
+  readonly #text = signal<string | undefined>(undefined);
+  readonly #shortcut = signal<string | undefined>(undefined);
+  readonly #enabled = signal<boolean | undefined>(true);
+
+  @Input()
+  get iconClass(): string | undefined {
+    return this.#iconClass();
+  }
+
+  set iconClass(iconClass: string | undefined) {
+    this.#iconClass.set(iconClass);
+  }
+
+  @Input()
+  get text(): string | undefined {
+    return this.#text();
+  }
+
+  set text(text: string | undefined) {
+    this.#text.set(text);
+  }
+
+  @Input()
+  get shortcut(): string | undefined {
+    return this.#shortcut();
+  }
+
+  set shortcut(shortcut: string | undefined) {
+    this.#shortcut.set(shortcut);
+  }
+
+  @Input()
+  get enabled(): boolean | undefined {
+    return this.#enabled();
+  }
+
+  set enabled(enabled: boolean | undefined) {
+    this.#enabled.set(enabled);
+  }
 }

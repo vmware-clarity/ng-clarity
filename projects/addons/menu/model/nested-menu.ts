@@ -5,6 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { signal } from '@angular/core';
+
 import { MenuItem, MenuItemType } from './menu-item.token';
 
 /**
@@ -13,9 +15,24 @@ import { MenuItem, MenuItemType } from './menu-item.token';
 export class NestedMenu extends MenuItem {
   override type = MenuItemType.menu;
 
-  text?: string;
-
-  iconClass?: string;
-
   menuItems!: Iterable<MenuItem>;
+
+  readonly #text = signal<string | undefined>(undefined);
+  readonly #iconClass = signal<string | undefined>(undefined);
+
+  get text(): string | undefined {
+    return this.#text();
+  }
+
+  set text(text: string | undefined) {
+    this.#text.set(text);
+  }
+
+  get iconClass(): string | undefined {
+    return this.#iconClass();
+  }
+
+  set iconClass(iconClass: string | undefined) {
+    this.#iconClass.set(iconClass);
+  }
 }
