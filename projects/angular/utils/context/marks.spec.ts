@@ -9,10 +9,10 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import {
-  closestContextMark,
+  CLR_CONTEXT_IGNORE_ATTRIBUTE,
+  CLR_CONTEXT_REDACT_ATTRIBUTE,
   ClrContextIgnore,
   ClrContextRedact,
-  hasContextMark,
   isContextHidden,
   isWithinContextHidden,
   markContext,
@@ -35,19 +35,17 @@ describe('context marks', () => {
   it('marks an element, and the teardown removes only that mark', () => {
     const element = document.createElement('div');
     const unmark = markContext(element, 'redact');
-    expect(hasContextMark(element, 'redact')).toBe(true);
-    expect(hasContextMark(element, 'ignore')).toBe(false);
+    expect(element.hasAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE)).toBe(true);
+    expect(element.hasAttribute(CLR_CONTEXT_IGNORE_ATTRIBUTE)).toBe(false);
     unmark();
-    expect(hasContextMark(element, 'redact')).toBe(false);
+    expect(element.hasAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE)).toBe(false);
   });
 
-  it('finds the closest marked ancestor', () => {
+  it('hides what is inside an ignored element, not the element alone', () => {
     const outer = document.createElement('div');
     outer.innerHTML = '<p><span></span></p>';
     markContext(outer, 'ignore');
     const span = outer.querySelector('span') as Element;
-    expect(closestContextMark(span, 'ignore')).toBe(outer);
-    expect(closestContextMark(span, 'redact')).toBeNull();
     expect(isWithinContextHidden(span)).toBe(true);
     expect(isContextHidden(span)).toBe(false);
   });
@@ -57,7 +55,7 @@ describe('context marks', () => {
     element.setAttribute('data-clr-context-ignore', '');
     expect(isContextHidden(element)).toBe(true);
     element.setAttribute('data-clr-context-redact', '');
-    expect(hasContextMark(element, 'redact')).toBe(true);
+    expect(element.hasAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE)).toBe(true);
   });
 });
 
@@ -70,17 +68,17 @@ describe('clrContextIgnore and clrContextRedact', () => {
 
     expect(root.querySelector('#chat')?.getAttribute('data-clr-context-ignore')).toBe('');
     expect(isWithinContextHidden(root.querySelector('#inside') as Element)).toBe(true);
-    expect(hasContextMark(secret, 'redact')).toBe(true);
+    expect(secret.hasAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE)).toBe(true);
   });
 
   it('lift the mark while the input is false', () => {
     const fixture = TestBed.createComponent(MarkedComponent);
     fixture.detectChanges();
     const toggled = fixture.nativeElement.querySelector('#toggled') as Element;
-    expect(hasContextMark(toggled, 'redact')).toBe(false);
+    expect(toggled.hasAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE)).toBe(false);
 
     fixture.componentInstance.redactToggled.set(true);
     fixture.detectChanges();
-    expect(hasContextMark(toggled, 'redact')).toBe(true);
+    expect(toggled.hasAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE)).toBe(true);
   });
 });
