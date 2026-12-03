@@ -44,22 +44,13 @@ export const CLR_CONTEXT_DIRECTIVES: Type<any>[];
 export const CLR_CONTEXT_IGNORE_ATTRIBUTE = "data-clr-context-ignore";
 
 // @public
-export const CLR_CONTEXT_LOADING_TYPE = "clr-loading";
-
-// @public
 export const CLR_CONTEXT_PROTOCOL = "ui-context/v1";
 
 // @public
 export const CLR_CONTEXT_REDACT_ATTRIBUTE = "data-clr-context-redact";
 
 // @public
-export const CLR_CONTEXT_UNAVAILABLE_TYPE = "clr-unavailable";
-
-// @public
 export const CLR_CONTEXT_UNTRUSTED_OPTION_KEYS: readonly (keyof ClrContextSnapshotOptions)[];
-
-// @public
-export const CLR_MUTATION_MAX_OPERATIONS = 50;
 
 // @public
 export const CLR_MUTATION_OPERATIONS_SCHEMA: {
@@ -67,7 +58,6 @@ export const CLR_MUTATION_OPERATIONS_SCHEMA: {
     readonly $id: "https://clarity.design/schemas/mutation-operations-1.schema.json";
     readonly title: "ClrMutationOperations";
     readonly type: "array";
-    readonly maxItems: 50;
     readonly items: {
         readonly oneOf: readonly [{
             readonly type: "object";
@@ -336,11 +326,6 @@ export class ClrContext implements OnInit, OnDestroy {
 export type ClrContextAnnotation = Partial<ClrPublishedContext> | (() => Partial<ClrPublishedContext> | null | undefined);
 
 // @public
-export interface ClrContextAsyncCollectOptions extends ClrContextCollectOptions {
-    timeoutMs?: number;
-}
-
-// @public
 export interface ClrContextChange {
     added: ClrComponentContext[];
     changed: ClrComponentContextChange[];
@@ -351,11 +336,6 @@ export interface ClrContextChange {
     routeChanged: boolean;
     titleChanged: boolean;
     viewChanged: boolean;
-}
-
-// @public
-export interface ClrContextCollectOptions {
-    limits?: ClrContextRegionLimits;
 }
 
 // @public
@@ -455,15 +435,12 @@ export class ClrContextRedact {
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrContextRedact, never>;
 }
 
-// Warning: (ae-forgotten-export) The symbol "ResolvedSnapshotOptions" needs to be exported by the entry point clr-angular-ai.d.ts
-//
-// @public
-export type ClrContextRegionLimits = Pick<ResolvedSnapshotOptions, 'maxTextLength'>;
-
 // @public
 export class ClrContextRegistryService {
-    collect(options?: ClrContextCollectOptions): ClrComponentContext[];
-    collectAsync(options?: ClrContextAsyncCollectOptions): Promise<ClrComponentContext[]>;
+    // @internal
+    collect(maxTextLength?: number): ClrComponentContext[];
+    // @internal
+    collectAsync(maxTextLength?: number, timeout?: number): Promise<ClrComponentContext[]>;
     register(provider: ClrContextProvider): () => void;
     unregister(provider: ClrContextProvider): void;
     // (undocumented)

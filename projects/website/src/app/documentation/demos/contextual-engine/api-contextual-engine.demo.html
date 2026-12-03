@@ -272,8 +272,7 @@
   <code cds-text="code"
     >&#123; type: 'object', properties: &#123; operations: CLR_MUTATION_OPERATIONS_SCHEMA &#125; &#125;</code
   >, and a backend validates what a model proposes with it. <code cds-text="code">apply()</code> refuses an operation
-  that does not match it as <code cds-text="code">unsupported</code>, naming the field, and every operation past the
-  first <code cds-text="code">CLR_MUTATION_MAX_OPERATIONS</code> (50).
+  that does not match it as <code cds-text="code">unsupported</code>, naming the field.
 </p>
 <table class="table">
   <thead>
@@ -835,20 +834,6 @@
     <tr>
       <td class="left"><b cds-text="medium">CLR_CONTEXT_UNTRUSTED_OPTION_KEYS</b></td>
       <td class="left">The snapshot options an untrusted caller may set.</td>
-    </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">CLR_CONTEXT_LOADING_TYPE, CLR_CONTEXT_UNAVAILABLE_TYPE</b></td>
-      <td class="left">
-        <code cds-text="code">'clr-loading'</code> and <code cds-text="code">'clr-unavailable'</code>, the region types
-        for a provider that has not answered.
-      </td>
-    </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">ClrContextRegistryService.collect(options?)</b></td>
-      <td class="left">
-        What the registered providers say now; <code cds-text="code">collectAsync(options?)</code> waits for the ones
-        that answer with a promise. The service calls these itself.
-      </td>
     </tr>
     <tr>
       <td class="left"><b cds-text="medium">clrRequestHostContext(options?)</b></td>

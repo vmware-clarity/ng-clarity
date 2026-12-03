@@ -25,7 +25,8 @@ import {
   ViewChild,
 } from '@angular/core';
 import {
-  closestContextMark,
+  CLR_CONTEXT_IGNORE_ATTRIBUTE,
+  CLR_CONTEXT_REDACT_ATTRIBUTE,
   ClrCommonStringsService,
   contextText,
   publishElementContext,
@@ -627,7 +628,7 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     const id = `${this.pageCollection.getStepItemIdForPage(page)}-step-title`;
     const element: Element | null = this.elementRef.nativeElement.querySelector(`#${CSS.escape(id)}`);
     // Titles are published apart from the stepnav, so a stepnav kept from agents keeps them too.
-    const kept = element && (closestContextMark(element, 'ignore') || closestContextMark(element, 'redact'));
+    const kept = element?.closest(`[${CLR_CONTEXT_IGNORE_ATTRIBUTE}], [${CLR_CONTEXT_REDACT_ATTRIBUTE}]`);
     const title =
       element && !kept ? contextText(element, descendant => !!excluded && descendant.matches(excluded)) : '';
     return title ? { title } : {};

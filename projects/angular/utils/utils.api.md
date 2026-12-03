@@ -145,9 +145,6 @@ export class CdkTrapFocusModule_CdkTrapFocus extends CdkTrapFocus {
 }
 
 // @public
-export function closestContextMark(element: Element, mark: ClrContextMark): Element | null;
-
-// @public
 export const CLR_CONTEXT_EDITING_HOST_SELECTOR = "[contenteditable]:not([contenteditable=\"false\" i])";
 
 // @public
@@ -1058,9 +1055,6 @@ export class FocusService {
     // (undocumented)
     static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
-
-// @public
-export function hasContextMark(element: Element, mark: ClrContextMark): boolean;
 
 // @public (undocumented)
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6 | '1' | '2' | '3' | '4' | '5' | '6';

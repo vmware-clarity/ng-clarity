@@ -8,14 +8,19 @@
 import { HashLocationStrategy, isPlatformBrowser, LocationStrategy } from '@angular/common';
 import { DOCUMENT, inject, Injectable, isDevMode, NgZone, OnDestroy, PLATFORM_ID } from '@angular/core';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
-import { publishElementContext, usableSelectors } from '@clr/angular/utils';
+import {
+  CLR_CONTEXT_IGNORE_ATTRIBUTE,
+  CLR_CONTEXT_REDACT_ATTRIBUTE,
+  publishElementContext,
+  usableSelectors,
+} from '@clr/angular/utils';
 
 import { ClrContextRegistryService } from './context-registry.service';
 import { usableTimeout } from '../attempt';
 import { conformingSnapshot } from '../conform';
 import { annotationContext, viewAnnotationHosts } from '../dom/annotations';
 import { ClrContextDomExtractor } from '../dom/dom-context-collector';
-import { closestAcrossShadow, closestMarkAcrossShadow } from '../dom/shadow';
+import { closestAcrossShadow } from '../dom/shadow';
 import { collectContextTreeWithin, engineScope } from '../dom/walk';
 import {
   ClrContextFrameHost,
@@ -225,8 +230,8 @@ export class ClrContextService implements OnDestroy {
     // An annotation in a region kept from agents is kept with it.
     return viewAnnotationHosts(roots.filter(Boolean)).filter(
       host =>
-        !closestMarkAcrossShadow(host, 'ignore') &&
-        !closestMarkAcrossShadow(host, 'redact') &&
+        !closestAcrossShadow(host, `[${CLR_CONTEXT_IGNORE_ATTRIBUTE}]`) &&
+        !closestAcrossShadow(host, `[${CLR_CONTEXT_REDACT_ATTRIBUTE}]`) &&
         !(excludeSelector && closestAcrossShadow(host, excludeSelector))
     );
   }
@@ -239,7 +244,7 @@ export class ClrContextService implements OnDestroy {
     if (!snapshot.enabled) {
       return snapshot;
     }
-    const regions = this.contextRegistry.collect({ limits: resolved });
+    const regions = this.contextRegistry.collect(resolved.maxTextLength);
     return this.describePage(snapshot, resolved, regions, untrusted);
   }
 
@@ -260,10 +265,10 @@ export class ClrContextService implements OnDestroy {
       return view;
     }
     const address = this.address();
-    const regions = await this.contextRegistry.collectAsync({
-      timeoutMs: usableTimeout(timeoutMs, DEFAULT_SOURCE_TIMEOUT_MS),
-      limits: resolved,
-    });
+    const regions = await this.contextRegistry.collectAsync(
+      resolved.maxTextLength,
+      usableTimeout(timeoutMs, DEFAULT_SOURCE_TIMEOUT_MS)
+    );
     const snapshot = this.viewSnapshot(resolved);
     // The answers are the old view's when the address or the view's description changed meanwhile.
     if (

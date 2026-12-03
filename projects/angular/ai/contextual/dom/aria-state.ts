@@ -6,9 +6,9 @@
  */
 
 import { getAriaReferenceIds } from '@angular/cdk/a11y';
-import { ClrComponentContext } from '@clr/angular/utils';
+import { CLR_CONTEXT_REDACT_ATTRIBUTE, ClrComponentContext } from '@clr/angular/utils';
 
-import { closestMarkAcrossShadow } from './shadow';
+import { closestAcrossShadow } from './shadow';
 import {
   CONTENT_STATE_KEYS,
   ENUM_ATTRIBUTES,
@@ -219,7 +219,7 @@ export function isNativelyDisabled(element: Element): boolean {
 
 /** Whether this control's value must be withheld, whatever the caller asked for. */
 export function isRedacted(element: Element, insideRedactedRegion?: boolean): boolean {
-  if (insideRedactedRegion ?? !!closestMarkAcrossShadow(element, 'redact')) {
+  if (insideRedactedRegion ?? !!closestAcrossShadow(element, `[${CLR_CONTEXT_REDACT_ATTRIBUTE}]`)) {
     return true;
   }
   const type = element.getAttribute('type')?.toLowerCase();
