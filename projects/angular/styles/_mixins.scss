@@ -28,7 +28,7 @@ $imported-modules: () !default;
 // Colour and width are set apart, because a var() in the shorthand is lost wherever a stylesheet's rules are copied
 // through the CSSOM (Storybook's pseudo-states addon).
 @mixin include-outline-style-form-fields($offset: var(--cds-alias-object-interaction-outline-offset)) {
-  outline: CanvasText auto;
+  outline: auto;
   outline-color: var(--cds-alias-typography-color-500);
   outline-width: var(--cds-global-space-2);
   outline-offset: $offset;
