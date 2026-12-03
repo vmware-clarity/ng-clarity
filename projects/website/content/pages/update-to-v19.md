@@ -74,6 +74,30 @@ Some fields became accessors: `IfExpandService.expandable`, `hasExpandTemplate`,
 
 When upgrading through v18, remove any `*WillyWonka` / `*OompaLoompa` imports left by the v18 rename schematic.
 
+## OnPush wizard
+
+The wizard components (`clr-wizard`, `clr-wizard-page`, `clr-wizard-stepnav`, `clr-wizard-button` and
+`clr-wizard-header-action`) use `ChangeDetectionStrategy.OnPush`. Their state is held in signals, so the view stays up
+to date in Zone.js and zoneless applications when you call the wizard methods (`open()`, `next()`, `previous()`,
+`goTo()`, `reset()`), set `wizard.navService.currentPage = page`, change page state such as `ClrWizardPage.completed`,
+or write an input directly on a component instance, for example `wizardButton.disabled = true` through a `@ViewChild`.
+
+These fields became accessors. This is source compatible unless a subclass redeclares one of them as a field:
+
+- `ClrWizard`: `stepnavAriaLabel`, `stepnavLayout`, `size`, `inPage`, `inPageFillContentArea`, `hideFooter`,
+  `_footerAlign`, `closable`, `_stopModalAnimations` and `_open`
+- `ClrWizardPage._id`, `ClrWizardTitle.headingLevel` and `ClrWizardPageTitle.headingLevel`
+- `ClrWizardButton`: `type`, `disabled` and `hidden`
+- `ClrWizardHeaderAction`: `title`, `_id` and `disabled`
+- `ClrWizardStepnav.label`
+
+`ClrWizard` no longer implements `DoCheck` and its constructor no longer takes `IterableDiffers`: it updates the
+navigation when its pages change. `ClrWizardStepnav` no longer implements `AfterViewInit`. A subclass that calls
+`super.ngDoCheck()`, `super.ngAfterViewInit()` or passes `IterableDiffers` to `super()` needs to drop it.
+
+The default `clrWizardStepnavAriaLabel` now follows `ClrCommonStringsService.localize()`, and a runtime change of
+`[clrWizardStepnavLayout]` now also updates the steps.
+
 ## Datagrid Filters (Addons)
 
 Three `DatagridFiltersStrings` keys from `@clr/addons/datagrid-filters` have been removed, because the filter bar no
