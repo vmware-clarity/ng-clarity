@@ -13,6 +13,7 @@ import {
   Input,
   Optional,
   QueryList,
+  signal,
 } from '@angular/core';
 import {
   ClrAbstractContainer,
@@ -64,7 +65,7 @@ export class ClrCheckboxContainer extends ClrAbstractContainer implements AfterC
 
   @ContentChildren(ClrCheckbox, { descendants: true }) checkboxes!: QueryList<ClrCheckbox>;
 
-  private inline = false;
+  private readonly inline = signal(false);
   private _generatedId = uniqueIdFactory();
 
   constructor(
@@ -83,14 +84,10 @@ export class ClrCheckboxContainer extends ClrAbstractContainer implements AfterC
    */
   @Input()
   get clrInline() {
-    return this.inline;
+    return this.inline();
   }
   set clrInline(value: boolean | string) {
-    if (typeof value === 'string') {
-      this.inline = value === 'false' ? false : true;
-    } else {
-      this.inline = !!value;
-    }
+    this.inline.set(typeof value === 'string' ? value !== 'false' : !!value);
   }
 
   protected get allCheckboxesDisabled() {

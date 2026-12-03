@@ -195,6 +195,20 @@ describe('ClrPassword', () => {
         expect(toggleButton().textContent.trim()).toBe('Hide password for Secret');
         expect(input().type).toBe('text');
       });
+
+      it('follows clrToggle set from code', async () => {
+        const { fixture, settle } = context();
+        const container = fixture.debugElement.query(By.directive(ClrPasswordContainer))
+          .componentInstance as ClrPasswordContainer;
+
+        container.clrToggle = false;
+        await settle();
+        expect(toggleButton()).toBeNull();
+
+        container.clrToggle = true;
+        await settle();
+        expect(toggleButton()).not.toBeNull();
+      });
     });
   });
 });

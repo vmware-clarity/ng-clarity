@@ -85,7 +85,7 @@ export class ClrPasswordContainer extends ClrAbstractContainer implements AfterC
   protected readonly labelText = signal<string | null>(null);
 
   private readonly _focus = signal(false);
-  private _toggle = true;
+  private readonly _toggle = signal(true);
 
   constructor(
     @Optional() layoutService: LayoutService,
@@ -109,10 +109,10 @@ export class ClrPasswordContainer extends ClrAbstractContainer implements AfterC
 
   @Input('clrToggle')
   get clrToggle() {
-    return this._toggle;
+    return this._toggle();
   }
   set clrToggle(state: boolean) {
-    this._toggle = state;
+    this._toggle.set(state);
     if (!state) {
       this.show = false;
     }

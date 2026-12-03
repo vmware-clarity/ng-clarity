@@ -216,6 +216,21 @@ describe('Radio component', () => {
         expect(containerEl.querySelector('clr-radio-wrapper').classList).toContain('clr-radio-wrapper');
         expect(containerEl.getAttribute('aria-labelledby')).toBe(label.id);
       });
+
+      it('follows clrInline set from code', async () => {
+        const { fixture, containerEl, settle } = context();
+        const container = fixture.debugElement.query(By.directive(ClrRadioContainer))
+          .componentInstance as ClrRadioContainer;
+        const controlContainer = containerEl.querySelector('.clr-control-container');
+
+        container.clrInline = true;
+        await settle();
+        expect(controlContainer.classList).toContain('clr-control-inline');
+
+        container.clrInline = 'false';
+        await settle();
+        expect(controlContainer.classList).not.toContain('clr-control-inline');
+      });
     });
   });
 });

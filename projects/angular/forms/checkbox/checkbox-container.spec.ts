@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component, DebugElement, Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { FormControl, FormGroup, FormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { ClrCommonFormsModule, LayoutService, NgControlService } from '@clr/angular/forms/common';
 import { ClrIcon } from '@clr/angular/icon';
@@ -124,6 +124,28 @@ class ReactiveTest {
   });
 }
 
+@Component({
+  imports: [ReactiveFormsModule, ClrCheckboxModule],
+  template: `
+    <clr-checkbox-container>
+      <label>Options</label>
+      <clr-checkbox-wrapper>
+        <input type="checkbox" clrCheckbox [formControl]="first" />
+        <label>First</label>
+      </clr-checkbox-wrapper>
+      <clr-checkbox-wrapper>
+        <input type="checkbox" clrCheckbox [formControl]="second" />
+        <label>Second</label>
+      </clr-checkbox-wrapper>
+    </clr-checkbox-container>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class TwoCheckboxesHost {
+  readonly first = new FormControl(false);
+  readonly second = new FormControl(false);
+}
+
 const hostOptions: ContainerTestHostOptions = {
   wrapperLabel: true,
   imports: [ClrCheckboxModule],
@@ -220,6 +242,26 @@ describe('Checkbox component', () => {
 
   ContainerChangeDetectionSpec(hostOptions);
 
+  it('is disabled only when all of its checkboxes are disabled (OnPush host)', async () => {
+    TestBed.configureTestingModule({ imports: [TwoCheckboxesHost] });
+    const fixture = TestBed.createComponent(TwoCheckboxesHost);
+    const container: HTMLElement = fixture.nativeElement.querySelector('clr-checkbox-container');
+    await fixture.whenStable();
+
+    fixture.componentInstance.first.disable();
+    await fixture.whenStable();
+    expect(container.classList).not.toContain('clr-form-control-disabled');
+
+    fixture.componentInstance.second.disable();
+    await fixture.whenStable();
+    expect(container.classList).toContain('clr-form-control-disabled');
+
+    fixture.componentInstance.first.enable();
+    await fixture.whenStable();
+    expect(container.classList).not.toContain('clr-form-control-disabled');
+    fixture.destroy();
+  });
+
   describe('clr-checkbox-wrapper in a container', () => {
     eachContainerHost(hostOptions.container, containerTestHosts(hostOptions), context => {
       it('renders the wrapper and groups the control under the container label', () => {
@@ -241,6 +283,21 @@ describe('Checkbox component', () => {
         host.control.enable();
         await settle();
         expect(wrapper.classList).not.toContain('clr-checkbox-wrapper-disabled');
+      });
+
+      it('follows clrInline set from code', async () => {
+        const { fixture, containerEl, settle } = context();
+        const container = fixture.debugElement.query(By.directive(ClrCheckboxContainer))
+          .componentInstance as ClrCheckboxContainer;
+        const controlContainer = containerEl.querySelector('.clr-control-container');
+
+        container.clrInline = true;
+        await settle();
+        expect(controlContainer.classList).toContain('clr-control-inline');
+
+        container.clrInline = 'false';
+        await settle();
+        expect(controlContainer.classList).not.toContain('clr-control-inline');
       });
     });
   });
