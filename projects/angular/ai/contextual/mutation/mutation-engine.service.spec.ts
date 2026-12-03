@@ -68,6 +68,7 @@ const ITEMS: Item[] = [
       <clr-select-container>
         <label>Item</label>
         <select clrSelect formControlName="item">
+          <option [ngValue]="null">None</option>
           @for (item of items; track item.id) {
             <option [ngValue]="item">{{ item.label }}</option>
           }
@@ -335,6 +336,15 @@ describe('ClrMutationService', () => {
         const refused = await set(ref, 'Three');
         expect(refused.refused).toBe('invalid');
         expect(refused.detail).toContain('"One", "Two"');
+      });
+
+      it('hands the form a bound null, not the option id', async () => {
+        const ref = refOf(snapshot(), 'Item');
+        await set(ref, 'Two');
+        const result = await set(ref, 'None');
+
+        expect(result.value).toBe('None');
+        expect(host.form.value.item).toBeNull();
       });
 
       it('chooses a combobox option by label through the component', async () => {

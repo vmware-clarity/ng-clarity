@@ -17,6 +17,14 @@ describe('usableSelectors', () => {
     expect(usableSelectors(document, ['[[[', '  '])).toBe('');
   });
 
+  it('drops a selector left open, which would otherwise swallow every selector after it', () => {
+    const open = ['a[title="x', "a[title='x", 'a[title', '.a:not(.b', 'a\\', 'a /*'];
+    for (const selector of open) {
+      expect(usableSelectors(document, [selector, '.secret']), selector).toBe('.secret');
+    }
+    expect(usableSelectors(document, ['[data-x="a,b"]', ':is(.a, .b)'])).toBe('[data-x="a,b"], :is(.a, .b)');
+  });
+
   it('checks against an element as well as a document', () => {
     expect(usableSelectors(document.createElement('div'), ['li', ':not('])).toBe('li');
   });
