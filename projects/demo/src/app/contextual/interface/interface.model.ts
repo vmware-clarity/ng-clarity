@@ -87,11 +87,7 @@ export const INTERFACE_AREAS: InterfaceArea[] = [
     id: 'publish',
     title: 'Publish from code',
     summary: 'Context no element shows, such as server state, registered by providers and reported as regions.',
-    names: [
-      'ClrContextRegistryService',
-      'ClrContextProvider',
-      'ClrPublishedContext',
-    ],
+    names: ['ClrContextRegistryService', 'ClrContextProvider', 'ClrPublishedContext'],
   },
   {
     id: 'changes',
