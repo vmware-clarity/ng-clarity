@@ -37,16 +37,6 @@ export function markContext(element: Element, mark: ClrContextMark): () => void 
   return () => element.removeAttribute(MARK_ATTRIBUTES[mark]);
 }
 
-/** Whether the element itself carries the mark. */
-export function hasContextMark(element: Element, mark: ClrContextMark): boolean {
-  return element.hasAttribute(MARK_ATTRIBUTES[mark]);
-}
-
-/** The element, or its closest ancestor, that carries the mark. */
-export function closestContextMark(element: Element, mark: ClrContextMark): Element | null {
-  return element.closest(`[${MARK_ATTRIBUTES[mark]}]`);
-}
-
 /** What page-context tooling treats as not on the page; shared so the engine and components agree. */
 export const CLR_CONTEXT_HIDDEN_SELECTOR = `[hidden], [aria-hidden="true"], [inert], [${CLR_CONTEXT_IGNORE_ATTRIBUTE}]`;
 
