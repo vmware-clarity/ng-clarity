@@ -1184,9 +1184,9 @@ describe('collectContextTreeWithin, markup it did not expect', () => {
     ]);
   });
 
-  it('stops at a depth the stack can hold, and says the snapshot was cut off', () => {
+  it('reads content under more wrappers than the parser nests without running out of stack', () => {
     let innermost: Element = container;
-    for (let level = 0; level < 700; level++) {
+    for (let level = 0; level < 1000; level++) {
       innermost = innermost.appendChild(document.createElement('div'));
     }
     innermost.innerHTML = '<button>Deep</button>';
@@ -1195,7 +1195,27 @@ describe('collectContextTreeWithin, markup it did not expect', () => {
     container.appendChild(shallow);
 
     const result = collectContextTreeWithin(container, budgets());
-    expect(result.components.map(node => node.label)).toEqual(['Shallow']);
+    expect(result.components.map(node => node.label)).toEqual(['Deep', 'Shallow']);
+    expect(result.truncated).toBe(false);
+  });
+
+  it('stops nesting nodes at 512 levels, so a snapshot can still be posted to a frame, and says it was cut off', () => {
+    let innermost: Element = container;
+    for (let level = 0; level < 1000; level++) {
+      innermost = innermost.appendChild(document.createElement('blockquote'));
+    }
+    innermost.innerHTML = '<button>Deep</button>';
+    const shallow = document.createElement('button');
+    shallow.textContent = 'Shallow';
+    container.appendChild(shallow);
+
+    const result = collectContextTreeWithin(container, budgets());
+    let levels = 0;
+    for (let node = result.components[0]; node; node = node.children?.[0]) {
+      levels++;
+    }
+    expect(levels).toBe(512);
+    expect(result.components.map(node => node.label ?? node.type)).toEqual(['blockquote', 'Shallow']);
     expect(result.truncated).toBe(true);
   });
 

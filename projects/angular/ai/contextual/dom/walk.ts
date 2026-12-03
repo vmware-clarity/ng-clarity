@@ -50,7 +50,7 @@ import {
   VALUE_CONTROL_SELECTOR,
 } from './tables/selectors';
 import { NAMING_TAGS, PHRASING_TAGS, SKIPPED_TAGS } from './tables/tags';
-import { accessibleText, isVisuallyHidden, MAX_NESTING_DEPTH, truncate } from './text';
+import { accessibleText, isVisuallyHidden, truncate } from './text';
 import { hidesFromContext, isHiddenFromContext, isVisible } from './visibility';
 import { attempt } from '../attempt';
 import { withoutTypes } from '../budget';
@@ -85,7 +85,6 @@ interface Walk {
   textDepth: number;
   /** Levels of described nodes above the one being described. */
   depth: number;
-  elementDepth: number;
   /** Shared across the whole walk, probes included. */
   visited: { count: number };
   /** Where assistive technology puts focus: the active descendant, else the focused element. */
@@ -120,7 +119,6 @@ export function collectContextTreeWithin(
     summarizedListDepth: 0,
     textDepth: 0,
     depth: 0,
-    elementDepth: 0,
     visited: { count: 0 },
     focused: focusedElement(root),
   };
@@ -128,7 +126,7 @@ export function collectContextTreeWithin(
     const rootScope = root.nodeType === Node.ELEMENT_NODE ? idScope(root as Element) : (root as IdScope);
     walk.referencedIds.set(rootScope, collectReferencedIds(root, walk));
     const scope = engineScope(root, walk.options);
-    const components = describeScope(root, scope.roots, walk);
+    const components = run(describeScope(root, scope.roots, walk));
     const result: ClrContextTreeResult = { components, truncated: walk.truncated };
     if (scope.modal) {
       result.modal = true;
@@ -271,33 +269,76 @@ function modalDialogs(root: ParentNode): Element[] {
 }
 
 /** Checks each root's ancestry for redaction, which a walk starting at the root cannot see. */
-function describeScope(root: ParentNode, roots: Element[] | null, walk: Walk): ClrComponentContext[] {
+function* describeScope(root: ParentNode, roots: Element[] | null, walk: Walk): Step {
   if (!roots) {
-    return withinRedactedAncestry(root, walk, () => describeChildren(root, walk, null));
+    return yield* withinRedactedAncestry(root, walk, describeChildren(root, walk, null));
   }
   const nodes: ClrComponentContext[] = [];
   for (const element of roots) {
-    nodes.push(...withinRedactedAncestry(element, walk, () => describeElement(element, walk, null)));
+    nodes.push(...(yield* withinRedactedAncestry(element, walk, describeElement(element, walk, null))));
   }
   return nodes;
 }
 
-function withinRedactedAncestry<T>(node: ParentNode, walk: Walk, describe: () => T): T {
+function withinRedactedAncestry<T>(node: ParentNode, walk: Walk, step: Step<T>): Step<T> {
   // A walk started at a shadow root continues past it to its host's ancestry.
   const ancestor =
     node.nodeType === Node.ELEMENT_NODE ? parentAcrossShadow(node as Element) : ((node as ShadowRoot).host ?? null);
   const redacted = !!ancestor && !!closestMarkAcrossShadow(ancestor, 'redact');
-  return within(walk, redacted ? ['redactedDepth'] : [], describe);
+  return within(walk, redacted ? ['redactedDepth'] : [], step);
 }
 
-type DepthCounter = 'depth' | 'elementDepth' | 'redactedDepth' | 'summarizedListDepth' | 'textDepth';
+/**
+ * One element's part of the walk. It yields the steps it waits on to `run`, which keeps them on a stack of its own,
+ * so a page nested thousands of levels deep never reaches the call stack.
+ */
+type Step<T = ClrComponentContext[]> = Generator<Step<unknown>, T, unknown>;
 
-function within<T>(walk: Walk, counters: readonly DepthCounter[], describe: () => T): T {
+/** Waits for a nested step. Steps reach each other only through this, never with a direct `yield*`. */
+function* descend<T>(step: Step<T>): Step<T> {
+  return (yield step) as T;
+}
+
+function run<T>(step: Step<T>): T {
+  const stack: Step<unknown>[] = [step];
+  let value: unknown;
+  let error: { thrown: unknown } | null = null;
+  while (stack.length) {
+    const top = stack[stack.length - 1];
+    let next: IteratorResult<Step<unknown>, unknown>;
+    try {
+      next = error ? top.throw(error.thrown) : top.next(value);
+      error = null;
+    } catch (thrown) {
+      stack.pop();
+      error = { thrown };
+      continue;
+    }
+    if (next.done === true) {
+      stack.pop();
+      value = next.value;
+    } else {
+      stack.push(next.value);
+      value = undefined;
+    }
+  }
+  if (error) {
+    throw error.thrown;
+  }
+  return value as T;
+}
+
+/** The output nests at most this deep, so a snapshot can still be posted to a frame, which clones it recursively. */
+const MAX_TREE_DEPTH = 512;
+
+type DepthCounter = 'depth' | 'redactedDepth' | 'summarizedListDepth' | 'textDepth';
+
+function* within<T>(walk: Walk, counters: readonly DepthCounter[], step: Step<T>): Step<T> {
   for (const counter of counters) {
     walk[counter]++;
   }
   try {
-    return describe();
+    return yield* descend(step);
   } finally {
     for (const counter of counters) {
       walk[counter]--;
@@ -364,7 +405,7 @@ function isCustomElementTag(element: Element): boolean {
  * `owner` is the nearest role-less custom element above; it becomes the `element` of the
  * next role-bearing node, so `<div role="grid">` reports itself as rendered by `clr-datagrid`.
  */
-function describeElement(element: Element, walk: Walk, owner: Element | null): ClrComponentContext[] {
+function* describeElement(element: Element, walk: Walk, owner: Element | null): Step {
   // Past the cap nothing is read, not even visibility, which would cost a style read per element.
   if (walk.visited.count >= MAX_ELEMENTS_VISITED) {
     walk.truncated = true;
@@ -373,22 +414,18 @@ function describeElement(element: Element, walk: Walk, owner: Element | null): C
   if (shouldSkipSubtree(element, walk)) {
     return [];
   }
-  if (walk.elementDepth >= MAX_NESTING_DEPTH) {
-    walk.truncated = true;
-    return [];
-  }
   walk.visited.count++;
-  const counters: DepthCounter[] = ['elementDepth'];
+  const counters: DepthCounter[] = [];
   if (hasContextMark(element, 'redact')) {
     counters.push('redactedDepth');
   }
   if (isDescription(element, walk)) {
     counters.push('textDepth');
   }
-  return within(walk, counters, () => describeVisible(element, walk, owner));
+  return yield* within(walk, counters, describeVisible(element, walk, owner));
 }
 
-function describeVisible(element: Element, walk: Walk, owner: Element | null): ClrComponentContext[] {
+function* describeVisible(element: Element, walk: Walk, owner: Element | null): Step {
   // An excluded role is left out before an extractor could describe the element as something else.
   const role = resolveRole(element);
   if (role && walk.excludeTypes.has(role)) {
@@ -401,18 +438,18 @@ function describeVisible(element: Element, walk: Walk, owner: Element | null): C
     const extracted = attempt(() => extractor.extract(element as HTMLElement, walk.options), null);
     const described = extracted ? publishedNode(extracted, walk.options) : null;
     if (!described) {
-      return describeChildren(element, walk, owner);
+      return yield* descend(describeChildren(element, walk, owner));
     }
     return listOf(finish(described, element, walk, { foreign: true }));
   }
 
   const tagName = element.tagName.toLowerCase();
   if (tagName === 'iframe' || tagName === 'frame') {
-    return describeFrame(element as HTMLIFrameElement, walk);
+    return yield* descend(describeFrame(element as HTMLIFrameElement, walk));
   }
 
   if (role && isPresentationalRole(role)) {
-    return describeChildren(element, walk, owner);
+    return yield* descend(describeChildren(element, walk, owner));
   }
   // A summarised list's item with nothing to act on adds no node, so a huge list costs only its controls.
   if (
@@ -433,14 +470,16 @@ function describeVisible(element: Element, walk: Walk, owner: Element | null): C
 
   // An annotation on a custom element merges onto what it renders, so it never turns the content into a name.
   if (!role && !label && isCustomElement) {
-    const parts = describeAnonymousCustomElement(element, tagName, walk);
+    const parts = yield* descend(describeAnonymousCustomElement(element, tagName, walk));
     if (parts) {
       return parts;
     }
   } else if ((!role || role === 'paragraph') && !label && !hasAnnotation(element)) {
-    return isTextBlock(element, walk)
-      ? describeTextBlock(element, walk, owner, role === 'paragraph' ? role : 'text')
-      : describeChildren(element, walk, owner);
+    return yield* descend(
+      isTextBlock(element, walk)
+        ? describeTextBlock(element, walk, owner, role === 'paragraph' ? role : 'text')
+        : describeChildren(element, walk, owner)
+    );
   }
 
   const fallbackLabel =
@@ -486,12 +525,12 @@ function describeVisible(element: Element, walk: Walk, owner: Element | null): C
       counters.push('textDepth');
     }
     const looseText = (role && WRITABLE_ROLES.has(role)) || (!role && !label) ? undefined : { label };
-    const children = within(walk, counters, () => describeNested(element, walk, null, looseText));
+    const children = yield* within(walk, counters, describeNested(element, walk, null, looseText));
     if (children.length) {
       node.children = children;
     }
   } else if (summarised) {
-    const controls = describeCellControls(element, walk);
+    const controls = yield* descend(describeCellControls(element, walk));
     if (controls.length) {
       node.children = controls;
     }
@@ -512,8 +551,12 @@ function describeVisible(element: Element, walk: Walk, owner: Element | null): C
  * Returns the single rendered part attributed to this element, a wrapper node for several parts,
  * or `null` when the element is described as a node of its own.
  */
-function describeAnonymousCustomElement(element: Element, tagName: string, walk: Walk): ClrComponentContext[] | null {
-  const rendered = describeChildren(element, walk, element);
+function* describeAnonymousCustomElement(
+  element: Element,
+  tagName: string,
+  walk: Walk
+): Step<ClrComponentContext[] | null> {
+  const rendered = yield* descend(describeChildren(element, walk, element));
   const published = !rendered.length || !holdsExcludedRole(element, walk, true);
   if (rendered.length === 1) {
     const only = rendered[0];
@@ -539,7 +582,7 @@ function describeAnonymousCustomElement(element: Element, tagName: string, walk:
 }
 
 /** Application controls in a summarised collection's cells, which the summary does not cover. */
-function describeCellControls(collection: Element, walk: Walk): ClrComponentContext[] {
+function* describeCellControls(collection: Element, walk: Walk): Step {
   // Hidden, inert, ignored or excluded cells are skipped, as the walk would skip them.
   const cells = new Map<Element, boolean>();
   for (const control of queryRendered(collection, VALUE_CONTROL_SELECTOR)) {
@@ -560,7 +603,7 @@ function describeCellControls(collection: Element, walk: Walk): ClrComponentCont
   const nodes: ClrComponentContext[] = [];
   for (const [cell, redacted] of cells) {
     const counters: DepthCounter[] = redacted ? ['textDepth', 'redactedDepth'] : ['textDepth'];
-    nodes.push(...within(walk, counters, () => describeNested(cell, walk, null)));
+    nodes.push(...(yield* within(walk, counters, describeNested(cell, walk, null))));
   }
   return nodes;
 }
@@ -586,12 +629,7 @@ function isTextBlock(element: Element, walk: Walk): boolean {
   return hasOwnText && !isVisuallyHidden(element);
 }
 
-function describeTextBlock(
-  element: Element,
-  walk: Walk,
-  owner: Element | null,
-  type: 'text' | 'paragraph'
-): ClrComponentContext[] {
+function* describeTextBlock(element: Element, walk: Walk, owner: Element | null, type: 'text' | 'paragraph'): Step {
   const node: ClrComponentContext = { type };
   if (owner) {
     node.element = owner.tagName.toLowerCase();
@@ -607,7 +645,7 @@ function describeTextBlock(
   if (live) {
     node.state = { live };
   }
-  const children = within(walk, ['textDepth'], () => describeNested(element, walk, owner));
+  const children = yield* within(walk, ['textDepth'], describeNested(element, walk, owner));
   if (children.length) {
     node.children = children;
   }
@@ -623,7 +661,7 @@ function liveSetting(element: Element): string | null {
  * A same-origin frame is walked in place; a cross-origin one is reported
  * as an empty frame so an agent knows there is UI it cannot see.
  */
-function describeFrame(frame: HTMLIFrameElement, walk: Walk): ClrComponentContext[] {
+function* describeFrame(frame: HTMLIFrameElement, walk: Walk): Step {
   if (!walk.options.includeFrames) {
     return [];
   }
@@ -669,7 +707,9 @@ function describeFrame(frame: HTMLIFrameElement, walk: Walk): ClrComponentContex
     }
   } else {
     const redactedRoot = redacted && walk.redactedDepth === 0;
-    const children = within(walk, redactedRoot ? ['redactedDepth'] : [], () =>
+    const children = yield* within(
+      walk,
+      redactedRoot ? ['redactedDepth'] : [],
       describeNested(contents.body, walk, null)
     );
     if (children.length) {
@@ -700,29 +740,23 @@ function nameSafely(element: Element, role: string | null, walk: Walk): string {
   return name ?? '';
 }
 
-function describeNested(
-  parent: ParentNode,
-  walk: Walk,
-  owner: Element | null,
-  looseText?: LooseText
-): ClrComponentContext[] {
+function* describeNested(parent: ParentNode, walk: Walk, owner: Element | null, looseText?: LooseText): Step {
   // The parent is at level `depth + 1`, so its children would be one level past that.
   if (walk.depth + 1 >= walk.options.depth) {
     return [];
   }
-  return within(walk, ['depth'], () => describeChildren(parent, walk, owner, looseText));
+  if (walk.depth + 1 >= MAX_TREE_DEPTH) {
+    walk.truncated = true;
+    return [];
+  }
+  return yield* within(walk, ['depth'], describeChildren(parent, walk, owner, looseText));
 }
 
 interface LooseText {
   label: string;
 }
 
-function describeChildren(
-  parent: ParentNode,
-  walk: Walk,
-  owner: Element | null,
-  looseText?: LooseText
-): ClrComponentContext[] {
+function* describeChildren(parent: ParentNode, walk: Walk, owner: Element | null, looseText?: LooseText): Step {
   const nodes: ClrComponentContext[] = [];
   const withText = !!looseText && walk.options.includeText && walk.textDepth === 0 && walk.redactedDepth === 0;
   // An open shadow root renders in place of the light DOM, which shows only through its slots.
@@ -742,7 +776,7 @@ function describeChildren(
     }
     nodes.push(...describeLooseText(text, looseText, walk));
     text = '';
-    nodes.push(...describeElement(child as Element, walk, owner));
+    nodes.push(...(yield* descend(describeElement(child as Element, walk, owner))));
   }
   nodes.push(...describeLooseText(text, looseText, walk));
   return nodes;
