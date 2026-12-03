@@ -5,14 +5,13 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Directive, input, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { ClrCommonStringsService, commonStringsDefault } from '@clr/angular/utils';
 
 import { ClrFileInput } from './file-input';
-import { ClrFileInputContainer } from './file-input-container';
 import { buildFileList, selectFiles } from './file-input.helpers';
 import { ClrFileInputModule } from './file-input.module';
 
@@ -87,6 +86,29 @@ class FileListHost {
   readonly showMessages = signal(true);
 }
 
+@Directive({
+  selector: '[appLocked]',
+  host: { '[disabled]': 'appLocked()' },
+  standalone: false,
+})
+class LockedDirective {
+  readonly appLocked = input(false);
+}
+
+@Component({
+  template: `
+    <clr-file-input-container>
+      <label>File</label>
+      <input type="file" clrFileInput [appLocked]="locked()" />
+    </clr-file-input-container>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
+})
+class HostBoundAttributesHost {
+  readonly locked = signal(false);
+}
+
 @Component({
   template: `
     <clr-file-input-container>
@@ -132,35 +154,39 @@ describe('ClrFileInput API compatibility (zoneless, OnPush host)', () => {
     expect(browseButton.textContent.trim()).toBe('Browse');
   });
 
-  it('keeps selection and fileInput writable', async () => {
+  it('has no selection before the first selection change', async () => {
     const fixture = setup(NativeFormHost);
     await fixture.whenStable();
 
     const directive = fixture.debugElement.query(By.directive(ClrFileInput)).injector.get(ClrFileInput);
-    const container = fixture.debugElement
-      .query(By.directive(ClrFileInputContainer))
-      .injector.get(ClrFileInputContainer);
-    const browseButton: HTMLButtonElement = fixture.nativeElement.querySelector('.clr-file-input-browse-button');
 
-    directive.selection = { fileCount: 1, buttonLabel: 'custom.txt', clearFilesButtonLabel: 'Clear custom' };
-    fixture.componentRef.changeDetectorRef.markForCheck();
-    await fixture.whenStable();
-    expect(directive.selection.buttonLabel).toBe('custom.txt');
-    expect(browseButton.textContent.trim()).toBe('custom.txt');
-
-    const replacement = {} as ClrFileInput;
-    container.fileInput = replacement;
-    expect(container.fileInput).toBe(replacement);
+    expect(directive.selection).toBeUndefined();
+    expect(directive.files()).toEqual([]);
   });
 
-  it('has empty labels, not undefined, for an empty selection', async () => {
+  it('renders a selection assigned from code until the next selection change', async () => {
     const fixture = setup(NativeFormHost);
     await fixture.whenStable();
 
     const directive = fixture.debugElement.query(By.directive(ClrFileInput)).injector.get(ClrFileInput);
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input[clrFileInput]');
+    const browseButton: HTMLButtonElement = fixture.nativeElement.querySelector('.clr-file-input-browse-button');
 
-    expect(directive.selection.buttonLabel).toBe('');
-    expect(directive.selection.clearFilesButtonLabel).toBe('');
+    selectFiles(input, [textFile('a.txt')]);
+    await fixture.whenStable();
+
+    directive.selection = { fileCount: 1, buttonLabel: 'custom.txt', clearFilesButtonLabel: 'Clear custom' };
+    await fixture.whenStable();
+    expect(browseButton.textContent.trim()).toBe('custom.txt');
+
+    directive.selection = undefined;
+    await fixture.whenStable();
+    expect(directive.selection).toBeUndefined();
+    expect(browseButton.textContent.trim()).toBe('Browse');
+
+    selectFiles(input, [textFile('b.txt')]);
+    await fixture.whenStable();
+    expect(browseButton.textContent.trim()).toBe('b.txt');
   });
 });
 
@@ -197,6 +223,15 @@ describe('ClrFileInputContainer (zoneless, OnPush host)', () => {
   function fileNames(control: FormControl<FileList>) {
     return Array.from(control.value ?? []).map(file => file.name);
   }
+
+  it('renders an initial value of the control', async () => {
+    const fixture = setup(BasicHost);
+    fixture.componentInstance.control.setValue(buildFileList([textFile('a.txt')]));
+    await fixture.whenStable();
+
+    expect(browseButton(fixture).textContent.trim()).toBe('a.txt');
+    expect(clearButton(fixture)).not.toBeNull();
+  });
 
   describe('without a file list', () => {
     let fixture: ComponentFixture<BasicHost>;
@@ -338,6 +373,22 @@ describe('ClrFileInputContainer (zoneless, OnPush host)', () => {
       expect(fileNames(fixture.componentInstance.control)).toEqual(['b.txt']);
     });
 
+    it('removes a file from the files set on the input without a change event', async () => {
+      const input = fileInput(fixture);
+      const a = textFile('a.txt');
+      selectFiles(input, [a, textFile('b.txt')]);
+      await fixture.whenStable();
+
+      // For example a custom drop zone.
+      input.files = buildFileList([a, textFile('c.txt')]);
+
+      clearFileButton(0).click();
+      await fixture.whenStable();
+
+      expect(Array.from(input.files).map(file => file.name)).toEqual(['c.txt']);
+      expect(listedFiles()).toEqual(['c.txt | success | c.txt is valid']);
+    });
+
     it('adds browsed files to the selection', async () => {
       selectFiles(fileInput(fixture), [textFile('a.txt'), textFile('b.txt')]);
       await fixture.whenStable();
@@ -456,5 +507,29 @@ describe('ClrFileInputContainer (zoneless, OnPush host)', () => {
 
       expect(fileListInput(fixture).multiple).toBe(false);
     });
+  });
+
+  it('disables the browse button with a host binding or a direct write on the native input', async () => {
+    TestBed.configureTestingModule({
+      imports: [ClrFileInputModule],
+      declarations: [HostBoundAttributesHost, LockedDirective],
+    });
+    const fixture = TestBed.createComponent(HostBoundAttributesHost);
+    await fixture.whenStable();
+
+    // The mutation observer reports after the change detection that set the attribute, which schedules another one.
+    const settle = async () => {
+      await fixture.whenStable();
+      await new Promise(resolve => setTimeout(resolve));
+      await fixture.whenStable();
+    };
+
+    fixture.componentInstance.locked.set(true);
+    await settle();
+    expect(browseButton(fixture).disabled).toBe(true);
+
+    fileInput(fixture).disabled = false;
+    await settle();
+    expect(browseButton(fixture).disabled).toBe(false);
   });
 });

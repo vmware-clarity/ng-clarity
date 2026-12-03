@@ -1154,7 +1154,6 @@ export class ClrFileInputContainer extends ClrAbstractContainer implements After
     protected get errorMessagePresent(): boolean;
     // (undocumented)
     get fileInput(): ClrFileInput;
-    set fileInput(value: ClrFileInput);
     // (undocumented)
     protected readonly fileList: Signal<ClrFileList>;
     // (undocumented)

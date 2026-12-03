@@ -103,7 +103,9 @@ export class ClrFileList {
     }
 
     const fileInput = this.fileInputContainer.fileInput;
-    const newFiles = fileInput.files().filter(file => file !== fileToRemove);
+    // Read from the input, because code may have set its files without a `change` event.
+    const currentFiles = Array.from(fileInput.elementRef.nativeElement.files ?? []);
+    const newFiles = currentFiles.filter(file => file !== fileToRemove);
 
     selectFiles(fileInput.elementRef.nativeElement, newFiles);
     this.fileInputContainer.focusBrowseButton();

@@ -10,6 +10,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   contentChild,
+  effect,
   ElementRef,
   forwardRef,
   inject,
@@ -118,7 +119,7 @@ export class ClrFileInputContainer extends ClrAbstractContainer implements After
   private readonly fileSuccessComponent = contentChild(ClrFileSuccess);
   private readonly fileErrorComponent = contentChild(ClrFileError);
 
-  // Consumers bind these attributes on the native input, so they change without notifying the container.
+  // Consumers set these attributes on the native input, so they change without notifying the container.
   private readonly inputAttributes = signal<InputAttributes>(
     { accept: '', multiple: false, disabled: false },
     { equal: sameAttributes }
@@ -126,13 +127,22 @@ export class ClrFileInputContainer extends ClrAbstractContainer implements After
 
   private readonly commonStrings = inject(ClrCommonStringsService);
 
-  private readonly fileInputOverride = signal<ClrFileInput | undefined>(undefined);
+  // Host bindings and direct writes change the attributes after the content check, so they are observed too.
+  private readonly inputAttributesObserver = effect(onCleanup => {
+    const input = this.fileInputQuery()?.elementRef.nativeElement;
+
+    if (!input) {
+      return;
+    }
+
+    const observer = new MutationObserver(() => this.readInputAttributes());
+
+    observer.observe(input, { attributeFilter: ['accept', 'multiple', 'disabled'] });
+    onCleanup(() => observer.disconnect());
+  });
 
   get fileInput(): ClrFileInput {
-    return this.fileInputOverride() ?? this.fileInputQuery();
-  }
-  set fileInput(value: ClrFileInput) {
-    this.fileInputOverride.set(value);
+    return this.fileInputQuery();
   }
 
   protected get accept() {
@@ -165,13 +175,9 @@ export class ClrFileInputContainer extends ClrAbstractContainer implements After
     return super.errorMessagePresent || !!this.fileErrorComponent();
   }
 
-  // Content is checked after the consumer's bindings on the native input ran, and before this view is checked.
+  // Runs after the consumer's template bindings on the native input, and before this view is checked.
   ngAfterContentChecked() {
-    const input = this.fileInput?.elementRef.nativeElement;
-
-    if (input) {
-      this.inputAttributes.set({ accept: input.accept, multiple: input.multiple, disabled: input.disabled });
-    }
+    this.readInputAttributes();
   }
 
   focusBrowseButton() {
@@ -201,7 +207,8 @@ export class ClrFileInputContainer extends ClrAbstractContainer implements After
     const mergedFiles = [...newFiles];
 
     // add existing files if a new file doesn't have the same name
-    for (const existingFile of this.fileInput.files()) {
+    // (read from the input, because code may have set its files without a `change` event)
+    for (const existingFile of Array.from(this.fileInput.elementRef.nativeElement.files ?? [])) {
       if (!mergedFiles.some(file => file.name === existingFile.name)) {
         mergedFiles.push(existingFile);
       }
@@ -209,6 +216,14 @@ export class ClrFileInputContainer extends ClrAbstractContainer implements After
 
     // update file selection
     selectFiles(this.fileInput.elementRef.nativeElement, mergedFiles);
+  }
+
+  private readInputAttributes() {
+    const input = this.fileInput?.elementRef.nativeElement;
+
+    if (input) {
+      this.inputAttributes.set({ accept: input.accept, multiple: input.multiple, disabled: input.disabled });
+    }
   }
 }
 
