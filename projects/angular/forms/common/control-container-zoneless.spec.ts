@@ -403,6 +403,9 @@ describe('ClrControlContainer (zoneless, OnPush host)', () => {
       const replacement = {} as ClrControlLabel;
       instance.label = replacement;
       expect(instance.label).toBe(replacement);
+
+      instance.label = undefined;
+      expect(instance.label).toBe(queried);
     });
 
     it('stops following the control when destroyed', () => {

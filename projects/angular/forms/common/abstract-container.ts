@@ -30,7 +30,8 @@ export abstract class ClrAbstractContainer implements OnDestroy {
    */
   protected readonly controlState = computed<ControlState>(() => this.ngControlService.states()[0] ?? NO_CONTROL_STATE);
 
-  // Consumers could always assign these members. An assigned value wins over the query result.
+  // Consumers could always assign these members. An assigned value wins over the query result;
+  // assigning `undefined` goes back to the query result.
   private readonly assignedLabel = signal<ClrControlLabel | undefined>(undefined);
   private readonly assignedSuccess = signal<ClrControlSuccess | undefined>(undefined);
   private readonly assignedError = signal<ClrControlError | undefined>(undefined);
@@ -75,28 +76,28 @@ export abstract class ClrAbstractContainer implements OnDestroy {
   get label(): ClrControlLabel {
     return (this.assignedLabel() ?? this.labelQuery()) as ClrControlLabel;
   }
-  set label(value: ClrControlLabel) {
+  set label(value: ClrControlLabel | undefined) {
     this.assignedLabel.set(value);
   }
 
   get controlSuccessComponent(): ClrControlSuccess {
     return (this.assignedSuccess() ?? this.successQuery()) as ClrControlSuccess;
   }
-  set controlSuccessComponent(value: ClrControlSuccess) {
+  set controlSuccessComponent(value: ClrControlSuccess | undefined) {
     this.assignedSuccess.set(value);
   }
 
   get controlErrorComponent(): ClrControlError {
     return (this.assignedError() ?? this.errorQuery()) as ClrControlError;
   }
-  set controlErrorComponent(value: ClrControlError) {
+  set controlErrorComponent(value: ClrControlError | undefined) {
     this.assignedError.set(value);
   }
 
   get controlHelperComponent(): ClrControlHelper {
     return (this.assignedHelper() ?? this.helperQuery()) as ClrControlHelper;
   }
-  set controlHelperComponent(value: ClrControlHelper) {
+  set controlHelperComponent(value: ClrControlHelper | undefined) {
     this.assignedHelper.set(value);
   }
 

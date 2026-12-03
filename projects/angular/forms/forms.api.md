@@ -112,16 +112,16 @@ export abstract class ClrAbstractContainer implements OnDestroy {
     protected controlClassService: ControlClassService;
     // (undocumented)
     get controlErrorComponent(): ClrControlError;
-    set controlErrorComponent(value: ClrControlError);
+    set controlErrorComponent(value: ClrControlError | undefined);
     // (undocumented)
     get controlHelperComponent(): ClrControlHelper;
-    set controlHelperComponent(value: ClrControlHelper);
+    set controlHelperComponent(value: ClrControlHelper | undefined);
     // (undocumented)
     controls: NgControl[];
     protected readonly controlState: Signal<ControlState>;
     // (undocumented)
     get controlSuccessComponent(): ClrControlSuccess;
-    set controlSuccessComponent(value: ClrControlSuccess);
+    set controlSuccessComponent(value: ClrControlSuccess | undefined);
     // (undocumented)
     protected get errorMessagePresent(): boolean;
     get helpers(): {
@@ -132,7 +132,7 @@ export abstract class ClrAbstractContainer implements OnDestroy {
     };
     // (undocumented)
     get label(): ClrControlLabel;
-    set label(value: ClrControlLabel);
+    set label(value: ClrControlLabel | undefined);
     // (undocumented)
     protected layoutService: LayoutService;
     // (undocumented)
