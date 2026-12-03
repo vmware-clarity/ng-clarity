@@ -23,6 +23,7 @@ import { Subscription } from 'rxjs';
 
 import { AlertIconAndTypesService } from './providers/icon-and-types.service';
 import { MultiAlertService } from './providers/multi-alert.service';
+import { AlertType } from './utils/alert-types';
 
 @Component({
   selector: 'clr-alert',
@@ -43,7 +44,7 @@ export class ClrAlert implements OnInit, OnDestroy {
   private _hidden = false;
   private subscriptions: Subscription[] = [];
   private _isLightweight = false;
-  private _origAlertType = '';
+  private _origAlertType: AlertType | string = '';
   private _closeButtonAriaLabel = this.commonStrings.keys.alertCloseButtonAriaLabel;
 
   constructor(
@@ -74,10 +75,10 @@ export class ClrAlert implements OnInit, OnDestroy {
   }
 
   @Input('clrAlertType')
-  get alertType(): string {
+  get alertType(): AlertType {
     return this.iconService.alertType;
   }
-  set alertType(val: string | null | undefined) {
+  set alertType(val: AlertType | string | null | undefined) {
     const alertType = val ?? 'info';
     this._origAlertType = alertType;
 
@@ -133,7 +134,7 @@ export class ClrAlert implements OnInit, OnDestroy {
     this.subscriptions.forEach(sub => sub.unsubscribe());
   }
 
-  configAlertType(val: string) {
+  configAlertType(val: AlertType | string) {
     this.iconService.alertType = val;
   }
 

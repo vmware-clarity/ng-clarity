@@ -166,7 +166,10 @@ export const alarmOffIcon: IconShapeTuple;
 export const alarmOffIconName = "alarm-off";
 
 // @public (undocumented)
-export const ALERT_TYPES: string[];
+export const ALERT_TYPES: AlertType[];
+
+// @public (undocumented)
+export type AlertType = 'info' | 'warning' | 'danger' | 'success' | 'neutral' | 'unknown' | 'loading';
 
 // @public (undocumented)
 export const alignBottomIcon: IconShapeTuple;
@@ -1101,8 +1104,8 @@ export class ClrAlert implements OnInit, OnDestroy {
     // (undocumented)
     set alertIconShape(value: string | null | undefined);
     // (undocumented)
-    get alertType(): string;
-    set alertType(val: string | null | undefined);
+    get alertType(): AlertType;
+    set alertType(val: AlertType | string | null | undefined);
     // (undocumented)
     closable: boolean;
     // (undocumented)
@@ -1117,7 +1120,7 @@ export class ClrAlert implements OnInit, OnDestroy {
     get clrCloseButtonAriaLabel(): string;
     set clrCloseButtonAriaLabel(value: string | null | undefined);
     // (undocumented)
-    configAlertType(val: string): void;
+    configAlertType(val: AlertType | string): void;
     // (undocumented)
     get hidden(): boolean;
     set hidden(value: boolean);
@@ -1217,7 +1220,7 @@ export class ClrAlerts implements AfterContentInit, OnDestroy {
     // (undocumented)
     currentAlertIndexChange: EventEmitter<number>;
     // (undocumented)
-    get currentAlertType(): string;
+    get currentAlertType(): AlertType | '';
     set _inputCurrentIndex(index: number);
     // (undocumented)
     multiAlertService: MultiAlertService;

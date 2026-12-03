@@ -148,6 +148,10 @@ applications using `strictTemplates` can bind optional values without `$any(...)
 `Orientations` and `StatusTypes`. Other values remove the attribute. The `direction` and `status` getters now
 return `Directions | undefined` and `StatusTypes | undefined`.
 
+The new `AlertType` union lists the alert types. `clrAlertType` still accepts any string and ignores values
+outside `AlertType`, but `ClrAlert.alertType`, `ClrAlerts.currentAlertType` and `ALERT_TYPES` are now typed with
+`AlertType`. Values such as `'alert-danger'` were never valid and fall back to `info`; use `'danger'`.
+
 Smaller behaviour changes:
 
 - `ClrButton` `name` and `type`: `null` and `undefined` remove the attribute instead of keeping the previous value.
