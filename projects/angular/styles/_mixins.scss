@@ -23,12 +23,13 @@ $imported-modules: () !default;
   }
 }
 // Focus ring outside an element, with a 2px gap so it never merges with the element's fill. It is the browser's own
-// ring (outline-style auto): Chrome and Safari draw it in two contrasting tones, so it shows on any background.
-// Firefox has no -webkit-focus-ring-color and keeps Highlight. The width is set apart, because a var() in the
-// shorthand is lost wherever a stylesheet's rules are copied through the CSSOM (Storybook's pseudo-states addon).
+// ring (outline-style auto) in the page ink: Chrome draws it with a thin line in the opposite tone, so it shows on any
+// background. The ink is set rather than -webkit-focus-ring-color, which is the system accent colour on macOS.
+// Colour and width are set apart, because a var() in the shorthand is lost wherever a stylesheet's rules are copied
+// through the CSSOM (Storybook's pseudo-states addon).
 @mixin include-outline-style-form-fields($offset: var(--cds-alias-object-interaction-outline-offset)) {
-  outline: Highlight auto;
-  outline-color: -webkit-focus-ring-color;
+  outline: CanvasText auto;
+  outline-color: var(--cds-alias-typography-color-500);
   outline-width: var(--cds-global-space-2);
   outline-offset: $offset;
 }
