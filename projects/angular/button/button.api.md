@@ -41,10 +41,11 @@ export const CLR_LOADING_BUTTON_DIRECTIVES: Type<any>[];
 //
 // @public (undocumented)
 export class ClrButton implements LoadingListener {
-    constructor(routerLinkActive: RouterLinkActive, buttonInGroupService: ButtonInGroupService);
+    constructor(routerLinkActive: RouterLinkActive,
+    buttonInGroupService: ButtonInGroupService);
     // Warning: (ae-forgotten-export) The symbol "ButtonInGroupService" needs to be exported by the entry point clr-angular-button.d.ts
     //
-    // (undocumented)
+    // @deprecated (undocumented)
     buttonInGroupService: ButtonInGroupService;
     // (undocumented)
     get classNames(): string;
@@ -76,7 +77,8 @@ export class ClrButton implements LoadingListener {
     // (undocumented)
     get role(): string | null;
     // (undocumented)
-    routerLinkActiveClasses?: string;
+    get routerLinkActiveClasses(): string | undefined;
+    set routerLinkActiveClasses(value: string | undefined);
     // (undocumented)
     templateRef: TemplateRef<ClrButton>;
     // (undocumented)
@@ -129,13 +131,14 @@ export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
     // Warning: (ae-forgotten-export) The symbol "ClrPopoverService" needs to be exported by the entry point clr-angular-button.d.ts
     // Warning: (ae-forgotten-export) The symbol "ClrDestroyService" needs to be exported by the entry point clr-angular-button.d.ts
     // Warning: (ae-forgotten-export) The symbol "ButtonGroupFocusHandler" needs to be exported by the entry point clr-angular-button.d.ts
-    constructor(buttonGroupNewService: ButtonInGroupService, popoverService: ClrPopoverService, commonStrings: ClrCommonStringsService, destroy$: ClrDestroyService, focusHandler: ButtonGroupFocusHandler);
-    // (undocumented)
+    constructor(
+    buttonGroupNewService: ButtonInGroupService, popoverService: ClrPopoverService, commonStrings: ClrCommonStringsService, destroy$: ClrDestroyService, focusHandler: ButtonGroupFocusHandler);
+    // @deprecated (undocumented)
     buttonGroupNewService: ButtonInGroupService;
     // (undocumented)
     buttons: QueryList<ClrButton>;
-    // (undocumented)
-    clrToggleButtonAriaLabel: string;
+    get clrToggleButtonAriaLabel(): string;
+    set clrToggleButtonAriaLabel(label: string | undefined);
     // Warning: (ae-forgotten-export) The symbol "ClrCommonStringsService" needs to be exported by the entry point clr-angular-button.d.ts
     //
     // (undocumented)
@@ -226,7 +229,8 @@ export class ClrLoadingButton implements LoadingListener {
     // (undocumented)
     clrLoadingChange: EventEmitter<ClrLoadingState>;
     // (undocumented)
-    disabled: boolean;
+    get disabled(): boolean;
+    set disabled(disabled: boolean);
     // (undocumented)
     el: ElementRef<HTMLButtonElement>;
     protected enterClass: string;
@@ -262,7 +266,7 @@ export class ClrLoadingButtonModule {
 
 // Warnings were encountered during analysis:
 //
-// dist/clr-angular/types/clr-angular-button.d.ts:211:5 - (ae-forgotten-export) The symbol "i1" needs to be exported by the entry point clr-angular-button.d.ts
+// dist/clr-angular/types/clr-angular-button.d.ts:234:5 - (ae-forgotten-export) The symbol "i1" needs to be exported by the entry point clr-angular-button.d.ts
 
 // (No @packageDocumentation comment for this package)
 
