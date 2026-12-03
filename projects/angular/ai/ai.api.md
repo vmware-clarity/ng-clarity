@@ -412,6 +412,8 @@ export class ClrContextRegistryService {
 export class ClrContextService {
     configure(config: ClrContextConfig): void;
     publish(element: Element, read: () => Partial<ClrPublishedContext> | null | undefined): () => void;
+    // Warning: (ae-forgotten-export) The symbol "ResolvedSnapshotOptions" needs to be exported by the entry point clr-angular-ai.d.ts
+    //
     // @internal
     resolveScope(options?: ClrContextSnapshotOptions): ResolvedSnapshotOptions;
     snapshot(options?: ClrContextSnapshotOptions): Promise<ClrPageContext>;
