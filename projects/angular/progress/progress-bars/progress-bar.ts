@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, HostBinding, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostBinding, Input, signal } from '@angular/core';
 import { isBooleanAttributeSet } from '@clr/angular/utils';
 
 @Component({
@@ -17,12 +17,41 @@ import { isBooleanAttributeSet } from '@clr/angular/utils';
     }
   `,
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrProgressBar {
-  @Input('clrMax') max: number | string = 100;
-  @Input('clrDisplayval') displayval?: string;
   @Input('clrColor') color?: string;
+
+  @HostBinding('attr.id') externalId: string | null = '';
+
+  // Signals for the inputs that the template reads, so that writes from code (e.g. through a ViewChild)
+  // also render under OnPush. The other inputs are only read by host bindings, which the parent view refreshes.
+  private readonly _max = signal<number | string>(100);
+  private readonly _displayval = signal<string | undefined>(undefined);
+  private readonly _value = signal<number | string>(0);
+  private readonly _ID = signal<string | undefined>(undefined);
+  private readonly _labeled = signal(false);
+  private _fade = false;
+  private _loop = false;
+  private _flash = false;
+  private _flashDanger = false;
+  private _compact = false;
+
+  @Input('clrMax')
+  get max(): number | string {
+    return this._max();
+  }
+  set max(value: number | string) {
+    this._max.set(value);
+  }
+
+  @Input('clrDisplayval')
+  get displayval(): string | undefined {
+    return this._displayval();
+  }
+  set displayval(value: string | undefined) {
+    this._displayval.set(value);
+  }
 
   /*
    * No need to convert to `number` cause we could have
@@ -31,24 +60,20 @@ export class ClrProgressBar {
    * working with string won't have any side-effects,
    * we don't do any math so string will do the job.
    */
-  @Input('clrValue') value: number | string = 0;
-
-  @HostBinding('attr.id') externalId: string | null = '';
-
-  private _ID: string | undefined;
-  private _labeled = false;
-  private _fade = false;
-  private _loop = false;
-  private _flash = false;
-  private _flashDanger = false;
-  private _compact = false;
+  @Input('clrValue')
+  get value(): number | string {
+    return this._value();
+  }
+  set value(value: number | string) {
+    this._value.set(value);
+  }
 
   @Input()
   get id(): string | undefined {
-    return this._ID;
+    return this._ID();
   }
   set id(value: string) {
-    this._ID = value;
+    this._ID.set(value);
     this.externalId = null;
   }
 
@@ -69,12 +94,12 @@ export class ClrProgressBar {
 
   @Input('clrLabeled')
   set clrLabeled(value: boolean | string) {
-    this._labeled = isBooleanAttributeSet(value);
+    this._labeled.set(isBooleanAttributeSet(value));
   }
 
   @HostBinding('class.labeled')
   get labeledClass() {
-    return this._labeled;
+    return this._labeled();
   }
 
   @Input('clrFade')
@@ -148,6 +173,6 @@ export class ClrProgressBar {
    * Display optional text only when labeled is eneabled
    */
   displayStringValue() {
-    return this._labeled;
+    return this._labeled();
   }
 }

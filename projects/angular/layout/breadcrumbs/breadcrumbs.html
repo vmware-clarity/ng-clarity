@@ -12,12 +12,11 @@
       [attr.aria-label]="commonStrings.keys.expandBreadcrumbsLabel"
       class="btn btn-link btn-sm clr-breadcrumb-expand"
       (click)="expand()"
-      (keydown)="expand()"
     >
       <cds-icon shape="ellipsis-horizontal"></cds-icon>
     </button>
   </clr-breadcrumb-item>
-  } @for (breadcrumb of items | slice: -limit : items.length; track breadcrumb; let isLastItem = $last) {
+  } @for (breadcrumb of items | slice: (isExpanded ? 0 : -max); track breadcrumb; let isLastItem = $last) {
   <clr-breadcrumb-item>
     @if (isLastItem) {
     <span aria-current="page">{{ breadcrumb.label }}</span>

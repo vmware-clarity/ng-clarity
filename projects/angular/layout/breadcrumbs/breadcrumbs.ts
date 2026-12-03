@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, linkedSignal, Output, signal } from '@angular/core';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
 import { MAX_DISPLAY_ITEMS } from './breadcrumbs.constants';
@@ -21,21 +21,39 @@ import { BreadcrumbItem } from './model/breadcrumbs.model';
     '[attr.role]': '"navigation"',
   },
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrBreadcrumbs {
-  isExpanded = false;
-  @Input() items: BreadcrumbItem[] = [];
   @Output() clrBreadcrumbItemClick: EventEmitter<BreadcrumbItem> = new EventEmitter<BreadcrumbItem>();
-
-  protected limit: number = MAX_DISPLAY_ITEMS;
   protected max: number = MAX_DISPLAY_ITEMS;
+
+  // Signals, so that writes from code (e.g. through a ViewChild) also render under OnPush.
+  // A new `items` array collapses the trail again, so a longer trail after navigation shows the ellipsis.
+  private readonly _items = signal<BreadcrumbItem[]>([]);
+  private readonly expanded = linkedSignal({ source: this._items, computation: () => false });
 
   constructor(protected commonStrings: ClrCommonStringsService) {}
 
+  /**
+   * Assign a new array to update the trail. Changes made in place (`push`, `splice`) are not rendered.
+   */
+  @Input()
+  get items(): BreadcrumbItem[] {
+    return this._items();
+  }
+  set items(value: BreadcrumbItem[]) {
+    this._items.set(value);
+  }
+
+  get isExpanded(): boolean {
+    return this.expanded();
+  }
+  set isExpanded(value: boolean) {
+    this.expanded.set(value);
+  }
+
   protected expand() {
     this.isExpanded = true;
-    this.limit = this.items?.length;
   }
 
   protected handleItemClick(breadcrumb: BreadcrumbItem) {

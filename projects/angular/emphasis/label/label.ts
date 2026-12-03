@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, ElementRef, HostListener, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, HostListener, Input, signal } from '@angular/core';
 import { ClrBadge } from '@clr/angular/emphasis/badge';
 import { Type } from '@clr/angular/emphasis/common';
 
@@ -44,21 +44,39 @@ export enum ClrLabelColors {
     '[class]': 'colorClass',
   },
   imports: [ClrBadge],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrLabel {
   @Input('clrColor') color: ClrLabelColors | string = ClrLabelColors.None;
-  @Input('clrBadgeText') badgeText = '';
-  @Input('clrText') textContent = '';
   @Input('clrClickable') clickable = false;
   @Input('clrDisabled') disabled = false;
   @Input('clrType') type: Type | string = Type.Outlined;
+
+  // Signals, so that writes from code (e.g. through a ViewChild) also render under OnPush.
+  private readonly _badgeText = signal('');
+  private readonly _textContent = signal('');
 
   constructor(private el: ElementRef<HTMLElement>) {
     // Capture phase, so it runs before the click handlers that the app binds on the same element.
     // No removeEventListener needed: the listener lives on the host element and only references this
     // instance, so both are garbage-collected together once Angular destroys the component.
     el.nativeElement.addEventListener('click', this.stopClickIfDisabled, true);
+  }
+
+  @Input('clrBadgeText')
+  get badgeText(): string {
+    return this._badgeText();
+  }
+  set badgeText(value: string) {
+    this._badgeText.set(value);
+  }
+
+  @Input('clrText')
+  get textContent(): string {
+    return this._textContent();
+  }
+  set textContent(value: string) {
+    this._textContent.set(value);
   }
 
   get isSolid() {
