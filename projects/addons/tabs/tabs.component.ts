@@ -21,13 +21,14 @@ import {
   Optional,
   Output,
   QueryList,
-  signal,
   Signal,
+  signal,
   SimpleChanges,
   ViewChildren,
+  WritableSignal,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
+import { ZoomLevel, zoomLevelOf, ZoomLevelService } from '@clr/addons/a11y';
 import {
   InjectPropertiesResult,
   ModelChange,
@@ -114,8 +115,8 @@ export class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterCon
   readonly #loading = signal(false);
   readonly #steps = signal<StepInternal[] | undefined>(undefined);
   readonly #activeTabStep = signal<Step>(<Step>{});
-  // An assigned level holds until the next zoom change. `level?.()` tolerates ZoomLevelService test doubles.
-  readonly #zoomLevel = linkedSignal<ZoomLevel>(() => this.zoomLevelService?.level?.() ?? ZoomLevel.none);
+  // An assigned level holds until the next zoom change.
+  readonly #zoomLevel: WritableSignal<ZoomLevel>;
   readonly #errorIconVisibleList = signal<boolean[]>([]);
   readonly #errorActivatingStep = signal(false);
   readonly #validating = signal(false);
@@ -129,6 +130,8 @@ export class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterCon
     @Optional() private zoomLevelService?: ZoomLevelService
   ) {
     this.managerLoading = toSignal(modelMgr.loading$.pipe(debounceTime(10)), { initialValue: false });
+    const zoomLevel = zoomLevelOf(zoomLevelService);
+    this.#zoomLevel = linkedSignal(() => zoomLevel() ?? ZoomLevel.none);
     this.subscriptions.add(
       modelMgr.onModelChange$.subscribe((changes: ModelChange[]) => {
         this.onModelChange.emit(changes);
