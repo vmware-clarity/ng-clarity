@@ -60,8 +60,8 @@ export class DatagridStringFilter<T = any>
   /**
    * Provide a way to pass external placeholder and aria-label to the filter input
    */
-  @Input('clrFilterPlaceholder') placeholder?: string;
-  @Input('clrFilterLabel') label?: string;
+  @Input('clrFilterPlaceholder') placeholder?: string | null;
+  @Input('clrFilterLabel') label?: string | null;
 
   @Output('clrFilterValueChange') filterValueChange = new EventEmitter();
 
@@ -124,7 +124,11 @@ export class DatagridStringFilter<T = any>
   get value() {
     return this.filter.value;
   }
-  set value(value: string) {
+  set value(value: string | null | undefined) {
+    // null clears the filter, same as an empty string
+    if (value === null) {
+      value = '';
+    }
     if (this.filter && typeof value === 'string') {
       if (!value) {
         value = '';

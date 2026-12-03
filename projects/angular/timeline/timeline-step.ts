@@ -40,7 +40,11 @@ import { ClrTimelineStepTitle } from './timeline-step-title';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrTimelineStep {
-  @Input('clrState') state: ClrTimelineStepState = ClrTimelineStepState.NOT_STARTED;
+  @Input({
+    alias: 'clrState',
+    transform: (value: ClrTimelineStepState | null | undefined) => value ?? ClrTimelineStepState.NOT_STARTED,
+  })
+  state: ClrTimelineStepState = ClrTimelineStepState.NOT_STARTED;
 
   @ContentChild(ClrTimelineStepTitle, { read: ElementRef }) stepTitle!: ElementRef<HTMLElement>;
 

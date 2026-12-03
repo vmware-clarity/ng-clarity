@@ -868,7 +868,7 @@ describe('New Wizard Tests', () => {
         it("should not error out if type isn't truthy", () => {
           myTestComponent.btnType = null;
           renderFixture(fixture);
-          expect(buttonComponent.type, 'button type should reflect input').toBe(null);
+          expect(buttonComponent.type, 'null button type should fall back to the default').toBe('');
           expect(buttonComponent.isPrimaryAction, 'null button type should not be primary').toBe(false);
         });
       });

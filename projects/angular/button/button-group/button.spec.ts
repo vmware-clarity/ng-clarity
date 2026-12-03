@@ -148,6 +148,25 @@ describe('Button Group Directives', () => {
         expect(componentInstance.button3.id).toBeTruthy();
       });
 
+      it('falls back to the defaults when class, type, name and id are null', () => {
+        const button: ClrButton = componentInstance.button2;
+        const defaultId = button.id;
+        button.classNames = 'btn-primary';
+        button.type = 'submit';
+        button.name = 'test';
+        button.id = 'custom';
+
+        button.classNames = null;
+        button.type = null;
+        button.name = null;
+        button.id = null;
+
+        expect(button.classNames).toBe('btn');
+        expect(button.type).toBeNull();
+        expect(button.name).toBeNull();
+        expect(button.id).toBe(defaultId);
+      });
+
       it('supports a disabled input which is set to an empty string when the user passes a value', () => {
         expect(componentInstance.button1.disabled).toBeNull();
         expect(componentInstance.button2.disabled).toBeNull();

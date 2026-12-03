@@ -67,7 +67,7 @@ import { SignpostIdService } from './providers/signpost-id.service';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrSignpostContent implements OnDestroy, AfterViewInit {
-  @Input('clrSignpostCloseAriaLabel') signpostCloseAriaLabel?: string;
+  @Input('clrSignpostCloseAriaLabel') signpostCloseAriaLabel?: string | null;
   @ViewChild('closeButton', { read: ElementRef }) closeButton!: ElementRef<HTMLButtonElement>;
 
   signpostContentId = uniqueIdFactory();
@@ -131,7 +131,7 @@ export class ClrSignpostContent implements OnDestroy, AfterViewInit {
   get position() {
     return this._position;
   }
-  set position(position: string | ClrPopoverPosition) {
+  set position(position: string | ClrPopoverPosition | null | undefined) {
     const posIndex = SIGNPOST_POSITIONS.indexOf(position as ClrPopoverPosition);
     this._position = position && posIndex > -1 ? SIGNPOST_POSITIONS[posIndex] : ClrPopoverPosition.RIGHT_MIDDLE;
 

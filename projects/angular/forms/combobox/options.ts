@@ -84,11 +84,11 @@ export const SELECT_ALL_ID = 'select-all-id';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrOptions<T> implements AfterViewInit, LoadingListener, OnDestroy {
-  @Input('id') optionsId = 'clr-options-' + nbOptionsComponents++;
-
   loading = false;
   _items!: QueryList<ClrOption<T>>;
 
+  private readonly defaultOptionsId = 'clr-options-' + nbOptionsComponents++;
+  private _optionsId = this.defaultOptionsId;
   private subscriptions: Subscription[] = [];
   private _selectAllOption: OptionData<T> | null = null;
 
@@ -107,6 +107,14 @@ export class ClrOptions<T> implements AfterViewInit, LoadingListener, OnDestroy 
     if (!parentHost) {
       throw new Error('clr-options should only be used inside of a clr-combobox');
     }
+  }
+
+  @Input('id')
+  get optionsId(): string {
+    return this._optionsId;
+  }
+  set optionsId(value: string | null | undefined) {
+    this._optionsId = value ?? this.defaultOptionsId;
   }
 
   @ViewChild('selectAllBtn')

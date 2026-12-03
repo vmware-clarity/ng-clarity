@@ -35,6 +35,8 @@ export class ClrStepButton implements OnInit {
     // (undocumented)
     navigateToNextPanel(): void;
     // (undocumented)
+    static ngAcceptInputType_type: ClrStepButtonType | string | null | undefined;
+    // (undocumented)
     ngOnInit(): void;
     // (undocumented)
     previousButton: boolean;
@@ -90,6 +92,8 @@ export class ClrStepper implements OnInit, OnChanges, AfterViewInit, OnDestroy {
     form: FormGroupDirective | NgForm;
     // (undocumented)
     initialPanel: string;
+    // (undocumented)
+    static ngAcceptInputType_initialPanel: string | null | undefined;
     // (undocumented)
     ngAfterViewInit(): void;
     // (undocumented)

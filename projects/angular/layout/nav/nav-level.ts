@@ -22,7 +22,7 @@ import {
   Renderer2,
 } from '@angular/core';
 import { ClarityIcons, ClrIcon, timesIcon } from '@clr/angular/icon';
-import { ClrStandaloneCdkTrapFocus, commonStringsDefault, LARGE_BREAKPOINT } from '@clr/angular/utils';
+import { ClrStandaloneCdkTrapFocus, commonStringsDefault, LARGE_BREAKPOINT, stringOrEmpty } from '@clr/angular/utils';
 import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 
@@ -36,7 +36,7 @@ import { ResponsiveNavCodes } from './responsive-nav-codes';
 })
 export class ClrNavLevel implements OnInit {
   @Input('clr-nav-level') _level!: number;
-  @Input('closeAriaLabel') closeButtonAriaLabel!: string;
+  @Input({ alias: 'closeAriaLabel', transform: stringOrEmpty }) closeButtonAriaLabel!: string;
 
   private _isOpen = false;
   private _document!: Document;

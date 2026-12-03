@@ -47,6 +47,53 @@ describe('icon element', () => {
     component = fixture.componentInstance.icon;
   });
 
+  describe('null inputs: ', () => {
+    it('falls back to the defaults when inputs are set to null', () => {
+      component.size = 'lg';
+      component.direction = 'down';
+      component.flip = 'horizontal';
+      component.status = 'danger';
+      renderFixture(fixture);
+
+      component.shape = null;
+      component.size = null;
+      component.direction = null;
+      component.flip = null;
+      component.status = null;
+      renderFixture(fixture);
+
+      const host: HTMLElement = fixture.nativeElement.querySelector('cds-icon');
+      expect(component.shape).toBe('unknown');
+      expect(component.size).toBeUndefined();
+      expect(component.direction).toBeUndefined();
+      expect(component.flip).toBeUndefined();
+      expect(host.hasAttribute('size')).toBe(false);
+      expect(host.hasAttribute('direction')).toBe(false);
+      expect(host.hasAttribute('flip')).toBe(false);
+      expect(host.hasAttribute('status')).toBe(false);
+    });
+
+    it('falls back to the defaults when direction, flip and status get invalid strings', () => {
+      component.direction = 'down';
+      component.flip = 'horizontal';
+      component.status = 'danger';
+      renderFixture(fixture);
+
+      component.direction = 'sideways';
+      component.flip = 'diagonal';
+      component.status = 'critical';
+      renderFixture(fixture);
+
+      const host: HTMLElement = fixture.nativeElement.querySelector('cds-icon');
+      expect(component.direction).toBeUndefined();
+      expect(component.flip).toBeUndefined();
+      expect(component.status).toBeUndefined();
+      expect(host.hasAttribute('direction')).toBe(false);
+      expect(host.hasAttribute('flip')).toBe(false);
+      expect(host.hasAttribute('status')).toBe(false);
+    });
+  });
+
   describe('shape: ', () => {
     it('shape should default to unknown if one is not given', async () => {
       expect(component.shape).toBe('unknown');

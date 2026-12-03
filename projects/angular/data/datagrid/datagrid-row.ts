@@ -290,16 +290,16 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
   get clrDgDetailOpenLabel(): string {
     return this._detailOpenLabel ? this._detailOpenLabel : this.commonStrings.keys.open;
   }
-  set clrDgDetailOpenLabel(label: string) {
-    this._detailOpenLabel = label;
+  set clrDgDetailOpenLabel(label: string | null | undefined) {
+    this._detailOpenLabel = label ?? '';
   }
 
   @Input()
   get clrDgDetailCloseLabel(): string {
     return this._detailCloseLabel ? this._detailCloseLabel : this.commonStrings.keys.close;
   }
-  set clrDgDetailCloseLabel(label: string) {
-    this._detailCloseLabel = label;
+  set clrDgDetailCloseLabel(label: string | null | undefined) {
+    this._detailCloseLabel = label ?? '';
   }
 
   // CDE-151: Rename this field to clrDgRowSelectionLabel in v16
@@ -307,8 +307,8 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
   get clrDgRowSelectionLabel(): string {
     return this._rowSelectionLabel ? this._rowSelectionLabel : this.commonStrings.keys.select;
   }
-  set clrDgRowSelectionLabel(label: string) {
-    this._rowSelectionLabel = label;
+  set clrDgRowSelectionLabel(label: string | null | undefined) {
+    this._rowSelectionLabel = label ?? '';
   }
 
   get _view() {

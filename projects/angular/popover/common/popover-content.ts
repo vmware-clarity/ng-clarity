@@ -119,9 +119,17 @@ export class ClrPopoverContent implements OnDestroy, AfterViewInit {
   get contentAt(): string | ClrPopoverPosition | ConnectedPosition {
     return this.preferredPositionIsSet ? this._preferredPosition : this._position;
   }
-  set contentAt(position: string | ClrPopoverPosition | ConnectedPosition) {
+  set contentAt(position: string | ClrPopoverPosition | ConnectedPosition | null | undefined) {
+    if (!position) {
+      this.preferredPositionIsSet = false;
+      this._position = ClrPopoverPosition.BOTTOM_LEFT;
+      this.popoverService.positionChange(this._position);
+
+      return;
+    }
+
     if (typeof position === 'string') {
-      if (!position || Object.values(ClrPopoverPosition).indexOf(position as ClrPopoverPosition) === -1) {
+      if (Object.values(ClrPopoverPosition).indexOf(position as ClrPopoverPosition) === -1) {
         return;
       }
 
@@ -142,7 +150,8 @@ export class ClrPopoverContent implements OnDestroy, AfterViewInit {
   }
 
   @Input('clrPopoverContentType')
-  set contentType(type: ClrPopoverType) {
+  set contentType(value: ClrPopoverType | null | undefined) {
+    const type = value ?? ClrPopoverType.DEFAULT;
     this.popoverType = type;
 
     if (!this.availablePositionsAreSet) {

@@ -82,8 +82,8 @@ import { Selection } from './providers/selection';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, AfterViewChecked, OnDestroy {
-  @Input('clrRowDetailBeginningAriaText') _beginningOfExpandableContentAriaText?: string;
-  @Input('clrRowDetailEndAriaText') _endOfExpandableContentAriaText?: string;
+  @Input('clrRowDetailBeginningAriaText') _beginningOfExpandableContentAriaText?: string | null;
+  @Input('clrRowDetailEndAriaText') _endOfExpandableContentAriaText?: string | null;
 
   replacedRow = false;
 

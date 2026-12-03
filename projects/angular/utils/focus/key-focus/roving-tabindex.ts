@@ -32,7 +32,7 @@ export class ClrRovingTabindex extends ClrKeyFocus {
   get rovingIndexItems(): Array<FocusableItem> | string {
     return this.focusableItems;
   }
-  set rovingIndexItems(elements: Array<FocusableItem> | string) {
+  set rovingIndexItems(elements: Array<FocusableItem> | string | null | undefined) {
     this.focusableItems = elements as Array<FocusableItem>;
   }
 

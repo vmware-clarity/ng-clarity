@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, ElementRef, inject, Input, OnDestroy } from '@angular/core';
-import { ClrCommonStringsService, uniqueIdFactory } from '@clr/angular/utils';
+import { ClrCommonStringsService, stringOrEmpty, uniqueIdFactory } from '@clr/angular/utils';
 
 import { DatagridTreeNode } from './providers/tree-node.model';
 import { DatagridTreeService } from './providers/tree.service';
@@ -46,7 +46,7 @@ export class ClrDatagridTreeToggleButton implements OnDestroy {
   /**
    * The ids of the cells that name the row, separated by spaces.
    */
-  @Input({ required: true }) labelIds!: string;
+  @Input({ required: true, transform: stringOrEmpty }) labelIds!: string;
 
   protected commonStrings = inject(ClrCommonStringsService);
   protected actionId = uniqueIdFactory();

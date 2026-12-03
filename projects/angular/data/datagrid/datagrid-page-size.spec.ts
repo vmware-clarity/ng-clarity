@@ -97,6 +97,26 @@ describe('Datagrid', () => {
             expect(select.id).toBe(pageSizeOptionsId);
           });
 
+          it('falls back to a generated id when pageSizeOptionsId is null', () => {
+            context.testComponent.pageSizeOptionsId = null;
+            context.detectChanges();
+            const select = context.clarityElement.querySelector('select');
+            expect(select.id).toBeTruthy();
+            expect(select.id).not.toBe('null');
+          });
+
+          it('keeps the same generated id when pageSizeOptionsId is cleared again', () => {
+            context.testComponent.pageSizeOptionsId = null;
+            context.detectChanges();
+            const select = context.clarityElement.querySelector('select');
+            const generatedId = select.id;
+            context.testComponent.pageSizeOptionsId = 'some-id';
+            context.detectChanges();
+            context.testComponent.pageSizeOptionsId = undefined;
+            context.detectChanges();
+            expect(select.id).toBe(generatedId);
+          });
+
           it('displays a select with pageSizeOptions as choices', () => {
             const pageSizeOptions = [10, 20, 50, 100];
             context.testComponent.pageSizeOptions = pageSizeOptions;

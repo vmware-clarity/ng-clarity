@@ -32,7 +32,9 @@ export class ClrDropdownItem {
    * so that assistive technology can announce which of them is applied. Writing the role as a plain
    * attribute on the item is not enough: the host binding above would win over it.
    */
-  @Input() role = 'menuitem';
+  @Input({ transform: (value: string | null | undefined) => value ?? 'menuitem' }) role = 'menuitem';
+
+  private readonly defaultId = this.focusableItem.id;
 
   constructor(
     private dropdown: ClrDropdown,
@@ -58,8 +60,8 @@ export class ClrDropdownItem {
   get dropdownItemId() {
     return this.focusableItem.id;
   }
-  set dropdownItemId(value: string) {
-    this.focusableItem.id = value;
+  set dropdownItemId(value: string | null | undefined) {
+    this.focusableItem.id = value ?? this.defaultId;
   }
 
   @HostListener('click')

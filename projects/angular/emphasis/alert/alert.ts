@@ -35,7 +35,6 @@ export class ClrAlert implements OnInit, OnDestroy {
   @Input('clrAlertSizeSmall') isSmall = false;
   @Input('clrAlertClosable') closable = true;
   @Input('clrAlertAppLevel') isAppLevel = false;
-  @Input() clrCloseButtonAriaLabel: string = this.commonStrings.keys.alertCloseButtonAriaLabel;
 
   @Output('clrAlertClosedChange') _closedChanged = new EventEmitter<boolean>(false);
 
@@ -45,6 +44,7 @@ export class ClrAlert implements OnInit, OnDestroy {
   private subscriptions: Subscription[] = [];
   private _isLightweight = false;
   private _origAlertType = '';
+  private _closeButtonAriaLabel = this.commonStrings.keys.alertCloseButtonAriaLabel;
 
   constructor(
     private iconService: AlertIconAndTypesService,
@@ -54,6 +54,14 @@ export class ClrAlert implements OnInit, OnDestroy {
     private renderer: Renderer2,
     private hostElement: ElementRef<HTMLElement>
   ) {}
+
+  @Input()
+  get clrCloseButtonAriaLabel(): string {
+    return this._closeButtonAriaLabel;
+  }
+  set clrCloseButtonAriaLabel(value: string | null | undefined) {
+    this._closeButtonAriaLabel = value ?? this.commonStrings.keys.alertCloseButtonAriaLabel;
+  }
 
   @Input('clrAlertLightweight')
   get isLightweight(): boolean {
@@ -69,15 +77,16 @@ export class ClrAlert implements OnInit, OnDestroy {
   get alertType(): string {
     return this.iconService.alertType;
   }
-  set alertType(val: string) {
-    this._origAlertType = val;
+  set alertType(val: string | null | undefined) {
+    const alertType = val ?? 'info';
+    this._origAlertType = alertType;
 
-    this.configAlertType(val);
+    this.configAlertType(alertType);
   }
 
   @Input('clrAlertIcon')
-  set alertIconShape(value: string) {
-    this.iconService.alertIconShape = value;
+  set alertIconShape(value: string | null | undefined) {
+    this.iconService.alertIconShape = value ?? '';
   }
 
   @Input('clrAlertClosed')

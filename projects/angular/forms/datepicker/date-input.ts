@@ -160,7 +160,7 @@ export abstract class ClrDateInputBase
     return !!this.control;
   }
 
-  protected setDate(date: Date | string) {
+  protected setDate(date: Date | string | null | undefined) {
     if (typeof date === 'string') {
       date = new Date(date);
     }
@@ -170,7 +170,7 @@ export abstract class ClrDateInputBase
     }
 
     if (!this.initialClrDateInputValue) {
-      this.initialClrDateInputValue = date;
+      this.initialClrDateInputValue = date ?? undefined;
     }
   }
 

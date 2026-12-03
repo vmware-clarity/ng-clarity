@@ -106,6 +106,8 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     // (undocumented)
     static ngAcceptInputType__footerAlign: ClrWizardFooterAlign | string;
     // (undocumented)
+    static ngAcceptInputType_size: string | null | undefined;
+    // (undocumented)
     static ngAcceptInputType_stepnavLayout: ClrWizardStepnavLayout | string;
     // (undocumented)
     ngAfterContentInit(): void;
@@ -136,7 +138,8 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     // (undocumented)
     get showHeader(): boolean;
     size: string;
-    stepnavAriaLabel: string;
+    get stepnavAriaLabel(): string;
+    set stepnavAriaLabel(value: string | null | undefined);
     stepnavLayout: ClrWizardStepnavLayout;
     get stopCancel(): boolean;
     set stopCancel(value: boolean);
@@ -157,10 +160,6 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     protected wizardTitle: ClrWizardTitle;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrWizard, "clr-wizard", never, {
-        "stepnavAriaLabel": {
-            "alias": "clrWizardStepnavAriaLabel";
-            "required": false;
-        };
         "stepnavLayout": {
             "alias": "clrWizardStepnavLayout";
             "required": false;
@@ -191,6 +190,10 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
         };
         "_stopModalAnimations": {
             "alias": "clrWizardPreventModalAnimation";
+            "required": false;
+        };
+        "stepnavAriaLabel": {
+            "alias": "clrWizardStepnavAriaLabel";
             "required": false;
         };
         "forceForward": {
@@ -262,6 +265,8 @@ export class ClrWizardButton {
     // (undocumented)
     navService: WizardNavigationService;
     // (undocumented)
+    static ngAcceptInputType_type: string | null | undefined;
+    // (undocumented)
     type: string;
     // (undocumented)
     wasClicked: EventEmitter<string>;
@@ -305,7 +310,10 @@ export class ClrWizardHeaderAction {
     // (undocumented)
     get id(): string;
     // (undocumented)
-    _id: string;
+    get _id(): string;
+    set _id(value: string | null | undefined);
+    // (undocumented)
+    static ngAcceptInputType_title: string | null | undefined;
     // (undocumented)
     title: string;
     // (undocumented)
@@ -314,12 +322,12 @@ export class ClrWizardHeaderAction {
             "alias": "title";
             "required": false;
         };
-        "_id": {
-            "alias": "id";
-            "required": false;
-        };
         "disabled": {
             "alias": "clrWizardHeaderActionDisabled";
+            "required": false;
+        };
+        "_id": {
+            "alias": "id";
             "required": false;
         };
     }, {
@@ -485,7 +493,7 @@ export class ClrWizardPageTitle {
     // Warning: (ae-forgotten-export) The symbol "HeadingLevel" needs to be exported by the entry point clr-angular-wizard.d.ts
     //
     // (undocumented)
-    headingLevel?: HeadingLevel;
+    headingLevel?: HeadingLevel | null;
     // (undocumented)
     pageTitleTemplateRef: TemplateRef<any>;
     // (undocumented)
@@ -503,7 +511,7 @@ export class ClrWizardPageTitle {
 export class ClrWizardStepnav implements AfterViewInit, OnDestroy {
     constructor(pageService: PageCollectionService, navService: WizardNavigationService, elementRef: ElementRef<HTMLElement>);
     // (undocumented)
-    label?: string;
+    label?: string | null;
     // (undocumented)
     ngAfterViewInit(): void;
     // (undocumented)
@@ -603,7 +611,7 @@ export enum ClrWizardStepnavLayout {
 // @public (undocumented)
 export class ClrWizardTitle {
     // (undocumented)
-    headingLevel?: HeadingLevel;
+    headingLevel?: HeadingLevel | null;
     // (undocumented)
     static ɵdir: i0.ɵɵDirectiveDeclaration<ClrWizardTitle, "clr-wizard-title", never, {
         "headingLevel": {

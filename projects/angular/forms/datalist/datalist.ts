@@ -25,7 +25,7 @@ export class ClrDatalist implements AfterContentInit {
   constructor(@Optional() private datalistIdService: DatalistIdService) {}
 
   @Input()
-  set id(idValue: string) {
+  set id(idValue: string | null | undefined) {
     if (!!idValue && this.datalistIdService) {
       this.datalistId = idValue;
       this.datalistIdService.id = idValue;

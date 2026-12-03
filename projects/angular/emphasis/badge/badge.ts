@@ -32,8 +32,13 @@ export enum ClrBadgeColors {
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrBadge {
-  @Input('clrColor') color: ClrBadgeColors | string = ClrBadgeColors.None;
-  @Input('clrType') type: Type | string = Type.Solid;
+  @Input({
+    alias: 'clrColor',
+    transform: (value: ClrBadgeColors | string | null | undefined) => value ?? ClrBadgeColors.None,
+  })
+  color: ClrBadgeColors | string = ClrBadgeColors.None;
+  @Input({ alias: 'clrType', transform: (value: Type | string | null | undefined) => value ?? Type.Solid }) type:
+    Type | string = Type.Solid;
 
   get isOutlined() {
     return this.type === Type.Outlined;

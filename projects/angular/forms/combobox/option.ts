@@ -56,8 +56,8 @@ export class ClrOption<T> implements OnInit {
   get optionId() {
     return this._id;
   }
-  set optionId(id: string) {
-    this._id = id;
+  set optionId(id: string | null | undefined) {
+    this._id = id ?? '';
     this.optionProxy.id = this._id;
   }
 

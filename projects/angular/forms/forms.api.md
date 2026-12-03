@@ -347,6 +347,8 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     // (undocumented)
     get multiSelectModel(): T[] | null | undefined;
     // (undocumented)
+    static ngAcceptInputType_placeholder: string | null | undefined;
+    // (undocumented)
     static ngAcceptInputType_showSelectAll: unknown;
     // (undocumented)
     ngAfterContentInit(): void;
@@ -584,11 +586,11 @@ export class ClrControlLabel implements OnInit, OnDestroy {
     // (undocumented)
     disableGrid(): void;
     // (undocumented)
-    forAttr?: string;
+    forAttr?: string | null;
     // (undocumented)
-    idAttr?: string;
+    idAttr?: string | null;
     // (undocumented)
-    idInput?: string;
+    idInput?: string | null;
     // (undocumented)
     get labelText(): string;
     // (undocumented)
@@ -641,7 +643,7 @@ export class ClrDatalist implements AfterContentInit {
     // (undocumented)
     datalistId?: string;
     // (undocumented)
-    set id(idValue: string);
+    set id(idValue: string | null | undefined);
     // (undocumented)
     ngAfterContentInit(): void;
     // (undocumented)
@@ -717,7 +719,7 @@ export class ClrDateContainer extends ClrAbstractContainer implements AfterViewI
     // (undocumented)
     set actionButton(button: ElementRef<HTMLButtonElement>);
     // (undocumented)
-    set clrPosition(position: string | ClrPopoverPosition);
+    set clrPosition(position: string | ClrPopoverPosition | null | undefined);
     // (undocumented)
     commonStrings: ClrCommonStringsService;
     // (undocumented)
@@ -734,9 +736,9 @@ export class ClrDateContainer extends ClrAbstractContainer implements AfterViewI
     // (undocumented)
     protected layoutService: LayoutService;
     // (undocumented)
-    set max(dateString: string);
+    set max(dateString: string | null | undefined);
     // (undocumented)
-    set min(dateString: string);
+    set min(dateString: string | null | undefined);
     // (undocumented)
     ngAfterViewInit(): void;
     // (undocumented)
@@ -792,13 +794,13 @@ export class ClrDateContainer extends ClrAbstractContainer implements AfterViewI
 // @public (undocumented)
 export class ClrDateInput extends ClrDateInputBase {
     // (undocumented)
-    set date(date: Date | string);
+    set date(date: Date | string | null | undefined);
     // (undocumented)
     dateChange: EventEmitter<Date>;
     // (undocumented)
-    set max(dateString: string);
+    set max(dateString: string | null | undefined);
     // (undocumented)
-    set min(dateString: string);
+    set min(dateString: string | null | undefined);
     // (undocumented)
     protected updateDayModel(dayModel: DayModel | null): void;
     // (undocumented)
@@ -863,7 +865,7 @@ export abstract class ClrDateInputBase extends WrappedFormControl<ClrDateContain
     // (undocumented)
     protected renderer: Renderer2;
     // (undocumented)
-    protected setDate(date: Date | string): void;
+    protected setDate(date: Date | string | null | undefined): void;
     // (undocumented)
     setFocusStates(): void;
     // (undocumented)
@@ -1031,7 +1033,7 @@ export class ClrDaypicker {
 // @public (undocumented)
 export class ClrEndDateInput extends ClrDateInputBase {
     // (undocumented)
-    set date(date: Date | string);
+    set date(date: Date | string | null | undefined);
     // (undocumented)
     dateChange: EventEmitter<Date>;
     // (undocumented)
@@ -1131,7 +1133,7 @@ export class ClrFileInputContainer extends ClrAbstractContainer {
     // (undocumented)
     protected clearSelectedFiles(): void;
     // (undocumented)
-    customButtonLabel?: string;
+    customButtonLabel?: string | null;
     // (undocumented)
     protected get disabled(): boolean;
     // (undocumented)
@@ -1304,7 +1306,7 @@ export class ClrForm {
     // (undocumented)
     labels: QueryList<ClrControlLabel>;
     // (undocumented)
-    set labelSize(size: number | string);
+    set labelSize(size: number | string | null | undefined);
     // (undocumented)
     layoutService: LayoutService;
     // (undocumented)
@@ -1358,8 +1360,8 @@ export class ClrFormsModule {
 export class ClrIfError extends AbstractIfState {
     constructor(ngControlService: NgControlService, template: TemplateRef<any>, container: ViewContainerRef);
     // (undocumented)
-    get error(): string;
-    set error(value: string);
+    get error(): string | null | undefined;
+    set error(value: string | null | undefined);
     // (undocumented)
     protected handleState(state: CONTROL_STATE | undefined): void;
     // (undocumented)
@@ -1425,7 +1427,7 @@ export class ClrInputModule {
 export class ClrLayout implements OnInit {
     constructor(layoutService: LayoutService);
     // (undocumented)
-    layout: ClrFormLayout | string;
+    layout: ClrFormLayout | string | null | undefined;
     // (undocumented)
     layoutService: LayoutService;
     // (undocumented)
@@ -1560,8 +1562,8 @@ export class ClrOption<T> implements OnInit {
     // (undocumented)
     onClick(event: MouseEvent): void;
     // (undocumented)
-    get optionId(): string;
-    set optionId(id: string);
+    get optionId(): string | null | undefined;
+    set optionId(id: string | null | undefined);
     // Warning: (ae-forgotten-export) The symbol "OptionData" needs to be exported by the entry point clr-angular-forms.d.ts
     //
     // (undocumented)
@@ -1595,6 +1597,8 @@ export class ClrOptionGroup<T> {
     // (undocumented)
     protected labelId: string;
     // (undocumented)
+    static ngAcceptInputType_label: string | null | undefined;
+    // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrOptionGroup<any>, "clr-option-group", never, {
         "label": {
             "alias": "clrOptionGroupLabel";
@@ -1609,7 +1613,7 @@ export class ClrOptionGroup<T> {
 export class ClrOptionItems<T> implements DoCheck, OnDestroy {
     constructor(template: TemplateRef<NgForOfContext<T>>, differs: IterableDiffers, optionService: OptionSelectionService<T>, vcr: ViewContainerRef);
     // (undocumented)
-    set field(field: string);
+    set field(field: string | null | undefined);
     // (undocumented)
     get hasResults(): number;
     // (undocumented)
@@ -1675,7 +1679,8 @@ export class ClrOptions<T> implements AfterViewInit, LoadingListener, OnDestroy 
     // (undocumented)
     optionSelectionService: OptionSelectionService<T>;
     // (undocumented)
-    optionsId: string;
+    get optionsId(): string;
+    set optionsId(value: string | null | undefined);
     // (undocumented)
     searchText(input: string): string;
     // (undocumented)
@@ -1956,7 +1961,7 @@ export interface ClrSingleFileValidationErrors {
 // @public (undocumented)
 export class ClrStartDateInput extends ClrDateInputBase {
     // (undocumented)
-    set date(date: Date | string);
+    set date(date: Date | string | null | undefined);
     // (undocumented)
     dateChange: EventEmitter<Date>;
     // (undocumented)

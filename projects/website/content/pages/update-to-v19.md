@@ -139,6 +139,25 @@ the radio buttons (or, when the field fixes the operator, a `span`).
 longer uses it. Apps that show it with `<clr-icon shape="filter-grid">` need to register it themselves, unless they also
 import `ClrDatagridModule`, which registers it.
 
+## Inputs accept `null` and `undefined`
+
+Inputs of `@clr/angular` components now accept `null` and `undefined` and fall back to their default value, so
+applications using `strictTemplates` can bind optional values without `$any(...)`.
+
+`ClrIcon` accepts any string for `direction`, `flip` and `status`, but only keeps the values of `Directions`,
+`Orientations` and `StatusTypes`. Other values remove the attribute. The `direction` and `status` getters now
+return `Directions | undefined` and `StatusTypes | undefined`.
+
+Smaller behaviour changes:
+
+- `ClrButton` `name` and `type`: `null` and `undefined` remove the attribute instead of keeping the previous value.
+- `clrDropdownItem` `role`: `null` and `undefined` fall back to `menuitem`.
+- `ClrWizardButton` `type`: `null` becomes `''`.
+- `DatagridStringFilter` `clrFilterValue`: `null` clears the filter.
+- `clrPageSizeOptionsId`: `undefined` gives the generated id.
+- `clrMenuPosition`, `clrPosition` of dropdown menus and date pickers, `clrSidePanelPosition` and
+  `clrPopoverContentAt`: an empty value resets the position to its default instead of keeping the previous one.
+
 ## Removed animation helpers
 
 Clarity animates with CSS and the Web Animations API and does not use `@angular/animations`. The

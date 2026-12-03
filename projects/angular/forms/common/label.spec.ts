@@ -32,7 +32,7 @@ class NoForTest {}
   standalone: false,
 })
 class ExplicitForTest {
-  forValue = 'hello';
+  forValue: string | null = 'hello';
 }
 
 @Component({
@@ -255,6 +255,18 @@ describe('Forms common utilities', () => {
       renderFixture(fixture);
       const label = fixture.nativeElement.querySelector('label');
       expect(label.getAttribute('for')).toBe('updatedFor');
+    });
+
+    it('removes the for attribute when null is bound', function () {
+      TestBed.configureTestingModule({
+        declarations: [ClrControlLabel, ExplicitForTest],
+      });
+      const fixture = TestBed.createComponent(ExplicitForTest);
+      renderFixture(fixture);
+      fixture.componentInstance.forValue = null;
+      renderFixture(fixture);
+      const label = fixture.nativeElement.querySelector('label');
+      expect(label.hasAttribute('for')).toBe(false);
     });
 
     it('leaves the id attribute untouched if it exists (with control id service)', function () {

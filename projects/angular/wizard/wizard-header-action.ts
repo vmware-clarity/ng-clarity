@@ -6,6 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { stringOrEmpty } from '@clr/angular/utils';
 
 let wizardHeaderActionIndex = 0;
 
@@ -29,14 +30,23 @@ let wizardHeaderActionIndex = 0;
 })
 export class ClrWizardHeaderAction {
   // title is explanatory text added to the header action
-  @Input('title') title = '';
-
-  // If our host has an ID attribute, we use this instead of our index.
-  @Input('id') _id: string = (wizardHeaderActionIndex++).toString();
+  @Input({ alias: 'title', transform: stringOrEmpty }) title = '';
 
   @Input('clrWizardHeaderActionDisabled') disabled = false;
 
   @Output('actionClicked') headerActionClicked = new EventEmitter<string>(false);
+
+  private readonly _defaultId = (wizardHeaderActionIndex++).toString();
+  private _currentId = this._defaultId;
+
+  // If our host has an ID attribute, we use this instead of our index.
+  @Input('id')
+  get _id(): string {
+    return this._currentId;
+  }
+  set _id(value: string | null | undefined) {
+    this._currentId = value ?? this._defaultId;
+  }
 
   get id(): string {
     return `clr-wizard-header-action-${this._id}`;

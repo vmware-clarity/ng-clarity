@@ -43,9 +43,9 @@ let nbTabContentComponents = 0;
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrTabContent implements OnDestroy {
-  @Input('id') tabContentId: string;
-
   private viewRef!: EmbeddedViewRef<ClrTabContent>;
+  private readonly defaultTabContentId: string;
+  private _tabContentId: string;
 
   constructor(
     @Optional() public ifActiveService: IfActiveService,
@@ -55,7 +55,17 @@ export class ClrTabContent implements OnDestroy {
     if (!ifActiveService || !tabsService || id === null || id === undefined) {
       throw new Error('clrTabLink and clr-tab-content should only be used inside of a clr-tabs');
     }
-    this.tabContentId = 'clr-tab-content-' + nbTabContentComponents++;
+
+    this.defaultTabContentId = 'clr-tab-content-' + nbTabContentComponents++;
+    this._tabContentId = this.defaultTabContentId;
+  }
+
+  @Input('id')
+  get tabContentId(): string {
+    return this._tabContentId;
+  }
+  set tabContentId(value: string | null | undefined) {
+    this._tabContentId = value ?? this.defaultTabContentId;
   }
 
   get active() {
