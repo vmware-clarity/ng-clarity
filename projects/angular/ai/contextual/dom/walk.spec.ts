@@ -1199,7 +1199,7 @@ describe('collectContextTreeWithin, markup it did not expect', () => {
     expect(result.truncated).toBe(false);
   });
 
-  it('stops nesting nodes at 512 levels, so a snapshot can still be posted to a frame, and says it was cut off', () => {
+  it('keeps every level of nodes nested deeper than the parser nests', () => {
     let innermost: Element = container;
     for (let level = 0; level < 1000; level++) {
       innermost = innermost.appendChild(document.createElement('blockquote'));
@@ -1214,9 +1214,9 @@ describe('collectContextTreeWithin, markup it did not expect', () => {
     for (let node = result.components[0]; node; node = node.children?.[0]) {
       levels++;
     }
-    expect(levels).toBe(512);
+    expect(levels).toBe(1001);
     expect(result.components.map(node => node.label ?? node.type)).toEqual(['blockquote', 'Shallow']);
-    expect(result.truncated).toBe(true);
+    expect(result.truncated).toBe(false);
   });
 
   it('names an element whose content nests deeper than the stack holds, from what it can read', () => {
