@@ -11,6 +11,7 @@ export * from './providers/contextual-engine.service';
 export { CLR_CONTEXT_DEFAULT_OPTIONS } from './dom/dom-context-collector';
 export type { ClrContextDomExtractor } from './dom/dom-context-collector';
 export * from './diff';
+export * from './schema';
 export {
   CLR_CONTEXT_IGNORE_ATTRIBUTE,
   CLR_CONTEXT_REDACT_ATTRIBUTE,
