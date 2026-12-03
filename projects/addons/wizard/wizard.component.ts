@@ -15,12 +15,13 @@ import {
   EventEmitter,
   Inject,
   Input,
+  linkedSignal,
   OnDestroy,
   OnInit,
   Optional,
   Output,
-  Signal,
   signal,
+  Signal,
   ViewChild,
   ViewChildren,
 } from '@angular/core';
@@ -71,8 +72,6 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
    * The wizard title. It's mandatory.
    */
   @Input() title!: string;
-
-  @Input() loading = false;
 
   /**
    * Object containing callback methods that will be invoked when the Wizard is Finished or Cancelled.
@@ -137,11 +136,13 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
   private summaryStep?: StepInternal;
   private readonly managerLoading: Signal<boolean>;
 
+  readonly #loading = signal(false);
   readonly #pages = signal<StepInternal[]>([]);
   readonly #activeStep = signal<StepInternal | undefined>(undefined);
   readonly #activePage = signal<StepContainer | undefined>(undefined);
   readonly #activeStepIndex = signal(1);
-  readonly #assignedZoomLevel = signal<ZoomLevel | undefined>(undefined);
+  // An assigned level holds until the next zoom change. `level?.()` tolerates ZoomLevelService test doubles.
+  readonly #zoomLevel = linkedSignal<ZoomLevel | undefined>(() => this.zoomLevelService?.level?.());
   readonly #footerComponentInputs = signal<Record<string, unknown>>({});
   readonly #errorActivatingStep = signal(false);
   readonly #busy = signal(false);
@@ -167,9 +168,19 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
       throw new Error('AppFx Wizard must be opened using ModalService.openModalComponent method.');
     }
 
-    this.managerLoading = toSignal(modelMgr.loading$, { requireSync: true });
+    this.managerLoading = toSignal(modelMgr.loading$, { initialValue: false });
 
     ClarityIcons.addIcons(dotCircleIcon);
+  }
+
+  /** Shows the loading indicator while true. The component never changes it; `isLoading` also covers its own loading. */
+  @Input()
+  get loading(): boolean {
+    return this.#loading();
+  }
+
+  set loading(loading: boolean) {
+    this.#loading.set(loading);
   }
 
   /**
@@ -205,18 +216,18 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
   }
 
   get currentZoomLevel(): ZoomLevel | undefined {
-    // `level?.()` tolerates test doubles of ZoomLevelService without `level`.
-    return this.#assignedZoomLevel() ?? this.zoomLevelService?.level?.();
+    return this.#zoomLevel();
   }
 
   set currentZoomLevel(zoomLevel: ZoomLevel | undefined) {
-    this.#assignedZoomLevel.set(zoomLevel);
+    this.#zoomLevel.set(zoomLevel);
   }
 
   get pagesInternal(): StepInternal[] {
     return this.#pages();
   }
 
+  /** Inputs of the footer component. Assign a new object: changing it in place does not render. */
   get footerComponentInputs(): Record<string, unknown> {
     return this.#footerComponentInputs();
   }
@@ -603,7 +614,8 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
   private reset(): void {
     if (this.wizard) {
       this.wizard.reset();
-      if (this.pages) {
+      // Pages stay empty until the first relevance check completes; that check still fills them in.
+      if (this.pages.length) {
         // Recreate the pages.
         this.pages = this.pages.map(step => Object.assign({}, step));
       }

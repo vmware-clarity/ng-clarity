@@ -88,7 +88,8 @@ class StepperComponent implements OnDestroy, AfterViewInit, AfterContentInit {
     get isLoading(): boolean;
     // (undocumented)
     isNextButtonDisabled(step: Step): boolean;
-    loading: boolean;
+    get loading(): boolean;
+    set loading(loading: boolean);
     // (undocumented)
     ngAfterContentInit(): void;
     // (undocumented)
@@ -136,10 +137,6 @@ class StepperComponent implements OnDestroy, AfterViewInit, AfterContentInit {
     readonly workflowStrings: WorkflowStrings;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<StepperComponent, "appfx-stepper", never, {
-        "loading": {
-            "alias": "loading";
-            "required": false;
-        };
         "usePrimaryNextButton": {
             "alias": "usePrimaryNextButton";
             "required": false;
@@ -150,6 +147,10 @@ class StepperComponent implements OnDestroy, AfterViewInit, AfterContentInit {
         };
         "showCancelButton": {
             "alias": "showCancelButton";
+            "required": false;
+        };
+        "loading": {
+            "alias": "loading";
             "required": false;
         };
         "steps": {

@@ -13,6 +13,7 @@ import {
   HostBinding,
   Input,
   Output,
+  signal,
 } from '@angular/core';
 import { ZoomLevel } from '@clr/addons/a11y';
 import { WorkflowStrings } from '@clr/addons/workflow/strings';
@@ -25,21 +26,37 @@ import { WorkflowStrings } from '@clr/addons/workflow/strings';
   styleUrls: ['tab-links.component.scss'],
 })
 export class TabLinksComponent {
-  @Input()
-  @HostBinding('class.opened')
-  opened = false;
-
-  @Input() title?: string;
-
   @Output() openedChange = new EventEmitter<boolean>();
 
   currentZoomLevel = ZoomLevel.none;
+
+  readonly #opened = signal(false);
+  readonly #title = signal<string | undefined>(undefined);
 
   constructor(
     public workflowStrings: WorkflowStrings,
     /** @deprecated Unused, kept so that subclasses calling `super(workflowStrings, cdr)` compile. */
     _cdr?: ChangeDetectorRef
   ) {}
+
+  @Input()
+  @HostBinding('class.opened')
+  get opened(): boolean {
+    return this.#opened();
+  }
+
+  set opened(opened: boolean) {
+    this.#opened.set(opened);
+  }
+
+  @Input()
+  get title(): string | undefined {
+    return this.#title();
+  }
+
+  set title(title: string | undefined) {
+    this.#title.set(title);
+  }
 
   changeOpened(opened: boolean) {
     this.opened = opened;

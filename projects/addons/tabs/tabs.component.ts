@@ -14,14 +14,15 @@ import {
   EventEmitter,
   HostBinding,
   Input,
+  linkedSignal,
   OnChanges,
   OnDestroy,
   OnInit,
   Optional,
   Output,
   QueryList,
-  Signal,
   signal,
+  Signal,
   SimpleChanges,
   ViewChildren,
 } from '@angular/core';
@@ -72,9 +73,6 @@ export class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterCon
   /** Disable the content of the tabs. */
   @Input() disableTabsContent = false;
 
-  /** Display loading indicator. */
-  @Input() loading = false;
-
   /** The tabs layout. Defaults to horizontal. */
   @Input() tabLayout: TabLayout = TabLayout.horizontal;
 
@@ -113,9 +111,11 @@ export class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterCon
   private stepsValidationMap = new Map<Step, Observable<boolean>>();
   private readonly managerLoading: Signal<boolean>;
 
+  readonly #loading = signal(false);
   readonly #steps = signal<StepInternal[] | undefined>(undefined);
   readonly #activeTabStep = signal<Step>(<Step>{});
-  readonly #assignedZoomLevel = signal<ZoomLevel | undefined>(undefined);
+  // An assigned level holds until the next zoom change. `level?.()` tolerates ZoomLevelService test doubles.
+  readonly #zoomLevel = linkedSignal<ZoomLevel>(() => this.zoomLevelService?.level?.() ?? ZoomLevel.none);
   readonly #errorIconVisibleList = signal<boolean[]>([]);
   readonly #errorActivatingStep = signal(false);
   readonly #validating = signal(false);
@@ -134,6 +134,16 @@ export class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterCon
         this.onModelChange.emit(changes);
       })
     );
+  }
+
+  /** Shows the loading indicator while true. The component never changes it; `isLoading` also covers its own loading. */
+  @Input()
+  get loading(): boolean {
+    return this.#loading();
+  }
+
+  set loading(loading: boolean) {
+    this.#loading.set(loading);
   }
 
   get tabs(): Step[] {
@@ -182,19 +192,13 @@ export class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterCon
     this.#activeTabStep.set(step);
   }
 
-  /** Per tab: true when its last validation failed. */
+  /** Per tab: true when its last validation failed. Assign a new array: changing it in place does not render. */
   get errorIconVisibleList(): boolean[] {
     return this.#errorIconVisibleList();
   }
 
   set errorIconVisibleList(list: boolean[]) {
     this.#errorIconVisibleList.set(list);
-  }
-
-  /** True while the tabs, the workflow model or a tab validation is loading. */
-  @HostBinding('class.loading')
-  get busy(): boolean {
-    return this.loading || this.#validating() || this.managerLoading();
   }
 
   get isLoading(): boolean {
@@ -213,12 +217,11 @@ export class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterCon
   }
 
   get currentZoomLevel(): ZoomLevel {
-    // `level?.()` tolerates test doubles of ZoomLevelService without `level`.
-    return this.#assignedZoomLevel() ?? this.zoomLevelService?.level?.() ?? ZoomLevel.none;
+    return this.#zoomLevel();
   }
 
   set currentZoomLevel(zoomLevel: ZoomLevel) {
-    this.#assignedZoomLevel.set(zoomLevel);
+    this.#zoomLevel.set(zoomLevel);
   }
 
   get showTabContent(): boolean {
@@ -242,7 +245,13 @@ export class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterCon
     return !(hasIncompletePage || this.isLoading || this.#errorActivatingStep());
   }
 
-  /** @deprecated The tabs no longer need initialization. Kept so that `super.ngOnInit()` calls compile. */
+  /** True while the tabs, the workflow model or a tab validation is loading. */
+  @HostBinding('class.loading')
+  protected get busy(): boolean {
+    return this.loading || this.#validating() || this.managerLoading();
+  }
+
+  /** The tabs no longer need initialization. Kept so that `super.ngOnInit()` calls in subclasses compile. */
   ngOnInit(): void {
     // Intentionally empty.
   }

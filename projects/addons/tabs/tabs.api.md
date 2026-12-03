@@ -112,11 +112,13 @@ class TabLinksComponent {
     // (undocumented)
     currentZoomLevel: ZoomLevel;
     // (undocumented)
-    opened: boolean;
+    get opened(): boolean;
+    set opened(opened: boolean);
     // (undocumented)
     openedChange: EventEmitter<boolean>;
     // (undocumented)
-    title?: string;
+    get title(): string | undefined;
+    set title(title: string | undefined);
     // Warning: (ae-forgotten-export) The symbol "WorkflowStrings" needs to be exported by the entry point clr-addons-tabs.d.ts
     //
     // (undocumented)
@@ -150,7 +152,7 @@ class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterContentIni
     get activeTabStep(): Step;
     set activeTabStep(step: Step);
     autoCollapseTabLinks: boolean;
-    get busy(): boolean;
+    protected get busy(): boolean;
     // (undocumented)
     clrTabsLayout: TabLayout;
     // Warning: (ae-forgotten-export) The symbol "WorkflowConfigurationService" needs to be exported by the entry point clr-addons-tabs.d.ts
@@ -172,7 +174,8 @@ class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterContentIni
     isTabActive(step: StepInternal): boolean;
     // (undocumented)
     isVerticalLayout: boolean;
-    loading: boolean;
+    get loading(): boolean;
+    set loading(loading: boolean);
     // Warning: (ae-forgotten-export) The symbol "WorkflowModel" needs to be exported by the entry point clr-addons-tabs.d.ts
     get model(): WorkflowModel;
     set model(tabsModel: WorkflowModel);
@@ -188,7 +191,6 @@ class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterContentIni
     ngOnChanges(changes: SimpleChanges): void;
     // (undocumented)
     ngOnDestroy(): void;
-    // @deprecated (undocumented)
     ngOnInit(): void;
     // Warning: (ae-forgotten-export) The symbol "ModelChange" needs to be exported by the entry point clr-addons-tabs.d.ts
     readonly onModelChange: EventEmitter<ModelChange[]>;
@@ -228,10 +230,6 @@ class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterContentIni
             "alias": "disableTabsContent";
             "required": false;
         };
-        "loading": {
-            "alias": "loading";
-            "required": false;
-        };
         "tabLayout": {
             "alias": "tabLayout";
             "required": false;
@@ -246,6 +244,10 @@ class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterContentIni
         };
         "showTabLinks": {
             "alias": "showTabLinks";
+            "required": false;
+        };
+        "loading": {
+            "alias": "loading";
             "required": false;
         };
         "tabs": {

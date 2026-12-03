@@ -5,13 +5,21 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, inject, Injectable, Type } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, Injectable, signal, Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
 import { ZoomLevelServiceMock } from '@clr/addons/testing';
-import { OnStepActivate, Step, StepModel, StepModelHolder, StepValidationState, Var } from '@clr/addons/var';
-import { renderFixture } from '@clr/angular/utils/testing';
+import {
+  OnStepActivate,
+  Step,
+  StepModel,
+  StepModelHolder,
+  StepValidationState,
+  Var,
+  WorkflowModelManager,
+} from '@clr/addons/var';
+import { delay, renderFixture } from '@clr/angular/utils/testing';
 import { Observable, Subject } from 'rxjs';
 
 import { AppfxWorkflowsModule } from './appfx-workflows.module';
@@ -39,6 +47,7 @@ class ConsumerStep implements StepModelHolder, OnStepActivate {
 class WorkflowState {
   readonly relevanceResult = new Subject<boolean>();
   readonly dependency = Var.of(true);
+  readonly relevant = Var.of(true);
   readonly steps: Step[] = [{ title: 'Consumer step', componentClass: ConsumerStep, model: new ConsumerModel() }];
   readonly model = {};
 
@@ -52,6 +61,17 @@ class WorkflowState {
     });
     return this;
   }
+
+  /** Adds a step that is relevant while `relevant` is true. */
+  withRelevanceVar(): this {
+    this.steps.push({
+      title: 'Optional step',
+      componentClass: ConsumerStep,
+      model: new ConsumerModel(),
+      isRelevant: this.relevant,
+    });
+    return this;
+  }
 }
 
 const template = {
@@ -59,6 +79,9 @@ const template = {
   stepper: `<appfx-stepper [steps]="state.steps" [wizardModel]="state.model"></appfx-stepper>`,
   tabs: `<appfx-tabs [tabs]="state.steps" [model]="state.model"></appfx-tabs>`,
 };
+
+// The element each component renders per visible step
+const stepElement = { wizard: 'clr-wizard-page', stepper: 'clr-stepper-panel', tabs: '[clrTabLink]' };
 
 function host(name: keyof typeof template, changeDetection: ChangeDetectionStrategy) {
   @Component({
@@ -161,9 +184,74 @@ describe('workflow change detection', () => {
           expect(query('appfx-spinner')).toBeNull();
           expect(query('.consumer-text')?.textContent).toBe('initial');
         });
+
+        it('hides a step whose relevance changes after the first render', async () => {
+          create(host(name, ChangeDetectionStrategy.OnPush), state => state.withRelevanceVar());
+          await fixture.whenStable();
+          expect(fixture.nativeElement.querySelectorAll(stepElement[name]).length).toBe(2);
+
+          fixture.componentInstance.state.relevant.value = false;
+          await fixture.whenStable();
+
+          expect(fixture.nativeElement.querySelectorAll(stepElement[name]).length).toBe(1);
+        });
+      });
+
+      it('keeps the consumer loading input apart from its own loading', async () => {
+        create(host(name, ChangeDetectionStrategy.OnPush));
+        await fixture.whenStable();
+        const element = fixture.debugElement.query(By.css(`appfx-${name}`));
+        const component = element.componentInstance as { loading: boolean; isLoading: boolean };
+        const modelManager = element.injector.get(WorkflowModelManager);
+
+        component.loading = true;
+        modelManager.loading$.next(true);
+        modelManager.loading$.next(false);
+        // The tabs debounce the model manager's loading state.
+        await delay(20);
+
+        expect(component.loading).toBe(true);
+        expect(component.isLoading).toBe(true);
       });
     });
   }
+
+  describe('appfx-wizard re-opened while the first relevance check is pending', () => {
+    @Component({
+      selector: 'reopen-host',
+      changeDetection: ChangeDetectionStrategy.OnPush,
+      imports: [AppfxWorkflowsModule],
+      template: `<appfx-wizard
+        title="Workflow"
+        [pages]="state.steps"
+        [wizardModel]="state.model"
+        [opened]="opened()"
+      />`,
+    })
+    class ReopenHost {
+      readonly state = inject(WorkflowState);
+      readonly opened = signal(true);
+    }
+
+    it('shows the pages once the check completes', async () => {
+      const state = new WorkflowState().withPendingRelevanceCheck();
+      TestBed.configureTestingModule({
+        imports: [AppfxWorkflowsModule],
+        providers: [{ provide: WorkflowState, useValue: state }],
+      });
+      const fixture = TestBed.createComponent(ReopenHost);
+      await fixture.whenStable();
+
+      fixture.componentInstance.opened.set(false);
+      await fixture.whenStable();
+      fixture.componentInstance.opened.set(true);
+      await fixture.whenStable();
+      state.relevanceResult.next(true);
+      await fixture.whenStable();
+
+      expect(fixture.nativeElement.querySelector('.consumer-text')?.textContent).toBe('initial');
+    });
+  });
 
   describe('zoom level changes in an OnPush host', () => {
     const zoomTemplate = {

@@ -124,7 +124,6 @@ class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterContentI
     get currentZoomLevel(): ZoomLevel | undefined;
     set currentZoomLevel(zoomLevel: ZoomLevel | undefined);
     footer: WizardFooterConfig;
-    // (undocumented)
     get footerComponentInputs(): Record<string, unknown>;
     set footerComponentInputs(inputs: Record<string, unknown>);
     // (undocumented)
@@ -133,8 +132,8 @@ class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterContentI
     get isNextButtonDisabled(): boolean;
     // (undocumented)
     get isSignPostOpen(): boolean;
-    // (undocumented)
-    loading: boolean;
+    get loading(): boolean;
+    set loading(loading: boolean);
     // Warning: (ae-forgotten-export) The symbol "WorkflowModelManager" needs to be exported by the entry point clr-addons-wizard.d.ts
     //
     // (undocumented)
@@ -196,10 +195,6 @@ class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterContentI
             "alias": "title";
             "required": false;
         };
-        "loading": {
-            "alias": "loading";
-            "required": false;
-        };
         "closeHandler": {
             "alias": "closeHandler";
             "required": false;
@@ -210,6 +205,10 @@ class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterContentI
         };
         "size": {
             "alias": "size";
+            "required": false;
+        };
+        "loading": {
+            "alias": "loading";
             "required": false;
         };
         "pages": {

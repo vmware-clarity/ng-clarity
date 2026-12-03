@@ -60,11 +60,6 @@ import { SummaryService } from './summary/summary.service';
 })
 export class StepperComponent implements OnDestroy, AfterViewInit, AfterContentInit {
   /**
-   * Display loading indicator.
-   */
-  @Input() loading = false;
-
-  /**
    * If set to true, the Next button will use the primary (solid) button style.
    * Defaults to false to maintain backward compatibility for existing consumers.
    */
@@ -114,6 +109,7 @@ export class StepperComponent implements OnDestroy, AfterViewInit, AfterContentI
   private stepperService!: StepperService;
   private readonly managerLoading: Signal<boolean>;
 
+  readonly #loading = signal(false);
   readonly #steps = signal<StepInternal[]>([]);
   readonly #activeStep = signal<Step | undefined>(undefined);
   readonly #activePage = signal<StepContainer | undefined>(undefined);
@@ -138,7 +134,7 @@ export class StepperComponent implements OnDestroy, AfterViewInit, AfterContentI
         this.invalidateNextSteps();
       })
     );
-    this.managerLoading = toSignal(modelMgr.loading$, { requireSync: true });
+    this.managerLoading = toSignal(modelMgr.loading$, { initialValue: false });
     this.subscriptions.add(
       stateService.onStepActivated$.subscribe((stepState: StepState) => {
         // When navigated back to a previous step and user clicks next without doing any changes
@@ -178,6 +174,16 @@ export class StepperComponent implements OnDestroy, AfterViewInit, AfterContentI
       success: workflowStrings.step.completed,
       danger: workflowStrings.step.error,
     };
+  }
+
+  /** Shows the loading indicator while true. The component never changes it; `isLoading` also covers its own loading. */
+  @Input()
+  get loading(): boolean {
+    return this.#loading();
+  }
+
+  set loading(loading: boolean) {
+    this.#loading.set(loading);
   }
 
   /**
