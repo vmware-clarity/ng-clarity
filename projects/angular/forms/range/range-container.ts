@@ -9,7 +9,8 @@ import {
   AfterContentChecked,
   ChangeDetectionStrategy,
   Component,
-  ContentChild,
+  contentChild,
+  effect,
   ElementRef,
   forwardRef,
   Input,
@@ -62,10 +63,13 @@ import { ClrRange } from './range';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrRangeContainer extends ClrAbstractContainer implements AfterContentChecked {
-  private _hasProgress = false;
-  private readonly track = signal<RangeTrack | null>(null, { equal: sameTrack });
-
-  @ContentChild(forwardRef(() => ClrRange), { read: ElementRef }) private input!: ElementRef<HTMLInputElement>;
+  private readonly progress = signal(false);
+  private readonly bounds = signal<RangeBounds | null>(null, { equal: sameBounds });
+  private readonly trackWidth = signal(0);
+  private readonly input = contentChild(
+    forwardRef(() => ClrRange),
+    { read: ElementRef<HTMLInputElement> }
+  );
 
   constructor(
     @Optional() layoutService: LayoutService,
@@ -79,47 +83,53 @@ export class ClrRangeContainer extends ClrAbstractContainer implements AfterCont
     idService?: ControlIdService
   ) {
     super(layoutService, controlClassService, ngControlService);
+
+    // The width follows layout, for example a tab or a modal that shows the range, so it is observed.
+    effect(onCleanup => {
+      const input = this.input()?.nativeElement;
+      if (!this.progress() || !input || typeof ResizeObserver === 'undefined') {
+        return;
+      }
+      const observer = new ResizeObserver(() => this.trackWidth.set(input.offsetWidth));
+      observer.observe(input);
+      onCleanup(() => observer.disconnect());
+    });
   }
 
   @Input('clrRangeHasProgress')
   get hasProgress() {
-    return this._hasProgress;
+    return this.progress();
   }
   set hasProgress(val: boolean) {
-    const valBool = !!val;
-    if (valBool !== this._hasProgress) {
-      this._hasProgress = valBool;
-    }
+    this.progress.set(!!val);
   }
 
-  // The fill depends on the input's min, max and width, which consumer bindings and layout change.
-  // Reading them here, during the consumer's check, keeps this OnPush view in step with them.
+  // Consumer bindings set min and max before this hook runs, so they are read here, during the consumer's check.
   ngAfterContentChecked() {
-    const input = this.input?.nativeElement;
-    if (this.hasProgress && input) {
-      this.track.set({ min: +input.min, max: +input.max, width: input.offsetWidth });
+    const input = this.input()?.nativeElement;
+    if (input) {
+      this.bounds.set({ min: +input.min, max: +input.max });
     }
   }
 
   getRangeProgressFillWidth(): string {
-    const track = this.track();
+    const bounds = this.bounds();
     const value = this.control ? (this.controlState().value as number) : undefined;
-    return track ? rangeFillWidth(track, value) : '';
+    return bounds ? rangeFillWidth(bounds, this.trackWidth(), value) : '';
   }
 }
 
-interface RangeTrack {
+interface RangeBounds {
   min: number;
   max: number;
-  width: number;
 }
 
-function sameTrack(a: RangeTrack | null, b: RangeTrack | null) {
-  return a?.min === b?.min && a?.max === b?.max && a?.width === b?.width;
+function sameBounds(a: RangeBounds | null, b: RangeBounds | null) {
+  return a?.min === b?.min && a?.max === b?.max;
 }
 
 /** Width in pixels of the progress fill for a range input. Without a value the thumb sits in the middle. */
-function rangeFillWidth({ min, max, width }: RangeTrack, value: number | undefined): string {
+function rangeFillWidth({ min, max }: RangeBounds, width: number, value: number | undefined): string {
   if (min === 0 && max === 0) {
     max = 100;
   }
