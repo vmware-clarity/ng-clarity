@@ -28,6 +28,7 @@ import { EnvironmentInjector } from '@angular/core';
 import { EventEmitter } from '@angular/core';
 import { FactoryProvider } from '@angular/core';
 import { FlexibleConnectedPositionStrategyOrigin } from '@angular/cdk/overlay';
+import { FormControlStatus } from '@angular/forms';
 import { FormGroup } from '@angular/forms';
 import { FormGroupDirective } from '@angular/forms';
 import { FormGroupName } from '@angular/forms';
@@ -61,6 +62,7 @@ import { RouterLinkActive } from '@angular/router';
 import { SafeHtml } from '@angular/platform-browser';
 import { ScrollDispatcher } from '@angular/cdk/scrolling';
 import { SelectMultipleControlValueAccessor } from '@angular/forms';
+import { Signal } from '@angular/core';
 import { SimpleChange } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
@@ -947,13 +949,17 @@ export abstract class ClrAbstractContainer implements OnDestroy {
     // (undocumented)
     protected controlClassService: ControlClassService;
     // (undocumented)
-    controlErrorComponent: ClrControlError;
+    get controlErrorComponent(): ClrControlError;
+    set controlErrorComponent(value: ClrControlError);
     // (undocumented)
-    controlHelperComponent: ClrControlHelper;
+    get controlHelperComponent(): ClrControlHelper;
+    set controlHelperComponent(value: ClrControlHelper);
     // (undocumented)
     controls: NgControl[];
+    protected readonly controlState: Signal<ControlState>;
     // (undocumented)
-    controlSuccessComponent: ClrControlSuccess;
+    get controlSuccessComponent(): ClrControlSuccess;
+    set controlSuccessComponent(value: ClrControlSuccess);
     // (undocumented)
     protected get errorMessagePresent(): boolean;
     get helpers(): {
@@ -963,7 +969,8 @@ export abstract class ClrAbstractContainer implements OnDestroy {
         showValid: boolean;
     };
     // (undocumented)
-    label: ClrControlLabel;
+    get label(): ClrControlLabel;
+    set label(value: ClrControlLabel);
     // (undocumented)
     protected layoutService: LayoutService;
     // (undocumented)
@@ -980,7 +987,7 @@ export abstract class ClrAbstractContainer implements OnDestroy {
     // (undocumented)
     protected get successMessagePresent(): boolean;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ClrAbstractContainer, never, never, {}, {}, ["label", "controlSuccessComponent", "controlErrorComponent", "controlHelperComponent"], never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ClrAbstractContainer, never, never, {}, {}, ["labelQuery", "successQuery", "errorQuery", "helperQuery"], never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrAbstractContainer, [{
         optional: true;
@@ -1413,10 +1420,11 @@ export class ClrBreadcrumbsModule {
 
 // @public (undocumented)
 export class ClrButton implements LoadingListener {
-    constructor(routerLinkActive: RouterLinkActive, buttonInGroupService: ButtonInGroupService);
+    constructor(routerLinkActive: RouterLinkActive,
+    buttonInGroupService: ButtonInGroupService);
     // Warning: (ae-forgotten-export) The symbol "ButtonInGroupService" needs to be exported by the entry point clr-angular.d.ts
     //
-    // (undocumented)
+    // @deprecated (undocumented)
     buttonInGroupService: ButtonInGroupService;
     // (undocumented)
     get classNames(): string;
@@ -1431,11 +1439,11 @@ export class ClrButton implements LoadingListener {
     // (undocumented)
     get id(): string;
     set id(value: string);
-    // (undocumented)
     get inMenu(): boolean;
     set inMenu(value: boolean);
     // (undocumented)
-    loading?: boolean;
+    get loading(): boolean;
+    set loading(value: boolean | undefined);
     // (undocumented)
     loadingStateChange(state: ClrLoadingState): void;
     // (undocumented)
@@ -1446,7 +1454,8 @@ export class ClrButton implements LoadingListener {
     // (undocumented)
     get role(): string | null;
     // (undocumented)
-    routerLinkActiveClasses?: string;
+    get routerLinkActiveClasses(): string | undefined;
+    set routerLinkActiveClasses(value: string | undefined);
     // (undocumented)
     templateRef: TemplateRef<ClrButton>;
     // (undocumented)
@@ -1497,13 +1506,14 @@ export class ClrButton implements LoadingListener {
 // @public (undocumented)
 export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
     // Warning: (ae-forgotten-export) The symbol "ButtonGroupFocusHandler" needs to be exported by the entry point clr-angular.d.ts
-    constructor(buttonGroupNewService: ButtonInGroupService, popoverService: ClrPopoverService, commonStrings: ClrCommonStringsService, destroy$: ClrDestroyService, focusHandler: ButtonGroupFocusHandler);
-    // (undocumented)
+    constructor(
+    buttonGroupNewService: ButtonInGroupService, popoverService: ClrPopoverService, commonStrings: ClrCommonStringsService, destroy$: ClrDestroyService, focusHandler: ButtonGroupFocusHandler);
+    // @deprecated (undocumented)
     buttonGroupNewService: ButtonInGroupService;
     // (undocumented)
     buttons: QueryList<ClrButton>;
-    // (undocumented)
-    clrToggleButtonAriaLabel: string;
+    get clrToggleButtonAriaLabel(): string;
+    set clrToggleButtonAriaLabel(label: string | undefined);
     // (undocumented)
     commonStrings: ClrCommonStringsService;
     getMoveIndex(buttonToMove: ClrButton): number;
@@ -1511,14 +1521,13 @@ export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
     //
     // (undocumented)
     InitialFocus: typeof InitialFocus;
-    // (undocumented)
     initializeButtons(): void;
     // (undocumented)
-    inlineButtons: ClrButton[];
+    get inlineButtons(): ClrButton[];
     // (undocumented)
     menu: ElementRef<HTMLElement>;
     // (undocumented)
-    menuButtons: ClrButton[];
+    get menuButtons(): ClrButton[];
     // (undocumented)
     get menuPosition(): ClrPopoverPosition;
     set menuPosition(pos: ClrPopoverPosition | string);
@@ -1535,6 +1544,7 @@ export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
     popoverId: string;
     // (undocumented)
     protected popoverType: ClrPopoverType;
+    // @deprecated (undocumented)
     rearrangeButton(button: ClrButton): void;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrButtonGroup, "clr-button-group", never, {
@@ -2371,9 +2381,11 @@ export class ClrControlLabel implements OnInit, OnDestroy {
     // (undocumented)
     disableGrid(): void;
     // (undocumented)
-    forAttr?: string;
+    get forAttr(): string | undefined;
+    set forAttr(id: string | undefined);
     // (undocumented)
-    idAttr?: string;
+    get idAttr(): string | undefined;
+    set idAttr(id: string | undefined);
     // (undocumented)
     idInput?: string;
     // (undocumented)
@@ -5412,7 +5424,8 @@ export class ClrLoadingButton implements LoadingListener {
     // (undocumented)
     clrLoadingChange: EventEmitter<ClrLoadingState>;
     // (undocumented)
-    disabled: boolean;
+    get disabled(): boolean;
+    set disabled(disabled: boolean);
     // (undocumented)
     el: ElementRef<HTMLButtonElement>;
     protected enterClass: string;
@@ -5421,7 +5434,8 @@ export class ClrLoadingButton implements LoadingListener {
     // (undocumented)
     loadingStateChange(state: ClrLoadingState): void;
     // (undocumented)
-    state: ClrLoadingState;
+    get state(): ClrLoadingState;
+    set state(value: ClrLoadingState);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrLoadingButton, "button[clrLoading]", never, {
         "disabled": {
@@ -8969,6 +8983,16 @@ export const controlLunIcon: IconShapeTuple;
 // @public (undocumented)
 export const controlLunIconName = "control-lun";
 
+// @public
+export interface ControlState {
+    readonly disabled: boolean;
+    readonly errors: ValidationErrors | null;
+    readonly invalid: boolean;
+    readonly status: FormControlStatus | null;
+    readonly touched: boolean;
+    readonly value: unknown;
+}
+
 // @public (undocumented)
 export const copyIcon: IconShapeTuple;
 
@@ -10394,7 +10418,8 @@ export class LayoutService {
     // (undocumented)
     labelSizeIsValid(labelSize: number): boolean;
     // (undocumented)
-    layout: ClrFormLayout | string;
+    get layout(): ClrFormLayout | string;
+    set layout(layout: ClrFormLayout | string);
     // (undocumented)
     get layoutClass(): string;
     // (undocumented)
@@ -10707,7 +10732,7 @@ export const newIcon: IconShapeTuple;
 export const newIconName = "new";
 
 // @public (undocumented)
-export class NgControlService {
+export class NgControlService implements OnDestroy {
     // (undocumented)
     addControl(control: NgControl): void;
     // (undocumented)
@@ -10720,6 +10745,11 @@ export class NgControlService {
     emitControlsChange(controls: NgControl[]): void;
     // (undocumented)
     get hasMultipleControls(): boolean;
+    // (undocumented)
+    ngOnDestroy(): void;
+    // @internal
+    refreshStates(): void;
+    get states(): Signal<readonly ControlState[]>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<NgControlService, never>;
     // (undocumented)
