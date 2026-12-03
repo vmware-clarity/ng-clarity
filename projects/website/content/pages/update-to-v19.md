@@ -179,3 +179,10 @@ use `@angular/animations` themselves keep it as their own dependency.
 `@clr/addons/testing` no longer imports `NoopAnimationsModule`; it turns Clarity's animations off through the
 `ANIMATION_MODULE_TYPE` token instead. Tests that relied on it to import `NoopAnimationsModule` for their own
 `@angular/animations` animations must import it themselves.
+
+## Workflow loading state (Addons)
+
+The `loading` input of `appfx-wizard`, `appfx-stepper` and `appfx-tabs` now only shows your own loading state. The
+components no longer set it while they load the workflow model, commit or validate a step, or close the wizard. Code
+that read `loading` (for example through `@ViewChild`) to wait for that work reads `isLoading` instead, which covers
+both.

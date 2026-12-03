@@ -88,6 +88,9 @@ steps: Step[] = [
 - Mutate `Var.value`, keep the `Var` instance; page and workflow properties match by name (use `Mappings` otherwise).
 - `readyToComplete = false` on a step model disables its Next button. Keep it a writable field (the stepper assigns it when it resets validation); a getter-only property throws.
 - Pass translated `Step.title` / `description`; built-in button text comes from the workflow library.
+- Assign new message lists (`validationState.errors = [...]`) rather than `push()`, so OnPush and zoneless hosts show them.
+- Steps render inside Eager workflow components, so in a Zone app whose ancestors are all Eager a step's own field changes (`this.text = ...`, `model.loading`, `model.readyToComplete`) render without extra code. Inside an OnPush host or in a zoneless app, call `ChangeDetectorRef.markForCheck()` in the step component after such a change, or keep that state in signals.
+- `loading` shows your own loading state; the stepper never changes it. `isLoading` also covers the stepper's own loading.
 
 ## References
 
