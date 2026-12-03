@@ -5,6 +5,7 @@
 ```ts
 
 import { AbstractControl } from '@angular/forms';
+import { AfterContentChecked } from '@angular/core';
 import { AfterContentInit } from '@angular/core';
 import { AfterViewInit } from '@angular/core';
 import { AnimationCallbackEvent } from '@angular/core';
@@ -1431,14 +1432,12 @@ export class ClrInputModule {
 }
 
 // @public (undocumented)
-export class ClrLayout implements OnInit {
+export class ClrLayout {
     constructor(layoutService: LayoutService);
-    // (undocumented)
-    layout: ClrFormLayout | string;
+    get layout(): ClrFormLayout | string;
+    set layout(layout: ClrFormLayout | string);
     // (undocumented)
     layoutService: LayoutService;
-    // (undocumented)
-    ngOnInit(): void;
     // (undocumented)
     static ɵdir: i0.ɵɵDirectiveDeclaration<ClrLayout, "[clrForm][clrLayout]", never, {
         "layout": {
@@ -2266,6 +2265,7 @@ export class NgControlService implements OnDestroy {
     ngOnDestroy(): void;
     // @internal
     refreshStates(): void;
+    stateOf(control: NgControl): ControlState;
     get states(): Signal<readonly ControlState[]>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<NgControlService, never>;
@@ -2292,10 +2292,11 @@ export const TOGGLE_SERVICE_PROVIDER: {
 export function ToggleServiceFactory(): BehaviorSubject<boolean>;
 
 // @public (undocumented)
-export class WrappedFormControl<W> implements OnInit, DoCheck, OnDestroy {
+export class WrappedFormControl<W> implements OnInit, DoCheck, AfterContentChecked, OnDestroy {
     constructor(vcr: ViewContainerRef, wrapperType: Type<W>, injector: Injector, ngControl: NgControl | null, renderer: Renderer2, el: ElementRef<HTMLElement>);
     // (undocumented)
     protected controlIdService: ControlIdService;
+    protected readonly controlState: Signal<ControlState>;
     // (undocumented)
     protected el: ElementRef<HTMLElement>;
     // (undocumented)
@@ -2307,6 +2308,8 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, OnDestroy {
     _id: string;
     // (undocumented)
     protected index: number;
+    // (undocumented)
+    ngAfterContentChecked(): void;
     // (undocumented)
     protected ngControlService: NgControlService | null;
     // (undocumented)

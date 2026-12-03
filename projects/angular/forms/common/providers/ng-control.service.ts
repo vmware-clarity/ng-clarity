@@ -5,12 +5,18 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { Injectable, OnDestroy, Signal, signal } from '@angular/core';
+import { Injectable, OnDestroy, Signal, signal, untracked } from '@angular/core';
 import { NgControl } from '@angular/forms';
 import { combineLatest, Observable, of, Subject, switchMap } from 'rxjs';
 
 import { ClrAbstractContainer } from '../abstract-container';
-import { ControlState, controlStateChanges, readControlState, sameControlState } from '../control-state';
+import {
+  ControlState,
+  controlStateChanges,
+  NO_CONTROL_STATE,
+  readControlState,
+  sameControlState,
+} from '../control-state';
 
 export interface Helpers {
   show?: boolean;
@@ -53,20 +59,29 @@ export class NgControlService implements OnDestroy {
   }
 
   /**
+   * The state of one control, or the empty state when the control is not added. Reads `states`, so it is reactive.
+   */
+  stateOf(control: NgControl): ControlState {
+    return this._states()[this._controls.indexOf(control)] ?? NO_CONTROL_STATE;
+  }
+
+  /**
    * Re-reads the state of each control. Changes made with `emitEvent: false` fire no control event,
-   * so the WrappedFormControl calls this on each check and the signal only changes when a value did.
+   * so the first WrappedFormControl calls this once per check and the signal only changes when a value did.
    * @internal
    */
   refreshStates() {
-    const current = this._states();
-    if (current.length !== this._controls.length) {
-      return;
-    }
+    untracked(() => {
+      const current = this._states();
+      if (current.length !== this._controls.length) {
+        return;
+      }
 
-    const next = this._controls.map(readControlState);
-    if (next.some((state, index) => !sameControlState(state, current[index]))) {
-      this._states.set(next);
-    }
+      const next = this._controls.map(readControlState);
+      if (next.some((state, index) => !sameControlState(state, current[index]))) {
+        this._states.set(next);
+      }
+    });
   }
 
   addControl(control: NgControl) {
