@@ -332,10 +332,7 @@ export class DatagridTreeService<T = any> implements OnDestroy {
       .forEach(node => {
         node.descendants().forEach(descendant => set(descendant, selected));
         for (let parent = node.parent; parent; parent = parent.parent) {
-          set(
-            parent,
-            parent.children().every(child => child.locked || selection.has(this.identify(child.item)))
-          );
+          set(parent, !!parent.children()?.every(child => child.locked || selection.has(this.identify(child.item))));
         }
       });
     this.selection.current = Array.from(selection.values());
@@ -364,7 +361,7 @@ export class DatagridTreeService<T = any> implements OnDestroy {
 
   setSize(node: DatagridTreeNode<T>): number {
     // `totalItems` is 0 until the server says how many roots there are.
-    return node.parent ? node.parent.children().length : Math.max(this.page.totalItems, this.roots().length);
+    return node.parent ? (node.parent.children()?.length ?? 0) : Math.max(this.page.totalItems, this.roots().length);
   }
 
   /** A row that is not selected itself but has a selected descendant. */

@@ -135,18 +135,7 @@ export class ClrDatagridColumn<T = any>
   extends DatagridFilterRegistrar<T, ClrDatagridFilterInterface<T>>
   implements OnDestroy, OnInit, OnChanges
 {
-  @Input('clrFilterStringPlaceholder') filterStringPlaceholder?: string;
-  @Input('clrFilterNumberMaxPlaceholder') filterNumberMaxPlaceholder?: string;
-  @Input('clrFilterNumberMinPlaceholder') filterNumberMinPlaceholder?: string;
   @Input('clrDgDisableUnsort') disableUnsort = false;
-
-  /**
-   * Lets the user pin and unpin the column from within the datagrid. It only offers the control - the
-   * pinned state itself stays on `clrDgPinned`.
-   * The control is a pin toggle in the column header, or Pin Column in the column's
-   * `clr-dg-column-actions` when it has one - never both, so the header keeps one control per action.
-   */
-  @Input({ alias: 'clrDgPinnable', transform: booleanAttribute }) pinnable = false;
 
   @Output('clrDgSortOrderChange') sortOrderChange = new EventEmitter<ClrDatagridSortOrder>();
   @Output('clrDgPinnedChange') pinnedChange = new EventEmitter<boolean>();
@@ -167,18 +156,18 @@ export class ClrDatagridColumn<T = any>
    * set to NUMBER.  Unsupported types default to STRING. Users can set it
    * via the [clrDgColType] input by setting it to 'string' or 'number'.
    */
-  private _colType: 'string' | 'number' = 'string';
+  private readonly _colType = signal<'string' | 'number'>('string');
 
   /*
    * Simple object property shortcut, activates both sorting and filtering
    * based on native comparison of the specified property on the items.
    */
-  private _field?: string;
+  private readonly _field = signal<string | undefined>(undefined);
 
   /**
    * ClrDatagridComparatorInterface to use when sorting the column
    */
-  private _sortBy?: ClrDatagridComparatorInterface<T>;
+  private readonly _sortBy = signal<ClrDatagridComparatorInterface<T> | undefined>(undefined);
 
   /**
    * Indicates how the column is currently sorted
@@ -205,6 +194,12 @@ export class ClrDatagridColumn<T = any>
 
   private readonly _pinned = signal(false);
 
+  // Inputs that code can also write directly: signals, so that the column renders those writes.
+  private readonly _pinnable = signal(false);
+  private readonly _filterStringPlaceholder = signal<string | undefined>(undefined);
+  private readonly _filterNumberMaxPlaceholder = signal<string | undefined>(undefined);
+  private readonly _filterNumberMinPlaceholder = signal<string | undefined>(undefined);
+
   private tree = inject(DatagridTreeService, { optional: true });
 
   constructor(
@@ -221,6 +216,44 @@ export class ClrDatagridColumn<T = any>
     super(filters);
     this.subscriptions.push(this.listenForSortingChanges());
     this.subscriptions.push(this.listenForDetailPaneChanges());
+  }
+
+  /**
+   * Lets the user pin and unpin the column from within the datagrid. It only offers the control - the
+   * pinned state itself stays on `clrDgPinned`.
+   * The control is a pin toggle in the column header, or Pin Column in the column's
+   * `clr-dg-column-actions` when it has one - never both, so the header keeps one control per action.
+   */
+  @Input({ alias: 'clrDgPinnable', transform: booleanAttribute })
+  get pinnable(): boolean {
+    return this._pinnable();
+  }
+  set pinnable(value: boolean) {
+    this._pinnable.set(value);
+  }
+
+  @Input('clrFilterStringPlaceholder')
+  get filterStringPlaceholder(): string | undefined {
+    return this._filterStringPlaceholder();
+  }
+  set filterStringPlaceholder(value: string | undefined) {
+    this._filterStringPlaceholder.set(value);
+  }
+
+  @Input('clrFilterNumberMaxPlaceholder')
+  get filterNumberMaxPlaceholder(): string | undefined {
+    return this._filterNumberMaxPlaceholder();
+  }
+  set filterNumberMaxPlaceholder(value: string | undefined) {
+    this._filterNumberMaxPlaceholder.set(value);
+  }
+
+  @Input('clrFilterNumberMinPlaceholder')
+  get filterNumberMinPlaceholder(): string | undefined {
+    return this._filterNumberMinPlaceholder();
+  }
+  set filterNumberMinPlaceholder(value: string | undefined) {
+    this._filterNumberMinPlaceholder.set(value);
   }
 
   get isHidden() {
@@ -294,39 +327,39 @@ export class ClrDatagridColumn<T = any>
   // TODO: We might want to make this an enum in the future
   @Input('clrDgColType')
   get colType() {
-    return this._colType;
+    return this._colType();
   }
   set colType(value: 'string' | 'number') {
-    this._colType = value;
+    this._colType.set(value);
   }
 
   @Input('clrDgField')
   get field(): string | undefined {
-    return this._field;
+    return this._field();
   }
   set field(field: string) {
     if (typeof field === 'string') {
-      this._field = field;
+      this._field.set(field);
 
-      if (!this._sortBy) {
-        this._sortBy = new DatagridPropertyComparator(field);
+      if (!this._sortBy()) {
+        this._sortBy.set(new DatagridPropertyComparator(field));
       }
     }
   }
 
   @Input('clrDgSortBy')
   get sortBy(): ClrDatagridComparatorInterface<T> | undefined {
-    return this._sortBy;
+    return this._sortBy();
   }
   set sortBy(comparator: ClrDatagridComparatorInterface<T> | string) {
     if (typeof comparator === 'string') {
-      this._sortBy = new DatagridPropertyComparator(comparator);
+      this._sortBy.set(new DatagridPropertyComparator(comparator));
     } else if (comparator) {
-      this._sortBy = comparator;
+      this._sortBy.set(comparator);
     } else if (this.field) {
-      this._sortBy = new DatagridPropertyComparator(this.field);
+      this._sortBy.set(new DatagridPropertyComparator(this.field));
     } else {
-      delete this._sortBy;
+      this._sortBy.set(undefined);
     }
   }
 
@@ -395,7 +428,7 @@ export class ClrDatagridColumn<T = any>
    * Indicates if the column is sortable
    */
   get sortable(): boolean {
-    return !!this._sortBy;
+    return !!this._sortBy();
   }
 
   get ariaSort(): ClrDatagridAriaSortOrder {
@@ -478,7 +511,8 @@ export class ClrDatagridColumn<T = any>
    * Sorts the datagrid based on this column
    */
   sort(reverse?: boolean) {
-    if (!this._sortBy) {
+    const sortBy = this._sortBy();
+    if (!sortBy) {
       return;
     }
 
@@ -487,7 +521,7 @@ export class ClrDatagridColumn<T = any>
       return;
     }
 
-    this._sort.toggle(this._sortBy, reverse);
+    this._sort.toggle(sortBy, reverse);
 
     // setting the private variable to not retrigger the setter logic
     this._sortOrder = this._sort.reverse ? ClrDatagridSortOrder.DESC : ClrDatagridSortOrder.ASC;
@@ -556,7 +590,7 @@ export class ClrDatagridColumn<T = any>
       // for both activating and deactivating sorting
       this.changeDetectorRef.markForCheck();
       // We're only listening to make sure we emit an event when the column goes from sorted to unsorted
-      if (this.sortOrder !== ClrDatagridSortOrder.UNSORTED && sort.comparator !== this._sortBy) {
+      if (this.sortOrder !== ClrDatagridSortOrder.UNSORTED && sort.comparator !== this._sortBy()) {
         this._sortOrder = ClrDatagridSortOrder.UNSORTED;
         this.sortOrderChange.emit(this._sortOrder);
         this._sortDirection = null;

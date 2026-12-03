@@ -82,9 +82,6 @@ let nbRow = 0;
 export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContentInit, AfterViewInit {
   @Output('clrDgSelectedChange') selectedChanged = new EventEmitter<boolean>(false);
   @Output('clrDgExpandedChange') expandedChange = new EventEmitter<boolean>(false);
-  @Input('clrDgDetailDisabled') detailDisabled = false;
-  @Input('clrDgDetailHidden') detailHidden = false;
-  @Input('clrDgSkeletonLoading') skeletonLoading = false;
 
   /**
    * In a tree, whether the row can have children, like `clrExpandable` on a tree node, so that rows
@@ -127,10 +124,14 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
   protected readonly tree = inject<DatagridTreeService<T>>(DatagridTreeService, { optional: true });
 
   private readonly _item = signal<T>(undefined);
-  private _selected = false;
-  private _detailOpenLabel = '';
-  private _detailCloseLabel = '';
-  private _rowSelectionLabel = '';
+  // Inputs that code can also write directly: signals, so that the row renders those writes.
+  private readonly _selected = signal(false);
+  private readonly _detailOpenLabel = signal('');
+  private readonly _detailCloseLabel = signal('');
+  private readonly _rowSelectionLabel = signal('');
+  private readonly _detailDisabled = signal(false);
+  private readonly _detailHidden = signal(false);
+  private readonly _skeletonLoading = signal(false);
   private wrappedInjector!: Injector;
   /**
    * The cells of the row. The cells rendered in a loop inside the row are checked before the row knows
@@ -216,6 +217,30 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
   /**
    * Model of the row, to use for selection
    */
+  @Input('clrDgDetailDisabled')
+  get detailDisabled(): boolean {
+    return this._detailDisabled();
+  }
+  set detailDisabled(value: boolean) {
+    this._detailDisabled.set(value);
+  }
+
+  @Input('clrDgDetailHidden')
+  get detailHidden(): boolean {
+    return this._detailHidden();
+  }
+  set detailHidden(value: boolean) {
+    this._detailHidden.set(value);
+  }
+
+  @Input('clrDgSkeletonLoading')
+  get skeletonLoading(): boolean {
+    return this._skeletonLoading();
+  }
+  set skeletonLoading(value: boolean) {
+    this._skeletonLoading.set(value);
+  }
+
   @Input('clrDgItem')
   get item(): T {
     return this._item();
@@ -244,14 +269,14 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
   @Input('clrDgSelected')
   get selected() {
     if (this.selection.selectionType === SelectionType.None) {
-      return this._selected;
+      return this._selected();
     } else {
       return this.selection.isSelected(this.item);
     }
   }
   set selected(value: boolean | string) {
     if (this.selection.selectionType === SelectionType.None) {
-      this._selected = value as boolean;
+      this._selected.set(value as boolean);
     } else {
       if (this.tree?.cascading && this.item !== undefined) {
         // In a tree, a row's selection reaches its descendants and ancestors; ranges don't apply.
@@ -287,27 +312,27 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
 
   @Input()
   get clrDgDetailOpenLabel(): string {
-    return this._detailOpenLabel ? this._detailOpenLabel : this.commonStrings.keys.open;
+    return this._detailOpenLabel() || this.commonStrings.keys.open;
   }
   set clrDgDetailOpenLabel(label: string) {
-    this._detailOpenLabel = label;
+    this._detailOpenLabel.set(label);
   }
 
   @Input()
   get clrDgDetailCloseLabel(): string {
-    return this._detailCloseLabel ? this._detailCloseLabel : this.commonStrings.keys.close;
+    return this._detailCloseLabel() || this.commonStrings.keys.close;
   }
   set clrDgDetailCloseLabel(label: string) {
-    this._detailCloseLabel = label;
+    this._detailCloseLabel.set(label);
   }
 
   // CDE-151: Rename this field to clrDgRowSelectionLabel in v16
   @Input()
   get clrDgRowSelectionLabel(): string {
-    return this._rowSelectionLabel ? this._rowSelectionLabel : this.commonStrings.keys.select;
+    return this._rowSelectionLabel() || this.commonStrings.keys.select;
   }
   set clrDgRowSelectionLabel(label: string) {
-    this._rowSelectionLabel = label;
+    this._rowSelectionLabel.set(label);
   }
 
   /** The detail replaces the row while it is expanded. */

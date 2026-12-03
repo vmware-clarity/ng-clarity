@@ -16,9 +16,6 @@ export const MIN_DETAIL_WIDTH = 0;
 @Injectable()
 export class DetailService {
   id!: string;
-  /** Width of the pane, in percent of the datagrid. */
-  readonly detailWidth = signal(DEFAULT_DETAIL_WIDTH);
-
   private registeredPanes = 0;
 
   private preventScroll = false;
@@ -27,6 +24,7 @@ export class DetailService {
   private readonly cache = signal<any>(undefined);
   private button?: HTMLButtonElement;
   private readonly _enabled = signal(false);
+  private readonly width = signal(DEFAULT_DETAIL_WIDTH);
   private _state = new BehaviorSubject<boolean | null>(false);
 
   constructor(private readonly modalStackService: ModalStackService) {}
@@ -40,6 +38,14 @@ export class DetailService {
   }
   set enabled(state: boolean) {
     this._enabled.set(state);
+  }
+
+  /** Width of the pane, in percent of the datagrid. */
+  get detailWidth(): number {
+    return this.width();
+  }
+  set detailWidth(width: number) {
+    this.width.set(width);
   }
 
   get preventFocusScroll(): boolean {

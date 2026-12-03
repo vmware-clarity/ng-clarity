@@ -82,15 +82,14 @@ import { Selection } from './providers/selection';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, AfterViewChecked, OnDestroy {
-  @Input('clrRowDetailBeginningAriaText') _beginningOfExpandableContentAriaText?: string;
-  @Input('clrRowDetailEndAriaText') _endOfExpandableContentAriaText?: string;
-
   /**
    * Whether the detail lays its cells out in the same columns as the row, which it does when it
    * holds one cell per column and at least one of those columns is pinned. The cells of the pinned
    * columns are then static alongside the ones in the row above.
    */
   columnAligned = false;
+
+  replacedRow = false;
 
   /* reference to the enum so that template can access it */
   SELECTION_TYPE = SelectionType;
@@ -99,9 +98,6 @@ export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, Af
 
   /** Whether the detail has cells of its own, which can come in after it is rendered. */
   protected readonly hasCells = signal(false);
-
-  /** Whether the detail replaces its row, held in a signal so that the host is updated when it changes. */
-  private readonly _replacedRow = signal(false);
 
   @ViewChild('pinnedCells', { read: ViewContainerRef }) private _pinnedCells!: ViewContainerRef;
   @ViewChild('scrollableCells', { read: ViewContainerRef }) private _scrollableCells!: ViewContainerRef;
@@ -112,6 +108,9 @@ export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, Af
   private lastLayout?: string;
   private hadCells = false;
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
+
+  private readonly beginningAriaText = signal<string | undefined>(undefined);
+  private readonly endAriaText = signal<string | undefined>(undefined);
 
   constructor(
     public selection: Selection,
@@ -128,11 +127,20 @@ export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, Af
     this.expand.setReplace(!!value);
   }
 
-  get replacedRow(): boolean {
-    return this._replacedRow();
+  @Input('clrRowDetailBeginningAriaText')
+  get _beginningOfExpandableContentAriaText(): string | undefined {
+    return this.beginningAriaText();
   }
-  set replacedRow(replaced: boolean) {
-    this._replacedRow.set(replaced);
+  set _beginningOfExpandableContentAriaText(value: string | undefined) {
+    this.beginningAriaText.set(value);
+  }
+
+  @Input('clrRowDetailEndAriaText')
+  get _endOfExpandableContentAriaText(): string | undefined {
+    return this.endAriaText();
+  }
+  set _endOfExpandableContentAriaText(value: string | undefined) {
+    this.endAriaText.set(value);
   }
 
   get beginningOfExpandableContentAriaText() {
@@ -152,7 +160,7 @@ export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, Af
   ngAfterContentInit() {
     this.hasCells.set(this.cells.length > 0);
     this.subscriptions.push(
-      this.expand.replace.subscribe(replaceChange => this._replacedRow.set(replaceChange)),
+      this.expand.replace.subscribe(replaceChange => (this.replacedRow = replaceChange)),
       // New cells have to be moved even when the columns did not change.
       this.cells.changes.subscribe(() => {
         this.hasCells.set(this.cells.length > 0);

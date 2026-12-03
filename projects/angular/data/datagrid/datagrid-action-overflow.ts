@@ -76,8 +76,6 @@ let clrDgActionId = 0;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrDatagridActionOverflow implements OnDestroy {
-  @Input('clrDgActionOverflowButtonLabel') buttonLabel?: string;
-
   @Output('clrDgActionOverflowOpenChange') openChange = new EventEmitter<boolean>(false);
 
   popoverId = uniqueIdFactory();
@@ -92,6 +90,8 @@ export class ClrDatagridActionOverflow implements OnDestroy {
 
   private readonly _open = signal(false);
   private subscriptions: Subscription[] = [];
+
+  private readonly _buttonLabel = signal<string | undefined>(undefined);
 
   constructor(
     private rowActionService: RowActionService,
@@ -111,6 +111,14 @@ export class ClrDatagridActionOverflow implements OnDestroy {
       })
     );
     this.popoverId = 'clr-action-menu' + clrDgActionId++;
+  }
+
+  @Input('clrDgActionOverflowButtonLabel')
+  get buttonLabel(): string | undefined {
+    return this._buttonLabel();
+  }
+  set buttonLabel(value: string | undefined) {
+    this._buttonLabel.set(value);
   }
 
   @Input('clrDgActionOverflowOpen')

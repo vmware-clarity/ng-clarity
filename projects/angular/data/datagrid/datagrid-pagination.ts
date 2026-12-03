@@ -133,8 +133,6 @@ import { Page } from './providers/page';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrDatagridPagination implements OnDestroy, OnInit {
-  @Input('clrDgPageInputDisabled') disableCurrentPageInput = false;
-
   @Output('clrDgPageChange') currentChanged = new EventEmitter<number>(false);
 
   @ViewChild('currentPageInput') currentPageInputRef!: ElementRef<HTMLInputElement>;
@@ -146,12 +144,22 @@ export class ClrDatagridPagination implements OnDestroy, OnInit {
   // A query the template reads, so it is held in a signal for a page size added later.
   private readonly pageSizeComponent = signal<ClrDatagridPageSize | undefined>(undefined);
 
+  private readonly _disableCurrentPageInput = signal<boolean>(false);
+
   constructor(
     public page: Page,
     public commonStrings: ClrCommonStringsService,
     public detailService: DetailService
   ) {
     page.activated = true;
+  }
+
+  @Input('clrDgPageInputDisabled')
+  get disableCurrentPageInput(): boolean {
+    return this._disableCurrentPageInput();
+  }
+  set disableCurrentPageInput(value: boolean) {
+    this._disableCurrentPageInput.set(value);
   }
 
   /**

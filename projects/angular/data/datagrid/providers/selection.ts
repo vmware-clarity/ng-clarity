@@ -337,7 +337,7 @@ export class Selection<T = any> {
       const ref = this._items.identifyBy(item);
       if (lock === true) {
         // Add to lockedRef
-        this.lockedRefs.update(lockedRefs => [...lockedRefs, ref]);
+        this.lockedRefs.update(lockedRefs => (lockedRefs.includes(ref) ? lockedRefs : [...lockedRefs, ref]));
       } else {
         // Remove from lockedRef
         this.lockedRefs.update(lockedRefs => lockedRefs.filter(lockedItem => ref !== lockedItem));

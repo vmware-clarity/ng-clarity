@@ -14,6 +14,7 @@ import {
   Input,
   NgZone,
   Output,
+  signal,
   ViewChild,
 } from '@angular/core';
 import { ClrPopoverService } from '@clr/angular/popover/common';
@@ -71,11 +72,6 @@ export class DatagridNumericFilter<T = any>
   extends DatagridFilterRegistrar<T, DatagridNumericFilterImpl<T>>
   implements CustomFilter, AfterViewInit
 {
-  @Input('clrFilterMinPlaceholder') minPlaceholder?: string;
-  @Input('clrFilterMaxPlaceholder') maxPlaceholder?: string;
-  @Input('clrFilterFromLabel') fromLabel?: string;
-  @Input('clrFilterToLabel') toLabel?: string;
-
   @Output('clrFilterValueChange') filterValueChange = new EventEmitter();
 
   /**
@@ -96,6 +92,11 @@ export class DatagridNumericFilter<T = any>
   private initFilterValues?: [number | null, number | null];
   private subscriptions: Subscription[] = [];
 
+  private readonly _minPlaceholder = signal<string | undefined>(undefined);
+  private readonly _maxPlaceholder = signal<string | undefined>(undefined);
+  private readonly _fromLabel = signal<string | undefined>(undefined);
+  private readonly _toLabel = signal<string | undefined>(undefined);
+
   constructor(
     filters: FiltersProvider<T>,
     private domAdapter: DomAdapter,
@@ -104,6 +105,38 @@ export class DatagridNumericFilter<T = any>
     private ngZone: NgZone
   ) {
     super(filters);
+  }
+
+  @Input('clrFilterMinPlaceholder')
+  get minPlaceholder(): string | undefined {
+    return this._minPlaceholder();
+  }
+  set minPlaceholder(value: string | undefined) {
+    this._minPlaceholder.set(value);
+  }
+
+  @Input('clrFilterMaxPlaceholder')
+  get maxPlaceholder(): string | undefined {
+    return this._maxPlaceholder();
+  }
+  set maxPlaceholder(value: string | undefined) {
+    this._maxPlaceholder.set(value);
+  }
+
+  @Input('clrFilterFromLabel')
+  get fromLabel(): string | undefined {
+    return this._fromLabel();
+  }
+  set fromLabel(value: string | undefined) {
+    this._fromLabel.set(value);
+  }
+
+  @Input('clrFilterToLabel')
+  get toLabel(): string | undefined {
+    return this._toLabel();
+  }
+  set toLabel(value: string | undefined) {
+    this._toLabel.set(value);
   }
 
   /**

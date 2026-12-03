@@ -42,11 +42,11 @@ import { DEFAULT_DETAIL_WIDTH, DetailService, MAX_DETAIL_WIDTH, MIN_DETAIL_WIDTH
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrDatagridDetail {
-  @Input('clrDetailAriaLabelledBy') ariaLabelledBy?: string;
-  @Input('clrDetailAriaLabel') ariaLabel?: string;
-
   // A query the template reads, so it is held in a signal for a header added later.
   private readonly _header = signal<ClrDatagridDetailHeader | undefined>(undefined);
+
+  private readonly _ariaLabelledBy = signal<string | undefined>(undefined);
+  private readonly _ariaLabel = signal<string | undefined>(undefined);
 
   constructor(
     public detailService: DetailService,
@@ -61,27 +61,43 @@ export class ClrDatagridDetail {
     this._header.set(header);
   }
 
+  @Input('clrDetailAriaLabelledBy')
+  get ariaLabelledBy(): string | undefined {
+    return this._ariaLabelledBy();
+  }
+  set ariaLabelledBy(value: string | undefined) {
+    this._ariaLabelledBy.set(value);
+  }
+
+  @Input('clrDetailAriaLabel')
+  get ariaLabel(): string | undefined {
+    return this._ariaLabel();
+  }
+  set ariaLabel(value: string | undefined) {
+    this._ariaLabel.set(value);
+  }
+
   @Input('clrDetailWidth')
   get detailWidth(): number {
-    return this.detailService.detailWidth();
+    return this.detailService.detailWidth;
   }
   set detailWidth(value: number | null | undefined) {
     if (value === null || value === undefined) {
-      this.detailService.detailWidth.set(DEFAULT_DETAIL_WIDTH);
+      this.detailService.detailWidth = DEFAULT_DETAIL_WIDTH;
       return;
     }
 
     if (value < MIN_DETAIL_WIDTH) {
-      this.detailService.detailWidth.set(MIN_DETAIL_WIDTH);
+      this.detailService.detailWidth = MIN_DETAIL_WIDTH;
       return;
     }
 
     if (value > MAX_DETAIL_WIDTH) {
-      this.detailService.detailWidth.set(MAX_DETAIL_WIDTH);
+      this.detailService.detailWidth = MAX_DETAIL_WIDTH;
       return;
     }
 
-    this.detailService.detailWidth.set(value);
+    this.detailService.detailWidth = value;
   }
 
   get isCustomWidth(): boolean {
