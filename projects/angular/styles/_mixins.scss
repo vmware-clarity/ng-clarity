@@ -22,12 +22,16 @@ $imported-modules: () !default;
     @content;
   }
 }
-// Opt-in strong focus (cds-focus="strong" on the page), modelled on the Safari ring: a blue ring that reads as focus
-// on every surface, edged with a thin line of white or black (whichever contrasts with the blue) that also fills the
-// gap, so the ring separates from coloured surfaces such as app-level alerts.
+// Opt-in strong focus (cds-focus="strong" on the page), modelled on the Safari ring: a slightly translucent blue ring
+// on the element's edge with a soft blue glow around it, the same on every surface.
 $focus-strong-scope: ':where([cds-focus="strong"])';
-$focus-strong-color: var(--cds-alias-object-interaction-focus-color-strong);
-$focus-contrast-color: unquote('oklch(from #{$focus-strong-color} clamp(0, (0.6 - l) * 1000, 1) 0 0)');
+$focus-strong-ring: unquote(
+  'color-mix(in srgb, var(--cds-alias-object-interaction-focus-color-strong) 85%, transparent)'
+);
+$focus-strong-glow: unquote(
+  'color-mix(in srgb, var(--cds-alias-object-interaction-focus-color-strong) 50%, transparent)'
+);
+$focus-strong-blur: calc(3 * (1rem / var(--cds-global-base)));
 
 // Focus ring outside an element: 2px in the page ink, with a 2px gap so it never merges with the element's fill.
 // A surface with its own background (header, app-level alert, inverse button) sets
@@ -36,15 +40,13 @@ $focus-contrast-color: unquote('oklch(from #{$focus-strong-color} clamp(0, (0.6 
   outline: var(--cds-global-space-2) solid var(--cds-alias-object-interaction-focus-color);
   outline-offset: $offset;
 
-  // Strong: the ring moves to 1px from the element; the shadow fills that gap and adds a 1px edge outside the ring,
-  // and the outline is painted over it.
+  // Strong: the ring sits on the element's edge; the glow is a blurred shadow under it.
   #{$focus-strong-scope} & {
-    $strong-offset: min(#{$offset}, var(--cds-global-space-1));
-
-    outline-color: $focus-strong-color;
-    outline-offset: $strong-offset;
-    box-shadow: 0 0 0 calc(#{$strong-offset} + var(--cds-global-space-2) + var(--cds-global-space-1))
-      $focus-contrast-color;
+    outline-color: $focus-strong-ring;
+    outline-offset: 0;
+    box-shadow:
+      0 0 0 var(--cds-global-space-1) $focus-strong-ring,
+      0 0 $focus-strong-blur $focus-strong-blur $focus-strong-glow;
   }
 }
 // Focus ring inside an element that fills a container (menu, nav, grid, header), where an outside ring would be
@@ -54,10 +56,10 @@ $focus-contrast-color: unquote('oklch(from #{$focus-strong-color} clamp(0, (0.6 
   outline: calc(3 * (1rem / var(--cds-global-base))) solid var(--cds-alias-object-interaction-focus-color);
   outline-offset: $offset;
 
-  // Strong: the blue ring with a 1px contrast line on both sides of it, inside the element.
+  // Strong: the blue ring with the glow inside the element.
   #{$focus-strong-scope} & {
-    outline-color: $focus-strong-color;
-    box-shadow: inset 0 0 0 calc(-1 * (#{$offset}) + var(--cds-global-space-1)) $focus-contrast-color;
+    outline-color: $focus-strong-ring;
+    box-shadow: inset 0 0 $focus-strong-blur $focus-strong-blur $focus-strong-glow;
   }
 }
 @mixin overflow-ellipsis($leftAlignment: false) {
