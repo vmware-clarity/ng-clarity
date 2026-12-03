@@ -94,14 +94,51 @@ describe('ClrBreadcrumbs (zoneless, OnPush host)', () => {
     expect(labels(fixture)).toEqual(['Home', 'A', 'B', 'Hosts', 'host-01']);
   });
 
-  it('expands from the keyboard', async () => {
+  it('does not expand when focus moves on with Tab', async () => {
+    // Enter and Space reach the button as a click.
     host.items.set([HOME, { label: 'A', href: '/a' }, { label: 'B', href: '/b' }, HOSTS, HOST]);
     await fixture.whenStable();
 
-    expandButton(fixture).dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    expandButton(fixture).dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    await fixture.whenStable();
+    expect(expandButton(fixture)).not.toBeNull();
+    expect(labels(fixture)).toEqual(['B', 'Hosts', 'host-01']);
+  });
+
+  it('collapses again when it gets a new, longer items array after it was expanded', async () => {
+    host.items.set([HOME, { label: 'A', href: '/a' }, { label: 'B', href: '/b' }, HOSTS, HOST]);
+    await fixture.whenStable();
+    expandButton(fixture).click();
+    await fixture.whenStable();
+
+    host.items.set([
+      HOME,
+      { label: 'A', href: '/a' },
+      { label: 'B', href: '/b' },
+      HOSTS,
+      { label: 'host-01', href: '/host-01' },
+      { label: 'details' },
+    ]);
+    await fixture.whenStable();
+    expect(expandButton(fixture)).not.toBeNull();
+    expect(labels(fixture)).toEqual(['Hosts', 'host-01', 'details']);
+
+    expandButton(fixture).click();
+    await fixture.whenStable();
+    expect(labels(fixture)).toEqual(['Home', 'A', 'B', 'Hosts', 'host-01', 'details']);
+  });
+
+  it('renders items and the expanded state written to the component instance', async () => {
+    const breadcrumbs: ClrBreadcrumbs = fixture.debugElement.query(By.directive(ClrBreadcrumbs)).componentInstance;
+
+    breadcrumbs.items = [HOME, { label: 'A', href: '/a' }, { label: 'B', href: '/b' }, HOST];
+    await fixture.whenStable();
+    expect(labels(fixture)).toEqual(['A', 'B', 'host-01']);
+
+    breadcrumbs.isExpanded = true;
     await fixture.whenStable();
     expect(expandButton(fixture)).toBeNull();
-    expect(labels(fixture).length).toBe(5);
+    expect(labels(fixture)).toEqual(['Home', 'A', 'B', 'host-01']);
   });
 
   it('renders items that arrive after an async task, starting from none', async () => {
@@ -169,15 +206,7 @@ describe('ClrBreadcrumbs (Eager host, Zone tick)', () => {
     expect(expandButton(fixture)).toBeNull();
   });
 
-  it('renders in-place changes to the items array and writes to the component instance', () => {
-    host.items.splice(1, 0, { label: 'Clusters', href: '/clusters' });
-    zoneTick(fixture);
-    expect(labels(fixture)).toEqual(['Clusters', 'Hosts', 'host-01']);
-
-    host.items.length = 2;
-    zoneTick(fixture);
-    expect(labels(fixture)).toEqual(['Home', 'Clusters']);
-
+  it('renders items written to the component instance on the next tick', () => {
     const breadcrumbs: ClrBreadcrumbs = fixture.debugElement.query(By.directive(ClrBreadcrumbs)).componentInstance;
     breadcrumbs.items = [{ label: 'Only' }];
     zoneTick(fixture);

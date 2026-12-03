@@ -160,20 +160,37 @@ describe('ClrLabel (Eager host, Zone tick)', () => {
   });
 });
 
-describe('ClrLabel (programmatic writes)', () => {
-  it('renders values written to the component instance', async () => {
+describe('ClrLabel (writes from code)', () => {
+  it('renders text and badge text written to the component instance under an OnPush host', async () => {
     const fixture = TestBed.createComponent(OnPushHost);
     await fixture.whenStable();
     const label: ClrLabel = fixture.debugElement.query(By.directive(ClrLabel)).componentInstance;
 
     label.textContent = 'Written';
     label.badgeText = '7';
-    label.color = 'success';
     await fixture.whenStable();
 
     const element: HTMLElement = fixture.nativeElement.querySelector('clr-label');
     expect(element.querySelector('.text').textContent).toBe('Written');
     expect(element.querySelector('clr-badge').textContent).toBe('7');
+
+    label.textContent = '';
+    await fixture.whenStable();
+    expect(element.querySelector('.text')).toBeNull();
+  });
+
+  // Color, type, clickable and disabled are only read by host bindings, which the parent view refreshes.
+  it('renders host attributes written to the component instance on the next tick of an Eager host', () => {
+    const fixture = TestBed.createComponent(EagerHost);
+    zoneTick(fixture);
+    const label: ClrLabel = fixture.debugElement.query(By.directive(ClrLabel)).componentInstance;
+
+    label.color = 'success';
+    label.clickable = true;
+    zoneTick(fixture);
+
+    const element: HTMLElement = fixture.nativeElement.querySelector('clr-label');
     expect(element.classList).toContain('label-success');
+    expect(element.getAttribute('role')).toBe('button');
   });
 });

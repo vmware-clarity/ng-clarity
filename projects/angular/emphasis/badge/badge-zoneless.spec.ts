@@ -100,15 +100,16 @@ describe('ClrBadge (Eager host, Zone tick)', () => {
   });
 });
 
-describe('ClrBadge (programmatic writes)', () => {
-  it('renders values written to the component instance', async () => {
-    const fixture = TestBed.createComponent(OnPushHost);
-    await fixture.whenStable();
+describe('ClrBadge (writes from code)', () => {
+  // Color and type are only read by host bindings, which the parent view refreshes, as before OnPush.
+  it('renders host classes written to the component instance on the next tick of an Eager host', () => {
+    const fixture = TestBed.createComponent(EagerHost);
+    zoneTick(fixture);
     const badge: ClrBadge = fixture.debugElement.query(By.directive(ClrBadge)).componentInstance;
 
     badge.color = 'warning';
     badge.type = Type.Outlined;
-    await fixture.whenStable();
+    zoneTick(fixture);
 
     const element: HTMLElement = fixture.nativeElement.querySelector('clr-badge');
     expect(element.classList).toContain('badge-warning');

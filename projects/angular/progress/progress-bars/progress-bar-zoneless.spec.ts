@@ -169,21 +169,40 @@ describe('ClrProgressBar (Eager host, Zone tick)', () => {
   });
 });
 
-describe('ClrProgressBar (programmatic writes)', () => {
-  it('renders values written to the component instance', async () => {
+describe('ClrProgressBar (writes from code)', () => {
+  it('renders values written to the component instance under an OnPush host', async () => {
     const fixture = TestBed.createComponent(OnPushHost);
     await fixture.whenStable();
     const bar: ClrProgressBar = fixture.debugElement.query(By.directive(ClrProgressBar)).componentInstance;
 
     bar.value = 55;
     bar.max = 200;
-    bar.color = 'danger';
+    bar.id = 'written';
+    bar.clrLabeled = true;
     await fixture.whenStable();
 
     const element: HTMLElement = fixture.nativeElement.querySelector('clr-progress-bar');
     const progress = element.querySelector('progress');
     expect(progress.getAttribute('value')).toBe('55');
     expect(progress.getAttribute('max')).toBe('200');
-    expect(element.classList).toContain('danger');
+    expect(progress.id).toBe('written');
+    expect(element.classList).toContain('labeled');
+    expect(element.querySelector('span').textContent).toBe('55%');
+
+    bar.displayval = 'More than half';
+    await fixture.whenStable();
+    expect(element.querySelector('span').textContent).toBe('More than half');
+    expect(progress.getAttribute('data-displayval')).toBe('More than half');
+  });
+
+  // The color is only read by host bindings, which the parent view refreshes, as before OnPush.
+  it('renders a color written to the component instance on the next tick of an Eager host', () => {
+    const fixture = TestBed.createComponent(EagerHost);
+    zoneTick(fixture);
+    const bar: ClrProgressBar = fixture.debugElement.query(By.directive(ClrProgressBar)).componentInstance;
+
+    bar.color = 'danger';
+    zoneTick(fixture);
+    expect(fixture.nativeElement.querySelector('clr-progress-bar').classList).toContain('danger');
   });
 });

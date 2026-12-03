@@ -5,16 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import {
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  DoCheck,
-  EventEmitter,
-  inject,
-  Input,
-  Output,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, linkedSignal, Output, signal } from '@angular/core';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
 import { MAX_DISPLAY_ITEMS } from './breadcrumbs.constants';
@@ -32,43 +23,37 @@ import { BreadcrumbItem } from './model/breadcrumbs.model';
   standalone: false,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ClrBreadcrumbs implements DoCheck {
-  isExpanded = false;
+export class ClrBreadcrumbs {
   @Output() clrBreadcrumbItemClick: EventEmitter<BreadcrumbItem> = new EventEmitter<BreadcrumbItem>();
-  protected limit: number = MAX_DISPLAY_ITEMS;
   protected max: number = MAX_DISPLAY_ITEMS;
 
-  // Programmatic writes (e.g. through a ViewChild) must still render under OnPush.
-  private readonly changeDetectorRef = inject(ChangeDetectorRef);
-  private _items: BreadcrumbItem[] = [];
-  private itemsSnapshot: BreadcrumbItem[] = [];
+  // Signals, so that writes from code (e.g. through a ViewChild) also render under OnPush.
+  // A new `items` array collapses the trail again, so a longer trail after navigation shows the ellipsis.
+  private readonly _items = signal<BreadcrumbItem[]>([]);
+  private readonly expanded = linkedSignal({ source: this._items, computation: () => false });
 
   constructor(protected commonStrings: ClrCommonStringsService) {}
 
+  /**
+   * Assign a new array to update the trail. Changes made in place (`push`, `splice`) are not rendered.
+   */
   @Input()
   get items(): BreadcrumbItem[] {
-    return this._items;
+    return this._items();
   }
   set items(value: BreadcrumbItem[]) {
-    this._items = value;
-    this.changeDetectorRef.markForCheck();
+    this._items.set(value);
   }
 
-  ngDoCheck() {
-    // The template reads the array contents, so in-place mutations (push, splice, item replacement) are
-    // detected here with a shallow comparison against the last rendered contents.
-    const items = this._items;
-    const snapshot = this.itemsSnapshot;
-    if (items?.length !== snapshot.length || items?.some((item, index) => item !== snapshot[index])) {
-      this.itemsSnapshot = items ? [...items] : [];
-      this.changeDetectorRef.markForCheck();
-    }
+  get isExpanded(): boolean {
+    return this.expanded();
+  }
+  set isExpanded(value: boolean) {
+    this.expanded.set(value);
   }
 
   protected expand() {
     this.isExpanded = true;
-    this.limit = this.items?.length;
-    this.changeDetectorRef.markForCheck();
   }
 
   protected handleItemClick(breadcrumb: BreadcrumbItem) {

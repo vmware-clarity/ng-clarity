@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, HostBinding, inject, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostBinding, Input, signal } from '@angular/core';
 import { isBooleanAttributeSet } from '@clr/angular/utils';
 
 @Component({
@@ -20,45 +20,39 @@ import { isBooleanAttributeSet } from '@clr/angular/utils';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrProgressBar {
+  @Input('clrColor') color?: string;
+
   @HostBinding('attr.id') externalId: string | null = '';
-  // Programmatic writes (e.g. through a ViewChild) must still render under OnPush.
-  private readonly changeDetectorRef = inject(ChangeDetectorRef);
-  private _ID: string | undefined;
-  private _labeled = false;
+
+  // Signals for the inputs that the template reads, so that writes from code (e.g. through a ViewChild)
+  // also render under OnPush. The other inputs are only read by host bindings, which the parent view refreshes.
+  private readonly _max = signal<number | string>(100);
+  private readonly _displayval = signal<string | undefined>(undefined);
+  private readonly _value = signal<number | string>(0);
+  private readonly _ID = signal<string | undefined>(undefined);
+  private readonly _labeled = signal(false);
   private _fade = false;
   private _loop = false;
   private _flash = false;
   private _flashDanger = false;
   private _compact = false;
-  private _max: number | string = 100;
-  private _displayval: string | undefined = undefined;
-  private _color: string | undefined = undefined;
-  private _value: number | string = 0;
 
   @Input('clrMax')
   get max(): number | string {
-    return this._max;
+    return this._max();
   }
   set max(value: number | string) {
-    this._max = value;
-    this.changeDetectorRef.markForCheck();
+    this._max.set(value);
   }
+
   @Input('clrDisplayval')
   get displayval(): string | undefined {
-    return this._displayval;
+    return this._displayval();
   }
   set displayval(value: string | undefined) {
-    this._displayval = value;
-    this.changeDetectorRef.markForCheck();
+    this._displayval.set(value);
   }
-  @Input('clrColor')
-  get color(): string | undefined {
-    return this._color;
-  }
-  set color(value: string | undefined) {
-    this._color = value;
-    this.changeDetectorRef.markForCheck();
-  }
+
   /*
    * No need to convert to `number` cause we could have
    * floating point and parseInt will round the numbers
@@ -68,18 +62,18 @@ export class ClrProgressBar {
    */
   @Input('clrValue')
   get value(): number | string {
-    return this._value;
+    return this._value();
   }
   set value(value: number | string) {
-    this._value = value;
-    this.changeDetectorRef.markForCheck();
+    this._value.set(value);
   }
+
   @Input()
   get id(): string | undefined {
-    return this._ID;
+    return this._ID();
   }
   set id(value: string) {
-    this._ID = value;
+    this._ID.set(value);
     this.externalId = null;
   }
 
@@ -100,12 +94,12 @@ export class ClrProgressBar {
 
   @Input('clrLabeled')
   set clrLabeled(value: boolean | string) {
-    this._labeled = isBooleanAttributeSet(value);
+    this._labeled.set(isBooleanAttributeSet(value));
   }
 
   @HostBinding('class.labeled')
   get labeledClass() {
-    return this._labeled;
+    return this._labeled();
   }
 
   @Input('clrFade')
@@ -179,6 +173,6 @@ export class ClrProgressBar {
    * Display optional text only when labeled is eneabled
    */
   displayStringValue() {
-    return this._labeled;
+    return this._labeled();
   }
 }

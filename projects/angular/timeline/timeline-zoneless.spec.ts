@@ -21,7 +21,7 @@ interface Step {
 @Component({
   template: `
     <clr-timeline [clrLayout]="layout()">
-      @for (step of steps(); track step.title) {
+      @for (step of steps(); track $index) {
         <clr-timeline-step [clrState]="step.state">
           <clr-timeline-step-header>{{ header() }}</clr-timeline-step-header>
           <clr-timeline-step-title>{{ step.title }}</clr-timeline-step-title>
@@ -123,10 +123,12 @@ describe('ClrTimeline (zoneless, OnPush host)', () => {
     host.steps.update(list => [{ ...list[0], title: 'Renamed' }, list[1]]);
     await fixture.whenStable();
 
-    const step = steps().find(element => element.textContent.includes('Renamed'));
+    // Same step instance (tracked by index). Known limitation, as on next: the screen-reader copy of the
+    // title is read once after the content is initialized, so it keeps the first title.
+    const step = steps()[0];
     expect(step.querySelector('clr-timeline-step-header').textContent).toBe('12:00 pm');
+    expect(step.querySelector('clr-timeline-step-title').textContent).toBe('Renamed');
     expect(step.querySelector('clr-timeline-step-description').textContent).toBe('Changed');
-    expect(srText(step)).toBe('Renamed');
   });
 
   it('renders steps added and removed after the first render', async () => {

@@ -1320,8 +1320,7 @@ export class ClrAriaCurrentLink implements OnInit, OnDestroy {
 // @public (undocumented)
 export class ClrBadge {
     // (undocumented)
-    get color(): ClrBadgeColors | string;
-    set color(value: ClrBadgeColors | string);
+    color: ClrBadgeColors | string;
     // (undocumented)
     get colorClass(): string;
     // (undocumented)
@@ -1329,8 +1328,7 @@ export class ClrBadge {
     // Warning: (ae-forgotten-export) The symbol "Type_2" needs to be exported by the entry point clr-angular.d.ts
     //
     // (undocumented)
-    get type(): Type_2 | string;
-    set type(value: Type_2 | string);
+    type: Type_2 | string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrBadge, "clr-badge", never, {
         "color": {
@@ -1379,7 +1377,7 @@ export class ClrBreadcrumbItem {
 }
 
 // @public (undocumented)
-export class ClrBreadcrumbs implements DoCheck {
+export class ClrBreadcrumbs {
     constructor(commonStrings: ClrCommonStringsService);
     // (undocumented)
     clrBreadcrumbItemClick: EventEmitter<BreadcrumbItem>;
@@ -1390,16 +1388,12 @@ export class ClrBreadcrumbs implements DoCheck {
     // (undocumented)
     protected handleItemClick(breadcrumb: BreadcrumbItem): void;
     // (undocumented)
-    isExpanded: boolean;
-    // (undocumented)
+    get isExpanded(): boolean;
+    set isExpanded(value: boolean);
     get items(): BreadcrumbItem[];
     set items(value: BreadcrumbItem[]);
     // (undocumented)
-    protected limit: number;
-    // (undocumented)
     protected max: number;
-    // (undocumented)
-    ngDoCheck(): void;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrBreadcrumbs, "clr-breadcrumbs", never, {
         "items": {
@@ -5291,36 +5285,24 @@ export class ClrLabel {
     get badgeText(): string;
     set badgeText(value: string);
     // (undocumented)
-    get clickable(): boolean;
-    set clickable(value: boolean);
+    clickable: boolean;
     // (undocumented)
-    get color(): ClrLabelColors | string;
-    set color(value: ClrLabelColors | string);
+    color: ClrLabelColors | string;
     // (undocumented)
     get colorClass(): string;
     // (undocumented)
-    get disabled(): boolean;
-    set disabled(value: boolean);
+    disabled: boolean;
     // (undocumented)
     get isSolid(): boolean;
     // (undocumented)
     get textContent(): string;
     set textContent(value: string);
     // (undocumented)
-    get type(): Type_2 | string;
-    set type(value: Type_2 | string);
+    type: Type_2 | string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrLabel, "clr-label", never, {
         "color": {
             "alias": "clrColor";
-            "required": false;
-        };
-        "badgeText": {
-            "alias": "clrBadgeText";
-            "required": false;
-        };
-        "textContent": {
-            "alias": "clrText";
             "required": false;
         };
         "clickable": {
@@ -5333,6 +5315,14 @@ export class ClrLabel {
         };
         "type": {
             "alias": "clrType";
+            "required": false;
+        };
+        "badgeText": {
+            "alias": "clrBadgeText";
+            "required": false;
+        };
+        "textContent": {
+            "alias": "clrText";
             "required": false;
         };
     }, {}, never, ["*"], true, never>;
@@ -6378,8 +6368,7 @@ export class ClrProgressBar {
     // (undocumented)
     set clrLoop(value: boolean | string);
     // (undocumented)
-    get color(): string | undefined;
-    set color(value: string | undefined);
+    color?: string;
     // (undocumented)
     get compactClass(): boolean;
     // (undocumented)
@@ -6418,16 +6407,16 @@ export class ClrProgressBar {
     get warningClass(): boolean;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrProgressBar, "clr-progress-bar", never, {
+        "color": {
+            "alias": "clrColor";
+            "required": false;
+        };
         "max": {
             "alias": "clrMax";
             "required": false;
         };
         "displayval": {
             "alias": "clrDisplayval";
-            "required": false;
-        };
-        "color": {
-            "alias": "clrColor";
             "required": false;
         };
         "value": {

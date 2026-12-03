@@ -5,15 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import {
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  ElementRef,
-  HostListener,
-  inject,
-  Input,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, HostListener, Input, signal } from '@angular/core';
 import { ClrBadge } from '@clr/angular/emphasis/badge';
 import { Type } from '@clr/angular/emphasis/common';
 
@@ -55,14 +47,14 @@ export enum ClrLabelColors {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrLabel {
-  // Programmatic writes (e.g. through a ViewChild) must still render under OnPush.
-  private readonly changeDetectorRef = inject(ChangeDetectorRef);
-  private _color: ClrLabelColors | string = ClrLabelColors.None;
-  private _badgeText: string = '';
-  private _textContent: string = '';
-  private _clickable: boolean = false;
-  private _disabled: boolean = false;
-  private _type: Type | string = Type.Outlined;
+  @Input('clrColor') color: ClrLabelColors | string = ClrLabelColors.None;
+  @Input('clrClickable') clickable = false;
+  @Input('clrDisabled') disabled = false;
+  @Input('clrType') type: Type | string = Type.Outlined;
+
+  // Signals, so that writes from code (e.g. through a ViewChild) also render under OnPush.
+  private readonly _badgeText = signal('');
+  private readonly _textContent = signal('');
 
   constructor(private el: ElementRef<HTMLElement>) {
     // Capture phase, so it runs before the click handlers that the app binds on the same element.
@@ -71,54 +63,22 @@ export class ClrLabel {
     el.nativeElement.addEventListener('click', this.stopClickIfDisabled, true);
   }
 
-  @Input('clrColor')
-  get color(): ClrLabelColors | string {
-    return this._color;
-  }
-  set color(value: ClrLabelColors | string) {
-    this._color = value;
-    this.changeDetectorRef.markForCheck();
-  }
   @Input('clrBadgeText')
   get badgeText(): string {
-    return this._badgeText;
+    return this._badgeText();
   }
   set badgeText(value: string) {
-    this._badgeText = value;
-    this.changeDetectorRef.markForCheck();
+    this._badgeText.set(value);
   }
+
   @Input('clrText')
   get textContent(): string {
-    return this._textContent;
+    return this._textContent();
   }
   set textContent(value: string) {
-    this._textContent = value;
-    this.changeDetectorRef.markForCheck();
+    this._textContent.set(value);
   }
-  @Input('clrClickable')
-  get clickable(): boolean {
-    return this._clickable;
-  }
-  set clickable(value: boolean) {
-    this._clickable = value;
-    this.changeDetectorRef.markForCheck();
-  }
-  @Input('clrDisabled')
-  get disabled(): boolean {
-    return this._disabled;
-  }
-  set disabled(value: boolean) {
-    this._disabled = value;
-    this.changeDetectorRef.markForCheck();
-  }
-  @Input('clrType')
-  get type(): Type | string {
-    return this._type;
-  }
-  set type(value: Type | string) {
-    this._type = value;
-    this.changeDetectorRef.markForCheck();
-  }
+
   get isSolid() {
     return this.type === Type.Solid;
   }

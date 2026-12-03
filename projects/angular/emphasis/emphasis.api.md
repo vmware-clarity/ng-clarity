@@ -246,8 +246,7 @@ export class ClrAlertText {
 // @public (undocumented)
 export class ClrBadge {
     // (undocumented)
-    get color(): ClrBadgeColors | string;
-    set color(value: ClrBadgeColors | string);
+    color: ClrBadgeColors | string;
     // (undocumented)
     get colorClass(): string;
     // (undocumented)
@@ -255,8 +254,7 @@ export class ClrBadge {
     // Warning: (ae-forgotten-export) The symbol "Type" needs to be exported by the entry point clr-angular-emphasis.d.ts
     //
     // (undocumented)
-    get type(): Type | string;
-    set type(value: Type | string);
+    type: Type | string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrBadge, "clr-badge", never, {
         "color": {
@@ -317,36 +315,24 @@ export class ClrLabel {
     get badgeText(): string;
     set badgeText(value: string);
     // (undocumented)
-    get clickable(): boolean;
-    set clickable(value: boolean);
+    clickable: boolean;
     // (undocumented)
-    get color(): ClrLabelColors | string;
-    set color(value: ClrLabelColors | string);
+    color: ClrLabelColors | string;
     // (undocumented)
     get colorClass(): string;
     // (undocumented)
-    get disabled(): boolean;
-    set disabled(value: boolean);
+    disabled: boolean;
     // (undocumented)
     get isSolid(): boolean;
     // (undocumented)
     get textContent(): string;
     set textContent(value: string);
     // (undocumented)
-    get type(): Type | string;
-    set type(value: Type | string);
+    type: Type | string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrLabel, "clr-label", never, {
         "color": {
             "alias": "clrColor";
-            "required": false;
-        };
-        "badgeText": {
-            "alias": "clrBadgeText";
-            "required": false;
-        };
-        "textContent": {
-            "alias": "clrText";
             "required": false;
         };
         "clickable": {
@@ -359,6 +345,14 @@ export class ClrLabel {
         };
         "type": {
             "alias": "clrType";
+            "required": false;
+        };
+        "badgeText": {
+            "alias": "clrBadgeText";
+            "required": false;
+        };
+        "textContent": {
+            "alias": "clrText";
             "required": false;
         };
     }, {}, never, ["*"], true, never>;
