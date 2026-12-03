@@ -41,6 +41,7 @@ import {
 } from './shadow';
 import { summarizeRole } from './summarizers';
 import type { ResolvedSnapshotOptions } from '../snapshot-options';
+import { mapTree } from '../tree';
 import { WRITABLE_ROLES } from './tables/roles';
 import {
   CELL_SELECTOR,
@@ -1018,7 +1019,12 @@ function shouldSkipSubtree(element: Element, walk: Walk): boolean {
   return !isVisible(element);
 }
 
+/** Without empty fields; a foreign node's descendants too, since nothing pruned them as they were read. */
 function pruneEmpty(context: ClrComponentContext, { foreign = false } = {}): ClrComponentContext {
+  return foreign ? mapTree([context], prunedNode)[0] : prunedNode(context);
+}
+
+function prunedNode(context: ClrComponentContext): ClrComponentContext {
   const pruned: ClrComponentContext = { type: context.type };
   if (context.ref) {
     pruned.ref = context.ref;
@@ -1033,7 +1039,7 @@ function pruneEmpty(context: ClrComponentContext, { foreign = false } = {}): Clr
     pruned.state = context.state;
   }
   if (context.children?.length) {
-    pruned.children = foreign ? context.children.map(child => pruneEmpty(child, { foreign: true })) : context.children;
+    pruned.children = context.children;
   }
   return pruned;
 }

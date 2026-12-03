@@ -55,7 +55,7 @@ export function clrDiffContext(previous: ClrPageContext | null, current: ClrPage
     regionsChanged: !previous || serialize(previous.regions) !== serialize(current.regions),
     titleChanged: !previous || previous.title !== current.title,
   };
-  diffLevel(previous?.components ?? [], current.components, change);
+  diffTree(previous?.components ?? [], current.components, change);
   return change;
 }
 
@@ -72,11 +72,22 @@ export function clrIsEmptyContextChange(change: ClrContextChange): boolean {
   );
 }
 
-function diffLevel(before: ClrComponentContext[], after: ClrComponentContext[], change: ClrContextChange): void {
-  const previousByKey = keyed(before);
-  const currentByKey = keyed(after);
-
-  for (const [key, node] of currentByKey) {
+/** Compares level by level, depth first, on an explicit stack, so a tree of any depth fits. */
+function diffTree(before: ClrComponentContext[], after: ClrComponentContext[], change: ClrContextChange): void {
+  const levels = [level(before, after)];
+  while (levels.length) {
+    const { previousByKey, currentByKey, unvisited } = levels[levels.length - 1];
+    const next = unvisited.next();
+    if (next.done) {
+      levels.pop();
+      for (const [key, node] of previousByKey) {
+        if (!currentByKey.has(key)) {
+          change.removed.push(withoutChildren(node));
+        }
+      }
+      continue;
+    }
+    const [key, node] = next.value;
     const counterpart = previousByKey.get(key);
     if (!counterpart) {
       change.added.push(node);
@@ -85,13 +96,13 @@ function diffLevel(before: ClrComponentContext[], after: ClrComponentContext[], 
     if (serialize(counterpart.state) !== serialize(node.state)) {
       change.changed.push({ before: withoutChildren(counterpart), after: withoutChildren(node) });
     }
-    diffLevel(counterpart.children ?? [], node.children ?? [], change);
+    levels.push(level(counterpart.children ?? [], node.children ?? []));
   }
-  for (const [key, node] of previousByKey) {
-    if (!currentByKey.has(key)) {
-      change.removed.push(withoutChildren(node));
-    }
-  }
+}
+
+function level(before: ClrComponentContext[], after: ClrComponentContext[]) {
+  const currentByKey = keyed(after);
+  return { previousByKey: keyed(before), currentByKey, unvisited: currentByKey.entries() };
 }
 
 function keyed(nodes: ClrComponentContext[]): Map<string, ClrComponentContext> {
