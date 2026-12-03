@@ -60,7 +60,7 @@ export class ClrDatalistContainer extends ClrAbstractContainer {
     controlClassService: ControlClassService,
     @Optional() layoutService: LayoutService,
     ngControlService: NgControlService,
-    private focusService: FormsFocusService
+    focusService: FormsFocusService
   ) {
     super(layoutService, controlClassService, ngControlService);
 
