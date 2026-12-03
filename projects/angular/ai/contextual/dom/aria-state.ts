@@ -6,7 +6,7 @@
  */
 
 import { getAriaReferenceIds } from '@angular/cdk/a11y';
-import { closestContextMark, ClrComponentContext } from '@clr/angular/utils';
+import { CLR_CONTEXT_REDACT_ATTRIBUTE, ClrComponentContext } from '@clr/angular/utils';
 
 import {
   CONTENT_STATE_KEYS,
@@ -211,7 +211,7 @@ function assignValueState(
 
 /** Whether this control's value must be withheld, whatever the caller asked for. */
 export function isRedacted(element: Element, insideRedactedRegion?: boolean): boolean {
-  if (insideRedactedRegion ?? !!closestContextMark(element, 'redact')) {
+  if (insideRedactedRegion ?? !!element.closest(`[${CLR_CONTEXT_REDACT_ATTRIBUTE}]`)) {
     return true;
   }
   const type = element.getAttribute('type')?.toLowerCase();

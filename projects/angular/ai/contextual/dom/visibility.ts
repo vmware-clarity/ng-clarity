@@ -6,9 +6,9 @@
  */
 
 import {
-  closestContextMark,
   CLR_CONTEXT_EDITING_HOST_SELECTOR,
-  hasContextMark,
+  CLR_CONTEXT_IGNORE_ATTRIBUTE,
+  CLR_CONTEXT_REDACT_ATTRIBUTE,
   isContextHidden,
   isWithinContextHidden,
 } from '@clr/angular/utils';
@@ -28,8 +28,8 @@ export function hidesFromContext(element: Element, withheld = ''): boolean {
 /** Never read into names: ignored or redacted regions, and editing hosts, whose text is a value. */
 export function isUnreadable(element: Element): boolean {
   return (
-    hasContextMark(element, 'ignore') ||
-    hasContextMark(element, 'redact') ||
+    element.hasAttribute(CLR_CONTEXT_IGNORE_ATTRIBUTE) ||
+    element.hasAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE) ||
     element.matches(CLR_CONTEXT_EDITING_HOST_SELECTOR)
   );
 }
@@ -37,15 +37,15 @@ export function isUnreadable(element: Element): boolean {
 /** Whether the element is in a region {@link isUnreadable} keeps out of names. */
 export function isWithinUnreadable(element: Element): boolean {
   return (
-    !!closestContextMark(element, 'ignore') ||
-    !!closestContextMark(element, 'redact') ||
+    !!element.closest(`[${CLR_CONTEXT_IGNORE_ATTRIBUTE}]`) ||
+    !!element.closest(`[${CLR_CONTEXT_REDACT_ATTRIBUTE}]`) ||
     !!element.closest(CLR_CONTEXT_EDITING_HOST_SELECTOR)
   );
 }
 
 /** Whether a redacted region holds `item` but not `container`, so the item's text is withheld from it. */
 export function isRedactedWithin(item: Element, container: Element): boolean {
-  const redacting = closestContextMark(item, 'redact');
+  const redacting = item.closest(`[${CLR_CONTEXT_REDACT_ATTRIBUTE}]`);
   return !!redacting && !redacting.contains(container);
 }
 
