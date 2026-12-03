@@ -16,6 +16,7 @@ import {
   Input,
   OnInit,
   Output,
+  signal,
   ViewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -53,15 +54,23 @@ export class DatagridFilterComponent implements ClrDatagridFilterInterface<any>,
   @Output() filterValueChange: EventEmitter<any> = new EventEmitter<any>();
   @ViewChild('input') input!: ElementRef;
 
-  value!: string;
   changes = new Subject<any>();
 
   readonly #destroyRef = inject(DestroyRef);
+  // A signal, so that a value set from code (for example a reset through `@ViewChild`) shows in the OnPush input.
+  readonly #value = signal('');
 
   constructor(
     public dgStrings: DatagridStrings,
     private popoverService: ClrPopoverService
   ) {}
+
+  get value(): string {
+    return this.#value();
+  }
+  set value(value: string) {
+    this.#value.set(value);
+  }
 
   ngOnInit() {
     this.value = this.filterValue || '';

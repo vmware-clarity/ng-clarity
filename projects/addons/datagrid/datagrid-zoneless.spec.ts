@@ -8,6 +8,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
+import { ClrDatagridFilter } from '@clr/angular/data/datagrid';
 import { ClrPopoverService } from '@clr/angular/popover/common';
 import { ClrLoading, ClrLoadingState } from '@clr/angular/utils';
 
@@ -15,12 +16,14 @@ import { ExportType } from './addons/export/export-type';
 import { ExportStatus } from './addons/export/export.interface';
 import { GridFooterModel } from './datagrid.component';
 import { AppfxDatagridModule } from './datagrid.module';
+import { DatagridFilterComponent } from './filters/datagrid-filter.component';
 import { ActionDefinition } from './shared/action/action-definition';
 import { ColumnDefinition, ColumnRenderer } from './shared/column/column-definitions';
 
 interface Vm {
   id: number;
   name: string;
+  rowDetailRenderer?: unknown;
 }
 
 /** OnPush, like the documented renderer example, which leaves the strategy to the Angular default. */
@@ -43,6 +46,18 @@ class NameRenderer implements ColumnRenderer<Vm>, OnInit {
     this.item = item;
     this.text = item.name;
   }
+}
+
+/** OnPush renderer without `onChange`: it binds the item in its template, as `ColumnRenderer` documents. */
+@Component({
+  selector: 'item-renderer',
+  template: `<span class="rendered">{{ item.name }}</span>`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
+})
+class ItemRenderer implements ColumnRenderer<Vm> {
+  item: Vm;
+  column: ColumnDefinition<Vm>;
 }
 
 /**
@@ -75,6 +90,7 @@ class OnPushGridHost {
     { displayName: 'Name', field: 'name', uid: 'name' },
     { displayName: 'Renderer', field: 'name', uid: 'renderer', columnRenderer: NameRenderer },
     { displayName: 'Id', field: 'id', uid: 'id' },
+    { displayName: 'Bound', field: 'name', uid: 'bound', columnRenderer: ItemRenderer },
   ]);
   readonly actions: ActionDefinition[] = [{ id: 'power-on', label: 'Power on', enabled: false }];
   readonly footerModel: GridFooterModel = { showFooter: true, enableCustomExport: true };
@@ -122,7 +138,7 @@ describe('appfx-datagrid in an OnPush host (zoneless)', () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
       imports: [AppfxDatagridModule],
-      declarations: [OnPushGridHost, NameRenderer],
+      declarations: [OnPushGridHost, NameRenderer, ItemRenderer],
     });
     fixture = TestBed.createComponent(OnPushGridHost);
     host = fixture.componentInstance;
@@ -132,6 +148,7 @@ describe('appfx-datagrid in an OnPush host (zoneless)', () => {
   it('renders item fields and renderers', () => {
     expect(cellTexts(0)).toEqual(['vm-1', 'vm-2']);
     expect(cellTexts(1)).toEqual(['vm-1', 'vm-2']);
+    expect(cellTexts(3)).toEqual(['vm-1', 'vm-2']);
   });
 
   it('refreshes cells when the app changes items in place and hands over a new array', async () => {
@@ -141,6 +158,33 @@ describe('appfx-datagrid in an OnPush host (zoneless)', () => {
     await fixture.whenStable();
 
     expect(cellTexts(0)).toEqual(['vm-1 renamed', 'vm-2']);
+    // The renderer that binds the item in its template refreshes with the row.
+    expect(cellTexts(3)).toEqual(['vm-1 renamed', 'vm-2']);
+  });
+
+  it('hands a new item object to an OnPush renderer without onChange', async () => {
+    // Same row (tracked by id), new item object: the renderer has no onChange, so the grid sets its item.
+    host.items.set([{ id: 1, name: 'vm-1 updated' }, host.items()[1]]);
+    await fixture.whenStable();
+
+    expect(cellTexts(3)).toEqual(['vm-1 updated', 'vm-2']);
+  });
+
+  it('refreshes an OnPush row detail renderer when the app changes the item in place', async () => {
+    host.items.set([{ id: 1, name: 'vm-1', rowDetailRenderer: ItemRenderer }, host.items()[1]]);
+    await fixture.whenStable();
+    (fixture.nativeElement.querySelector('clr-dg-row .datagrid-expandable-caret-button') as HTMLButtonElement).click();
+    await fixture.whenStable();
+
+    const detail = () =>
+      fixture.nativeElement.querySelector('clr-dg-row-detail appfx-dg-cell-container').textContent.trim();
+    expect(detail()).toBe('vm-1');
+
+    host.items()[0].name = 'vm-1 renamed';
+    host.items.set([...host.items()]);
+    await fixture.whenStable();
+
+    expect(detail()).toBe('vm-1 renamed');
   });
 
   it('refreshes an OnPush renderer with the values it gets from onChange', async () => {
@@ -184,15 +228,17 @@ describe('appfx-datagrid in an OnPush host (zoneless)', () => {
     await fixture.whenStable();
 
     const checkboxes = Array.from<HTMLInputElement>(document.querySelectorAll('.column-switch input[type=checkbox]'));
-    expect(checkboxes.map(checkbox => checkbox.checked)).toEqual([true, true, true]);
+    expect(checkboxes.map(checkbox => checkbox.checked)).toEqual([true, true, true, true]);
 
     checkboxes[2].click();
     await fixture.whenStable();
 
-    expect(headerTexts()).toEqual(['Name', 'Renderer']);
-    expect(checkboxes.map(checkbox => checkbox.checked)).toEqual([true, true, false]);
+    expect(headerTexts()).toEqual(['Name', 'Renderer', 'Bound']);
+    expect(checkboxes.map(checkbox => checkbox.checked)).toEqual([true, true, false, true]);
 
-    // Two columns are left, so the toggle keeps the last one from being hidden as well.
+    // Hide two more, so only one column is left: the toggle keeps it from being hidden as well.
+    checkboxes[3].click();
+    await fixture.whenStable();
     checkboxes[1].click();
     await fixture.whenStable();
 
@@ -210,14 +256,14 @@ describe('appfx-datagrid in an OnPush host (zoneless)', () => {
     await fixture.whenStable();
 
     const checkboxes = Array.from<HTMLInputElement>(document.querySelectorAll('.column-switch input[type=checkbox]'));
-    expect(checkboxes.map(checkbox => checkbox.checked)).toEqual([true, true, true]);
+    expect(checkboxes.map(checkbox => checkbox.checked)).toEqual([true, true, true, true]);
 
     // Apps change the column definition in place, then let the grid check (here through a new items array).
     host.columns()[2].hidden = true;
     host.items.set([...host.items()]);
     await fixture.whenStable();
 
-    expect(checkboxes.map(checkbox => checkbox.checked)).toEqual([true, true, false]);
+    expect(checkboxes.map(checkbox => checkbox.checked)).toEqual([true, true, false, true]);
   });
 
   it('shows the export dropdown with counts and reports the chosen export type', async () => {
@@ -244,12 +290,12 @@ describe('appfx-datagrid in an OnPush host (zoneless)', () => {
     fixture.nativeElement.querySelector('.column-toggle-action').click();
     await fixture.whenStable();
 
-    host.columns.set([...host.columns().slice(0, 2), { ...host.columns()[2], hidden: true }]);
+    host.columns.set([...host.columns().slice(0, 2), { ...host.columns()[2], hidden: true }, host.columns()[3]]);
     await fixture.whenStable();
 
     const checkboxes = Array.from<HTMLInputElement>(document.querySelectorAll('.column-switch input[type=checkbox]'));
-    expect(checkboxes.map(checkbox => checkbox.checked)).toEqual([true, true, false]);
-    expect(headerTexts()).toEqual(['Name', 'Renderer']);
+    expect(checkboxes.map(checkbox => checkbox.checked)).toEqual([true, true, false, true]);
+    expect(headerTexts()).toEqual(['Name', 'Renderer', 'Bound']);
   });
 });
 
@@ -305,6 +351,25 @@ describe('appfx-datagrid string filter in an OnPush host (zoneless)', () => {
 
     expect(rowTexts()).toEqual(['beta']);
     expect(input.value).toBe('bet');
+  });
+
+  it('shows a value the app sets from code, for example to reset the filter', async () => {
+    const input = await openFilter();
+    input.value = 'bet';
+    input.dispatchEvent(new KeyboardEvent('keyup'));
+    await fixture.whenStable();
+    expect(rowTexts()).toEqual(['beta']);
+
+    // The string filter the grid registered on its column filter (it renders in a popover outside the fixture).
+    const filter = fixture.debugElement.query(By.css('clr-dg-filter')).injector.get(ClrDatagridFilter)
+      .filter as DatagridFilterComponent;
+    expect(filter).toBeInstanceOf(DatagridFilterComponent);
+    filter.value = '';
+    filter.changes.next(true);
+    await fixture.whenStable();
+
+    expect(rowTexts()).toEqual(['alpha', 'beta']);
+    expect(input.value).toBe('');
   });
 
   it('stops focusing the input once the grid is destroyed', async () => {
