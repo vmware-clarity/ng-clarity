@@ -117,4 +117,19 @@ describe('clrDiffContext', () => {
     expect(change.titleChanged).toBe(true);
     expect(change.regionsChanged).toBe(true);
   });
+
+  it('compares trees nested deeper than the stack holds', () => {
+    const nested = (label: string) => {
+      let node: ClrComponentContext = { type: 'button', label };
+      for (let level = 0; level < 100000; level++) {
+        node = { type: 'group', children: [node] };
+      }
+      return node;
+    };
+
+    const change = clrDiffContext(page([nested('Old')]), page([nested('New')]));
+
+    expect(change.added).toEqual([{ type: 'button', label: 'New' }]);
+    expect(change.removed).toEqual([{ type: 'button', label: 'Old' }]);
+  });
 });
