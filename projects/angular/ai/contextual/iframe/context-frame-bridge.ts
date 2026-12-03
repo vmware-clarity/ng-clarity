@@ -50,8 +50,11 @@ export interface ClrContextFrameResponse {
   kind: 'context-response';
   /** The `requestId` of the request this answers. */
   requestId: string;
-  /** The host page's context, as the frame is allowed to see it. */
-  context: ClrPageContext;
+  /**
+   * The host page's context, as the frame is allowed to see it. A context nested too deeply for the browser
+   * to clone arrives as its JSON text instead.
+   */
+  context: ClrPageContext | string;
 }
 
 /** How a host page serves context to the frames it embeds; see `enableFrameBridge`. */
@@ -159,7 +162,17 @@ export class ClrContextFrameHost {
         context: this.contextForFrame(snapshot),
       };
       // Never '*': the frame can navigate between request and answer.
-      source.postMessage(response, { targetOrigin: event.origin });
+      const target = { targetOrigin: event.origin };
+      try {
+        source.postMessage(response, target);
+      } catch (error) {
+        // Cloning runs out of stack on a tree some 2,000 levels deep; JSON text does not.
+        // Matched by name: the error comes from the frame's realm.
+        if ((error as Error | null)?.name !== 'RangeError') {
+          throw error;
+        }
+        source.postMessage({ ...response, context: JSON.stringify(response.context) }, target);
+      }
     };
     try {
       const requested = capSnapshotOptions(sanitizeUntrustedSnapshotOptions(event.data.options), this.snapshotCeiling);
@@ -268,7 +281,7 @@ export async function clrRequestHostContext(
         return;
       }
       cleanup();
-      resolve(conformingAnswer(event.data.context));
+      resolve(conformingAnswer(parsedContext(event.data.context)));
     };
     const timeout = setTimeout(() => {
       cleanup();
@@ -343,6 +356,11 @@ function isContextResponse(value: unknown, requestId: string): value is ClrConte
 }
 
 const validatePage = validate as SchemaValidator;
+
+/** A context too deep to clone is sent as JSON text; text that is not JSON fails the schema like any other answer. */
+function parsedContext(context: unknown): unknown {
+  return typeof context === 'string' ? attempt(() => JSON.parse(context), undefined) : context;
+}
 
 /** The host may run another Clarity version, or be hostile: only a context that matches the schema is passed on. */
 function conformingAnswer(context: unknown): ClrPageContext | null {
