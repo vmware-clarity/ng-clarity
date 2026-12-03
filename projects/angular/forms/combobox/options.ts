@@ -85,8 +85,6 @@ export const SELECT_ALL_ID = 'select-all-id';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrOptions<T> implements AfterViewInit, LoadingListener, OnDestroy {
-  @Input('id') optionsId = 'clr-options-' + nbOptionsComponents++;
-
   loading = false;
   _items!: QueryList<ClrOption<T>>;
 
@@ -94,6 +92,7 @@ export class ClrOptions<T> implements AfterViewInit, LoadingListener, OnDestroy 
   private _selectAllOption: OptionData<T> | null = null;
   // The projected options, kept as a signal so this view re-renders when they change.
   private readonly options = signal<readonly ClrOption<T>[]>([]);
+  private readonly _optionsId = signal('clr-options-' + nbOptionsComponents++);
 
   constructor(
     public optionSelectionService: OptionSelectionService<T>,
@@ -110,6 +109,14 @@ export class ClrOptions<T> implements AfterViewInit, LoadingListener, OnDestroy 
     if (!parentHost) {
       throw new Error('clr-options should only be used inside of a clr-combobox');
     }
+  }
+
+  @Input('id')
+  get optionsId(): string {
+    return this._optionsId();
+  }
+  set optionsId(id: string) {
+    this._optionsId.set(id);
   }
 
   @ViewChild('selectAllBtn')

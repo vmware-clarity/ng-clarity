@@ -154,7 +154,7 @@ describe('Combobox component', () => {
         expect(multiModel.toString('fish', 1)).toEqual('frog');
       });
 
-      it('notifies signal readers on every change, including in-place multi-select changes', () => {
+      it('notifies signal readers on every change', () => {
         const singleText = computed(() => singleModel.toString());
         const focusText = computed(() => pseudoFocusModel.toString());
         const multiText = computed(() => multiModel.toString());
@@ -164,13 +164,22 @@ describe('Combobox component', () => {
         multiModel.select('giant squid');
         expect([singleText(), focusText(), multiText()]).toEqual(['giant squid', 'giant squid', 'giant squid']);
 
+        const before = multiModel.model;
         multiModel.select('octopus');
         expect(multiText()).toBe('giant squid octopus');
+        expect(multiModel.model).not.toBe(before);
+        expect(before).toEqual(['giant squid']);
         multiModel.unselect('giant squid');
         expect(multiText()).toBe('octopus');
         multiModel.pop();
         expect(multiText()).toBe('');
         expect(multiModel.model).toBeNull();
+
+        const byLength = computed(() => multiModel.containsItem('xy'));
+        multiModel.model = ['ab'];
+        expect(byLength()).toBe(false);
+        multiModel.identityFn = (item: string) => item.length;
+        expect(byLength()).toBe(true);
 
         singleModel.unselect('giant squid');
         pseudoFocusModel.model = null;

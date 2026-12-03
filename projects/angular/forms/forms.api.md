@@ -317,11 +317,7 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     protected containerWidth: number | null;
     // (undocumented)
     control: NgControl;
-    protected get controlState(): Signal<{
-        readonly disabled: boolean;
-        readonly invalid: boolean;
-        readonly touched: boolean;
-    }>;
+    protected get controlState(): Signal<Pick<ControlState, 'disabled' | 'invalid' | 'touched'>>;
     // (undocumented)
     get displayField(): string | undefined;
     // (undocumented)
@@ -383,13 +379,15 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     // (undocumented)
     get openState(): boolean;
     // (undocumented)
-    optionSelected: ClrOptionSelected<T>;
+    get optionSelected(): ClrOptionSelected<T> | undefined;
+    set optionSelected(optionSelected: ClrOptionSelected<T> | undefined);
     // Warning: (ae-forgotten-export) The symbol "OptionSelectionService" needs to be exported by the entry point clr-angular-forms.d.ts
     //
     // (undocumented)
     optionSelectionService: OptionSelectionService<T>;
     // (undocumented)
-    placeholder: string;
+    get placeholder(): string;
+    set placeholder(placeholder: string);
     // Warning: (ae-forgotten-export) The symbol "ClrPopoverPosition" needs to be exported by the entry point clr-angular-forms.d.ts
     //
     // (undocumented)
@@ -468,7 +466,7 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
         "clrInputChange": "clrInputChange";
         "clrOpenChange": "clrOpenChange";
         "clrSelectionChange": "clrSelectionChange";
-    }, ["optionSelected", "options"], ["*"], false, [{
+    }, ["options", "optionSelected"], ["*"], false, [{
         directive: typeof i1_2.ClrPopoverHostDirective;
         inputs: {};
         outputs: {};
@@ -1611,7 +1609,8 @@ export class ClrOptionGroup<T> {
     // (undocumented)
     protected clrOptionItems: ClrOptionItems<T>;
     // (undocumented)
-    label: string;
+    get label(): string;
+    set label(label: string);
     // (undocumented)
     protected labelId: string;
     // (undocumented)
@@ -1695,7 +1694,8 @@ export class ClrOptions<T> implements AfterViewInit, LoadingListener, OnDestroy 
     // (undocumented)
     optionSelectionService: OptionSelectionService<T>;
     // (undocumented)
-    optionsId: string;
+    get optionsId(): string;
+    set optionsId(id: string);
     // (undocumented)
     searchText(input: string): string;
     // (undocumented)
@@ -2349,7 +2349,7 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, OnDestroy {
 
 // Warnings were encountered during analysis:
 //
-// dist/clr-angular/types/clr-angular-forms-combobox.d.ts:322:5 - (ae-forgotten-export) The symbol "i1_2" needs to be exported by the entry point clr-angular-forms.d.ts
+// dist/clr-angular/types/clr-angular-forms-combobox.d.ts:324:5 - (ae-forgotten-export) The symbol "i1_2" needs to be exported by the entry point clr-angular-forms.d.ts
 
 // (No @packageDocumentation comment for this package)
 
