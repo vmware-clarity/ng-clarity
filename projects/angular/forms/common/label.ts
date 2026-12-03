@@ -16,6 +16,7 @@ import {
   OnInit,
   Optional,
   Renderer2,
+  signal,
 } from '@angular/core';
 import { ClrSignpost } from '@clr/angular/popover/signpost';
 import { Subscription } from 'rxjs';
@@ -30,13 +31,16 @@ import { NgControlService } from './providers/ng-control.service';
 })
 export class ClrControlLabel implements OnInit, OnDestroy {
   @Input('id') idInput?: string;
-  @HostBinding('attr.id') idAttr?: string;
-
-  @Input('for') @HostBinding('attr.for') forAttr?: string;
 
   @ContentChild(ClrSignpost, { read: ElementRef }) private signpost?: ElementRef;
   private enableGrid = true;
+  // False when the consumer set its own `clr-col` classes.
+  private useGridClasses = false;
   private subscriptions: Subscription[] = [];
+
+  // Containers and the id service write these after the label's view was checked.
+  private readonly _idAttr = signal<string | undefined>(undefined);
+  private readonly _forAttr = signal<string | undefined>(undefined);
 
   constructor(
     @Optional() private controlIdService: ControlIdService,
@@ -46,8 +50,35 @@ export class ClrControlLabel implements OnInit, OnDestroy {
     private el: ElementRef<HTMLLabelElement>
   ) {}
 
+  @HostBinding('attr.id')
+  get idAttr(): string | undefined {
+    return this._idAttr();
+  }
+  set idAttr(id: string | undefined) {
+    this._idAttr.set(id);
+  }
+
+  @Input('for')
+  @HostBinding('attr.for')
+  get forAttr(): string | undefined {
+    return this._forAttr();
+  }
+  set forAttr(id: string | undefined) {
+    this._forAttr.set(id);
+  }
+
   get labelText(): string {
     return this.el.nativeElement && this.el.nativeElement.textContent;
+  }
+
+  // Follows the layout and the label size set after the first render.
+  @HostBinding('class')
+  private get gridClasses(): string {
+    if (!this.useGridClasses || this.layoutService.isVertical()) {
+      return '';
+    }
+
+    return `clr-col-12 clr-col-md-${this.layoutService.labelSize}`;
   }
 
   ngOnInit() {
@@ -60,16 +91,8 @@ export class ClrControlLabel implements OnInit, OnDestroy {
       this.renderer.addClass(this.el.nativeElement, 'clr-control-label');
     }
     // Only set the grid column classes if we are in the right context and if they aren't already set
-    if (
-      this.enableGrid &&
-      this.layoutService &&
-      !this.layoutService.isVertical() &&
-      this.el.nativeElement &&
-      this.el.nativeElement.className.indexOf('clr-col') < 0
-    ) {
-      this.renderer.addClass(this.el.nativeElement, 'clr-col-12');
-      this.renderer.addClass(this.el.nativeElement, `clr-col-md-${this.layoutService.labelSize}`);
-    }
+    this.useGridClasses =
+      this.enableGrid && !!this.layoutService && this.el.nativeElement.className.indexOf('clr-col') < 0;
     if (this.controlIdService && !this.forAttr) {
       this.subscriptions.push(
         this.controlIdService.idChange.subscribe(id => {

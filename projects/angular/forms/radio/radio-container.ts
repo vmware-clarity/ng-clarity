@@ -13,6 +13,7 @@ import {
   Input,
   Optional,
   QueryList,
+  signal,
 } from '@angular/core';
 import {
   ClrAbstractContainer,
@@ -49,14 +50,14 @@ import { ClrRadio } from './radio';
   `,
   host: {
     '[class.clr-form-control]': 'true',
-    '[class.clr-form-control-disabled]': 'control?.disabled',
+    '[class.clr-form-control-disabled]': 'controlState().disabled',
     '[class.clr-row]': 'addGrid()',
     '[attr.role]': 'role',
     '[attr.aria-labelledby]': 'ariaLabelledBy',
   },
   providers: [NgControlService, ControlClassService, ContainerIdService],
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrRadioContainer extends ClrAbstractContainer implements AfterContentInit {
   role: string | null = null;
@@ -64,7 +65,7 @@ export class ClrRadioContainer extends ClrAbstractContainer implements AfterCont
 
   @ContentChildren(ClrRadio, { descendants: true }) radios!: QueryList<ClrRadio>;
 
-  private inline = false;
+  private readonly inline = signal(false);
   private _generatedId = uniqueIdFactory();
 
   constructor(
@@ -83,14 +84,10 @@ export class ClrRadioContainer extends ClrAbstractContainer implements AfterCont
    */
   @Input()
   get clrInline() {
-    return this.inline;
+    return this.inline();
   }
   set clrInline(value: boolean | string) {
-    if (typeof value === 'string') {
-      this.inline = value === 'false' ? false : true;
-    } else {
-      this.inline = !!value;
-    }
+    this.inline.set(typeof value === 'string' ? value !== 'false' : !!value);
   }
 
   ngAfterContentInit() {

@@ -13,6 +13,7 @@ import {
   Input,
   Optional,
   QueryList,
+  signal,
 } from '@angular/core';
 import {
   ClrAbstractContainer,
@@ -56,7 +57,7 @@ import { ClrCheckbox } from './checkbox';
   },
   providers: [NgControlService, ControlClassService, ContainerIdService],
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrCheckboxContainer extends ClrAbstractContainer implements AfterContentInit {
   role: string | null = null;
@@ -64,7 +65,7 @@ export class ClrCheckboxContainer extends ClrAbstractContainer implements AfterC
 
   @ContentChildren(ClrCheckbox, { descendants: true }) checkboxes!: QueryList<ClrCheckbox>;
 
-  private inline = false;
+  private readonly inline = signal(false);
   private _generatedId = uniqueIdFactory();
 
   constructor(
@@ -83,22 +84,15 @@ export class ClrCheckboxContainer extends ClrAbstractContainer implements AfterC
    */
   @Input()
   get clrInline() {
-    return this.inline;
+    return this.inline();
   }
   set clrInline(value: boolean | string) {
-    if (typeof value === 'string') {
-      this.inline = value === 'false' ? false : true;
-    } else {
-      this.inline = !!value;
-    }
+    this.inline.set(typeof value === 'string' ? value !== 'false' : !!value);
   }
 
   protected get allCheckboxesDisabled() {
-    if (!this.controls?.length) {
-      return false;
-    }
-
-    return this.controls.every(control => control.disabled);
+    const states = this.ngControlService.states();
+    return states.length > 0 && states.every(state => state.disabled);
   }
 
   ngAfterContentInit() {
