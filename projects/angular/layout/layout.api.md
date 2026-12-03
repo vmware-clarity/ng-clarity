@@ -38,13 +38,13 @@ import { QueryList } from '@angular/core';
 import { Renderer2 } from '@angular/core';
 import { RouterLinkActive } from '@angular/router';
 import { SafeHtml } from '@angular/platform-browser';
+import { Signal } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
 import { Subscription } from 'rxjs';
 import { TemplateRef } from '@angular/core';
 import { Type } from '@angular/core';
 import { ViewContainerRef } from '@angular/core';
-import { WritableSignal } from '@angular/core';
 
 // @public (undocumented)
 export interface BreadcrumbItem {
@@ -253,7 +253,8 @@ export class ClrNavLevel implements OnInit {
     // (undocumented)
     close(): void;
     // (undocumented)
-    closeButtonAriaLabel: string;
+    get closeButtonAriaLabel(): string;
+    set closeButtonAriaLabel(value: string);
     // (undocumented)
     protected hideCloseButton(): void;
     // (undocumented)
@@ -715,7 +716,7 @@ export class ResponsiveNavigationService {
     isNavRegistered(navLevel: number): boolean;
     // (undocumented)
     get navControl(): Observable<ResponsiveNavControlMessage>;
-    readonly openNavLevel: WritableSignal<number>;
+    get openNavLevel(): Signal<number | null>;
     // (undocumented)
     get registeredNavs(): Observable<number[]>;
     // (undocumented)
