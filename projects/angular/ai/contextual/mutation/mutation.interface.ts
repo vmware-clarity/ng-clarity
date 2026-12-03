@@ -1,0 +1,93 @@
+/*
+ * Copyright (c) 2016-2026 Broadcom. All Rights Reserved.
+ * The term "Broadcom" refers to Broadcom Inc. and/or its subsidiaries.
+ * This software is released under MIT license.
+ * The full license information can be found in LICENSE in the root directory of this project.
+ */
+
+/** Gives a control a value, named by its snapshot `ref` (never a selector), in the agent's terms. */
+export interface ClrSetValueOperation {
+  /** Gives a control a value. */
+  operation: 'setValue';
+  /** The `ref` of the node to write to, from the latest snapshot. */
+  ref: string;
+  /** The value, in the agent's terms: text, a number, `true`, an option's label, a date. */
+  value: unknown;
+}
+
+/** Empties a control, so an agent can say "no value" deliberately. */
+export interface ClrClearOperation {
+  /** Empties a control. */
+  operation: 'clear';
+  /** The `ref` of the node to clear, from the latest snapshot. */
+  ref: string;
+}
+
+/** Navigates through the router, so guards run, to a pattern `availableRoutes` would list. */
+export interface ClrNavigateOperation {
+  /** Goes to a route. */
+  operation: 'navigate';
+  /** The route's path pattern exactly as `availableRoutes` listed it, e.g. `clusters/:id`. */
+  path: string;
+  /** Values for the pattern's parameters, e.g. `{ id: '42' }`; each fills one segment, and `.`/`..` are refused. */
+  params?: Record<string, string>;
+  /** Query parameters to add, unconstrained by the route. */
+  queryParams?: Record<string, string>;
+}
+
+/** One operation the mutation engine can apply. It never submits, clicks or invokes anything. */
+export type ClrMutationOperation = ClrSetValueOperation | ClrClearOperation | ClrNavigateOperation;
+
+/**
+ * Why an operation was not applied; `detail` says more. `stale`: the ref names nothing now. `unavailable`: the
+ * control is hidden, disabled, read-only, redacted, behind an open modal or outside the snapshot's scope.
+ * `unsupported`: the operation or the control is not one the engine handles. `invalid`: the value or the route is wrong.
+ */
+export type ClrMutationRefusal = 'stale' | 'unavailable' | 'unsupported' | 'invalid';
+
+/** What is true after an element operation: the value the control holds and its validity. */
+export interface ClrElementMutationResult {
+  /** The operation this result is for. */
+  operation: 'setValue' | 'clear';
+  /** The ref the operation named. */
+  ref: string;
+  /** Whether the control now holds the value. */
+  applied: boolean;
+  /** The control's value now, in the terms an agent sees. */
+  value?: unknown;
+  /** The control's value before, so the application can restore it. */
+  previous?: unknown;
+  /** The form control's status after the write: `VALID`, `INVALID`, `PENDING` or `DISABLED`. */
+  status?: string;
+  /** The form control's validation errors after the write, when it has any. */
+  errors?: Record<string, unknown>;
+  /** Why the operation was not applied, when it was not. */
+  refused?: ClrMutationRefusal;
+  /** What an agent should do about a refusal, or what the control would have accepted. */
+  detail?: string;
+}
+
+/** What a navigate operation led to. */
+export interface ClrNavigationMutationResult {
+  /** The operation this result is for. */
+  operation: 'navigate';
+  /** The route pattern the operation named. */
+  path: string;
+  /** What the router's `navigateByUrl` resolved to: `false` when a guard refused, or the page was already there. */
+  applied: boolean;
+  /** The router URL now. */
+  url?: string;
+  /** Why the operation was not run, when it was not. */
+  refused?: ClrMutationRefusal;
+  /** What went wrong, or what to do about a refusal. */
+  detail?: string;
+}
+
+/** What one operation did: {@link ClrElementMutationResult} or {@link ClrNavigationMutationResult}. */
+export type ClrMutationResult = ClrElementMutationResult | ClrNavigationMutationResult;
+
+/** What `apply()` did. */
+export interface ClrMutationReport {
+  /** What each operation did, in the order given. */
+  results: ClrMutationResult[];
+}

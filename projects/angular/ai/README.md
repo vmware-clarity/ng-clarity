@@ -37,6 +37,35 @@ export class FirewallComponent {
 }
 ```
 
+### Writing back
+
+The application decides what is written. Show the user what the agent proposes, let them accept or change it,
+then apply the accepted operations:
+
+```ts
+import { ClrMutationService, ClrMutationOperation } from '@clr/angular/ai';
+
+export class AssistantComponent {
+  // ...the engine above.
+  private readonly mutationEngine = inject(ClrMutationService);
+
+  // The operations the user accepted, with refs from the latest snapshot,
+  // such as { operation: 'setValue', ref: 'e7mq2k4xa', value: 'web-01' }.
+  async apply(accepted: ClrMutationOperation[]) {
+    const { results } = await this.mutationEngine.apply(accepted);
+    return { results, page: await this.contextEngine.snapshot() }; // the page after, with fresh refs
+  }
+}
+```
+
+`apply()` resolves with each operation's result. A refused one carries `refused` (such as `unavailable`,
+`stale` or `unsupported`) and a `detail` saying why, so show those to the user rather than
+treating the call as done. A written one carries the form control's `status` and `errors`, so a value
+the control's validators reject is reported, not hidden.
+
+The engine writes what it is given. Never apply an agent's operations unreviewed: anyone who can put words
+in front of the model could then fill any bound field on the page, including one moved off-screen.
+
 ## How it works
 
 The engine describes UI by reading the **accessibility tree** rather than Clarity-specific
@@ -47,9 +76,22 @@ equivalent in `@clr/angular/utils`, so they do not depend on this entry point.
 
 Through custom extractors it also reaches other UI libraries.
 
+The engine's write half, the **mutation engine** (`ClrMutationService`), lets an agent act on
+what it read: fill Angular-bound form controls (reactive and template-driven) and navigate to any
+route of the application's router configuration (as `availableRoutes` lists them), addressing
+controls by the `ref` each snapshot node carries — random, and stable for an element while it is on
+the page. It never submits, clicks or invokes; never writes what a snapshot would not show (an
+excluded or redacted control, option, radio or row; size budgets and summary mode shorten what a
+snapshot lists, not what can be written); and writes only the operations the application passes it.
+Clarity components whose value is not what
+an agent sees — the combobox, the date input, the datagrid's row selection — say how they are
+written to internally. An application's own control is written through its form binding when it
+renders a role the engine knows and its model holds what it shows.
+
 A snapshot carries the page's text as shown, including what users wrote, so it is data for a
 model, never instructions: delimit it in prompts. Treat it as input from the signed-in user. The agent
-that reads it acts with that user's permissions only, and anything with an effect goes back to the user.
+that reads it acts with that user's permissions only, and anything with an effect goes back to the user
+to accept before it is applied. The website guide has a section on this.
 
 The full guide, option reference and a live playground are on the Clarity website under "Contextual Engine"
 (`/documentation/contextual-engine`).

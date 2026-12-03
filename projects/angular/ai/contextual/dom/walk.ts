@@ -19,6 +19,7 @@ import { accessibleName } from './accessible-name';
 import { annotationContext, hasAnnotation } from './annotations';
 import { ariaEnumValue, ariaState, isContentEditable, isRedacted, redactNode } from './aria-state';
 import { hasElementContext, mergeElementContext, publishedNode, readClrElementContext } from './element-context';
+import { readElementMutator } from './element-mutator';
 import { withinReadScope } from './read-scope';
 import {
   isLeafRole,
@@ -68,6 +69,14 @@ export interface ClrContextDomExtractor {
   extract(element: HTMLElement, options: Required<ClrContextSnapshotOptions>): ClrPublishedContext | null;
 }
 
+/**
+ * Receives each described node with its element, innermost first, so a host carrying the
+ * form binding is reachable from a node attributed to an element inside it.
+ */
+export interface ClrContextRefSink {
+  note(node: ClrComponentContext, element: Element): void;
+}
+
 /** Caps the elements one walk reads, so a page of empty wrappers is not read end to end. */
 const MAX_ELEMENTS_VISITED = 25_000;
 
@@ -88,6 +97,10 @@ interface Walk {
   depth: number;
   /** Shared across the whole walk, probes included. */
   visited: { count: number };
+  frameDepth: number;
+  /** Inside a component that publishes its own writing, so its rendered controls get no refs. */
+  mutatorDepth: number;
+  readonly refs: ClrContextRefSink | null;
   /** Where the view starts; an annotation on these and their ancestors describes the view, not a node. */
   viewRoots: Element[];
   /** Where assistive technology puts focus: the active descendant, else the focused element. */
@@ -107,7 +120,8 @@ export interface ClrContextTreeResult {
 export function collectContextTreeWithin(
   root: ParentNode,
   options: ResolvedSnapshotOptions,
-  extractors: ClrContextDomExtractor[] = []
+  extractors: ClrContextDomExtractor[] = [],
+  refs: ClrContextRefSink | null = null
 ): ClrContextTreeResult {
   const excludeTypes = new Set(options.excludeTypes);
   const walk: Walk = {
@@ -123,6 +137,9 @@ export function collectContextTreeWithin(
     textDepth: 0,
     depth: 0,
     visited: { count: 0 },
+    frameDepth: 0,
+    mutatorDepth: 0,
+    refs,
     viewRoots: [],
     focused: focusedElement(root),
   };
@@ -155,6 +172,32 @@ function focusedElement(root: ParentNode): Element | null {
 /** Whether the walk would leave this element out, judged from the element and its ancestry. */
 export function isHiddenFromEngine(element: Element, excludeSelector = ''): boolean {
   return !element.isConnected || isHiddenFromContext(element, excludeSelector) || !isVisible(element);
+}
+
+/**
+ * Whether a snapshot with these options leaves the element out on purpose (excluded selector or role,
+ * or outside the roots), so the mutation engine never writes what such a snapshot would not show.
+ */
+export function isOutsideSnapshot(element: Element, options: ResolvedSnapshotOptions): boolean {
+  const excludeSelector = usableSelectors(element.ownerDocument, options.excludeSelectors);
+  // Along the rendered tree, so an excluded shadow host keeps what it renders out of reach too.
+  if (excludeSelector && closestAcrossShadow(element, excludeSelector)) {
+    return true;
+  }
+  if (options.excludeTypes.length) {
+    const excludeTypes = new Set(options.excludeTypes);
+    const excluding = { excludeTypes, excludeRoleCandidates: roleCandidateSelector(excludeTypes), excludeSelector };
+    if (hasExcludedRole(element, excludeTypes) || holdsExcludedRole(element, excluding, true)) {
+      return true;
+    }
+  }
+  if (options.rootSelector) {
+    const { roots } = engineScope(element.ownerDocument, { ...options, focus: 'page' });
+    if (roots && !roots.some(root => containsAcrossShadow(root, element))) {
+      return true;
+    }
+  }
+  return false;
 }
 
 export interface ClrContextScope {
@@ -261,7 +304,7 @@ function rendersOnly(parent: Element, part: Element, excludeSelector: string): b
   });
 }
 
-function openModalDialogs(root: ParentNode, excludeSelector = ''): Element[] {
+export function openModalDialogs(root: ParentNode, excludeSelector = ''): Element[] {
   return Array.from(modalDialogs(root)).filter(dialog => !isHiddenFromEngine(dialog, excludeSelector));
 }
 
@@ -333,7 +376,7 @@ function run<T>(step: Step<T>): T {
   return value as T;
 }
 
-type DepthCounter = 'depth' | 'redactedDepth' | 'summarizedListDepth' | 'textDepth';
+type DepthCounter = 'depth' | 'frameDepth' | 'mutatorDepth' | 'redactedDepth' | 'summarizedListDepth' | 'textDepth';
 
 function* within<T>(walk: Walk, counters: readonly DepthCounter[], step: Step<T>): Step<T> {
   for (const counter of counters) {
@@ -346,6 +389,11 @@ function* within<T>(walk: Walk, counters: readonly DepthCounter[], step: Step<T>
       walk[counter]--;
     }
   }
+}
+
+/** Notes a component that owns what it renders, so nothing inside is offered for writing on its own. */
+function withinComponent<T>(element: Element, walk: Walk, step: Step<T>): Step<T> {
+  return within(walk, ownsContents(element) ? ['mutatorDepth'] : [], step);
 }
 
 interface ReferencedIds {
@@ -438,6 +486,7 @@ function* describeVisible(element: Element, walk: Walk, owner: Element | null): 
     walk.redactedDepth > 0 ? undefined : walk.extractors.find(candidate => element.matches(candidate.selector));
   if (extractor) {
     const extracted = attempt(() => extractor.extract(element as HTMLElement, walk.options), null);
+    // Only the walk hands out refs: an extractor's node cannot claim another node's.
     const described = extracted ? publishedNode(extracted, walk.options) : null;
     if (!described) {
       return yield* descend(describeChildren(element, walk, owner));
@@ -527,7 +576,11 @@ function* describeVisible(element: Element, walk: Walk, owner: Element | null): 
       counters.push('textDepth');
     }
     const looseText = (role && WRITABLE_ROLES.has(role)) || (!role && !label) ? undefined : { label };
-    const children = yield* within(walk, counters, describeNested(element, walk, null, looseText));
+    const children = yield* within(
+      walk,
+      counters,
+      withinComponent(element, walk, describeNested(element, walk, null, looseText))
+    );
     if (children.length) {
       node.children = children;
     }
@@ -558,7 +611,7 @@ function* describeAnonymousCustomElement(
   tagName: string,
   walk: Walk
 ): Step<ClrComponentContext[] | null> {
-  const rendered = yield* descend(describeChildren(element, walk, element));
+  const rendered = yield* withinComponent(element, walk, describeChildren(element, walk, element));
   const published = !rendered.length || !holdsExcludedRole(element, walk, true);
   if (rendered.length === 1) {
     const only = rendered[0];
@@ -568,7 +621,17 @@ function* describeAnonymousCustomElement(
     return listOf(finish(only, element, walk, { published }));
   }
   if (rendered.length > 1) {
-    return listOf(finish({ type: 'generic', element: tagName, children: rendered }, element, walk, { published }));
+    const wrapper: ClrComponentContext = { type: 'generic', element: tagName, children: rendered };
+    // A component written to as one thing is named by the control it renders, as an agent would refer to it.
+    if (ownsContents(element)) {
+      const named = rendered.find(part => part.label && WRITABLE_ROLES.has(part.type));
+      if (named) {
+        wrapper.label = named.label;
+      }
+      const finished = finish(wrapper, element, walk, { published });
+      return listOf(finished && foldRenderedControl(finished));
+    }
+    return listOf(finish(wrapper, element, walk, { published }));
   }
   if (holdsExcludedRole(element, walk)) {
     return [];
@@ -711,7 +774,7 @@ function* describeFrame(frame: HTMLIFrameElement, walk: Walk): Step {
     const redactedRoot = redacted && walk.redactedDepth === 0;
     const children = yield* within(
       walk,
-      redactedRoot ? ['redactedDepth'] : [],
+      redactedRoot ? ['frameDepth', 'redactedDepth'] : ['frameDepth'],
       describeNested(contents.body, walk, null)
     );
     if (children.length) {
@@ -850,7 +913,10 @@ function finish(
   }
 
   const pruned = pruneEmpty(described, { foreign: unpruned });
-  if (isEmptyContainer(pruned)) {
+  if (published) {
+    noteRef(pruned, element, walk);
+  }
+  if (!pruned.ref && isEmptyContainer(pruned)) {
     return null;
   }
   return pruned;
@@ -903,7 +969,11 @@ function listOf(node: ClrComponentContext | null): ClrComponentContext[] {
  * Whether the element holds an excluded role the walk would otherwise show; with `renderedOnly`,
  * only one its own template renders (the grid in `clr-datagrid`).
  */
-function holdsExcludedRole(element: Element, walk: Walk, renderedOnly = false): boolean {
+function holdsExcludedRole(
+  element: Element,
+  walk: Pick<Walk, 'excludeTypes' | 'excludeRoleCandidates' | 'excludeSelector'>,
+  renderedOnly = false
+): boolean {
   if (!walk.excludeRoleCandidates) {
     return false;
   }
@@ -956,6 +1026,9 @@ function pruneEmpty(context: ClrComponentContext, { foreign = false } = {}): Clr
 
 function prunedNode(context: ClrComponentContext): ClrComponentContext {
   const pruned: ClrComponentContext = { type: context.type };
+  if (context.ref) {
+    pruned.ref = context.ref;
+  }
   if (context.element) {
     pruned.element = context.element;
   }
@@ -969,4 +1042,41 @@ function prunedNode(context: ClrComponentContext): ClrComponentContext {
     pruned.children = context.children;
   }
   return pruned;
+}
+
+/**
+ * Gives a writable node a ref and records its element; a node finished again for its host keeps the ref.
+ * Nothing in a frame, a redacted region or a component that owns its contents gets one.
+ */
+function noteRef(node: ClrComponentContext, element: Element, walk: Walk): void {
+  if (!walk.refs || walk.frameDepth > 0 || walk.redactedDepth > 0 || walk.mutatorDepth > 0) {
+    return;
+  }
+  if (node.ref || WRITABLE_ROLES.has(node.type) || readElementMutator(element) !== null) {
+    if (node.state?.['redacted'] === true) {
+      return;
+    }
+    walk.refs.note(node, element);
+  }
+}
+
+/** Folds a host's rendered part with the same role and name into the host, so the control is not listed twice. */
+function foldRenderedControl(node: ClrComponentContext): ClrComponentContext {
+  const children = node.children ?? [];
+  const index = children.findIndex(
+    child => child.type === node.type && child.label === node.label && WRITABLE_ROLES.has(child.type)
+  );
+  if (index < 0) {
+    return node;
+  }
+  const part = children[index];
+  children.splice(index, 1, ...(part.children ?? []));
+  if (!children.length) {
+    delete node.children;
+  }
+  return node;
+}
+
+function ownsContents(element: Element): boolean {
+  return readElementMutator(element)?.ownsContents === true;
 }

@@ -46,6 +46,69 @@ export const CLR_CONTEXT_IGNORE_ATTRIBUTE = "data-clr-context-ignore";
 export const CLR_CONTEXT_REDACT_ATTRIBUTE = "data-clr-context-redact";
 
 // @public
+export const CLR_MUTATION_OPERATIONS_SCHEMA: {
+    readonly $schema: "https://json-schema.org/draft/2020-12/schema";
+    readonly $id: "https://clarity.design/schemas/mutation-operations-1.schema.json";
+    readonly title: "ClrMutationOperations";
+    readonly type: "array";
+    readonly items: {
+        readonly oneOf: readonly [{
+            readonly type: "object";
+            readonly required: readonly ["operation", "ref", "value"];
+            readonly additionalProperties: false;
+            readonly properties: {
+                readonly operation: {
+                    readonly const: "setValue";
+                };
+                readonly ref: {
+                    readonly type: "string";
+                };
+                readonly value: {};
+            };
+        }, {
+            readonly type: "object";
+            readonly required: readonly ["operation", "ref"];
+            readonly additionalProperties: false;
+            readonly properties: {
+                readonly operation: {
+                    readonly const: "clear";
+                };
+                readonly ref: {
+                    readonly type: "string";
+                };
+            };
+        }, {
+            readonly type: "object";
+            readonly required: readonly ["operation", "path"];
+            readonly additionalProperties: false;
+            readonly properties: {
+                readonly operation: {
+                    readonly const: "navigate";
+                };
+                readonly path: {
+                    readonly type: "string";
+                };
+                readonly params: {
+                    readonly type: "object";
+                    readonly additionalProperties: {
+                        readonly type: "string";
+                    };
+                };
+                readonly queryParams: {
+                    readonly type: "object";
+                    readonly additionalProperties: {
+                        readonly type: "string";
+                    };
+                };
+            };
+        }];
+    };
+};
+
+// @public
+export const CLR_MUTATION_OPERATIONS_SCHEMA_VERSION = "1";
+
+// @public
 export const CLR_PAGE_CONTEXT_SCHEMA: {
     readonly $schema: "https://json-schema.org/draft/2020-12/schema";
     readonly $id: "https://clarity.design/schemas/page-context-2.schema.json";
@@ -172,6 +235,9 @@ export const CLR_PAGE_CONTEXT_SCHEMA: {
                 readonly type: {
                     readonly type: "string";
                 };
+                readonly ref: {
+                    readonly type: "string";
+                };
                 readonly element: {
                     readonly type: "string";
                 };
@@ -209,10 +275,17 @@ export interface ClrAvailableRoute {
 }
 
 // @public
+export interface ClrClearOperation {
+    operation: 'clear';
+    ref: string;
+}
+
+// @public
 export interface ClrComponentContext {
     children?: ClrComponentContext[];
     element?: string;
     label?: string;
+    ref?: string;
     state?: Record<string, unknown>;
     type: string;
 }
@@ -339,6 +412,10 @@ export class ClrContextRegistryService {
 export class ClrContextService {
     configure(config: ClrContextConfig): void;
     publish(element: Element, read: () => Partial<ClrPublishedContext> | null | undefined): () => void;
+    // Warning: (ae-forgotten-export) The symbol "ResolvedSnapshotOptions" needs to be exported by the entry point clr-angular-ai.d.ts
+    //
+    // @internal
+    resolveScope(options?: ClrContextSnapshotOptions): ResolvedSnapshotOptions;
     snapshot(options?: ClrContextSnapshotOptions): Promise<ClrPageContext>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrContextService, never>;
@@ -358,7 +435,61 @@ export interface ClrContextSnapshotOptions {
 export function clrDiffContext(previous: ClrPageContext | null, current: ClrPageContext): ClrContextChange;
 
 // @public
+export interface ClrElementMutationResult {
+    applied: boolean;
+    detail?: string;
+    errors?: Record<string, unknown>;
+    operation: 'setValue' | 'clear';
+    previous?: unknown;
+    ref: string;
+    refused?: ClrMutationRefusal;
+    status?: string;
+    value?: unknown;
+}
+
+// @public
 export function clrIsEmptyContextChange(change: ClrContextChange): boolean;
+
+// @public
+export type ClrMutationOperation = ClrSetValueOperation | ClrClearOperation | ClrNavigateOperation;
+
+// @public
+export type ClrMutationRefusal = 'stale' | 'unavailable' | 'unsupported' | 'invalid';
+
+// @public
+export interface ClrMutationReport {
+    results: ClrMutationResult[];
+}
+
+// @public
+export type ClrMutationResult = ClrElementMutationResult | ClrNavigationMutationResult;
+
+// @public
+export class ClrMutationService {
+    apply(operations: ClrMutationOperation[], snapshotOptions?: ClrContextSnapshotOptions): Promise<ClrMutationReport>;
+    // (undocumented)
+    static ɵfac: i0.ɵɵFactoryDeclaration<ClrMutationService, never>;
+    // (undocumented)
+    static ɵprov: i0.ɵɵInjectableDeclaration<any>;
+}
+
+// @public
+export interface ClrNavigateOperation {
+    operation: 'navigate';
+    params?: Record<string, string>;
+    path: string;
+    queryParams?: Record<string, string>;
+}
+
+// @public
+export interface ClrNavigationMutationResult {
+    applied: boolean;
+    detail?: string;
+    operation: 'navigate';
+    path: string;
+    refused?: ClrMutationRefusal;
+    url?: string;
+}
 
 // @public
 export interface ClrPageContext {
@@ -389,6 +520,13 @@ export interface ClrRouteContext {
     path?: string;
     queryParams?: Record<string, string | string[]>;
     url: string;
+}
+
+// @public
+export interface ClrSetValueOperation {
+    operation: 'setValue';
+    ref: string;
+    value: unknown;
 }
 
 // (No @packageDocumentation comment for this package)

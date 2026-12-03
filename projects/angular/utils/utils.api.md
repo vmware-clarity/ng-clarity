@@ -442,6 +442,7 @@ export interface ClrComponentContext {
     children?: ClrComponentContext[];
     element?: string;
     label?: string;
+    ref?: string;
     state?: Record<string, unknown>;
     type: string;
 }
@@ -509,6 +510,22 @@ export class ClrDestroyService extends Subject<void> implements OnDestroy {
 
 // @public
 export type ClrElementContextCallback = (options?: Required<ClrContextSnapshotOptions>) => Partial<ClrPublishedContext> | null | undefined;
+
+// @public
+export type ClrElementMutation = {
+    value: unknown;
+    refused?: undefined;
+} | {
+    refused: string;
+    value?: undefined;
+};
+
+// @public
+export interface ClrElementMutator {
+    coerce?(proposed: unknown, options?: Required<ClrContextSnapshotOptions>): ClrElementMutation;
+    ownsContents?: boolean;
+    write?(proposed: unknown, options?: Required<ClrContextSnapshotOptions>): ClrElementMutation;
+}
 
 // @public (undocumented)
 export class ClrExpandableAnimation extends BaseExpandableAnimation implements OnChanges {
@@ -947,6 +964,9 @@ export class DomAdapter {
 // @public
 export function elementContextOf(host: Element): ClrElementContextCallback | undefined;
 
+// @public
+export function elementMutatorOf(host: Element): ClrElementMutator | undefined;
+
 // @public (undocumented)
 export class EmptyAnchor {
     // (undocumented)
@@ -1249,6 +1269,9 @@ export function preventArrowKeyScroll(event: KeyboardEvent): void;
 
 // @public
 export function publishElementContext(host: Element, callback: ClrElementContextCallback): () => void;
+
+// @public
+export function publishElementMutator(host: Element, mutator: ClrElementMutator): () => void;
 
 // @public (undocumented)
 export class ScrollingService {

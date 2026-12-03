@@ -20,3 +20,6 @@ export {
 } from '@clr/angular/utils';
 export * from './context';
 export * from './contextual.module';
+export * from './mutation/mutation.interface';
+export * from './mutation/mutation-engine.service';
+export * from './mutation/schema';
