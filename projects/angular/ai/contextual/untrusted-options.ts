@@ -10,6 +10,7 @@ import { withoutStateKeys, withoutValues } from './dom/aria-state';
 import { UNTRUSTED_WITHHELD_STATE_KEYS } from './dom/tables/aria';
 import { ClrComponentContext, ClrContextSnapshotOptions, ClrPageContext } from './interfaces/context.interface';
 import { MAX_LIST_ENTRIES } from './snapshot-options';
+import { mapTree } from './tree';
 
 type OptionKey = keyof ClrContextSnapshotOptions;
 
@@ -89,8 +90,8 @@ export function withoutUrlDetails(
   // A base on another origin is not this page's: relative links resolve against the page.
   const resolveAgainst = baseUrl && originOf(baseUrl) === origin ? baseUrl : (context.url ?? null);
   const scope: AddressScope = { origin, resolveAgainst, routePattern };
-  shared.components = context.components.map(node => withoutAddressDetails(node, scope));
-  shared.regions = context.regions.map(node => withoutAddressDetails(node, scope));
+  shared.components = mapTree(context.components, node => withoutAddressDetails(node, scope));
+  shared.regions = mapTree(context.regions, node => withoutAddressDetails(node, scope));
   return shared;
 }
 
@@ -143,9 +144,6 @@ function withoutAddressDetails(node: ClrComponentContext, scope: AddressScope): 
     if (!Object.keys(reduced).length) {
       delete result.state;
     }
-  }
-  if (node.children?.length) {
-    result = { ...result, children: node.children.map(child => withoutAddressDetails(child, scope)) };
   }
   return result;
 }

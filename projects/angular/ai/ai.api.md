@@ -324,7 +324,7 @@ export interface ClrContextFrameRequestOptions {
 
 // @public
 export interface ClrContextFrameResponse {
-    context: ClrPageContext;
+    context: ClrPageContext | string;
     kind: 'context-response';
     protocol: typeof CLR_CONTEXT_PROTOCOL;
     requestId: string;

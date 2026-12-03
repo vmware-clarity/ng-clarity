@@ -17,7 +17,7 @@ import {
   clrRequestHostContext,
 } from './context-frame-bridge';
 import { resetNoHostOriginWarning } from './host-origin-warning';
-import { ClrContextSnapshotOptions, ClrPageContext } from '../interfaces/context.interface';
+import { ClrComponentContext, ClrContextSnapshotOptions, ClrPageContext } from '../interfaces/context.interface';
 
 /**
  * A stand-in for a frame's window: enough surface for the bridge, and a spy to assert on.
@@ -91,7 +91,7 @@ describe('Context frame bridge', () => {
   }
 
   function servedContext(target: FakeWindow): ClrPageContext {
-    return (target.postMessage.mock.lastCall[0] as ClrContextFrameResponse).context;
+    return (target.postMessage.mock.lastCall[0] as ClrContextFrameResponse).context as ClrPageContext;
   }
 
   describe('ClrContextFrameHost', () => {
@@ -313,15 +313,10 @@ describe('Context frame bridge', () => {
       expect(frame.postMessage).toHaveBeenCalledTimes(1);
     });
 
-    it('answers a request a same-origin frame posts itself, and only that frame', async () => {
-      getSnapshot.mockReturnValue({
-        title: 'Host page',
-        regions: [],
-        components: [{ type: 'button', label: 'Save' }],
-        collectedAt: '',
-      } as ClrPageContext);
+    /** What a real same-origin frame receives when it asks for the context. */
+    async function servedToFrame(requestId: string): Promise<ClrContextFrameResponse | undefined> {
       const iframe = document.createElement('iframe');
-      const request = JSON.stringify(frameRequest('real-1'));
+      const request = JSON.stringify(frameRequest(requestId));
       iframe.srcdoc = `<script>
         window.addEventListener('message', event => {
           if (event.source === parent && event.data && event.data.kind === 'context-response') {
@@ -338,13 +333,44 @@ describe('Context frame bridge', () => {
         for (let attempt = 0; attempt < 50 && !frameWindow.served; attempt++) {
           await new Promise(resolve => setTimeout(resolve, 10));
         }
-
-        expect(frameWindow.served?.requestId).toBe('real-1');
-        expect(frameWindow.served?.context.components).toEqual([{ type: 'button', label: 'Save' }]);
-        expect(getSnapshot).toHaveBeenCalledTimes(1);
+        return frameWindow.served;
       } finally {
         iframe.remove();
       }
+    }
+
+    it('answers a request a same-origin frame posts itself, and only that frame', async () => {
+      getSnapshot.mockReturnValue({
+        title: 'Host page',
+        regions: [],
+        components: [{ type: 'button', label: 'Save' }],
+        collectedAt: '',
+      } as ClrPageContext);
+
+      const served = await servedToFrame('real-1');
+
+      expect(served?.requestId).toBe('real-1');
+      expect((served?.context as ClrPageContext).components).toEqual([{ type: 'button', label: 'Save' }]);
+      expect(getSnapshot).toHaveBeenCalledTimes(1);
+    });
+
+    it('answers with JSON text when the context is nested too deeply for the browser to clone', async () => {
+      let deepest: ClrComponentContext = { type: 'button', label: 'Deep' };
+      for (let level = 0; level < 3000; level++) {
+        deepest = { type: 'group', children: [deepest] };
+      }
+      getSnapshot.mockReturnValue({ title: '', regions: [], components: [deepest], collectedAt: '' } as ClrPageContext);
+
+      const served = await servedToFrame('real-deep');
+
+      expect(typeof served?.context).toBe('string');
+      let node = (JSON.parse(served?.context as string) as ClrPageContext).components[0];
+      let levels = 1;
+      for (; node.children; node = node.children[0]) {
+        levels++;
+      }
+      expect(levels).toBe(3001);
+      expect(node.label).toBe('Deep');
     });
 
     describe('what a frame is allowed to see', () => {
@@ -592,6 +618,10 @@ describe('Context frame bridge', () => {
       expect(await ask(answering(pageContext))).toEqual(pageContext);
     });
 
+    it('reads a context the host sent as JSON text', async () => {
+      expect(await ask(answering(JSON.stringify(pageContext) as unknown as ClrPageContext))).toEqual(pageContext);
+    });
+
     it('asks only the host origin, rather than announcing itself to any origin', async () => {
       const target = answering(pageContext);
 
@@ -667,7 +697,11 @@ describe('Context frame bridge', () => {
     it('resolves with null at once, warning, when the host answers with a context that does not match the schema', async () => {
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
       onTestFinished(() => warn.mockRestore());
-      const broken = [undefined, { ...pageContext, components: [{ type: 'button', script: 'alert(1)' }] }];
+      const broken = [
+        undefined,
+        '{"schemaVersion":',
+        { ...pageContext, components: [{ type: 'button', script: 'alert(1)' }] },
+      ];
 
       for (const context of broken) {
         // A timeout longer than the test's own: only an answer at once passes.
