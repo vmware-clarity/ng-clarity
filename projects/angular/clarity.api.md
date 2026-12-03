@@ -837,9 +837,6 @@ export interface Closable {
     close(): void;
 }
 
-// @public
-export function closestContextMark(element: Element, mark: ClrContextMark): Element | null;
-
 // @public (undocumented)
 export const cloudChartIcon: IconShapeTuple;
 
@@ -10246,9 +10243,6 @@ export const hardDriveIcon: IconShapeTuple;
 
 // @public (undocumented)
 export const hardDriveIconName = "hard-drive";
-
-// @public
-export function hasContextMark(element: Element, mark: ClrContextMark): boolean;
 
 // @public (undocumented)
 export const hashtagIcon: IconShapeTuple;
