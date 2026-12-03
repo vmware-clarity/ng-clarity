@@ -107,7 +107,7 @@ export class ClrContextService {
     this.snapshotTaken = true;
     const snapshot = this.emptySnapshot();
     const resolved = resolveSnapshotOptions(withCallOptions(this.scope, options));
-    const regions = this.contextRegistry.collect({ limits: resolved });
+    const regions = this.contextRegistry.collect(resolved.maxTextLength);
     return this.describePage(snapshot, resolved, regions);
   }
 
@@ -115,10 +115,10 @@ export class ClrContextService {
   private async readAsync(options: ClrContextSnapshotOptions | undefined): Promise<ClrPageContext> {
     this.snapshotTaken = true;
     const resolved = resolveSnapshotOptions(withCallOptions(this.scope, options));
-    const regions = await this.contextRegistry.collectAsync({
-      timeoutMs: usableTimeout(this.config.timeoutMs, DEFAULT_SOURCE_TIMEOUT_MS),
-      limits: resolved,
-    });
+    const regions = await this.contextRegistry.collectAsync(
+      resolved.maxTextLength,
+      usableTimeout(this.config.timeoutMs, DEFAULT_SOURCE_TIMEOUT_MS)
+    );
     // The page is read once providers have answered, so a region redacted meanwhile is read as it is now.
     return this.describePage(this.emptySnapshot(), resolved, regions);
   }

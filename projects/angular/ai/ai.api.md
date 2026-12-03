@@ -43,13 +43,7 @@ export const CLR_CONTEXT_DIRECTIVES: Type<any>[];
 export const CLR_CONTEXT_IGNORE_ATTRIBUTE = "data-clr-context-ignore";
 
 // @public
-export const CLR_CONTEXT_LOADING_TYPE = "clr-loading";
-
-// @public
 export const CLR_CONTEXT_REDACT_ATTRIBUTE = "data-clr-context-redact";
-
-// @public
-export const CLR_CONTEXT_UNAVAILABLE_TYPE = "clr-unavailable";
 
 // @public
 export interface ClrAvailableRoute {
@@ -96,11 +90,6 @@ export class ClrContext implements OnInit, OnDestroy {
 export type ClrContextAnnotation = Partial<ClrPublishedContext> | (() => Partial<ClrPublishedContext> | null | undefined);
 
 // @public
-export interface ClrContextAsyncCollectOptions extends ClrContextCollectOptions {
-    timeoutMs?: number;
-}
-
-// @public
 export interface ClrContextChange {
     added: ClrComponentContext[];
     changed: ClrComponentContextChange[];
@@ -110,11 +99,6 @@ export interface ClrContextChange {
     removed: ClrComponentContext[];
     routeChanged: boolean;
     titleChanged: boolean;
-}
-
-// @public
-export interface ClrContextCollectOptions {
-    limits?: ClrContextRegionLimits;
 }
 
 // @public
@@ -178,15 +162,12 @@ export class ClrContextRedact {
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrContextRedact, never>;
 }
 
-// Warning: (ae-forgotten-export) The symbol "ResolvedSnapshotOptions" needs to be exported by the entry point clr-angular-ai.d.ts
-//
-// @public
-export type ClrContextRegionLimits = Pick<ResolvedSnapshotOptions, 'maxTextLength'>;
-
 // @public
 export class ClrContextRegistryService {
-    collect(options?: ClrContextCollectOptions): ClrComponentContext[];
-    collectAsync(options?: ClrContextAsyncCollectOptions): Promise<ClrComponentContext[]>;
+    // @internal
+    collect(maxTextLength?: number): ClrComponentContext[];
+    // @internal
+    collectAsync(maxTextLength?: number, timeout?: number): Promise<ClrComponentContext[]>;
     register(provider: ClrContextProvider): () => void;
     unregister(provider: ClrContextProvider): void;
     // (undocumented)
