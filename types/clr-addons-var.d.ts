@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i0 from "@angular/core";
 import { EventEmitter, InjectionToken, OnDestroy, OnInit, Type } from "@angular/core";
 import { WorkflowStrings } from "@clr/addons/workflow/strings";

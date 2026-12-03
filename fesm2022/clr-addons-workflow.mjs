@@ -16,7 +16,7 @@ var AppfxWorkflowsModule = class AppfxWorkflowsModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxWorkflowsModule,
 			deps: [],
@@ -26,7 +26,7 @@ var AppfxWorkflowsModule = class AppfxWorkflowsModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxWorkflowsModule,
 			imports: [
@@ -47,7 +47,7 @@ var AppfxWorkflowsModule = class AppfxWorkflowsModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxWorkflowsModule,
 			providers: [{
@@ -83,7 +83,7 @@ var AppfxWorkflowsModule = class AppfxWorkflowsModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: AppfxWorkflowsModule,
 	decorators: [{

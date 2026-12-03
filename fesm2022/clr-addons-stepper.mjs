@@ -47,7 +47,7 @@ var SummaryService = class SummaryService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: SummaryService,
 			deps: [],
@@ -57,7 +57,7 @@ var SummaryService = class SummaryService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: SummaryService
 		});
@@ -65,7 +65,7 @@ var SummaryService = class SummaryService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: SummaryService,
 	decorators: [{ type: Injectable }]
@@ -136,7 +136,7 @@ var StepperStateService = class StepperStateService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: StepperStateService,
 			deps: [{ token: SummaryService }],
@@ -146,7 +146,7 @@ var StepperStateService = class StepperStateService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: StepperStateService
 		});
@@ -154,7 +154,7 @@ var StepperStateService = class StepperStateService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: StepperStateService,
 	decorators: [{ type: Injectable }],
@@ -385,7 +385,7 @@ var StepperComponent = class StepperComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: StepperComponent,
 			deps: [
@@ -403,7 +403,7 @@ var StepperComponent = class StepperComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: StepperComponent,
 			isStandalone: false,
 			selector: "appfx-stepper",
@@ -575,7 +575,7 @@ var StepperComponent = class StepperComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: StepperComponent,
 	decorators: [{
@@ -641,7 +641,7 @@ var AppfxStepperModule = class AppfxStepperModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxStepperModule,
 			deps: [],
@@ -651,7 +651,7 @@ var AppfxStepperModule = class AppfxStepperModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxStepperModule,
 			declarations: [StepperComponent],
@@ -670,7 +670,7 @@ var AppfxStepperModule = class AppfxStepperModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxStepperModule,
 			providers: [StepperStateService, SummaryService],
@@ -686,7 +686,7 @@ var AppfxStepperModule = class AppfxStepperModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: AppfxStepperModule,
 	decorators: [{

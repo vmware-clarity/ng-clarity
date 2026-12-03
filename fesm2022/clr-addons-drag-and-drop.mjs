@@ -28,7 +28,7 @@ var DragAndDropGroupService = class DragAndDropGroupService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DragAndDropGroupService,
 			deps: [],
@@ -38,7 +38,7 @@ var DragAndDropGroupService = class DragAndDropGroupService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DragAndDropGroupService,
 			providedIn: "root"
@@ -47,7 +47,7 @@ var DragAndDropGroupService = class DragAndDropGroupService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DragAndDropGroupService,
 	decorators: [{

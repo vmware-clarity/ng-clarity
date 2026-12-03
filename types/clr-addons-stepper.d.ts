@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i0 from "@angular/core";
 import { AfterContentInit, AfterViewInit, ChangeDetectorRef, EventEmitter, OnDestroy, QueryList } from "@angular/core";
 import * as i7 from "@angular/forms";

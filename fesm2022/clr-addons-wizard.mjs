@@ -20,7 +20,7 @@ var SummaryComponent = class SummaryComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: SummaryComponent,
 			deps: [],
@@ -30,7 +30,7 @@ var SummaryComponent = class SummaryComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: SummaryComponent,
 			isStandalone: false,
 			selector: "appfx-summary",
@@ -58,7 +58,7 @@ var SummaryComponent = class SummaryComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: SummaryComponent,
 	decorators: [{
@@ -368,7 +368,7 @@ var WizardComponent = class WizardComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: WizardComponent,
 			deps: [
@@ -392,7 +392,7 @@ var WizardComponent = class WizardComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: WizardComponent,
 			isStandalone: false,
 			selector: "appfx-wizard",
@@ -614,7 +614,7 @@ var WizardComponent = class WizardComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: WizardComponent,
 	decorators: [{
@@ -685,7 +685,7 @@ var AppfxWizardModule = class AppfxWizardModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxWizardModule,
 			deps: [],
@@ -695,7 +695,7 @@ var AppfxWizardModule = class AppfxWizardModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxWizardModule,
 			declarations: [SummaryComponent, WizardComponent],
@@ -714,7 +714,7 @@ var AppfxWizardModule = class AppfxWizardModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxWizardModule,
 			imports: [
@@ -729,7 +729,7 @@ var AppfxWizardModule = class AppfxWizardModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: AppfxWizardModule,
 	decorators: [{

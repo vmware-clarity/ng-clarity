@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i0 from "@angular/core";
 import { DebugElement, ElementRef, EmbeddedViewRef, EventEmitter, OnInit, PipeTransform, Predicate, TemplateRef, ViewContainerRef } from "@angular/core";
 import { ZoomLevel } from "@clr/addons/a11y";

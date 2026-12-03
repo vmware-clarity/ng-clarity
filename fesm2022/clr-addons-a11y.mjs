@@ -28,7 +28,7 @@ var OverrideClrStringsDirective = class OverrideClrStringsDirective {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: OverrideClrStringsDirective,
 			deps: [{ token: i1$2.ClrStepperPanel }, { token: i2.ClrCommonStringsService }],
@@ -38,7 +38,7 @@ var OverrideClrStringsDirective = class OverrideClrStringsDirective {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: OverrideClrStringsDirective,
 			isStandalone: false,
 			selector: "clr-stepper-panel [appfxOverrideClrStrings]",
@@ -49,7 +49,7 @@ var OverrideClrStringsDirective = class OverrideClrStringsDirective {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: OverrideClrStringsDirective,
 	decorators: [{
@@ -75,7 +75,7 @@ var ElementResizeService = class ElementResizeService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ElementResizeService,
 			deps: [],
@@ -85,7 +85,7 @@ var ElementResizeService = class ElementResizeService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ElementResizeService,
 			providedIn: "root"
@@ -94,7 +94,7 @@ var ElementResizeService = class ElementResizeService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ElementResizeService,
 	decorators: [{
@@ -190,7 +190,7 @@ var OverflowClrTabsDirective = class OverflowClrTabsDirective {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: OverflowClrTabsDirective,
 			deps: [
@@ -206,7 +206,7 @@ var OverflowClrTabsDirective = class OverflowClrTabsDirective {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: OverflowClrTabsDirective,
 			isStandalone: false,
 			selector: "clr-tabs [appfxOverflowTabs]",
@@ -216,7 +216,7 @@ var OverflowClrTabsDirective = class OverflowClrTabsDirective {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: OverflowClrTabsDirective,
 	decorators: [{
@@ -256,7 +256,7 @@ var RequiredFieldLegendComponent = class RequiredFieldLegendComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: RequiredFieldLegendComponent,
 			deps: [],
@@ -266,7 +266,7 @@ var RequiredFieldLegendComponent = class RequiredFieldLegendComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: RequiredFieldLegendComponent,
 			isStandalone: false,
 			selector: "appfx-required-field-legend",
@@ -288,7 +288,7 @@ var RequiredFieldLegendComponent = class RequiredFieldLegendComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: RequiredFieldLegendComponent,
 	decorators: [{
@@ -366,7 +366,7 @@ var ZoomLevelService = class ZoomLevelService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ZoomLevelService,
 			deps: [{ token: DOCUMENT }],
@@ -376,7 +376,7 @@ var ZoomLevelService = class ZoomLevelService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ZoomLevelService
 		});
@@ -384,7 +384,7 @@ var ZoomLevelService = class ZoomLevelService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ZoomLevelService,
 	decorators: [{ type: Injectable }],
@@ -413,7 +413,7 @@ var ZoomLevelIndicatorDirective = class ZoomLevelIndicatorDirective {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ZoomLevelIndicatorDirective,
 			deps: [{
@@ -426,7 +426,7 @@ var ZoomLevelIndicatorDirective = class ZoomLevelIndicatorDirective {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ZoomLevelIndicatorDirective,
 			isStandalone: false,
 			selector: "[zoomLevelIndicator]",
@@ -437,7 +437,7 @@ var ZoomLevelIndicatorDirective = class ZoomLevelIndicatorDirective {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ZoomLevelIndicatorDirective,
 	decorators: [{
@@ -460,7 +460,7 @@ var AppfxA11yModule = class AppfxA11yModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxA11yModule,
 			deps: [],
@@ -470,7 +470,7 @@ var AppfxA11yModule = class AppfxA11yModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxA11yModule,
 			declarations: [
@@ -491,7 +491,7 @@ var AppfxA11yModule = class AppfxA11yModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxA11yModule,
 			providers: [ZoomLevelService],
@@ -501,7 +501,7 @@ var AppfxA11yModule = class AppfxA11yModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: AppfxA11yModule,
 	decorators: [{

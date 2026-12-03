@@ -284,7 +284,7 @@ var DatagridFiltersStrings = class DatagridFiltersStrings {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridFiltersStrings,
 			deps: [],
@@ -294,7 +294,7 @@ var DatagridFiltersStrings = class DatagridFiltersStrings {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridFiltersStrings
 		});
@@ -302,7 +302,7 @@ var DatagridFiltersStrings = class DatagridFiltersStrings {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DatagridFiltersStrings,
 	decorators: [{ type: Injectable }]
@@ -498,7 +498,7 @@ var FilterFormComponent = class FilterFormComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: FilterFormComponent,
 			deps: [{ token: DatagridFiltersStrings }],
@@ -508,7 +508,7 @@ var FilterFormComponent = class FilterFormComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: FilterFormComponent,
 			isStandalone: false,
 			selector: "appfx-filter-form",
@@ -558,7 +558,7 @@ var FilterFormComponent = class FilterFormComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: FilterFormComponent,
 	decorators: [{
@@ -989,7 +989,7 @@ var DateTimeFilterComponent = class DateTimeFilterComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DateTimeFilterComponent,
 			deps: [
@@ -1003,7 +1003,7 @@ var DateTimeFilterComponent = class DateTimeFilterComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: DateTimeFilterComponent,
 			isStandalone: false,
 			selector: "appfx-datetime-filter",
@@ -1218,7 +1218,7 @@ var DateTimeFilterComponent = class DateTimeFilterComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DateTimeFilterComponent,
 	decorators: [{
@@ -1436,7 +1436,7 @@ var EnumFilterComponent = class EnumFilterComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: EnumFilterComponent,
 			deps: [
@@ -1450,7 +1450,7 @@ var EnumFilterComponent = class EnumFilterComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: EnumFilterComponent,
 			isStandalone: false,
 			selector: "appfx-enum-filter",
@@ -1667,7 +1667,7 @@ var EnumFilterComponent = class EnumFilterComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: EnumFilterComponent,
 	decorators: [{
@@ -1964,7 +1964,7 @@ var GeneralFilterComponent = class GeneralFilterComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: GeneralFilterComponent,
 			deps: [{ token: i3$1.FormBuilder }, { token: DatagridFiltersStrings }],
@@ -1974,7 +1974,7 @@ var GeneralFilterComponent = class GeneralFilterComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: GeneralFilterComponent,
 			isStandalone: false,
 			selector: "appfx-general-filter",
@@ -2124,7 +2124,7 @@ var GeneralFilterComponent = class GeneralFilterComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: GeneralFilterComponent,
 	decorators: [{
@@ -2158,7 +2158,7 @@ var DatagridFiltersUserService = class DatagridFiltersUserService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridFiltersUserService,
 			deps: [],
@@ -2168,7 +2168,7 @@ var DatagridFiltersUserService = class DatagridFiltersUserService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridFiltersUserService
 		});
@@ -2176,7 +2176,7 @@ var DatagridFiltersUserService = class DatagridFiltersUserService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DatagridFiltersUserService,
 	decorators: [{ type: Injectable }]
@@ -2405,7 +2405,7 @@ var UsersFilterComponent = class UsersFilterComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: UsersFilterComponent,
 			deps: [
@@ -2420,7 +2420,7 @@ var UsersFilterComponent = class UsersFilterComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: UsersFilterComponent,
 			isStandalone: false,
 			selector: "appfx-users-filter",
@@ -2610,7 +2610,7 @@ var UsersFilterComponent = class UsersFilterComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: UsersFilterComponent,
 	decorators: [{
@@ -2658,7 +2658,7 @@ var FilterEditorComponent = class FilterEditorComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: FilterEditorComponent,
 			deps: [],
@@ -2668,7 +2668,7 @@ var FilterEditorComponent = class FilterEditorComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: FilterEditorComponent,
 			isStandalone: false,
 			selector: "appfx-filter-editor",
@@ -2728,7 +2728,7 @@ var FilterEditorComponent = class FilterEditorComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: FilterEditorComponent,
 	decorators: [{
@@ -2893,7 +2893,7 @@ var ManageFilterComponent = class ManageFilterComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ManageFilterComponent,
 			deps: [{ token: DatagridFiltersStrings }],
@@ -2903,7 +2903,7 @@ var ManageFilterComponent = class ManageFilterComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ManageFilterComponent,
 			isStandalone: false,
 			selector: "appfx-manage-filter",
@@ -3024,7 +3024,7 @@ var ManageFilterComponent = class ManageFilterComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ManageFilterComponent,
 	decorators: [{
@@ -3449,7 +3449,7 @@ var CompositeFiltersComponent = class CompositeFiltersComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: CompositeFiltersComponent,
 			deps: [{ token: DatagridFiltersStrings }, { token: i0.ChangeDetectorRef }],
@@ -3459,7 +3459,7 @@ var CompositeFiltersComponent = class CompositeFiltersComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: CompositeFiltersComponent,
 			isStandalone: false,
 			selector: "appfx-composite-filter",
@@ -3735,7 +3735,7 @@ var CompositeFiltersComponent = class CompositeFiltersComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: CompositeFiltersComponent,
 	decorators: [{
@@ -3885,7 +3885,7 @@ var DataGridFiltersComponent = class DataGridFiltersComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DataGridFiltersComponent,
 			deps: [{ token: DatagridFiltersStrings }],
@@ -3895,7 +3895,7 @@ var DataGridFiltersComponent = class DataGridFiltersComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: DataGridFiltersComponent,
 			isStandalone: false,
 			selector: "appfx-datagrid-filters",
@@ -4006,7 +4006,7 @@ var DataGridFiltersComponent = class DataGridFiltersComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DataGridFiltersComponent,
 	decorators: [{
@@ -4046,7 +4046,7 @@ var AppfxDatagridFiltersModule = class AppfxDatagridFiltersModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxDatagridFiltersModule,
 			deps: [],
@@ -4056,7 +4056,7 @@ var AppfxDatagridFiltersModule = class AppfxDatagridFiltersModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxDatagridFiltersModule,
 			declarations: [
@@ -4098,7 +4098,7 @@ var AppfxDatagridFiltersModule = class AppfxDatagridFiltersModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxDatagridFiltersModule,
 			providers: [
@@ -4145,7 +4145,7 @@ var AppfxDatagridFiltersModule = class AppfxDatagridFiltersModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: AppfxDatagridFiltersModule,
 	decorators: [{

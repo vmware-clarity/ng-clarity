@@ -21,7 +21,7 @@ var FocusableDropdownItemDirective = class FocusableDropdownItemDirective {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: FocusableDropdownItemDirective,
 			deps: [{ token: i1$1.ClrDropdownItem }],
@@ -31,7 +31,7 @@ var FocusableDropdownItemDirective = class FocusableDropdownItemDirective {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: FocusableDropdownItemDirective,
 			isStandalone: false,
 			selector: "[clrDropdownItem][appfxFocusableDropdownItem]",
@@ -45,7 +45,7 @@ var FocusableDropdownItemDirective = class FocusableDropdownItemDirective {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: FocusableDropdownItemDirective,
 	decorators: [{
@@ -72,7 +72,7 @@ var FocusableItemCollectorComponent = class FocusableItemCollectorComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: FocusableItemCollectorComponent,
 			deps: [],
@@ -82,7 +82,7 @@ var FocusableItemCollectorComponent = class FocusableItemCollectorComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: FocusableItemCollectorComponent,
 			isStandalone: false,
 			selector: "focusable-item-collector",
@@ -101,7 +101,7 @@ var FocusableItemCollectorComponent = class FocusableItemCollectorComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: FocusableItemCollectorComponent,
 	decorators: [{
@@ -131,7 +131,7 @@ var FocusableMenuDirective = class FocusableMenuDirective {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: FocusableMenuDirective,
 			deps: [],
@@ -141,7 +141,7 @@ var FocusableMenuDirective = class FocusableMenuDirective {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: FocusableMenuDirective,
 			isStandalone: false,
 			selector: "clr-dropdown-menu[appfxFocusableMenu]",
@@ -155,7 +155,7 @@ var FocusableMenuDirective = class FocusableMenuDirective {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: FocusableMenuDirective,
 	decorators: [{
@@ -182,7 +182,7 @@ var MenuOutletService = class MenuOutletService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: MenuOutletService,
 			deps: [],
@@ -192,7 +192,7 @@ var MenuOutletService = class MenuOutletService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: MenuOutletService,
 			providedIn: "root"
@@ -201,7 +201,7 @@ var MenuOutletService = class MenuOutletService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: MenuOutletService,
 	decorators: [{
@@ -227,7 +227,7 @@ var MenuOutletComponent = class MenuOutletComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: MenuOutletComponent,
 			deps: [{ token: MenuOutletService }],
@@ -237,7 +237,7 @@ var MenuOutletComponent = class MenuOutletComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: MenuOutletComponent,
 			isStandalone: false,
 			selector: "menu-outlet",
@@ -257,7 +257,7 @@ var MenuOutletComponent = class MenuOutletComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: MenuOutletComponent,
 	decorators: [{
@@ -373,7 +373,7 @@ var MenuComponent = class MenuComponent extends NestedMenu {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: MenuComponent,
 			deps: [{ token: i0.ChangeDetectorRef }, {
@@ -386,7 +386,7 @@ var MenuComponent = class MenuComponent extends NestedMenu {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: MenuComponent,
 			isStandalone: false,
 			selector: "appfx-menu",
@@ -542,7 +542,7 @@ var MenuComponent = class MenuComponent extends NestedMenu {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: MenuComponent,
 	decorators: [{
@@ -595,7 +595,7 @@ var MenuActionComponent = class MenuActionComponent extends MenuItem {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: MenuActionComponent,
 			deps: null,
@@ -605,7 +605,7 @@ var MenuActionComponent = class MenuActionComponent extends MenuItem {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: MenuActionComponent,
 			isStandalone: false,
 			selector: "appfx-menu-action",
@@ -630,7 +630,7 @@ var MenuActionComponent = class MenuActionComponent extends MenuItem {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: MenuActionComponent,
 	decorators: [{
@@ -662,7 +662,7 @@ var MenuHeaderComponent = class MenuHeaderComponent extends MenuItem {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: MenuHeaderComponent,
 			deps: null,
@@ -672,7 +672,7 @@ var MenuHeaderComponent = class MenuHeaderComponent extends MenuItem {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: MenuHeaderComponent,
 			isStandalone: false,
 			selector: "appfx-menu-header",
@@ -694,7 +694,7 @@ var MenuHeaderComponent = class MenuHeaderComponent extends MenuItem {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: MenuHeaderComponent,
 	decorators: [{
@@ -723,7 +723,7 @@ var MenuSeparatorComponent = class MenuSeparatorComponent extends MenuItem {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: MenuSeparatorComponent,
 			deps: null,
@@ -733,7 +733,7 @@ var MenuSeparatorComponent = class MenuSeparatorComponent extends MenuItem {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: MenuSeparatorComponent,
 			isStandalone: false,
 			selector: "appfx-menu-separator",
@@ -751,7 +751,7 @@ var MenuSeparatorComponent = class MenuSeparatorComponent extends MenuItem {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: MenuSeparatorComponent,
 	decorators: [{
@@ -772,7 +772,7 @@ var AppfxMenuModule = class AppfxMenuModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxMenuModule,
 			deps: [],
@@ -782,7 +782,7 @@ var AppfxMenuModule = class AppfxMenuModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxMenuModule,
 			declarations: [
@@ -808,7 +808,7 @@ var AppfxMenuModule = class AppfxMenuModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxMenuModule,
 			providers: [ZoomLevelService],
@@ -818,7 +818,7 @@ var AppfxMenuModule = class AppfxMenuModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: AppfxMenuModule,
 	decorators: [{

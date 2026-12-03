@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i0 from "@angular/core";
 import { ChangeDetectorRef, EventEmitter, OnDestroy, OnInit } from "@angular/core";
 import { ZoomLevel, ZoomLevelService } from "@clr/addons/a11y";

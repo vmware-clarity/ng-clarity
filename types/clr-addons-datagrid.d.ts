@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i0 from "@angular/core";
 import { AfterViewInit, ChangeDetectorRef, ElementRef, EventEmitter, InjectionToken, ModuleWithProviders, OnChanges, OnDestroy, OnInit, PipeTransform, QueryList, Renderer2, SimpleChanges, TemplateRef, TrackByFunction, Type, ViewContainerRef } from "@angular/core";
 import * as i13 from "@clr/addons/a11y";

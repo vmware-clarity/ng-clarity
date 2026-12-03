@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import { CdkDropList } from "@angular/cdk/drag-drop";
 import * as i0 from "@angular/core";
 /**

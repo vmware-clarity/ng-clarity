@@ -52,7 +52,7 @@ var WorkflowConfigurationService = class WorkflowConfigurationService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: WorkflowConfigurationService,
 			deps: [],
@@ -62,7 +62,7 @@ var WorkflowConfigurationService = class WorkflowConfigurationService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: WorkflowConfigurationService
 		});
@@ -70,7 +70,7 @@ var WorkflowConfigurationService = class WorkflowConfigurationService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: WorkflowConfigurationService,
 	decorators: [{ type: Injectable }],
@@ -716,7 +716,7 @@ var WorkflowModelManager = class WorkflowModelManager {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: WorkflowModelManager,
 			deps: [],
@@ -726,7 +726,7 @@ var WorkflowModelManager = class WorkflowModelManager {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: WorkflowModelManager
 		});
@@ -734,7 +734,7 @@ var WorkflowModelManager = class WorkflowModelManager {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: WorkflowModelManager,
 	decorators: [{ type: Injectable }]
@@ -827,7 +827,7 @@ var WorkflowModelMonitorComponent = class WorkflowModelMonitorComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: WorkflowModelMonitorComponent,
 			deps: [],
@@ -837,7 +837,7 @@ var WorkflowModelMonitorComponent = class WorkflowModelMonitorComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: WorkflowModelMonitorComponent,
 			isStandalone: false,
 			selector: "appfx-model-popup",
@@ -888,7 +888,7 @@ var WorkflowModelMonitorComponent = class WorkflowModelMonitorComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: WorkflowModelMonitorComponent,
 	decorators: [{
@@ -920,7 +920,7 @@ var ErrorComponent = class ErrorComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ErrorComponent,
 			deps: [{ token: i1$2.WorkflowStrings }],
@@ -930,7 +930,7 @@ var ErrorComponent = class ErrorComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ErrorComponent,
 			isStandalone: false,
 			selector: "appfx-error",
@@ -1001,7 +1001,7 @@ var ErrorComponent = class ErrorComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ErrorComponent,
 	decorators: [{
@@ -1033,7 +1033,7 @@ var SpinnerComponent = class SpinnerComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: SpinnerComponent,
 			deps: [],
@@ -1043,7 +1043,7 @@ var SpinnerComponent = class SpinnerComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: SpinnerComponent,
 			isStandalone: false,
 			selector: "appfx-spinner",
@@ -1098,7 +1098,7 @@ var SpinnerComponent = class SpinnerComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: SpinnerComponent,
 	decorators: [{
@@ -1172,7 +1172,7 @@ var ValidationBannerInternalComponent = class ValidationBannerInternalComponent 
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ValidationBannerInternalComponent,
 			deps: [],
@@ -1182,7 +1182,7 @@ var ValidationBannerInternalComponent = class ValidationBannerInternalComponent 
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ValidationBannerInternalComponent,
 			isStandalone: false,
 			selector: "appfx-validation-banner-internal",
@@ -1260,7 +1260,7 @@ var ValidationBannerInternalComponent = class ValidationBannerInternalComponent 
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ValidationBannerInternalComponent,
 	decorators: [{
@@ -1300,7 +1300,7 @@ var ValidationBannerComponent = class ValidationBannerComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ValidationBannerComponent,
 			deps: [],
@@ -1310,7 +1310,7 @@ var ValidationBannerComponent = class ValidationBannerComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ValidationBannerComponent,
 			isStandalone: false,
 			selector: "appfx-validation-banner",
@@ -1370,7 +1370,7 @@ var ValidationBannerComponent = class ValidationBannerComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ValidationBannerComponent,
 	decorators: [{
@@ -1484,7 +1484,7 @@ var StepContainerComponent = class StepContainerComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: StepContainerComponent,
 			deps: [],
@@ -1494,7 +1494,7 @@ var StepContainerComponent = class StepContainerComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: StepContainerComponent,
 			isStandalone: false,
 			selector: "appfx-step-container",
@@ -1534,7 +1534,7 @@ var StepContainerComponent = class StepContainerComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: StepContainerComponent,
 	decorators: [{
@@ -1589,7 +1589,7 @@ var AppfxWorkflowCoreModule = class AppfxWorkflowCoreModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxWorkflowCoreModule,
 			deps: [],
@@ -1599,7 +1599,7 @@ var AppfxWorkflowCoreModule = class AppfxWorkflowCoreModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxWorkflowCoreModule,
 			declarations: [
@@ -1635,7 +1635,7 @@ var AppfxWorkflowCoreModule = class AppfxWorkflowCoreModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxWorkflowCoreModule,
 			providers: [{
@@ -1667,7 +1667,7 @@ var AppfxWorkflowCoreModule = class AppfxWorkflowCoreModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: AppfxWorkflowCoreModule,
 	decorators: [{
@@ -1783,7 +1783,7 @@ var RelevanceService = class RelevanceService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: RelevanceService,
 			deps: [],
@@ -1793,7 +1793,7 @@ var RelevanceService = class RelevanceService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: RelevanceService
 		});
@@ -1801,7 +1801,7 @@ var RelevanceService = class RelevanceService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: RelevanceService,
 	decorators: [{ type: Injectable }]

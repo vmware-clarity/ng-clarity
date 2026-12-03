@@ -1797,7 +1797,7 @@ var CertificateViewerTranslateFieldPipe = class CertificateViewerTranslateFieldP
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: CertificateViewerTranslateFieldPipe,
 			deps: [{ token: i1$1.AppfxTranslateService }, { token: i1$1.DateTimeService }],
@@ -1807,7 +1807,7 @@ var CertificateViewerTranslateFieldPipe = class CertificateViewerTranslateFieldP
 	static {
 		this.ɵpipe = i0.ɵɵngDeclarePipe({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: CertificateViewerTranslateFieldPipe,
 			isStandalone: false,
@@ -1818,7 +1818,7 @@ var CertificateViewerTranslateFieldPipe = class CertificateViewerTranslateFieldP
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: CertificateViewerTranslateFieldPipe,
 	decorators: [{
@@ -1864,7 +1864,7 @@ var CertificateViewerDetailsComponent = class CertificateViewerDetailsComponent 
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: CertificateViewerDetailsComponent,
 			deps: [],
@@ -1874,7 +1874,7 @@ var CertificateViewerDetailsComponent = class CertificateViewerDetailsComponent 
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: CertificateViewerDetailsComponent,
 			isStandalone: false,
 			selector: "appfx-certificate-viewer-details",
@@ -1945,7 +1945,7 @@ var CertificateViewerDetailsComponent = class CertificateViewerDetailsComponent 
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: CertificateViewerDetailsComponent,
 	decorators: [{
@@ -1973,7 +1973,7 @@ var CertificateViewerGeneralComponent = class CertificateViewerGeneralComponent 
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: CertificateViewerGeneralComponent,
 			deps: [],
@@ -1983,7 +1983,7 @@ var CertificateViewerGeneralComponent = class CertificateViewerGeneralComponent 
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: CertificateViewerGeneralComponent,
 			isStandalone: false,
 			selector: "appfx-certificate-viewer-general",
@@ -2023,7 +2023,7 @@ var CertificateViewerGeneralComponent = class CertificateViewerGeneralComponent 
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: CertificateViewerGeneralComponent,
 	decorators: [{
@@ -2078,7 +2078,7 @@ var CertificateViewerComponent = class CertificateViewerComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: CertificateViewerComponent,
 			deps: [{ token: i0.ChangeDetectorRef }],
@@ -2088,7 +2088,7 @@ var CertificateViewerComponent = class CertificateViewerComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: CertificateViewerComponent,
 			isStandalone: false,
 			selector: "appfx-certificate-viewer",
@@ -2254,7 +2254,7 @@ var CertificateViewerComponent = class CertificateViewerComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: CertificateViewerComponent,
 	decorators: [{
@@ -2291,7 +2291,7 @@ var AppfxCertificateViewerModule = class AppfxCertificateViewerModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxCertificateViewerModule,
 			deps: [],
@@ -2301,7 +2301,7 @@ var AppfxCertificateViewerModule = class AppfxCertificateViewerModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxCertificateViewerModule,
 			declarations: [
@@ -2325,7 +2325,7 @@ var AppfxCertificateViewerModule = class AppfxCertificateViewerModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxCertificateViewerModule,
 			imports: [
@@ -2342,7 +2342,7 @@ var AppfxCertificateViewerModule = class AppfxCertificateViewerModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: AppfxCertificateViewerModule,
 	decorators: [{

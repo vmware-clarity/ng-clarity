@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i0 from "@angular/core";
 import { AfterViewInit, ElementRef, EventEmitter, OnInit } from "@angular/core";
 import { ClrTimelineStepState, ThemeType } from "@clr/angular";

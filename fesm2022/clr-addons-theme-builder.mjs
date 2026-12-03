@@ -821,7 +821,7 @@ var ThemeBuilderComponent = class ThemeBuilderComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ThemeBuilderComponent,
 			deps: [],
@@ -831,7 +831,7 @@ var ThemeBuilderComponent = class ThemeBuilderComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ThemeBuilderComponent,
 			isStandalone: true,
 			selector: "clr-theme-builder",
@@ -1512,7 +1512,7 @@ var ThemeBuilderComponent = class ThemeBuilderComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ThemeBuilderComponent,
 	decorators: [{

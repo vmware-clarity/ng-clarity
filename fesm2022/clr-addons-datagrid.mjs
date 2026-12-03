@@ -120,7 +120,7 @@ var DatagridActionBarComponent = class DatagridActionBarComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridActionBarComponent,
 			deps: [
@@ -134,7 +134,7 @@ var DatagridActionBarComponent = class DatagridActionBarComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: DatagridActionBarComponent,
 			isStandalone: false,
 			selector: "appfx-datagrid-action-bar",
@@ -223,7 +223,7 @@ var DatagridActionBarComponent = class DatagridActionBarComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DatagridActionBarComponent,
 	decorators: [{
@@ -267,7 +267,7 @@ var DatagridColumnsOrderService = class DatagridColumnsOrderService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridColumnsOrderService,
 			deps: [],
@@ -277,7 +277,7 @@ var DatagridColumnsOrderService = class DatagridColumnsOrderService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridColumnsOrderService
 		});
@@ -285,7 +285,7 @@ var DatagridColumnsOrderService = class DatagridColumnsOrderService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DatagridColumnsOrderService,
 	decorators: [{ type: Injectable }]
@@ -383,7 +383,7 @@ var DatagridColumnsOrderDirective = class DatagridColumnsOrderDirective {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridColumnsOrderDirective,
 			deps: [
@@ -397,7 +397,7 @@ var DatagridColumnsOrderDirective = class DatagridColumnsOrderDirective {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: DatagridColumnsOrderDirective,
 			isStandalone: false,
 			selector: "clr-datagrid[appfxDgColumnsOrder]",
@@ -414,7 +414,7 @@ var DatagridColumnsOrderDirective = class DatagridColumnsOrderDirective {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DatagridColumnsOrderDirective,
 	decorators: [{
@@ -492,7 +492,7 @@ var CsvHelperService = class CsvHelperService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: CsvHelperService,
 			deps: [],
@@ -502,7 +502,7 @@ var CsvHelperService = class CsvHelperService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: CsvHelperService
 		});
@@ -510,7 +510,7 @@ var CsvHelperService = class CsvHelperService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: CsvHelperService,
 	decorators: [{ type: Injectable }]
@@ -551,7 +551,7 @@ var DatagridStrings = class DatagridStrings {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridStrings,
 			deps: [],
@@ -561,7 +561,7 @@ var DatagridStrings = class DatagridStrings {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridStrings
 		});
@@ -569,7 +569,7 @@ var DatagridStrings = class DatagridStrings {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DatagridStrings,
 	decorators: [{ type: Injectable }]
@@ -641,7 +641,7 @@ var ExportProviderService = class ExportProviderService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ExportProviderService,
 			deps: [
@@ -660,7 +660,7 @@ var ExportProviderService = class ExportProviderService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ExportProviderService
 		});
@@ -668,7 +668,7 @@ var ExportProviderService = class ExportProviderService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ExportProviderService,
 	decorators: [{ type: Injectable }],
@@ -775,7 +775,7 @@ var DatagridPreserveSelectionDirective = class DatagridPreserveSelectionDirectiv
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridPreserveSelectionDirective,
 			deps: [{
@@ -788,7 +788,7 @@ var DatagridPreserveSelectionDirective = class DatagridPreserveSelectionDirectiv
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: DatagridPreserveSelectionDirective,
 			isStandalone: false,
 			selector: "[appfxPreserveSelection]",
@@ -800,7 +800,7 @@ var DatagridPreserveSelectionDirective = class DatagridPreserveSelectionDirectiv
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DatagridPreserveSelectionDirective,
 	decorators: [{
@@ -842,7 +842,7 @@ var ColumnMoveActionDirective = class ColumnMoveActionDirective {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ColumnMoveActionDirective,
 			deps: [{ token: DatagridColumnsOrderDirective }],
@@ -852,7 +852,7 @@ var ColumnMoveActionDirective = class ColumnMoveActionDirective {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ColumnMoveActionDirective,
 			isStandalone: false,
 			selector: "[appfxColumnMoveAction]",
@@ -868,7 +868,7 @@ var ColumnMoveActionDirective = class ColumnMoveActionDirective {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ColumnMoveActionDirective,
 	decorators: [{
@@ -958,7 +958,7 @@ var ColumnOrderDirective = class ColumnOrderDirective {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ColumnOrderDirective,
 			deps: [
@@ -974,7 +974,7 @@ var ColumnOrderDirective = class ColumnOrderDirective {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ColumnOrderDirective,
 			isStandalone: false,
 			selector: "clr-dg-column[appfxColumnOrder]",
@@ -992,7 +992,7 @@ var ColumnOrderDirective = class ColumnOrderDirective {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ColumnOrderDirective,
 	decorators: [{
@@ -1058,7 +1058,7 @@ var DatagridFilterComponent = class DatagridFilterComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridFilterComponent,
 			deps: [{ token: DatagridStrings }, { token: i4$1.ClrPopoverService }],
@@ -1068,7 +1068,7 @@ var DatagridFilterComponent = class DatagridFilterComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: DatagridFilterComponent,
 			isStandalone: false,
 			selector: "appfx-datagrid-filter",
@@ -1116,7 +1116,7 @@ var DatagridFilterComponent = class DatagridFilterComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DatagridFilterComponent,
 	decorators: [{
@@ -1180,7 +1180,7 @@ var DatagridCellContainerComponent = class DatagridCellContainerComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridCellContainerComponent,
 			deps: [],
@@ -1190,7 +1190,7 @@ var DatagridCellContainerComponent = class DatagridCellContainerComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: DatagridCellContainerComponent,
 			isStandalone: false,
 			selector: "appfx-dg-cell-container",
@@ -1222,7 +1222,7 @@ var DatagridCellContainerComponent = class DatagridCellContainerComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DatagridCellContainerComponent,
 	decorators: [{
@@ -1320,7 +1320,7 @@ var DatagridColumnToggleComponent = class DatagridColumnToggleComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridColumnToggleComponent,
 			deps: [{ token: DatagridStrings }],
@@ -1330,7 +1330,7 @@ var DatagridColumnToggleComponent = class DatagridColumnToggleComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: DatagridColumnToggleComponent,
 			isStandalone: false,
 			selector: "appfx-dg-column-toggle",
@@ -1444,7 +1444,7 @@ var DatagridColumnToggleComponent = class DatagridColumnToggleComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DatagridColumnToggleComponent,
 	decorators: [{
@@ -1503,7 +1503,7 @@ var DatagridFilterContainerComponent = class DatagridFilterContainerComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridFilterContainerComponent,
 			deps: [{ token: i1.ClrDatagridFilter }],
@@ -1513,7 +1513,7 @@ var DatagridFilterContainerComponent = class DatagridFilterContainerComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: DatagridFilterContainerComponent,
 			isStandalone: false,
 			selector: "appfx-dg-filter-container",
@@ -1539,7 +1539,7 @@ var DatagridFilterContainerComponent = class DatagridFilterContainerComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DatagridFilterContainerComponent,
 	decorators: [{
@@ -1604,7 +1604,7 @@ var ExportDatagridComponent = class ExportDatagridComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ExportDatagridComponent,
 			deps: [{ token: DatagridStrings }],
@@ -1614,7 +1614,7 @@ var ExportDatagridComponent = class ExportDatagridComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ExportDatagridComponent,
 			isStandalone: false,
 			selector: "appfx-dg-export",
@@ -1691,7 +1691,7 @@ var ExportDatagridComponent = class ExportDatagridComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ExportDatagridComponent,
 	decorators: [{
@@ -1721,7 +1721,7 @@ var IsRowSelectablePipe = class IsRowSelectablePipe {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: IsRowSelectablePipe,
 			deps: [],
@@ -1731,7 +1731,7 @@ var IsRowSelectablePipe = class IsRowSelectablePipe {
 	static {
 		this.ɵpipe = i0.ɵɵngDeclarePipe({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: IsRowSelectablePipe,
 			isStandalone: false,
@@ -1741,7 +1741,7 @@ var IsRowSelectablePipe = class IsRowSelectablePipe {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: IsRowSelectablePipe,
 	decorators: [{
@@ -2299,7 +2299,7 @@ var DatagridComponent = class DatagridComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridComponent,
 			deps: [
@@ -2322,7 +2322,7 @@ var DatagridComponent = class DatagridComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: DatagridComponent,
 			isStandalone: false,
 			selector: "appfx-datagrid",
@@ -2933,7 +2933,7 @@ var DatagridComponent = class DatagridComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DatagridComponent,
 	decorators: [{
@@ -3080,7 +3080,7 @@ var DatagridPageDirective = class DatagridPageDirective {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridPageDirective,
 			deps: [{
@@ -3093,7 +3093,7 @@ var DatagridPageDirective = class DatagridPageDirective {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: DatagridPageDirective,
 			isStandalone: false,
 			selector: "[datagridPage]",
@@ -3105,7 +3105,7 @@ var DatagridPageDirective = class DatagridPageDirective {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DatagridPageDirective,
 	decorators: [{
@@ -3277,7 +3277,7 @@ var DatagridPersistSettingsDirective = class DatagridPersistSettingsDirective {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridPersistSettingsDirective,
 			deps: [{
@@ -3293,7 +3293,7 @@ var DatagridPersistSettingsDirective = class DatagridPersistSettingsDirective {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: DatagridPersistSettingsDirective,
 			isStandalone: false,
 			selector: "appfx-datagrid[appfxPersistDatagridSettings]",
@@ -3308,7 +3308,7 @@ var DatagridPersistSettingsDirective = class DatagridPersistSettingsDirective {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DatagridPersistSettingsDirective,
 	decorators: [{
@@ -3350,7 +3350,7 @@ var DatagridContentNoWrapDirective = class DatagridContentNoWrapDirective {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridContentNoWrapDirective,
 			deps: [{
@@ -3366,7 +3366,7 @@ var DatagridContentNoWrapDirective = class DatagridContentNoWrapDirective {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: DatagridContentNoWrapDirective,
 			isStandalone: false,
 			selector: "appfx-datagrid",
@@ -3376,7 +3376,7 @@ var DatagridContentNoWrapDirective = class DatagridContentNoWrapDirective {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DatagridContentNoWrapDirective,
 	decorators: [{
@@ -3441,7 +3441,7 @@ var DatagridColumnsOrderModule = class DatagridColumnsOrderModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridColumnsOrderModule,
 			deps: [],
@@ -3451,7 +3451,7 @@ var DatagridColumnsOrderModule = class DatagridColumnsOrderModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridColumnsOrderModule,
 			declarations: [
@@ -3474,7 +3474,7 @@ var DatagridColumnsOrderModule = class DatagridColumnsOrderModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridColumnsOrderModule,
 			imports: [
@@ -3487,7 +3487,7 @@ var DatagridColumnsOrderModule = class DatagridColumnsOrderModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DatagridColumnsOrderModule,
 	decorators: [{
@@ -3541,7 +3541,7 @@ var AppfxDatagridModule = class AppfxDatagridModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxDatagridModule,
 			deps: [],
@@ -3551,7 +3551,7 @@ var AppfxDatagridModule = class AppfxDatagridModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxDatagridModule,
 			declarations: [
@@ -3598,7 +3598,7 @@ var AppfxDatagridModule = class AppfxDatagridModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxDatagridModule,
 			providers: [
@@ -3635,7 +3635,7 @@ var AppfxDatagridModule = class AppfxDatagridModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: AppfxDatagridModule,
 	decorators: [{
@@ -3688,7 +3688,7 @@ var DatagridFeatureStates = class DatagridFeatureStates {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridFeatureStates,
 			deps: [],
@@ -3698,7 +3698,7 @@ var DatagridFeatureStates = class DatagridFeatureStates {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatagridFeatureStates
 		});
@@ -3706,7 +3706,7 @@ var DatagridFeatureStates = class DatagridFeatureStates {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DatagridFeatureStates,
 	decorators: [{ type: Injectable }]

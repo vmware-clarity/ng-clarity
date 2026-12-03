@@ -43,7 +43,7 @@ var IfTabActiveDirective = class IfTabActiveDirective {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: IfTabActiveDirective,
 			deps: [{
@@ -57,7 +57,7 @@ var IfTabActiveDirective = class IfTabActiveDirective {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: IfTabActiveDirective,
 			isStandalone: false,
 			selector: "[appfxIfTabActive]",
@@ -72,7 +72,7 @@ var IfTabActiveDirective = class IfTabActiveDirective {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: IfTabActiveDirective,
 	decorators: [{
@@ -108,7 +108,7 @@ var TabLinksComponent = class TabLinksComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: TabLinksComponent,
 			deps: [{ token: i1$1.WorkflowStrings }, { token: i0.ChangeDetectorRef }],
@@ -118,7 +118,7 @@ var TabLinksComponent = class TabLinksComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: TabLinksComponent,
 			isStandalone: false,
 			selector: "appfx-tab-links",
@@ -153,7 +153,7 @@ var TabLinksComponent = class TabLinksComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: TabLinksComponent,
 	decorators: [{
@@ -203,7 +203,7 @@ var RenderAsButtonDirective = class RenderAsButtonDirective {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: RenderAsButtonDirective,
 			deps: [
@@ -220,7 +220,7 @@ var RenderAsButtonDirective = class RenderAsButtonDirective {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: RenderAsButtonDirective,
 			isStandalone: false,
 			selector: "[renderAsButton]",
@@ -232,7 +232,7 @@ var RenderAsButtonDirective = class RenderAsButtonDirective {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: RenderAsButtonDirective,
 	decorators: [{
@@ -450,7 +450,7 @@ var TabsComponent = class TabsComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: TabsComponent,
 			deps: [
@@ -470,7 +470,7 @@ var TabsComponent = class TabsComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: TabsComponent,
 			isStandalone: false,
 			selector: "appfx-tabs",
@@ -623,7 +623,7 @@ var TabsComponent = class TabsComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: TabsComponent,
 	decorators: [{
@@ -684,7 +684,7 @@ var AppfxTabsModule = class AppfxTabsModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxTabsModule,
 			deps: [],
@@ -694,7 +694,7 @@ var AppfxTabsModule = class AppfxTabsModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxTabsModule,
 			declarations: [
@@ -722,7 +722,7 @@ var AppfxTabsModule = class AppfxTabsModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxTabsModule,
 			imports: [
@@ -737,7 +737,7 @@ var AppfxTabsModule = class AppfxTabsModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: AppfxTabsModule,
 	decorators: [{

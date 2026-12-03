@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i0 from "@angular/core";
 import { ChangeDetectorRef, OnChanges, PipeTransform, SimpleChanges, TemplateRef } from "@angular/core";
 import * as i5 from "@clr/addons/translate";

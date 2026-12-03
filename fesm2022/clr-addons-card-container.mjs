@@ -92,7 +92,7 @@ var PersistenceService = class PersistenceService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: PersistenceService,
 			deps: [],
@@ -102,7 +102,7 @@ var PersistenceService = class PersistenceService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: PersistenceService
 		});
@@ -110,7 +110,7 @@ var PersistenceService = class PersistenceService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: PersistenceService,
 	decorators: [{ type: Injectable }]
@@ -214,7 +214,7 @@ var ContainerService = class ContainerService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ContainerService,
 			deps: [{ token: PersistenceService }],
@@ -224,7 +224,7 @@ var ContainerService = class ContainerService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ContainerService
 		});
@@ -232,7 +232,7 @@ var ContainerService = class ContainerService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ContainerService,
 	decorators: [{ type: Injectable }],
@@ -280,7 +280,7 @@ var A11yService = class A11yService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: A11yService,
 			deps: [{ token: ContainerService }],
@@ -290,7 +290,7 @@ var A11yService = class A11yService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: A11yService
 		});
@@ -298,7 +298,7 @@ var A11yService = class A11yService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: A11yService,
 	decorators: [{ type: Injectable }],
@@ -321,7 +321,7 @@ var DragDropService = class DragDropService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DragDropService,
 			deps: [{ token: ContainerService }],
@@ -331,7 +331,7 @@ var DragDropService = class DragDropService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DragDropService
 		});
@@ -339,7 +339,7 @@ var DragDropService = class DragDropService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DragDropService,
 	decorators: [{ type: Injectable }],
@@ -383,7 +383,7 @@ var LayoutService = class LayoutService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: LayoutService,
 			deps: [{ token: i0.Renderer2 }],
@@ -393,7 +393,7 @@ var LayoutService = class LayoutService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: LayoutService
 		});
@@ -401,7 +401,7 @@ var LayoutService = class LayoutService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: LayoutService,
 	decorators: [{ type: Injectable }],
@@ -501,7 +501,7 @@ var AppfxCardComponent = class AppfxCardComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxCardComponent,
 			deps: [
@@ -522,7 +522,7 @@ var AppfxCardComponent = class AppfxCardComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: AppfxCardComponent,
 			isStandalone: false,
 			selector: "appfx-card",
@@ -664,7 +664,7 @@ var AppfxCardComponent = class AppfxCardComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: AppfxCardComponent,
 	decorators: [{
@@ -780,7 +780,7 @@ var AppfxCardContainerSettingsComponent = class AppfxCardContainerSettingsCompon
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxCardContainerSettingsComponent,
 			deps: [],
@@ -790,7 +790,7 @@ var AppfxCardContainerSettingsComponent = class AppfxCardContainerSettingsCompon
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: AppfxCardContainerSettingsComponent,
 			isStandalone: false,
 			selector: "appfx-card-container-settings",
@@ -899,7 +899,7 @@ var AppfxCardContainerSettingsComponent = class AppfxCardContainerSettingsCompon
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: AppfxCardContainerSettingsComponent,
 	decorators: [{
@@ -1023,7 +1023,7 @@ var AppfxCardContainerComponent = class AppfxCardContainerComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxCardContainerComponent,
 			deps: [
@@ -1037,7 +1037,7 @@ var AppfxCardContainerComponent = class AppfxCardContainerComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: AppfxCardContainerComponent,
 			isStandalone: false,
 			selector: "appfx-card-container",
@@ -1088,7 +1088,7 @@ var AppfxCardContainerComponent = class AppfxCardContainerComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: AppfxCardContainerComponent,
 	decorators: [{
@@ -1132,7 +1132,7 @@ var AppfxCardContainerModule = class AppfxCardContainerModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxCardContainerModule,
 			deps: [],
@@ -1142,7 +1142,7 @@ var AppfxCardContainerModule = class AppfxCardContainerModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxCardContainerModule,
 			declarations: [
@@ -1167,7 +1167,7 @@ var AppfxCardContainerModule = class AppfxCardContainerModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxCardContainerModule,
 			imports: [
@@ -1182,7 +1182,7 @@ var AppfxCardContainerModule = class AppfxCardContainerModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: AppfxCardContainerModule,
 	decorators: [{

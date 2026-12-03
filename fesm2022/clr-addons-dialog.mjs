@@ -127,7 +127,7 @@ var DialogComponent = class DialogComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DialogComponent,
 			deps: [
@@ -149,7 +149,7 @@ var DialogComponent = class DialogComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: DialogComponent,
 			isStandalone: false,
 			selector: "appfx-dialog",
@@ -301,7 +301,7 @@ var DialogComponent = class DialogComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DialogComponent,
 	decorators: [{
@@ -364,7 +364,7 @@ var DialogHeaderComponent = class DialogHeaderComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DialogHeaderComponent,
 			deps: [],
@@ -374,7 +374,7 @@ var DialogHeaderComponent = class DialogHeaderComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: DialogHeaderComponent,
 			isStandalone: false,
 			selector: "appfx-dialog-header",
@@ -387,7 +387,7 @@ var DialogHeaderComponent = class DialogHeaderComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DialogHeaderComponent,
 	decorators: [{
@@ -416,7 +416,7 @@ var ToggleComponent = class ToggleComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ToggleComponent,
 			deps: [],
@@ -426,7 +426,7 @@ var ToggleComponent = class ToggleComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ToggleComponent,
 			isStandalone: false,
 			selector: "appfx-toggle",
@@ -487,7 +487,7 @@ var ToggleComponent = class ToggleComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ToggleComponent,
 	decorators: [{
@@ -518,7 +518,7 @@ var AppfxMultiPageDialogModule = class AppfxMultiPageDialogModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxMultiPageDialogModule,
 			deps: [],
@@ -528,7 +528,7 @@ var AppfxMultiPageDialogModule = class AppfxMultiPageDialogModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxMultiPageDialogModule,
 			declarations: [
@@ -555,7 +555,7 @@ var AppfxMultiPageDialogModule = class AppfxMultiPageDialogModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AppfxMultiPageDialogModule,
 			imports: [
@@ -572,7 +572,7 @@ var AppfxMultiPageDialogModule = class AppfxMultiPageDialogModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: AppfxMultiPageDialogModule,
 	decorators: [{

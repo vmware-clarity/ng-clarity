@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i4 from "@clr/addons/var";
 import { CloseHandler, ModelChange, RelevanceService, Step, StepInternal, StepModel, StepModelHolder, StepValidationState, WizardFooter, WizardFooterConfig, WizardFooterConfig as WizardFooterConfig$1, WorkflowConfigurationService, WorkflowModel, WorkflowModelManager } from "@clr/addons/var";
 import * as i0 from "@angular/core";

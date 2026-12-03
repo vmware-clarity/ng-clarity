@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i5 from "@clr/addons/var";
 import "@clr/addons/workflow/strings";
 import * as i0 from "@angular/core";
