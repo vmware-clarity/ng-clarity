@@ -79,7 +79,8 @@ export class ClrModal implements OnChanges, OnDestroy {
   /** Whether the modal is open: a signal, so that open() and close() also render when called from code. */
   private readonly isOpen = signal(false);
   private readonly closableState = signal(true);
-  private readonly closeButtonAriaLabelState = signal<string>(inject(ClrCommonStringsService).keys.close);
+  /** A custom label; the default reads the common strings, so that it follows localize(). */
+  private readonly closeButtonAriaLabelState = signal<string | undefined>(undefined);
   private readonly sizeState = signal('md');
   private readonly staticBackdropState = signal(true);
   private readonly skipAnimationState = signal(false);
@@ -106,7 +107,7 @@ export class ClrModal implements OnChanges, OnDestroy {
 
   @Input('clrModalCloseButtonAriaLabel')
   get closeButtonAriaLabel(): string {
-    return this.closeButtonAriaLabelState();
+    return this.closeButtonAriaLabelState() || this.commonStrings.keys.close;
   }
   set closeButtonAriaLabel(label: string) {
     this.closeButtonAriaLabelState.set(label);

@@ -11,6 +11,7 @@ import { ClrCommonStringsService } from '@clr/angular/utils';
 import { renderFixture } from '@clr/angular/utils/testing';
 
 import { ClrModal } from './modal';
+import { ClrModalConfigurationService } from './modal-configuration.service';
 import { ClrModalModule } from './modal.module';
 import { ClrSidePanel } from './side-panel';
 import { ClrSidePanelModule } from './side-panel.module';
@@ -213,10 +214,27 @@ describe('Modal change detection: OnPush host driven by signals', () => {
     TestBed.inject(ClrCommonStringsService).localize({
       modalContentStart: 'Start',
       sidePanelPin: 'Pin it',
+      close: 'Schließen',
     });
     await fixture.whenStable();
     expect(query(fixture, 'clr-modal .clr-sr-only').textContent).toBe('Start');
     expect(query(fixture, 'clr-side-panel .pinnable').getAttribute('aria-label')).toBe('Pin it');
+    expect(query(fixture, 'clr-modal .close').getAttribute('aria-label')).toBe('Schließen');
+    expect(query(fixture, 'clr-side-panel .close').getAttribute('aria-label')).toBe('Schließen');
+  });
+
+  it('keeps the host open class in sync when an unbound modal opens from code and closes with Escape', async () => {
+    const modal = rawModal(fixture);
+    const element = fixture.debugElement.queryAll(el => el.componentInstance === modal)[0].nativeElement as HTMLElement;
+    modal.open();
+    await fixture.whenStable();
+    expect(element.classList).toContain('open');
+    expect(element.querySelector('.modal-dialog')).not.toBeNull();
+
+    document.body.dispatchEvent(new KeyboardEvent('keyup', { key: 'Escape', bubbles: true }));
+    await fixture.whenStable();
+    expect(element.classList).not.toContain('open');
+    expect(element.querySelector('.modal-dialog')).toBeNull();
   });
 
   it('refreshes projected content and content added after opening', async () => {
@@ -297,6 +315,40 @@ describe('Modal change detection: OnPush host driven by signals', () => {
     host.backdrop.set(true);
     await fixture.whenStable();
     expect(query(fixture, 'clr-side-panel .modal-backdrop')).not.toBeNull();
+  });
+
+  it('keeps the side panel backdrop and animation out of other modals', async () => {
+    host.backdrop.set(false);
+    host.position.set('bottom');
+    host.panelOpen.set(true);
+    await fixture.whenStable();
+    expect(query(fixture, 'clr-side-panel .modal-backdrop')).toBeNull();
+    expect(host.panel.clrSidePanelBackdrop).toBe(false);
+
+    host.open.set(true);
+    await fixture.whenStable();
+    expect(query(fixture, 'clr-modal .modal-backdrop')).not.toBeNull();
+    expect(host.modal.backdrop).toBe(true);
+    expect(TestBed.inject(ClrModalConfigurationService).fadeMove).toBe('fadeDown');
+  });
+
+  it('keeps a side panel open after unpinning when preventClose was set while pinned', async () => {
+    let alternateCloses = 0;
+    host.panel.altClose.subscribe(() => alternateCloses++);
+    host.panel.open();
+    await fixture.whenStable();
+    host.panel.togglePinned();
+    await fixture.whenStable();
+
+    host.panel.preventClose = true;
+    await fixture.whenStable();
+    host.panel.togglePinned();
+    await fixture.whenStable();
+
+    host.panel.close();
+    await fixture.whenStable();
+    expect(dialog(fixture, 'clr-side-panel')).not.toBeNull();
+    expect(alternateCloses).toBe(1);
   });
 
   it('cleans up the scroll lock and pinned classes when destroyed while open', async () => {
