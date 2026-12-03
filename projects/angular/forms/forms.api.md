@@ -318,7 +318,6 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     protected containerWidth: number | null;
     // (undocumented)
     control: NgControl;
-    protected get controlState(): Signal<Pick<ControlState, 'disabled' | 'invalid' | 'touched'>>;
     // (undocumented)
     get displayField(): string | undefined;
     // (undocumented)
@@ -363,8 +362,6 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     ngAfterContentInit(): void;
     // (undocumented)
     ngAfterViewInit(): void;
-    // (undocumented)
-    ngDoCheck(): void;
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
@@ -2352,7 +2349,7 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, AfterContentCheck
 
 // Warnings were encountered during analysis:
 //
-// dist/clr-angular/types/clr-angular-forms-combobox.d.ts:324:5 - (ae-forgotten-export) The symbol "i1_2" needs to be exported by the entry point clr-angular-forms.d.ts
+// dist/clr-angular/types/clr-angular-forms-combobox.d.ts:317:5 - (ae-forgotten-export) The symbol "i1_2" needs to be exported by the entry point clr-angular-forms.d.ts
 
 // (No @packageDocumentation comment for this package)
 
