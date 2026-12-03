@@ -6939,13 +6939,15 @@ export class ClrSignpost {
     // (undocumented)
     commonStrings: ClrCommonStringsService;
     set customTrigger(trigger: ClrSignpostTrigger);
-    hideTrigger: boolean;
+    get hideTrigger(): boolean;
+    set hideTrigger(value: boolean);
     // (undocumented)
     openAtPoint(point: ClrPopoverPoint, targetElement?: HTMLElement): void;
     // (undocumented)
     get showDefaultTrigger(): boolean;
     // (undocumented)
-    signpostTriggerAriaLabel?: string;
+    get signpostTriggerAriaLabel(): string | undefined;
+    set signpostTriggerAriaLabel(value: string | undefined);
     get useCustomTrigger(): boolean;
     set useCustomTrigger(value: boolean);
     // (undocumented)
@@ -6988,7 +6990,8 @@ export class ClrSignpostContent implements OnDestroy, AfterViewInit {
     get position(): string | ClrPopoverPosition;
     set position(position: string | ClrPopoverPosition);
     // (undocumented)
-    signpostCloseAriaLabel?: string;
+    get signpostCloseAriaLabel(): string | undefined;
+    set signpostCloseAriaLabel(value: string | undefined);
     // (undocumented)
     signpostContentId: string;
     // (undocumented)
@@ -7869,7 +7872,7 @@ export class ClrTooltip {
 }
 
 // @public (undocumented)
-export class ClrTooltipContent implements OnInit {
+export class ClrTooltipContent implements OnInit, OnDestroy {
     // Warning: (ae-forgotten-export) The symbol "TooltipIdService" needs to be exported by the entry point clr-angular.d.ts
     // Warning: (ae-forgotten-export) The symbol "TooltipMouseService" needs to be exported by the entry point clr-angular.d.ts
     constructor(parentHost: ElementRef<HTMLElement>, tooltipIdService: TooltipIdService, el: ElementRef, renderer: Renderer2, popoverService: ClrPopoverService, tooltipMouseService: TooltipMouseService, popoverContent: ClrPopoverContent);
@@ -7878,6 +7881,8 @@ export class ClrTooltipContent implements OnInit {
     // (undocumented)
     get id(): string;
     set id(value: string);
+    // (undocumented)
+    ngOnDestroy(): void;
     // (undocumented)
     ngOnInit(): void;
     // (undocumented)

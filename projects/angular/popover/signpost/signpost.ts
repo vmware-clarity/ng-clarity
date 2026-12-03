@@ -46,13 +46,9 @@ import { ClrSignpostTrigger } from './signpost-trigger';
  *
  */
 export class ClrSignpost {
-  @Input('clrSignpostTriggerAriaLabel') signpostTriggerAriaLabel?: string;
-  /**
-   * Hides the default trigger button. Use when the signpost is opened
-   * programmatically via `openAtPoint()` and no trigger icon is needed.
-   */
-  @Input('clrSignpostHideTrigger') hideTrigger = false;
-
+  // Signals, so that the template also renders values written from code.
+  private readonly triggerAriaLabelState = signal<string | undefined>(undefined);
+  private readonly hideTriggerState = signal(false);
   // Set by the content query, which runs outside this component's own check, so it has to notify.
   private readonly _useCustomTrigger = signal(false);
 
@@ -60,6 +56,26 @@ export class ClrSignpost {
     public commonStrings: ClrCommonStringsService,
     private popoverService: ClrPopoverService
   ) {}
+
+  @Input('clrSignpostTriggerAriaLabel')
+  get signpostTriggerAriaLabel(): string | undefined {
+    return this.triggerAriaLabelState();
+  }
+  set signpostTriggerAriaLabel(value: string | undefined) {
+    this.triggerAriaLabelState.set(value);
+  }
+
+  /**
+   * Hides the default trigger button. Use when the signpost is opened
+   * programmatically via `openAtPoint()` and no trigger icon is needed.
+   */
+  @Input('clrSignpostHideTrigger')
+  get hideTrigger(): boolean {
+    return this.hideTriggerState();
+  }
+  set hideTrigger(value: boolean) {
+    this.hideTriggerState.set(value);
+  }
 
   /**********
    * @property useCustomTrigger

@@ -19,6 +19,7 @@ import {
   OnDestroy,
   Optional,
   PLATFORM_ID,
+  signal,
   ViewChild,
 } from '@angular/core';
 import {
@@ -67,11 +68,12 @@ import { SignpostIdService } from './providers/signpost-id.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrSignpostContent implements OnDestroy, AfterViewInit {
-  @Input('clrSignpostCloseAriaLabel') signpostCloseAriaLabel?: string;
   @ViewChild('closeButton', { read: ElementRef }) closeButton!: ElementRef<HTMLButtonElement>;
 
   signpostContentId = uniqueIdFactory();
 
+  // A signal, so that the template also renders a value written from code.
+  private readonly closeAriaLabelState = signal<string | undefined>(undefined);
   private _position = ClrPopoverPosition.RIGHT_MIDDLE;
 
   constructor(
@@ -80,7 +82,7 @@ export class ClrSignpostContent implements OnDestroy, AfterViewInit {
     parentHost: ElementRef<HTMLElement>,
     private element: ElementRef,
     public commonStrings: ClrCommonStringsService,
-    signpostIdService: SignpostIdService,
+    private signpostIdService: SignpostIdService,
     private signpostFocusManager: SignpostFocusManager,
     @Inject(PLATFORM_ID) private platformId: any,
     @Inject(DOCUMENT) private document: Document,
@@ -96,6 +98,14 @@ export class ClrSignpostContent implements OnDestroy, AfterViewInit {
     popoverService.panelClass.push('clr-signpost-container');
     popoverContent.contentType = ClrPopoverType.SIGNPOST;
     popoverContent.contentAt = this._position;
+  }
+
+  @Input('clrSignpostCloseAriaLabel')
+  get signpostCloseAriaLabel(): string | undefined {
+    return this.closeAriaLabelState();
+  }
+  set signpostCloseAriaLabel(value: string | undefined) {
+    this.closeAriaLabelState.set(value);
   }
 
   /*********
@@ -177,6 +187,10 @@ export class ClrSignpostContent implements OnDestroy, AfterViewInit {
   }
 
   ngOnDestroy() {
+    // The trigger stops pointing at content that is gone, unless newer content already took over.
+    if (this.signpostIdService.id() === this.signpostContentId) {
+      this.signpostIdService.id.set(undefined);
+    }
     if (isPlatformBrowser(this.platformId) && this.element.nativeElement.contains(this.document.activeElement)) {
       this.signpostFocusManager.focusTrigger();
     }

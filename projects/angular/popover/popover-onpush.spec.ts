@@ -9,9 +9,9 @@ import { ChangeDetectionStrategy, Component, signal, ViewChild } from '@angular/
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ClrPopoverService } from '@clr/angular/popover/common';
-import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
+import { ClrDropdown, ClrDropdownModule } from '@clr/angular/popover/dropdown';
 import { ClrSignpost, ClrSignpostContent, ClrSignpostModule, ClrSignpostTrigger } from '@clr/angular/popover/signpost';
-import { ClrTooltipModule, ClrTooltipTrigger } from '@clr/angular/popover/tooltip';
+import { ClrTooltipContent, ClrTooltipModule, ClrTooltipTrigger } from '@clr/angular/popover/tooltip';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
 // These hosts are OnPush and change only through signals or through code that notifies nothing,
@@ -67,6 +67,28 @@ class TooltipHost {
   readonly text = signal('Tooltip text');
 }
 
+// Content in a component of its own: its host bindings live in that component's view, which the
+// trigger's view does not refresh.
+@Component({
+  selector: 'wrapped-tooltip-content',
+  template: `<clr-tooltip-content id="wrapped-tooltip">Wrapped text</clr-tooltip-content>`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
+})
+class WrappedTooltipContent {}
+
+@Component({
+  template: `
+    <clr-tooltip>
+      <button type="button" clrTooltipTrigger>Trigger</button>
+      <wrapped-tooltip-content></wrapped-tooltip-content>
+    </clr-tooltip>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
+})
+class WrappedTooltipHost {}
+
 @Component({
   template: `
     <clr-dropdown [clrCloseMenuOnItemClick]="closeOnItemClick()">
@@ -95,6 +117,24 @@ class DropdownHost {
   readonly closeOnItemClick = signal(true);
   readonly position = signal('bottom-left');
   readonly items = signal(['First', 'Second']);
+}
+
+@Component({
+  template: `
+    <clr-signpost class="static">
+      @if (showContent()) {
+        <clr-signpost-content>Static body</clr-signpost-content>
+      }
+    </clr-signpost>
+    <clr-signpost class="initially-open">
+      <clr-signpost-content *clrIfOpen="true">Open body</clr-signpost-content>
+    </clr-signpost>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
+})
+class SignpostPlacementsHost {
+  readonly showContent = signal(true);
 }
 
 @Component({
@@ -129,7 +169,14 @@ function wait(ms: number) {
 describe('Popover components under an OnPush host', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [SignpostHost, TooltipHost, DropdownHost],
+      declarations: [
+        SignpostHost,
+        SignpostPlacementsHost,
+        TooltipHost,
+        WrappedTooltipHost,
+        WrappedTooltipContent,
+        DropdownHost,
+      ],
       imports: [ClrSignpostModule, ClrTooltipModule, ClrDropdownModule],
     });
   });
@@ -159,6 +206,23 @@ describe('Popover components under an OnPush host', () => {
       host.hideTrigger.set(false);
       await fixture.whenStable();
       expect(defaultTrigger()).not.toBeNull();
+    });
+
+    it('renders inputs written from code', async () => {
+      host.signpost.signpostTriggerAriaLabel = 'Code label';
+      await fixture.whenStable();
+      expect(defaultTrigger().getAttribute('aria-label')).toBe('Code label');
+
+      defaultTrigger().click();
+      await fixture.whenStable();
+      const content = fixture.debugElement.query(By.directive(ClrSignpostContent)).componentInstance;
+      content.signpostCloseAriaLabel = 'Code close';
+      await fixture.whenStable();
+      expect(overlay('clr-signpost-content .close').getAttribute('aria-label')).toBe('Code close');
+
+      host.signpost.hideTrigger = true;
+      await fixture.whenStable();
+      expect(defaultTrigger()).toBeNull();
     });
 
     it('renders common strings localized after the first render', async () => {
@@ -213,7 +277,33 @@ describe('Popover components under an OnPush host', () => {
       await fixture.whenStable();
       expect(trigger.getAttribute('aria-expanded')).toBe('false');
       expect(trigger.classList).not.toContain('active');
+      expect(trigger.hasAttribute('aria-controls')).toBe(false);
       expect(overlay('clr-signpost-content')).toBeNull();
+    });
+
+    it('opens at a point without a trigger', async () => {
+      host.hideTrigger.set(true);
+      await fixture.whenStable();
+      host.signpost.openAtPoint({ x: 20, y: 20 });
+      await fixture.whenStable();
+      expect(overlay('clr-signpost-content')).not.toBeNull();
+
+      host.signpost.openAtPoint({ x: 40, y: 40 });
+      await fixture.whenStable();
+      expect(overlay('clr-signpost-content')).not.toBeNull();
+    });
+
+    it('closes on Escape and returns focus to the trigger', async () => {
+      const trigger = defaultTrigger();
+      trigger.click();
+      await fixture.whenStable();
+      expect(overlay('clr-signpost-content')).not.toBeNull();
+
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      await fixture.whenStable();
+      expect(overlay('clr-signpost-content')).toBeNull();
+      expect(trigger.getAttribute('aria-expanded')).toBe('false');
+      expect(document.activeElement).toBe(trigger);
     });
 
     it('renders the close label and projected content while open', async () => {
@@ -244,19 +334,50 @@ describe('Popover components under an OnPush host', () => {
     });
 
     it('stops following the popover once the trigger is destroyed', async () => {
+      // No default trigger either, so that no other trigger is left to react to the close.
+      host.hideTrigger.set(true);
       host.customTrigger.set(true);
       await fixture.whenStable();
       const service = popoverService(fixture, 'clr-signpost');
       service.open = true;
       await fixture.whenStable();
 
-      const custom: HTMLButtonElement = fixture.nativeElement.querySelector('.custom-trigger');
-      const focus = vi.spyOn(custom, 'focus');
+      const focusOnClose = vi.spyOn(ClrSignpostTrigger.prototype as any, 'focusOnClose');
       host.customTrigger.set(false);
       await fixture.whenStable();
       service.open = false;
       await fixture.whenStable();
-      expect(focus).not.toHaveBeenCalled();
+      expect(focusOnClose).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('signpost placements', () => {
+    let fixture: ComponentFixture<SignpostPlacementsHost>;
+    const trigger = (selector: string) =>
+      fixture.nativeElement.querySelector(`clr-signpost.${selector} .signpost-action`) as HTMLButtonElement;
+
+    beforeEach(async () => {
+      fixture = TestBed.createComponent(SignpostPlacementsHost);
+      fixture.autoDetectChanges();
+      await fixture.whenStable();
+    });
+    afterEach(() => fixture.destroy());
+
+    it('points the trigger at static content, and stops once the content is removed', async () => {
+      const content = fixture.nativeElement.querySelector('clr-signpost.static clr-signpost-content');
+      expect(content.id).toBeTruthy();
+      expect(trigger('static').getAttribute('aria-controls')).toBe(content.id);
+
+      fixture.componentInstance.showContent.set(false);
+      await fixture.whenStable();
+      expect(trigger('static').hasAttribute('aria-controls')).toBe(false);
+    });
+
+    it('renders an initially open signpost as open', () => {
+      expect(trigger('initially-open').getAttribute('aria-expanded')).toBe('true');
+      expect(trigger('initially-open').classList).toContain('active');
+      const controlled = document.getElementById(trigger('initially-open').getAttribute('aria-controls'));
+      expect(controlled.textContent).toContain('Open body');
     });
   });
 
@@ -284,10 +405,31 @@ describe('Popover components under an OnPush host', () => {
     it('describes the trigger with content that is projected later', async () => {
       host.showContent.set(false);
       await fixture.whenStable();
+      expect(trigger().hasAttribute('aria-describedby')).toBe(false);
       host.contentId.set('late-tooltip');
       host.showContent.set(true);
       await fixture.whenStable();
       expect(trigger().getAttribute('aria-describedby')).toBe('late-tooltip');
+    });
+
+    it('renders a content id written from code, also from a component of its own', async () => {
+      const content = fixture.debugElement.query(By.directive(ClrTooltipContent)).componentInstance;
+      content.id = 'code-tooltip';
+      await fixture.whenStable();
+      expect(fixture.nativeElement.querySelector('clr-tooltip-content').id).toBe('code-tooltip');
+      expect(trigger().getAttribute('aria-describedby')).toBe('code-tooltip');
+
+      const wrapped = TestBed.createComponent(WrappedTooltipHost);
+      wrapped.autoDetectChanges();
+      await wrapped.whenStable();
+      const wrappedContent = wrapped.debugElement.query(By.directive(ClrTooltipContent)).componentInstance;
+      wrappedContent.id = 'wrapped-code-tooltip';
+      await wrapped.whenStable();
+      expect(wrapped.nativeElement.querySelector('clr-tooltip-content').id).toBe('wrapped-code-tooltip');
+      expect(wrapped.nativeElement.querySelector('[clrTooltipTrigger]').getAttribute('aria-describedby')).toBe(
+        'wrapped-code-tooltip'
+      );
+      wrapped.destroy();
     });
 
     it('opens on hover, updates size and text while open, and closes after the mouse leaves', async () => {
@@ -371,6 +513,32 @@ describe('Popover components under an OnPush host', () => {
       await wait(0);
       await fixture.whenStable();
       expect(rootDropdown().classList).toContain('open');
+    });
+
+    it('opens at a point from code, also when it is already open', async () => {
+      const dropdown = fixture.debugElement.query(By.directive(ClrDropdown)).componentInstance as ClrDropdown;
+      dropdown.openAtPoint({ x: 20, y: 20 });
+      await fixture.whenStable();
+      expect(rootDropdown().classList).toContain('open');
+      expect(overlay('.dropdown-menu')).not.toBeNull();
+
+      dropdown.openAtPoint({ x: 40, y: 40 });
+      await fixture.whenStable();
+      expect(rootDropdown().classList).toContain('open');
+      expect(overlay('.dropdown-menu')).not.toBeNull();
+    });
+
+    it('closes on Escape and returns focus to the trigger', async () => {
+      rootTrigger().click();
+      await fixture.whenStable();
+      expect(overlay('.dropdown-menu')).not.toBeNull();
+
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      await fixture.whenStable();
+      expect(rootDropdown().classList).not.toContain('open');
+      expect(rootTrigger().getAttribute('aria-expanded')).toBe('false');
+      expect(overlay('.dropdown-menu')).toBeNull();
+      expect(document.activeElement).toBe(rootTrigger());
     });
 
     it('closes on an outside click', async () => {
