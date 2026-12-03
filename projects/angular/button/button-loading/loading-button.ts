@@ -18,7 +18,6 @@ import {
   Output,
   Renderer2,
   signal,
-  untracked,
   ViewChild,
 } from '@angular/core';
 import { ClrLoadingState, LoadingListener, noopAnimations } from '@clr/angular/utils';
@@ -56,8 +55,6 @@ const MIN_BUTTON_WIDTH = 42;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrLoadingButton implements LoadingListener {
-  @Input('disabled') disabled = false;
-
   @Output('clrLoadingChange') clrLoadingChange = new EventEmitter<ClrLoadingState>(false);
 
   buttonState = ClrLoadingState;
@@ -69,6 +66,7 @@ export class ClrLoadingButton implements LoadingListener {
 
   private readonly injector = inject(Injector);
   private readonly _state = signal(ClrLoadingState.DEFAULT);
+  private readonly _disabled = signal(false);
   private checkMarkElement: HTMLElement | undefined;
 
   constructor(
@@ -83,6 +81,15 @@ export class ClrLoadingButton implements LoadingListener {
       afterNextRender(() => (this.enterClass = 'clr-loading-btn-enter'));
     }
     inject(DestroyRef).onDestroy(() => (this.checkMarkElement = undefined));
+  }
+
+  // A signal, so that writing the input from code also renders under OnPush.
+  @Input('disabled')
+  get disabled(): boolean {
+    return this._disabled();
+  }
+  set disabled(disabled: boolean) {
+    this._disabled.set(disabled);
   }
 
   get state(): ClrLoadingState {
@@ -110,9 +117,8 @@ export class ClrLoadingButton implements LoadingListener {
     }
   }
 
-  // Called while the parent view sets the `clrLoading` input: untracked, so that view does not depend on the state.
   loadingStateChange(state: ClrLoadingState): void {
-    if (state === untracked(this._state)) {
+    if (state === this.state) {
       return;
     }
     this._state.set(state);

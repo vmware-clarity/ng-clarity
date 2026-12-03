@@ -51,8 +51,6 @@ import { ButtonInGroupService } from '../providers/button-in-group.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
-  @Input('clrToggleButtonAriaLabel') clrToggleButtonAriaLabel: string = this.commonStrings.keys.rowActions;
-
   @ViewChild('menuToggle') menuToggle!: ElementRef<HTMLElement>;
   @ViewChild('menu') menu!: ElementRef<HTMLElement>;
 
@@ -62,21 +60,33 @@ export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
   InitialFocus = InitialFocus;
 
   protected popoverType = ClrPopoverType.DROPDOWN;
-  private _menuPosition = ClrPopoverPosition.BOTTOM_LEFT;
+  // The inputs are signals, so that writing them from code also renders under OnPush.
+  private readonly _toggleButtonAriaLabel = signal<string | undefined>(undefined);
+  private readonly _menuPosition = signal(ClrPopoverPosition.BOTTOM_LEFT);
   private readonly projectedButtons = signal<ClrButton[]>([]);
   // Both lists follow the projected buttons and their `clrInMenu` input, in the order of the buttons.
   private readonly _inlineButtons = computed(() => this.projectedButtons().filter(button => !button.inMenu));
   private readonly _menuButtons = computed(() => this.projectedButtons().filter(button => button.inMenu));
 
   constructor(
-    // Deprecated: the button group no longer uses this service. It is only kept for compatibility
-    // and will be removed in a future major version.
+    /**
+     * @deprecated The button group no longer uses this service. It will be removed in a future major version.
+     */
     public buttonGroupNewService: ButtonInGroupService,
     private popoverService: ClrPopoverService,
     public commonStrings: ClrCommonStringsService,
     private destroy$: ClrDestroyService,
     private focusHandler: ButtonGroupFocusHandler
   ) {}
+
+  /** Label of the overflow menu toggle. Defaults to the localized `rowActions` common string. */
+  @Input('clrToggleButtonAriaLabel')
+  get clrToggleButtonAriaLabel(): string {
+    return this._toggleButtonAriaLabel() ?? this.commonStrings.keys.rowActions;
+  }
+  set clrToggleButtonAriaLabel(label: string | undefined) {
+    this._toggleButtonAriaLabel.set(label);
+  }
 
   get inlineButtons(): ClrButton[] {
     return this._inlineButtons();
@@ -88,7 +98,7 @@ export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
 
   @Input('clrMenuPosition')
   get menuPosition(): ClrPopoverPosition {
-    return this._menuPosition;
+    return this._menuPosition();
   }
   set menuPosition(pos: ClrPopoverPosition | string) {
     if (!pos) {
@@ -101,7 +111,7 @@ export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
       return;
     }
 
-    this._menuPosition = DROPDOWN_POSITIONS[posIndex];
+    this._menuPosition.set(DROPDOWN_POSITIONS[posIndex]);
   }
 
   get open() {

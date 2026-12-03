@@ -5,13 +5,16 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal, viewChild, viewChildren } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { delay } from '@clr/angular/testing';
 import { ClrCommonStringsService, ClrLoadingModule, ClrLoadingState } from '@clr/angular/utils';
 
+import { ClrButton } from './button-group/button';
+import { ClrButtonGroup } from './button-group/button-group';
 import { ClrButtonGroupModule } from './button-group/button-group.module';
+import { ClrLoadingButton } from './button-loading/loading-button';
 import { ClrLoadingButtonModule } from './button-loading/loading-button.module';
 
 // Every host is OnPush and every change comes from a signal or a native event, never from a forced change detection.
@@ -44,6 +47,8 @@ class ButtonGroupHost {
   readonly fourth = signal(true);
   readonly loading = signal(false);
   readonly clicks = signal(0);
+  readonly group = viewChild.required(ClrButtonGroup);
+  readonly buttons = viewChildren(ClrButton);
 }
 
 @Component({
@@ -69,6 +74,7 @@ class EmptyRoute {}
 class LoadingButtonHost {
   readonly state = signal(ClrLoadingState.DEFAULT);
   readonly disabled = signal(false);
+  readonly button = viewChild.required(ClrLoadingButton);
 }
 
 describe('Button group (zoneless, OnPush host)', () => {
@@ -188,6 +194,45 @@ describe('Button group (zoneless, OnPush host)', () => {
     expect(button('Fourth').querySelector('.spinner')).toBeNull();
   });
 
+  it('moves a button into the menu and back while the menu is open', async () => {
+    await openMenu();
+    host.secondInMenu.set(true);
+    await fixture.whenStable();
+    expect(inlineLabels()).toEqual(['First', 'Third']);
+    expect(menuLabels()).toEqual(['Second', 'Fourth']);
+
+    host.secondInMenu.set(false);
+    await fixture.whenStable();
+    expect(inlineLabels()).toEqual(['First', 'Second', 'Third']);
+    expect(menuLabels()).toEqual(['Fourth']);
+  });
+
+  it('renders inputs written directly on the button and the group', async () => {
+    const [, second] = host.buttons();
+    second.disabled = true;
+    second.classNames = 'btn-outline';
+    second.name = 'second';
+    second.type = 'submit';
+    second.id = 'second-button';
+    host.group().clrToggleButtonAriaLabel = 'More actions';
+    host.group().menuPosition = 'top-right';
+    await fixture.whenStable();
+    expect(button('Second').disabled).toBe(true);
+    expect(button('Second').classList).toContain('btn-outline');
+    expect(button('Second').getAttribute('name')).toBe('second');
+    expect(button('Second').getAttribute('type')).toBe('submit');
+    expect(button('Second').id).toBe('second-button');
+    expect(overflow().querySelector('.dropdown-toggle').getAttribute('aria-label')).toBe('More actions');
+    expect(overflow().classList).toContain('top-right');
+
+    second.inMenu = true;
+    await fixture.whenStable();
+    expect(inlineLabels()).toEqual(['First', 'Third']);
+    await openMenu();
+    expect(menuLabels()).toEqual(['Second', 'Fourth']);
+    expect(button('Second').disabled).toBe(true);
+  });
+
   it('renders a change made after an asynchronous task', async () => {
     setTimeout(() => host.secondInMenu.set(true));
     await delay();
@@ -203,11 +248,14 @@ describe('Button group (zoneless, OnPush host)', () => {
 
   it('shows the common strings localized after the first render', async () => {
     const icon = () => overflow().querySelector('cds-icon');
+    const toggle = () => overflow().querySelector('.dropdown-toggle');
     expect(icon().getAttribute('title')).toBe('More');
+    expect(toggle().getAttribute('aria-label')).toBe('Available actions');
 
-    TestBed.inject(ClrCommonStringsService).localize({ more: 'Plus' });
+    TestBed.inject(ClrCommonStringsService).localize({ more: 'Plus', rowActions: 'Actions disponibles' });
     await fixture.whenStable();
     expect(icon().getAttribute('title')).toBe('Plus');
+    expect(toggle().getAttribute('aria-label')).toBe('Actions disponibles');
   });
 
   it('closes the menu and removes its buttons when the group is destroyed', async () => {
@@ -303,6 +351,16 @@ describe('Loading button (zoneless, OnPush host)', () => {
     expect(element.disabled).toBe(true);
 
     host.disabled.set(false);
+    await fixture.whenStable();
+    expect(element.disabled).toBe(false);
+  });
+
+  it('renders the disabled input written directly', async () => {
+    host.button().disabled = true;
+    await fixture.whenStable();
+    expect(element.disabled).toBe(true);
+
+    host.button().disabled = false;
     await fixture.whenStable();
     expect(element.disabled).toBe(false);
   });
