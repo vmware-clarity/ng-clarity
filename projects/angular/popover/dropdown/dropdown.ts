@@ -44,11 +44,11 @@ export class ClrDropdown implements OnDestroy {
     public parent: ClrDropdown,
     public popoverService: ClrPopoverService,
     public focusHandler: DropdownFocusHandler,
+    // Not used: the open state is a signal. Kept so that subclasses calling super() keep compiling.
     cdr: ChangeDetectorRef,
     dropdownService: RootDropdownService
   ) {
     this.subscriptions.push(dropdownService.changes.subscribe(value => (popoverService.open = value)));
-    this.subscriptions.push(popoverService.openChange.subscribe(() => cdr.markForCheck()));
   }
 
   openAtPoint(point: ClrPopoverPoint, targetElement?: HTMLElement) {
