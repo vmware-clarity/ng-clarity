@@ -10,7 +10,6 @@ import { Injectable } from '@angular/core';
 import { attempt, TIMED_OUT, usableTimeout, withTimeout } from '../attempt';
 import { ClrComponentContext, ClrContextProvider, ClrPublishedContext } from '../interfaces/context.interface';
 import { jsonSafe, REGION_DEPTH } from '../json-safe';
-import type { ResolvedSnapshotOptions } from '../snapshot-options';
 
 /**
  * Registry of live context providers for what no element shows, such as the signed-in user's role; they are
@@ -39,19 +38,24 @@ export class ClrContextRegistryService {
     }
   }
 
-  /** Polls live providers, skipping ones that return `null` or throw; a pending one is reported as loading. */
-  collect(options: ClrContextCollectOptions = {}): ClrComponentContext[] {
+  /**
+   * Polls live providers, skipping ones that return `null` or throw; a pending one is reported as `clr-loading`.
+   * Text longer than `maxTextLength` is cut.
+   * @internal The engine calls it while taking a snapshot.
+   */
+  collect(maxTextLength?: number): ClrComponentContext[] {
     return this.poll().flatMap(({ result }) =>
-      isPromise(result) ? [{ type: CLR_CONTEXT_LOADING_TYPE }] : listOf(reported(result, options))
+      isPromise(result) ? [{ type: LOADING_TYPE }] : listOf(reported(result, maxTextLength))
     );
   }
 
   /**
    * Like {@link collect}, awaiting each pending provider for up to `timeoutMs` (2 seconds by default).
-   * One that fails or takes longer is reported as unavailable, and one unregistered meanwhile is left out.
+   * One that fails or takes longer is reported as `clr-unavailable`, and one unregistered meanwhile is left out.
+   * @internal The engine calls it while taking a snapshot.
    */
-  async collectAsync(options: ClrContextAsyncCollectOptions = {}): Promise<ClrComponentContext[]> {
-    const timeoutMs = usableTimeout(options.timeoutMs, DEFAULT_TIMEOUT_MS);
+  async collectAsync(maxTextLength?: number, timeout?: number): Promise<ClrComponentContext[]> {
+    const timeoutMs = usableTimeout(timeout, DEFAULT_TIMEOUT_MS);
     const polled = this.poll();
     const answers = await Promise.all(
       polled.map(({ provider, result }) => (isPromise(result) ? this.settle(provider, result, timeoutMs) : result))
@@ -61,7 +65,7 @@ export class ClrContextRegistryService {
       if (!this.providers.includes(provider)) {
         return [];
       }
-      return answer === TIMED_OUT ? [{ type: CLR_CONTEXT_UNAVAILABLE_TYPE }] : listOf(reported(answer, options));
+      return answer === TIMED_OUT ? [{ type: UNAVAILABLE_TYPE }] : listOf(reported(answer, maxTextLength));
     });
   }
 
@@ -113,26 +117,11 @@ export class ClrContextRegistryService {
   }
 }
 
-/** How {@link ClrContextRegistryService.collect} collects. */
-export interface ClrContextCollectOptions {
-  /** Cuts text in what providers report. */
-  limits?: ClrContextRegionLimits;
-}
-
-/** How {@link ClrContextRegistryService.collectAsync} collects. */
-export interface ClrContextAsyncCollectOptions extends ClrContextCollectOptions {
-  /** How long to wait for each pending provider. Default `2000`. */
-  timeoutMs?: number;
-}
-
-/** How long text in a provider's report may be. */
-export type ClrContextRegionLimits = Pick<ResolvedSnapshotOptions, 'maxTextLength'>;
-
 /** Type of the placeholder region reported for a provider whose answer is pending. */
-export const CLR_CONTEXT_LOADING_TYPE = 'clr-loading';
+const LOADING_TYPE = 'clr-loading';
 
 /** Type of the placeholder region reported for a provider that failed or did not answer in time. */
-export const CLR_CONTEXT_UNAVAILABLE_TYPE = 'clr-unavailable';
+const UNAVAILABLE_TYPE = 'clr-unavailable';
 
 const DEFAULT_TIMEOUT_MS = 2000;
 
@@ -145,16 +134,17 @@ function isPromise<T>(value: T | Promise<T>): value is Promise<T> {
   return typeof (value as Promise<T> | null)?.then === 'function';
 }
 
-function reported(context: ClrPublishedContext | null, options: ClrContextCollectOptions): ClrComponentContext | null {
-  return attempt(() => copied(context, options), null);
+function reported(context: ClrPublishedContext | null, maxTextLength: number | undefined): ClrComponentContext | null {
+  return attempt(() => copied(context, maxTextLength), null);
 }
 
 function listOf(context: ClrComponentContext | null): ClrComponentContext[] {
   return context ? [context] : [];
 }
 
-function copied(context: ClrPublishedContext | null, options: ClrContextCollectOptions): ClrComponentContext | null {
-  return componentNode(jsonSafe(context, REGION_DEPTH, true, options.limits));
+function copied(context: ClrPublishedContext | null, maxTextLength: number | undefined): ClrComponentContext | null {
+  const limits = maxTextLength === undefined ? undefined : { maxTextLength };
+  return componentNode(jsonSafe(context, REGION_DEPTH, true, limits));
 }
 
 /** The fields a component context has, recursively; anything else would fall outside the published schema. */
