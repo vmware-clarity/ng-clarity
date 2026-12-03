@@ -10,14 +10,15 @@ import {
   Component,
   HostBinding,
   Input,
+  linkedSignal,
   OnChanges,
   OnDestroy,
   OnInit,
   Optional,
-  signal,
   SimpleChanges,
+  WritableSignal,
 } from '@angular/core';
-import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
+import { ZoomLevel, zoomLevelOf, ZoomLevelService } from '@clr/addons/a11y';
 
 import { PropertyViewConfigProvider } from '../property-view-config-provider';
 import {
@@ -45,21 +46,24 @@ export class PropertyViewPropertyComponent implements OnInit, OnChanges, OnDestr
 
   propertyValueComponentModelContent!: PropertyViewPropertyValueComponentModel<unknown>[];
 
-  private readonly assignedIs4xZoomed = signal<boolean | undefined>(undefined);
+  private readonly zoomed4x: WritableSignal<boolean>;
 
   constructor(
     public propertyViewConfigProvider: PropertyViewConfigProvider,
-    @Optional() private zoomLevelService?: ZoomLevelService
-  ) {}
+    @Optional() zoomLevelService?: ZoomLevelService
+  ) {
+    const zoomLevel = zoomLevelOf(zoomLevelService);
+    this.zoomed4x = linkedSignal(() => zoomLevel() === ZoomLevel.x4);
+  }
 
   @HostBinding('class.zoom4x')
   get is4xZoomed(): boolean {
-    // `level?.()` tolerates test doubles of ZoomLevelService without `level`.
-    return this.assignedIs4xZoomed() ?? this.zoomLevelService?.level?.() === ZoomLevel.x4;
+    return this.zoomed4x();
   }
 
+  /** @deprecated The value follows `ZoomLevelService`. A value set here lasts until the next zoom change. */
   set is4xZoomed(value: boolean) {
-    this.assignedIs4xZoomed.set(value);
+    this.zoomed4x.set(value);
   }
 
   ngOnChanges(changes: SimpleChanges): void {

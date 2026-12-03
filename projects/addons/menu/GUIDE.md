@@ -93,13 +93,13 @@ Pass the trigger element as the 4th argument so focus returns to it on close. Fo
 
 - `appfx-menu-action`: `text`, `iconClass` (CSS class on an icon span), `shortcut` (display only), `enabled`, `(handle)`.
 - `appfx-menu-header`: `text`, `iconClass`. `appfx-menu-separator`: no inputs.
-- Nested `appfx-menu [text]` creates a submenu. All items extend `MenuItem` (`id`, plus a `hidden` class field).
+- Nested `appfx-menu [text]` creates a submenu. All items extend `MenuItem` (`id`, plus a `hidden` property you set from code).
 - `MenuComponent`: `show(event, x, y, trigger?)`, `close(event)`, outputs `opened` / `closed`.
 - `MenuOutletService.showMenu(componentRef, event, x, y)` / `closeMenu()` open a dynamically created menu.
 
 ## Rules
 
-- Menu content is static: toggle `[enabled]` on `appfx-menu-action`; `MenuItem.hidden` is not a template input.
+- Menu content is static: toggle `[enabled]` on `appfx-menu-action`; `MenuItem.hidden` is not a template input. Item inputs and `hidden` set from code render, also while the menu is open.
 - Call `event.preventDefault()` on `contextmenu` to suppress the browser menu.
 - Call `close(event)` before `show(...)` when reopening at a new position.
 - `shortcut` is a label only; bind the keyboard shortcut yourself.

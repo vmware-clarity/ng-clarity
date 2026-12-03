@@ -17,18 +17,18 @@ import {
   EventEmitter,
   forwardRef,
   HostListener,
-  inject,
   Input,
-  OnChanges,
+  linkedSignal,
   OnDestroy,
   OnInit,
   Optional,
   Output,
   QueryList,
-  signal,
+  SkipSelf,
   ViewChild,
+  WritableSignal,
 } from '@angular/core';
-import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
+import { ZoomLevel, zoomLevelOf, ZoomLevelService } from '@clr/addons/a11y';
 import type { ClrPopoverPoint } from '@clr/angular/popover/common';
 import { ClrDropdown } from '@clr/angular/popover/dropdown';
 import { Subscription } from 'rxjs';
@@ -49,10 +49,6 @@ import { NestedMenu } from './model/nested-menu';
       provide: MenuItem,
       useExisting: forwardRef(() => MenuComponent),
     },
-    {
-      provide: NestedMenu,
-      useExisting: forwardRef(() => MenuComponent),
-    },
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -64,7 +60,7 @@ import { NestedMenu } from './model/nested-menu';
  * + positioning and scrolling taking into account an encompassing container which in the primary use-case is the viewport
  * + domain specific declarative interface instead of custom HTML markup
  */
-export class MenuComponent extends NestedMenu implements Menu, OnChanges, OnInit, OnDestroy, AfterContentInit {
+export class MenuComponent extends NestedMenu implements Menu, OnInit, OnDestroy, AfterContentInit {
   private trigger?: HTMLElement;
 
   private openingEvent?: Event;
@@ -76,7 +72,14 @@ export class MenuComponent extends NestedMenu implements Menu, OnChanges, OnInit
   /**
    * The text that will be displayed as label of a nested menu
    */
-  @Input() declare text: string;
+  @Input()
+  override get text(): string {
+    return super.text as string;
+  }
+
+  override set text(text: string) {
+    super.text = text;
+  }
 
   @Output() opened: EventEmitter<void> = new EventEmitter<void>();
 
@@ -91,26 +94,25 @@ export class MenuComponent extends NestedMenu implements Menu, OnChanges, OnInit
   ZoomLevel = ZoomLevel;
 
   private subscriptions = new Subscription();
-  private readonly assignedZoomLevel = signal<ZoomLevel | undefined>(undefined);
-  private readonly changeDetectorRef = inject(ChangeDetectorRef);
-  // Set when this menu is nested in another one, which renders it.
-  private readonly parentMenu = inject(NestedMenu, { optional: true, skipSelf: true });
+  private readonly zoomLevel: WritableSignal<ZoomLevel | undefined>;
 
   constructor(
-    /** @deprecated Unused, kept so that subclasses calling `super(cdr, zoomLevelService)` compile. */
-    @Optional() _cdr?: ChangeDetectorRef,
-    @Optional() private zoomLevelService?: ZoomLevelService
+    private cdr: ChangeDetectorRef,
+    @Optional() private zoomLevelService?: ZoomLevelService,
+    // Set when this menu is nested in another one. The outer menu renders this menu's items.
+    @Optional() @SkipSelf() private parentMenu?: MenuComponent
   ) {
     super();
+    this.zoomLevel = linkedSignal(zoomLevelOf(zoomLevelService));
   }
 
   get currentZoomLevel(): ZoomLevel | undefined {
-    // `level?.()` tolerates test doubles of ZoomLevelService without `level`.
-    return this.assignedZoomLevel() ?? this.zoomLevelService?.level?.();
+    return this.zoomLevel();
   }
 
+  /** @deprecated The zoom level follows `ZoomLevelService`. A value set here lasts until the next zoom change. */
   set currentZoomLevel(zoomLevel: ZoomLevel | undefined) {
-    this.assignedZoomLevel.set(zoomLevel);
+    this.zoomLevel.set(zoomLevel);
   }
 
   ngOnInit(): void {
@@ -123,15 +125,6 @@ export class MenuComponent extends NestedMenu implements Menu, OnChanges, OnInit
     this.subscriptions.add(
       this.zoomLevelService.onChange.pipe(distinctUntilChanged(), skip(1)).subscribe(() => this.closed.emit())
     );
-  }
-
-  ngOnChanges(): void {
-    this.parentMenu?.itemChanged();
-  }
-
-  override itemChanged(): void {
-    this.changeDetectorRef.markForCheck();
-    this.parentMenu?.itemChanged();
   }
 
   ngOnDestroy(): void {
@@ -153,6 +146,8 @@ export class MenuComponent extends NestedMenu implements Menu, OnChanges, OnInit
 
   ngAfterContentInit(): void {
     this.menuItems.changes.subscribe(() => {
+      // Render the new item set before reporting the problem. Items are not inputs, so mark the menus that render them.
+      this.renderItemSetChange();
       throw new Error(
         `Dear developer.
 
@@ -193,6 +188,11 @@ export class MenuComponent extends NestedMenu implements Menu, OnChanges, OnInit
       //if the contextmenu is outside close the menu to prevent showing multiple menus
       this.close(event);
     }
+  }
+
+  private renderItemSetChange(): void {
+    this.cdr.markForCheck();
+    this.parentMenu?.renderItemSetChange();
   }
 
   protected menuHasIcons(menuItems: Iterable<MenuItem>): boolean {

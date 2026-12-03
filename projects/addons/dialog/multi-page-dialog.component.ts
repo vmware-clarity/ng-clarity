@@ -12,14 +12,15 @@ import {
   EventEmitter,
   Inject,
   Input,
+  linkedSignal,
   OnDestroy,
   OnInit,
   Optional,
   Output,
-  signal,
   ViewChild,
+  WritableSignal,
 } from '@angular/core';
-import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
+import { ZoomLevel, zoomLevelOf, ZoomLevelService } from '@clr/addons/a11y';
 import { Tabs } from '@clr/addons/tabs';
 import {
   CloseHandler,
@@ -153,7 +154,7 @@ export class DialogComponent implements OnInit, OnDestroy {
   @ViewChild(WorkflowModelMonitor, { static: false }) private debugPopup?: WorkflowModelMonitor;
 
   private readonly defaultMinHeight = '545px';
-  private readonly assignedZoomLevel = signal<ZoomLevel | undefined>(undefined);
+  private readonly zoomLevel: WritableSignal<ZoomLevel>;
 
   #opened = true;
   #subTitle$!: Observable<string>;
@@ -169,11 +170,13 @@ export class DialogComponent implements OnInit, OnDestroy {
      * openModalComponent = false - opened using ModalService.openModal API
      */
     @Inject(modalServiceToken) @Optional() openModalComponent?: boolean,
-    @Optional() private zoomLevelService?: ZoomLevelService
+    @Optional() zoomLevelService?: ZoomLevelService
   ) {
     if (openModalComponent === false) {
       throw new Error('AppFx Dialog must be opened using ModalService.openModalComponent method.');
     }
+    const zoomLevel = zoomLevelOf(zoomLevelService);
+    this.zoomLevel = linkedSignal(() => zoomLevel() ?? ZoomLevel.none);
     this.cancelButtonLabel = workflowStrings.defaultCancelButtonLabel ?? '';
     this.okButtonLabel = workflowStrings.defaultOkButtonLabel ?? '';
   }
@@ -205,12 +208,12 @@ export class DialogComponent implements OnInit, OnDestroy {
   }
 
   get currentZoomLevel(): ZoomLevel {
-    // `level?.()` tolerates test doubles of ZoomLevelService without `level`.
-    return this.assignedZoomLevel() ?? this.zoomLevelService?.level?.() ?? ZoomLevel.none;
+    return this.zoomLevel();
   }
 
+  /** @deprecated The zoom level follows `ZoomLevelService`. A value set here lasts until the next zoom change. */
   set currentZoomLevel(zoomLevel: ZoomLevel) {
-    this.assignedZoomLevel.set(zoomLevel);
+    this.zoomLevel.set(zoomLevel);
   }
 
   get subTitle$(): Observable<string> {

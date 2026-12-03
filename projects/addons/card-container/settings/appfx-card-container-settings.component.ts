@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, signal } from '@angular/core';
 import {
   appfxMissingTranslationToken,
   AppfxTranslateService,
@@ -48,15 +48,24 @@ const sortCardsByTitleFn = (a: AppfxCardInternal, b: AppfxCardInternal) => {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppfxCardContainerSettingsComponent {
-  cards: AppfxCardInternal[] = [];
-
   /**
    * Event Emitter when user wants to show/hide card.
    */
   @Output() toggleCardVisibility: EventEmitter<string> = new EventEmitter();
 
+  // A signal, so that cards written from code (also through `containerCards`) render under OnPush.
+  readonly #cards = signal<AppfxCardInternal[]>([]);
+
   constructor() {
     ClarityIcons.addIcons(cogIcon);
+  }
+
+  get cards(): AppfxCardInternal[] {
+    return this.#cards();
+  }
+
+  set cards(cards: AppfxCardInternal[]) {
+    this.#cards.set(cards);
   }
 
   /**

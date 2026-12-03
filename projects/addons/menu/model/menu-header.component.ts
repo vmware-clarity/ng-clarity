@@ -5,10 +5,9 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, forwardRef, inject, Input, OnChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, forwardRef, Input, signal } from '@angular/core';
 
 import { MenuItem, MenuItemType } from './menu-item.token';
-import { NestedMenu } from './nested-menu';
 
 @Component({
   selector: 'appfx-menu-header',
@@ -22,17 +21,29 @@ import { NestedMenu } from './nested-menu';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class MenuHeaderComponent extends MenuItem implements OnChanges {
+export class MenuHeaderComponent extends MenuItem {
   override type = MenuItemType.header;
 
-  @Input() iconClass!: string;
+  // The menu renders this item, so the inputs are signals: a change renders also when it is written from code.
+  // Both are undefined until bound; the `string` type is kept from the plain fields they replace.
+  readonly #iconClass = signal<string>(undefined as unknown as string);
+  readonly #text = signal<string>(undefined as unknown as string);
 
-  @Input() text!: string;
+  @Input()
+  get iconClass(): string {
+    return this.#iconClass();
+  }
 
-  private readonly menu = inject(NestedMenu, { optional: true });
+  set iconClass(iconClass: string) {
+    this.#iconClass.set(iconClass);
+  }
 
-  ngOnChanges(): void {
-    // The menu renders this item, so it has to learn about the change.
-    this.menu?.itemChanged();
+  @Input()
+  get text(): string {
+    return this.#text();
+  }
+
+  set text(text: string) {
+    this.#text.set(text);
   }
 }

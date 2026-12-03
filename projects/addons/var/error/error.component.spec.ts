@@ -176,6 +176,15 @@ describe('ErrorComponent in an OnPush host', () => {
     expect(fixture.nativeElement.querySelector('.stack-trace').textContent.trim()).toBe('at step');
   });
 
+  it('renders an error written from code', async () => {
+    const component = fixture.debugElement.query(By.directive(ErrorComponent)).componentInstance as ErrorComponent;
+
+    component.error = { data: { message: 'Written error' } } as ActivationError;
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.querySelector('.error-details-block').textContent).toContain('Written error');
+  });
+
   it('emits retry', () => {
     fixture.nativeElement.querySelector('.card-footer button').click();
 

@@ -91,18 +91,22 @@ describe('ZoomLevelIndicatorDirective', () => {
 });
 
 describe('ZoomLevelIndicatorDirective API compatibility', () => {
-  it('tolerates a ZoomLevelService test double without `level`', () => {
+  it('follows `onChange` of a ZoomLevelService test double without `level`', () => {
     const directive = new ZoomLevelIndicatorDirective({ onChange: of(ZoomLevel.x4) } as unknown as ZoomLevelService);
 
-    expect(directive.zoomLevel).toBeUndefined();
+    expect(directive.zoomLevel).toBe(ZoomLevel.x4);
   });
 
-  it('keeps `zoomLevel` writable and the lifecycle methods callable', () => {
-    const directive = new ZoomLevelIndicatorDirective(new ZoomLevelServiceMock() as unknown as ZoomLevelService);
+  it('keeps `zoomLevel` writable until the next zoom change, and the lifecycle methods callable', () => {
+    const zoomLevelService = new ZoomLevelServiceMock();
+    const directive = new ZoomLevelIndicatorDirective(zoomLevelService as unknown as ZoomLevelService);
 
     directive.zoomLevel = ZoomLevel.x2;
 
     expect(directive.zoomLevel).toBe(ZoomLevel.x2);
+
+    zoomLevelService.resizeSubject.next(ZoomLevel.x4);
+    expect(directive.zoomLevel).toBe(ZoomLevel.x4);
     expect(() => {
       directive.ngOnInit();
       directive.ngOnDestroy();

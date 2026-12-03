@@ -7,6 +7,7 @@
 
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { sampleCards, sortCardsFn } from '@clr/addons/testing';
 import { AppfxTranslateModule } from '@clr/addons/translate';
 import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
@@ -102,6 +103,17 @@ describe('AppfxCardContainerSettingsComponent in an OnPush host', () => {
   it('renders new cards given while the menu is open', async () => {
     const [first, ...rest] = fixture.componentInstance.cards();
     fixture.componentInstance.cards.set([{ ...first, hidden: true }, ...rest]);
+    await fixture.whenStable();
+
+    expect(checkboxes().map(checkbox => checkbox.checked)).toEqual([false, ...rest.map(card => !card.hidden)]);
+  });
+
+  it('renders cards written from code while the menu is open', async () => {
+    const settings = fixture.debugElement.query(By.directive(AppfxCardContainerSettingsComponent))
+      .componentInstance as AppfxCardContainerSettingsComponent;
+    const [first, ...rest] = fixture.componentInstance.cards();
+
+    settings.containerCards = [{ ...first, hidden: true }, ...rest];
     await fixture.whenStable();
 
     expect(checkboxes().map(checkbox => checkbox.checked)).toEqual([false, ...rest.map(card => !card.hidden)]);

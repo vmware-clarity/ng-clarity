@@ -651,8 +651,8 @@ describe('Appfx Multi Page Dialog API compatibility', () => {
     );
   }
 
-  it('tolerates a ZoomLevelService test double without `level`', () => {
-    expect(create({ onChange: of(ZoomLevel.x4) }).currentZoomLevel).toBe(ZoomLevel.none);
+  it('follows `onChange` of a ZoomLevelService test double without `level`', () => {
+    expect(create({ onChange: of(ZoomLevel.x4) }).currentZoomLevel).toBe(ZoomLevel.x4);
   });
 
   it('keeps `currentZoomLevel` writable and the lifecycle methods callable', () => {
