@@ -310,9 +310,6 @@ function run<T>(step: Step<T>): T {
   return value as T;
 }
 
-/** The output nests at most this deep, so a snapshot can still be posted to a frame, which clones it recursively. */
-const MAX_TREE_DEPTH = 512;
-
 type DepthCounter = 'depth' | 'redactedDepth' | 'summarizedListDepth' | 'textDepth';
 
 function* within<T>(walk: Walk, counters: readonly DepthCounter[], step: Step<T>): Step<T> {
@@ -725,10 +722,6 @@ function nameSafely(element: Element, role: string | null, walk: Walk): string {
 function* describeNested(parent: ParentNode, walk: Walk, owner: Element | null, looseText?: LooseText): Step {
   // The parent is at level `depth + 1`, so its children would be one level past that.
   if (walk.depth + 1 >= walk.options.depth) {
-    return [];
-  }
-  if (walk.depth + 1 >= MAX_TREE_DEPTH) {
-    walk.truncated = true;
     return [];
   }
   return yield* within(walk, ['depth'], describeChildren(parent, walk, owner, looseText));
