@@ -38,6 +38,7 @@ export class ClrVerticalNavLink implements OnDestroy {
 
   constructor(
     host: ElementRef<HTMLElement>,
+    /** @deprecated Unused; kept for constructor signature compatibility. To be removed in a future major version. */
     ref: ChangeDetectorRef,
     @Optional() @Inject(VerticalNavGroupService) navGroupService: VerticalNavGroupService | null
   ) {

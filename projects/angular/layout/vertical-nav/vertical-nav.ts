@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnDestroy, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnDestroy, Output, signal } from '@angular/core';
 import { ClrCommonStringsService, uniqueIdFactory } from '@clr/angular/utils';
 import { Subscription } from 'rxjs';
 
@@ -27,12 +27,13 @@ import { VerticalNavService } from './providers/vertical-nav.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrVerticalNav implements OnDestroy {
-  @Input('clrVerticalNavToggleLabel') toggleLabel?: string;
   contentId = uniqueIdFactory();
 
   @Output('clrVerticalNavCollapsedChange') private _collapsedChanged = new EventEmitter<boolean>(true);
 
   private _sub: Subscription;
+  // A signal, so that the OnPush template renders the label whether the binding or code sets it.
+  private readonly _toggleLabel = signal<string | undefined>(undefined);
 
   constructor(
     private _navService: VerticalNavService,
@@ -43,6 +44,14 @@ export class ClrVerticalNav implements OnDestroy {
     this._sub = _navService.collapsedChanged.subscribe(value => {
       this._collapsedChanged.emit(value);
     });
+  }
+
+  @Input('clrVerticalNavToggleLabel')
+  get toggleLabel(): string | undefined {
+    return this._toggleLabel();
+  }
+  set toggleLabel(value: string | undefined) {
+    this._toggleLabel.set(value);
   }
 
   @Input('clrVerticalNavCollapsible')
