@@ -11,15 +11,6 @@ import { InterfaceExport } from './interface.model';
 
 export const INTERFACE_EXPORTS: InterfaceExport[] = [
   {
-    name: 'closestContextMark',
-    file: 'projects/angular/utils/context/marks.ts',
-    doc: 'The element, or its closest ancestor, that carries the mark.',
-    tags: [],
-    kind: 'function',
-    signature: 'export function closestContextMark(element: Element, mark: ClrContextMark): Element | null',
-    packages: ['@clr/angular/utils'],
-  },
-  {
     name: 'CLR_CONTEXT_DEFAULT_OPTIONS',
     file: 'projects/angular/ai/contextual/snapshot-options.ts',
     doc: 'Default snapshot options.',
@@ -68,15 +59,6 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
     packages: ['@clr/angular/ai', '@clr/angular/utils'],
   },
   {
-    name: 'CLR_CONTEXT_LOADING_TYPE',
-    file: 'projects/angular/ai/contextual/providers/context-registry.service.ts',
-    doc: 'Type of the placeholder region reported for a provider whose answer is pending.',
-    tags: [],
-    kind: 'const',
-    signature: 'const CLR_CONTEXT_LOADING_TYPE: "clr-loading" = \'clr-loading\'',
-    packages: ['@clr/angular/ai'],
-  },
-  {
     name: 'CLR_CONTEXT_PROTOCOL',
     file: 'projects/angular/ai/contextual/iframe/context-frame-bridge.ts',
     doc: 'Identifier of the framework-agnostic `postMessage` context protocol. A discriminator, never a secret.',
@@ -95,15 +77,6 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
     packages: ['@clr/angular/ai', '@clr/angular/utils'],
   },
   {
-    name: 'CLR_CONTEXT_UNAVAILABLE_TYPE',
-    file: 'projects/angular/ai/contextual/providers/context-registry.service.ts',
-    doc: 'Type of the placeholder region reported for a provider that failed or did not answer in time.',
-    tags: [],
-    kind: 'const',
-    signature: 'const CLR_CONTEXT_UNAVAILABLE_TYPE: "clr-unavailable" = \'clr-unavailable\'',
-    packages: ['@clr/angular/ai'],
-  },
-  {
     name: 'CLR_CONTEXT_UNTRUSTED_OPTION_KEYS',
     file: 'projects/angular/ai/contextual/untrusted-options.ts',
     doc: 'Snapshot options a caller the application does not control may set; content rules are not negotiable.',
@@ -111,15 +84,6 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
     kind: 'const',
     signature:
       "const CLR_CONTEXT_UNTRUSTED_OPTION_KEYS: readonly (keyof ClrContextSnapshotOptions)[] = Object.freeze([ 'depth', 'excludeTypes', 'root', ] as OptionKey[])",
-    packages: ['@clr/angular/ai'],
-  },
-  {
-    name: 'CLR_MUTATION_MAX_OPERATIONS',
-    file: 'projects/angular/ai/contextual/mutation/schema.ts',
-    doc: 'The most operations one `apply()` or `plan()` call takes.',
-    tags: [],
-    kind: 'const',
-    signature: 'const CLR_MUTATION_MAX_OPERATIONS: 50 = 50',
     packages: ['@clr/angular/ai'],
   },
   {
@@ -332,23 +296,6 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
     packages: ['@clr/angular/ai'],
   },
   {
-    name: 'ClrContextAsyncCollectOptions',
-    file: 'projects/angular/ai/contextual/providers/context-registry.service.ts',
-    doc: 'How {@link ClrContextRegistryService.collectAsync} collects.',
-    tags: [],
-    kind: 'interface',
-    signature: 'export interface ClrContextAsyncCollectOptions extends ClrContextCollectOptions',
-    members: [
-      {
-        name: 'timeoutMs',
-        signature: 'timeoutMs?: number',
-        doc: 'How long to wait for each pending provider. Default `2000`.',
-        tags: [],
-      },
-    ],
-    packages: ['@clr/angular/ai'],
-  },
-  {
     name: 'ClrContextChange',
     file: 'projects/angular/ai/contextual/diff.ts',
     doc: 'What changed between two snapshots, so a conversation can send the difference instead of the page.',
@@ -408,23 +355,6 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
         name: 'titleChanged',
         signature: 'titleChanged: boolean',
         doc: 'Whether the document title differs.',
-        tags: [],
-      },
-    ],
-    packages: ['@clr/angular/ai'],
-  },
-  {
-    name: 'ClrContextCollectOptions',
-    file: 'projects/angular/ai/contextual/providers/context-registry.service.ts',
-    doc: 'How {@link ClrContextRegistryService.collect} collects.',
-    tags: [],
-    kind: 'interface',
-    signature: 'export interface ClrContextCollectOptions',
-    members: [
-      {
-        name: 'limits',
-        signature: 'limits?: ClrContextRegionLimits',
-        doc: 'Cuts text in what providers report.',
         tags: [],
       },
     ],
@@ -726,15 +656,6 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
     packages: ['@clr/angular/ai', '@clr/angular/utils'],
   },
   {
-    name: 'ClrContextRegionLimits',
-    file: 'projects/angular/ai/contextual/providers/context-registry.service.ts',
-    doc: "How long text in a provider's report may be.",
-    tags: [],
-    kind: 'type',
-    signature: "export type ClrContextRegionLimits = Pick<ResolvedSnapshotOptions, 'maxTextLength'>;",
-    packages: ['@clr/angular/ai'],
-  },
-  {
     name: 'ClrContextRegistryService',
     file: 'projects/angular/ai/contextual/providers/context-registry.service.ts',
     doc: "Registry of live context providers for what no element shows, such as the signed-in user's role; they are\npolled at snapshot time, so nothing goes stale. Context about an element goes on it with `[clrContext]`.",
@@ -756,15 +677,25 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
       },
       {
         name: 'collect',
-        signature: 'collect(options: ClrContextCollectOptions = {}): ClrComponentContext[]',
-        doc: 'Polls live providers, skipping ones that return `null` or throw; a pending one is reported as loading.',
-        tags: [],
+        signature: 'collect(maxTextLength?: number): ClrComponentContext[]',
+        doc: 'Polls live providers, skipping ones that return `null` or throw; a pending one is reported as `clr-loading`.\nText longer than `maxTextLength` is cut.',
+        tags: [
+          {
+            name: 'internal',
+            text: 'The engine calls it while taking a snapshot.',
+          },
+        ],
       },
       {
         name: 'collectAsync',
-        signature: 'async collectAsync(options: ClrContextAsyncCollectOptions = {}): Promise<ClrComponentContext[]>',
-        doc: 'Like {@link collect}, awaiting each pending provider for up to `timeoutMs` (2 seconds by default).\nOne that fails or takes longer is reported as unavailable, and one unregistered meanwhile is left out.',
-        tags: [],
+        signature: 'async collectAsync(maxTextLength?: number, timeout?: number): Promise<ClrComponentContext[]>',
+        doc: 'Like {@link collect}, awaiting each pending provider for up to `timeoutMs` (2 seconds by default).\nOne that fails or takes longer is reported as `clr-unavailable`, and one unregistered meanwhile is left out.',
+        tags: [
+          {
+            name: 'internal',
+            text: 'The engine calls it while taking a snapshot.',
+          },
+        ],
       },
     ],
     packages: ['@clr/angular/ai'],
@@ -1350,15 +1281,6 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
     tags: [],
     kind: 'function',
     signature: 'export function elementMutatorOf(host: Element): ClrElementMutator | undefined',
-    packages: ['@clr/angular/utils'],
-  },
-  {
-    name: 'hasContextMark',
-    file: 'projects/angular/utils/context/marks.ts',
-    doc: 'Whether the element itself carries the mark.',
-    tags: [],
-    kind: 'function',
-    signature: 'export function hasContextMark(element: Element, mark: ClrContextMark): boolean',
     packages: ['@clr/angular/utils'],
   },
   {

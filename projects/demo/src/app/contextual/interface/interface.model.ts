@@ -66,8 +66,6 @@ export const INTERFACE_AREAS: InterfaceArea[] = [
       'ClrAvailableRoute',
       'CLR_PAGE_CONTEXT_SCHEMA',
       'CLR_PAGE_CONTEXT_SCHEMA_VERSION',
-      'CLR_CONTEXT_LOADING_TYPE',
-      'CLR_CONTEXT_UNAVAILABLE_TYPE',
     ],
   },
   {
@@ -93,9 +91,6 @@ export const INTERFACE_AREAS: InterfaceArea[] = [
       'ClrContextRegistryService',
       'ClrContextProvider',
       'ClrPublishedContext',
-      'ClrContextCollectOptions',
-      'ClrContextAsyncCollectOptions',
-      'ClrContextRegionLimits',
     ],
   },
   {
@@ -135,7 +130,6 @@ export const INTERFACE_AREAS: InterfaceArea[] = [
       'ClrMutationRefusal',
       'CLR_MUTATION_OPERATIONS_SCHEMA',
       'CLR_MUTATION_OPERATIONS_SCHEMA_VERSION',
-      'CLR_MUTATION_MAX_OPERATIONS',
     ],
   },
   {
