@@ -7,11 +7,11 @@
 
 import { getAriaReferenceIds } from '@angular/cdk/a11y';
 import {
-  closestContextMark,
+  CLR_CONTEXT_IGNORE_ATTRIBUTE,
+  CLR_CONTEXT_REDACT_ATTRIBUTE,
   ClrComponentContext,
   ClrContextSnapshotOptions,
   ClrPublishedContext,
-  hasContextMark,
   usableSelectors,
 } from '@clr/angular/utils';
 
@@ -268,7 +268,7 @@ function* describeScope(root: ParentNode, roots: Element[] | null, walk: Walk): 
 
 function withinRedactedAncestry<T>(node: ParentNode, walk: Walk, step: Step<T>): Step<T> {
   const ancestor = node.nodeType === Node.ELEMENT_NODE ? (node as Element).parentElement : null;
-  return within(walk, ancestor && closestContextMark(ancestor, 'redact') ? ['redactedDepth'] : [], step);
+  return within(walk, ancestor && ancestor.closest(`[${CLR_CONTEXT_REDACT_ATTRIBUTE}]`) ? ['redactedDepth'] : [], step);
 }
 
 /**
@@ -396,7 +396,7 @@ function* describeElement(element: Element, walk: Walk, owner: Element | null): 
   }
   walk.visited.count++;
   const counters: DepthCounter[] = [];
-  if (hasContextMark(element, 'redact')) {
+  if (element.hasAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE)) {
     counters.push('redactedDepth');
   }
   if (isDescription(element, walk)) {
@@ -577,7 +577,7 @@ function* describeCellControls(collection: Element, walk: Walk): Step {
     }
     cells.set(
       cell,
-      path.some(element => hasContextMark(element, 'redact'))
+      path.some(element => element.hasAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE))
     );
   }
   const nodes: ClrComponentContext[] = [];
@@ -651,7 +651,7 @@ function* describeFrame(frame: HTMLIFrameElement, walk: Walk): Step {
   const contents = attempt(() => frame.contentDocument, null);
   const roots = contents ? [contents.documentElement, contents.body].filter(root => !!root) : [];
   const ignored = roots.some(root => hidesFromContext(root, walk.excludeSelector));
-  const redacted = walk.redactedDepth > 0 || roots.some(root => hasContextMark(root, 'redact'));
+  const redacted = walk.redactedDepth > 0 || roots.some(root => root.hasAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE));
   // The document title may be a record's name, so it is kept apart as `title` and withheld when redacted.
   const label = nameSafely(frame, null, walk);
   if (label) {
@@ -763,7 +763,7 @@ function isPhrasing(element: Element, walk: Walk): boolean {
     !resolveRole(element) &&
     !element.hasAttribute('title') &&
     !element.hasAttribute('aria-live') &&
-    !hasContextMark(element, 'redact') &&
+    !element.hasAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE) &&
     !hasElementContext(element) &&
     !hasAnnotation(element) &&
     !isLabel(element, walk) &&
@@ -873,7 +873,9 @@ function isRenderedBy(descendant: Element, element: Element): boolean {
 }
 
 function isLeftOutAnyway(element: Element, excludeSelector: string): boolean {
-  return !!closestContextMark(element, 'ignore') || (!!excludeSelector && !!element.closest(excludeSelector));
+  return (
+    !!element.closest(`[${CLR_CONTEXT_IGNORE_ATTRIBUTE}]`) || (!!excludeSelector && !!element.closest(excludeSelector))
+  );
 }
 
 function shouldSkipSubtree(element: Element, walk: Walk): boolean {
