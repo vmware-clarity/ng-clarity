@@ -13,12 +13,15 @@ import { ClrCommonFormsModule } from '@clr/angular/forms/common';
 
 import { ClrCalendar } from './calendar';
 import { ClrDateContainer } from './date-container';
+import { ClrDatepickerViewManager } from './datepicker-view-manager';
 import { ClrDatepickerModule } from './datepicker.module';
 import { ClrWeekday } from './enums/weekday.enum';
 import { DateRangeOption } from './interfaces/date-range.interface';
 import { CalendarViewModel } from './model/calendar-view.model';
 import { CalendarModel } from './model/calendar.model';
 import { DayModel } from './model/day.model';
+import { ViewManagerService } from './providers/view-manager.service';
+import { ClrYearpicker } from './yearpicker';
 
 // The datepicker views are OnPush. Their state lives in signals on the datepicker services,
 // so the views refresh whatever the host strategy is. The hosts below cover both kinds of consumer:
@@ -28,7 +31,7 @@ import { DayModel } from './model/day.model';
   template: `
     <clr-date-container [clrFirstDayOfWeek]="firstDayOfWeek()" [showActionButtons]="actionButtons()">
       <label>Date</label>
-      <input clrDate [ngModel]="date()" (ngModelChange)="date.set($event)" />
+      <input clrDate [ngModel]="date()" (ngModelChange)="date.set($event)" [min]="min()" />
     </clr-date-container>
   `,
   standalone: false,
@@ -36,8 +39,19 @@ import { DayModel } from './model/day.model';
 })
 class OnPushDateHost {
   readonly date = signal('10/15/2026');
+  readonly min = signal('');
   readonly firstDayOfWeek = signal<ClrWeekday>(ClrWeekday.Sunday);
   readonly actionButtons = signal(false);
+}
+
+// An input with no container: the date picker wraps it in a container it creates itself.
+@Component({
+  template: `<input clrDate [ngModel]="date()" (ngModelChange)="date.set($event)" />`,
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class OnPushWrappedHost {
+  readonly date = signal('10/15/2026');
 }
 
 @Component({
@@ -161,7 +175,14 @@ describe('Datepicker OnPush views', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [FormsModule, ReactiveFormsModule, ClrCommonFormsModule, ClrDatepickerModule],
-      declarations: [OnPushDateHost, EagerRangeHost, EagerReactiveHost, EagerContainerHost, EagerHorizontalHost],
+      declarations: [
+        OnPushDateHost,
+        OnPushWrappedHost,
+        EagerRangeHost,
+        EagerReactiveHost,
+        EagerContainerHost,
+        EagerHorizontalHost,
+      ],
     });
   });
 
@@ -214,6 +235,46 @@ describe('Datepicker OnPush views', () => {
       expect(day15.tabIndex).toBe(-1);
       expect(dayButton(22).tabIndex).toBe(0);
       expect(document.activeElement).toBe(dayButton(22));
+    });
+
+    it('moves the focusable day into the next month with the keyboard', async () => {
+      for (const date of [15, 22, 29]) {
+        dayButton(date).dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+        await fixture.whenStable();
+      }
+
+      expect(monthTrigger().textContent.trim()).toBe('Nov');
+      expect(dayButton(5).tabIndex).toBe(0);
+      expect(document.querySelectorAll('.day-btn[tabindex="0"]').length).toBe(1);
+      expect(document.activeElement).toBe(dayButton(5));
+    });
+
+    it('moves the selection when the host changes the value while open', async () => {
+      fixture.componentInstance.date.set('10/20/2026');
+      await fixture.whenStable();
+
+      expect(selectedDays()).toEqual(['20']);
+      expect(dayButton(15).getAttribute('aria-selected')).toBe('false');
+      expect(dayButton(20).getAttribute('aria-selected')).toBe('true');
+    });
+
+    it('disables the days before a min date the host sets while open', async () => {
+      expect(dayButton(9).classList).not.toContain('is-disabled');
+
+      fixture.componentInstance.min.set('2026-10-10');
+      await fixture.whenStable();
+
+      expect(dayButton(9).classList).toContain('is-disabled');
+      expect(dayButton(10).classList).not.toContain('is-disabled');
+    });
+
+    it('switches the view when the view manager service changes it', async () => {
+      const viewManager = fixture.debugElement.query(By.directive(ClrDatepickerViewManager));
+      viewManager.injector.get(ViewManagerService).changeToMonthView();
+      await fixture.whenStable();
+
+      expect(document.querySelector('clr-monthpicker')).not.toBeNull();
+      expect(document.querySelector('clr-daypicker')).toBeNull();
     });
 
     it('switches between the day, month and year views', async () => {
@@ -291,6 +352,44 @@ describe('Datepicker OnPush views', () => {
       expect(selectedDays()).toEqual(['5', '12']);
       expect(document.querySelector('.is-start-range').textContent.trim()).toBe('5');
       expect(document.querySelector('.is-end-range').textContent.trim()).toBe('12');
+
+      fixture.destroy();
+    });
+
+    it('moves the start of the range when the host changes it while open', async () => {
+      const fixture = TestBed.createComponent(EagerRangeHost);
+      await fixture.whenStable();
+      fixture.nativeElement.querySelector('.clr-input-group-icon-action').click();
+      await fixture.whenStable();
+      expect(selectedDays()).toEqual(['5']);
+
+      fixture.componentInstance.start = '10/08/2026';
+      zoneTick(fixture);
+      await fixture.whenStable();
+
+      expect(selectedDays()).toEqual(['8']);
+      expect(document.querySelector('.is-start-range').textContent.trim()).toBe('8');
+      expect(dayButton(5).getAttribute('aria-selected')).toBe('false');
+
+      fixture.destroy();
+    });
+
+    it('moves to the month of a range option the user picks', async () => {
+      const fixture = TestBed.createComponent(EagerRangeHost);
+      fixture.componentInstance.rangeOptions = [
+        { label: 'Early November', value: [new Date(2026, 10, 3), new Date(2026, 10, 6)] },
+      ];
+      await fixture.whenStable();
+      fixture.nativeElement.querySelector('.clr-input-group-icon-action').click();
+      await fixture.whenStable();
+      expect(monthTrigger().textContent.trim()).toBe('Oct');
+
+      document.querySelector<HTMLAnchorElement>('.clr-date-range-picker-nav a').click();
+      await fixture.whenStable();
+
+      expect(monthTrigger().textContent.trim()).toBe('Nov');
+      expect(selectedDays()).toEqual(['3', '6']);
+      expect(inRangeDays()).toEqual(['4', '5']);
 
       fixture.destroy();
     });
@@ -403,6 +502,34 @@ describe('Datepicker OnPush views', () => {
     fixture.destroy();
   });
 
+  it('selects and shows values on an input the date picker wraps itself, in an OnPush host', async () => {
+    const fixture = TestBed.createComponent(OnPushWrappedHost);
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelector('clr-date-container')).not.toBeNull();
+
+    fixture.nativeElement.querySelector('.clr-input-group-icon-action').click();
+    await fixture.whenStable();
+    expect(selectedDays()).toEqual(['15']);
+    dayButton(20).click();
+    await fixture.whenStable();
+
+    expect(overlay()).toBeNull();
+    expect(fixture.componentInstance.date()).toBe('10/20/2026');
+    expect(fixture.nativeElement.querySelector('input').value).toBe('10/20/2026');
+
+    // The input takes focus back on close, and a focused input ignores values set by the host.
+    fixture.nativeElement.querySelector('input').blur();
+    fixture.componentInstance.date.set('11/03/2026');
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelector('input').value).toBe('11/03/2026');
+    fixture.nativeElement.querySelector('.clr-input-group-icon-action').click();
+    await fixture.whenStable();
+    expect(monthTrigger().textContent.trim()).toBe('Nov');
+    expect(selectedDays()).toEqual(['3']);
+
+    fixture.destroy();
+  });
+
   it('removes the calendar and stops listening when the host is destroyed while open', async () => {
     const fixture = TestBed.createComponent(OnPushDateHost);
     await fixture.whenStable();
@@ -416,7 +543,7 @@ describe('Datepicker OnPush views', () => {
     expect(document.querySelector('.day-btn')).toBeNull();
   });
 
-  describe('public members consumers could assign before the OnPush migration', () => {
+  describe('public members that code can call or assign', () => {
     it('keeps ClrDateContainer.focus assignable and in sync with the input focus', async () => {
       const fixture = TestBed.createComponent(OnPushDateHost);
       await fixture.whenStable();
@@ -457,8 +584,31 @@ describe('Datepicker OnPush views', () => {
         ClrWeekday.Sunday,
         { minDate: new DayModel(1900, 0, 1), maxDate: new DayModel(2100, 0, 1) }
       );
+      expect(document.querySelector('.day-btn').textContent.trim()).toBe('27');
+
       calendar.calendarViewModel = replacement;
+      await fixture.whenStable();
+
       expect(calendar.calendarViewModel).toBe(replacement);
+      // 1 January 2020 is a Wednesday, so a Sunday-first grid starts on 29 December.
+      expect(document.querySelector('.day-btn').textContent.trim()).toBe('29');
+      fixture.destroy();
+    });
+
+    it('renders the decade that ClrYearpicker moves to from code', async () => {
+      const fixture = TestBed.createComponent(OnPushDateHost);
+      await fixture.whenStable();
+      fixture.nativeElement.querySelector('.clr-input-group-icon-action').click();
+      await fixture.whenStable();
+      document.querySelector<HTMLButtonElement>('.yearpicker-trigger').click();
+      await fixture.whenStable();
+      const yearpicker: ClrYearpicker = fixture.debugElement.query(By.directive(ClrYearpicker)).componentInstance;
+      expect(document.querySelector('.year-range').textContent.trim()).toBe('2020 - 2029');
+
+      yearpicker.nextDecade();
+      await fixture.whenStable();
+
+      expect(document.querySelector('.year-range').textContent.trim()).toBe('2030 - 2039');
       fixture.destroy();
     });
   });

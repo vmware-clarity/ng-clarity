@@ -15,6 +15,9 @@ import { ClrLocaleDateFormat } from '../utils/locale-date-format';
 
 @Injectable()
 export class DateIOService {
+  minDateChange = new Subject<DayModel>();
+  maxDateChange = new Subject<DayModel>();
+
   /**
    * This is the default range. It approximates the beginning of time to the end of time.
    * The disabled dates are the dates that are not allowed to be selected.
@@ -22,20 +25,20 @@ export class DateIOService {
    * The max date is the latest date that can be selected.
    * Unless a minDate or maxDate is set with the native HTML5 api the range is all dates
    */
-  disabledDates: DateRange = {
+  private readonly _disabledDates = signal<DateRange>({
     minDate: new DayModel(0, 0, 1),
     maxDate: new DayModel(9999, 11, 31),
-  };
-
-  minDateChange = new Subject<DayModel>();
-  maxDateChange = new Subject<DayModel>();
-
-  private readonly dateRangeOptions = signal<DateRangeOption[]>(undefined);
+  });
+  private readonly dateRangeOptions = signal<DateRangeOption[]>([]);
   // Locale-only formatting and parsing; the state above is per date picker.
   private readonly localeDateFormat: ClrLocaleDateFormat;
 
   constructor(localeHelperService: LocaleHelperService) {
     this.localeDateFormat = new ClrLocaleDateFormat(localeHelperService.locale);
+  }
+
+  get disabledDates(): DateRange {
+    return this._disabledDates();
   }
 
   get placeholderText(): string {
@@ -44,28 +47,20 @@ export class DateIOService {
 
   setMinDate(date: string): void {
     // NOTE: I'm expecting consumers to pass one of four things here:
-    //       A proper date string(2019-11-11), null, undefined or empty string ('')
-    if (!date) {
-      // attribute binding was removed, reset back to the beginning of time
-      this.disabledDates.minDate = new DayModel(0, 0, 1);
-    } else {
-      const [year, month, day] = date.split('-').map(n => parseInt(n, 10));
-      this.disabledDates.minDate = new DayModel(year, month - 1, day);
-    }
-    this.minDateChange.next(this.disabledDates.minDate);
+    //       A proper date string(2019-11-11), null, undefined or empty string (''),
+    //       an empty value means the binding was removed: reset back to the beginning of time
+    const minDate = date ? this.toDayModel(date) : new DayModel(0, 0, 1);
+    this._disabledDates.update(dates => ({ ...dates, minDate }));
+    this.minDateChange.next(minDate);
   }
 
   setMaxDate(date: string): void {
     // NOTE: I'm expecting consumers to pass one of four things here:
-    //       A proper date string(2019-11-11), null, undefined or empty string ('')
-    if (!date) {
-      // attribute binding was removed, reset forward to the end of time
-      this.disabledDates.maxDate = new DayModel(9999, 11, 31);
-    } else {
-      const [year, month, day] = date.split('-').map(n => parseInt(n, 10));
-      this.disabledDates.maxDate = new DayModel(year, month - 1, day);
-    }
-    this.maxDateChange.next(this.disabledDates.maxDate);
+    //       A proper date string(2019-11-11), null, undefined or empty string (''),
+    //       an empty value means the binding was removed: reset forward to the end of time
+    const maxDate = date ? this.toDayModel(date) : new DayModel(9999, 11, 31);
+    this._disabledDates.update(dates => ({ ...dates, maxDate }));
+    this.maxDateChange.next(maxDate);
   }
 
   setRangeOptions(rangeOptions: DateRangeOption[]) {
@@ -83,6 +78,11 @@ export class DateIOService {
 
   getDateValueFromDateString(date: string): Date | null {
     return this.localeDateFormat.parse(date);
+  }
+
+  private toDayModel(date: string): DayModel {
+    const [year, month, day] = date.split('-').map(n => parseInt(n, 10));
+    return new DayModel(year, month - 1, day);
   }
 
   private validateDateRangeOptions(rangeOptions: DateRangeOption[]): DateRangeOption[] {

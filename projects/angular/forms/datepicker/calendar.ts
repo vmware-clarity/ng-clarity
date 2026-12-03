@@ -40,12 +40,13 @@ export class ClrCalendar implements OnDestroy {
   private _subs: Subscription[] = [];
 
   /**
-   * Builds a new calendar view each time the displayed month or the first day of the week changes.
-   * Selection and focus are read once here and kept up to date on the view by the subscriptions below.
+   * Builds a new calendar view each time the displayed month, the first day of the week or the disabled dates change.
+   * Focus is read once here and kept up to date on the view by the subscription below.
    */
   private readonly _calendarViewModel = linkedSignal(() => {
     const calendar = this._dateNavigationService.displayedCalendar;
     const firstDayOfWeek = this._localeHelperService.firstDayOfWeek;
+    const disabledDates = this._dateIOService.disabledDates;
     return untracked(
       () =>
         new CalendarViewModel(
@@ -55,7 +56,7 @@ export class ClrCalendar implements OnDestroy {
           this.focusedDay,
           this.today,
           firstDayOfWeek,
-          this._dateIOService.disabledDates
+          disabledDates
         )
     );
   });
@@ -154,8 +155,7 @@ export class ClrCalendar implements OnDestroy {
 
   setSelectedDay(day: DayModel) {
     const hasActionButtons = this._dateNavigationService.hasActionButtons;
-    const selectedDates = this.updateCalendarViewModal(day);
-    this._dateNavigationService.notifySelectedDayChanged(selectedDates, { emitEvent: !hasActionButtons });
+    this._dateNavigationService.notifySelectedDayChanged(this.selectionWith(day), { emitEvent: !hasActionButtons });
     if (!hasActionButtons) {
       this._dateFormControlService.markAsDirty();
       this.validateAndCloseDatePicker();
@@ -166,7 +166,6 @@ export class ClrCalendar implements OnDestroy {
    * Initialize subscriptions to:
    * 1. update the focusable day in the calendar view model.
    * 2. focus on the focusable day in the calendar.
-   * 3. update the selected days in the calendar view model.
    */
   private initializeSubscriptions(): void {
     this._subs.push(
@@ -178,12 +177,6 @@ export class ClrCalendar implements OnDestroy {
     this._subs.push(
       this._dateNavigationService.focusOnCalendarChange.subscribe(() => {
         this._datepickerFocusService.focusCell(this._elRef);
-      })
-    );
-
-    this._subs.push(
-      this._dateNavigationService.refreshCalendarView.subscribe(() => {
-        this.refreshCalendarViewModal();
       })
     );
   }
@@ -199,34 +192,20 @@ export class ClrCalendar implements OnDestroy {
     }
   }
 
-  private updateCalendarViewModal(day: DayModel): DayModel | null | undefined | DateRangeInput {
-    const startDate = this.calendarViewModel.selectedDay || null,
-      isRangePicker = this._dateNavigationService.isRangePicker;
-    let endDate: DayModel | null | undefined = this.calendarViewModel.selectedEndDay || null;
-
-    if (isRangePicker) {
-      if (!startDate || (!!startDate && !!endDate) || (!!startDate && day?.isBefore(startDate))) {
-        this.calendarViewModel.updateSelectedDay(day);
-        if (endDate) {
-          endDate = undefined;
-          this.calendarViewModel.updateSelectedEndDay(endDate);
-        }
-      } else {
-        this.calendarViewModel.updateSelectedEndDay(day);
-      }
-    } else {
-      this.calendarViewModel.updateSelectedDay(day);
+  /**
+   * Returns the selection after the day is picked. In a range picker, the day ends the open range,
+   * or starts a new range when there is no open range or the day is before its start.
+   */
+  private selectionWith(day: DayModel): DayModel | DateRangeInput {
+    if (!this._dateNavigationService.isRangePicker) {
+      return day;
     }
-
-    return isRangePicker
-      ? { startDate: this.calendarViewModel.selectedDay, endDate: this.calendarViewModel.selectedEndDay }
-      : this.calendarViewModel.selectedDay;
-  }
-
-  private refreshCalendarViewModal() {
-    this.calendarViewModel.updateSelectedDay(this._dateNavigationService.selectedDay);
-    if (this._dateNavigationService.isRangePicker) {
-      this.calendarViewModel.updateSelectedEndDay(this._dateNavigationService.selectedEndDay);
+    const startDate = this.selectedDay;
+    const endDate = this.selectedEndDay;
+    if (startDate && !endDate && !day.isBefore(startDate)) {
+      return { startDate, endDate: day };
     }
+    // A null end day is left as it is: notifySelectedDayChanged skips it.
+    return { startDate: day, endDate: endDate ? undefined : endDate };
   }
 }

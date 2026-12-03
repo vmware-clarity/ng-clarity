@@ -10,9 +10,8 @@ import { signal } from '@angular/core';
 import { DayModel } from './day.model';
 
 export class DayViewModel {
-  // The calendar moves selection and focus between days without creating new day views,
-  // so these two flags are signals: the day view that renders them refreshes when they change.
-  private readonly _isSelected = signal(false);
+  // The calendar moves focus between days without creating new day views,
+  // so this flag is a signal: the day view that renders it refreshes when it changes.
   private readonly _isFocusable = signal(false);
 
   constructor(
@@ -20,20 +19,11 @@ export class DayViewModel {
     public isTodaysDate: boolean = false,
     public isExcluded: boolean = false,
     public isDisabled: boolean = false,
-    isSelected: boolean = false,
     isFocusable: boolean = false,
     public isRangeStartDay: boolean = false,
     public isRangeEndDay: boolean = false
   ) {
-    this.isSelected = isSelected;
     this.isFocusable = isFocusable;
-  }
-
-  get isSelected(): boolean {
-    return this._isSelected();
-  }
-  set isSelected(value: boolean) {
-    this._isSelected.set(value);
   }
 
   get isFocusable(): boolean {

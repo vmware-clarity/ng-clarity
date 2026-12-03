@@ -26,6 +26,11 @@ describe('Datepicker', () => {
       let context: TestContext<ClrDay, TestComponent>;
 
       // These flags never change on a rendered day view: the calendar creates a new view instead.
+      function setSelectedDay(day: DayModel) {
+        context.getClarityProvider(DateNavigationService).selectedDay = day;
+        context.detectChanges();
+      }
+
       function setDayView(flags: { isTodaysDate?: boolean; isExcluded?: boolean; isDisabled?: boolean }) {
         const { isTodaysDate = false, isExcluded = false, isDisabled = false } = flags;
         context.testComponent.dayView = new DayViewModel(
@@ -52,14 +57,7 @@ describe('Datepicker', () => {
         it('renders the content based on the input provided', () => {
           expect(context.clarityElement.textContent.trim()).toMatch('1');
 
-          context.testComponent.dayView = new DayViewModel(
-            new DayModel(2018, 0, 25),
-            false,
-            false,
-            false,
-            false,
-            false
-          );
+          context.testComponent.dayView = new DayViewModel(new DayModel(2018, 0, 25));
           context.detectChanges();
 
           expect(context.clarityElement.textContent.trim()).toMatch('25');
@@ -80,18 +78,27 @@ describe('Datepicker', () => {
           expect(button.classList.contains('is-today')).toBe(false);
         });
 
-        it('adds the .is-selected class to the button when the input day view is selected', () => {
+        it('adds the .is-selected class to the button when its day is the selected day', () => {
           const button: HTMLButtonElement = context.clarityElement.children[0];
           expect(button.classList.contains('is-selected')).toBe(false);
-          context.testComponent.dayView.isSelected = true;
-
-          context.detectChanges();
+          setSelectedDay(new DayModel(2018, 0, 1));
           expect(button.classList.contains('is-selected')).toBe(true);
 
-          context.testComponent.dayView.isSelected = false;
-
-          context.detectChanges();
+          setSelectedDay(new DayModel(2018, 0, 2));
           expect(button.classList.contains('is-selected')).toBe(false);
+        });
+
+        it('adds the .is-selected class to the button when its day is the selected end day', () => {
+          const button: HTMLButtonElement = context.clarityElement.children[0];
+          context.getClarityProvider(DateNavigationService).selectedEndDay = new DayModel(2018, 0, 1);
+          context.detectChanges();
+          expect(button.classList.contains('is-selected')).toBe(true);
+        });
+
+        it('does not select a day shown from another month', () => {
+          setDayView({ isExcluded: true });
+          setSelectedDay(new DayModel(2018, 0, 1));
+          expect(context.clarityElement.children[0].classList.contains('is-selected')).toBe(false);
         });
 
         it('adds the .is-excluded class to the button when the input day view is excluded', () => {
@@ -157,18 +164,14 @@ describe('Datepicker', () => {
           const dayBtn: HTMLButtonElement = context.clarityElement.children[0];
           const dvm: DayViewModel = context.clarityDirective.dayView;
 
-          context.testComponent.dayView.isSelected = true;
-
-          context.detectChanges();
+          setSelectedDay(dvm.dayModel);
           expect(dayBtn.getAttribute('aria-label')).toEqual(`${dvm.dayModel.toDateString()} - Selected`);
         });
 
         it('sets aria-selected when the date is selected', () => {
           const button: HTMLButtonElement = context.clarityElement.children[0];
           expect(button.getAttribute('aria-selected')).toBe('false');
-          context.testComponent.dayView.isSelected = true;
-
-          context.detectChanges();
+          setSelectedDay(new DayModel(2018, 0, 1));
           expect(button.getAttribute('aria-selected')).toBe('true');
         });
 
@@ -191,7 +194,7 @@ describe('Datepicker', () => {
           expect(context.clarityDirective.dayView.dayModel.month).toBe(0);
           expect(context.clarityDirective.dayView.dayModel.year).toBe(2018);
           expect(context.clarityDirective.dayView.isTodaysDate).toBe(false);
-          expect(context.clarityDirective.dayView.isSelected).toBe(false);
+          expect(context.clarityDirective.isSelected).toBe(false);
           expect(context.clarityDirective.dayView.isExcluded).toBe(false);
           expect(context.clarityDirective.dayView.isFocusable).toBe(false);
         });
@@ -260,7 +263,6 @@ class TestComponent {
   isToday = false;
   isExcluded = false;
   isDisabled = false;
-  isSelected = false;
   isFocusable = false;
   dayModel: DayModel = new DayModel(2018, 0, 1);
 
@@ -269,7 +271,6 @@ class TestComponent {
     this.isToday,
     this.isExcluded,
     this.isDisabled,
-    this.isSelected,
     this.isFocusable
   );
 }

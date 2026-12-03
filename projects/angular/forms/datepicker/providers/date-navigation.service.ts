@@ -38,7 +38,6 @@ export class DateNavigationService {
   private _selectedDayChange = new Subject<DayModel | null | undefined>();
   private _selectedEndDayChange = new Subject<DayModel | null | undefined>();
   private _focusOnCalendarChange = new Subject<void>();
-  private _refreshCalendarView = new Subject<void>();
   private _focusedDayChange = new Subject<DayModel>();
 
   get today(): DayModel {
@@ -121,13 +120,6 @@ export class DateNavigationService {
   }
 
   /**
-   * This observable lets the subscriber know that the displayed calendar has changed.
-   */
-  get refreshCalendarView(): Observable<void> {
-    return this._refreshCalendarView.asObservable();
-  }
-
-  /**
    * Notifies that the selected day has changed so that the date can be emitted to the user.
    */
   notifySelectedDayChanged(
@@ -151,7 +143,6 @@ export class DateNavigationService {
       const day = dayObject as DayModel | null | undefined;
       this.setSelectedDay(day, emitEvent);
     }
-    this._refreshCalendarView.next();
   }
 
   /**
