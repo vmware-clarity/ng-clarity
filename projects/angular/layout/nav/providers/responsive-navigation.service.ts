@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { Injectable, signal } from '@angular/core';
+import { Injectable, Signal, signal } from '@angular/core';
 import { Observable, ReplaySubject, Subject } from 'rxjs';
 
 import { ResponsiveNavCodes } from '../responsive-nav-codes';
@@ -13,16 +13,13 @@ import { ResponsiveNavControlMessage } from '../responsive-nav-control-message';
 
 @Injectable({ providedIn: 'root' })
 export class ResponsiveNavigationService {
-  /**
-   * The nav level that is open, or `null` when none is. Every control message updates it, so the header triggers,
-   * the nav levels and any consumer reading it share one value.
-   */
-  readonly openNavLevel = signal<number | null>(null);
-
   // The list is mutated in place (its reference is what `registeredNavs` emits), so the signal is configured to
   // notify on every write rather than on reference change. Views reading `responsiveNavList` are refreshed
   // whenever a nav level is registered or unregistered.
   private readonly _responsiveNavList = signal<number[]>([], { equal: () => false });
+
+  // The nav level that is open, or `null` when none is. Only control messages change it.
+  private readonly _openNavLevel = signal<number | null>(null);
 
   private registerNavSubject = new ReplaySubject<number[]>();
   private controlNavSubject = new Subject<ResponsiveNavControlMessage>();
@@ -36,6 +33,14 @@ export class ResponsiveNavigationService {
   }
   set responsiveNavList(value: number[]) {
     this._responsiveNavList.set(value);
+  }
+
+  /**
+   * The nav level that is open, or `null` when none is. Every control message updates it, so the header triggers,
+   * the nav levels and any consumer reading it share one value. Open and close navs with `sendControlMessage()`.
+   */
+  get openNavLevel(): Signal<number | null> {
+    return this._openNavLevel.asReadonly();
   }
 
   get registeredNavs(): Observable<number[]> {
@@ -73,15 +78,12 @@ export class ResponsiveNavigationService {
       const navList = this.responsiveNavList;
       navList.splice(index, 1);
       this._responsiveNavList.set(navList);
-      if (this.openNavLevel() === navLevel) {
-        this.openNavLevel.set(null);
-      }
       this.registerNavSubject.next(navList);
     }
   }
 
   sendControlMessage(controlCode: string, navLevel: number) {
-    this.openNavLevel.update(openNavLevel => openNavLevelAfter(openNavLevel, controlCode, navLevel));
+    this._openNavLevel.update(openNavLevel => openNavLevelAfter(openNavLevel, controlCode, navLevel));
     this.controlNavSubject.next(new ResponsiveNavControlMessage(controlCode, navLevel));
   }
 
@@ -98,6 +100,7 @@ function openNavLevelAfter(openNavLevel: number | null, controlCode: string, nav
       return openNavLevel === navLevel ? null : openNavLevel;
     case ResponsiveNavCodes.NAV_CLOSE_ALL:
       return null;
+    // NAV_TOGGLE only toggles the clr-main-container class; nav levels ignore it, so the open level does too.
     default:
       return openNavLevel;
   }

@@ -138,15 +138,5 @@ describe('ResponsiveNavigationService', () => {
       service.closeAllNavs();
       expect(seen).toEqual([NAV_LEVEL_1, null]);
     });
-
-    it('is cleared when the open level is unregistered', () => {
-      service.registerNav(NAV_LEVEL_1);
-      service.registerNav(NAV_LEVEL_2);
-      service.sendControlMessage(NAV_OPEN, NAV_LEVEL_1);
-      service.unregisterNav(NAV_LEVEL_2);
-      expect(service.openNavLevel()).toBe(NAV_LEVEL_1);
-      service.unregisterNav(NAV_LEVEL_1);
-      expect(service.openNavLevel()).toBeNull();
-    });
   });
 });

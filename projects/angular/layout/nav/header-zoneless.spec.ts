@@ -8,6 +8,7 @@
 import { ApplicationRef, ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
+import { ClrMainContainerModule } from '@clr/angular/layout/main-container';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
 import { ClrHeader } from './header';
@@ -24,7 +25,9 @@ import { ResponsiveNavCodes } from './responsive-nav-codes';
   selector: 'late-nav',
   template: `
     @if (level1()) {
-      <nav class="sidenav" [clr-nav-level]="1"></nav>
+      <nav class="sidenav" [clr-nav-level]="1">
+        <a class="nav-link" href="#" (click)="$event.preventDefault()">Link</a>
+      </nav>
     }
     @if (level2()) {
       <nav class="subnav" [clr-nav-level]="2"></nav>
@@ -44,11 +47,13 @@ class LateNav {
  */
 @Component({
   template: `
-    <clr-header #header [role]="role()">
-      <div class="branding">{{ title() }}</div>
-      <span class="open-level">{{ header.openNavLevel }}</span>
-    </clr-header>
-    <late-nav></late-nav>
+    <clr-main-container>
+      <clr-header #header [role]="role()">
+        <div class="branding">{{ title() }}</div>
+        <span class="open-level">{{ header.openNavLevel }}</span>
+      </clr-header>
+      <late-nav></late-nav>
+    </clr-main-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: false,
@@ -73,12 +78,12 @@ describe('ClrHeader (zoneless, OnPush host)', () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
       declarations: [ZonelessHeaderHost, LateNav],
-      imports: [ClrNavigationModule],
+      imports: [ClrNavigationModule, ClrMainContainerModule],
     });
 
     fixture = TestBed.createComponent(ZonelessHeaderHost);
-    header = fixture.debugElement.children[0].componentInstance;
-    lateNav = fixture.debugElement.children[1].componentInstance;
+    header = fixture.debugElement.query(By.directive(ClrHeader)).componentInstance;
+    lateNav = fixture.debugElement.query(By.directive(LateNav)).componentInstance;
     await fixture.whenStable();
   });
 
@@ -153,6 +158,18 @@ describe('ClrHeader (zoneless, OnPush host)', () => {
       return fixture.nativeElement.querySelector('.open-level').textContent;
     }
 
+    function mainContainerOpen(): { hamburger: boolean; overflow: boolean } {
+      const classList: DOMTokenList = fixture.nativeElement.querySelector('clr-main-container').classList;
+      return {
+        hamburger: classList.contains(ResponsiveNavCodes.NAV_CLASS_HAMBURGER_MENU),
+        overflow: classList.contains(ResponsiveNavCodes.NAV_CLASS_OVERFLOW_MENU),
+      };
+    }
+
+    function closeButtonLabel(level: number): string {
+      return fixture.nativeElement.querySelector(`.clr-nav-level-${level} .clr-nav-close`).getAttribute('aria-label');
+    }
+
     function navLevel(level: number): ClrNavLevel {
       return fixture.debugElement
         .queryAll(By.directive(ClrNavLevel))
@@ -180,6 +197,7 @@ describe('ClrHeader (zoneless, OnPush host)', () => {
       expect(labels()).toEqual(closed);
       expect(openLevelText()).toBe('');
       expect(navLevel(NAV_LEVEL_1).isOpen).toBe(false);
+      expect(mainContainerOpen()).toEqual({ hamburger: false, overflow: false });
     });
 
     it('follows a nav level opened and closed outside the header', async () => {
@@ -272,15 +290,73 @@ describe('ClrHeader (zoneless, OnPush host)', () => {
     it('resets when the open nav level is destroyed and does not carry over to a new one', async () => {
       header.openNav(NAV_LEVEL_1);
       await fixture.whenStable();
+      expect(mainContainerOpen()).toEqual({ hamburger: true, overflow: false });
 
       lateNav.level1.set(false);
       await fixture.whenStable();
       expect(openLevelText()).toBe('');
+      expect(mainContainerOpen()).toEqual({ hamburger: false, overflow: false });
 
       lateNav.level1.set(true);
       await fixture.whenStable();
       expect(labels()).toEqual(closed);
       expect(navLevel(NAV_LEVEL_1).isOpen).toBe(false);
+    });
+
+    it('resets when the open nav level closes on a resize below the large breakpoint', async () => {
+      header.openNav(NAV_LEVEL_2);
+      await fixture.whenStable();
+      expect(mainContainerOpen()).toEqual({ hamburger: false, overflow: true });
+
+      navLevel(NAV_LEVEL_2).onResize({ target: { innerWidth: 320 } } as unknown as Event);
+      await fixture.whenStable();
+      expect(labels()).toEqual(closed);
+      expect(openLevelText()).toBe('');
+      expect(mainContainerOpen()).toEqual({ hamburger: false, overflow: false });
+    });
+
+    it('resets when a nav link in the open nav level is clicked', async () => {
+      header.openNav(NAV_LEVEL_1);
+      await fixture.whenStable();
+
+      // Nav links close the nav level only below the large breakpoint.
+      document.body.style.width = '320px';
+      try {
+        fixture.nativeElement.querySelector('.clr-nav-level-1 .nav-link').click();
+      } finally {
+        document.body.style.width = '';
+      }
+      await fixture.whenStable();
+      expect(labels()).toEqual(closed);
+      expect(openLevelText()).toBe('');
+      expect(navLevel(NAV_LEVEL_1).isOpen).toBe(false);
+    });
+
+    it('labels the close button from the common strings until a label is given', async () => {
+      expect(closeButtonLabel(NAV_LEVEL_1)).toBe('Close navigation menu');
+      expect(closeButtonLabel(NAV_LEVEL_2)).toBe('Close navigation overflow menu');
+
+      TestBed.inject(ClrCommonStringsService).localize({ responsiveNavToggleClose: 'Menü schließen' });
+      await fixture.whenStable();
+      expect(closeButtonLabel(NAV_LEVEL_1)).toBe('Menü schließen');
+
+      navLevel(NAV_LEVEL_2).closeButtonAriaLabel = 'Close actions';
+      await fixture.whenStable();
+      expect(closeButtonLabel(NAV_LEVEL_2)).toBe('Close actions');
+      expect(navLevel(NAV_LEVEL_2).closeButtonAriaLabel).toBe('Close actions');
+    });
+
+    it('opens and closes the nav levels through the deprecated openNavLevel setter', async () => {
+      header.openNavLevel = NAV_LEVEL_1;
+      await fixture.whenStable();
+      expect(navLevel(NAV_LEVEL_1).isOpen).toBe(true);
+      expect(mainContainerOpen()).toEqual({ hamburger: true, overflow: false });
+
+      header.openNavLevel = null;
+      await fixture.whenStable();
+      expect(navLevel(NAV_LEVEL_1).isOpen).toBe(false);
+      expect(labels()).toEqual(closed);
+      expect(mainContainerOpen()).toEqual({ hamburger: false, overflow: false });
     });
 
     it('destroys the close button icon with its nav level', async () => {

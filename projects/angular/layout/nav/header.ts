@@ -56,12 +56,20 @@ export class ClrHeader implements OnDestroy {
     public commonStrings: ClrCommonStringsService
   ) {}
 
-  // The open level lives in ResponsiveNavigationService. It stays writable here to keep the public field working.
+  // The open level lives in ResponsiveNavigationService and is shared by every header.
   get openNavLevel(): number | null {
     return this.responsiveNavService.openNavLevel();
   }
+  /**
+   * @deprecated Use `openNav(navLevel)` or `closeOpenNav()`. Writing the open level opens that nav level, or closes
+   * every nav for `null`, so the header, the nav levels and `clr-main-container` stay in sync.
+   */
   set openNavLevel(value: number | null) {
-    this.responsiveNavService.openNavLevel.set(value);
+    if (value === null) {
+      this.closeOpenNav();
+    } else {
+      this.openNav(value);
+    }
   }
 
   get isNavLevel1OnPage(): boolean {

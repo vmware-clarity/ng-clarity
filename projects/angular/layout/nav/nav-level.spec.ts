@@ -109,19 +109,23 @@ describe('NavLevelDirective', () => {
     it('#sends the open code on controlNavSubject in the service when open() is called', () => {
       const navLevel = testContext.clarityDirective;
       const service = testContext.clarityDirective.responsiveNavService;
-      service.navControl.subscribe((controlMessage: ResponsiveNavControlMessage) => {
-        expect(controlMessage.controlCode).toBe(ResponsiveNavCodes.NAV_OPEN);
-      });
+      const codes: string[] = [];
+      service.navControl.subscribe((controlMessage: ResponsiveNavControlMessage) =>
+        codes.push(controlMessage.controlCode)
+      );
       navLevel.open();
+      expect(codes).toEqual([ResponsiveNavCodes.NAV_OPEN]);
     });
 
     it('#sends the close code on controlNavSubject when close() is called', () => {
       const navLevel = testContext.clarityDirective;
       const service = testContext.clarityDirective.responsiveNavService;
-      service.navControl.subscribe((controlMessage: ResponsiveNavControlMessage) => {
-        expect(controlMessage.controlCode).toBe(ResponsiveNavCodes.NAV_CLOSE);
-      });
+      const codes: string[] = [];
+      service.navControl.subscribe((controlMessage: ResponsiveNavControlMessage) =>
+        codes.push(controlMessage.controlCode)
+      );
       navLevel.close();
+      expect(codes).toEqual([ResponsiveNavCodes.NAV_CLOSE]);
     });
 
     it('#unregisters itself from the registerNavSubject when ngOnDestroy() is called', () => {
