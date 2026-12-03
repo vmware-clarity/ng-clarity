@@ -11,7 +11,12 @@ import { By } from '@angular/platform-browser';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 import { Subject } from 'rxjs';
 
+import { ClrDatagrid } from './datagrid';
+import { ClrDatagridColumn } from './datagrid-column';
+import { ClrDatagridDetail } from './datagrid-detail';
 import { ClrDatagridFilter } from './datagrid-filter';
+import { ClrDatagridPageSize } from './datagrid-page-size';
+import { ClrDatagridPagination } from './datagrid-pagination';
 import { ClrDatagridRow } from './datagrid-row';
 import { ClrDatagridModule } from './datagrid.module';
 import { ClrDatagridFilterInterface } from './interfaces/filter.interface';
@@ -59,7 +64,7 @@ const gridTemplate = (read: Read) => `
       Name
       <clr-dg-filter [clrDgFilter]="filter">Filter</clr-dg-filter>
     </clr-dg-column>
-    <clr-dg-row *clrDgItems="let item of ${read('items')}" [clrDgItem]="item">
+    <clr-dg-row *clrDgItems="let item of ${read('items')}" [clrDgItem]="item" [clrDgSelectable]="item !== ${read('locked')}">
       <clr-dg-cell>{{ item.name }}</clr-dg-cell>
     </clr-dg-row>
     <ng-template [(clrIfDetail)]="detail" let-detail>
@@ -99,6 +104,7 @@ interface HostState {
   detail: Item | null;
   detailHeader: boolean;
   customPlaceholder: boolean;
+  locked: Item | null;
 }
 
 const initialState = (): HostState => ({
@@ -111,6 +117,7 @@ const initialState = (): HostState => ({
   detail: null,
   detailHeader: false,
   customPlaceholder: false,
+  locked: null,
 });
 
 @Component({
@@ -129,6 +136,7 @@ class SignalHost implements Host {
   readonly detail = signal<Item | null>(null);
   readonly detailHeader = signal(false);
   readonly customPlaceholder = signal(false);
+  readonly locked = signal<Item | null>(null);
 
   set(name: keyof HostState, value: unknown) {
     (this[name] as WritableSignal<unknown>).set(value);
@@ -184,6 +192,9 @@ class PlainHost implements Host {
   }
   get customPlaceholder() {
     return this.state.customPlaceholder;
+  }
+  get locked() {
+    return this.state.locked;
   }
 
   set(name: keyof HostState, value: unknown) {
@@ -320,6 +331,50 @@ hosts.forEach(([description, hostType]) => {
       expect(query('.datagrid-detail-pane-content')).toBeNull();
       expect(query('.datagrid').hasAttribute('aria-hidden')).toBe(false);
       expect(query('.datagrid-detail-caret-button.is-open')).toBeNull();
+    });
+
+    it('moves the detail pane to another row set by the application', async () => {
+      const carets = () => queryAll('.datagrid-detail-caret-button').map(caret => caret.classList.contains('is-open'));
+      await change(() => host.set('detail', ITEMS[0]));
+      await change(() => host.set('detail', ITEMS[1]));
+      expect(query('.datagrid-detail-pane-content').textContent).toContain('Pane of b1');
+      expect(carets()).toEqual([false, true, false]);
+    });
+
+    it('locks and unlocks the selection of a row from the application', async () => {
+      await change(() => host.set('locked', ITEMS[1]));
+      expect(rowCheckboxes().map(checkbox => checkbox.disabled)).toEqual([false, true, false]);
+
+      await change(() => host.set('locked', ITEMS[2]));
+      expect(rowCheckboxes().map(checkbox => checkbox.disabled)).toEqual([false, false, true]);
+    });
+
+    it('renders inputs that the application writes directly on the components', async () => {
+      const instance = <C>(type: Type<C>) => fixture.debugElement.query(By.directive(type)).componentInstance as C;
+      await change(() => host.set('pageSizes', true));
+
+      instance(ClrDatagridRow).detailDisabled = true;
+      instance(ClrDatagridRow).skeletonLoading = true;
+      instance(ClrDatagrid).selectAllDisabled = true;
+      instance(ClrDatagridColumn).pinnable = true;
+      instance(ClrDatagridPagination).disableCurrentPageInput = true;
+      instance(ClrDatagridPageSize).pageSizeOptions = [3, 6];
+      await fixture.whenStable();
+      expect(query<HTMLButtonElement>('.datagrid-detail-caret-button').disabled).toBe(true);
+      expect(query('clr-dg-row').classList).toContain('datagrid-row-skeleton');
+      expect(query('.datagrid-header .datagrid-select input').hasAttribute('disabled')).toBe(true);
+      expect(query('.datagrid-column-pin')).not.toBeNull();
+      expect(query('.pagination-current')).toBeNull();
+      expect(queryAll('.pagination-size option').map(option => option.textContent.trim())).toEqual(['3', '6']);
+
+      instance(ClrDatagrid).loadingMoreItems = true;
+      await fixture.whenStable();
+      expect(queryAll('.datagrid-row-loading').length).toBe(2);
+
+      await change(() => host.set('detail', ITEMS[0]));
+      instance(ClrDatagridDetail).ariaLabel = 'Item details';
+      await fixture.whenStable();
+      expect(query('.datagrid-detail-pane-content').getAttribute('aria-label')).toBe('Item details');
     });
 
     it('shows strings localized after it was rendered', async () => {
@@ -461,5 +516,267 @@ describe('ClrDatagrid OnPush (Eager host with plain fields, checked like a Zone.
     row.expandAnimationTrigger = true;
     expect(row.replaced).toBe(true);
     expect(row.expandAnimationTrigger).toBe(true);
+  });
+});
+
+/*
+ * More of the datagrid's state, changed from an OnPush host. The host passes the new values through bindings, so
+ * only the component that receives them is marked for check: the others have to be told through signals.
+ */
+describe('ClrDatagrid OnPush (OnPush host with signals, more cases)', () => {
+  function query<E extends Element = HTMLElement>(fixture: ComponentFixture<unknown>, selector: string): E | null {
+    return fixture.nativeElement.querySelector(selector);
+  }
+
+  function queryAll<E extends Element = HTMLElement>(fixture: ComponentFixture<unknown>, selector: string): E[] {
+    return Array.from(fixture.nativeElement.querySelectorAll(selector));
+  }
+
+  function create<H>(type: Type<H>): ComponentFixture<H> {
+    TestBed.configureTestingModule({ declarations: [type], imports: [ClrDatagridModule] });
+    return TestBed.createComponent(type);
+  }
+
+  describe('tree', () => {
+    interface Node {
+      id: string;
+    }
+
+    @Component({
+      template: `
+        <clr-datagrid [clrDgItemsIdentityFn]="identity">
+          <clr-dg-column>Name</clr-dg-column>
+          <clr-dg-row
+            *clrDgTreeItems="let item of roots; getChildren: getChildren"
+            [clrDgItem]="item"
+            [clrDgExpanded]="item.id === expanded()"
+          >
+            <clr-dg-cell>{{ item.id }}</clr-dg-cell>
+          </clr-dg-row>
+        </clr-datagrid>
+      `,
+      changeDetection: ChangeDetectionStrategy.OnPush,
+      standalone: false,
+    })
+    class TreeHost {
+      readonly roots: Node[] = [{ id: 'a' }, { id: 'b' }];
+      readonly expanded = signal<string | null>(null);
+      readonly requests: Subject<Node[]>[] = [];
+      readonly identity = (node: Node) => node.id;
+      readonly getChildren = () => {
+        const request = new Subject<Node[]>();
+        this.requests.push(request);
+        return request;
+      };
+    }
+
+    let fixture: ComponentFixture<TreeHost>;
+    let host: TreeHost;
+
+    const rows = () => queryAll(fixture, 'clr-dg-row:not(.datagrid-row-loading)');
+    const rowNames = () =>
+      rows().map(row => row.querySelector<HTMLElement>('.datagrid-tree-cell-text').innerText.trim());
+    const masterRow = (index: number) => rows()[index].querySelector('[role=row]');
+    const toggleButton = (index: number) => rows()[index].querySelector('.datagrid-tree-toggle');
+
+    /** The children come back from the server, outside of any view. The tree renders them on the next frame. */
+    async function respond(ids: string[]) {
+      const request = host.requests[host.requests.length - 1];
+      request.next(ids.map(id => ({ id })));
+      request.complete();
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      await fixture.whenStable();
+    }
+
+    beforeEach(async () => {
+      fixture = create(TreeHost);
+      host = fixture.componentInstance;
+      await fixture.whenStable();
+    });
+
+    afterEach(() => {
+      fixture.destroy();
+    });
+
+    it('shows a row loading its children, then the children', async () => {
+      host.expanded.set('a');
+      await fixture.whenStable();
+      expect(masterRow(0).getAttribute('aria-busy')).toBe('true');
+      expect(masterRow(0).getAttribute('aria-expanded')).toBe('true');
+      expect(toggleButton(0).querySelector('.spinner')).not.toBeNull();
+
+      await respond(['a1', 'a2']);
+      expect(rowNames()).toEqual(['a', 'a1', 'a2', 'b']);
+      expect(masterRow(0).getAttribute('aria-busy')).toBeNull();
+      expect(toggleButton(0).querySelector('.spinner')).toBeNull();
+    });
+
+    it('loads the children again for reloadTreeChildren()', async () => {
+      host.expanded.set('a');
+      await fixture.whenStable();
+      await respond(['a1']);
+
+      fixture.debugElement.query(By.directive(ClrDatagrid)).componentInstance.reloadTreeChildren(host.roots[0]);
+      await fixture.whenStable();
+      expect(masterRow(0).getAttribute('aria-busy')).toBe('true');
+
+      await respond(['a1', 'a3']);
+      expect(rowNames()).toEqual(['a', 'a1', 'a3', 'b']);
+    });
+
+    it('is destroyed while a row loads its children', async () => {
+      host.expanded.set('a');
+      await fixture.whenStable();
+
+      expect(() => fixture.destroy()).not.toThrow();
+      expect(host.requests[0].observed).toBe(false);
+    });
+  });
+
+  describe('hide and show columns', () => {
+    @Component({
+      template: `
+        <clr-datagrid>
+          <clr-dg-column>
+            @if (hideable()) {
+              <ng-container *clrDgHideableColumn="{ hidden: nameHidden() }">Name</ng-container>
+            } @else {
+              Name
+            }
+          </clr-dg-column>
+          <clr-dg-column>
+            @if (hideable()) {
+              <ng-container *clrDgHideableColumn>Size</ng-container>
+            } @else {
+              Size
+            }
+          </clr-dg-column>
+          <clr-dg-row *clrDgItems="let item of items" [clrDgItem]="item">
+            <clr-dg-cell>{{ item.name }}</clr-dg-cell>
+            <clr-dg-cell>1</clr-dg-cell>
+          </clr-dg-row>
+          <clr-dg-footer />
+        </clr-datagrid>
+      `,
+      changeDetection: ChangeDetectionStrategy.OnPush,
+      standalone: false,
+    })
+    class HideableHost {
+      readonly items = ITEMS;
+      readonly hideable = signal(true);
+      readonly nameHidden = signal(false);
+    }
+
+    let fixture: ComponentFixture<HideableHost>;
+    let host: HideableHost;
+
+    // The column toggle opens in an overlay, outside of the datagrid.
+    const switches = () => Array.from(document.querySelectorAll<HTMLInputElement>('.switch-content input'));
+
+    beforeEach(() => {
+      fixture = create(HideableHost);
+      host = fixture.componentInstance;
+    });
+
+    afterEach(() => {
+      fixture.destroy();
+    });
+
+    it('shows a column hidden by the application in the column toggle', async () => {
+      await fixture.whenStable();
+      query<HTMLButtonElement>(fixture, '.column-toggle-action').click();
+      await fixture.whenStable();
+      expect(switches().map(input => input.checked)).toEqual([true, true]);
+
+      host.nameHidden.set(true);
+      await fixture.whenStable();
+      expect(switches().map(input => input.checked)).toEqual([false, true]);
+      // The last visible column can't be hidden.
+      expect(switches().map(input => input.disabled)).toEqual([false, true]);
+    });
+
+    it('shows the column toggle for the first hideable column added later', async () => {
+      host.hideable.set(false);
+      await fixture.whenStable();
+      expect(query(fixture, 'clr-dg-column-toggle')).toBeNull();
+
+      host.hideable.set(true);
+      await fixture.whenStable();
+      expect(query(fixture, 'clr-dg-column-toggle')).not.toBeNull();
+    });
+  });
+
+  describe('virtual scroll added later', () => {
+    @Component({
+      template: `
+        <clr-datagrid clrDgSelectionType="multi" style="height: 20rem">
+          <clr-dg-column>Name</clr-dg-column>
+          @if (virtual()) {
+            <ng-template clrVirtualScroll let-item [clrVirtualRowsOf]="items" [clrVirtualRowsItemSize]="36">
+              <clr-dg-row [clrDgItem]="item"
+                ><clr-dg-cell>{{ item.name }}</clr-dg-cell></clr-dg-row
+              >
+            </ng-template>
+          } @else {
+            <clr-dg-row *clrDgItems="let item of items" [clrDgItem]="item">
+              <clr-dg-cell>{{ item.name }}</clr-dg-cell>
+            </clr-dg-row>
+          }
+        </clr-datagrid>
+      `,
+      changeDetection: ChangeDetectionStrategy.OnPush,
+      standalone: false,
+    })
+    class VirtualHost {
+      readonly items = Array.from({ length: 100 }, (_, index) => ({ name: `item ${index}` }));
+      readonly virtual = signal(false);
+    }
+
+    it('shows the spacer of the virtual rows and drops select all', async () => {
+      const fixture = create(VirtualHost);
+      await fixture.whenStable();
+      expect(query(fixture, '.datagrid-header .datagrid-select input')).not.toBeNull();
+      expect(query(fixture, '.datagrid-content-virtual-spacer')).toBeNull();
+
+      fixture.componentInstance.virtual.set(true);
+      await fixture.whenStable();
+      await new Promise(resolve => setTimeout(resolve, 50));
+      await fixture.whenStable();
+      expect(query(fixture, '.datagrid-header .datagrid-select input')).toBeNull();
+      expect(query(fixture, '.datagrid-content-virtual-spacer').style.height).toBe('3600px');
+      fixture.destroy();
+    });
+  });
+
+  describe('expandable rows', () => {
+    @Component({
+      template: `
+        <clr-datagrid>
+          <clr-dg-column>Name</clr-dg-column>
+          <clr-dg-row *clrDgItems="let item of items" [clrDgItem]="item" [clrDgExpanded]="item === expanded()">
+            <clr-dg-cell>{{ item.name }}</clr-dg-cell>
+            <clr-dg-row-detail *clrIfExpanded>Detail of {{ item.name }}</clr-dg-row-detail>
+          </clr-dg-row>
+        </clr-datagrid>
+      `,
+      changeDetection: ChangeDetectionStrategy.OnPush,
+      standalone: false,
+    })
+    class ExpandHost {
+      readonly items = ITEMS;
+      readonly expanded = signal<Item | null>(null);
+    }
+
+    it('expands a row set by the application', async () => {
+      const fixture = create(ExpandHost);
+      await fixture.whenStable();
+
+      fixture.componentInstance.expanded.set(ITEMS[1]);
+      await fixture.whenStable();
+      const carets = queryAll(fixture, '.datagrid-expandable-caret-button');
+      expect(carets.map(caret => caret.getAttribute('aria-expanded'))).toEqual(['false', 'true', 'false']);
+      expect(query(fixture, 'clr-dg-row-detail').textContent).toContain('Detail of b1');
+      fixture.destroy();
+    });
   });
 });
