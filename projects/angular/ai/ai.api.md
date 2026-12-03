@@ -102,11 +102,6 @@ export interface ClrContextChange {
 }
 
 // @public
-export interface ClrContextCollectOptions {
-    limits?: ClrContextRegionLimits;
-}
-
-// @public
 export interface ClrContextConfig {
     extractors?: ClrContextDomExtractor[];
     routes?: boolean;
@@ -166,14 +161,10 @@ export class ClrContextRedact {
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrContextRedact, never>;
 }
 
-// Warning: (ae-forgotten-export) The symbol "ResolvedSnapshotOptions" needs to be exported by the entry point clr-angular-ai.d.ts
-//
-// @public
-export type ClrContextRegionLimits = Pick<ResolvedSnapshotOptions, 'maxTextLength'>;
-
 // @public
 export class ClrContextRegistryService {
-    collect(options?: ClrContextCollectOptions): ClrComponentContext[];
+    // @internal
+    collect(maxTextLength?: number): ClrComponentContext[];
     register(provider: ClrContextProvider): () => void;
     unregister(provider: ClrContextProvider): void;
     // (undocumented)

@@ -10,7 +10,6 @@ import { Injectable } from '@angular/core';
 import { attempt } from '../attempt';
 import { ClrComponentContext, ClrContextProvider, ClrPublishedContext } from '../interfaces/context.interface';
 import { jsonSafe, REGION_DEPTH } from '../json-safe';
-import type { ResolvedSnapshotOptions } from '../snapshot-options';
 
 /**
  * Registry of live context providers for what no element shows, such as the signed-in user's role; they are
@@ -36,12 +35,15 @@ export class ClrContextRegistryService {
     }
   }
 
-  /** Polls live providers, skipping ones that return `null` or throw. */
-  collect(options: ClrContextCollectOptions = {}): ClrComponentContext[] {
+  /**
+   * Polls live providers, skipping ones that return `null` or throw; text longer than `maxTextLength` is cut.
+   * @internal The engine calls it while taking a snapshot.
+   */
+  collect(maxTextLength?: number): ClrComponentContext[] {
     const collected: ClrComponentContext[] = [];
     for (const provider of this.providers) {
       try {
-        const context = attempt(() => copied(provider.getClrContext(), options), null);
+        const context = attempt(() => copied(provider.getClrContext(), maxTextLength), null);
         if (context) {
           collected.push(context);
         }
@@ -53,17 +55,9 @@ export class ClrContextRegistryService {
   }
 }
 
-/** How {@link ClrContextRegistryService.collect} collects. */
-export interface ClrContextCollectOptions {
-  /** Cuts text in what providers report. */
-  limits?: ClrContextRegionLimits;
-}
-
-/** How long text in a provider's report may be. */
-export type ClrContextRegionLimits = Pick<ResolvedSnapshotOptions, 'maxTextLength'>;
-
-function copied(context: ClrPublishedContext | null, options: ClrContextCollectOptions): ClrComponentContext | null {
-  return componentNode(jsonSafe(context, REGION_DEPTH, true, options.limits));
+function copied(context: ClrPublishedContext | null, maxTextLength: number | undefined): ClrComponentContext | null {
+  const limits = maxTextLength === undefined ? undefined : { maxTextLength };
+  return componentNode(jsonSafe(context, REGION_DEPTH, true, limits));
 }
 
 /** The fields a component context has, recursively; anything else would fall outside the published schema. */
