@@ -383,11 +383,15 @@ function coerceSelect(target: WriteTarget, proposed: unknown): Coerced {
 
 /**
  * The value the select's form control holds for the option: its `ngValue`, looked up by Angular's select accessors
- * with `_getOptionValue`, or else the option's value.
+ * with `_getOptionValue`, or else the option's value. A bound `null` is a value, not a miss.
  */
 function boundValueOf(target: WriteTarget, option: HTMLOptionElement): unknown {
   const accessor = target.ngControl?.valueAccessor as { _getOptionValue?: (id: string) => unknown } | null | undefined;
-  return attempt(() => accessor?._getOptionValue?.(option.value), undefined) ?? option.value;
+  const getOptionValue = accessor?._getOptionValue;
+  if (typeof getOptionValue !== 'function') {
+    return option.value;
+  }
+  return attempt(() => getOptionValue.call(accessor, option.value), option.value);
 }
 
 function coerceRadio(target: WriteTarget, proposed: unknown): Coerced {
