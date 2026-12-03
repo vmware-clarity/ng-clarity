@@ -345,7 +345,8 @@ export class ClrTabContent implements OnDestroy {
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
-    tabContentId: string;
+    get tabContentId(): string;
+    set tabContentId(id: string);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrTabContent, "clr-tab-content", never, {
         "tabContentId": {
@@ -504,7 +505,8 @@ export class ClrTabs implements AfterContentInit, OnDestroy {
 // @public (undocumented)
 export class ClrTabsActions {
     // (undocumented)
-    position: ClrTabsActionsPosition;
+    get position(): ClrTabsActionsPosition;
+    set position(position: ClrTabsActionsPosition);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrTabsActions, "clr-tabs-actions", never, {
         "position": {
@@ -734,7 +736,7 @@ export class ResponsiveNavigationService {
 
 // Warnings were encountered during analysis:
 //
-// dist/clr-angular/types/clr-angular-layout-tabs.d.ts:149:5 - (ae-forgotten-export) The symbol "i1_3" needs to be exported by the entry point clr-angular-layout.d.ts
+// dist/clr-angular/types/clr-angular-layout-tabs.d.ts:156:5 - (ae-forgotten-export) The symbol "i1_3" needs to be exported by the entry point clr-angular-layout.d.ts
 
 // (No @packageDocumentation comment for this package)
 

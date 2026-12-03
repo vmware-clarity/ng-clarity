@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { Injectable, signal, ViewContainerRef } from '@angular/core';
+import { computed, Injectable, signal, ViewContainerRef } from '@angular/core';
 
 import { TabsLayout } from '../enums/tabs-layout.enum';
 import { ClrTab } from '../tab';
@@ -14,9 +14,13 @@ import { ClrTab } from '../tab';
 export class TabsService {
   tabContentViewContainer!: ViewContainerRef;
 
-  // A signal, so that the OnPush tabs views refresh when the layout is set from code.
+  // Signals, so that the OnPush tabs views refresh when tabs are added or removed, or the layout is set from code.
   private readonly _layout = signal<TabsLayout | string>(TabsLayout.HORIZONTAL);
-  private _children: ClrTab[] = [];
+  private readonly _children = signal<ClrTab[]>([]);
+  private readonly _activeTab = computed(() => this.children.find(tab => tab.active));
+  private readonly _overflowTabs = computed(() =>
+    this.layout === TabsLayout.VERTICAL ? [] : this.children.filter(tab => tab.tabLink.inOverflow)
+  );
 
   get layout(): TabsLayout | string {
     return this._layout();
@@ -26,31 +30,22 @@ export class TabsService {
   }
 
   get children() {
-    return this._children;
+    return this._children();
   }
 
   get activeTab() {
-    return this.children.find((tab: ClrTab) => {
-      return tab.active;
-    });
+    return this._activeTab();
   }
 
   get overflowTabs() {
-    if (this.layout === TabsLayout.VERTICAL) {
-      return [];
-    } else {
-      return this.children.filter((tab: ClrTab) => tab.tabLink.inOverflow === true);
-    }
+    return this._overflowTabs();
   }
 
   register(tab: ClrTab) {
-    this._children.push(tab);
+    this._children.update(children => [...children, tab]);
   }
 
   unregister(tab: ClrTab) {
-    const index = this.children.indexOf(tab);
-    if (index > -1) {
-      this.children.splice(index, 1);
-    }
+    this._children.update(children => children.filter(child => child !== tab));
   }
 }

@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, HostBinding, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostBinding, Input, signal } from '@angular/core';
 
 export type ClrTabsActionsPosition = 'left' | 'right';
 
@@ -23,7 +23,15 @@ export type ClrTabsActionsPosition = 'left' | 'right';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrTabsActions {
+  // A signal, so that a write from code renders: the host binding belongs to the consumer's view.
+  private readonly _position = signal<ClrTabsActionsPosition>('right');
+
   @Input()
   @HostBinding('attr.position')
-  position: ClrTabsActionsPosition = 'right';
+  get position(): ClrTabsActionsPosition {
+    return this._position();
+  }
+  set position(position: ClrTabsActionsPosition) {
+    this._position.set(position);
+  }
 }

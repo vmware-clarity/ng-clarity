@@ -13,6 +13,7 @@ import {
   Input,
   OnDestroy,
   Optional,
+  signal,
   TemplateRef,
   ViewChild,
 } from '@angular/core';
@@ -43,8 +44,8 @@ let nbTabContentComponents = 0;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrTabContent implements OnDestroy {
-  @Input('id') tabContentId: string;
-
+  // A signal, because the tab link reads it in another view, and so that a write from code renders.
+  private readonly _tabContentId = signal('clr-tab-content-' + nbTabContentComponents++);
   private viewRef!: EmbeddedViewRef<ClrTabContent>;
 
   constructor(
@@ -55,7 +56,14 @@ export class ClrTabContent implements OnDestroy {
     if (!ifActiveService || !tabsService || id === null || id === undefined) {
       throw new Error('clrTabLink and clr-tab-content should only be used inside of a clr-tabs');
     }
-    this.tabContentId = 'clr-tab-content-' + nbTabContentComponents++;
+  }
+
+  @Input('id')
+  get tabContentId(): string {
+    return this._tabContentId();
+  }
+  set tabContentId(id: string) {
+    this._tabContentId.set(id);
   }
 
   get active() {

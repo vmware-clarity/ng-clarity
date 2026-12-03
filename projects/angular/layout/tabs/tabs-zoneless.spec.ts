@@ -13,8 +13,10 @@ import { renderFixture } from '@clr/angular/utils/testing';
 
 import { TabsService } from './providers/tabs.service';
 import { ClrTab } from './tab';
+import { ClrTabContent } from './tab-content';
 import { ClrTabLink } from './tab-link.directive';
 import { ClrTabs } from './tabs';
+import { ClrTabsActions } from './tabs-actions';
 import { ClrTabsModule } from './tabs.module';
 
 /**
@@ -212,7 +214,9 @@ class OnPushTabsHost {
   readonly actions = signal(false);
 
   @ViewChild(ClrTabs) tabs: ClrTabs;
+  @ViewChild(ClrTabsActions) tabsActions: ClrTabsActions;
   @ViewChildren(ClrTabLink) tabLinks: QueryList<ClrTabLink>;
+  @ViewChildren(ClrTabContent) tabContents: QueryList<ClrTabContent>;
 }
 
 describe('ClrTabs (zoneless, OnPush host): overflow, layout and late children', () => {
@@ -302,6 +306,7 @@ describe('ClrTabs (zoneless, OnPush host): overflow, layout and late children', 
 
     expect(texts('ul.nav > li.nav-item [clrTabLink]')).toEqual(['First', 'Last']);
     expect(overflowTrigger()).toBeNull();
+    expect(link('Last').classList).toContain('nav-link');
   });
 
   it('has no overflow in the vertical layout', async () => {
@@ -342,11 +347,71 @@ describe('ClrTabs (zoneless, OnPush host): overflow, layout and late children', 
     expect(overflowTrigger()).not.toBeNull();
   });
 
-  it('keeps tabLinkElements assignable', () => {
-    const elements = [document.createElement('button')];
+  it('passes tabLinkElements set from code to the keyboard navigation', async () => {
+    const elements = [link('Last'), link('First')];
     host.tabs.tabLinkElements = elements;
+    await fixture.whenStable();
 
-    expect(host.tabs.tabLinkElements).toBe(elements);
+    expect(host.tabs.keyFocus.focusableItems).toEqual(elements);
+  });
+
+  // Each write on its own: another signal write would refresh the views that show it anyway.
+  it('renders a tab link id set from code', async () => {
+    host.tabLinks.first.tabLinkId = 'code-link';
+    await fixture.whenStable();
+
+    expect(link('First').id).toBe('code-link');
+    expect(sections()[0].getAttribute('aria-labelledby')).toBe('code-link');
+  });
+
+  it('renders a tab content id set from code', async () => {
+    host.tabContents.first.tabContentId = 'code-content';
+    await fixture.whenStable();
+
+    expect(sections()[0].id).toBe('code-content');
+    expect(link('First').getAttribute('aria-controls')).toBe('code-content');
+  });
+
+  it('renders the actions position set from code', async () => {
+    host.actions.set(true);
+    await fixture.whenStable();
+
+    host.tabsActions.position = 'left';
+    await fixture.whenStable();
+
+    expect(element.querySelector('clr-tabs-actions').getAttribute('position')).toBe('left');
+  });
+
+  it('moves the focus into the overflow with the arrow keys and back with escape', async () => {
+    host.lastInOverflow.set(true);
+    await fixture.whenStable();
+
+    link('First').focus();
+    link('First').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', code: 'ArrowRight', bubbles: true }));
+    await fixture.whenStable();
+
+    expect(texts('clr-tab-overflow-content [clrTabLink]')).toEqual(['Last']);
+    expect(document.activeElement).toBe(link('Last'));
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape' }));
+    await fixture.whenStable();
+
+    expect(element.querySelector('clr-tab-overflow-content')).toBeNull();
+    expect(document.activeElement).toBe(link('First'));
+  });
+
+  it('opens the overflow when its trigger gets the keyboard focus and the active tab is in it', async () => {
+    host.lastInOverflow.set(true);
+    await fixture.whenStable();
+    host.tabLinks.last.activate();
+    await fixture.whenStable();
+    expect(overflowTrigger().getAttribute('tabindex')).toBe('0');
+
+    overflowTrigger().focus();
+    await fixture.whenStable();
+
+    expect(texts('clr-tab-overflow-content [clrTabLink]')).toEqual(['Last']);
+    expect(document.activeElement).toBe(link('Last'));
   });
 
   it('renders a late tab in its place, keeps keyboard order and cleans it up when removed', async () => {
