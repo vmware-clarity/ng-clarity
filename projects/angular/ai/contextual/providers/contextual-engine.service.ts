@@ -234,7 +234,7 @@ export class ClrContextService implements OnDestroy {
     if (!snapshot.enabled) {
       return snapshot;
     }
-    const regions = this.contextRegistry.collect({ limits: resolved });
+    const regions = this.contextRegistry.collect(resolved.maxTextLength);
     return this.describePage(snapshot, resolved, regions);
   }
 
@@ -254,10 +254,10 @@ export class ClrContextService implements OnDestroy {
       return view;
     }
     const address = this.address();
-    const regions = await this.contextRegistry.collectAsync({
-      timeoutMs: usableTimeout(timeoutMs, DEFAULT_SOURCE_TIMEOUT_MS),
-      limits: resolved,
-    });
+    const regions = await this.contextRegistry.collectAsync(
+      resolved.maxTextLength,
+      usableTimeout(timeoutMs, DEFAULT_SOURCE_TIMEOUT_MS)
+    );
     const snapshot = this.viewSnapshot(resolved);
     // The answers are the old view's when the address or the view's description changed meanwhile.
     if (
