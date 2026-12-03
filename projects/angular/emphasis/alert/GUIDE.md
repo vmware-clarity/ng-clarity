@@ -80,7 +80,7 @@ export class Page {
 </div>
 ```
 
-- `clr-alerts` shows one alert at a time with a built-in pager (`clr-alerts-pager`, which you don't add yourself). It takes `clrCurrentAlertIndex` or `clrCurrentAlert`, with matching `...Change` outputs.
+- `clr-alerts` shows one alert at a time with a built-in pager (`clr-alerts-pager`, which you don't add yourself). It takes `clrCurrentAlertIndex` or `clrCurrentAlert`, with matching `...Change` outputs. Adding, removing, opening or closing other alerts keeps the current alert, and `clrCurrentAlertIndexChange` reports its new index. When the current alert closes, the open alert before it is shown.
 - Place app-level alerts as the first child of `.main-container`, above the header.
 
 ## Rules

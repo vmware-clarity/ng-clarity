@@ -22,6 +22,7 @@ import { MultiAlertService } from './providers/multi-alert.service';
       [clrAlertType]="type()"
       [clrAlertSizeSmall]="small()"
       [clrAlertLightweight]="lightweight()"
+      [clrAlertIcon]="icon()"
       [(clrAlertClosed)]="closed"
     >
       <clr-alert-item>
@@ -38,6 +39,7 @@ class AlertHost {
   readonly type = signal('info');
   readonly small = signal(false);
   readonly lightweight = signal(false);
+  readonly icon = signal('');
   readonly closed = signal(false);
   readonly message = signal('First message');
 }
@@ -46,7 +48,7 @@ class AlertHost {
   template: `
     <clr-alerts [(clrCurrentAlertIndex)]="index">
       @for (alert of alerts(); track alert.text) {
-        <clr-alert [clrAlertType]="alert.type">
+        <clr-alert [clrAlertType]="alert.type" [clrAlertClosed]="!!alert.closed">
           <clr-alert-item>
             <span class="alert-text">{{ alert.text }}</span>
           </clr-alert-item>
@@ -62,7 +64,7 @@ class AlertsHost {
   @ViewChildren(ClrAlert) alertList: QueryList<ClrAlert>;
 
   readonly index = signal(0);
-  readonly alerts = signal([
+  readonly alerts = signal<{ type: string; text: string; closed?: boolean }[]>([
     { type: 'info', text: 'First' },
     { type: 'danger', text: 'Second' },
   ]);
@@ -73,7 +75,7 @@ class AlertsHost {
  */
 @Component({
   template: `
-    <clr-alerts>
+    <clr-alerts [(clrCurrentAlertIndex)]="index">
       @for (text of texts; track text) {
         <clr-alert>
           <clr-alert-item>
@@ -90,6 +92,7 @@ class EagerAlertsHost {
   @ViewChild(ClrAlerts) group: ClrAlerts;
   @ViewChildren(ClrAlert) alertList: QueryList<ClrAlert>;
 
+  index = 0;
   texts = ['First', 'Second'];
 }
 
@@ -193,6 +196,42 @@ describe('ClrAlert (zoneless, OnPush host)', () => {
     host.alert.alertIconShape = 'loading';
     await fixture.whenStable();
     expect(element.querySelector('clr-spinner.alert-spinner')).not.toBeNull();
+  });
+
+  it('renders the icon bound in the host template', async () => {
+    host.icon.set('bell');
+    await fixture.whenStable();
+    expect(iconShape(element)).toBe('bell');
+
+    host.icon.set('');
+    await fixture.whenStable();
+    expect(iconShape(element)).toBe('info-standard');
+  });
+
+  it('renders inputs written on the instance', async () => {
+    host.alert.isSmall = true;
+    host.alert.isLightweight = true;
+    host.alert.isAppLevel = true;
+    host.alert.clrCloseButtonAriaLabel = 'Dismiss';
+    await fixture.whenStable();
+
+    expect(alertBox().classList).toContain('alert-sm');
+    expect(alertBox().classList).toContain('alert-lightweight');
+    expect(alertBox().classList).toContain('alert-app-level');
+    expect(element.querySelector('button.close').getAttribute('aria-label')).toBe('Dismiss');
+
+    host.alert.closable = false;
+    await fixture.whenStable();
+    expect(element.querySelector('button.close')).toBeNull();
+  });
+
+  it('follows localize() in the close button label', async () => {
+    expect(element.querySelector('button.close').getAttribute('aria-label')).toBe('Close alert');
+
+    TestBed.inject(ClrCommonStringsService).localize({ alertCloseButtonAriaLabel: 'Fermer' });
+    await fixture.whenStable();
+
+    expect(element.querySelector('button.close').getAttribute('aria-label')).toBe('Fermer');
   });
 
   it('renders the hidden setter until the group recomputes it', async () => {
@@ -319,6 +358,7 @@ describe('ClrAlerts (zoneless, OnPush host)', () => {
     await fixture.whenStable();
 
     expect(service().current).toBe(0);
+    expect(host.index()).toBe(0);
     expect(hiddenStates()).toEqual([false]);
     expect(element.querySelector('clr-alerts-pager')).toBeNull();
     expect(groupElement().classList).toContain('alert-warning');
@@ -350,6 +390,80 @@ describe('ClrAlerts (zoneless, OnPush host)', () => {
     expect(service().current).toBe(0);
     expect(pagerText()).toBe('1 / 2');
     expect(groupElement().classList).toContain('alert-info');
+  });
+
+  it('keeps the current alert when an alert before it is closed', async () => {
+    host.alerts.update(alerts => [...alerts, { type: 'success', text: 'Third' }]);
+    host.index.set(2);
+    await fixture.whenStable();
+
+    host.alertList.first.close();
+    await fixture.whenStable();
+
+    expect(hiddenStates()).toEqual([true, true, false]);
+    expect(pagerText()).toBe('2 / 2');
+    expect(host.index()).toBe(1);
+    expect(groupElement().classList).toContain('alert-success');
+
+    element.querySelector<HTMLButtonElement>('.alerts-page-up button').click();
+    await fixture.whenStable();
+    expect(hiddenStates()).toEqual([true, false, true]);
+    expect(pagerText()).toBe('1 / 2');
+    expect(host.index()).toBe(0);
+  });
+
+  it('keeps the current alert when the host closes an alert before it', async () => {
+    host.alerts.update(alerts => [...alerts, { type: 'success', text: 'Third' }]);
+    host.index.set(2);
+    await fixture.whenStable();
+
+    host.alerts.update(alerts => alerts.map((alert, i) => (i === 0 ? { ...alert, closed: true } : alert)));
+    await fixture.whenStable();
+
+    expect(hiddenStates()).toEqual([true, true, false]);
+    expect(pagerText()).toBe('2 / 2');
+    expect(host.index()).toBe(1);
+  });
+
+  it('keeps the current alert when an alert is added before it', async () => {
+    host.index.set(1);
+    await fixture.whenStable();
+
+    host.alerts.update(alerts => [{ type: 'warning', text: 'Zeroth' }, ...alerts]);
+    await fixture.whenStable();
+
+    expect(hiddenStates()).toEqual([true, true, false]);
+    expect(pagerText()).toBe('3 / 3');
+    expect(host.index()).toBe(2);
+    expect(groupElement().classList).toContain('alert-danger');
+  });
+
+  it('skips alerts that are closed at first render', async () => {
+    fixture.destroy();
+    fixture = TestBed.createComponent(AlertsHost);
+    host = fixture.componentInstance;
+    element = fixture.nativeElement;
+    host.alerts.set([
+      { type: 'info', text: 'First', closed: true },
+      { type: 'danger', text: 'Second' },
+      { type: 'success', text: 'Third' },
+    ]);
+    await fixture.whenStable();
+
+    expect(element.querySelectorAll('.alert').length).toBe(2);
+    expect(hiddenStates()).toEqual([true, false, true]);
+    expect(pagerText()).toBe('1 / 2');
+    expect(host.index()).toBe(0);
+    expect(groupElement().classList).toContain('alert-danger');
+  });
+
+  it('lists the open alerts', async () => {
+    expect(host.group.alerts).toEqual(host.alertList.toArray());
+
+    host.alertList.first.close();
+    await fixture.whenStable();
+
+    expect(host.group.alerts).toEqual([host.alertList.last]);
   });
 
   it('updates the group type class when the current alert type is set on the instance', async () => {
@@ -427,6 +541,30 @@ describe('ClrAlerts in a Zone app (Eager host, plain ticks)', () => {
     expect(element.querySelectorAll('.alert').length).toBe(2);
     expect(hiddenStates()).toEqual([false, true, true]);
     expect(element.querySelector('.alerts-pager-text').textContent.trim()).toBe('1 / 2');
+    expect(host.index).toBe(0);
+  });
+
+  it('keeps the current alert and reports its new index when alerts are added or closed before it', async () => {
+    host.group.currentAlertIndex = 1;
+    renderFixture(fixture);
+
+    host.texts = ['Zeroth', ...host.texts];
+    renderFixture(fixture);
+    expect(hiddenStates()).toEqual([true, true, false]);
+    expect(element.querySelector('.alerts-pager-text').textContent.trim()).toBe('3 / 3');
+
+    // the index is reported after the tick that changed it, and Zone.js runs another tick for it
+    await Promise.resolve();
+    renderFixture(fixture);
+    expect(host.index).toBe(2);
+
+    host.alertList.first.close();
+    renderFixture(fixture);
+    await Promise.resolve();
+    renderFixture(fixture);
+    expect(hiddenStates()).toEqual([true, true, false]);
+    expect(element.querySelector('.alerts-pager-text').textContent.trim()).toBe('2 / 2');
+    expect(host.index).toBe(1);
   });
 });
 

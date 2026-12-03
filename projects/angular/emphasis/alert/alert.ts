@@ -34,13 +34,13 @@ import { MultiAlertService } from './providers/multi-alert.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrAlert implements OnInit, OnDestroy {
-  @Input('clrAlertSizeSmall') isSmall = false;
-  @Input('clrAlertClosable') closable = true;
-  @Input('clrAlertAppLevel') isAppLevel = false;
-  @Input() clrCloseButtonAriaLabel: string = this.commonStrings.keys.alertCloseButtonAriaLabel;
-
   @Output('clrAlertClosedChange') _closedChanged = new EventEmitter<boolean>(false);
 
+  private readonly small = signal(false);
+  private readonly isClosable = signal(true);
+  private readonly appLevel = signal(false);
+  private readonly lightweight = signal(false);
+  private readonly closeButtonAriaLabel = signal<string | undefined>(undefined);
   private readonly isClosed = signal(false);
   /**
    * In a `clr-alerts` group, every alert except the current one is hidden.
@@ -48,27 +48,62 @@ export class ClrAlert implements OnInit, OnDestroy {
   private readonly isHidden = linkedSignal(
     () => !!this.multiAlertService && this.multiAlertService.currentAlert !== this
   );
-  private _isLightweight = false;
   private _origAlertType = '';
 
+  /**
+   * @deprecated The `_cdr`, `_renderer` and `_hostElement` parameters are no longer used and will be removed
+   * in a future major version. They are kept so that subclasses calling `super()` keep compiling.
+   */
   constructor(
     private iconService: AlertIconAndTypesService,
-    /** @deprecated No longer used. Kept for backwards compatibility with subclasses calling `super()`. */
     _cdr: ChangeDetectorRef,
     @Optional() private multiAlertService: MultiAlertService,
     private commonStrings: ClrCommonStringsService,
-    /** @deprecated No longer used. Kept for backwards compatibility with subclasses calling `super()`. */
     _renderer: Renderer2,
-    /** @deprecated No longer used. Kept for backwards compatibility with subclasses calling `super()`. */
     _hostElement: ElementRef<HTMLElement>
   ) {}
 
+  @Input('clrAlertSizeSmall')
+  get isSmall(): boolean {
+    return this.small();
+  }
+  set isSmall(value: boolean) {
+    this.small.set(value);
+  }
+
+  @Input('clrAlertClosable')
+  get closable(): boolean {
+    return this.isClosable();
+  }
+  set closable(value: boolean) {
+    this.isClosable.set(value);
+  }
+
+  @Input('clrAlertAppLevel')
+  get isAppLevel(): boolean {
+    return this.appLevel();
+  }
+  set isAppLevel(value: boolean) {
+    this.appLevel.set(value);
+  }
+
+  /**
+   * Defaults to the localized `alertCloseButtonAriaLabel` string.
+   */
+  @Input()
+  get clrCloseButtonAriaLabel(): string {
+    return this.closeButtonAriaLabel() ?? this.commonStrings.keys.alertCloseButtonAriaLabel;
+  }
+  set clrCloseButtonAriaLabel(value: string) {
+    this.closeButtonAriaLabel.set(value);
+  }
+
   @Input('clrAlertLightweight')
   get isLightweight(): boolean {
-    return this._isLightweight;
+    return this.lightweight();
   }
   set isLightweight(val: boolean) {
-    this._isLightweight = val;
+    this.lightweight.set(val);
 
     this.configAlertType(this._origAlertType);
   }

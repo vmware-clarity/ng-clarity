@@ -81,12 +81,10 @@ export class ClrAlerts implements AfterContentInit, OnDestroy {
   }
 
   /**
-   * Ensure we are only dealing with alerts that have not been closed yet
+   * The alerts in the group that have not been closed
    */
   get alerts() {
-    return this.allAlerts.filter(alert => {
-      return alert.hidden === false;
-    });
+    return [...this.multiAlertService.activeAlerts];
   }
 
   get currentAlertType(): string {
