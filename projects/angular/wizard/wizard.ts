@@ -12,12 +12,10 @@ import {
   Component,
   contentChild,
   ContentChildren,
-  DoCheck,
   ElementRef,
   EventEmitter,
   Inject,
   Input,
-  IterableDiffers,
   OnDestroy,
   Output,
   PLATFORM_ID,
@@ -56,62 +54,7 @@ import { ClrWizardTitle } from './wizard-title';
   standalone: false,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
-  /**
-   * Set the aria-label for the stepnav section of the wizard. Set using `[clrWizardStepnavAriaLabel]` input.
-   */
-  @Input('clrWizardStepnavAriaLabel') stepnavAriaLabel = this.commonStrings.keys.wizardStepnavAriaLabel;
-
-  /**
-   * Set the wizard stepnav layout to 'vertical' (default) or 'horizontal'. Set using `[clrWizardStepnavLayout]` input.
-   */
-  @Input({ alias: 'clrWizardStepnavLayout', transform: stepnavLayoutAttribute }) stepnavLayout =
-    ClrWizardStepnavLayout.VERTICAL;
-
-  /**
-   * Set the modal size of the wizard. Set using `[clrWizardSize]` input.
-   */
-  @Input('clrWizardSize') size = 'xl';
-
-  /**
-   * Enable "in page" wizard. Set using `[clrWizardInPage]` input.
-   */
-  @Input('clrWizardInPage') inPage = false;
-
-  /**
-   * Make an "in page" wizard fill the `.content-area`. Set using `[clrWizardInPageFillContentArea]` input.
-   * If you can't use this option, you will likely need to provide custom CSS to set the wizard's height and margins.
-   */
-  @Input('clrWizardInPageFillContentArea') inPageFillContentArea = false;
-
-  /**
-   * Hide the wizard footer entirely. Set using `[clrWizardHideFooter]` input.
-   * Useful when a nested wizard or stepper handles its own navigation.
-   */
-  @Input('clrWizardHideFooter') hideFooter = false;
-
-  /**
-   * Align the footer buttons to 'start' (left) or 'end' (right).
-   * By default, modal wizards align to 'end' and in-page wizards align to 'start'.
-   * Nested wizards inherit the default unless this input is explicitly set.
-   * Set using `[clrWizardFooterAlign]` input.
-   */
-  @Input({ alias: 'clrWizardFooterAlign', transform: footerAlignAttribute }) _footerAlign: ClrWizardFooterAlign | null =
-    null;
-
-  /**
-   * Tells the modal part of the wizard whether it should have a close "X"
-   * in the top right corner. Set using `[clrWizardClosable]` input.
-   */
-  @Input('clrWizardClosable') closable = true;
-
-  /**
-   * Used to communicate to the underlying modal that animations are not
-   * wanted. Primary use is for the display of static/inline wizards.
-   * Set using `[clrWizardPreventModalAnimation]` input.
-   */
-  @Input('clrWizardPreventModalAnimation') _stopModalAnimations = false;
-
+export class ClrWizard implements OnDestroy, AfterContentInit {
   /**
    * Emits when the wizard is opened or closed.
    * Listen via `(clrWizardOpenChange)` event.
@@ -169,11 +112,19 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
 
   @ViewChild('body') private readonly bodyElementRef!: ElementRef<HTMLElement>;
 
-  // Views read these, so they are signals. The navigation flags live in the WizardNavigationService.
+  // Views read these, so they are signals. The navigation flags and the stepnav layout live in the
+  // WizardNavigationService.
   private readonly opened = signal(false);
   private readonly hasWizardButtons = signal(false);
+  private readonly _stepnavAriaLabel = signal<string | undefined>(undefined);
+  private readonly _size = signal('xl');
+  private readonly _inPage = signal(false);
+  private readonly _inPageFillContentArea = signal(false);
+  private readonly _hideFooter = signal(false);
+  private readonly footerAlignment = signal<ClrWizardFooterAlign | null>(null);
+  private readonly _closable = signal(true);
+  private readonly stopAnimations = signal(false);
 
-  private differ: any; // for marking when the collection of wizard pages has been added to or deleted from
   private subscriptions: Subscription[] = [];
 
   constructor(
@@ -183,8 +134,7 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     public pageCollection: PageCollectionService,
     public buttonService: ButtonHubService,
     public headerActionService: HeaderActionService,
-    private elementRef: ElementRef<HTMLElement>,
-    differs: IterableDiffers
+    private elementRef: ElementRef<HTMLElement>
   ) {
     this.subscriptions.push(
       this.listenForNextPageChanges(),
@@ -193,8 +143,113 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
       this.listenForFinishedChanges(),
       this.listenForPageChanges()
     );
+  }
 
-    this.differ = differs.find([]).create();
+  /**
+   * Set the aria-label for the stepnav section of the wizard. Set using `[clrWizardStepnavAriaLabel]` input.
+   */
+  @Input('clrWizardStepnavAriaLabel')
+  get stepnavAriaLabel(): string {
+    return this._stepnavAriaLabel() ?? this.commonStrings.keys.wizardStepnavAriaLabel;
+  }
+  set stepnavAriaLabel(label: string) {
+    this._stepnavAriaLabel.set(label);
+  }
+
+  /**
+   * Set the wizard stepnav layout to 'vertical' (default) or 'horizontal'. Set using `[clrWizardStepnavLayout]` input.
+   */
+  @Input({ alias: 'clrWizardStepnavLayout', transform: stepnavLayoutAttribute })
+  get stepnavLayout(): ClrWizardStepnavLayout {
+    return this.navService.stepnavLayout;
+  }
+  set stepnavLayout(layout: ClrWizardStepnavLayout) {
+    this.navService.stepnavLayout = layout;
+  }
+
+  /**
+   * Set the modal size of the wizard. Set using `[clrWizardSize]` input.
+   */
+  @Input('clrWizardSize')
+  get size(): string {
+    return this._size();
+  }
+  set size(size: string) {
+    this._size.set(size);
+  }
+
+  /**
+   * Enable "in page" wizard. Set using `[clrWizardInPage]` input.
+   */
+  @Input('clrWizardInPage')
+  get inPage(): boolean {
+    return this._inPage();
+  }
+  set inPage(inPage: boolean) {
+    this._inPage.set(inPage);
+  }
+
+  /**
+   * Make an "in page" wizard fill the `.content-area`. Set using `[clrWizardInPageFillContentArea]` input.
+   * If you can't use this option, you will likely need to provide custom CSS to set the wizard's height and margins.
+   */
+  @Input('clrWizardInPageFillContentArea')
+  get inPageFillContentArea(): boolean {
+    return this._inPageFillContentArea();
+  }
+  set inPageFillContentArea(fill: boolean) {
+    this._inPageFillContentArea.set(fill);
+  }
+
+  /**
+   * Hide the wizard footer entirely. Set using `[clrWizardHideFooter]` input.
+   * Useful when a nested wizard or stepper handles its own navigation.
+   */
+  @Input('clrWizardHideFooter')
+  get hideFooter(): boolean {
+    return this._hideFooter();
+  }
+  set hideFooter(hide: boolean) {
+    this._hideFooter.set(hide);
+  }
+
+  /**
+   * Align the footer buttons to 'start' (left) or 'end' (right).
+   * By default, modal wizards align to 'end' and in-page wizards align to 'start'.
+   * Nested wizards inherit the default unless this input is explicitly set.
+   * Set using `[clrWizardFooterAlign]` input.
+   */
+  @Input({ alias: 'clrWizardFooterAlign', transform: footerAlignAttribute })
+  get _footerAlign(): ClrWizardFooterAlign | null {
+    return this.footerAlignment();
+  }
+  set _footerAlign(align: ClrWizardFooterAlign | null) {
+    this.footerAlignment.set(align);
+  }
+
+  /**
+   * Tells the modal part of the wizard whether it should have a close "X"
+   * in the top right corner. Set using `[clrWizardClosable]` input.
+   */
+  @Input('clrWizardClosable')
+  get closable(): boolean {
+    return this._closable();
+  }
+  set closable(closable: boolean) {
+    this._closable.set(closable);
+  }
+
+  /**
+   * Used to communicate to the underlying modal that animations are not
+   * wanted. Primary use is for the display of static/inline wizards.
+   * Set using `[clrWizardPreventModalAnimation]` input.
+   */
+  @Input('clrWizardPreventModalAnimation')
+  get _stopModalAnimations(): boolean {
+    return this.stopAnimations();
+  }
+  set _stopModalAnimations(stop: boolean) {
+    this.stopAnimations.set(stop);
   }
 
   /**
@@ -331,9 +386,12 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
   }
 
   ngAfterContentInit(): void {
-    this.navService.stepnavLayout = this.stepnavLayout;
+    this.pageCollection.pages = this.pages;
     this.subscriptions.push(
-      this.pages.changes.pipe(startWith(this.pages)).subscribe(pages => (this.pageCollection.pages = pages)),
+      this.pages.changes.subscribe(pages => {
+        this.pageCollection.pages = pages;
+        this.navService.updateNavigation();
+      }),
       this.headerActions.changes
         .pipe(startWith(this.headerActions))
         .subscribe(headerActions => (this.headerActionService.wizardHeaderActions = headerActions)),
@@ -346,11 +404,8 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
       this.open();
     }
 
+    this.navService.updateNavigation();
     this.initializeButtons();
-  }
-
-  ngDoCheck(): void {
-    this.updateNavOnPageChanges();
   }
 
   ngOnDestroy(): void {
@@ -571,14 +626,6 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
       // scroll to top of page in case there is long page content
       this.bodyElementRef?.nativeElement.scrollTo(0, 0);
     });
-  }
-
-  private updateNavOnPageChanges(): void {
-    const changes = this.differ.diff(this.pages);
-    if (changes) {
-      changes.forEachAddedItem(() => this.navService.updateNavigation());
-      changes.forEachRemovedItem(() => this.navService.updateNavigation());
-    }
   }
 
   private initializeButtons(): void {

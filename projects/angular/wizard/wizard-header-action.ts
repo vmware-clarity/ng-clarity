@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, signal } from '@angular/core';
 
 let wizardHeaderActionIndex = 0;
 
@@ -28,15 +28,37 @@ let wizardHeaderActionIndex = 0;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrWizardHeaderAction {
+  @Output('actionClicked') headerActionClicked = new EventEmitter<string>(false);
+
+  private readonly _title = signal('');
+  private readonly actionId = signal((wizardHeaderActionIndex++).toString());
+  private readonly _disabled = signal(false);
+
   // title is explanatory text added to the header action
-  @Input('title') title = '';
+  @Input('title')
+  get title(): string {
+    return this._title();
+  }
+  set title(title: string) {
+    this._title.set(title);
+  }
 
   // If our host has an ID attribute, we use this instead of our index.
-  @Input('id') _id: string = (wizardHeaderActionIndex++).toString();
+  @Input('id')
+  get _id(): string {
+    return this.actionId();
+  }
+  set _id(id: string) {
+    this.actionId.set(id);
+  }
 
-  @Input('clrWizardHeaderActionDisabled') disabled = false;
-
-  @Output('actionClicked') headerActionClicked = new EventEmitter<string>(false);
+  @Input('clrWizardHeaderActionDisabled')
+  get disabled(): boolean {
+    return this._disabled();
+  }
+  set disabled(disabled: boolean) {
+    this._disabled.set(disabled);
+  }
 
   get id(): string {
     return `clr-wizard-header-action-${this._id}`;

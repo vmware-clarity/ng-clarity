@@ -130,15 +130,11 @@ export class WizardNavigationService implements OnDestroy {
    */
   wizardHasAltNext = false;
 
-  /**
-   * The layout of the wizard stepnav, either 'vertical' or 'horizontal'.
-   */
-  stepnavLayout: ClrWizardStepnavLayout = ClrWizardStepnavLayout.VERTICAL;
-
   // Views read these, so they are signals: a change refreshes the OnPush views that show it.
   private readonly _currentPage = signal<ClrWizardPage | null>(null);
   private readonly _stopNavigation = signal(false);
   private readonly _disableStepnav = signal(false);
+  private readonly _stepnavLayout = signal(ClrWizardStepnavLayout.VERTICAL);
 
   /**
    *
@@ -257,6 +253,19 @@ export class WizardNavigationService implements OnDestroy {
   }
 
   /**
+   * The layout of the wizard stepnav, either 'vertical' or 'horizontal'. Follows the
+   * Wizard.stepnavLayout (clrWizardStepnavLayout) input.
+   *
+   * @memberof WizardNavigationService
+   */
+  get stepnavLayout(): ClrWizardStepnavLayout {
+    return this._stepnavLayout();
+  }
+  set stepnavLayout(value: ClrWizardStepnavLayout) {
+    this._stepnavLayout.set(value);
+  }
+
+  /**
    * An Observable that is predominantly used amongst the subcomponents and services
    * of the wizard. It is recommended that users listen to the ClrWizardPage.onLoad
    * (clrWizardPageOnLoad) output instead of this Observable.
@@ -317,11 +326,17 @@ export class WizardNavigationService implements OnDestroy {
    * event for that page.
    *
    * Note that all of this work is bypassed if the ClrWizardPage object is already
-   * the current page.
+   * the current page. Setting no page, as happens before a wizard has pages, clears
+   * the current page without emitting.
    *
    * @memberof WizardNavigationService
    */
   set currentPage(page: ClrWizardPage) {
+    if (!page) {
+      this._currentPage.set(null);
+      return;
+    }
+
     if (this._currentPage() !== page && !this.wizardStopNavigation) {
       this._currentPage.set(page);
       page.onLoad.emit(page.id);

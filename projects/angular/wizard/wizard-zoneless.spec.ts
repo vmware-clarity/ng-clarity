@@ -83,7 +83,7 @@ class InPageWizardHost {
 
 @Component({
   template: `
-    <clr-wizard [clrWizardInPage]="true" clrWizardStepnavLayout="horizontal">
+    <clr-wizard [clrWizardInPage]="true" [clrWizardStepnavLayout]="layout()">
       <clr-wizard-title>Horizontal wizard</clr-wizard-title>
       <clr-wizard-button type="next">Next</clr-wizard-button>
       @for (page of pages(); track page) {
@@ -97,8 +97,42 @@ class InPageWizardHost {
   standalone: false,
 })
 class HorizontalWizardHost {
+  readonly layout = signal('horizontal');
   readonly pages = signal(['one', 'two', 'three']);
 }
+
+function latePagesTemplate(inPage: boolean): string {
+  return `
+    <clr-wizard [clrWizardInPage]="${inPage}" [clrWizardPreventModalAnimation]="true">
+      <clr-wizard-title>Late pages</clr-wizard-title>
+      <clr-wizard-button type="next">Next</clr-wizard-button>
+      @for (page of pages(); track page) {
+        <clr-wizard-page [id]="page">
+          <ng-template clrPageTitle>{{ page }} title</ng-template>
+          <p class="content">{{ page }}</p>
+        </clr-wizard-page>
+      }
+    </clr-wizard>
+  `;
+}
+
+@Component({
+  template: latePagesTemplate(true),
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
+})
+class LatePagesInPageHost {
+  @ViewChild(ClrWizard, { static: true }) wizard: ClrWizard;
+
+  readonly pages = signal<string[]>([]);
+}
+
+@Component({
+  template: latePagesTemplate(false),
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
+})
+class LatePagesModalHost extends LatePagesInPageHost {}
 
 @Component({
   template: `
@@ -357,6 +391,49 @@ describe('ClrWizard (zoneless, OnPush host)', () => {
       expect(stepClasses('active')).toEqual([false, true, false]);
     });
 
+    it('moves to the first incomplete page when the current page is removed', async () => {
+      button('next').click();
+      await fixture.whenStable();
+      expect(stepClasses('active')).toEqual([false, true, false]);
+
+      host.pages.set(['one', 'three']);
+      await fixture.whenStable();
+      expect(stepTitles()).toEqual(['one done', 'three']);
+      expect(stepClasses('active')).toEqual([false, true]);
+      expect(activePage()).toBe('three note');
+      expect(pageTitle().textContent.trim()).toBe('three title');
+      expect(buttonHidden('next')).toBe('true');
+      expect(buttonHidden('finish')).toBe('false');
+    });
+
+    it('follows inputs written directly on the components', async () => {
+      host.showHeaderAction.set(true);
+      await fixture.whenStable();
+      const next = wizard.wizardButtons.find(wizardButton => wizardButton.type === 'next');
+      const action = wizard.headerActions.first;
+
+      wizard.size = 'md';
+      wizard.stepnavAriaLabel = 'Steps';
+      next.disabled = true;
+      action.disabled = true;
+      action.title = 'More help';
+      await fixture.whenStable();
+      const actionButton = element().querySelector('.clr-wizard-header-action');
+      expect(element().querySelector('clr-wizard').classList).toContain('wizard-md');
+      expect(element().querySelector('.clr-wizard-stepnav-nav').getAttribute('aria-label')).toBe('Steps');
+      expect(button('next').disabled).toBe(true);
+      expect(actionButton.classList).toContain('disabled');
+      expect(actionButton.getAttribute('title')).toBe('More help');
+
+      next.hidden = true;
+      await fixture.whenStable();
+      expect(buttonHidden('next')).toBe('true');
+
+      wizard.hideFooter = true;
+      await fixture.whenStable();
+      expect(element().querySelector('.clr-wizard-footer')).toBeNull();
+    });
+
     it('shows header actions added after the first render', async () => {
       expect(element().querySelector('clr-wizard-header-action')).toBeNull();
 
@@ -389,10 +466,15 @@ describe('ClrWizard (zoneless, OnPush host)', () => {
     });
 
     it('follows strings localized after the first render', async () => {
-      TestBed.inject(ClrCommonStringsService).localize({ wizardStep: 'Etape', close: 'Fermer' });
+      TestBed.inject(ClrCommonStringsService).localize({
+        wizardStep: 'Etape',
+        wizardStepnavAriaLabel: 'Etapes',
+        close: 'Fermer',
+      });
       await fixture.whenStable();
 
       expect(stepnavItems()[0].querySelector('.clr-sr-only').textContent).toBe('Etape');
+      expect(element().querySelector('.clr-wizard-stepnav-nav').getAttribute('aria-label')).toBe('Etapes');
     });
 
     it('releases its subscriptions on destroy', () => {
@@ -471,6 +553,75 @@ describe('ClrWizard (zoneless, OnPush host)', () => {
       await fixture.whenStable();
       expect(leftButton()).toBeNull();
       expect(rightButton()).toBeNull();
+    });
+
+    it('switches the stepnav layout at runtime', async () => {
+      const wizardElement = () => element().querySelector('clr-wizard');
+      const currentStepIcon = () => element().querySelector('.clr-wizard-stepnav-item.active cds-icon');
+      report({ first: true, last: false });
+      await fixture.whenStable();
+      expect(currentStepIcon()).toBeNull();
+
+      fixture.componentInstance.layout.set('vertical');
+      await fixture.whenStable();
+      expect(wizardElement().classList).not.toContain('wizard-horizontal');
+      expect(currentStepIcon().getAttribute('shape')).toBe('dot-circle');
+      expect(rightButton()).toBeNull();
+      expect(observer.disconnect).toHaveBeenCalled();
+
+      vi.mocked(observer.observe).mockClear();
+      fixture.componentInstance.layout.set('horizontal');
+      await fixture.whenStable();
+      expect(wizardElement().classList).toContain('wizard-horizontal');
+      expect(currentStepIcon()).toBeNull();
+      expect(observer.observe).toHaveBeenCalled();
+    });
+  });
+
+  describe('without pages', () => {
+    let fixture: ComponentFixture<LatePagesInPageHost>;
+    let host: LatePagesInPageHost;
+
+    function element(): HTMLElement {
+      return fixture.nativeElement;
+    }
+
+    function activePage(): string | undefined {
+      return element().querySelector('clr-wizard-page.active .content')?.textContent.trim();
+    }
+
+    function render(component: typeof LatePagesInPageHost) {
+      TestBed.configureTestingModule({ imports: [ClrWizardModule], declarations: [component] });
+      fixture = TestBed.createComponent(component);
+      host = fixture.componentInstance;
+      return fixture.whenStable();
+    }
+
+    afterEach(() => fixture.destroy());
+
+    it('renders an in-page wizard and starts on the first page added later', async () => {
+      await render(LatePagesInPageHost);
+      expect(host.wizard.currentPage).toBeNull();
+      expect(activePage()).toBeUndefined();
+
+      host.pages.set(['one', 'two']);
+      await fixture.whenStable();
+      expect(activePage()).toBe('one');
+      expect(element().querySelector('.clr-wizard-page-title').textContent.trim()).toBe('one title');
+    });
+
+    it('opens and resets a modal wizard before its pages exist', async () => {
+      await render(LatePagesModalHost);
+
+      host.wizard.open();
+      host.wizard.reset();
+      await fixture.whenStable();
+      expect(element().querySelector('.modal')).not.toBeNull();
+      expect(host.wizard.currentPage).toBeNull();
+
+      host.pages.set(['one', 'two']);
+      await fixture.whenStable();
+      expect(activePage()).toBe('one');
     });
   });
 

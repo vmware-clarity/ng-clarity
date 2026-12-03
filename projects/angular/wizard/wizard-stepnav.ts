@@ -6,7 +6,7 @@
  */
 
 import {
-  AfterViewInit,
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
   ElementRef,
@@ -14,6 +14,7 @@ import {
   OnDestroy,
   QueryList,
   signal,
+  untracked,
   ViewChildren,
 } from '@angular/core';
 import { startWith, Subscription } from 'rxjs';
@@ -69,14 +70,13 @@ import { ClrWizardStepnavItem } from './wizard-stepnav-item';
   standalone: false,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ClrWizardStepnav implements AfterViewInit, OnDestroy {
-  @Input() label?: string;
-
+export class ClrWizardStepnav implements OnDestroy {
   protected readonly showScrollLeftButton = signal(false);
   protected readonly showScrollRightButton = signal(false);
 
   @ViewChildren(ClrWizardStepnavItem) private readonly stepnavItems!: QueryList<ClrWizardStepnavItem>;
 
+  private readonly _label = signal<string | undefined>(undefined);
   private subscription: Subscription | undefined;
   private intersectionObserver: IntersectionObserver | undefined;
   private firstItemVisible = true;
@@ -86,27 +86,28 @@ export class ClrWizardStepnav implements AfterViewInit, OnDestroy {
     public pageService: PageCollectionService,
     private navService: WizardNavigationService,
     private elementRef: ElementRef<HTMLElement>
-  ) {}
+  ) {
+    // Runs after render in the browser, and again when the layout changes.
+    afterRenderEffect(() => {
+      const horizontal = this.stepnavLayout === ClrWizardStepnavLayout.HORIZONTAL;
+      untracked(() => (horizontal ? this.observeScrolling() : this.stopObservingScrolling()));
+    });
+  }
+
+  @Input()
+  get label(): string | undefined {
+    return this._label();
+  }
+  set label(value: string | undefined) {
+    this._label.set(value);
+  }
 
   protected get stepnavLayout() {
     return this.navService.stepnavLayout;
   }
 
-  ngAfterViewInit() {
-    if (this.stepnavLayout === ClrWizardStepnavLayout.HORIZONTAL) {
-      const intersectionObserver = this.createIntersectionObserver();
-      this.intersectionObserver = intersectionObserver;
-
-      this.stepnavItems.notifyOnChanges();
-      this.subscription = this.stepnavItems.changes.pipe(startWith(undefined)).subscribe(() => {
-        this.observeEdgeItems(intersectionObserver);
-      });
-    }
-  }
-
   ngOnDestroy() {
-    this.subscription?.unsubscribe();
-    this.intersectionObserver?.disconnect();
+    this.stopObservingScrolling();
   }
 
   protected scrollLeft() {
@@ -115,6 +116,27 @@ export class ClrWizardStepnav implements AfterViewInit, OnDestroy {
 
   protected scrollRight() {
     this.scroll('right');
+  }
+
+  private observeScrolling() {
+    if (this.intersectionObserver) {
+      return;
+    }
+
+    const intersectionObserver = this.createIntersectionObserver();
+    this.intersectionObserver = intersectionObserver;
+    this.subscription = this.stepnavItems.changes.pipe(startWith(undefined)).subscribe(() => {
+      this.observeEdgeItems(intersectionObserver);
+    });
+  }
+
+  private stopObservingScrolling() {
+    this.subscription?.unsubscribe();
+    this.intersectionObserver?.disconnect();
+    this.subscription = undefined;
+    this.intersectionObserver = undefined;
+    this.showScrollLeftButton.set(false);
+    this.showScrollRightButton.set(false);
   }
 
   private createIntersectionObserver() {

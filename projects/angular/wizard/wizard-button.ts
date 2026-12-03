@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, signal } from '@angular/core';
 
 import { ButtonHubService } from './providers/button-hub.service';
 import { WizardNavigationService } from './providers/wizard-navigation.service';
@@ -52,19 +52,41 @@ export const CUSTOM_BUTTON_TYPES: any = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrWizardButton {
-  @Input('type') type = '';
-
-  @Input('clrWizardButtonDisabled') disabled = false;
-
-  @Input('clrWizardButtonHidden') hidden = false;
-
   // EventEmitter which is emitted when a button is clicked.
   @Output('clrWizardButtonClicked') wasClicked = new EventEmitter<string>(false);
+
+  private readonly _type = signal('');
+  private readonly _disabled = signal(false);
+  private readonly _hidden = signal(false);
 
   constructor(
     public navService: WizardNavigationService,
     public buttonService: ButtonHubService
   ) {}
+
+  @Input('type')
+  get type(): string {
+    return this._type();
+  }
+  set type(type: string) {
+    this._type.set(type);
+  }
+
+  @Input('clrWizardButtonDisabled')
+  get disabled(): boolean {
+    return this._disabled();
+  }
+  set disabled(disabled: boolean) {
+    this._disabled.set(disabled);
+  }
+
+  @Input('clrWizardButtonHidden')
+  get hidden(): boolean {
+    return this._hidden();
+  }
+  set hidden(hidden: boolean) {
+    this._hidden.set(hidden);
+  }
 
   get isCancel(): boolean {
     return this.checkDefaultAndCustomType(this.type, 'cancel');
