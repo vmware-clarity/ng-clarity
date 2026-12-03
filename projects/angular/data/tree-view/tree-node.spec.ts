@@ -354,13 +354,19 @@ describe('Tree View', () => {
           expect(testContext.clarityElement.querySelector('.clr-treenode-spinner')).not.toBeNull();
         });
 
-        it('keeps isModelLoading writable', () => {
+        it('shows a spinner when isModelLoading is written, without changing the model', () => {
+          const model = testContext.clarityDirective._model;
           testContext.clarityDirective.isModelLoading = true;
-          expect(testContext.clarityDirective._model.loading).toBe(true);
+          expect(model.loading).toBe(false);
           testContext.detectChanges();
           expect(testContext.clarityElement.querySelector('.clr-treenode-spinner')).not.toBeNull();
           testContext.clarityDirective.isModelLoading = false;
-          expect(testContext.clarityDirective.isModelLoading).toBe(false);
+          testContext.detectChanges();
+          expect(testContext.clarityElement.querySelector('.clr-treenode-spinner')).toBeNull();
+          // The model's own loading state wins again once it changes.
+          model.loading = true;
+          expect(testContext.clarityDirective.isModelLoading).toBe(true);
+          model.loading = false;
         });
 
         it('replaces the caret with a spinner when the model is loading', () => {
@@ -716,11 +722,8 @@ describe('Tree View', () => {
           contentContainer = untypedContext.clarityElement.querySelector('.clr-tree-node-content-container');
         });
 
-        it('adds the aria-selected attribute and screen reader text for active tree node links', async () => {
+        it('adds the aria-selected attribute and screen reader text for active tree node links', () => {
           testContext.testComponent.active = true;
-          testContext.detectChanges();
-          // The link reports its class change from a mutation observer, in a microtask.
-          await Promise.resolve();
           testContext.detectChanges();
           expect(contentContainer.getAttribute('aria-selected')).toBe('true');
           expect(contentContainer.textContent.trim().replace(/\s+/g, ' ')).toBe('Hello world selected');

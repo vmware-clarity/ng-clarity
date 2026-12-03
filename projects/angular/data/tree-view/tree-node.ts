@@ -18,6 +18,7 @@ import {
   Inject,
   Injector,
   Input,
+  linkedSignal,
   OnDestroy,
   OnInit,
   Optional,
@@ -100,6 +101,8 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
 
   // Only the links of this node, not the ones of nested nodes. A signal query, so that a link added later is rendered.
   private readonly treeNodeLinks = contentChildren(ClrTreeNodeLink, { descendants: false });
+  // Follows the model's loading state, and can be overridden on this node until that state changes.
+  private readonly modelLoading = linkedSignal(() => this._model.loading);
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: any,
@@ -193,10 +196,10 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
   }
 
   get isModelLoading(): boolean {
-    return this._model.loading;
+    return this.modelLoading();
   }
   set isModelLoading(value: boolean) {
-    this._model.loading = value;
+    this.modelLoading.set(value);
   }
 
   /** @deprecated No longer used: the children animate without Angular animations. To be removed in a future major version. */
@@ -213,7 +216,6 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
 
   ngOnInit() {
     this._model.expanded = this.expanded;
-    this._model.disabled = this.disabled;
     this.subscriptions.push(
       this._model.selected.pipe(filter(() => !this.skipEmitChange)).subscribe(value => {
         this.selectedChange.emit(value);

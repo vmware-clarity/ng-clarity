@@ -4,6 +4,7 @@
 
 ```ts
 
+import { AfterContentChecked } from '@angular/core';
 import { AfterContentInit } from '@angular/core';
 import { AfterViewChecked } from '@angular/core';
 import { AfterViewInit } from '@angular/core';
@@ -1933,12 +1934,14 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
 }
 
 // @public (undocumented)
-export class ClrTreeNodeLink implements OnDestroy {
+export class ClrTreeNodeLink implements AfterContentChecked, OnDestroy {
     constructor(el: ElementRef<HTMLElement>);
     // (undocumented)
     activate(): void;
     // (undocumented)
     get active(): boolean;
+    // (undocumented)
+    ngAfterContentChecked(): void;
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)

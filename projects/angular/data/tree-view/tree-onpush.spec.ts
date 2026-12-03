@@ -8,6 +8,7 @@
 import { ChangeDetectionStrategy, Component, Directive, signal, Type, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
+import { provideRouter, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
 import { ClrSelectedState } from './models/selected-state.enum';
@@ -225,6 +226,19 @@ for (const { name, type, zoneTicks } of HOSTS) {
         expect(query('#first').classList).not.toContain('disabled');
       });
 
+      it('enables a child created under a disabled parent when the parent is enabled', async () => {
+        host.parentDisabled.set(true);
+        await render();
+        host.showLate.set(true);
+        await render();
+        expect(checkbox('#late').disabled).toBe(true);
+
+        host.parentDisabled.set(false);
+        await render();
+        expect(checkbox('#late').disabled).toBe(false);
+        expect(query('#late').classList).not.toContain('disabled');
+      });
+
       it('expands and collapses every node from the tree API called by the app', async () => {
         host.selectionTree().expandAll();
         await render();
@@ -259,23 +273,22 @@ for (const { name, type, zoneTicks } of HOSTS) {
     });
 
     describe('link nodes', () => {
-      // The link reports a change of its class from a mutation observer, in a microtask after the class changed.
-      // Under Zone.js that microtask can come after the zone's own ones, so the test waits for the next task.
+      // A class set by code outside change detection reaches the link from a mutation observer, in a microtask. Under
+      // Zone.js that microtask can come after the zone's own ones, so the test waits for the next task.
       async function renderClassChange() {
-        await render();
         await new Promise(resolve => setTimeout(resolve));
         await render();
       }
 
-      it('shows a link as selected when the app marks it active', async () => {
+      it('shows a link as selected when the app marks it active, in the same change detection', () => {
         expect(content('#linked').hasAttribute('aria-selected')).toBe(false);
 
         host.linkActive.set(true);
-        await renderClassChange();
+        fixture.detectChanges();
         expect(content('#linked').getAttribute('aria-selected')).toBe('true');
 
         host.linkActive.set(false);
-        await renderClassChange();
+        fixture.detectChanges();
         expect(content('#linked').hasAttribute('aria-selected')).toBe(false);
       });
 
@@ -290,7 +303,7 @@ for (const { name, type, zoneTicks } of HOSTS) {
         await render();
         host.linkActive.set(true);
         host.showLink.set(true);
-        await renderClassChange();
+        await render();
         expect(content('#linked').getAttribute('aria-selected')).toBe('true');
       });
 
@@ -361,3 +374,53 @@ for (const { name, type, zoneTicks } of HOSTS) {
     });
   });
 }
+
+@Component({ template: '', changeDetection: ChangeDetectionStrategy.OnPush, standalone: false })
+class EmptyPage {}
+
+@Component({
+  template: `
+    <clr-tree>
+      <clr-tree-node id="first-page"
+        ><a class="clr-treenode-link" routerLink="/first" routerLinkActive="active">First</a></clr-tree-node
+      >
+      <clr-tree-node id="second-page"
+        ><a class="clr-treenode-link" routerLink="/second" routerLinkActive="active">Second</a></clr-tree-node
+      >
+    </clr-tree>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
+})
+class RouterTreeHost {}
+
+describe('Tree view links with routerLinkActive in an OnPush host', () => {
+  it('shows the link of the current route as selected', async () => {
+    TestBed.configureTestingModule({
+      declarations: [RouterTreeHost, EmptyPage],
+      imports: [ClrTreeViewModule, RouterLink, RouterLinkActive],
+      providers: [
+        provideRouter([
+          { path: 'first', component: EmptyPage },
+          { path: 'second', component: EmptyPage },
+        ]),
+      ],
+    });
+    const fixture = TestBed.createComponent(RouterTreeHost);
+    fixture.autoDetectChanges();
+    const router = TestBed.inject(Router);
+    const selected = () =>
+      [...fixture.nativeElement.querySelectorAll('[aria-selected="true"]')].map(element =>
+        element.textContent.replace(/\s+/g, ' ').trim()
+      );
+
+    await router.navigateByUrl('/first');
+    await fixture.whenStable();
+    expect(selected()).toEqual(['First selected']);
+
+    await router.navigateByUrl('/second');
+    await fixture.whenStable();
+    expect(selected()).toEqual(['Second selected']);
+    fixture.destroy();
+  });
+});
