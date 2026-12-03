@@ -10,6 +10,7 @@ import { RouterModule, Routes } from '@angular/router';
 
 import { ContextualDemo } from './contextual.demo';
 import { ContextualFramesDemo } from './frames/frames.demo';
+import { ContextualInterfaceDemo } from './interface/interface.demo';
 import { ContextualLiveDemo } from './inventory/live.demo';
 import { ContextualMutationDemo } from './mutation/mutation.demo';
 
@@ -22,6 +23,7 @@ const ROUTES: Routes = [
       { path: 'live', component: ContextualLiveDemo },
       { path: 'mutation', component: ContextualMutationDemo },
       { path: 'frames', component: ContextualFramesDemo },
+      { path: 'interface', component: ContextualInterfaceDemo },
     ],
   },
 ];

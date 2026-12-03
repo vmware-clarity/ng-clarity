@@ -1,0 +1,186 @@
+/*
+ * Copyright (c) 2016-2026 Broadcom. All Rights Reserved.
+ * The term "Broadcom" refers to Broadcom Inc. and/or its subsidiaries.
+ * This software is released under MIT license.
+ * The full license information can be found in LICENSE in the root directory of this project.
+ */
+
+.interface {
+  max-width: 72rem;
+}
+
+.interface-regenerate {
+  color: var(--cds-alias-typography-color-300);
+}
+
+.interface-flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 0.5rem;
+  align-items: start;
+  margin-top: 0.5rem;
+}
+
+.flow-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.flow-heading {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--cds-alias-typography-color-300);
+}
+
+.flow-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--cds-alias-object-border-color);
+  border-radius: 0.25rem;
+  background: var(--cds-alias-object-container-background);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  span {
+    font-size: 0.75rem;
+    color: var(--cds-alias-typography-color-300);
+  }
+
+  &:hover {
+    border-color: var(--cds-alias-status-info);
+  }
+}
+
+.flow-box-main {
+  border-width: 2px;
+  border-color: var(--cds-alias-status-info);
+}
+
+.flow-arrow {
+  align-self: center;
+  font-size: 1.5rem;
+  color: var(--cds-alias-typography-color-300);
+}
+
+.interface-flags {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.75rem;
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .badge {
+    margin-left: 0.25rem;
+  }
+}
+
+.interface-flag {
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--cds-alias-status-warning);
+  background: var(--cds-alias-object-container-background);
+
+  p {
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+  }
+}
+
+.interface-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1.5rem;
+
+  .clr-input {
+    min-width: 18rem;
+  }
+}
+
+.interface-shown {
+  color: var(--cds-alias-typography-color-300);
+}
+
+.interface-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+}
+
+.interface-area {
+  margin-top: 1.5rem;
+  scroll-margin-top: 1rem;
+}
+
+.interface-area-summary {
+  margin-top: 0.25rem;
+}
+
+.interface-card {
+  scroll-margin-top: 1rem;
+
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    align-items: center;
+  }
+}
+
+.interface-name {
+  font-family: var(--cds-global-typography-monospace-font-family, monospace);
+  font-weight: 600;
+  margin-right: 0.5rem;
+}
+
+.interface-doc {
+  ::ng-deep pre {
+    margin: 0.5rem 0;
+  }
+}
+
+.interface-signature,
+.interface-schema {
+  margin-top: 0.5rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.interface-schema {
+  max-height: 30rem;
+  overflow: auto;
+}
+
+.interface-members {
+  margin-top: 0.75rem;
+
+  code {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+}
+
+.interface-missing {
+  color: var(--cds-alias-status-danger);
+  font-size: 0.75rem;
+}
+
+.interface-tag {
+  font-size: 0.75rem;
+}
+
+.interface-file {
+  font-size: 0.7rem;
+  color: var(--cds-alias-typography-color-300);
+}
