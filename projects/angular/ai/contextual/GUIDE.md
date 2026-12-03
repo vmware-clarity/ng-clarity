@@ -77,7 +77,7 @@ export class Firewall {
 
 - `mutationEngine.apply(operations)` writes what it is given; the application shows the proposed operations to the user and applies only what they accept.
 - `mutationEngine.apply(operations)` resolves with a result per operation; a refusal carries `refused` and a `detail`, so show it to the user. A written one carries the form control's `status` and `errors`.
-- Give the model `CLR_MUTATION_OPERATIONS_SCHEMA` as its tool's input (`@clr/angular/ai/schemas/mutation-operations-1.schema.json` or `https://clarity.design/schemas/mutation-operations-1.schema.json` on a backend); an operation that does not match it, and any past the first 50, is refused.
+- Give the model `CLR_MUTATION_OPERATIONS_SCHEMA` as its tool's input (`@clr/angular/ai/schemas/mutation-operations-1.schema.json` or `https://clarity.design/schemas/mutation-operations-1.schema.json` on a backend); an operation that does not match it is refused.
 - The combobox, the date input and the datagrid's row selection can be written as they are. A custom control of the application is written through its form binding when it renders a role the engine knows (textbox, checkbox or switch, spinbutton or slider, a radio group of radios) and its model holds what it shows; publish that value as `state.value` with `context.publish`. Any other control is refused as `unsupported`.
 - Password and other always-withheld fields, and controls without an Angular form binding, are never written (`unavailable`, `unsupported`).
 - A value is set through the form control or the component's own writer, never parsed as JSON or inserted as HTML, so a value holding markup or JSON stays text.
