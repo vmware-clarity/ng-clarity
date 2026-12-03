@@ -11,6 +11,7 @@ export function usableSelectors(root: ParentNode, selectors: readonly string[]):
   const document = (root as Node).ownerDocument ?? (root as Document);
   const probe: ParentNode =
     typeof document?.createDocumentFragment === 'function' ? document.createDocumentFragment() : root;
+  const StyleSheet = document?.defaultView?.CSSStyleSheet;
   return selectors
     .filter(selector => {
       if (typeof selector !== 'string' || !selector.trim()) {
@@ -18,6 +19,11 @@ export function usableSelectors(root: ParentNode, selectors: readonly string[]):
       }
       try {
         probe.querySelector(selector);
+        // An unclosed quote, bracket, parenthesis or comment is valid on its own, but once joined it would swallow
+        // every selector after it. A rule cannot end inside one, so its `{}` would be swallowed too and fail.
+        if (StyleSheet) {
+          new StyleSheet().insertRule(`${selector}{}`);
+        }
         return true;
       } catch {
         return false;
