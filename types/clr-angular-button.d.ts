@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i0 from "@angular/core";
 import { AfterContentInit, AfterViewInit, ElementRef, EventEmitter, QueryList, Renderer2, TemplateRef, Type } from "@angular/core";
 import { ClrCommonStringsService, ClrDestroyService, ClrLoadingState, FocusService, LoadingListener } from "@clr/angular/utils";

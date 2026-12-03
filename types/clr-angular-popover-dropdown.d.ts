@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i0 from "@angular/core";
 import { AfterContentInit, ChangeDetectorRef, ElementRef, OnDestroy, Optional, QueryList, Renderer2, Type } from "@angular/core";
 import * as i1 from "@clr/angular/popover/common";

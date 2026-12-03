@@ -35,7 +35,7 @@ var ClrCard = class ClrCard {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrCard,
 			deps: [],
@@ -45,7 +45,7 @@ var ClrCard = class ClrCard {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrCard,
 			isStandalone: false,
 			selector: "clr-card",
@@ -91,7 +91,7 @@ var ClrCard = class ClrCard {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrCard,
 	decorators: [{
@@ -145,7 +145,7 @@ var ClrCardHeader = class ClrCardHeader {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrCardHeader,
 			deps: [{
@@ -158,7 +158,7 @@ var ClrCardHeader = class ClrCardHeader {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrCardHeader,
 			isStandalone: false,
 			selector: "clr-card-header",
@@ -191,7 +191,7 @@ var ClrCardHeader = class ClrCardHeader {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrCardHeader,
 	decorators: [{
@@ -220,7 +220,7 @@ var ClrCardBody = class ClrCardBody {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrCardBody,
 			deps: [],
@@ -230,7 +230,7 @@ var ClrCardBody = class ClrCardBody {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrCardBody,
 			isStandalone: false,
 			selector: "clr-card-body",
@@ -247,7 +247,7 @@ var ClrCardBody = class ClrCardBody {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrCardBody,
 	decorators: [{
@@ -268,7 +268,7 @@ var ClrCardBodyTitle = class ClrCardBodyTitle {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrCardBodyTitle,
 			deps: [],
@@ -278,7 +278,7 @@ var ClrCardBodyTitle = class ClrCardBodyTitle {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrCardBodyTitle,
 			isStandalone: false,
 			selector: "clr-card-body-title",
@@ -298,7 +298,7 @@ var ClrCardBodyTitle = class ClrCardBodyTitle {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrCardBodyTitle,
 	decorators: [{
@@ -325,7 +325,7 @@ var ClrCardBodyText = class ClrCardBodyText {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrCardBodyText,
 			deps: [],
@@ -335,7 +335,7 @@ var ClrCardBodyText = class ClrCardBodyText {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrCardBodyText,
 			isStandalone: false,
 			selector: "clr-card-body-text",
@@ -352,7 +352,7 @@ var ClrCardBodyText = class ClrCardBodyText {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrCardBodyText,
 	decorators: [{
@@ -373,7 +373,7 @@ var ClrCardFooter = class ClrCardFooter {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrCardFooter,
 			deps: [],
@@ -383,7 +383,7 @@ var ClrCardFooter = class ClrCardFooter {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrCardFooter,
 			isStandalone: false,
 			selector: "clr-card-footer",
@@ -400,7 +400,7 @@ var ClrCardFooter = class ClrCardFooter {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrCardFooter,
 	decorators: [{
@@ -421,7 +421,7 @@ var ClrCardImage = class ClrCardImage {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrCardImage,
 			deps: [],
@@ -431,7 +431,7 @@ var ClrCardImage = class ClrCardImage {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrCardImage,
 			isStandalone: false,
 			selector: "clr-card-image",
@@ -448,7 +448,7 @@ var ClrCardImage = class ClrCardImage {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrCardImage,
 	decorators: [{
@@ -469,7 +469,7 @@ var ClrCardDivider = class ClrCardDivider {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrCardDivider,
 			deps: [],
@@ -479,7 +479,7 @@ var ClrCardDivider = class ClrCardDivider {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrCardDivider,
 			isStandalone: false,
 			selector: "clr-card-divider",
@@ -496,7 +496,7 @@ var ClrCardDivider = class ClrCardDivider {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrCardDivider,
 	decorators: [{
@@ -520,7 +520,7 @@ var ClrCardMediaBlock = class ClrCardMediaBlock {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrCardMediaBlock,
 			deps: [],
@@ -530,7 +530,7 @@ var ClrCardMediaBlock = class ClrCardMediaBlock {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "16.1.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrCardMediaBlock,
 			isStandalone: false,
 			selector: "clr-card-media-block",
@@ -553,7 +553,7 @@ var ClrCardMediaBlock = class ClrCardMediaBlock {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrCardMediaBlock,
 	decorators: [{
@@ -582,7 +582,7 @@ var ClrCardMediaDescription = class ClrCardMediaDescription {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrCardMediaDescription,
 			deps: [],
@@ -592,7 +592,7 @@ var ClrCardMediaDescription = class ClrCardMediaDescription {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrCardMediaDescription,
 			isStandalone: false,
 			selector: "clr-card-media-description",
@@ -609,7 +609,7 @@ var ClrCardMediaDescription = class ClrCardMediaDescription {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrCardMediaDescription,
 	decorators: [{
@@ -630,7 +630,7 @@ var ClrCardMediaImage = class ClrCardMediaImage {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrCardMediaImage,
 			deps: [],
@@ -640,7 +640,7 @@ var ClrCardMediaImage = class ClrCardMediaImage {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrCardMediaImage,
 			isStandalone: false,
 			selector: "img[clrCardMediaImage]",
@@ -651,7 +651,7 @@ var ClrCardMediaImage = class ClrCardMediaImage {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrCardMediaImage,
 	decorators: [{
@@ -667,7 +667,7 @@ var ClrCardMediaTitle = class ClrCardMediaTitle {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrCardMediaTitle,
 			deps: [],
@@ -677,7 +677,7 @@ var ClrCardMediaTitle = class ClrCardMediaTitle {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrCardMediaTitle,
 			isStandalone: false,
 			selector: "[clrCardMediaTitle]",
@@ -688,7 +688,7 @@ var ClrCardMediaTitle = class ClrCardMediaTitle {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrCardMediaTitle,
 	decorators: [{
@@ -704,7 +704,7 @@ var ClrCardMediaText = class ClrCardMediaText {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrCardMediaText,
 			deps: [],
@@ -714,7 +714,7 @@ var ClrCardMediaText = class ClrCardMediaText {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrCardMediaText,
 			isStandalone: false,
 			selector: "[clrCardMediaText]",
@@ -725,7 +725,7 @@ var ClrCardMediaText = class ClrCardMediaText {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrCardMediaText,
 	decorators: [{
@@ -759,7 +759,7 @@ var ClrCardModule = class ClrCardModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrCardModule,
 			deps: [],
@@ -769,7 +769,7 @@ var ClrCardModule = class ClrCardModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrCardModule,
 			declarations: [
@@ -808,7 +808,7 @@ var ClrCardModule = class ClrCardModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrCardModule,
 			imports: [CommonModule, ClrIcon]
@@ -817,7 +817,7 @@ var ClrCardModule = class ClrCardModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrCardModule,
 	decorators: [{

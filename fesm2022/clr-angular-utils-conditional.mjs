@@ -32,7 +32,7 @@ var IfActiveService = class IfActiveService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: IfActiveService,
 			deps: [],
@@ -42,7 +42,7 @@ var IfActiveService = class IfActiveService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: IfActiveService
 		});
@@ -50,7 +50,7 @@ var IfActiveService = class IfActiveService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: IfActiveService,
 	decorators: [{ type: Injectable }]
@@ -92,7 +92,7 @@ var ClrIfActive = class ClrIfActive {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrIfActive,
 			deps: [
@@ -107,7 +107,7 @@ var ClrIfActive = class ClrIfActive {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrIfActive,
 			isStandalone: true,
 			selector: "[clrIfActive]",
@@ -119,7 +119,7 @@ var ClrIfActive = class ClrIfActive {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrIfActive,
 	decorators: [{
@@ -215,7 +215,7 @@ var IfExpandService = class IfExpandService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: IfExpandService,
 			deps: [],
@@ -225,7 +225,7 @@ var IfExpandService = class IfExpandService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: IfExpandService
 		});
@@ -233,7 +233,7 @@ var IfExpandService = class IfExpandService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: IfExpandService,
 	decorators: [{ type: Injectable }]
@@ -284,7 +284,7 @@ var ClrIfExpanded = class ClrIfExpanded {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrIfExpanded,
 			deps: [
@@ -303,7 +303,7 @@ var ClrIfExpanded = class ClrIfExpanded {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrIfExpanded,
 			isStandalone: true,
 			selector: "[clrIfExpanded]",
@@ -315,7 +315,7 @@ var ClrIfExpanded = class ClrIfExpanded {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrIfExpanded,
 	decorators: [{
@@ -348,7 +348,7 @@ var ClrConditionalModule = class ClrConditionalModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrConditionalModule,
 			deps: [],
@@ -358,7 +358,7 @@ var ClrConditionalModule = class ClrConditionalModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrConditionalModule,
 			imports: [
@@ -372,7 +372,7 @@ var ClrConditionalModule = class ClrConditionalModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrConditionalModule,
 			imports: [CommonModule]
@@ -381,7 +381,7 @@ var ClrConditionalModule = class ClrConditionalModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrConditionalModule,
 	decorators: [{

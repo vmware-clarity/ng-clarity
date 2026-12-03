@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i0 from "@angular/core";
 import { AfterContentInit, AfterViewInit, ChangeDetectorRef, DoCheck, ElementRef, EventEmitter, Injector, IterableDiffers, NgZone, OnDestroy, OnInit, QueryList, Renderer2, RendererFactory2, TemplateRef, TrackByFunction, ViewContainerRef } from "@angular/core";
 import * as i9 from "@angular/forms";

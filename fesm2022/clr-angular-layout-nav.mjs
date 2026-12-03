@@ -115,7 +115,7 @@ var ResponsiveNavigationService = class ResponsiveNavigationService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ResponsiveNavigationService,
 			deps: [],
@@ -125,7 +125,7 @@ var ResponsiveNavigationService = class ResponsiveNavigationService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ResponsiveNavigationService,
 			providedIn: "root"
@@ -134,7 +134,7 @@ var ResponsiveNavigationService = class ResponsiveNavigationService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ResponsiveNavigationService,
 	decorators: [{
@@ -213,7 +213,7 @@ var ClrHeader = class ClrHeader {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrHeader,
 			deps: [{ token: ResponsiveNavigationService }, { token: i2.ClrCommonStringsService }],
@@ -223,7 +223,7 @@ var ClrHeader = class ClrHeader {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrHeader,
 			isStandalone: false,
 			selector: "clr-header",
@@ -264,7 +264,7 @@ var ClrHeader = class ClrHeader {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrHeader,
 	decorators: [{
@@ -440,7 +440,7 @@ var ClrNavLevel = class ClrNavLevel {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrNavLevel,
 			deps: [
@@ -459,7 +459,7 @@ var ClrNavLevel = class ClrNavLevel {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrNavLevel,
 			isStandalone: false,
 			selector: "[clr-nav-level]",
@@ -478,7 +478,7 @@ var ClrNavLevel = class ClrNavLevel {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrNavLevel,
 	decorators: [{
@@ -539,7 +539,7 @@ var ClrAriaCurrentLink = class ClrAriaCurrentLink {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrAriaCurrentLink,
 			deps: [{ token: i1.RouterLinkActive }],
@@ -549,7 +549,7 @@ var ClrAriaCurrentLink = class ClrAriaCurrentLink {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrAriaCurrentLink,
 			isStandalone: false,
 			selector: "[clrAriaCurrentLink]",
@@ -560,7 +560,7 @@ var ClrAriaCurrentLink = class ClrAriaCurrentLink {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrAriaCurrentLink,
 	decorators: [{
@@ -582,7 +582,7 @@ var ClrNavigationModule = class ClrNavigationModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrNavigationModule,
 			deps: [],
@@ -592,7 +592,7 @@ var ClrNavigationModule = class ClrNavigationModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrNavigationModule,
 			declarations: [
@@ -615,7 +615,7 @@ var ClrNavigationModule = class ClrNavigationModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrNavigationModule,
 			imports: [
@@ -628,7 +628,7 @@ var ClrNavigationModule = class ClrNavigationModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrNavigationModule,
 	decorators: [{

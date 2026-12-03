@@ -52,7 +52,7 @@ var ClrPasswordContainer = class ClrPasswordContainer extends ClrAbstractContain
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrPasswordContainer,
 			deps: [
@@ -72,7 +72,7 @@ var ClrPasswordContainer = class ClrPasswordContainer extends ClrAbstractContain
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrPasswordContainer,
 			isStandalone: false,
 			selector: "clr-password-container",
@@ -163,7 +163,7 @@ var ClrPasswordContainer = class ClrPasswordContainer extends ClrAbstractContain
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrPasswordContainer,
 	decorators: [{
@@ -263,7 +263,7 @@ var ClrPassword = class ClrPassword extends WrappedFormControl {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrPassword,
 			deps: [
@@ -291,7 +291,7 @@ var ClrPassword = class ClrPassword extends WrappedFormControl {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrPassword,
 			isStandalone: false,
 			selector: "[clrPassword]",
@@ -306,7 +306,7 @@ var ClrPassword = class ClrPassword extends WrappedFormControl {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrPassword,
 	decorators: [{
@@ -350,7 +350,7 @@ var ClrPasswordModule = class ClrPasswordModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrPasswordModule,
 			deps: [],
@@ -360,7 +360,7 @@ var ClrPasswordModule = class ClrPasswordModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrPasswordModule,
 			declarations: [ClrPassword, ClrPasswordContainer],
@@ -380,7 +380,7 @@ var ClrPasswordModule = class ClrPasswordModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrPasswordModule,
 			imports: [
@@ -395,7 +395,7 @@ var ClrPasswordModule = class ClrPasswordModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrPasswordModule,
 	decorators: [{

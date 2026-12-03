@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i0 from "@angular/core";
 import { EventEmitter, OnInit, Type } from "@angular/core";
 import * as i9 from "@clr/angular/utils";

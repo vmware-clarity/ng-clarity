@@ -14,7 +14,7 @@ var ClrRadioWrapper = class ClrRadioWrapper {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrRadioWrapper,
 			deps: [],
@@ -24,7 +24,7 @@ var ClrRadioWrapper = class ClrRadioWrapper {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrRadioWrapper,
 			isStandalone: false,
 			selector: "clr-radio-wrapper",
@@ -58,7 +58,7 @@ var ClrRadioWrapper = class ClrRadioWrapper {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrRadioWrapper,
 	decorators: [{
@@ -90,7 +90,7 @@ var ClrRadio = class ClrRadio extends WrappedFormControl {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrRadio,
 			deps: [
@@ -110,7 +110,7 @@ var ClrRadio = class ClrRadio extends WrappedFormControl {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrRadio,
 			isStandalone: false,
 			selector: "[clrRadio]",
@@ -121,7 +121,7 @@ var ClrRadio = class ClrRadio extends WrappedFormControl {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrRadio,
 	decorators: [{
@@ -174,7 +174,7 @@ var ClrRadioContainer = class ClrRadioContainer extends ClrAbstractContainer {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrRadioContainer,
 			deps: [
@@ -191,7 +191,7 @@ var ClrRadioContainer = class ClrRadioContainer extends ClrAbstractContainer {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrRadioContainer,
 			isStandalone: false,
 			selector: "clr-radio-container",
@@ -253,7 +253,7 @@ var ClrRadioContainer = class ClrRadioContainer extends ClrAbstractContainer {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrRadioContainer,
 	decorators: [{
@@ -319,7 +319,7 @@ var ClrRadioModule = class ClrRadioModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrRadioModule,
 			deps: [],
@@ -329,7 +329,7 @@ var ClrRadioModule = class ClrRadioModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrRadioModule,
 			declarations: [
@@ -354,7 +354,7 @@ var ClrRadioModule = class ClrRadioModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrRadioModule,
 			imports: [
@@ -369,7 +369,7 @@ var ClrRadioModule = class ClrRadioModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrRadioModule,
 	decorators: [{

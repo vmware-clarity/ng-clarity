@@ -11,7 +11,7 @@ var ClrInputContainer = class ClrInputContainer extends ClrAbstractContainer {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrInputContainer,
 			deps: null,
@@ -21,7 +21,7 @@ var ClrInputContainer = class ClrInputContainer extends ClrAbstractContainer {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrInputContainer,
 			isStandalone: false,
 			selector: "clr-input-container",
@@ -79,7 +79,7 @@ var ClrInputContainer = class ClrInputContainer extends ClrAbstractContainer {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrInputContainer,
 	decorators: [{
@@ -140,7 +140,7 @@ var ClrInput = class ClrInput extends WrappedFormControl {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrInput,
 			deps: [
@@ -160,7 +160,7 @@ var ClrInput = class ClrInput extends WrappedFormControl {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrInput,
 			isStandalone: false,
 			selector: "[clrInput]",
@@ -172,7 +172,7 @@ var ClrInput = class ClrInput extends WrappedFormControl {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrInput,
 	decorators: [{
@@ -201,7 +201,7 @@ var ClrInputModule = class ClrInputModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrInputModule,
 			deps: [],
@@ -211,7 +211,7 @@ var ClrInputModule = class ClrInputModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrInputModule,
 			declarations: [ClrInput, ClrInputContainer],
@@ -231,7 +231,7 @@ var ClrInputModule = class ClrInputModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrInputModule,
 			imports: [
@@ -246,7 +246,7 @@ var ClrInputModule = class ClrInputModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrInputModule,
 	decorators: [{

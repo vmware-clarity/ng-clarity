@@ -29,7 +29,7 @@ var ControlIdService = class ControlIdService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ControlIdService,
 			deps: [],
@@ -39,7 +39,7 @@ var ControlIdService = class ControlIdService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ControlIdService
 		});
@@ -47,7 +47,7 @@ var ControlIdService = class ControlIdService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ControlIdService,
 	decorators: [{ type: Injectable }]
@@ -71,7 +71,7 @@ var ContainerIdService = class ContainerIdService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ContainerIdService,
 			deps: [],
@@ -81,7 +81,7 @@ var ContainerIdService = class ContainerIdService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ContainerIdService
 		});
@@ -89,7 +89,7 @@ var ContainerIdService = class ContainerIdService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ContainerIdService,
 	decorators: [{ type: Injectable }]
@@ -114,7 +114,7 @@ var ClrAbstractControl = class ClrAbstractControl {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrAbstractControl,
 			deps: [{
@@ -130,7 +130,7 @@ var ClrAbstractControl = class ClrAbstractControl {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrAbstractControl,
 			isStandalone: true,
 			ngImport: i0
@@ -139,7 +139,7 @@ var ClrAbstractControl = class ClrAbstractControl {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrAbstractControl,
 	decorators: [{ type: Directive }],
@@ -161,7 +161,7 @@ var ClrControlError = class ClrControlError extends ClrAbstractControl {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrControlError,
 			deps: [{
@@ -177,7 +177,7 @@ var ClrControlError = class ClrControlError extends ClrAbstractControl {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrControlError,
 			isStandalone: false,
 			selector: "clr-control-error",
@@ -217,7 +217,7 @@ var ClrControlError = class ClrControlError extends ClrAbstractControl {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrControlError,
 	decorators: [{
@@ -257,7 +257,7 @@ var ClrControlHelper = class ClrControlHelper extends ClrAbstractControl {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrControlHelper,
 			deps: [{
@@ -273,7 +273,7 @@ var ClrControlHelper = class ClrControlHelper extends ClrAbstractControl {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrControlHelper,
 			isStandalone: false,
 			selector: "clr-control-helper",
@@ -291,7 +291,7 @@ var ClrControlHelper = class ClrControlHelper extends ClrAbstractControl {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrControlHelper,
 	decorators: [{
@@ -325,7 +325,7 @@ var ClrControlSuccess = class ClrControlSuccess extends ClrAbstractControl {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrControlSuccess,
 			deps: [{
@@ -341,7 +341,7 @@ var ClrControlSuccess = class ClrControlSuccess extends ClrAbstractControl {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrControlSuccess,
 			isStandalone: false,
 			selector: "clr-control-success",
@@ -381,7 +381,7 @@ var ClrControlSuccess = class ClrControlSuccess extends ClrAbstractControl {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrControlSuccess,
 	decorators: [{
@@ -457,7 +457,7 @@ var LayoutService = class LayoutService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: LayoutService,
 			deps: [],
@@ -467,7 +467,7 @@ var LayoutService = class LayoutService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: LayoutService
 		});
@@ -475,7 +475,7 @@ var LayoutService = class LayoutService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: LayoutService,
 	decorators: [{ type: Injectable }]
@@ -504,7 +504,7 @@ var NgControlService = class NgControlService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: NgControlService,
 			deps: [],
@@ -514,7 +514,7 @@ var NgControlService = class NgControlService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: NgControlService
 		});
@@ -522,7 +522,7 @@ var NgControlService = class NgControlService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: NgControlService,
 	decorators: [{ type: Injectable }]
@@ -567,7 +567,7 @@ var ClrControlLabel = class ClrControlLabel {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrControlLabel,
 			deps: [
@@ -592,7 +592,7 @@ var ClrControlLabel = class ClrControlLabel {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrControlLabel,
 			isStandalone: false,
 			selector: "label",
@@ -620,7 +620,7 @@ var ClrControlLabel = class ClrControlLabel {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrControlLabel,
 	decorators: [{
@@ -704,7 +704,7 @@ var ControlClassService = class ControlClassService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ControlClassService,
 			deps: [{
@@ -717,7 +717,7 @@ var ControlClassService = class ControlClassService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ControlClassService
 		});
@@ -725,7 +725,7 @@ var ControlClassService = class ControlClassService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ControlClassService,
 	decorators: [{ type: Injectable }],
@@ -796,7 +796,7 @@ var ClrAbstractContainer = class ClrAbstractContainer {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrAbstractContainer,
 			deps: [
@@ -813,7 +813,7 @@ var ClrAbstractContainer = class ClrAbstractContainer {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrAbstractContainer,
 			isStandalone: true,
 			queries: [
@@ -848,7 +848,7 @@ var ClrAbstractContainer = class ClrAbstractContainer {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrAbstractContainer,
 	decorators: [{ type: Directive }],
@@ -883,7 +883,7 @@ var ClrControlContainer = class ClrControlContainer extends ClrAbstractContainer
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrControlContainer,
 			deps: null,
@@ -893,7 +893,7 @@ var ClrControlContainer = class ClrControlContainer extends ClrAbstractContainer
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrControlContainer,
 			isStandalone: false,
 			selector: "clr-control-container",
@@ -947,7 +947,7 @@ var ClrControlContainer = class ClrControlContainer extends ClrAbstractContainer
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrControlContainer,
 	decorators: [{
@@ -1002,7 +1002,7 @@ var MarkControlService = class MarkControlService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: MarkControlService,
 			deps: [],
@@ -1012,7 +1012,7 @@ var MarkControlService = class MarkControlService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: MarkControlService
 		});
@@ -1020,7 +1020,7 @@ var MarkControlService = class MarkControlService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: MarkControlService,
 	decorators: [{ type: Injectable }]
@@ -1129,7 +1129,7 @@ var WrappedFormControl = class WrappedFormControl {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: WrappedFormControl,
 			deps: [
@@ -1146,7 +1146,7 @@ var WrappedFormControl = class WrappedFormControl {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: WrappedFormControl,
 			isStandalone: true,
 			inputs: { id: "id" },
@@ -1163,7 +1163,7 @@ var WrappedFormControl = class WrappedFormControl {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: WrappedFormControl,
 	decorators: [{ type: Directive }],
@@ -1195,7 +1195,7 @@ var ClrControl = class ClrControl extends WrappedFormControl {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrControl,
 			deps: [
@@ -1215,7 +1215,7 @@ var ClrControl = class ClrControl extends WrappedFormControl {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrControl,
 			isStandalone: false,
 			selector: "[clrControl]",
@@ -1227,7 +1227,7 @@ var ClrControl = class ClrControl extends WrappedFormControl {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrControl,
 	decorators: [{
@@ -1267,7 +1267,7 @@ var ClrForm = class ClrForm {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrForm,
 			deps: [{ token: LayoutService }, { token: MarkControlService }],
@@ -1277,7 +1277,7 @@ var ClrForm = class ClrForm {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrForm,
 			isStandalone: false,
 			selector: "[clrForm]",
@@ -1302,7 +1302,7 @@ var ClrForm = class ClrForm {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrForm,
 	decorators: [{
@@ -1357,7 +1357,7 @@ var AbstractIfState = class AbstractIfState {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AbstractIfState,
 			deps: [{
@@ -1370,7 +1370,7 @@ var AbstractIfState = class AbstractIfState {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: AbstractIfState,
 			isStandalone: true,
 			ngImport: i0
@@ -1379,7 +1379,7 @@ var AbstractIfState = class AbstractIfState {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: AbstractIfState,
 	decorators: [{ type: Directive }],
@@ -1425,7 +1425,7 @@ var ClrIfError = class ClrIfError extends AbstractIfState {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrIfError,
 			deps: [
@@ -1442,7 +1442,7 @@ var ClrIfError = class ClrIfError extends AbstractIfState {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrIfError,
 			isStandalone: false,
 			selector: "[clrIfError]",
@@ -1454,7 +1454,7 @@ var ClrIfError = class ClrIfError extends AbstractIfState {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrIfError,
 	decorators: [{
@@ -1493,7 +1493,7 @@ var ClrIfSuccess = class ClrIfSuccess extends AbstractIfState {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrIfSuccess,
 			deps: [
@@ -1510,7 +1510,7 @@ var ClrIfSuccess = class ClrIfSuccess extends AbstractIfState {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrIfSuccess,
 			isStandalone: false,
 			selector: "[clrIfSuccess]",
@@ -1521,7 +1521,7 @@ var ClrIfSuccess = class ClrIfSuccess extends AbstractIfState {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrIfSuccess,
 	decorators: [{
@@ -1550,7 +1550,7 @@ var ClrLayout = class ClrLayout {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrLayout,
 			deps: [{ token: LayoutService }],
@@ -1560,7 +1560,7 @@ var ClrLayout = class ClrLayout {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrLayout,
 			isStandalone: false,
 			selector: "[clrForm][clrLayout]",
@@ -1571,7 +1571,7 @@ var ClrLayout = class ClrLayout {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrLayout,
 	decorators: [{
@@ -1594,7 +1594,7 @@ var ClrCommonFormsModule = class ClrCommonFormsModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrCommonFormsModule,
 			deps: [],
@@ -1604,7 +1604,7 @@ var ClrCommonFormsModule = class ClrCommonFormsModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrCommonFormsModule,
 			declarations: [
@@ -1638,7 +1638,7 @@ var ClrCommonFormsModule = class ClrCommonFormsModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrCommonFormsModule,
 			imports: [CommonModule, ClrIcon]
@@ -1647,7 +1647,7 @@ var ClrCommonFormsModule = class ClrCommonFormsModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrCommonFormsModule,
 	decorators: [{
@@ -1696,7 +1696,7 @@ var FormsFocusService = class FormsFocusService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: FormsFocusService,
 			deps: [],
@@ -1706,7 +1706,7 @@ var FormsFocusService = class FormsFocusService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: FormsFocusService
 		});
@@ -1714,7 +1714,7 @@ var FormsFocusService = class FormsFocusService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: FormsFocusService,
 	decorators: [{ type: Injectable }]

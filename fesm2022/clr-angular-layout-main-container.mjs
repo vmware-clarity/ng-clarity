@@ -37,7 +37,7 @@ var ClrMainContainer = class ClrMainContainer {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrMainContainer,
 			deps: [{ token: i0.ElementRef }, { token: i1.ResponsiveNavigationService }],
@@ -47,7 +47,7 @@ var ClrMainContainer = class ClrMainContainer {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrMainContainer,
 			isStandalone: false,
 			selector: "clr-main-container",
@@ -58,7 +58,7 @@ var ClrMainContainer = class ClrMainContainer {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrMainContainer,
 	decorators: [{
@@ -76,7 +76,7 @@ var ClrMainContainerModule = class ClrMainContainerModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrMainContainerModule,
 			deps: [],
@@ -86,7 +86,7 @@ var ClrMainContainerModule = class ClrMainContainerModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrMainContainerModule,
 			declarations: [ClrMainContainer],
@@ -97,7 +97,7 @@ var ClrMainContainerModule = class ClrMainContainerModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrMainContainerModule,
 			imports: [CommonModule, ClrIcon]
@@ -106,7 +106,7 @@ var ClrMainContainerModule = class ClrMainContainerModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrMainContainerModule,
 	decorators: [{

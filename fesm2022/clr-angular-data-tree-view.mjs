@@ -24,7 +24,7 @@ var TreeFeaturesService = class TreeFeaturesService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: TreeFeaturesService,
 			deps: [],
@@ -34,7 +34,7 @@ var TreeFeaturesService = class TreeFeaturesService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: TreeFeaturesService
 		});
@@ -42,7 +42,7 @@ var TreeFeaturesService = class TreeFeaturesService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: TreeFeaturesService,
 	decorators: [{ type: Injectable }]
@@ -179,7 +179,7 @@ var TreeFocusManagerService = class TreeFocusManagerService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: TreeFocusManagerService,
 			deps: [],
@@ -189,7 +189,7 @@ var TreeFocusManagerService = class TreeFocusManagerService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: TreeFocusManagerService
 		});
@@ -197,7 +197,7 @@ var TreeFocusManagerService = class TreeFocusManagerService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: TreeFocusManagerService,
 	decorators: [{ type: Injectable }]
@@ -319,7 +319,7 @@ var ClrTreeNodeLink = class ClrTreeNodeLink {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTreeNodeLink,
 			deps: [{ token: i0.ElementRef }],
@@ -329,7 +329,7 @@ var ClrTreeNodeLink = class ClrTreeNodeLink {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrTreeNodeLink,
 			isStandalone: false,
 			selector: ".clr-treenode-link",
@@ -340,7 +340,7 @@ var ClrTreeNodeLink = class ClrTreeNodeLink {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrTreeNodeLink,
 	decorators: [{
@@ -394,7 +394,7 @@ var RecursiveChildren = class RecursiveChildren {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: RecursiveChildren,
 			deps: [{ token: TreeFeaturesService }, {
@@ -407,7 +407,7 @@ var RecursiveChildren = class RecursiveChildren {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: RecursiveChildren,
 			isStandalone: false,
 			selector: "clr-recursive-children",
@@ -443,7 +443,7 @@ var RecursiveChildren = class RecursiveChildren {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: RecursiveChildren,
 	decorators: [{
@@ -728,7 +728,7 @@ var ClrTreeNode = class ClrTreeNode {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTreeNode,
 			deps: [
@@ -751,7 +751,7 @@ var ClrTreeNode = class ClrTreeNode {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrTreeNode,
 			isStandalone: false,
 			selector: "clr-tree-node",
@@ -838,7 +838,7 @@ var ClrTreeNode = class ClrTreeNode {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrTreeNode,
 	decorators: [{
@@ -996,7 +996,7 @@ var ClrTree = class ClrTree {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTree,
 			deps: [
@@ -1012,7 +1012,7 @@ var ClrTree = class ClrTree {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrTree,
 			isStandalone: false,
 			selector: "clr-tree",
@@ -1046,7 +1046,7 @@ var ClrTree = class ClrTree {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrTree,
 	decorators: [{
@@ -1169,7 +1169,7 @@ var ClrRecursiveForOf = class ClrRecursiveForOf {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrRecursiveForOf,
 			deps: [
@@ -1183,7 +1183,7 @@ var ClrRecursiveForOf = class ClrRecursiveForOf {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrRecursiveForOf,
 			isStandalone: false,
 			selector: "[clrRecursiveFor][clrRecursiveForOf]",
@@ -1198,7 +1198,7 @@ var ClrRecursiveForOf = class ClrRecursiveForOf {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrRecursiveForOf,
 	decorators: [{
@@ -1237,7 +1237,7 @@ var ClrTreeViewModule = class ClrTreeViewModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTreeViewModule,
 			deps: [],
@@ -1247,7 +1247,7 @@ var ClrTreeViewModule = class ClrTreeViewModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTreeViewModule,
 			declarations: [
@@ -1273,7 +1273,7 @@ var ClrTreeViewModule = class ClrTreeViewModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTreeViewModule,
 			imports: [
@@ -1286,7 +1286,7 @@ var ClrTreeViewModule = class ClrTreeViewModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrTreeViewModule,
 	decorators: [{

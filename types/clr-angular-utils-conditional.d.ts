@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i0 from "@angular/core";
 import { ElementRef, EventEmitter, InjectionToken, OnDestroy, OnInit, Renderer2, TemplateRef, Type, ViewContainerRef } from "@angular/core";
 import { Observable, Subject } from "rxjs";

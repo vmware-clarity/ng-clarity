@@ -18,7 +18,7 @@ var SignpostFocusManager = class SignpostFocusManager {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: SignpostFocusManager,
 			deps: [],
@@ -28,7 +28,7 @@ var SignpostFocusManager = class SignpostFocusManager {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: SignpostFocusManager
 		});
@@ -36,7 +36,7 @@ var SignpostFocusManager = class SignpostFocusManager {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: SignpostFocusManager,
 	decorators: [{ type: Injectable }]
@@ -54,7 +54,7 @@ var SignpostIdService = class SignpostIdService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: SignpostIdService,
 			deps: [],
@@ -64,7 +64,7 @@ var SignpostIdService = class SignpostIdService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: SignpostIdService
 		});
@@ -72,7 +72,7 @@ var SignpostIdService = class SignpostIdService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: SignpostIdService,
 	decorators: [{ type: Injectable }]
@@ -117,7 +117,7 @@ var ClrSignpostTrigger = class ClrSignpostTrigger {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrSignpostTrigger,
 			deps: [
@@ -134,7 +134,7 @@ var ClrSignpostTrigger = class ClrSignpostTrigger {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrSignpostTrigger,
 			isStandalone: false,
 			selector: "[clrSignpostTrigger]",
@@ -153,7 +153,7 @@ var ClrSignpostTrigger = class ClrSignpostTrigger {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrSignpostTrigger,
 	decorators: [{
@@ -213,7 +213,7 @@ var ClrSignpost = class ClrSignpost {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrSignpost,
 			deps: [{ token: i1.ClrCommonStringsService }, { token: i1$1.ClrPopoverService }],
@@ -223,7 +223,7 @@ var ClrSignpost = class ClrSignpost {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrSignpost,
 			isStandalone: false,
 			selector: "clr-signpost",
@@ -282,7 +282,7 @@ var ClrSignpost = class ClrSignpost {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrSignpost,
 	decorators: [{
@@ -380,7 +380,7 @@ var ClrSignpostContent = class ClrSignpostContent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrSignpostContent,
 			deps: [
@@ -403,7 +403,7 @@ var ClrSignpostContent = class ClrSignpostContent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrSignpostContent,
 			isStandalone: false,
 			selector: "clr-signpost-content",
@@ -473,7 +473,7 @@ var ClrSignpostContent = class ClrSignpostContent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrSignpostContent,
 	decorators: [{
@@ -567,7 +567,7 @@ var ClrSignpostTitle = class ClrSignpostTitle {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrSignpostTitle,
 			deps: [],
@@ -577,7 +577,7 @@ var ClrSignpostTitle = class ClrSignpostTitle {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrSignpostTitle,
 			isStandalone: false,
 			selector: "clr-signpost-title",
@@ -591,7 +591,7 @@ var ClrSignpostTitle = class ClrSignpostTitle {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrSignpostTitle,
 	decorators: [{
@@ -618,7 +618,7 @@ var ClrSignpostModule = class ClrSignpostModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrSignpostModule,
 			deps: [],
@@ -628,7 +628,7 @@ var ClrSignpostModule = class ClrSignpostModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrSignpostModule,
 			declarations: [
@@ -656,7 +656,7 @@ var ClrSignpostModule = class ClrSignpostModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrSignpostModule,
 			imports: [
@@ -670,7 +670,7 @@ var ClrSignpostModule = class ClrSignpostModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrSignpostModule,
 	decorators: [{

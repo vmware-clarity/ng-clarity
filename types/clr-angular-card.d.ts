@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i0 from "@angular/core";
 import { EventEmitter } from "@angular/core";
 import { ClrCommonStringsService, HeadingLevel } from "@clr/angular/utils";

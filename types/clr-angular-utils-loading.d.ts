@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i0 from "@angular/core";
 import { OnDestroy, Type } from "@angular/core";
 import * as i2 from "@angular/common";

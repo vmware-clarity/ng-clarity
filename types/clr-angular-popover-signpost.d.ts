@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i1 from "@clr/angular/popover/common";
 import { ClrPopoverContent, ClrPopoverPoint, ClrPopoverPosition, ClrPopoverService } from "@clr/angular/popover/common";
 import * as i7 from "@clr/angular/utils";

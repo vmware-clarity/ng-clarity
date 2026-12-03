@@ -23,7 +23,7 @@ var ClrSelectContainer = class ClrSelectContainer extends ClrAbstractContainer {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrSelectContainer,
 			deps: [
@@ -40,7 +40,7 @@ var ClrSelectContainer = class ClrSelectContainer extends ClrAbstractContainer {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrSelectContainer,
 			isStandalone: false,
 			selector: "clr-select-container",
@@ -100,7 +100,7 @@ var ClrSelectContainer = class ClrSelectContainer extends ClrAbstractContainer {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrSelectContainer,
 	decorators: [{
@@ -162,7 +162,7 @@ var ClrSelect = class ClrSelect extends WrappedFormControl {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrSelect,
 			deps: [
@@ -182,7 +182,7 @@ var ClrSelect = class ClrSelect extends WrappedFormControl {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrSelect,
 			isStandalone: false,
 			selector: "[clrSelect]",
@@ -194,7 +194,7 @@ var ClrSelect = class ClrSelect extends WrappedFormControl {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrSelect,
 	decorators: [{
@@ -223,7 +223,7 @@ var ClrSelectModule = class ClrSelectModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrSelectModule,
 			deps: [],
@@ -233,7 +233,7 @@ var ClrSelectModule = class ClrSelectModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrSelectModule,
 			declarations: [ClrSelect, ClrSelectContainer],
@@ -253,7 +253,7 @@ var ClrSelectModule = class ClrSelectModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrSelectModule,
 			imports: [
@@ -268,7 +268,7 @@ var ClrSelectModule = class ClrSelectModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrSelectModule,
 	decorators: [{

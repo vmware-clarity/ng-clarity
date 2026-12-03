@@ -13,7 +13,7 @@ var IconHtmlPipe = class IconHtmlPipe {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: IconHtmlPipe,
 			deps: [{ token: i1.DomSanitizer }],
@@ -23,7 +23,7 @@ var IconHtmlPipe = class IconHtmlPipe {
 	static {
 		this.ɵpipe = i0.ɵɵngDeclarePipe({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: IconHtmlPipe,
 			isStandalone: true,
@@ -33,7 +33,7 @@ var IconHtmlPipe = class IconHtmlPipe {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: IconHtmlPipe,
 	decorators: [{
@@ -46,7 +46,7 @@ var ClrIconCustomTag = class ClrIconCustomTag {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrIconCustomTag,
 			deps: [],
@@ -56,7 +56,7 @@ var ClrIconCustomTag = class ClrIconCustomTag {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrIconCustomTag,
 			isStandalone: false,
 			selector: "clr-icon",
@@ -66,7 +66,7 @@ var ClrIconCustomTag = class ClrIconCustomTag {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrIconCustomTag,
 	decorators: [{
@@ -81,7 +81,7 @@ var CdsIconCustomTag = class CdsIconCustomTag {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: CdsIconCustomTag,
 			deps: [],
@@ -91,7 +91,7 @@ var CdsIconCustomTag = class CdsIconCustomTag {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: CdsIconCustomTag,
 			isStandalone: false,
 			selector: "cds-icon",
@@ -101,7 +101,7 @@ var CdsIconCustomTag = class CdsIconCustomTag {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: CdsIconCustomTag,
 	decorators: [{
@@ -117,7 +117,7 @@ var ClrIconModule = class ClrIconModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrIconModule,
 			deps: [],
@@ -127,7 +127,7 @@ var ClrIconModule = class ClrIconModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrIconModule,
 			declarations: [ClrIconCustomTag, CdsIconCustomTag],
@@ -138,7 +138,7 @@ var ClrIconModule = class ClrIconModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrIconModule,
 			imports: [CommonModule]
@@ -147,7 +147,7 @@ var ClrIconModule = class ClrIconModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrIconModule,
 	decorators: [{
@@ -502,7 +502,7 @@ var ClrIcon = class ClrIcon {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrIcon,
 			deps: [{ token: i0.ElementRef }, { token: i0.ChangeDetectorRef }],
@@ -512,7 +512,7 @@ var ClrIcon = class ClrIcon {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrIcon,
 			isStandalone: true,
 			selector: "clr-icon, cds-icon",
@@ -566,7 +566,7 @@ var ClrIcon = class ClrIcon {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrIcon,
 	decorators: [{

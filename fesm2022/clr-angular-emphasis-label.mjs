@@ -47,7 +47,7 @@ var ClrLabel = class ClrLabel {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrLabel,
 			deps: [{ token: i0.ElementRef }],
@@ -57,7 +57,7 @@ var ClrLabel = class ClrLabel {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrLabel,
 			isStandalone: true,
 			selector: "clr-label",
@@ -108,7 +108,7 @@ var ClrLabel = class ClrLabel {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrLabel,
 	decorators: [{

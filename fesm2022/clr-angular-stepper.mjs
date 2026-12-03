@@ -20,7 +20,7 @@ var ClrStepDescription = class ClrStepDescription {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrStepDescription,
 			deps: [],
@@ -30,7 +30,7 @@ var ClrStepDescription = class ClrStepDescription {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrStepDescription,
 			isStandalone: false,
 			selector: "clr-step-description",
@@ -44,7 +44,7 @@ var ClrStepDescription = class ClrStepDescription {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrStepDescription,
 	decorators: [{
@@ -240,7 +240,7 @@ var StepperService = class StepperService extends CollapsiblePanelService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: StepperService,
 			deps: [],
@@ -250,7 +250,7 @@ var StepperService = class StepperService extends CollapsiblePanelService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: StepperService
 		});
@@ -258,7 +258,7 @@ var StepperService = class StepperService extends CollapsiblePanelService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: StepperService,
 	decorators: [{ type: Injectable }],
@@ -331,7 +331,7 @@ var ClrStepperPanel = class ClrStepperPanel extends CollapsiblePanel {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrStepperPanel,
 			deps: [
@@ -358,7 +358,7 @@ var ClrStepperPanel = class ClrStepperPanel extends CollapsiblePanel {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrStepperPanel,
 			isStandalone: false,
 			selector: "clr-stepper-panel",
@@ -415,7 +415,7 @@ var ClrStepperPanel = class ClrStepperPanel extends CollapsiblePanel {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrStepperPanel,
 	decorators: [{
@@ -512,7 +512,7 @@ var ClrStepper = class ClrStepper {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrStepper,
 			deps: [
@@ -532,7 +532,7 @@ var ClrStepper = class ClrStepper {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrStepper,
 			isStandalone: false,
 			selector: "form[clrStepper]",
@@ -556,7 +556,7 @@ var ClrStepper = class ClrStepper {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrStepper,
 	decorators: [{
@@ -636,7 +636,7 @@ var ClrStepButton = class ClrStepButton {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrStepButton,
 			deps: [{
@@ -652,7 +652,7 @@ var ClrStepButton = class ClrStepButton {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrStepButton,
 			isStandalone: false,
 			selector: "[clrStepButton]",
@@ -673,7 +673,7 @@ var ClrStepButton = class ClrStepButton {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrStepButton,
 	decorators: [{
@@ -718,7 +718,7 @@ var ClrStepContent = class ClrStepContent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrStepContent,
 			deps: [],
@@ -728,7 +728,7 @@ var ClrStepContent = class ClrStepContent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrStepContent,
 			isStandalone: false,
 			selector: "clr-step-content",
@@ -741,7 +741,7 @@ var ClrStepContent = class ClrStepContent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrStepContent,
 	decorators: [{
@@ -758,7 +758,7 @@ var ClrStepTitle = class ClrStepTitle {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrStepTitle,
 			deps: [],
@@ -768,7 +768,7 @@ var ClrStepTitle = class ClrStepTitle {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrStepTitle,
 			isStandalone: false,
 			selector: "clr-step-title",
@@ -782,7 +782,7 @@ var ClrStepTitle = class ClrStepTitle {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrStepTitle,
 	decorators: [{
@@ -811,7 +811,7 @@ var ClrStepperModule = class ClrStepperModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrStepperModule,
 			deps: [],
@@ -821,7 +821,7 @@ var ClrStepperModule = class ClrStepperModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrStepperModule,
 			declarations: [
@@ -847,7 +847,7 @@ var ClrStepperModule = class ClrStepperModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrStepperModule,
 			imports: [CommonModule, ClrIcon]
@@ -856,7 +856,7 @@ var ClrStepperModule = class ClrStepperModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrStepperModule,
 	decorators: [{

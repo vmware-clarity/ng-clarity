@@ -41,7 +41,7 @@ var TabsService = class TabsService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: TabsService,
 			deps: [],
@@ -51,7 +51,7 @@ var TabsService = class TabsService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: TabsService
 		});
@@ -59,7 +59,7 @@ var TabsService = class TabsService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: TabsService,
 	decorators: [{ type: Injectable }]
@@ -89,7 +89,7 @@ var ClrTabContent = class ClrTabContent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTabContent,
 			deps: [
@@ -112,7 +112,7 @@ var ClrTabContent = class ClrTabContent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrTabContent,
 			isStandalone: false,
 			selector: "clr-tab-content",
@@ -147,7 +147,7 @@ var ClrTabContent = class ClrTabContent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrTabContent,
 	decorators: [{
@@ -247,7 +247,7 @@ var ClrTabLink = class ClrTabLink {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTabLink,
 			deps: [
@@ -276,7 +276,7 @@ var ClrTabLink = class ClrTabLink {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrTabLink,
 			isStandalone: false,
 			selector: "[clrTabLink]",
@@ -307,7 +307,7 @@ var ClrTabLink = class ClrTabLink {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrTabLink,
 	decorators: [{
@@ -404,7 +404,7 @@ var ClrTab = class ClrTab {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTab,
 			deps: [
@@ -418,7 +418,7 @@ var ClrTab = class ClrTab {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrTab,
 			isStandalone: false,
 			selector: "clr-tab",
@@ -445,7 +445,7 @@ var ClrTab = class ClrTab {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrTab,
 	decorators: [{
@@ -484,7 +484,7 @@ var ClrTabAction = class ClrTabAction {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTabAction,
 			deps: [],
@@ -494,7 +494,7 @@ var ClrTabAction = class ClrTabAction {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrTabAction,
 			isStandalone: false,
 			selector: "[clrTabAction]",
@@ -505,7 +505,7 @@ var ClrTabAction = class ClrTabAction {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrTabAction,
 	decorators: [{
@@ -521,7 +521,7 @@ var ClrTabOverflowContent = class ClrTabOverflowContent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTabOverflowContent,
 			deps: [],
@@ -531,7 +531,7 @@ var ClrTabOverflowContent = class ClrTabOverflowContent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrTabOverflowContent,
 			isStandalone: false,
 			selector: "clr-tab-overflow-content",
@@ -545,7 +545,7 @@ var ClrTabOverflowContent = class ClrTabOverflowContent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrTabOverflowContent,
 	decorators: [{
@@ -657,7 +657,7 @@ var ClrTabs = class ClrTabs {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTabs,
 			deps: [
@@ -673,7 +673,7 @@ var ClrTabs = class ClrTabs {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrTabs,
 			isStandalone: false,
 			selector: "clr-tabs",
@@ -830,7 +830,7 @@ var ClrTabs = class ClrTabs {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrTabs,
 	decorators: [{
@@ -964,7 +964,7 @@ var ClrTabsActions = class ClrTabsActions {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTabsActions,
 			deps: [],
@@ -974,7 +974,7 @@ var ClrTabsActions = class ClrTabsActions {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrTabsActions,
 			isStandalone: false,
 			selector: "clr-tabs-actions",
@@ -996,7 +996,7 @@ var ClrTabsActions = class ClrTabsActions {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrTabsActions,
 	decorators: [{
@@ -1034,7 +1034,7 @@ var ClrTabsModule = class ClrTabsModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTabsModule,
 			deps: [],
@@ -1044,7 +1044,7 @@ var ClrTabsModule = class ClrTabsModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTabsModule,
 			declarations: [
@@ -1078,7 +1078,7 @@ var ClrTabsModule = class ClrTabsModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTabsModule,
 			imports: [
@@ -1094,7 +1094,7 @@ var ClrTabsModule = class ClrTabsModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrTabsModule,
 	decorators: [{

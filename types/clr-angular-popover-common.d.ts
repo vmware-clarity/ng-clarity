@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import { ConnectedPosition, FlexibleConnectedPositionStrategyOrigin, Overlay, OverlayContainer } from "@angular/cdk/overlay";
 import * as i0 from "@angular/core";
 import { AfterViewInit, ElementRef, EventEmitter, InjectionToken, NgZone, OnDestroy, OnInit, TemplateRef, ViewContainerRef } from "@angular/core";

@@ -79,7 +79,7 @@ var ClrProgressBar = class ClrProgressBar {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrProgressBar,
 			deps: [],
@@ -89,7 +89,7 @@ var ClrProgressBar = class ClrProgressBar {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrProgressBar,
 			isStandalone: false,
 			selector: "clr-progress-bar",
@@ -133,7 +133,7 @@ var ClrProgressBar = class ClrProgressBar {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrProgressBar,
 	decorators: [{
@@ -243,7 +243,7 @@ var ClrProgressBarModule = class ClrProgressBarModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrProgressBarModule,
 			deps: [],
@@ -253,7 +253,7 @@ var ClrProgressBarModule = class ClrProgressBarModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrProgressBarModule,
 			declarations: [ClrProgressBar],
@@ -264,7 +264,7 @@ var ClrProgressBarModule = class ClrProgressBarModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrProgressBarModule,
 			imports: [CommonModule]
@@ -273,7 +273,7 @@ var ClrProgressBarModule = class ClrProgressBarModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrProgressBarModule,
 	decorators: [{

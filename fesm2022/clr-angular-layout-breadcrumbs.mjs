@@ -12,7 +12,7 @@ var ClrBreadcrumbItem = class ClrBreadcrumbItem {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrBreadcrumbItem,
 			deps: [],
@@ -22,7 +22,7 @@ var ClrBreadcrumbItem = class ClrBreadcrumbItem {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrBreadcrumbItem,
 			isStandalone: false,
 			selector: "clr-breadcrumb-item",
@@ -39,7 +39,7 @@ var ClrBreadcrumbItem = class ClrBreadcrumbItem {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrBreadcrumbItem,
 	decorators: [{
@@ -75,7 +75,7 @@ var ClrBreadcrumbs = class ClrBreadcrumbs {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrBreadcrumbs,
 			deps: [{ token: i1.ClrCommonStringsService }],
@@ -85,7 +85,7 @@ var ClrBreadcrumbs = class ClrBreadcrumbs {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrBreadcrumbs,
 			isStandalone: false,
 			selector: "clr-breadcrumbs",
@@ -134,6 +134,7 @@ var ClrBreadcrumbs = class ClrBreadcrumbs {
 						"skipLocationChange",
 						"replaceUrl",
 						"browserUrl",
+						"scroll",
 						"routerLink"
 					]
 				},
@@ -154,7 +155,7 @@ var ClrBreadcrumbs = class ClrBreadcrumbs {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrBreadcrumbs,
 	decorators: [{
@@ -182,7 +183,7 @@ var ClrBreadcrumbsModule = class ClrBreadcrumbsModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrBreadcrumbsModule,
 			deps: [],
@@ -192,7 +193,7 @@ var ClrBreadcrumbsModule = class ClrBreadcrumbsModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrBreadcrumbsModule,
 			declarations: [ClrBreadcrumbs, ClrBreadcrumbItem],
@@ -208,7 +209,7 @@ var ClrBreadcrumbsModule = class ClrBreadcrumbsModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrBreadcrumbsModule,
 			imports: [
@@ -222,7 +223,7 @@ var ClrBreadcrumbsModule = class ClrBreadcrumbsModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrBreadcrumbsModule,
 	decorators: [{

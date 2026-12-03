@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i0 from "@angular/core";
 import { AnimationCallbackEvent, ChangeDetectorRef, EventEmitter, OnInit, SimpleChanges } from "@angular/core";
 import { IfExpandService } from "@clr/angular/utils";

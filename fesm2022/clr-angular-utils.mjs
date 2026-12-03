@@ -57,7 +57,7 @@ var DomAdapter = class DomAdapter {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DomAdapter,
 			deps: [],
@@ -67,7 +67,7 @@ var DomAdapter = class DomAdapter {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DomAdapter
 		});
@@ -75,7 +75,7 @@ var DomAdapter = class DomAdapter {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DomAdapter,
 	decorators: [{ type: Injectable }]
@@ -103,7 +103,7 @@ var MockDomAdapter = class MockDomAdapter extends DomAdapter {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: MockDomAdapter,
 			deps: null,
@@ -113,7 +113,7 @@ var MockDomAdapter = class MockDomAdapter extends DomAdapter {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: MockDomAdapter
 		});
@@ -121,7 +121,7 @@ var MockDomAdapter = class MockDomAdapter extends DomAdapter {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: MockDomAdapter,
 	decorators: [{ type: Injectable }]
@@ -150,7 +150,7 @@ var OutsideClick = class OutsideClick {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: OutsideClick,
 			deps: [
@@ -164,7 +164,7 @@ var OutsideClick = class OutsideClick {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: OutsideClick,
 			isStandalone: false,
 			selector: "[clrOutsideClick]",
@@ -176,7 +176,7 @@ var OutsideClick = class OutsideClick {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: OutsideClick,
 	decorators: [{
@@ -207,7 +207,7 @@ var ClrOutsideClickModule = class ClrOutsideClickModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrOutsideClickModule,
 			deps: [],
@@ -217,7 +217,7 @@ var ClrOutsideClickModule = class ClrOutsideClickModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrOutsideClickModule,
 			declarations: [OutsideClick],
@@ -228,7 +228,7 @@ var ClrOutsideClickModule = class ClrOutsideClickModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrOutsideClickModule,
 			imports: [CommonModule]
@@ -237,7 +237,7 @@ var ClrOutsideClickModule = class ClrOutsideClickModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrOutsideClickModule,
 	decorators: [{
@@ -253,7 +253,7 @@ var TemplateRefContainer = class TemplateRefContainer {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: TemplateRefContainer,
 			deps: [],
@@ -263,7 +263,7 @@ var TemplateRefContainer = class TemplateRefContainer {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: TemplateRefContainer,
 			isStandalone: false,
 			selector: "ng-component",
@@ -286,7 +286,7 @@ var TemplateRefContainer = class TemplateRefContainer {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: TemplateRefContainer,
 	decorators: [{
@@ -310,7 +310,7 @@ var ClrTemplateRefModule = class ClrTemplateRefModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTemplateRefModule,
 			deps: [],
@@ -320,7 +320,7 @@ var ClrTemplateRefModule = class ClrTemplateRefModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTemplateRefModule,
 			declarations: [TemplateRefContainer],
@@ -331,7 +331,7 @@ var ClrTemplateRefModule = class ClrTemplateRefModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTemplateRefModule,
 			imports: [CommonModule]
@@ -340,7 +340,7 @@ var ClrTemplateRefModule = class ClrTemplateRefModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrTemplateRefModule,
 	decorators: [{
@@ -361,7 +361,7 @@ var EmptyAnchor = class EmptyAnchor {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: EmptyAnchor,
 			deps: [],
@@ -371,7 +371,7 @@ var EmptyAnchor = class EmptyAnchor {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: EmptyAnchor,
 			isStandalone: false,
 			selector: "ng-component",
@@ -384,7 +384,7 @@ var EmptyAnchor = class EmptyAnchor {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: EmptyAnchor,
 	decorators: [{
@@ -417,7 +417,7 @@ var ClrHostWrappingModule = class ClrHostWrappingModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrHostWrappingModule,
 			deps: [],
@@ -427,7 +427,7 @@ var ClrHostWrappingModule = class ClrHostWrappingModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrHostWrappingModule,
 			declarations: [EmptyAnchor],
@@ -437,7 +437,7 @@ var ClrHostWrappingModule = class ClrHostWrappingModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrHostWrappingModule
 		});
@@ -445,7 +445,7 @@ var ClrHostWrappingModule = class ClrHostWrappingModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrHostWrappingModule,
 	decorators: [{
@@ -550,7 +550,7 @@ var BaseExpandableAnimation = class BaseExpandableAnimation {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: BaseExpandableAnimation,
 			deps: [
@@ -564,7 +564,7 @@ var BaseExpandableAnimation = class BaseExpandableAnimation {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: BaseExpandableAnimation,
 			isStandalone: true,
 			ngImport: i0
@@ -573,7 +573,7 @@ var BaseExpandableAnimation = class BaseExpandableAnimation {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: BaseExpandableAnimation,
 	decorators: [{ type: Directive }],
@@ -594,7 +594,7 @@ var ClrExpandableAnimation = class ClrExpandableAnimation extends BaseExpandable
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrExpandableAnimation,
 			deps: null,
@@ -604,7 +604,7 @@ var ClrExpandableAnimation = class ClrExpandableAnimation extends BaseExpandable
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrExpandableAnimation,
 			isStandalone: false,
 			selector: "clr-expandable-animation",
@@ -623,7 +623,7 @@ var ClrExpandableAnimation = class ClrExpandableAnimation extends BaseExpandable
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrExpandableAnimation,
 	decorators: [{
@@ -654,7 +654,7 @@ var ClrExpandableAnimationDirective = class ClrExpandableAnimationDirective exte
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrExpandableAnimationDirective,
 			deps: null,
@@ -664,7 +664,7 @@ var ClrExpandableAnimationDirective = class ClrExpandableAnimationDirective exte
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrExpandableAnimationDirective,
 			isStandalone: false,
 			selector: "[clrExpandableAnimation]",
@@ -682,7 +682,7 @@ var ClrExpandableAnimationDirective = class ClrExpandableAnimationDirective exte
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrExpandableAnimationDirective,
 	decorators: [{
@@ -707,7 +707,7 @@ var ClrExpandableAnimationModule = class ClrExpandableAnimationModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrExpandableAnimationModule,
 			deps: [],
@@ -717,7 +717,7 @@ var ClrExpandableAnimationModule = class ClrExpandableAnimationModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrExpandableAnimationModule,
 			declarations: [ClrExpandableAnimation, ClrExpandableAnimationDirective],
@@ -728,7 +728,7 @@ var ClrExpandableAnimationModule = class ClrExpandableAnimationModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrExpandableAnimationModule,
 			imports: [CommonModule]
@@ -737,7 +737,7 @@ var ClrExpandableAnimationModule = class ClrExpandableAnimationModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrExpandableAnimationModule,
 	decorators: [{
@@ -897,7 +897,7 @@ var ClrCommonStringsService = class ClrCommonStringsService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrCommonStringsService,
 			deps: [],
@@ -907,7 +907,7 @@ var ClrCommonStringsService = class ClrCommonStringsService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrCommonStringsService,
 			providedIn: "root"
@@ -916,7 +916,7 @@ var ClrCommonStringsService = class ClrCommonStringsService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrCommonStringsService,
 	decorators: [{
@@ -971,7 +971,7 @@ var ClrFocusOnViewInit = class ClrFocusOnViewInit {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrFocusOnViewInit,
 			deps: [
@@ -988,7 +988,7 @@ var ClrFocusOnViewInit = class ClrFocusOnViewInit {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrFocusOnViewInit,
 			isStandalone: false,
 			selector: "[clrFocusOnViewInit]",
@@ -999,7 +999,7 @@ var ClrFocusOnViewInit = class ClrFocusOnViewInit {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrFocusOnViewInit,
 	decorators: [{
@@ -1045,7 +1045,7 @@ var ClrFocusOnViewInitModule = class ClrFocusOnViewInitModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrFocusOnViewInitModule,
 			deps: [],
@@ -1055,7 +1055,7 @@ var ClrFocusOnViewInitModule = class ClrFocusOnViewInitModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrFocusOnViewInitModule,
 			declarations: [ClrFocusOnViewInit],
@@ -1066,7 +1066,7 @@ var ClrFocusOnViewInitModule = class ClrFocusOnViewInitModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrFocusOnViewInitModule,
 			providers: [FOCUS_ON_VIEW_INIT_PROVIDER],
@@ -1076,7 +1076,7 @@ var ClrFocusOnViewInitModule = class ClrFocusOnViewInitModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrFocusOnViewInitModule,
 	decorators: [{
@@ -1096,7 +1096,7 @@ var ClrStandaloneCdkTrapFocus = class ClrStandaloneCdkTrapFocus extends CdkTrapF
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrStandaloneCdkTrapFocus,
 			deps: [],
@@ -1106,7 +1106,7 @@ var ClrStandaloneCdkTrapFocus = class ClrStandaloneCdkTrapFocus extends CdkTrapF
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrStandaloneCdkTrapFocus,
 			isStandalone: true,
 			usesInheritance: true,
@@ -1116,7 +1116,7 @@ var ClrStandaloneCdkTrapFocus = class ClrStandaloneCdkTrapFocus extends CdkTrapF
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrStandaloneCdkTrapFocus,
 	decorators: [{
@@ -1145,7 +1145,7 @@ var ClrKeyFocusItem = class ClrKeyFocusItem {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrKeyFocusItem,
 			deps: [{ token: i0.ElementRef }, { token: PLATFORM_ID }],
@@ -1155,7 +1155,7 @@ var ClrKeyFocusItem = class ClrKeyFocusItem {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrKeyFocusItem,
 			isStandalone: false,
 			selector: "[clrKeyFocusItem]",
@@ -1165,7 +1165,7 @@ var ClrKeyFocusItem = class ClrKeyFocusItem {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrKeyFocusItem,
 	decorators: [{
@@ -1321,7 +1321,7 @@ var ClrKeyFocus = class ClrKeyFocus {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrKeyFocus,
 			deps: [{ token: i0.ElementRef }],
@@ -1331,7 +1331,7 @@ var ClrKeyFocus = class ClrKeyFocus {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrKeyFocus,
 			isStandalone: false,
 			selector: "[clrKeyFocus]",
@@ -1359,7 +1359,7 @@ var ClrKeyFocus = class ClrKeyFocus {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrKeyFocus,
 	decorators: [{
@@ -1454,7 +1454,7 @@ var ClrRovingTabindex = class ClrRovingTabindex extends ClrKeyFocus {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrRovingTabindex,
 			deps: [{ token: i0.ElementRef }, { token: i0.Renderer2 }],
@@ -1464,7 +1464,7 @@ var ClrRovingTabindex = class ClrRovingTabindex extends ClrKeyFocus {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrRovingTabindex,
 			isStandalone: false,
 			selector: "[clrRovingTabindex]",
@@ -1482,7 +1482,7 @@ var ClrRovingTabindex = class ClrRovingTabindex extends ClrKeyFocus {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrRovingTabindex,
 	decorators: [{
@@ -1515,7 +1515,7 @@ var ClrKeyFocusModule = class ClrKeyFocusModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrKeyFocusModule,
 			deps: [],
@@ -1525,7 +1525,7 @@ var ClrKeyFocusModule = class ClrKeyFocusModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrKeyFocusModule,
 			declarations: [
@@ -1544,7 +1544,7 @@ var ClrKeyFocusModule = class ClrKeyFocusModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrKeyFocusModule,
 			imports: [CommonModule]
@@ -1553,7 +1553,7 @@ var ClrKeyFocusModule = class ClrKeyFocusModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrKeyFocusModule,
 	decorators: [{
@@ -1612,7 +1612,7 @@ var BasicFocusableItem = class BasicFocusableItem {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: BasicFocusableItem,
 			deps: [
@@ -1626,7 +1626,7 @@ var BasicFocusableItem = class BasicFocusableItem {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: BasicFocusableItem
 		});
@@ -1634,7 +1634,7 @@ var BasicFocusableItem = class BasicFocusableItem {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: BasicFocusableItem,
 	decorators: [{ type: Injectable }],
@@ -1745,7 +1745,7 @@ var FocusService = class FocusService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: FocusService,
 			deps: [{ token: i0.Renderer2 }],
@@ -1755,7 +1755,7 @@ var FocusService = class FocusService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: FocusService
 		});
@@ -1763,7 +1763,7 @@ var FocusService = class FocusService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: FocusService,
 	decorators: [{ type: Injectable }],
@@ -1788,7 +1788,7 @@ var ScrollLockOwners = class ScrollLockOwners {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ScrollLockOwners,
 			deps: [],
@@ -1798,7 +1798,7 @@ var ScrollLockOwners = class ScrollLockOwners {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ScrollLockOwners,
 			providedIn: "root"
@@ -1807,7 +1807,7 @@ var ScrollLockOwners = class ScrollLockOwners {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ScrollLockOwners,
 	decorators: [{
@@ -1830,7 +1830,7 @@ var ScrollingService = class ScrollingService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ScrollingService,
 			deps: [{ token: DOCUMENT }],
@@ -1840,7 +1840,7 @@ var ScrollingService = class ScrollingService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ScrollingService
 		});
@@ -1848,7 +1848,7 @@ var ScrollingService = class ScrollingService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ScrollingService,
 	decorators: [{ type: Injectable }],
@@ -1867,7 +1867,7 @@ var CdkDragModule_CdkDrag = class CdkDragModule_CdkDrag extends CdkDrag {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: CdkDragModule_CdkDrag,
 			deps: [],
@@ -1877,7 +1877,7 @@ var CdkDragModule_CdkDrag = class CdkDragModule_CdkDrag extends CdkDrag {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: CdkDragModule_CdkDrag,
 			isStandalone: false,
 			selector: "[cdkDrag]",
@@ -1888,7 +1888,7 @@ var CdkDragModule_CdkDrag = class CdkDragModule_CdkDrag extends CdkDrag {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: CdkDragModule_CdkDrag,
 	decorators: [{
@@ -1904,7 +1904,7 @@ var CdkDragModule = class CdkDragModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: CdkDragModule,
 			deps: [],
@@ -1914,7 +1914,7 @@ var CdkDragModule = class CdkDragModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: CdkDragModule,
 			declarations: [CdkDragModule_CdkDrag],
@@ -1924,7 +1924,7 @@ var CdkDragModule = class CdkDragModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: CdkDragModule
 		});
@@ -1932,7 +1932,7 @@ var CdkDragModule = class CdkDragModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: CdkDragModule,
 	decorators: [{
@@ -1950,7 +1950,7 @@ var CdkTrapFocusModule_CdkTrapFocus = class CdkTrapFocusModule_CdkTrapFocus exte
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: CdkTrapFocusModule_CdkTrapFocus,
 			deps: [],
@@ -1960,7 +1960,7 @@ var CdkTrapFocusModule_CdkTrapFocus = class CdkTrapFocusModule_CdkTrapFocus exte
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: CdkTrapFocusModule_CdkTrapFocus,
 			isStandalone: false,
 			selector: "[cdkTrapFocus]",
@@ -1971,7 +1971,7 @@ var CdkTrapFocusModule_CdkTrapFocus = class CdkTrapFocusModule_CdkTrapFocus exte
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: CdkTrapFocusModule_CdkTrapFocus,
 	decorators: [{
@@ -1987,7 +1987,7 @@ var CdkTrapFocusModule = class CdkTrapFocusModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: CdkTrapFocusModule,
 			deps: [],
@@ -1997,7 +1997,7 @@ var CdkTrapFocusModule = class CdkTrapFocusModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: CdkTrapFocusModule,
 			declarations: [CdkTrapFocusModule_CdkTrapFocus],
@@ -2007,7 +2007,7 @@ var CdkTrapFocusModule = class CdkTrapFocusModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: CdkTrapFocusModule
 		});
@@ -2015,7 +2015,7 @@ var CdkTrapFocusModule = class CdkTrapFocusModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: CdkTrapFocusModule,
 	decorators: [{
@@ -2034,7 +2034,7 @@ var ClrDestroyService = class ClrDestroyService extends Subject {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrDestroyService,
 			deps: null,
@@ -2044,7 +2044,7 @@ var ClrDestroyService = class ClrDestroyService extends Subject {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrDestroyService
 		});
@@ -2052,7 +2052,7 @@ var ClrDestroyService = class ClrDestroyService extends Subject {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrDestroyService,
 	decorators: [{ type: Injectable }]

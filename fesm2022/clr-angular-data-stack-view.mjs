@@ -10,7 +10,7 @@ var ClrStackView = class ClrStackView {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrStackView,
 			deps: [],
@@ -20,7 +20,7 @@ var ClrStackView = class ClrStackView {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrStackView,
 			isStandalone: false,
 			selector: "clr-stack-view",
@@ -37,7 +37,7 @@ var ClrStackView = class ClrStackView {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrStackView,
 	decorators: [{
@@ -61,7 +61,7 @@ var ClrStackHeader = class ClrStackHeader {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrStackHeader,
 			deps: [{ token: ClrStackView }],
@@ -71,7 +71,7 @@ var ClrStackHeader = class ClrStackHeader {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrStackHeader,
 			isStandalone: false,
 			selector: "clr-stack-header",
@@ -100,7 +100,7 @@ var ClrStackHeader = class ClrStackHeader {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrStackHeader,
 	decorators: [{
@@ -137,7 +137,7 @@ var ClrStackViewCustomTags = class ClrStackViewCustomTags {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrStackViewCustomTags,
 			deps: [],
@@ -147,7 +147,7 @@ var ClrStackViewCustomTags = class ClrStackViewCustomTags {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrStackViewCustomTags,
 			isStandalone: false,
 			selector: "clr-stack-content",
@@ -157,7 +157,7 @@ var ClrStackViewCustomTags = class ClrStackViewCustomTags {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrStackViewCustomTags,
 	decorators: [{
@@ -187,7 +187,7 @@ var ClrStackViewLabel = class ClrStackViewLabel {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrStackViewLabel,
 			deps: [],
@@ -197,7 +197,7 @@ var ClrStackViewLabel = class ClrStackViewLabel {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrStackViewLabel,
 			isStandalone: false,
 			selector: "clr-stack-label",
@@ -212,7 +212,7 @@ var ClrStackViewLabel = class ClrStackViewLabel {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrStackViewLabel,
 	decorators: [{
@@ -293,7 +293,7 @@ var ClrStackBlock = class ClrStackBlock {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrStackBlock,
 			deps: [{
@@ -307,7 +307,7 @@ var ClrStackBlock = class ClrStackBlock {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrStackBlock,
 			isStandalone: false,
 			selector: "clr-stack-block",
@@ -407,7 +407,7 @@ var ClrStackBlock = class ClrStackBlock {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrStackBlock,
 	decorators: [{
@@ -531,7 +531,7 @@ var ClrStackContentInput = class ClrStackContentInput {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrStackContentInput,
 			deps: [],
@@ -541,7 +541,7 @@ var ClrStackContentInput = class ClrStackContentInput {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrStackContentInput,
 			isStandalone: false,
 			selector: "[clrStackInput]",
@@ -555,7 +555,7 @@ var ClrStackContentInput = class ClrStackContentInput {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrStackContentInput,
 	decorators: [{
@@ -585,7 +585,7 @@ var ClrStackViewModule = class ClrStackViewModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrStackViewModule,
 			deps: [],
@@ -595,7 +595,7 @@ var ClrStackViewModule = class ClrStackViewModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrStackViewModule,
 			declarations: [
@@ -625,7 +625,7 @@ var ClrStackViewModule = class ClrStackViewModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrStackViewModule,
 			imports: [
@@ -639,7 +639,7 @@ var ClrStackViewModule = class ClrStackViewModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrStackViewModule,
 	decorators: [{

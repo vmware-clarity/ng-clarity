@@ -24,7 +24,7 @@ var ButtonInGroupService = class ButtonInGroupService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ButtonInGroupService,
 			deps: [],
@@ -34,7 +34,7 @@ var ButtonInGroupService = class ButtonInGroupService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ButtonInGroupService
 		});
@@ -42,7 +42,7 @@ var ButtonInGroupService = class ButtonInGroupService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ButtonInGroupService,
 	decorators: [{ type: Injectable }]
@@ -120,7 +120,7 @@ var ClrButton = class ClrButton {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrButton,
 			deps: [{
@@ -137,7 +137,7 @@ var ClrButton = class ClrButton {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrButton,
 			isStandalone: false,
 			selector: "clr-button",
@@ -188,7 +188,7 @@ var ClrButton = class ClrButton {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrButton,
 	decorators: [{
@@ -342,7 +342,7 @@ var ButtonGroupFocusHandler = class ButtonGroupFocusHandler {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ButtonGroupFocusHandler,
 			deps: [
@@ -356,7 +356,7 @@ var ButtonGroupFocusHandler = class ButtonGroupFocusHandler {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ButtonGroupFocusHandler
 		});
@@ -364,7 +364,7 @@ var ButtonGroupFocusHandler = class ButtonGroupFocusHandler {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ButtonGroupFocusHandler,
 	decorators: [{ type: Injectable }],
@@ -458,7 +458,7 @@ var ClrButtonGroup = class ClrButtonGroup {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrButtonGroup,
 			deps: [
@@ -474,7 +474,7 @@ var ClrButtonGroup = class ClrButtonGroup {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrButtonGroup,
 			isStandalone: false,
 			selector: "clr-button-group",
@@ -572,7 +572,7 @@ var ClrButtonGroup = class ClrButtonGroup {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrButtonGroup,
 	decorators: [{
@@ -627,7 +627,7 @@ var ClrButtonGroupModule = class ClrButtonGroupModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrButtonGroupModule,
 			deps: [],
@@ -637,7 +637,7 @@ var ClrButtonGroupModule = class ClrButtonGroupModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrButtonGroupModule,
 			declarations: [ClrButton, ClrButtonGroup],
@@ -652,7 +652,7 @@ var ClrButtonGroupModule = class ClrButtonGroupModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrButtonGroupModule,
 			imports: [
@@ -665,7 +665,7 @@ var ClrButtonGroupModule = class ClrButtonGroupModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrButtonGroupModule,
 	decorators: [{
@@ -743,7 +743,7 @@ var ClrLoadingButton = class ClrLoadingButton {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrLoadingButton,
 			deps: [{ token: i0.ElementRef }, { token: i0.Renderer2 }],
@@ -753,7 +753,7 @@ var ClrLoadingButton = class ClrLoadingButton {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrLoadingButton,
 			isStandalone: false,
 			selector: "button[clrLoading]",
@@ -800,7 +800,7 @@ var ClrLoadingButton = class ClrLoadingButton {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrLoadingButton,
 	decorators: [{
@@ -859,7 +859,7 @@ var ClrLoadingButtonModule = class ClrLoadingButtonModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrLoadingButtonModule,
 			deps: [],
@@ -869,7 +869,7 @@ var ClrLoadingButtonModule = class ClrLoadingButtonModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrLoadingButtonModule,
 			declarations: [ClrLoadingButton],
@@ -880,7 +880,7 @@ var ClrLoadingButtonModule = class ClrLoadingButtonModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrLoadingButtonModule,
 			imports: [CommonModule]
@@ -889,7 +889,7 @@ var ClrLoadingButtonModule = class ClrLoadingButtonModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrLoadingButtonModule,
 	decorators: [{
@@ -908,7 +908,7 @@ var ClrButtonModule = class ClrButtonModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrButtonModule,
 			deps: [],
@@ -918,7 +918,7 @@ var ClrButtonModule = class ClrButtonModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrButtonModule,
 			exports: [ClrLoadingButtonModule, ClrButtonGroupModule]
@@ -927,7 +927,7 @@ var ClrButtonModule = class ClrButtonModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrButtonModule,
 			imports: [ClrLoadingButtonModule, ClrButtonGroupModule]
@@ -936,7 +936,7 @@ var ClrButtonModule = class ClrButtonModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrButtonModule,
 	decorators: [{

@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i0 from "@angular/core";
 import * as i1 from "@clr/angular/emphasis/badge";
 import * as i2 from "@clr/angular/emphasis/label";

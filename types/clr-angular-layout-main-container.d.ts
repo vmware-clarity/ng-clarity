@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i0 from "@angular/core";
 import { ElementRef, OnDestroy, OnInit, Type } from "@angular/core";
 import { ResponsiveNavControlMessage, ResponsiveNavigationService } from "@clr/angular/layout/nav";

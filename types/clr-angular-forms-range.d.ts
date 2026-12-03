@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i0 from "@angular/core";
 import { ElementRef, Injector, Renderer2, ViewContainerRef } from "@angular/core";
 import { NgControl } from "@angular/forms";

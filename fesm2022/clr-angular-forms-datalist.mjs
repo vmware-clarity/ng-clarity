@@ -28,7 +28,7 @@ var DatalistIdService = class DatalistIdService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatalistIdService,
 			deps: [],
@@ -38,7 +38,7 @@ var DatalistIdService = class DatalistIdService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DatalistIdService
 		});
@@ -46,7 +46,7 @@ var DatalistIdService = class DatalistIdService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DatalistIdService,
 	decorators: [{ type: Injectable }]
@@ -72,7 +72,7 @@ var ClrDatalist = class ClrDatalist {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrDatalist,
 			deps: [{
@@ -85,7 +85,7 @@ var ClrDatalist = class ClrDatalist {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrDatalist,
 			isStandalone: false,
 			selector: "datalist",
@@ -97,7 +97,7 @@ var ClrDatalist = class ClrDatalist {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrDatalist,
 	decorators: [{
@@ -130,7 +130,7 @@ var ClrDatalistContainer = class ClrDatalistContainer extends ClrAbstractContain
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrDatalistContainer,
 			deps: [
@@ -148,7 +148,7 @@ var ClrDatalistContainer = class ClrDatalistContainer extends ClrAbstractContain
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrDatalistContainer,
 			isStandalone: false,
 			selector: "clr-datalist-container",
@@ -227,7 +227,7 @@ var ClrDatalistContainer = class ClrDatalistContainer extends ClrAbstractContain
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrDatalistContainer,
 	decorators: [{
@@ -304,7 +304,7 @@ var ClrDatalistInput = class ClrDatalistInput extends WrappedFormControl {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrDatalistInput,
 			deps: [
@@ -329,7 +329,7 @@ var ClrDatalistInput = class ClrDatalistInput extends WrappedFormControl {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrDatalistInput,
 			isStandalone: false,
 			selector: "[clrDatalistInput]",
@@ -347,7 +347,7 @@ var ClrDatalistInput = class ClrDatalistInput extends WrappedFormControl {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrDatalistInput,
 	decorators: [{
@@ -388,7 +388,7 @@ var ClrDatalistModule = class ClrDatalistModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrDatalistModule,
 			deps: [],
@@ -398,7 +398,7 @@ var ClrDatalistModule = class ClrDatalistModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrDatalistModule,
 			declarations: [
@@ -421,7 +421,7 @@ var ClrDatalistModule = class ClrDatalistModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrDatalistModule,
 			imports: [
@@ -434,7 +434,7 @@ var ClrDatalistModule = class ClrDatalistModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrDatalistModule,
 	decorators: [{

@@ -44,7 +44,7 @@ var ClrRangeContainer = class ClrRangeContainer extends ClrAbstractContainer {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrRangeContainer,
 			deps: [
@@ -63,7 +63,7 @@ var ClrRangeContainer = class ClrRangeContainer extends ClrAbstractContainer {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrRangeContainer,
 			isStandalone: false,
 			selector: "clr-range-container",
@@ -121,7 +121,7 @@ var ClrRangeContainer = class ClrRangeContainer extends ClrAbstractContainer {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrRangeContainer,
 	decorators: [{
@@ -187,7 +187,7 @@ var ClrRange = class ClrRange extends WrappedFormControl {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrRange,
 			deps: [
@@ -207,7 +207,7 @@ var ClrRange = class ClrRange extends WrappedFormControl {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrRange,
 			isStandalone: false,
 			selector: "[clrRange]",
@@ -219,7 +219,7 @@ var ClrRange = class ClrRange extends WrappedFormControl {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrRange,
 	decorators: [{
@@ -248,7 +248,7 @@ var ClrRangeModule = class ClrRangeModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrRangeModule,
 			deps: [],
@@ -258,7 +258,7 @@ var ClrRangeModule = class ClrRangeModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrRangeModule,
 			declarations: [ClrRange, ClrRangeContainer],
@@ -278,7 +278,7 @@ var ClrRangeModule = class ClrRangeModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrRangeModule,
 			imports: [
@@ -293,7 +293,7 @@ var ClrRangeModule = class ClrRangeModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrRangeModule,
 	decorators: [{

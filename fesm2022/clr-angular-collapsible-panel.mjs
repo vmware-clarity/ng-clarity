@@ -76,7 +76,7 @@ var CollapsiblePanelService = class CollapsiblePanelService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: CollapsiblePanelService,
 			deps: [],
@@ -86,7 +86,7 @@ var CollapsiblePanelService = class CollapsiblePanelService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: CollapsiblePanelService
 		});
@@ -94,7 +94,7 @@ var CollapsiblePanelService = class CollapsiblePanelService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: CollapsiblePanelService,
 	decorators: [{ type: Injectable }]
@@ -183,7 +183,7 @@ var CollapsiblePanel = class CollapsiblePanel {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: CollapsiblePanel,
 			deps: [
@@ -197,7 +197,7 @@ var CollapsiblePanel = class CollapsiblePanel {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: CollapsiblePanel,
 			isStandalone: true,
 			ngImport: i0
@@ -206,7 +206,7 @@ var CollapsiblePanel = class CollapsiblePanel {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: CollapsiblePanel,
 	decorators: [{ type: Directive }],

@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i0 from "@angular/core";
 import * as i1 from "@clr/angular/data/datagrid";
 import * as i2 from "@clr/angular/data/stack-view";

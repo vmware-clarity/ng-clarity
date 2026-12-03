@@ -19,7 +19,7 @@ var TooltipIdService = class TooltipIdService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: TooltipIdService,
 			deps: [],
@@ -29,7 +29,7 @@ var TooltipIdService = class TooltipIdService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: TooltipIdService
 		});
@@ -37,7 +37,7 @@ var TooltipIdService = class TooltipIdService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: TooltipIdService,
 	decorators: [{ type: Injectable }]
@@ -72,7 +72,7 @@ var TooltipMouseService = class TooltipMouseService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: TooltipMouseService,
 			deps: [{ token: i1.ClrPopoverService }],
@@ -82,7 +82,7 @@ var TooltipMouseService = class TooltipMouseService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: TooltipMouseService
 		});
@@ -90,7 +90,7 @@ var TooltipMouseService = class TooltipMouseService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: TooltipMouseService,
 	decorators: [{ type: Injectable }],
@@ -100,7 +100,7 @@ var ClrTooltip = class ClrTooltip {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTooltip,
 			deps: [],
@@ -110,7 +110,7 @@ var ClrTooltip = class ClrTooltip {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrTooltip,
 			isStandalone: false,
 			selector: "clr-tooltip",
@@ -126,7 +126,7 @@ var ClrTooltip = class ClrTooltip {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrTooltip,
 	decorators: [{
@@ -168,7 +168,7 @@ var ClrTooltipTrigger = class ClrTooltipTrigger {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTooltipTrigger,
 			deps: [
@@ -183,7 +183,7 @@ var ClrTooltipTrigger = class ClrTooltipTrigger {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrTooltipTrigger,
 			isStandalone: false,
 			selector: "[clrTooltipTrigger]",
@@ -207,7 +207,7 @@ var ClrTooltipTrigger = class ClrTooltipTrigger {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrTooltipTrigger,
 	decorators: [{
@@ -314,7 +314,7 @@ var ClrTooltipContent = class ClrTooltipContent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTooltipContent,
 			deps: [
@@ -335,7 +335,7 @@ var ClrTooltipContent = class ClrTooltipContent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrTooltipContent,
 			isStandalone: false,
 			selector: "clr-tooltip-content",
@@ -366,7 +366,7 @@ var ClrTooltipContent = class ClrTooltipContent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrTooltipContent,
 	decorators: [{
@@ -429,7 +429,7 @@ var ClrTooltipModule = class ClrTooltipModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTooltipModule,
 			deps: [],
@@ -439,7 +439,7 @@ var ClrTooltipModule = class ClrTooltipModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTooltipModule,
 			declarations: [
@@ -464,7 +464,7 @@ var ClrTooltipModule = class ClrTooltipModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrTooltipModule,
 			imports: [
@@ -477,7 +477,7 @@ var ClrTooltipModule = class ClrTooltipModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrTooltipModule,
 	decorators: [{

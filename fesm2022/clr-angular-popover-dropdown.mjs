@@ -93,7 +93,7 @@ var DropdownFocusHandler = class DropdownFocusHandler {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DropdownFocusHandler,
 			deps: [
@@ -113,7 +113,7 @@ var DropdownFocusHandler = class DropdownFocusHandler {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: DropdownFocusHandler
 		});
@@ -121,7 +121,7 @@ var DropdownFocusHandler = class DropdownFocusHandler {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: DropdownFocusHandler,
 	decorators: [{ type: Injectable }],
@@ -156,7 +156,7 @@ var RootDropdownService = class RootDropdownService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: RootDropdownService,
 			deps: [],
@@ -166,7 +166,7 @@ var RootDropdownService = class RootDropdownService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: RootDropdownService
 		});
@@ -174,7 +174,7 @@ var RootDropdownService = class RootDropdownService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: RootDropdownService,
 	decorators: [{ type: Injectable }]
@@ -210,7 +210,7 @@ var ClrDropdown = class ClrDropdown {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrDropdown,
 			deps: [
@@ -230,7 +230,7 @@ var ClrDropdown = class ClrDropdown {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrDropdown,
 			isStandalone: false,
 			selector: "clr-dropdown",
@@ -254,7 +254,7 @@ var ClrDropdown = class ClrDropdown {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrDropdown,
 	decorators: [{
@@ -323,7 +323,7 @@ var ClrDropdownMenu = class ClrDropdownMenu {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrDropdownMenu,
 			deps: [
@@ -347,7 +347,7 @@ var ClrDropdownMenu = class ClrDropdownMenu {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrDropdownMenu,
 			isStandalone: false,
 			selector: "clr-dropdown-menu",
@@ -371,7 +371,7 @@ var ClrDropdownMenu = class ClrDropdownMenu {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrDropdownMenu,
 	decorators: [{
@@ -437,7 +437,7 @@ var ClrDropdownTrigger = class ClrDropdownTrigger {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrDropdownTrigger,
 			deps: [
@@ -452,7 +452,7 @@ var ClrDropdownTrigger = class ClrDropdownTrigger {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrDropdownTrigger,
 			isStandalone: false,
 			selector: "[clrDropdownTrigger],[clrDropdownToggle]",
@@ -473,7 +473,7 @@ var ClrDropdownTrigger = class ClrDropdownTrigger {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrDropdownTrigger,
 	decorators: [{
@@ -549,7 +549,7 @@ var ClrDropdownItem = class ClrDropdownItem {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrDropdownItem,
 			deps: [
@@ -565,7 +565,7 @@ var ClrDropdownItem = class ClrDropdownItem {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrDropdownItem,
 			isStandalone: false,
 			selector: "[clrDropdownItem]",
@@ -595,7 +595,7 @@ var ClrDropdownItem = class ClrDropdownItem {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrDropdownItem,
 	decorators: [{
@@ -664,7 +664,7 @@ var ClrDropdownModule = class ClrDropdownModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrDropdownModule,
 			deps: [],
@@ -674,7 +674,7 @@ var ClrDropdownModule = class ClrDropdownModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrDropdownModule,
 			declarations: [
@@ -701,7 +701,7 @@ var ClrDropdownModule = class ClrDropdownModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrDropdownModule,
 			imports: [CommonModule, ClrIcon]
@@ -710,7 +710,7 @@ var ClrDropdownModule = class ClrDropdownModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrDropdownModule,
 	decorators: [{

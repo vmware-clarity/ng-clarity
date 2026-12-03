@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i0 from "@angular/core";
 import { AfterViewInit, ChangeDetectorRef, ElementRef, OnDestroy, OnInit, PipeTransform, Type } from "@angular/core";
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";

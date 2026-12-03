@@ -34,7 +34,7 @@ var ModalStackService = class ModalStackService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ModalStackService,
 			deps: [{ token: PLATFORM_ID }],
@@ -44,7 +44,7 @@ var ModalStackService = class ModalStackService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ModalStackService,
 			providedIn: "root"
@@ -53,7 +53,7 @@ var ModalStackService = class ModalStackService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ModalStackService,
 	decorators: [{
@@ -76,7 +76,7 @@ var ClrModalConfigurationService = class ClrModalConfigurationService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrModalConfigurationService,
 			deps: [],
@@ -86,7 +86,7 @@ var ClrModalConfigurationService = class ClrModalConfigurationService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrModalConfigurationService,
 			providedIn: "root"
@@ -95,7 +95,7 @@ var ClrModalConfigurationService = class ClrModalConfigurationService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrModalConfigurationService,
 	decorators: [{
@@ -209,7 +209,7 @@ var ClrModal = class ClrModal {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrModal,
 			deps: [
@@ -224,7 +224,7 @@ var ClrModal = class ClrModal {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrModal,
 			isStandalone: false,
 			selector: "clr-modal",
@@ -315,7 +315,7 @@ var ClrModal = class ClrModal {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrModal,
 	decorators: [{
@@ -442,7 +442,7 @@ var ClrModalBody = class ClrModalBody {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrModalBody,
 			deps: [
@@ -456,7 +456,7 @@ var ClrModalBody = class ClrModalBody {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrModalBody,
 			isStandalone: false,
 			selector: ".modal-body",
@@ -466,7 +466,7 @@ var ClrModalBody = class ClrModalBody {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrModalBody,
 	decorators: [{
@@ -486,7 +486,7 @@ var ClrModalHostComponent = class ClrModalHostComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrModalHostComponent,
 			deps: [],
@@ -496,7 +496,7 @@ var ClrModalHostComponent = class ClrModalHostComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrModalHostComponent,
 			isStandalone: false,
 			selector: "[clrModalHost]",
@@ -514,7 +514,7 @@ var ClrModalHostComponent = class ClrModalHostComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrModalHostComponent,
 	decorators: [{
@@ -544,7 +544,7 @@ var ClrModalModule = class ClrModalModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrModalModule,
 			deps: [],
@@ -554,7 +554,7 @@ var ClrModalModule = class ClrModalModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrModalModule,
 			declarations: [
@@ -578,7 +578,7 @@ var ClrModalModule = class ClrModalModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrModalModule,
 			imports: [
@@ -591,7 +591,7 @@ var ClrModalModule = class ClrModalModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrModalModule,
 	decorators: [{
@@ -736,7 +736,7 @@ var ClrSidePanel = class ClrSidePanel {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrSidePanel,
 			deps: [
@@ -750,7 +750,7 @@ var ClrSidePanel = class ClrSidePanel {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrSidePanel,
 			isStandalone: false,
 			selector: "clr-side-panel",
@@ -834,7 +834,7 @@ var ClrSidePanel = class ClrSidePanel {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrSidePanel,
 	decorators: [{
@@ -925,7 +925,7 @@ var ClrSidePanelModule = class ClrSidePanelModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrSidePanelModule,
 			deps: [],
@@ -935,7 +935,7 @@ var ClrSidePanelModule = class ClrSidePanelModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrSidePanelModule,
 			declarations: [ClrSidePanel],
@@ -955,7 +955,7 @@ var ClrSidePanelModule = class ClrSidePanelModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrSidePanelModule,
 			imports: [
@@ -970,7 +970,7 @@ var ClrSidePanelModule = class ClrSidePanelModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrSidePanelModule,
 	decorators: [{

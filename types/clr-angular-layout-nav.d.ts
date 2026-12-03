@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i0 from "@angular/core";
 import { ApplicationRef, ElementRef, EnvironmentInjector, Injector, OnDestroy, OnInit, Renderer2, Type } from "@angular/core";
 import * as i1 from "@clr/angular/utils";

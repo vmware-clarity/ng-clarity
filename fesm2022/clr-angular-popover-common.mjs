@@ -96,7 +96,7 @@ var ClrPopoverService = class ClrPopoverService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrPopoverService,
 			deps: [],
@@ -106,7 +106,7 @@ var ClrPopoverService = class ClrPopoverService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrPopoverService
 		});
@@ -114,7 +114,7 @@ var ClrPopoverService = class ClrPopoverService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrPopoverService,
 	decorators: [{ type: Injectable }]
@@ -851,7 +851,7 @@ var ClrPopoverContent = class ClrPopoverContent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrPopoverContent,
 			deps: [
@@ -878,7 +878,7 @@ var ClrPopoverContent = class ClrPopoverContent {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrPopoverContent,
 			isStandalone: true,
 			selector: "[clrPopoverContent]",
@@ -897,7 +897,7 @@ var ClrPopoverContent = class ClrPopoverContent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrPopoverContent,
 	decorators: [{
@@ -974,7 +974,7 @@ var ClrPopoverOrigin = class ClrPopoverOrigin {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrPopoverOrigin,
 			deps: [{ token: ClrPopoverService }, { token: i0.ElementRef }],
@@ -984,7 +984,7 @@ var ClrPopoverOrigin = class ClrPopoverOrigin {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrPopoverOrigin,
 			isStandalone: false,
 			selector: "[clrPopoverOrigin]",
@@ -995,7 +995,7 @@ var ClrPopoverOrigin = class ClrPopoverOrigin {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrPopoverOrigin,
 	decorators: [{
@@ -1031,7 +1031,7 @@ var ClrStopEscapePropagationDirective = class ClrStopEscapePropagationDirective 
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrStopEscapePropagationDirective,
 			deps: [{ token: ClrPopoverService }],
@@ -1041,7 +1041,7 @@ var ClrStopEscapePropagationDirective = class ClrStopEscapePropagationDirective 
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrStopEscapePropagationDirective,
 			isStandalone: true,
 			host: { listeners: { "keyup.escape": "onEscapeKey($event)" } },
@@ -1051,7 +1051,7 @@ var ClrStopEscapePropagationDirective = class ClrStopEscapePropagationDirective 
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrStopEscapePropagationDirective,
 	decorators: [{
@@ -1068,7 +1068,7 @@ var ClrPopoverHostDirective = class ClrPopoverHostDirective {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrPopoverHostDirective,
 			deps: [],
@@ -1078,7 +1078,7 @@ var ClrPopoverHostDirective = class ClrPopoverHostDirective {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrPopoverHostDirective,
 			isStandalone: true,
 			providers: [ClrPopoverService, {
@@ -1092,7 +1092,7 @@ var ClrPopoverHostDirective = class ClrPopoverHostDirective {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrPopoverHostDirective,
 	decorators: [{
@@ -1142,7 +1142,7 @@ var ClrIfOpen = class ClrIfOpen {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrIfOpen,
 			deps: [
@@ -1156,7 +1156,7 @@ var ClrIfOpen = class ClrIfOpen {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrIfOpen,
 			isStandalone: true,
 			selector: "[clrIfOpen]",
@@ -1168,7 +1168,7 @@ var ClrIfOpen = class ClrIfOpen {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrIfOpen,
 	decorators: [{
@@ -1214,7 +1214,7 @@ var ClrPopoverCloseButton = class ClrPopoverCloseButton {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrPopoverCloseButton,
 			deps: [{ token: i0.ElementRef }, { token: ClrPopoverService }],
@@ -1224,7 +1224,7 @@ var ClrPopoverCloseButton = class ClrPopoverCloseButton {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrPopoverCloseButton,
 			isStandalone: false,
 			selector: "[clrPopoverCloseButton]",
@@ -1239,7 +1239,7 @@ var ClrPopoverCloseButton = class ClrPopoverCloseButton {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrPopoverCloseButton,
 	decorators: [{
@@ -1280,7 +1280,7 @@ var ClrPopoverOpenCloseButton = class ClrPopoverOpenCloseButton {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrPopoverOpenCloseButton,
 			deps: [{ token: ClrPopoverService }],
@@ -1290,7 +1290,7 @@ var ClrPopoverOpenCloseButton = class ClrPopoverOpenCloseButton {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrPopoverOpenCloseButton,
 			isStandalone: false,
 			selector: "[clrPopoverOpenCloseButton]",
@@ -1305,7 +1305,7 @@ var ClrPopoverOpenCloseButton = class ClrPopoverOpenCloseButton {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrPopoverOpenCloseButton,
 	decorators: [{
@@ -1332,7 +1332,7 @@ var ClrPopoverModuleNext = class ClrPopoverModuleNext {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrPopoverModuleNext,
 			deps: [],
@@ -1342,7 +1342,7 @@ var ClrPopoverModuleNext = class ClrPopoverModuleNext {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrPopoverModuleNext,
 			declarations: [
@@ -1363,7 +1363,7 @@ var ClrPopoverModuleNext = class ClrPopoverModuleNext {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrPopoverModuleNext
 		});
@@ -1371,7 +1371,7 @@ var ClrPopoverModuleNext = class ClrPopoverModuleNext {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrPopoverModuleNext,
 	decorators: [{

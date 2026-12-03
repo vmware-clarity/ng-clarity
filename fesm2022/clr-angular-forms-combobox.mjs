@@ -23,7 +23,7 @@ var ComboboxContainerService = class ComboboxContainerService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ComboboxContainerService,
 			deps: [],
@@ -33,7 +33,7 @@ var ComboboxContainerService = class ComboboxContainerService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ComboboxContainerService
 		});
@@ -41,7 +41,7 @@ var ComboboxContainerService = class ComboboxContainerService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ComboboxContainerService,
 	decorators: [{ type: Injectable }]
@@ -61,7 +61,7 @@ var ClrComboboxContainer = class ClrComboboxContainer extends ClrAbstractContain
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrComboboxContainer,
 			deps: [
@@ -80,7 +80,7 @@ var ClrComboboxContainer = class ClrComboboxContainer extends ClrAbstractContain
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrComboboxContainer,
 			isStandalone: false,
 			selector: "clr-combobox-container",
@@ -140,7 +140,7 @@ var ClrComboboxContainer = class ClrComboboxContainer extends ClrAbstractContain
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrComboboxContainer,
 	decorators: [{
@@ -284,7 +284,7 @@ var ClrOptionSelected = class ClrOptionSelected {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrOptionSelected,
 			deps: [{ token: i0.TemplateRef }],
@@ -294,7 +294,7 @@ var ClrOptionSelected = class ClrOptionSelected {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrOptionSelected,
 			isStandalone: false,
 			selector: "[clrOptionSelected]",
@@ -305,7 +305,7 @@ var ClrOptionSelected = class ClrOptionSelected {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrOptionSelected,
 	decorators: [{
@@ -444,7 +444,7 @@ var OptionSelectionService = class OptionSelectionService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: OptionSelectionService,
 			deps: [],
@@ -454,7 +454,7 @@ var OptionSelectionService = class OptionSelectionService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: OptionSelectionService
 		});
@@ -462,7 +462,7 @@ var OptionSelectionService = class OptionSelectionService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: OptionSelectionService,
 	decorators: [{ type: Injectable }],
@@ -615,7 +615,7 @@ var ComboboxFocusHandler = class ComboboxFocusHandler {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ComboboxFocusHandler,
 			deps: [
@@ -630,7 +630,7 @@ var ComboboxFocusHandler = class ComboboxFocusHandler {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ComboboxFocusHandler
 		});
@@ -638,7 +638,7 @@ var ComboboxFocusHandler = class ComboboxFocusHandler {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ComboboxFocusHandler,
 	decorators: [{ type: Injectable }],
@@ -711,7 +711,7 @@ var ClrOption = class ClrOption {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrOption,
 			deps: [
@@ -726,7 +726,7 @@ var ClrOption = class ClrOption {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrOption,
 			isStandalone: false,
 			selector: "clr-option",
@@ -759,7 +759,7 @@ var ClrOption = class ClrOption {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrOption,
 	decorators: [{
@@ -900,7 +900,7 @@ var ClrOptions = class ClrOptions {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrOptions,
 			deps: [
@@ -922,7 +922,7 @@ var ClrOptions = class ClrOptions {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrOptions,
 			isStandalone: false,
 			selector: "clr-options",
@@ -1007,7 +1007,7 @@ var ClrOptions = class ClrOptions {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrOptions,
 	decorators: [{
@@ -1438,7 +1438,7 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrCombobox,
 			deps: [
@@ -1474,7 +1474,7 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrCombobox,
 			isStandalone: false,
 			selector: "clr-combobox",
@@ -1652,7 +1652,7 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrCombobox,
 	decorators: [{
@@ -1842,7 +1842,7 @@ var ClrOptionItems = class ClrOptionItems {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrOptionItems,
 			deps: [
@@ -1857,7 +1857,7 @@ var ClrOptionItems = class ClrOptionItems {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrOptionItems,
 			isStandalone: false,
 			selector: "[clrOptionItems][clrOptionItemsOf]",
@@ -1872,7 +1872,7 @@ var ClrOptionItems = class ClrOptionItems {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrOptionItems,
 	decorators: [{
@@ -1913,7 +1913,7 @@ var ClrOptionGroup = class ClrOptionGroup {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrOptionGroup,
 			deps: [],
@@ -1923,7 +1923,7 @@ var ClrOptionGroup = class ClrOptionGroup {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrOptionGroup,
 			isStandalone: false,
 			selector: "clr-option-group",
@@ -1951,7 +1951,7 @@ var ClrOptionGroup = class ClrOptionGroup {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrOptionGroup,
 	decorators: [{
@@ -1989,7 +1989,7 @@ var ClrComboboxModule = class ClrComboboxModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrComboboxModule,
 			deps: [],
@@ -1999,7 +1999,7 @@ var ClrComboboxModule = class ClrComboboxModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrComboboxModule,
 			declarations: [
@@ -2037,7 +2037,7 @@ var ClrComboboxModule = class ClrComboboxModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrComboboxModule,
 			imports: [
@@ -2057,7 +2057,7 @@ var ClrComboboxModule = class ClrComboboxModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrComboboxModule,
 	decorators: [{

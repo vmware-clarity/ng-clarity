@@ -10,7 +10,7 @@ var ClrEmphasisModule = class ClrEmphasisModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrEmphasisModule,
 			deps: [],
@@ -20,7 +20,7 @@ var ClrEmphasisModule = class ClrEmphasisModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrEmphasisModule,
 			imports: [ClrBadge, ClrLabel],
@@ -34,7 +34,7 @@ var ClrEmphasisModule = class ClrEmphasisModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrEmphasisModule,
 			imports: [
@@ -47,7 +47,7 @@ var ClrEmphasisModule = class ClrEmphasisModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrEmphasisModule,
 	decorators: [{

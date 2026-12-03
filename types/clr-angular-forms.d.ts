@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i2 from "@clr/angular/forms/common";
 import * as i3 from "@clr/angular/forms/checkbox";
 import * as i4 from "@clr/angular/forms/combobox";

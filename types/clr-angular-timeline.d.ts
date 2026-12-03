@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import * as i0 from "@angular/core";
 import { ElementRef } from "@angular/core";
 import { ClrCommonStringsService } from "@clr/angular/utils";

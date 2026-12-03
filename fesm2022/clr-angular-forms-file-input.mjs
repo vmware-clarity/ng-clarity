@@ -34,7 +34,7 @@ var ClrFileInfo = class ClrFileInfo {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrFileInfo,
 			deps: [],
@@ -44,7 +44,7 @@ var ClrFileInfo = class ClrFileInfo {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrFileInfo,
 			isStandalone: false,
 			selector: "clr-file-info",
@@ -62,7 +62,7 @@ var ClrFileInfo = class ClrFileInfo {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrFileInfo,
 	decorators: [{
@@ -87,7 +87,7 @@ var ClrFileSuccess = class ClrFileSuccess {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrFileSuccess,
 			deps: [],
@@ -97,7 +97,7 @@ var ClrFileSuccess = class ClrFileSuccess {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrFileSuccess,
 			isStandalone: false,
 			selector: "clr-file-success",
@@ -138,7 +138,7 @@ var ClrFileSuccess = class ClrFileSuccess {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrFileSuccess,
 	decorators: [{
@@ -167,7 +167,7 @@ var ClrFileError = class ClrFileError {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrFileError,
 			deps: [],
@@ -177,7 +177,7 @@ var ClrFileError = class ClrFileError {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrFileError,
 			isStandalone: false,
 			selector: "clr-file-error",
@@ -215,7 +215,7 @@ var ClrFileError = class ClrFileError {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrFileError,
 	decorators: [{
@@ -247,7 +247,7 @@ var ClrFileMessagesTemplate = class ClrFileMessagesTemplate {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrFileMessagesTemplate,
 			deps: [],
@@ -257,7 +257,7 @@ var ClrFileMessagesTemplate = class ClrFileMessagesTemplate {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrFileMessagesTemplate,
 			isStandalone: false,
 			selector: "ng-template[clr-file-messages]",
@@ -267,7 +267,7 @@ var ClrFileMessagesTemplate = class ClrFileMessagesTemplate {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrFileMessagesTemplate,
 	decorators: [{
@@ -339,7 +339,7 @@ var ClrFileList = class ClrFileList {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrFileList,
 			deps: [],
@@ -349,7 +349,7 @@ var ClrFileList = class ClrFileList {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrFileList,
 			isStandalone: false,
 			selector: "clr-file-list",
@@ -439,7 +439,7 @@ var ClrFileList = class ClrFileList {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrFileList,
 	decorators: [{
@@ -543,7 +543,7 @@ var ClrFileInputContainer = class ClrFileInputContainer extends ClrAbstractConta
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrFileInputContainer,
 			deps: null,
@@ -553,7 +553,7 @@ var ClrFileInputContainer = class ClrFileInputContainer extends ClrAbstractConta
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrFileInputContainer,
 			isStandalone: false,
 			selector: "clr-file-input-container",
@@ -707,7 +707,7 @@ var ClrFileInputContainer = class ClrFileInputContainer extends ClrAbstractConta
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrFileInputContainer,
 	decorators: [{
@@ -856,7 +856,7 @@ var ClrFileInput = class ClrFileInput extends WrappedFormControl {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrFileInput,
 			deps: [
@@ -877,7 +877,7 @@ var ClrFileInput = class ClrFileInput extends WrappedFormControl {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrFileInput,
 			isStandalone: false,
 			selector: "input[type=\"file\"][clrFileInput]",
@@ -896,7 +896,7 @@ var ClrFileInput = class ClrFileInput extends WrappedFormControl {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrFileInput,
 	decorators: [{
@@ -994,7 +994,7 @@ var ClrFileInputValidator = class ClrFileInputValidator {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrFileInputValidator,
 			deps: [{ token: i0.ElementRef }],
@@ -1004,7 +1004,7 @@ var ClrFileInputValidator = class ClrFileInputValidator {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrFileInputValidator,
 			isStandalone: false,
 			selector: "input[type=\"file\"][clrFileInput]",
@@ -1023,7 +1023,7 @@ var ClrFileInputValidator = class ClrFileInputValidator {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrFileInputValidator,
 	decorators: [{
@@ -1077,7 +1077,7 @@ var ClrFileInputValueAccessor = class ClrFileInputValueAccessor {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrFileInputValueAccessor,
 			deps: [{ token: i0.ElementRef }],
@@ -1087,7 +1087,7 @@ var ClrFileInputValueAccessor = class ClrFileInputValueAccessor {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrFileInputValueAccessor,
 			isStandalone: false,
 			selector: "input[type=\"file\"][clrFileInput]",
@@ -1103,7 +1103,7 @@ var ClrFileInputValueAccessor = class ClrFileInputValueAccessor {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrFileInputValueAccessor,
 	decorators: [{
@@ -1131,7 +1131,7 @@ var ClrFileInputModule = class ClrFileInputModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrFileInputModule,
 			deps: [],
@@ -1141,7 +1141,7 @@ var ClrFileInputModule = class ClrFileInputModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrFileInputModule,
 			declarations: [
@@ -1177,7 +1177,7 @@ var ClrFileInputModule = class ClrFileInputModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrFileInputModule,
 			imports: [
@@ -1191,7 +1191,7 @@ var ClrFileInputModule = class ClrFileInputModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrFileInputModule,
 	decorators: [{

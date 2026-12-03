@@ -13,7 +13,7 @@ var ClrAccordionDescription = class ClrAccordionDescription {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrAccordionDescription,
 			deps: [],
@@ -23,7 +23,7 @@ var ClrAccordionDescription = class ClrAccordionDescription {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrAccordionDescription,
 			isStandalone: false,
 			selector: "clr-accordion-description",
@@ -37,7 +37,7 @@ var ClrAccordionDescription = class ClrAccordionDescription {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrAccordionDescription,
 	decorators: [{
@@ -86,7 +86,7 @@ var AccordionService = class AccordionService extends CollapsiblePanelService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AccordionService,
 			deps: null,
@@ -96,7 +96,7 @@ var AccordionService = class AccordionService extends CollapsiblePanelService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: AccordionService
 		});
@@ -104,7 +104,7 @@ var AccordionService = class AccordionService extends CollapsiblePanelService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: AccordionService,
 	decorators: [{ type: Injectable }]
@@ -132,7 +132,7 @@ var ClrAccordionPanel = class ClrAccordionPanel extends CollapsiblePanel {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrAccordionPanel,
 			deps: [
@@ -149,7 +149,7 @@ var ClrAccordionPanel = class ClrAccordionPanel extends CollapsiblePanel {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrAccordionPanel,
 			isStandalone: false,
 			selector: "clr-accordion-panel",
@@ -207,7 +207,7 @@ var ClrAccordionPanel = class ClrAccordionPanel extends CollapsiblePanel {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrAccordionPanel,
 	decorators: [{
@@ -286,7 +286,7 @@ var ClrAccordion = class ClrAccordion {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrAccordion,
 			deps: [{ token: AccordionService }],
@@ -296,7 +296,7 @@ var ClrAccordion = class ClrAccordion {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrAccordion,
 			isStandalone: false,
 			selector: "clr-accordion",
@@ -320,7 +320,7 @@ var ClrAccordion = class ClrAccordion {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrAccordion,
 	decorators: [{
@@ -353,7 +353,7 @@ var ClrAccordionTitle = class ClrAccordionTitle {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrAccordionTitle,
 			deps: [],
@@ -363,7 +363,7 @@ var ClrAccordionTitle = class ClrAccordionTitle {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrAccordionTitle,
 			isStandalone: false,
 			selector: "clr-accordion-title",
@@ -377,7 +377,7 @@ var ClrAccordionTitle = class ClrAccordionTitle {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrAccordionTitle,
 	decorators: [{
@@ -395,7 +395,7 @@ var ClrAccordionContent = class ClrAccordionContent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrAccordionContent,
 			deps: [],
@@ -405,7 +405,7 @@ var ClrAccordionContent = class ClrAccordionContent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			type: ClrAccordionContent,
 			isStandalone: false,
 			selector: "clr-accordion-content",
@@ -418,7 +418,7 @@ var ClrAccordionContent = class ClrAccordionContent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrAccordionContent,
 	decorators: [{
@@ -445,7 +445,7 @@ var ClrAccordionModule = class ClrAccordionModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrAccordionModule,
 			deps: [],
@@ -455,7 +455,7 @@ var ClrAccordionModule = class ClrAccordionModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrAccordionModule,
 			declarations: [
@@ -478,7 +478,7 @@ var ClrAccordionModule = class ClrAccordionModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.2.4",
+			version: "22.3.0",
 			ngImport: i0,
 			type: ClrAccordionModule,
 			imports: [CommonModule, ClrIcon]
@@ -487,7 +487,7 @@ var ClrAccordionModule = class ClrAccordionModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.2.4",
+	version: "22.3.0",
 	ngImport: i0,
 	type: ClrAccordionModule,
 	decorators: [{

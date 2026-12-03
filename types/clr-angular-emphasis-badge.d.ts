@@ -1,3 +1,6 @@
+/**
+ * Generated bundle index. Do not edit.
+ */
 import { Type } from "@clr/angular/emphasis/common";
 import * as i0 from "@angular/core";
 export declare enum ClrBadgeColors {
