@@ -7,9 +7,9 @@
 
 import { ClrComponentContext } from '@clr/angular/utils';
 
+import { mapTree } from './tree';
+
 /** `nodes` without those of an `excluded` type, which go with their children. For trees that are not walked: published children. */
 export function withoutTypes(nodes: ClrComponentContext[], excluded: ReadonlySet<string>): ClrComponentContext[] {
-  return nodes
-    .filter(node => !excluded.has(node.type))
-    .map(node => (node.children ? { ...node, children: withoutTypes(node.children, excluded) } : node));
+  return mapTree(nodes, node => (excluded.has(node.type) ? null : node));
 }
