@@ -22,22 +22,20 @@ $imported-modules: () !default;
     @content;
   }
 }
-// Focus ring outside an element: 2px in the page ink, with a 2px gap so it never merges with the element's fill.
-// A surface with its own background (header, app-level alert) sets --cds-alias-object-interaction-focus-color
-// to a colour that contrasts with it.
+// Focus ring outside an element, with a 2px gap so it never merges with the element's fill. It is the browser's own
+// ring (outline-style auto): Chrome and Safari draw it in two contrasting tones, so it shows on any background.
+// Firefox has no -webkit-focus-ring-color and keeps Highlight. The width is set apart, because a var() in the
+// shorthand is lost wherever a stylesheet's rules are copied through the CSSOM (Storybook's pseudo-states addon).
 @mixin include-outline-style-form-fields($offset: var(--cds-alias-object-interaction-outline-offset)) {
-  outline: var(--cds-global-space-2) solid var(--cds-alias-object-interaction-focus-color);
+  outline: Highlight auto;
+  outline-color: -webkit-focus-ring-color;
+  outline-width: var(--cds-global-space-2);
   outline-offset: $offset;
 }
 // Focus ring inside an element that fills a container (menu, nav, grid, header), where an outside ring would be
-// clipped or land on another surface. It is 3px wide so it still covers the area of a 2px ring around the element
-// (WCAG 2.4.13). An element with a solid fill of its own passes a colour that contrasts with that fill.
-@mixin focus-outline-inset(
-  $offset: var(--cds-alias-object-interaction-outline-offset-inset),
-  $color: var(--cds-alias-object-interaction-focus-color)
-) {
-  outline: calc(3 * (1rem / var(--cds-global-base))) solid $color;
-  outline-offset: $offset;
+// clipped or land on another surface.
+@mixin focus-outline-inset($offset: var(--cds-alias-object-interaction-outline-offset-inset)) {
+  @include include-outline-style-form-fields($offset);
 }
 @mixin overflow-ellipsis($leftAlignment: false) {
   white-space: nowrap;
