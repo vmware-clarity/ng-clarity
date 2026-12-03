@@ -25,6 +25,7 @@ import { CONTENT_ROLES } from './tables/roles';
 import { accessibleText, referencedText, truncate } from './text';
 import { isHiddenFromContext, isRedactedWithin } from './visibility';
 import type { ResolvedSnapshotOptions } from '../snapshot-options';
+import { mapTree } from '../tree';
 
 export function ariaEnumValue(element: Element, attribute: string): string | null {
   const definition = ENUM_ATTRIBUTES.find(candidate => candidate.attribute === attribute);
@@ -261,9 +262,16 @@ export function withoutStateKeys(
   keysFor: (node: ClrComponentContext) => readonly string[],
   markWithheld = false
 ): ClrComponentContext {
+  return mapTree([node], each => withoutOwnStateKeys(each, keysFor(each), markWithheld))[0];
+}
+
+function withoutOwnStateKeys(
+  node: ClrComponentContext,
+  keys: readonly string[],
+  markWithheld: boolean
+): ClrComponentContext {
   let result = node;
   const state = node.state;
-  const keys = keysFor(node);
   if (state && keys.some(key => key in state)) {
     const kept: Record<string, unknown> = { ...state };
     for (const key of keys) {
@@ -277,13 +285,6 @@ export function withoutStateKeys(
       result.state = kept;
     } else {
       delete result.state;
-    }
-  }
-  const children = node.children;
-  if (children?.length) {
-    const reduced = children.map(child => withoutStateKeys(child, keysFor, markWithheld));
-    if (reduced.some((child, index) => child !== children[index])) {
-      result = { ...result, children: reduced };
     }
   }
   return result;
@@ -301,12 +302,14 @@ export function redactNode(node: ClrComponentContext): ClrComponentContext {
 }
 
 function withoutContentLabels(node: ClrComponentContext): ClrComponentContext {
+  return mapTree([node], withoutOwnContentLabel)[0];
+}
+
+function withoutOwnContentLabel(node: ClrComponentContext): ClrComponentContext {
+  if (!CONTENT_ROLES.has(node.type)) {
+    return node;
+  }
   const result: ClrComponentContext = { ...node };
-  if (CONTENT_ROLES.has(node.type)) {
-    delete result.label;
-  }
-  if (node.children?.length) {
-    result.children = node.children.map(withoutContentLabels);
-  }
+  delete result.label;
   return result;
 }
