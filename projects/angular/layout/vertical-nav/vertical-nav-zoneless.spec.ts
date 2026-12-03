@@ -88,9 +88,134 @@ class OnPushVerticalNavApiHost {
 }
 
 /**
- * Host that registers its groups and icons from nested embedded views (an `@if` inside an `@for` inside an `@if`),
- * created after the nav's host bindings were evaluated. `ChangeDetectionStrategy.Default` is the consumer case that
- * runs the dev mode checkNoChanges pass over the nav host bindings (NG0100 if they were already stale).
+ * OnPush component projected into the nav that adds and removes a group and an icon from its own view. Its view is
+ * refreshed on its own, and after the nav's host bindings when its parent is refreshed too, so the nav renders
+ * `has-nav-groups` and `has-icons` only because the registration counts are signals read by those host bindings.
+ */
+@Component({
+  selector: 'onpush-nav-section',
+  template: `
+    @if (icons()) {
+      <a clrVerticalNavLink href="#" class="section-link">
+        <cds-icon shape="user" clrVerticalNavIcon></cds-icon>
+        Section link
+      </a>
+    }
+    @if (groups()) {
+      <clr-vertical-nav-group>
+        Section group
+        <clr-vertical-nav-group-children *clrIfExpanded="groupExpanded()">
+          <a clrVerticalNavLink href="#" class="section-child-link">Section child</a>
+        </clr-vertical-nav-group-children>
+      </clr-vertical-nav-group>
+    }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
+})
+class OnPushNavSection {
+  readonly icons = signal(false);
+  readonly groups = signal(false);
+  readonly groupExpanded = signal(false);
+}
+
+@Component({
+  template: `
+    <clr-vertical-nav [clrVerticalNavCollapsible]="true" [clrVerticalNavCollapsed]="collapsed()">
+      <a clrVerticalNavLink href="#">Home</a>
+      <onpush-nav-section></onpush-nav-section>
+    </clr-vertical-nav>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
+})
+class OnPushNavSectionHost {
+  readonly collapsed = signal(false);
+  readonly section = viewChild.required(OnPushNavSection);
+}
+
+describe('ClrVerticalNav (groups and icons registered from a projected OnPush component)', () => {
+  let fixture: ComponentFixture<OnPushNavSectionHost>;
+  let section: OnPushNavSection;
+
+  function nav(): HTMLElement {
+    return fixture.nativeElement.querySelector('clr-vertical-nav');
+  }
+
+  function navClasses(): string[] {
+    return ['is-collapsed', 'has-nav-groups', 'has-icons'].filter(name => nav().classList.contains(name));
+  }
+
+  function sectionGroupState(): string {
+    const group = nav().querySelector('clr-vertical-nav-group');
+    return (
+      `${group.classList.contains('is-expanded')}/` +
+      `${group.querySelector('.nav-group-trigger').getAttribute('aria-expanded')}/` +
+      `${!!group.querySelector('clr-vertical-nav-group-children')}`
+    );
+  }
+
+  async function create(configure?: (host: OnPushNavSectionHost) => void) {
+    TestBed.configureTestingModule({
+      imports: [ClrVerticalNavModule, ClrIcon],
+      declarations: [OnPushNavSectionHost, OnPushNavSection],
+    });
+    fixture = TestBed.createComponent(OnPushNavSectionHost);
+    configure?.(fixture.componentInstance);
+    await fixture.whenStable();
+    section = fixture.componentInstance.section();
+  }
+
+  afterEach(() => {
+    fixture.destroy();
+  });
+
+  it('adds and removes the icon and group classes as the component adds and removes them', async () => {
+    await create();
+    expect(navClasses()).toEqual([]);
+
+    section.icons.set(true);
+    await fixture.whenStable();
+
+    expect(navClasses()).toEqual(['has-icons']);
+    expect(() => fixture.detectChanges()).not.toThrow();
+
+    section.groups.set(true);
+    await fixture.whenStable();
+
+    expect(navClasses()).toEqual(['has-nav-groups', 'has-icons']);
+    expect(() => fixture.detectChanges()).not.toThrow();
+
+    section.icons.set(false);
+    section.groups.set(false);
+    await fixture.whenStable();
+
+    expect(navClasses()).toEqual([]);
+    expect(() => fixture.detectChanges()).not.toThrow();
+  });
+
+  it('expands the collapsed nav for a group the component opens', async () => {
+    await create(host => host.collapsed.set(true));
+    section.groups.set(true);
+    await fixture.whenStable();
+
+    expect(navClasses()).toEqual(['is-collapsed', 'has-nav-groups']);
+    expect(sectionGroupState()).toEqual('false/false/false');
+
+    section.groupExpanded.set(true);
+    await fixture.whenStable();
+
+    expect(navClasses()).toEqual(['has-nav-groups']);
+    expect(sectionGroupState()).toEqual('true/true/true');
+    expect(() => fixture.detectChanges()).not.toThrow();
+  });
+});
+
+/**
+ * Eager host that registers its groups and icons from nested embedded views (an `@if` inside an `@for` inside an
+ * `@if`). These views are created and refreshed before the nav's host bindings in the same refresh of this view, so the
+ * spec covers the registration bookkeeping across nested views and the dev mode checkNoChanges pass of an Eager
+ * consumer, not the registration signals: see `OnPushNavSection` for the case those are for.
  */
 @Component({
   template: `
@@ -110,7 +235,7 @@ class OnPushVerticalNavApiHost {
       }
     </clr-vertical-nav>
   `,
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 class NestedEmbeddedViewHost {
@@ -275,6 +400,8 @@ describe('ClrVerticalNav (zoneless, OnPush host)', () => {
     });
   });
 
+  // Groups and icons declared in the host template register before the nav's host bindings of the same refresh; the
+  // projected OnPush component specs above cover registrations from a view refreshed on its own.
   describe('late children', () => {
     beforeEach(create);
 
@@ -401,7 +528,7 @@ describe('ClrVerticalNav (zoneless, OnPush host)', () => {
     });
   });
 
-  describe('component API, outside of any template event', () => {
+  describe('component API and inputs written from code, outside of any template event', () => {
     let api: OnPushVerticalNavApiHost;
 
     beforeEach(async () => {
@@ -415,7 +542,8 @@ describe('ClrVerticalNav (zoneless, OnPush host)', () => {
       await fixture.whenStable();
     });
 
-    it('renders a collapse and an expand of the nav', async () => {
+    // Writing the inputs from code is supported API: they are backed by signals, so the OnPush views render the writes.
+    it('renders the collapsed and collapsible inputs written from code, and toggleByButton()', async () => {
       api.nav().collapsed = true;
       await fixture.whenStable();
 
@@ -429,9 +557,49 @@ describe('ClrVerticalNav (zoneless, OnPush host)', () => {
       expect(navClasses()).toEqual(['has-nav-groups']);
       expect(trigger().getAttribute('aria-expanded')).toBe('true');
       expect(nav().querySelector('.nav-btn')).toBeNull();
+
+      api.nav().toggleByButton();
+      await fixture.whenStable();
+
+      expect(navClasses()).toEqual(['is-collapsed', 'has-nav-groups']);
+
+      api.nav().collapsible = false;
+      await fixture.whenStable();
+
+      expect(navClasses()).toEqual(['has-nav-groups']);
+      expect(trigger()).toBeNull();
+      expect(nav().querySelector('.nav-btn')).toBeNull();
     });
 
-    it('renders a group expanded and collapsed, and the nav collapse closing it', async () => {
+    it('renders the toggle label input written from code', async () => {
+      api.nav().collapsed = true;
+      await fixture.whenStable();
+
+      api.nav().toggleLabel = 'Toggle the menu';
+      await fixture.whenStable();
+
+      expect(trigger().getAttribute('aria-label')).toBe('Toggle the menu');
+      expect(nav().querySelector('.nav-btn').getAttribute('aria-label')).toBe('Toggle the menu');
+
+      api.nav().toggleLabel = undefined;
+      await fixture.whenStable();
+
+      expect(trigger().getAttribute('aria-label')).toBe(commonStringsDefault.verticalNavToggle);
+    });
+
+    it('renders the group expanded input written from code', async () => {
+      api.navGroup().userExpandedInput = true;
+      await fixture.whenStable();
+
+      expect(groupStates()).toEqual(['true/true/true']);
+
+      api.navGroup().userExpandedInput = false;
+      await fixture.whenStable();
+
+      expect(groupStates()).toEqual(['false/false/false']);
+    });
+
+    it('renders expandGroup(), toggleExpand() and collapseGroup(), and the nav collapse closing the group', async () => {
       const { nav: navComponent, navGroup } = api;
       navGroup().expandGroup();
       await fixture.whenStable();
