@@ -136,8 +136,10 @@ export class ContextRefRegistryService {
   }
 }
 
+/** In place, on an explicit stack, so a tree of any depth fits. */
 function rewriteRefs(nodes: ClrComponentContext[], rewrite: (ref: string) => string | undefined): void {
-  for (const node of nodes) {
+  const pending = [...nodes];
+  for (let node = pending.pop(); node; node = pending.pop()) {
     if (node.ref) {
       const ref = rewrite(node.ref);
       if (ref) {
@@ -146,7 +148,9 @@ function rewriteRefs(nodes: ClrComponentContext[], rewrite: (ref: string) => str
         delete node.ref;
       }
     }
-    rewriteRefs(node.children ?? [], rewrite);
+    for (const child of node.children ?? []) {
+      pending.push(child);
+    }
   }
 }
 
