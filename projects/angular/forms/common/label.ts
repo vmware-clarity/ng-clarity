@@ -33,9 +33,10 @@ export class ClrControlLabel implements OnInit, OnDestroy {
   @Input('id') idInput?: string;
 
   @ContentChild(ClrSignpost, { read: ElementRef }) private signpost?: ElementRef;
-  private enableGrid = true;
-  // False when the consumer set its own `clr-col` classes.
-  private useGridClasses = false;
+  // Wrappers like checkbox and radio turn the grid off with disableGrid().
+  private readonly enableGrid = signal(true);
+  // True when the consumer set its own `clr-col` classes.
+  private hasOwnColumns = false;
   private subscriptions: Subscription[] = [];
 
   // Containers and the id service write these after the label's view was checked.
@@ -74,7 +75,7 @@ export class ClrControlLabel implements OnInit, OnDestroy {
   // Follows the layout and the label size set after the first render.
   @HostBinding('class')
   private get gridClasses(): string {
-    if (!this.useGridClasses || this.layoutService.isVertical()) {
+    if (!this.enableGrid() || this.hasOwnColumns || !this.layoutService || this.layoutService.isVertical()) {
       return '';
     }
 
@@ -90,9 +91,8 @@ export class ClrControlLabel implements OnInit, OnDestroy {
     if (this.controlIdService || this.ngControlService) {
       this.renderer.addClass(this.el.nativeElement, 'clr-control-label');
     }
-    // Only set the grid column classes if we are in the right context and if they aren't already set
-    this.useGridClasses =
-      this.enableGrid && !!this.layoutService && this.el.nativeElement.className.indexOf('clr-col') < 0;
+    // Column classes the consumer set win over the grid classes.
+    this.hasOwnColumns = this.el.nativeElement.className.indexOf('clr-col') > -1;
     if (this.controlIdService && !this.forAttr) {
       this.subscriptions.push(
         this.controlIdService.idChange.subscribe(id => {
@@ -108,7 +108,7 @@ export class ClrControlLabel implements OnInit, OnDestroy {
   }
 
   disableGrid() {
-    this.enableGrid = false;
+    this.enableGrid.set(false);
   }
 
   /**

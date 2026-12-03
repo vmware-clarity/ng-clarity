@@ -538,6 +538,14 @@ describe('ClrControlContainer (zoneless, OnPush host)', () => {
       expect(container(fixture).classList).toContain('clr-row');
     });
 
+    it('drops the label grid classes when the grid is disabled after the first render', async () => {
+      fixture.debugElement.query(By.directive(ClrControlLabel)).injector.get(ClrControlLabel).disableGrid();
+      await fixture.whenStable();
+
+      expect(label().classList).not.toContain('clr-col-12');
+      expect(label().classList).not.toContain('clr-col-md-2');
+    });
+
     it('ignores an invalid layout', async () => {
       host.layout.set('sideways');
       await fixture.whenStable();
