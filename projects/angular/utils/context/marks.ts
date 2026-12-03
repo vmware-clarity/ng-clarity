@@ -56,7 +56,9 @@ export function isWithinContextHidden(element: Element): boolean {
 /** Whether page-context tooling reads no text from the element: hidden, ignored, redacted or an editing host. */
 export function isContextWithheld(element: Element): boolean {
   return (
-    isContextHidden(element) || hasContextMark(element, 'redact') || element.matches(CLR_CONTEXT_EDITING_HOST_SELECTOR)
+    isContextHidden(element) ||
+    element.hasAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE) ||
+    element.matches(CLR_CONTEXT_EDITING_HOST_SELECTOR)
   );
 }
 

@@ -33,11 +33,12 @@ import {
   ViewContainerRef,
 } from '@angular/core';
 import {
+  CLR_CONTEXT_IGNORE_ATTRIBUTE,
+  CLR_CONTEXT_REDACT_ATTRIBUTE,
   ClrCommonStringsService,
   ClrContextSnapshotOptions,
   ClrPublishedContext,
   contextText,
-  hasContextMark,
   isContextWithheld,
   publishElementContext,
   uniqueIdFactory,
@@ -891,7 +892,7 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
 
 /** Marked `clrContextRedact` or `clrContextIgnore`. */
 function isMarked(element: Element): boolean {
-  return hasContextMark(element, 'redact') || hasContextMark(element, 'ignore');
+  return element.hasAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE) || element.hasAttribute(CLR_CONTEXT_IGNORE_ATTRIBUTE);
 }
 
 /** What the engine reads no text from, or the snapshot's `excludeSelectors` leave out. */

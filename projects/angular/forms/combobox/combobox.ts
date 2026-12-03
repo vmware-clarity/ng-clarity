@@ -44,13 +44,14 @@ import {
 } from '@clr/angular/popover/common';
 import {
   CLR_CONTEXT_EDITING_HOST_SELECTOR,
+  CLR_CONTEXT_IGNORE_ATTRIBUTE,
+  CLR_CONTEXT_REDACT_ATTRIBUTE,
   ClrCommonStringsService,
   ClrContextSnapshotOptions,
   ClrLoadingState,
   ClrPublishedContext,
   contextText,
   FOCUS_SERVICE_PROVIDER,
-  hasContextMark,
   holdsContextWithheld,
   IF_ACTIVE_ID_PROVIDER,
   isContextHidden,
@@ -678,11 +679,11 @@ export class ClrCombobox<T>
       if (
         (excluded && current.matches(excluded)) ||
         // The list itself may be hidden while closed, but not kept from agents.
-        (current === list ? hasContextMark(current, 'ignore') : isContextHidden(current))
+        (current === list ? current.hasAttribute(CLR_CONTEXT_IGNORE_ATTRIBUTE) : isContextHidden(current))
       ) {
         return 'excluded';
       }
-      if (hasContextMark(current, 'redact') || current.matches(CLR_CONTEXT_EDITING_HOST_SELECTOR)) {
+      if (current.hasAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE) || current.matches(CLR_CONTEXT_EDITING_HOST_SELECTOR)) {
         verdict = 'withheld';
       }
       if (current === list) {
