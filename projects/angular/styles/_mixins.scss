@@ -22,15 +22,16 @@ $imported-modules: () !default;
     @content;
   }
 }
-// Opt-in strong focus (cds-focus="strong" on the page), modelled on the Safari ring: a blue ring with a soft blue
-// glow, edged on both sides by a line of white (light theme) or black (dark theme). The blue and the line are a dark/light
-// pair, so on any background one of them has at least 3:1 contrast: azure 800 with white in the light theme, azure 300
-// with black in the dark theme. The line colour is worked out from the ring colour.
+// Opt-in strong focus (cds-focus="strong" on the page): a 2px blue ring with a 2px light band on both sides and a soft
+// glow. The blue and the band are a dark/light pair with at least 9:1 contrast between them (azure 800 with white in the
+// light theme, azure 300 with black in the dark theme), so one 2px band has at least 3:1 on any solid background
+// (WCAG technique C40). The band colour is worked out from the ring colour. The ring itself is the outline, so it stays
+// in forced-colors mode, where box-shadow is removed.
 $focus-strong-scope: ':where([cds-focus="strong"])';
 $focus-strong-color: var(--cds-alias-object-interaction-focus-color-strong);
-$focus-strong-line: unquote('oklch(from #{$focus-strong-color} clamp(0, (0.6 - l) * 1000, 1) 0 0)');
-$focus-strong-glow: unquote('color-mix(in srgb, #{$focus-strong-color} 50%, transparent)');
-$focus-strong-blur: calc(3 * (1rem / var(--cds-global-base)));
+$focus-strong-band: unquote('oklch(from #{$focus-strong-color} clamp(0, (0.6 - l) * 1000, 1) 0 0)');
+$focus-strong-glow: unquote('color-mix(in srgb, #{$focus-strong-color} 40%, transparent)');
+$focus-strong-blur: calc(6 * (1rem / var(--cds-global-base)));
 
 // Focus ring outside an element: 2px in the page ink, with a 2px gap so it never merges with the element's fill.
 // A surface with its own background (header, app-level alert, inverse button) sets
@@ -39,14 +40,19 @@ $focus-strong-blur: calc(3 * (1rem / var(--cds-global-base)));
   outline: var(--cds-global-space-2) solid var(--cds-alias-object-interaction-focus-color);
   outline-offset: $offset;
 
-  // Strong: the ring sits 1px from the element. The first shadow draws the line on both sides of it (the outline is
-  // painted over the middle), the second one the glow.
+  // Strong: the first shadow is the light band, filling the gap and 2px past the ring (the outline is painted over its
+  // middle); the second is the glow. When motion is allowed, the ring settles in from 4px further out.
   #{$focus-strong-scope} & {
+    --cds-focus-strong-offset: #{$offset};
+
     outline-color: $focus-strong-color;
-    outline-offset: var(--cds-global-space-1);
     box-shadow:
-      0 0 0 calc(var(--cds-global-space-2) + 2 * var(--cds-global-space-1)) $focus-strong-line,
-      0 0 $focus-strong-blur calc(var(--cds-global-space-2) + 2 * var(--cds-global-space-1)) $focus-strong-glow;
+      0 0 0 calc(#{$offset} + 2 * var(--cds-global-space-2)) $focus-strong-band,
+      0 0 $focus-strong-blur calc(#{$offset} + 2 * var(--cds-global-space-2)) $focus-strong-glow;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: cds-focus-strong-settle 150ms ease-out;
+    }
   }
 }
 // Focus ring inside an element that fills a container (menu, nav, grid, header), where an outside ring would be
@@ -56,12 +62,12 @@ $focus-strong-blur: calc(3 * (1rem / var(--cds-global-base)));
   outline: calc(3 * (1rem / var(--cds-global-base))) solid var(--cds-alias-object-interaction-focus-color);
   outline-offset: $offset;
 
-  // Strong: the blue ring with the line on both sides of it and the glow further in, inside the element.
+  // Strong: the blue ring with a light band on both sides of it (2px on the inner side) and the glow further in.
   #{$focus-strong-scope} & {
     outline-color: $focus-strong-color;
     box-shadow:
-      inset 0 0 0 calc(-1 * (#{$offset}) + var(--cds-global-space-1)) $focus-strong-line,
-      inset 0 0 $focus-strong-blur calc(-1 * (#{$offset}) + var(--cds-global-space-1)) $focus-strong-glow;
+      inset 0 0 0 calc(-1 * (#{$offset}) + var(--cds-global-space-2)) $focus-strong-band,
+      inset 0 0 $focus-strong-blur calc(-1 * (#{$offset}) + var(--cds-global-space-2)) $focus-strong-glow;
   }
 }
 @mixin overflow-ellipsis($leftAlignment: false) {

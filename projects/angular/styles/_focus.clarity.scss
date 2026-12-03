@@ -20,4 +20,12 @@
   [cds-focus='strong'] [cds-theme] {
     --cds-alias-object-interaction-focus-color: var(--cds-alias-object-interaction-focus-color-strong);
   }
+
+  // Strong mode, outside ring: the ring starts 4px further out and settles onto the element (only when the user allows
+  // motion; see the focus mixins).
+  @keyframes cds-focus-strong-settle {
+    from {
+      outline-offset: calc(var(--cds-focus-strong-offset) + var(--cds-global-space-3));
+    }
+  }
 }
