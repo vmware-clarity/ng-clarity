@@ -45,6 +45,8 @@ import { DropdownFocusHandler } from './providers/dropdown-focus-handler.service
 export class ClrDropdownMenu implements AfterContentInit, OnDestroy {
   @ContentChildren(FocusableItem) items!: QueryList<FocusableItem>;
 
+  private readonly defaultPosition: ClrPopoverPosition;
+
   constructor(
     @Optional()
     @Inject(POPOVER_HOST_ORIGIN)
@@ -65,7 +67,8 @@ export class ClrDropdownMenu implements AfterContentInit, OnDestroy {
 
     popoverContent.contentType = ClrPopoverType.DROPDOWN;
 
-    popoverContent.contentAt = nested ? ClrPopoverPosition.RIGHT_TOP : ClrPopoverPosition.BOTTOM_LEFT;
+    this.defaultPosition = nested ? ClrPopoverPosition.RIGHT_TOP : ClrPopoverPosition.BOTTOM_LEFT;
+    popoverContent.contentAt = this.defaultPosition;
 
     popoverService.panelClass.push('clr-dropdown-container');
   }
@@ -79,8 +82,9 @@ export class ClrDropdownMenu implements AfterContentInit, OnDestroy {
   }
 
   @Input('clrPosition')
-  set position(position: string | ClrPopoverPosition) {
+  set position(position: string | ClrPopoverPosition | null | undefined) {
     if (!position) {
+      this.popoverContent.contentAt = this.defaultPosition;
       return;
     }
 

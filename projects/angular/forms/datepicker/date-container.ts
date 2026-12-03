@@ -183,8 +183,9 @@ export class ClrDateContainer extends ClrAbstractContainer implements AfterViewI
   }
 
   @Input('clrPosition')
-  set clrPosition(position: string | ClrPopoverPosition) {
+  set clrPosition(position: string | ClrPopoverPosition | null | undefined) {
     if (!position) {
+      this.viewManagerService.position = ClrPopoverPosition.BOTTOM_LEFT;
       return;
     }
 
@@ -203,7 +204,7 @@ export class ClrDateContainer extends ClrAbstractContainer implements AfterViewI
   }
 
   @Input()
-  set min(dateString: string) {
+  set min(dateString: string | null | undefined) {
     if (this.dateNavigationService.isRangePicker) {
       this.dateIOService.setMinDate(dateString);
     } else {
@@ -214,7 +215,7 @@ export class ClrDateContainer extends ClrAbstractContainer implements AfterViewI
   }
 
   @Input()
-  set max(dateString: string) {
+  set max(dateString: string | null | undefined) {
     if (this.dateNavigationService.isRangePicker) {
       this.dateIOService.setMaxDate(dateString);
     } else {

@@ -27,7 +27,7 @@ import { VerticalNavService } from './providers/vertical-nav.service';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrVerticalNav implements OnDestroy {
-  @Input('clrVerticalNavToggleLabel') toggleLabel?: string;
+  @Input('clrVerticalNavToggleLabel') toggleLabel?: string | null;
   contentId = uniqueIdFactory();
 
   @Output('clrVerticalNavCollapsedChange') private _collapsedChanged = new EventEmitter<boolean>(true);

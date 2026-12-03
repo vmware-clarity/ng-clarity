@@ -33,11 +33,11 @@ let nbTabLinkComponents = 0;
   standalone: false,
 })
 export class ClrTabLink {
-  @Input('id') @HostBinding('id') tabLinkId: string;
-
   templateRefContainer: TemplateRefContainer;
 
   private _inOverflow = false;
+  private readonly defaultTabLinkId: string;
+  private _tabLinkId: string;
 
   constructor(
     @Optional() public ifActiveService: IfActiveService,
@@ -50,7 +50,8 @@ export class ClrTabLink {
     if (!ifActiveService || !tabsService || id === null || id === undefined) {
       throw new Error('clrTabLink and clr-tab-content should only be used inside of a clr-tabs');
     }
-    this.tabLinkId = 'clr-tab-link-' + nbTabLinkComponents++;
+    this.defaultTabLinkId = 'clr-tab-link-' + nbTabLinkComponents++;
+    this._tabLinkId = this.defaultTabLinkId;
 
     // Tab links can be rendered in one of two places: in the main area or inside the overflow dropdown menu.
     // Here, we create a container so that its template can be used to create embeddedView on the fly.
@@ -58,6 +59,15 @@ export class ClrTabLink {
     this.templateRefContainer = viewContainerRef.createComponent(TemplateRefContainer, {
       projectableNodes: [[el.nativeElement]],
     }).instance;
+  }
+
+  @Input('id')
+  @HostBinding('id')
+  get tabLinkId(): string {
+    return this._tabLinkId;
+  }
+  set tabLinkId(value: string | null | undefined) {
+    this._tabLinkId = value ?? this.defaultTabLinkId;
   }
 
   @Input('clrTabLinkInOverflow')

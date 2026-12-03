@@ -31,13 +31,13 @@ class TestComponent {
   @ViewChild(ClrLabel) badgeInstance: ClrLabel;
 
   projectedContent = '';
-  text = '';
-  badgeText = '';
+  text: string | null = '';
+  badgeText: string | null = '';
   clickable = false;
-  type = Type.Outlined;
+  type: Type | null = Type.Outlined;
   disabled = false;
   clicks = 0;
-  color: ClrLabelColors | string = ClrLabelColors.None;
+  color: ClrLabelColors | string | null = ClrLabelColors.None;
 }
 
 describe('ClrLabel component', () => {
@@ -55,6 +55,24 @@ describe('ClrLabel component', () => {
       if (fixture) {
         fixture.destroy();
       }
+    });
+
+    it('falls back to the defaults when inputs are null', () => {
+      const component = fixture.componentInstance;
+      component.color = ClrLabelColors.Danger;
+      component.type = Type.Solid;
+      component.text = 'text';
+      component.badgeText = 'badge';
+      renderFixture(fixture);
+      component.color = null;
+      component.type = null;
+      component.text = null;
+      component.badgeText = null;
+      renderFixture(fixture);
+      expect(component.badgeInstance.color).toBe(ClrLabelColors.None);
+      expect(component.badgeInstance.type).toBe(Type.Outlined);
+      expect(component.badgeInstance.textContent).toBe('');
+      expect(component.badgeInstance.badgeText).toBe('');
     });
 
     it('projects content', () => {

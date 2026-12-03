@@ -71,10 +71,10 @@ export class DatagridNumericFilter<T = any>
   extends DatagridFilterRegistrar<T, DatagridNumericFilterImpl<T>>
   implements CustomFilter, AfterViewInit
 {
-  @Input('clrFilterMinPlaceholder') minPlaceholder?: string;
-  @Input('clrFilterMaxPlaceholder') maxPlaceholder?: string;
-  @Input('clrFilterFromLabel') fromLabel?: string;
-  @Input('clrFilterToLabel') toLabel?: string;
+  @Input('clrFilterMinPlaceholder') minPlaceholder?: string | null;
+  @Input('clrFilterMaxPlaceholder') maxPlaceholder?: string | null;
+  @Input('clrFilterFromLabel') fromLabel?: string | null;
+  @Input('clrFilterToLabel') toLabel?: string | null;
 
   @Output('clrFilterValueChange') filterValueChange = new EventEmitter();
 

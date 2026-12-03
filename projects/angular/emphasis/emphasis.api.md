@@ -31,7 +31,10 @@ import { Type as Type_2 } from '@angular/core';
 import { ViewContainerRef } from '@angular/core';
 
 // @public (undocumented)
-export const ALERT_TYPES: string[];
+export const ALERT_TYPES: AlertType[];
+
+// @public (undocumented)
+export type AlertType = 'info' | 'warning' | 'danger' | 'success' | 'neutral' | 'unknown' | 'loading';
 
 // @public (undocumented)
 export const CLR_ALERT_DIRECTIVES: Type_2<any>[];
@@ -45,10 +48,10 @@ export class ClrAlert implements OnInit, OnDestroy {
     // (undocumented)
     get alertClass(): string;
     // (undocumented)
-    set alertIconShape(value: string);
+    set alertIconShape(value: string | null | undefined);
     // (undocumented)
-    get alertType(): string;
-    set alertType(val: string);
+    get alertType(): AlertType;
+    set alertType(val: AlertType | string | null | undefined);
     // (undocumented)
     closable: boolean;
     // (undocumented)
@@ -60,9 +63,10 @@ export class ClrAlert implements OnInit, OnDestroy {
     // (undocumented)
     _closedChanged: EventEmitter<boolean>;
     // (undocumented)
-    clrCloseButtonAriaLabel: string;
+    get clrCloseButtonAriaLabel(): string;
+    set clrCloseButtonAriaLabel(value: string | null | undefined);
     // (undocumented)
-    configAlertType(val: string): void;
+    configAlertType(val: AlertType | string): void;
     // (undocumented)
     get hidden(): boolean;
     set hidden(value: boolean);
@@ -164,7 +168,7 @@ export class ClrAlerts implements AfterContentInit, OnDestroy {
     // (undocumented)
     currentAlertIndexChange: EventEmitter<number>;
     // (undocumented)
-    get currentAlertType(): string;
+    get currentAlertType(): AlertType | '';
     set _inputCurrentIndex(index: number);
     // (undocumented)
     multiAlertService: MultiAlertService;
@@ -251,6 +255,12 @@ export class ClrBadge {
     get colorClass(): string;
     // (undocumented)
     get isOutlined(): boolean;
+    // (undocumented)
+    static ngAcceptInputType_color: ClrBadgeColors | string | null | undefined;
+    // Warning: (ae-forgotten-export) The symbol "i1_2" needs to be exported by the entry point clr-angular-emphasis.d.ts
+    //
+    // (undocumented)
+    static ngAcceptInputType_type: i1_2.Type | string | null | undefined;
     // Warning: (ae-forgotten-export) The symbol "Type" needs to be exported by the entry point clr-angular-emphasis.d.ts
     //
     // (undocumented)
@@ -323,6 +333,14 @@ export class ClrLabel {
     disabled: boolean;
     // (undocumented)
     get isSolid(): boolean;
+    // (undocumented)
+    static ngAcceptInputType_badgeText: string | null | undefined;
+    // (undocumented)
+    static ngAcceptInputType_color: ClrLabelColors | string | null | undefined;
+    // (undocumented)
+    static ngAcceptInputType_textContent: string | null | undefined;
+    // (undocumented)
+    static ngAcceptInputType_type: i1_2.Type | string | null | undefined;
     // (undocumented)
     textContent: string;
     // (undocumented)

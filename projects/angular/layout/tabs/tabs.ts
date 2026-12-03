@@ -126,7 +126,11 @@ export class ClrTabs implements AfterContentInit, OnDestroy {
   get layout(): TabsLayout | string {
     return this.tabsService.layout;
   }
-  set layout(layout: TabsLayout | string) {
+  set layout(layout: TabsLayout | string | null | undefined) {
+    if (layout === null || layout === undefined) {
+      this.tabsService.layout = TabsLayout.HORIZONTAL;
+      return;
+    }
     if (
       Object.keys(TabsLayout)
         .map(key => {

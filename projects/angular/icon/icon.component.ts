@@ -27,6 +27,9 @@ import { IconHtmlPipe } from './utils/icon-html.pipe';
 import { pxToRem, updateIconSizeStyle } from './utils/icon.classnames';
 import { getIconBadgeSVG, getIconSVG } from './utils/icon.svg-helpers';
 
+const DIRECTIONS: readonly Directions[] = ['up', 'down', 'left', 'right'];
+const ORIENTATIONS: readonly Orientations[] = ['horizontal', 'vertical'];
+const STATUS_TYPES: readonly StatusTypes[] = ['neutral', 'info', 'success', 'warning', 'danger'];
 @Component({
   selector: 'clr-icon, cds-icon',
   templateUrl: './icon.component.html',
@@ -53,10 +56,10 @@ export class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
 
   private _shape: string = 'unknown';
   private _size: string | undefined;
-  private _direction: Directions | string | undefined;
+  private _direction: Directions | undefined;
   private _flip: Orientations | undefined;
   private _solid: boolean = false;
-  private _status: StatusTypes | string | null | undefined;
+  private _status: StatusTypes | undefined;
   private _inverse: boolean = false;
   private _badge: string | StatusTypes | 'inherit' | 'warning-triangle' | 'inherit-triangle' | true | false | undefined;
   private _innerOffset: number | undefined;
@@ -72,7 +75,7 @@ export class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
   get shape(): string {
     return this._shape;
   }
-  set shape(value: string | undefined) {
+  set shape(value: string | null | undefined) {
     if ((value || (value && value.length)) && this._shape !== value) {
       this._priorShape = this._shape;
       this._shape = value;
@@ -83,29 +86,32 @@ export class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
   get size(): string | undefined {
     return this._size;
   }
-  set size(value: string) {
-    if (value !== this._size) {
-      this._size = value;
-      this.updateIconSize(value);
+  set size(value: string | null | undefined) {
+    const size = value ?? undefined;
+    if (size !== this._size) {
+      this._size = size;
+      this.updateIconSize(size ?? '');
     }
   }
   @Input()
-  get direction() {
+  get direction(): Directions | undefined {
     return this._direction;
   }
-  set direction(value) {
-    if (value !== this._direction) {
-      this._direction = value;
+  set direction(value: Directions | string | null | undefined) {
+    const direction = DIRECTIONS.includes(value as Directions) ? (value as Directions) : undefined;
+    if (direction !== this._direction) {
+      this._direction = direction;
       this.updateIcon();
     }
   }
   @Input()
-  get flip() {
+  get flip(): Orientations | undefined {
     return this._flip;
   }
-  set flip(value) {
-    if (value !== this._flip) {
-      this._flip = value;
+  set flip(value: Orientations | string | null | undefined) {
+    const flip = ORIENTATIONS.includes(value as Orientations) ? (value as Orientations) : undefined;
+    if (flip !== this._flip) {
+      this._flip = flip;
       this.updateIcon();
     }
   }
@@ -120,12 +126,13 @@ export class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
     }
   }
   @Input()
-  get status() {
+  get status(): StatusTypes | undefined {
     return this._status;
   }
-  set status(value) {
-    if (value !== this._status) {
-      this._status = value;
+  set status(value: StatusTypes | string | null | undefined) {
+    const status = STATUS_TYPES.includes(value as StatusTypes) ? (value as StatusTypes) : undefined;
+    if (status !== this._status) {
+      this._status = status;
       this.updateIcon();
     }
   }

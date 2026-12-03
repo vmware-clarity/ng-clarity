@@ -180,7 +180,7 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
   }
 
   @Input('clrForTypeAhead')
-  set clrForTypeAhead(value: string) {
+  set clrForTypeAhead(value: string | null | undefined) {
     this._model.textContent = trimAndLowerCase(value || this.elementRef.nativeElement.textContent);
   }
 

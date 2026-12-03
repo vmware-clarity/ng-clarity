@@ -94,10 +94,6 @@ import { CellCoordinates, KeyNavigationGridController } from './utils/key-naviga
 export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, OnDestroy, DoCheck {
   @Input('clrLoadingMoreItems') loadingMoreItems = false;
 
-  @Input() clrDgSingleSelectionAriaLabel: string = this.commonStrings.keys.singleSelectionAriaLabel;
-  @Input() clrDgSingleActionableAriaLabel: string = this.commonStrings.keys.singleActionableAriaLabel;
-  @Input() clrDetailExpandableAriaLabel: string = this.commonStrings.keys.detailExpandableAriaLabel;
-
   // Allows disabling of the auto focus on page/state changes (excludes focus management inside of popups)
   @Input() clrDgDisablePageFocus = false;
 
@@ -197,6 +193,10 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
    */
   private rowControlsObserver: ResizeObserver = new ResizeObserver(() => this.updateRowControlsWidth());
 
+  private _clrDgSingleSelectionAriaLabel: string = this.commonStrings.keys.singleSelectionAriaLabel;
+  private _clrDgSingleActionableAriaLabel: string = this.commonStrings.keys.singleActionableAriaLabel;
+  private _clrDetailExpandableAriaLabel: string = this.commonStrings.keys.detailExpandableAriaLabel;
+
   constructor(
     private organizer: DatagridRenderOrganizer,
     public items: Items<T>,
@@ -280,6 +280,30 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
   @Input('clrDgItemsIdentityFn')
   set identityFn(value: ClrDatagridItemsIdentityFunction<T>) {
     this.items.identifyBy = value;
+  }
+
+  @Input()
+  get clrDgSingleSelectionAriaLabel(): string {
+    return this._clrDgSingleSelectionAriaLabel;
+  }
+  set clrDgSingleSelectionAriaLabel(value: string | null | undefined) {
+    this._clrDgSingleSelectionAriaLabel = value ?? this.commonStrings.keys.singleSelectionAriaLabel;
+  }
+
+  @Input()
+  get clrDgSingleActionableAriaLabel(): string {
+    return this._clrDgSingleActionableAriaLabel;
+  }
+  set clrDgSingleActionableAriaLabel(value: string | null | undefined) {
+    this._clrDgSingleActionableAriaLabel = value ?? this.commonStrings.keys.singleActionableAriaLabel;
+  }
+
+  @Input()
+  get clrDetailExpandableAriaLabel(): string {
+    return this._clrDetailExpandableAriaLabel;
+  }
+  set clrDetailExpandableAriaLabel(value: string | null | undefined) {
+    this._clrDetailExpandableAriaLabel = value ?? this.commonStrings.keys.detailExpandableAriaLabel;
   }
 
   /**

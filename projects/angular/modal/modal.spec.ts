@@ -44,8 +44,8 @@ class TestComponent {
 
   opened = true;
   closable = true;
-  closeButtonAriaLabel: string = undefined;
-  size = '';
+  closeButtonAriaLabel: string | null = undefined;
+  size: string | null = '';
   staticBackdrop = false;
 }
 
@@ -103,6 +103,19 @@ describe('Modal', () => {
     expect(compiled.textContent).toMatch(/Title/);
     expect(compiled.textContent).toMatch(/Body/);
     expect(compiled.textContent).toMatch(/Footer/);
+  });
+
+  it('falls back to the defaults when clrModalSize and clrModalCloseButtonAriaLabel are null', () => {
+    fixture.componentInstance.size = 'lg';
+    fixture.componentInstance.closeButtonAriaLabel = 'Custom close';
+    renderFixture(fixture);
+    fixture.componentInstance.size = null;
+    fixture.componentInstance.closeButtonAriaLabel = null;
+    renderFixture(fixture);
+    expect(modal.size).toBe('md');
+    expect(modal.closeButtonAriaLabel).toBe(modal.commonStrings.keys.close);
+    expect(compiled.querySelector('.modal-dialog').classList).not.toContain('modal-lg');
+    expect(compiled.querySelector('.close').getAttribute('aria-label')).toBe(modal.commonStrings.keys.close);
   });
 
   it('should set aria-hidden attribute to false if opened', async () => {

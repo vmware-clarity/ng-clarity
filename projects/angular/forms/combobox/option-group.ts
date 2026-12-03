@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, ContentChild, Input } from '@angular/core';
-import { uniqueIdFactory } from '@clr/angular/utils';
+import { stringOrEmpty, uniqueIdFactory } from '@clr/angular/utils';
 
 import { ClrOptionItems } from './option-items.directive';
 
@@ -25,7 +25,7 @@ import { ClrOptionItems } from './option-items.directive';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrOptionGroup<T> {
-  @Input('clrOptionGroupLabel') label!: string;
+  @Input({ alias: 'clrOptionGroupLabel', transform: stringOrEmpty }) label!: string;
 
   @ContentChild(ClrOptionItems) protected clrOptionItems!: ClrOptionItems<T>;
 

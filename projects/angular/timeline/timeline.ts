@@ -19,7 +19,11 @@ import { TimelineIconAttributeService } from './providers/timeline-icon-attribut
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrTimeline {
-  @Input('clrLayout') layout: ClrTimelineLayout = ClrTimelineLayout.HORIZONTAL;
+  @Input({
+    alias: 'clrLayout',
+    transform: (value: ClrTimelineLayout | null | undefined) => value ?? ClrTimelineLayout.HORIZONTAL,
+  })
+  layout: ClrTimelineLayout = ClrTimelineLayout.HORIZONTAL;
 
   @HostBinding('class.clr-timeline-vertical')
   get isVertical(): boolean {

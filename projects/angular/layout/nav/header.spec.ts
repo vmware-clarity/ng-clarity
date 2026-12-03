@@ -95,6 +95,7 @@ describe('Header with custom role', () => {
     });
 
     fixture = TestBed.createComponent(TestComponent);
+    fixture.detectChanges();
     nativeElement = fixture.nativeElement;
   });
 
@@ -120,6 +121,33 @@ describe('Header without role', () => {
     });
 
     fixture = TestBed.createComponent(TestComponent);
+    fixture.detectChanges();
+    nativeElement = fixture.nativeElement;
+  });
+
+  it('does not have a role attribute', () => {
+    expect(nativeElement.querySelector('clr-header').hasAttribute('role')).toBe(false);
+  });
+});
+
+describe('Header with null role', () => {
+  let fixture: ComponentFixture<any>;
+  let nativeElement: HTMLElement;
+
+  beforeEach(() => {
+    TestBed.overrideComponent(TestComponent, {
+      set: {
+        template: '<clr-header [role]="null"></clr-header>',
+      },
+    });
+
+    TestBed.configureTestingModule({
+      imports: [ClrNavigationModule, ClrIcon],
+      declarations: [TestComponent],
+    });
+
+    fixture = TestBed.createComponent(TestComponent);
+    fixture.detectChanges();
     nativeElement = fixture.nativeElement;
   });
 

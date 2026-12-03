@@ -173,7 +173,7 @@ export class ClrHeader implements OnDestroy {
     // (undocumented)
     get responsiveOverflowCommonString(): string;
     // (undocumented)
-    role: string;
+    role: string | null | undefined;
     // @deprecated (undocumented)
     toggleNav(navLevel: number): void;
     // (undocumented)
@@ -263,6 +263,8 @@ export class ClrNavLevel implements OnInit {
     // (undocumented)
     _level: number;
     // (undocumented)
+    static ngAcceptInputType_closeButtonAriaLabel: string | null | undefined;
+    // (undocumented)
     ngAfterViewInit(): void;
     // (undocumented)
     ngOnDestroy(): void;
@@ -345,7 +347,8 @@ export class ClrTabContent implements OnDestroy {
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
-    tabContentId: string;
+    get tabContentId(): string;
+    set tabContentId(value: string | null | undefined);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrTabContent, "clr-tab-content", never, {
         "tabContentId": {
@@ -386,7 +389,8 @@ export class ClrTabLink {
     // (undocumented)
     get tabindex(): 0 | -1;
     // (undocumented)
-    tabLinkId: string;
+    get tabLinkId(): string;
+    set tabLinkId(value: string | null | undefined);
     // (undocumented)
     tabsId: number;
     // Warning: (ae-forgotten-export) The symbol "TemplateRefContainer" needs to be exported by the entry point clr-angular-layout.d.ts
@@ -453,7 +457,7 @@ export class ClrTabs implements AfterContentInit, OnDestroy {
     //
     // (undocumented)
     get layout(): TabsLayout | string;
-    set layout(layout: TabsLayout | string);
+    set layout(layout: TabsLayout | string | null | undefined);
     // (undocumented)
     _mousedown: boolean;
     // (undocumented)
@@ -501,6 +505,8 @@ export class ClrTabs implements AfterContentInit, OnDestroy {
 
 // @public (undocumented)
 export class ClrTabsActions {
+    // (undocumented)
+    static ngAcceptInputType_position: ClrTabsActionsPosition | null | undefined;
     // (undocumented)
     position: ClrTabsActionsPosition;
     // (undocumented)
@@ -555,7 +561,7 @@ export class ClrVerticalNav implements OnDestroy {
     // (undocumented)
     toggleByButton(): void;
     // (undocumented)
-    toggleLabel?: string;
+    toggleLabel?: string | null;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrVerticalNav, "clr-vertical-nav", never, {
         "toggleLabel": {
@@ -732,7 +738,7 @@ export class ResponsiveNavigationService {
 
 // Warnings were encountered during analysis:
 //
-// dist/clr-angular/types/clr-angular-layout-tabs.d.ts:146:5 - (ae-forgotten-export) The symbol "i1_3" needs to be exported by the entry point clr-angular-layout.d.ts
+// dist/clr-angular/types/clr-angular-layout-tabs.d.ts:152:5 - (ae-forgotten-export) The symbol "i1_3" needs to be exported by the entry point clr-angular-layout.d.ts
 
 // (No @packageDocumentation comment for this package)
 

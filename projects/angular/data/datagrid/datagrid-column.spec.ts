@@ -442,6 +442,14 @@ describe('Datagrid', () => {
           expect(context.clarityDirective.colType).toBe('number');
         });
 
+        it('should fall back to `string` when clrDgColType is null', () => {
+          context.testComponent.type = 'number';
+          context.detectChanges();
+          context.testComponent.type = null;
+          context.detectChanges();
+          expect(context.clarityDirective.colType).toBe('string');
+        });
+
         it('should let you set `string` as clrDgColType', () => {
           context.testComponent.type = 'string';
           context.detectChanges();

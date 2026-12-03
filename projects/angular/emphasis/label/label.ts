@@ -8,6 +8,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, HostListener, Input } from '@angular/core';
 import { ClrBadge } from '@clr/angular/emphasis/badge';
 import { Type } from '@clr/angular/emphasis/common';
+import { stringOrEmpty } from '@clr/angular/utils';
 
 export enum ClrLabelColors {
   None = '',
@@ -47,12 +48,17 @@ export enum ClrLabelColors {
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrLabel {
-  @Input('clrColor') color: ClrLabelColors | string = ClrLabelColors.None;
-  @Input('clrBadgeText') badgeText = '';
-  @Input('clrText') textContent = '';
+  @Input({
+    alias: 'clrColor',
+    transform: (value: ClrLabelColors | string | null | undefined) => value ?? ClrLabelColors.None,
+  })
+  color: ClrLabelColors | string = ClrLabelColors.None;
+  @Input({ alias: 'clrBadgeText', transform: stringOrEmpty }) badgeText = '';
+  @Input({ alias: 'clrText', transform: stringOrEmpty }) textContent = '';
   @Input('clrClickable') clickable = false;
   @Input('clrDisabled') disabled = false;
-  @Input('clrType') type: Type | string = Type.Outlined;
+  @Input({ alias: 'clrType', transform: (value: Type | string | null | undefined) => value ?? Type.Outlined }) type:
+    Type | string = Type.Outlined;
 
   constructor(private el: ElementRef<HTMLElement>) {
     // Capture phase, so it runs before the click handlers that the app binds on the same element.

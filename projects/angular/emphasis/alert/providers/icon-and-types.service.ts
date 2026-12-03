@@ -9,22 +9,22 @@ import { Injectable } from '@angular/core';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
 import { AlertInfoObject } from '../utils/alert-info-object';
-import { ALERT_TYPES } from '../utils/alert-types';
+import { ALERT_TYPES, AlertType } from '../utils/alert-types';
 
 @Injectable()
 export class AlertIconAndTypesService {
   private defaultIconShape = 'info-standard';
   private _alertIconShape = '';
-  private _alertType = 'info';
+  private _alertType: AlertType = 'info';
 
   constructor(private commonStrings: ClrCommonStringsService) {}
 
-  get alertType(): string {
+  get alertType(): AlertType {
     return this._alertType;
   }
-  set alertType(val: string) {
-    if (ALERT_TYPES.indexOf(val) > -1) {
-      this._alertType = val;
+  set alertType(val: AlertType | string) {
+    if (ALERT_TYPES.includes(val as AlertType)) {
+      this._alertType = val as AlertType;
     }
   }
 
@@ -46,7 +46,7 @@ export class AlertIconAndTypesService {
     return this.iconInfoFromType(this._alertType).title;
   }
 
-  iconInfoFromType(type: string): AlertInfoObject {
+  iconInfoFromType(type: AlertType): AlertInfoObject {
     const returnObj = { shape: '', cssClass: '', title: '' };
 
     switch (type) {

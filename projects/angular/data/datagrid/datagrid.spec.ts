@@ -683,6 +683,16 @@ describe('Datagrid', () => {
           expect(context.clarityDirective.clrDetailExpandableAriaLabel).toBe('Toggle more row content');
         });
 
+        it('falls back to the default aria labels when null is set', () => {
+          context.clarityDirective.clrDgSingleSelectionAriaLabel = 'custom';
+          context.clarityDirective.clrDgSingleSelectionAriaLabel = null;
+          context.clarityDirective.clrDgSingleActionableAriaLabel = null;
+          context.clarityDirective.clrDetailExpandableAriaLabel = undefined;
+          expect(context.clarityDirective.clrDgSingleSelectionAriaLabel).toBe('Single selection header');
+          expect(context.clarityDirective.clrDgSingleActionableAriaLabel).toBe('Single actionable header');
+          expect(context.clarityDirective.clrDetailExpandableAriaLabel).toBe('Toggle more row content');
+        });
+
         it('receives an input for the loading state', () => {
           expect(context.clarityDirective.loading).toBe(false);
           context.testComponent.loading = true;

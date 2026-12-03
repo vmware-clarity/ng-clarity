@@ -49,7 +49,7 @@ class TestComponent {
   selection: any;
   inputValue: string;
   openState: boolean;
-  placeholder: string;
+  placeholder: string | null;
   disabled = false;
   inputChanged(value: string) {
     this.inputValue = value;
@@ -261,6 +261,15 @@ describe('Combobox component', () => {
           renderFixture(fixture);
           const combobox: HTMLElement = clarityElement.querySelector('.clr-combobox-input');
           expect(combobox.getAttribute('placeholder')).toEqual('hello world');
+        });
+
+        it('should fall back to an empty placeholder when null is bound', () => {
+          fixture.componentInstance.placeholder = 'hello world';
+          renderFixture(fixture);
+          fixture.componentInstance.placeholder = null;
+          renderFixture(fixture);
+          const combobox: HTMLElement = clarityElement.querySelector('.clr-combobox-input');
+          expect(combobox.getAttribute('placeholder')).toEqual('');
         });
 
         it('should disable openClose button', async function () {

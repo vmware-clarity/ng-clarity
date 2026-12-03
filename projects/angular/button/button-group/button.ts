@@ -47,7 +47,7 @@ import { ButtonInGroupService } from '../providers/button-in-group.service';
 })
 export class ClrButton implements LoadingListener {
   @Output('click') _click = new EventEmitter<boolean>(false);
-  @Input('routerLinkActive') routerLinkActiveClasses?: string;
+  @Input('routerLinkActive') routerLinkActiveClasses?: string | null;
 
   @ViewChild('buttonProjectedRef', { static: true }) templateRef!: TemplateRef<ClrButton>;
 
@@ -59,7 +59,8 @@ export class ClrButton implements LoadingListener {
   private _name: string | null = null;
   private _type: string | null = null;
   private _disabled: any = null;
-  private _id: string = uniqueIdFactory();
+  private readonly _defaultId: string = uniqueIdFactory();
+  private _id: string = this._defaultId;
 
   constructor(
     @Optional() private readonly routerLinkActive: RouterLinkActive,
@@ -86,7 +87,11 @@ export class ClrButton implements LoadingListener {
   get classNames(): string {
     return this.routerLinkActive?.isActive ? `${this._classNames} ${this.routerLinkActiveClasses}` : this._classNames;
   }
-  set classNames(value: string) {
+  set classNames(value: string | null | undefined) {
+    if (value === null || value === undefined) {
+      this._classNames = 'btn';
+      return;
+    }
     if (typeof value === 'string') {
       const classNames: string[] = value.split(' ');
       if (classNames.indexOf('btn') === -1) {
@@ -100,7 +105,11 @@ export class ClrButton implements LoadingListener {
   get name(): string | null {
     return this._name;
   }
-  set name(value: string) {
+  set name(value: string | null | undefined) {
+    if (value === null || value === undefined) {
+      this._name = null;
+      return;
+    }
     if (typeof value === 'string') {
       this._name = value;
     }
@@ -110,7 +119,11 @@ export class ClrButton implements LoadingListener {
   get type(): string | null {
     return this._type;
   }
-  set type(value: string) {
+  set type(value: string | null | undefined) {
+    if (value === null || value === undefined) {
+      this._type = null;
+      return;
+    }
     if (typeof value === 'string') {
       this._type = value;
     }
@@ -120,7 +133,11 @@ export class ClrButton implements LoadingListener {
   get id(): string {
     return this._id;
   }
-  set id(value: string) {
+  set id(value: string | null | undefined) {
+    if (value === null || value === undefined) {
+      this._id = this._defaultId;
+      return;
+    }
     if (typeof value === 'string') {
       this._id = value;
     }

@@ -697,6 +697,17 @@ describe('Datepicker', () => {
           expect(dateNavigationService.selectedDay.date).toBe(1);
         });
 
+        it('clears the date when null is bound to clrDate', () => {
+          fixture.componentInstance.date = new Date(2015, 1, 1);
+          renderFixture(fixture);
+
+          fixture.componentInstance.date = null;
+          renderFixture(fixture);
+
+          expect(dateNavigationService.selectedDay).toBeNull();
+          expect(fixture.nativeElement.querySelector('input').value).toBe('');
+        });
+
         it('emits the output date correctly if using clarity datepicker', () => {
           expect(fixture.componentInstance.date).toBeUndefined();
 
@@ -827,7 +838,7 @@ class TestComponentWithNgModel {
   standalone: false,
 })
 class TestComponentWithClrDate {
-  date: Date;
+  date: Date | null;
   disabled = false;
 }
 

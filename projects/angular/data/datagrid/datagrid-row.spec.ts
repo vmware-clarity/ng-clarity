@@ -536,6 +536,12 @@ describe('Datagrid', () => {
           expect(caret.getAttribute('aria-label')).toBe(context.testComponent.clrDgDetailOpenLabel);
           expect(caret.getAttribute('aria-expanded')).toBe('false');
         });
+        it('falls back to the default open label when clrDgDetailOpenLabel is null', () => {
+          context.testComponent.clrDgDetailOpenLabel = null;
+          context.detectChanges();
+          const caret = context.clarityElement.querySelector('.datagrid-expandable-caret button');
+          expect(caret.getAttribute('aria-label')).toBe('Open');
+        });
         it('offers 2-way binding on the expanded state of the row', async () => {
           context.testComponent.expanded = true;
           await flushAnimations();

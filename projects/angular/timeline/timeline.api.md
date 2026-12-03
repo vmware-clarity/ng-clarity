@@ -23,6 +23,8 @@ export class ClrTimeline {
     // (undocumented)
     layout: ClrTimelineLayout;
     // (undocumented)
+    static ngAcceptInputType_layout: ClrTimelineLayout | null | undefined;
+    // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrTimeline, "clr-timeline", never, {
         "layout": {
             "alias": "clrLayout";
@@ -67,6 +69,8 @@ export class ClrTimelineStep {
     get iconStatus(): string | null;
     // (undocumented)
     get isProcessing(): boolean;
+    // (undocumented)
+    static ngAcceptInputType_state: ClrTimelineStepState | null | undefined;
     // (undocumented)
     ngAfterContentInit(): void;
     // (undocumented)

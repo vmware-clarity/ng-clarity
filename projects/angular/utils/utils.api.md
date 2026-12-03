@@ -524,6 +524,8 @@ export class ClrKeyFocus {
     // (undocumented)
     protected nextKeyPressed(event: KeyboardEvent): boolean;
     // (undocumented)
+    static ngAcceptInputType_direction: ClrFocusDirection | string | null | undefined;
+    // (undocumented)
     ngAfterContentInit(): void;
     // (undocumented)
     ngOnDestroy(): void;
@@ -671,7 +673,7 @@ export class ClrRovingTabindex extends ClrKeyFocus {
     protected initializeFocus(): void;
     // (undocumented)
     get rovingIndexItems(): Array<FocusableItem$1> | string;
-    set rovingIndexItems(elements: Array<FocusableItem$1> | string);
+    set rovingIndexItems(elements: Array<FocusableItem$1> | string | null | undefined);
     // (undocumented)
     set rovingTabindexDisabled(disabled: boolean);
     // (undocumented)
@@ -1038,6 +1040,9 @@ export class ScrollingService {
 
 // @public (undocumented)
 export const SMALL_BREAKPOINT = 576;
+
+// @public
+export function stringOrEmpty(value: string | null | undefined): string;
 
 // @public (undocumented)
 export class TemplateRefContainer {

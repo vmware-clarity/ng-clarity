@@ -135,9 +135,9 @@ export class ClrDatagridColumn<T = any>
   extends DatagridFilterRegistrar<T, ClrDatagridFilterInterface<T>>
   implements OnDestroy, OnInit, OnChanges
 {
-  @Input('clrFilterStringPlaceholder') filterStringPlaceholder?: string;
-  @Input('clrFilterNumberMaxPlaceholder') filterNumberMaxPlaceholder?: string;
-  @Input('clrFilterNumberMinPlaceholder') filterNumberMinPlaceholder?: string;
+  @Input('clrFilterStringPlaceholder') filterStringPlaceholder?: string | null;
+  @Input('clrFilterNumberMaxPlaceholder') filterNumberMaxPlaceholder?: string | null;
+  @Input('clrFilterNumberMinPlaceholder') filterNumberMinPlaceholder?: string | null;
   @Input('clrDgDisableUnsort') disableUnsort = false;
 
   /**
@@ -190,7 +190,7 @@ export class ClrDatagridColumn<T = any>
   // This property holds filter value temporarily while this.filter property is not yet registered
   // When this.filter is registered, this property value would be used update this.filter.value
   //
-  private initFilterValue?: string | [number | null, number | null];
+  private initFilterValue?: string | [number | null, number | null] | null;
 
   private wrappedInjector!: Injector;
 
@@ -294,15 +294,15 @@ export class ClrDatagridColumn<T = any>
   get colType() {
     return this._colType;
   }
-  set colType(value: 'string' | 'number') {
-    this._colType = value;
+  set colType(value: 'string' | 'number' | null | undefined) {
+    this._colType = value ?? 'string';
   }
 
   @Input('clrDgField')
   get field(): string | undefined {
     return this._field;
   }
-  set field(field: string) {
+  set field(field: string | null | undefined) {
     if (typeof field === 'string') {
       this._field = field;
 
@@ -316,7 +316,7 @@ export class ClrDatagridColumn<T = any>
   get sortBy(): ClrDatagridComparatorInterface<T> | undefined {
     return this._sortBy;
   }
-  set sortBy(comparator: ClrDatagridComparatorInterface<T> | string) {
+  set sortBy(comparator: ClrDatagridComparatorInterface<T> | string | null | undefined) {
     if (typeof comparator === 'string') {
       this._sortBy = new DatagridPropertyComparator(comparator);
     } else if (comparator) {
@@ -332,7 +332,7 @@ export class ClrDatagridColumn<T = any>
   get sortOrder() {
     return this._sortOrder;
   }
-  set sortOrder(value: ClrDatagridSortOrder) {
+  set sortOrder(value: ClrDatagridSortOrder | null | undefined) {
     if (typeof value === 'undefined') {
       return;
     }
@@ -359,7 +359,7 @@ export class ClrDatagridColumn<T = any>
   }
 
   @Input('clrFilterValue')
-  set updateFilterValue(newValue: string | [number | null, number | null]) {
+  set updateFilterValue(newValue: string | [number | null, number | null] | null | undefined) {
     if (this.filter) {
       if (this.filter instanceof DatagridStringFilterImpl) {
         if (!newValue || typeof newValue !== 'string') {

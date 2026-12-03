@@ -75,7 +75,7 @@ let clrDgActionId = 0;
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrDatagridActionOverflow implements OnDestroy {
-  @Input('clrDgActionOverflowButtonLabel') buttonLabel?: string;
+  @Input('clrDgActionOverflowButtonLabel') buttonLabel?: string | null;
 
   @Output('clrDgActionOverflowOpenChange') openChange = new EventEmitter<boolean>(false);
 

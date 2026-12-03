@@ -26,7 +26,11 @@ export enum ClrStepButtonType {
   standalone: false,
 })
 export class ClrStepButton implements OnInit {
-  @Input('clrStepButton') type: ClrStepButtonType | string = ClrStepButtonType.Next;
+  @Input({
+    alias: 'clrStepButton',
+    transform: (value: ClrStepButtonType | string | null | undefined) => value ?? ClrStepButtonType.Next,
+  })
+  type: ClrStepButtonType | string = ClrStepButtonType.Next;
   @HostBinding('class.btn-success') submitButton = false;
   @HostBinding('class.btn-link') previousButton = false;
 

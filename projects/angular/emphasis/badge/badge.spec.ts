@@ -21,8 +21,8 @@ class TestComponent {
   @ViewChild(ClrBadge) badgeInstance: ClrBadge;
 
   content = '';
-  type = Type.Solid;
-  color: ClrBadgeColors | string = ClrBadgeColors.None;
+  type: Type | null = Type.Solid;
+  color: ClrBadgeColors | string | null = ClrBadgeColors.None;
 }
 
 describe('ClrBadge component', () => {
@@ -40,6 +40,18 @@ describe('ClrBadge component', () => {
       if (fixture) {
         fixture.destroy();
       }
+    });
+
+    it('falls back to the defaults when clrColor and clrType are null', () => {
+      fixture.componentInstance.color = ClrBadgeColors.Danger;
+      fixture.componentInstance.type = Type.Outlined;
+      renderFixture(fixture);
+      fixture.componentInstance.color = null;
+      fixture.componentInstance.type = null;
+      renderFixture(fixture);
+      expect(fixture.componentInstance.badgeInstance.color).toBe(ClrBadgeColors.None);
+      expect(fixture.componentInstance.badgeInstance.type).toBe(Type.Solid);
+      expect(fixture.nativeElement.querySelector('.badge').classList).not.toContain('badge-danger');
     });
 
     it('projects content', () => {

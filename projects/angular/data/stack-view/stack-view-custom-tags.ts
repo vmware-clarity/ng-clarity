@@ -35,7 +35,7 @@ export class ClrStackViewLabel implements OnInit {
   get id(): string | null {
     return this._id;
   }
-  set id(val: string) {
+  set id(val: string | null | undefined) {
     if (typeof val === 'string' && val !== '') {
       this._id = val;
     } else {

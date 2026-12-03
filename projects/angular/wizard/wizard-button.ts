@@ -6,6 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { stringOrEmpty } from '@clr/angular/utils';
 
 import { ButtonHubService } from './providers/button-hub.service';
 import { WizardNavigationService } from './providers/wizard-navigation.service';
@@ -52,7 +53,7 @@ export const CUSTOM_BUTTON_TYPES: any = {
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrWizardButton {
-  @Input('type') type = '';
+  @Input({ alias: 'type', transform: stringOrEmpty }) type = '';
 
   @Input('clrWizardButtonDisabled') disabled = false;
 
