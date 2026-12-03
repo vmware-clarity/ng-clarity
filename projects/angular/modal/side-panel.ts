@@ -46,7 +46,7 @@ export class ClrSidePanel implements OnInit, OnDestroy {
   private readonly staticBackdropState = signal(false);
   private readonly closableState = signal(true);
   private readonly preventCloseState = signal(false);
-  private readonly pinnableState = signal(false);
+  private readonly isPinnable = signal(false);
   private readonly openState = signal(false);
   private readonly sizeState = signal('md');
   private readonly positionState = signal('right');
@@ -180,11 +180,11 @@ export class ClrSidePanel implements OnInit, OnDestroy {
 
   @Input()
   get clrSidePanelPinnable(): boolean {
-    return this.pinnableState();
+    return this.isPinnable();
   }
 
   set clrSidePanelPinnable(pinnable: boolean) {
-    this.pinnableState.set(pinnable);
+    this.isPinnable.set(pinnable);
   }
 
   @ViewChild(ClrModal)
