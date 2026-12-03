@@ -78,6 +78,61 @@ describe('Alert Tests', () => {
       expect(multiAlertService.current).toBe(0);
     });
 
+    it('keeps the current alert when an alert before it closes', async function () {
+      queryList.reset([alert.componentInstance, anotherAlert.componentInstance, thirdAlert.componentInstance]);
+      queryList.notifyOnChanges();
+      multiAlertService.current = 2;
+      const indexes: number[] = [];
+      multiAlertService.changes.subscribe(index => indexes.push(index));
+
+      alert.componentInstance.close();
+
+      expect(multiAlertService.currentAlert).toBe(thirdAlert.componentInstance);
+      expect(multiAlertService.current).toBe(1);
+      // other alerts closing can happen while a view is checked, so the new index is reported a microtask later
+      await Promise.resolve();
+      expect(indexes).toEqual([1]);
+      multiAlertService.next();
+      expect(multiAlertService.currentAlert).toBe(anotherAlert.componentInstance);
+    });
+
+    it('keeps the current alert when an alert is added before it', async function () {
+      multiAlertService.current = 1;
+      const indexes: number[] = [];
+      multiAlertService.changes.subscribe(index => indexes.push(index));
+
+      queryList.reset([thirdAlert.componentInstance, alert.componentInstance, anotherAlert.componentInstance]);
+      queryList.notifyOnChanges();
+
+      expect(multiAlertService.currentAlert).toBe(anotherAlert.componentInstance);
+      expect(multiAlertService.current).toBe(2);
+      await Promise.resolve();
+      expect(indexes).toEqual([2]);
+    });
+
+    it('shows the alert before the current one when the current one is removed', function () {
+      queryList.reset([alert.componentInstance, anotherAlert.componentInstance, thirdAlert.componentInstance]);
+      queryList.notifyOnChanges();
+      multiAlertService.current = 2;
+
+      queryList.reset([alert.componentInstance, anotherAlert.componentInstance]);
+      queryList.notifyOnChanges();
+
+      expect(multiAlertService.currentAlert).toBe(anotherAlert.componentInstance);
+      expect(multiAlertService.current).toBe(1);
+    });
+
+    it('does nothing on next and previous without open alerts', function () {
+      queryList.reset([]);
+      queryList.notifyOnChanges();
+
+      multiAlertService.next();
+      multiAlertService.previous();
+
+      expect(multiAlertService.current).toBe(0);
+      expect(multiAlertService.currentAlert).toBeUndefined();
+    });
+
     it('stays within bounds if alerts change dynamically', function () {
       multiAlertService.current = 1;
       queryList.reset([alert.componentInstance]);

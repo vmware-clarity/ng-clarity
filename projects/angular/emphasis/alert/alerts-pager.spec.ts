@@ -120,7 +120,7 @@ describe('Alert Tests', () => {
           providers: [{ provide: MultiAlertService, useValue: service }],
         });
         fixture = TestBed.createComponent(TestBasics);
-        queryList.reset(Array(4).fill(TestBed.createComponent(ClrAlert).componentInstance));
+        queryList.reset(Array.from({ length: 4 }, () => TestBed.createComponent(ClrAlert).componentInstance));
         service.manage(queryList);
         renderFixture(fixture);
         pagerInstance = fixture.componentInstance.pagerInstance;
