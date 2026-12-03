@@ -146,6 +146,20 @@ class TwoCheckboxesHost {
   readonly second = new FormControl(false);
 }
 
+@Component({
+  imports: [ReactiveFormsModule, ClrCheckboxModule],
+  template: `
+    <clr-checkbox-wrapper>
+      <input type="checkbox" clrCheckbox [formControl]="control" />
+      <label>Agree</label>
+    </clr-checkbox-wrapper>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class WrapperWithoutContainerHost {
+  readonly control = new FormControl(false);
+}
+
 const hostOptions: ContainerTestHostOptions = {
   wrapperLabel: true,
   imports: [ClrCheckboxModule],
@@ -241,6 +255,22 @@ describe('Checkbox component', () => {
   });
 
   ContainerChangeDetectionSpec(hostOptions);
+
+  it('marks a wrapper without a container disabled when consumer code disables the control (OnPush host)', async () => {
+    TestBed.configureTestingModule({ imports: [WrapperWithoutContainerHost] });
+    const fixture = TestBed.createComponent(WrapperWithoutContainerHost);
+    const wrapper: HTMLElement = fixture.nativeElement.querySelector('clr-checkbox-wrapper');
+    await fixture.whenStable();
+
+    fixture.componentInstance.control.disable();
+    await fixture.whenStable();
+    expect(wrapper.classList).toContain('clr-checkbox-wrapper-disabled');
+
+    fixture.componentInstance.control.enable();
+    await fixture.whenStable();
+    expect(wrapper.classList).not.toContain('clr-checkbox-wrapper-disabled');
+    fixture.destroy();
+  });
 
   it('is disabled only when all of its checkboxes are disabled (OnPush host)', async () => {
     TestBed.configureTestingModule({ imports: [TwoCheckboxesHost] });
