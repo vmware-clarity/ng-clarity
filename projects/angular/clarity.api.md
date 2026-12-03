@@ -4261,6 +4261,7 @@ export class ClrDay {
     get isRangeEndDay(): boolean;
     // (undocumented)
     get isRangeStartDay(): boolean;
+    get isSelected(): boolean;
     onDayViewFocus(): void;
     // (undocumented)
     onSelectDay: EventEmitter<DayModel>;
@@ -8724,7 +8725,8 @@ export class ClrYearpicker implements AfterViewInit {
     // (undocumented)
     get selectedStartYear(): number | undefined;
     // Warning: (ae-forgotten-export) The symbol "YearRangeModel" needs to be exported by the entry point clr-angular.d.ts
-    yearRangeModel: YearRangeModel;
+    get yearRangeModel(): YearRangeModel;
+    set yearRangeModel(value: YearRangeModel);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrYearpicker, "clr-yearpicker", never, {}, {}, never, never, false, never>;
     // (undocumented)
