@@ -38,6 +38,8 @@
     --cds-alias-object-interaction-outline: var(--cds-global-space-2) solid
       var(--cds-alias-object-interaction-focus-color);
     --cds-alias-object-interaction-outline-webkit: var(--cds-alias-object-interaction-outline);
+    // Ring colour of the opt-in strong focus mode (cds-focus="strong"): one blue on every surface.
+    --cds-alias-object-interaction-focus-color-strong: var(--cds-global-color-azure-700);
   }
 
   --cds-alias-object-interaction-outline-offset: var(--cds-global-space-2);

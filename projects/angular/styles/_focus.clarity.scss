@@ -13,4 +13,11 @@
   :where(:focus-visible) {
     @include mixins.include-outline-style-form-fields();
   }
+
+  // Strong mode: focus rules that set the ring colour themselves get the strong blue too. A theme set inside the
+  // strong scope resets the colour, so it is set again there.
+  [cds-focus='strong'],
+  [cds-focus='strong'] [cds-theme] {
+    --cds-alias-object-interaction-focus-color: var(--cds-alias-object-interaction-focus-color-strong);
+  }
 }
