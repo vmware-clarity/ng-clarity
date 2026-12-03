@@ -52,15 +52,11 @@ export const CLR_CONTEXT_REDACT_ATTRIBUTE = "data-clr-context-redact";
 export const CLR_CONTEXT_UNAVAILABLE_TYPE = "clr-unavailable";
 
 // @public
-export const CLR_MUTATION_MAX_OPERATIONS = 50;
-
-// @public
 export const CLR_MUTATION_OPERATIONS_SCHEMA: {
     readonly $schema: "https://json-schema.org/draft/2020-12/schema";
     readonly $id: "https://clarity.design/schemas/mutation-operations-1.schema.json";
     readonly title: "ClrMutationOperations";
     readonly type: "array";
-    readonly maxItems: 50;
     readonly items: {
         readonly oneOf: readonly [{
             readonly type: "object";

@@ -21,7 +21,6 @@ import {
   ClrSetValueOperation,
 } from './mutation.interface';
 import { fillRoutePath, urlTreeFor } from './navigate';
-import { CLR_MUTATION_MAX_OPERATIONS } from './schema';
 import {
   coerceValue,
   markViewForCheck,
@@ -70,11 +69,7 @@ export class ClrMutationService {
   ): Promise<ClrMutationReport> {
     const options = this.scopeOptions(snapshotOptions);
     const results: ClrMutationResult[] = [];
-    for (const [index, operation] of listOf(operations).entries()) {
-      if (index >= CLR_MUTATION_MAX_OPERATIONS) {
-        results.push(refusal(operation, TOO_MANY.refused, TOO_MANY.detail));
-        continue;
-      }
+    for (const operation of listOf(operations)) {
       try {
         results.push(await this.applyOne(operation, options));
       } catch (error) {
@@ -252,10 +247,6 @@ function refusal(operation: ClrMutationOperation, refused: ClrMutationRefusal, d
 const validateOperations = validate as SchemaValidator;
 // In the order of the schema's `oneOf`, so an operation's errors are told apart from the other branches'.
 const OPERATIONS: string[] = ['setValue', 'clear', 'navigate'];
-const TOO_MANY = {
-  refused: 'unsupported',
-  detail: `One call takes at most ${CLR_MUTATION_MAX_OPERATIONS} operations.`,
-} as const;
 
 /** Names what the operation's own branch of the schema refused, such as a property it does not have. */
 function schemaMismatch(operation: string, branch: number): string {

@@ -8,9 +8,6 @@
 /** Version of the {@link ClrMutationOperation} format; a released version never changes. */
 export const CLR_MUTATION_OPERATIONS_SCHEMA_VERSION = '1';
 
-/** The most operations one `apply()` or `plan()` call takes. */
-export const CLR_MUTATION_MAX_OPERATIONS = 50;
-
 const strings = { type: 'object', additionalProperties: { type: 'string' } } as const;
 
 /**
@@ -23,7 +20,6 @@ export const CLR_MUTATION_OPERATIONS_SCHEMA = {
   $id: 'https://clarity.design/schemas/mutation-operations-1.schema.json',
   title: 'ClrMutationOperations',
   type: 'array',
-  maxItems: CLR_MUTATION_MAX_OPERATIONS,
   items: {
     oneOf: [
       {

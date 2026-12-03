@@ -16,7 +16,7 @@ import {
   ClrNavigateOperation,
   ClrSetValueOperation,
 } from './mutation.interface';
-import { CLR_MUTATION_MAX_OPERATIONS, CLR_MUTATION_OPERATIONS_SCHEMA } from './schema';
+import { CLR_MUTATION_OPERATIONS_SCHEMA } from './schema';
 import { validate as generatedValidator } from '../schemas/mutation-operations.validator';
 
 /** Every key of `T`, so the compiler fails when the interface gains one the list misses. */
@@ -35,7 +35,6 @@ describe('CLR_MUTATION_OPERATIONS_SCHEMA', () => {
     [{ operation: 'clear', ref: 'e2', value: '' }],
     [{ operation: 'navigate', path: 'hosts/:id', params: { id: 42 } }],
     [{ operation: 'submit', ref: 'e3' }],
-    Array.from({ length: CLR_MUTATION_MAX_OPERATIONS + 1 }, () => valid[1]),
   ];
 
   it('validates with the generated validator exactly as with Ajv itself', () => {
@@ -91,21 +90,5 @@ describe('ClrMutationService, taking only what matches the schema', () => {
 
     expect(entry.refused).toBe('unsupported');
     expect(entry.detail).toContain('path must be string');
-  });
-
-  it(`refuses every operation past the first ${CLR_MUTATION_MAX_OPERATIONS}`, async () => {
-    const operations = Array.from({ length: CLR_MUTATION_MAX_OPERATIONS + 2 }, (_, index) => ({
-      operation: 'clear' as const,
-      ref: `e${index}`,
-    }));
-
-    const results = (await engine.apply(operations)).results;
-
-    expect(results.length).toBe(operations.length);
-    expect(results[CLR_MUTATION_MAX_OPERATIONS - 1].refused).toBe('stale');
-    expect(results.slice(CLR_MUTATION_MAX_OPERATIONS).map(result => result.detail)).toEqual([
-      `One call takes at most ${CLR_MUTATION_MAX_OPERATIONS} operations.`,
-      `One call takes at most ${CLR_MUTATION_MAX_OPERATIONS} operations.`,
-    ]);
   });
 });

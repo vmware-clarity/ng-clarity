@@ -3,7 +3,6 @@
   "$id": "https://clarity.design/schemas/mutation-operations-1.schema.json",
   "title": "ClrMutationOperations",
   "type": "array",
-  "maxItems": 50,
   "items": {
     "oneOf": [
       {
