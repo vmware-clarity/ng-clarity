@@ -9,10 +9,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   contentChild,
+  DestroyRef,
   EventEmitter,
   HostBinding,
+  inject,
   Input,
-  OnInit,
   Optional,
   Output,
   signal,
@@ -85,7 +86,7 @@ import { ClrStackViewLabel } from './stack-view-custom-tags';
   standalone: false,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ClrStackBlock implements OnInit {
+export class ClrStackBlock {
   /**
    * Depth of the stack view starting from 1 for first level
    */
@@ -98,11 +99,10 @@ export class ClrStackBlock implements OnInit {
 
   private readonly _expanded = signal(false);
   private readonly _expandable = signal(false);
-  private readonly changedChildren = signal(0);
+  private readonly changed = signal(false);
+  private readonly changedChildren = signal<ReadonlySet<ClrStackBlock>>(new Set());
   private readonly _stackBlockTitleOverride = signal<any>(undefined);
   private readonly stackLabel = contentChild(ClrStackViewLabel);
-  private _fullyInitialized = false;
-  private _changed = false;
 
   /*
    * This would be more efficient with @ContentChildren, with the parent ClrStackBlock
@@ -117,6 +117,7 @@ export class ClrStackBlock implements OnInit {
   ) {
     if (parent) {
       parent.addChild();
+      inject(DestroyRef).onDestroy(() => parent.setChildChanged(this, false));
     }
   }
 
@@ -140,16 +141,13 @@ export class ClrStackBlock implements OnInit {
 
   @Input('clrSbNotifyChange')
   set setChangedValue(value: boolean) {
-    this._changed = value;
-
-    if (this.parent && this._fullyInitialized) {
-      this.parent.changedChildren.update(count => (value ? count + 1 : count - 1));
-    }
+    this.changed.set(value);
+    this.parent?.setChildChanged(this, value);
   }
 
   @HostBinding('class.stack-block-changed')
   get getChangedValue(): boolean {
-    return this._changed || (this.changedChildren() > 0 && !this.expanded);
+    return this.changed() || (this.changedChildren().size > 0 && !this.expanded);
   }
 
   @HostBinding('class.on-focus')
@@ -188,12 +186,6 @@ export class ClrStackBlock implements OnInit {
     }
   }
 
-  ngOnInit(): void {
-    // in order to access the parent ClrStackBlock's properties,
-    // the child ClrStackBlock has to be fully initialized at first.
-    this._fullyInitialized = true;
-  }
-
   addChild(): void {
     this._expandable.set(true);
   }
@@ -219,6 +211,21 @@ export class ClrStackBlock implements OnInit {
     }
 
     event.preventDefault();
+  }
+
+  private setChildChanged(child: ClrStackBlock, changed: boolean): void {
+    this.changedChildren.update(children => {
+      if (children.has(child) === changed) {
+        return children;
+      }
+      const next = new Set(children);
+      if (changed) {
+        next.add(child);
+      } else {
+        next.delete(child);
+      }
+      return next;
+    });
   }
 }
 

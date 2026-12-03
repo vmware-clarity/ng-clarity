@@ -52,9 +52,18 @@ class NestedBlocks {}
       <clr-stack-block #imperative class="imperative">
         <clr-stack-label>Imperative label</clr-stack-label>
         <clr-stack-content>Imperative content</clr-stack-content>
-        <clr-stack-block>
+        <clr-stack-block #imperativeChild>
           <clr-stack-label>Imperative child label</clr-stack-label>
         </clr-stack-block>
+      </clr-stack-block>
+
+      <clr-stack-block class="counter">
+        <clr-stack-label>Counter label</clr-stack-label>
+        @for (changed of counterChildren(); track $index) {
+          <clr-stack-block [clrSbNotifyChange]="changed">
+            <clr-stack-label>Counted child</clr-stack-label>
+          </clr-stack-block>
+        }
       </clr-stack-block>
     </clr-stack-view>
   `,
@@ -63,6 +72,7 @@ class NestedBlocks {}
 })
 class ZonelessStackViewHost {
   @ViewChild('imperative') imperativeBlock: ClrStackBlock;
+  @ViewChild('imperativeChild') imperativeChild: ClrStackBlock;
 
   readonly headerLevel = signal<1 | 2>(null);
   readonly expanded = signal(false);
@@ -71,6 +81,7 @@ class ZonelessStackViewHost {
   readonly showChild = signal(false);
   readonly showNested = signal(false);
   readonly childChanged = signal(false);
+  readonly counterChildren = signal([true, false]);
 }
 
 describe('ClrStackView (zoneless, OnPush host)', () => {
@@ -175,6 +186,7 @@ describe('ClrStackView (zoneless, OnPush host)', () => {
     await fixture.whenStable();
 
     const generatedId = element('.parent > .stack-block-label clr-stack-label').id;
+    expect(generatedId).toMatch(/^clr-stack-label-clr-id-/);
     expect(region('.parent').getAttribute('aria-labelledby')).toBe(generatedId);
 
     host.labelId.set('custom-label');
@@ -213,6 +225,49 @@ describe('ClrStackView (zoneless, OnPush host)', () => {
     await fixture.whenStable();
     expect(element('.parent').classList).not.toContain('stack-block-changed');
     expect(label('.parent').querySelector('.clr-sr-only')).toBeNull();
+  });
+
+  it('counts each changed child once, including one that starts changed', async () => {
+    expect(element('.counter').classList).toContain('stack-block-changed');
+
+    host.counterChildren.set([false, false]);
+    await fixture.whenStable();
+    expect(element('.counter').classList).not.toContain('stack-block-changed');
+
+    host.counterChildren.set([false, true]);
+    await fixture.whenStable();
+    expect(element('.counter').classList).toContain('stack-block-changed');
+
+    host.counterChildren.set([true, true]);
+    await fixture.whenStable();
+    host.counterChildren.set([true, false]);
+    await fixture.whenStable();
+    expect(element('.counter').classList).toContain('stack-block-changed');
+  });
+
+  it('stops counting a changed child when it is removed', async () => {
+    host.counterChildren.set([false, true]);
+    await fixture.whenStable();
+    expect(element('.counter').classList).toContain('stack-block-changed');
+
+    host.counterChildren.set([false]);
+    await fixture.whenStable();
+
+    expect(element('.counter').classList).not.toContain('stack-block-changed');
+    expect(label('.counter').querySelector('.clr-sr-only')).toBeNull();
+  });
+
+  it('renders a changed value set on the block instance', async () => {
+    host.imperativeChild.setChangedValue = true;
+    await fixture.whenStable();
+
+    expect(element('.imperative').classList).toContain('stack-block-changed');
+    expect(label('.imperative').querySelector('.clr-sr-only').textContent).toBe('Value changed.');
+
+    host.imperativeChild.setChangedValue = false;
+    await fixture.whenStable();
+
+    expect(element('.imperative').classList).not.toContain('stack-block-changed');
   });
 
   it('renders strings localized after the first render', async () => {

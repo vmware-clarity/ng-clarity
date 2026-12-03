@@ -1657,7 +1657,7 @@ export enum ClrSelectedState {
 }
 
 // @public (undocumented)
-export class ClrStackBlock implements OnInit {
+export class ClrStackBlock {
     constructor(parent: ClrStackBlock, commonStrings: ClrCommonStringsService);
     // (undocumented)
     addChild(): void;
@@ -1685,8 +1685,6 @@ export class ClrStackBlock implements OnInit {
     getStackChildrenId(): string;
     // (undocumented)
     get labelledById(): any;
-    // (undocumented)
-    ngOnInit(): void;
     // (undocumented)
     get onStackLabelFocus(): boolean;
     // (undocumented)
@@ -1776,12 +1774,9 @@ export class ClrStackViewCustomTags {
 }
 
 // @public (undocumented)
-export class ClrStackViewLabel implements OnInit {
-    // (undocumented)
-    get id(): string | null;
-    set id(val: string);
-    // (undocumented)
-    ngOnInit(): void;
+export class ClrStackViewLabel {
+    get id(): string;
+    set id(value: string | null | undefined);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrStackViewLabel, "clr-stack-label", never, {
         "id": {
