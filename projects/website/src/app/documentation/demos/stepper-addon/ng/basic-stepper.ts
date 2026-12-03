@@ -83,8 +83,7 @@ export class ProjectWorkflowModel {
       <div class="alert-items">
         <div class="alert-item static">
           <span class="alert-text">
-            Created project <strong>{{ result?.name }}</strong> for team <strong>{{ result?.team }}</strong
-            >.
+            Created project <strong>{{ result?.name }}</strong> for team <strong>{{ result?.team }}</strong>.
           </span>
         </div>
       </div>
