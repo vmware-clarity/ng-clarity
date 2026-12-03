@@ -98,6 +98,15 @@ describe('appfx-users-filter in an OnPush host (zoneless)', () => {
     expect(loading()).toBe(false);
   });
 
+  it('hides the loading overlay when the service has no domains', async () => {
+    expect(loading()).toBe(true);
+
+    domains.next([]);
+    await fixture.whenStable();
+
+    expect(loading()).toBe(false);
+  });
+
   it('shows a search error once the service fails', async () => {
     domains.next(['corp.local']);
     await vi.advanceTimersByTimeAsync(200);

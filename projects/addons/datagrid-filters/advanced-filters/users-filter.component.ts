@@ -61,7 +61,7 @@ export class UsersFilterComponent implements OnInit, OnDestroy, OnChanges {
   readonly allFetchedUsers = signal<string[]>([]);
   readonly visibleUsers = signal<string[]>([]);
   readonly hasMoreItems = computed(() => this.visibleUsers().length < this.allFetchedUsers().length);
-  selectedValues: Set<string> = new Set<string>();
+  readonly selectedValues = signal<ReadonlySet<string>>(new Set<string>());
 
   readonly #pageSize = 50;
   #currentMaxShown = this.#pageSize;
@@ -126,11 +126,15 @@ export class UsersFilterComponent implements OnInit, OnDestroy, OnChanges {
     const user = this.visibleUsers()[index];
     const isChecked = this.optionsFormArray.at(index).value;
 
-    if (isChecked) {
-      this.selectedValues.add(user);
-    } else {
-      this.selectedValues.delete(user);
-    }
+    this.selectedValues.update(selected => {
+      const next = new Set(selected);
+      if (isChecked) {
+        next.add(user);
+      } else {
+        next.delete(user);
+      }
+      return next;
+    });
 
     this.updateSelectAllState();
     this.usersSelectionForm.updateValueAndValidity();
@@ -143,12 +147,16 @@ export class UsersFilterComponent implements OnInit, OnDestroy, OnChanges {
       (ctrl as FormControl).setValue(selectAllValue, { emitEvent: false });
     });
 
-    this.visibleUsers().forEach(user => {
-      if (selectAllValue) {
-        this.selectedValues.add(user);
-      } else {
-        this.selectedValues.delete(user);
-      }
+    this.selectedValues.update(selected => {
+      const next = new Set(selected);
+      this.visibleUsers().forEach(user => {
+        if (selectAllValue) {
+          next.add(user);
+        } else {
+          next.delete(user);
+        }
+      });
+      return next;
     });
 
     this.usersSelectionForm.updateValueAndValidity();
@@ -189,7 +197,7 @@ export class UsersFilterComponent implements OnInit, OnDestroy, OnChanges {
 
   onApplyButtonClick(): void {
     const comparisonOperator = this.usersSelectionForm.get('userOperator')?.value || ComparisonOperator.Equals;
-    this.#selectedFilterCriteria.criteria = Array.from(this.selectedValues).map((userValue: string) =>
+    this.#selectedFilterCriteria.criteria = Array.from(this.selectedValues()).map((userValue: string) =>
       this.createUserPropertyPredicate(userValue, comparisonOperator)
     );
     this.#selectedFilterCriteria.operator =
@@ -249,7 +257,10 @@ export class UsersFilterComponent implements OnInit, OnDestroy, OnChanges {
         this.domains.set(domains);
         const currentDomain = this.usersSelectionForm.get('domain')?.value;
         if (domains.length > 0 && !currentDomain) {
+          // Selecting the domain starts a user search, which hides the loading overlay when it answers.
           this.usersSelectionForm.get('domain')?.setValue(domains[0]);
+        } else {
+          this.hideLoading();
         }
       });
   }
@@ -283,7 +294,7 @@ export class UsersFilterComponent implements OnInit, OnDestroy, OnChanges {
     this.usersSelectionForm.get('userOperator')?.setValue(initialOp, { emitEvent: false });
 
     const users: string[] = this.propertyFilter.criteria?.map(c => c.value) || [];
-    this.selectedValues = new Set(users);
+    this.selectedValues.set(new Set(users));
     this.usersSelectionForm.updateValueAndValidity();
   }
 
@@ -292,10 +303,11 @@ export class UsersFilterComponent implements OnInit, OnDestroy, OnChanges {
     const visibleUsers: string[] = [];
     const visibleUsersSet = new Set<string>();
     const searchTerm = this.usersSelectionForm.get('searchTerm')?.value;
+    const selectedValues = this.selectedValues();
     let searchTermMatchCustomUser = false;
 
     if (searchTerm) {
-      this.selectedValues.forEach((user: string) => {
+      selectedValues.forEach((user: string) => {
         if (user.toLocaleLowerCase().includes(searchTerm.toLocaleLowerCase())) {
           visibleUsers.push(user);
           visibleUsersSet.add(user);
@@ -309,7 +321,7 @@ export class UsersFilterComponent implements OnInit, OnDestroy, OnChanges {
         visibleUsersSet.add(searchTerm);
       }
     } else {
-      this.selectedValues.forEach(user => {
+      selectedValues.forEach(user => {
         if (!visibleUsersSet.has(user)) {
           visibleUsers.push(user);
           visibleUsersSet.add(user);
@@ -323,7 +335,7 @@ export class UsersFilterComponent implements OnInit, OnDestroy, OnChanges {
     optionsArr.clear();
 
     visibleUsers.forEach(user => {
-      const isSelected = this.selectedValues.has(user);
+      const isSelected = selectedValues.has(user);
       optionsArr.push(new FormControl(isSelected));
     });
 
@@ -338,12 +350,13 @@ export class UsersFilterComponent implements OnInit, OnDestroy, OnChanges {
       return;
     }
 
-    const allVisibleSelected = visibleUsers.every(u => this.selectedValues.has(u));
+    const selectedValues = this.selectedValues();
+    const allVisibleSelected = visibleUsers.every(u => selectedValues.has(u));
     this.usersSelectionForm.get('selectAll')?.setValue(allVisibleSelected, { emitEvent: false });
   }
 
   private selectionValidator: ValidatorFn = (): ValidationErrors | null => {
-    return this.selectedValues.size > 0 ? null : { required: true };
+    return this.selectedValues().size > 0 ? null : { required: true };
   };
 
   private createUserPropertyPredicate(value: string, comparisonOperator: ComparisonOperator): PropertyPredicate {

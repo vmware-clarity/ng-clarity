@@ -66,8 +66,8 @@
     </clr-input-container>
 
     <div cds-layout="m-t:xs m-l:xxs" class="selection-counter">
-      <span *ngIf="selectedValues.size > 0" class="clr-subtext" cds-text="body medium">
-        {{ filterStrings.formatString(filterStrings.elementsSelectedFormat, [selectedValues.size.toString()]) }}
+      <span *ngIf="selectedValues().size > 0" class="clr-subtext" cds-text="body medium">
+        {{ filterStrings.formatString(filterStrings.elementsSelectedFormat, [selectedValues().size.toString()]) }}
       </span>
     </div>
 

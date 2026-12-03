@@ -184,7 +184,7 @@ describe('UsersFilterComponent', () => {
       await fixture.whenStable();
 
       expect(component.usersSelectionForm.get('userOperator')?.value).toBe(ComparisonOperator.DoesNotEqual);
-      expect(component.selectedValues.has('dave@example.com')).toBe(true);
+      expect(component.selectedValues().has('dave@example.com')).toBe(true);
     });
   });
 
@@ -248,12 +248,12 @@ describe('UsersFilterComponent', () => {
       checkboxCtrl.setValue(true);
       component.onOptionChange(index);
 
-      expect(component.selectedValues.has('alice')).toBe(true);
+      expect(component.selectedValues().has('alice')).toBe(true);
     });
 
     it('should remove user from selectedValues when unchecked', () => {
       // First select
-      component.selectedValues.add('alice');
+      component.selectedValues.set(new Set(['alice']));
       component.usersSelectionForm.get('searchTerm')?.setValue('');
 
       const index = 0;
@@ -263,7 +263,7 @@ describe('UsersFilterComponent', () => {
       checkboxCtrl.setValue(false);
       component.onOptionChange(index);
 
-      expect(component.selectedValues.has('alice')).toBe(false);
+      expect(component.selectedValues().has('alice')).toBe(false);
     });
 
     it('should handle Select All toggling', () => {
@@ -271,14 +271,14 @@ describe('UsersFilterComponent', () => {
       component.usersSelectionForm.get('selectAll')?.setValue(true);
       component.onSelectAllChange();
 
-      expect(component.selectedValues.size).toBe(3); // alice, bob, charlie
+      expect(component.selectedValues().size).toBe(3); // alice, bob, charlie
       expect(component.optionsFormArray.controls.every(c => c.value === true)).toBe(true);
 
       // Deselect All
       component.usersSelectionForm.get('selectAll')?.setValue(false);
       component.onSelectAllChange();
 
-      expect(component.selectedValues.size).toBe(0);
+      expect(component.selectedValues().size).toBe(0);
     });
 
     it('should update Select All checkbox state based on individual selections', () => {
@@ -303,8 +303,6 @@ describe('UsersFilterComponent', () => {
       // Mock a large list of users
       const largeList = Array.from({ length: 60 }, (x, i) => `user${i}`);
       component.allFetchedUsers.set(largeList);
-      // Force page size to 50 (default)
-      (component as any).currentMaxShown = 50;
       (component as any).rebuildCheckboxList();
     });
 
@@ -391,7 +389,7 @@ describe('UsersFilterComponent', () => {
       const spy = vi.spyOn(component.filterCriteriaChange, 'emit').mockImplementation(() => undefined);
 
       // Select user
-      component.selectedValues.add(alice);
+      component.selectedValues.set(new Set([alice]));
       component.usersSelectionForm.get('userOperator')?.setValue(ComparisonOperator.Equals);
 
       component.onApplyButtonClick();
@@ -410,7 +408,7 @@ describe('UsersFilterComponent', () => {
     });
 
     it('should be invalid if no users selected', () => {
-      component.selectedValues.clear();
+      component.selectedValues.set(new Set());
       component.usersSelectionForm.updateValueAndValidity();
       expect(component.usersSelectionForm.valid).toBe(false);
       expect(component.usersSelectionForm.errors?.['required']).toBe(true);
@@ -454,9 +452,8 @@ describe('UsersFilterComponent', () => {
 
     it('should filter selected values when a search term is present', async () => {
       // 1. Setup Selected Values
-      component.selectedValues.add('Alice'); // Partial Match
-      component.selectedValues.add('Bob'); // No Match
-      component.selectedValues.add('Charlie'); // Exact Match
+      // Alice: partial match, Bob: no match, Charlie: exact match
+      component.selectedValues.set(new Set(['Alice', 'Bob', 'Charlie']));
 
       // 2. Mock Search Results (Backend returns nothing for this test to isolate selectedValues logic)
       component.allFetchedUsers.set([]);
@@ -466,10 +463,7 @@ describe('UsersFilterComponent', () => {
 
       await vi.advanceTimersByTimeAsync(200);
 
-      component.selectedValues.clear();
-      component.selectedValues.add('Alice');
-      component.selectedValues.add('Ali');
-      component.selectedValues.add('Bob');
+      component.selectedValues.set(new Set(['Alice', 'Ali', 'Bob']));
 
       component.usersSelectionForm.get('searchTerm')?.setValue('Ali');
       await vi.advanceTimersByTimeAsync(200);
