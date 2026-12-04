@@ -12,13 +12,15 @@ import {
   EventEmitter,
   Inject,
   Input,
+  linkedSignal,
   OnDestroy,
   OnInit,
   Optional,
   Output,
   ViewChild,
+  WritableSignal,
 } from '@angular/core';
-import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
+import { ZoomLevel, zoomLevelOf, ZoomLevelService } from '@clr/addons/a11y';
 import { Tabs } from '@clr/addons/tabs';
 import {
   CloseHandler,
@@ -33,7 +35,7 @@ import {
   WorkflowModelMonitor,
 } from '@clr/addons/var';
 import { WorkflowStrings } from '@clr/addons/workflow/strings';
-import { isObservable, Observable, of, Subscription } from 'rxjs';
+import { isObservable, Observable, of } from 'rxjs';
 import { filter, take } from 'rxjs/operators';
 
 import { DefaultButton, ModalSize } from './multi-page-dialog.model';
@@ -66,6 +68,8 @@ import { DefaultButton, ModalSize } from './multi-page-dialog.model';
  */
 @Component({
   selector: 'appfx-dialog',
+  // Stays Eager: the dialog renders consumer step components (through appfx-tabs). In a Zone app they refresh
+  // with every change detection, and an OnPush dialog would skip them when they change asynchronously.
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   templateUrl: 'multi-page-dialog.component.html',
@@ -144,20 +148,20 @@ export class DialogComponent implements OnInit, OnDestroy {
 
   errorIconVisibleList: boolean[] = [];
   closeHandlerValidationState = new StepValidationState();
-  currentZoomLevel = ZoomLevel.none;
   ZoomLevel = ZoomLevel;
   tabLinksOpened = false;
 
   @ViewChild(WorkflowModelMonitor, { static: false }) private debugPopup?: WorkflowModelMonitor;
 
-  private subscriptions = new Subscription();
   private readonly defaultMinHeight = '545px';
+  private readonly zoomLevel: WritableSignal<ZoomLevel>;
 
   #opened = true;
   #subTitle$!: Observable<string>;
 
   constructor(
-    private cdr: ChangeDetectorRef,
+    /** @deprecated Unused, kept so that subclasses calling `super(cdr, ...)` compile. */
+    _cdr: ChangeDetectorRef,
     readonly workflowStrings: WorkflowStrings,
     readonly configService: WorkflowConfigurationService,
     /**
@@ -166,11 +170,13 @@ export class DialogComponent implements OnInit, OnDestroy {
      * openModalComponent = false - opened using ModalService.openModal API
      */
     @Inject(modalServiceToken) @Optional() openModalComponent?: boolean,
-    @Optional() private zoomLevelService?: ZoomLevelService
+    @Optional() zoomLevelService?: ZoomLevelService
   ) {
     if (openModalComponent === false) {
       throw new Error('AppFx Dialog must be opened using ModalService.openModalComponent method.');
     }
+    const zoomLevel = zoomLevelOf(zoomLevelService);
+    this.zoomLevel = linkedSignal(() => zoomLevel() ?? ZoomLevel.none);
     this.cancelButtonLabel = workflowStrings.defaultCancelButtonLabel ?? '';
     this.okButtonLabel = workflowStrings.defaultOkButtonLabel ?? '';
   }
@@ -199,6 +205,15 @@ export class DialogComponent implements OnInit, OnDestroy {
     if (!value) {
       this.onClose.emit();
     }
+  }
+
+  get currentZoomLevel(): ZoomLevel {
+    return this.zoomLevel();
+  }
+
+  /** @deprecated The zoom level follows `ZoomLevelService`. A value set here lasts until the next zoom change. */
+  set currentZoomLevel(zoomLevel: ZoomLevel) {
+    this.zoomLevel.set(zoomLevel);
   }
 
   get subTitle$(): Observable<string> {
@@ -239,19 +254,14 @@ export class DialogComponent implements OnInit, OnDestroy {
     return !!(this.debugPopup && this.debugPopup.isOpen);
   }
 
+  /** @deprecated The dialog no longer needs initialization. Kept so that `super.ngOnInit()` calls compile. */
   ngOnInit(): void {
-    if (this.zoomLevelService) {
-      this.subscriptions.add(
-        this.zoomLevelService.onChange.subscribe((level: ZoomLevel) => {
-          this.currentZoomLevel = level;
-          this.cdr.detectChanges();
-        })
-      );
-    }
+    // Intentionally empty.
   }
 
-  ngOnDestroy() {
-    this.subscriptions.unsubscribe();
+  /** @deprecated The dialog holds no subscription anymore. Kept so that `super.ngOnDestroy()` calls compile. */
+  ngOnDestroy(): void {
+    // Intentionally empty.
   }
 
   onOkButtonClick(): void {
