@@ -192,8 +192,11 @@ module.exports = [
   },
 
   // @clr/angular root imports and ClarityModule are deprecated since v19. Import from the entry points instead.
+  // The library and addons must not use them either: they ship to consumers and break when the root is removed.
+  // The shared test helper still sets up specs with ClarityModule.
   {
-    files: ['projects/demo/**/*.ts', 'projects/website/**/*.ts'],
+    files: ['projects/demo/**/*.ts', 'projects/website/**/*.ts', 'projects/angular/**/*.ts', 'projects/addons/**/*.ts'],
+    ignores: ['projects/angular/utils/testing/helpers.ts'],
     rules: {
       'no-restricted-imports': [
         'error',

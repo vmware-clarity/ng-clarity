@@ -8,7 +8,7 @@
 import { SimpleChange } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AppfxTranslateModule } from '@clr/addons/translate';
-import { ClrTreeViewModule } from '@clr/angular';
+import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
 import { renderFixture } from '@clr/angular/utils/testing';
 
 import { CertificateViewerDetailsComponent } from './certificate-viewer-details.component';

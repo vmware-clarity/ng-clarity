@@ -61,7 +61,7 @@ export const mediaCollectionAliases: IconAlias[] = [];
  * Function that can be called to load the core icon set.
  *
  * ```typescript
- * import { loadMediaIconSet } from '@clr/angular';
+ * import { loadMediaIconSet } from '@clr/angular/icon';
  *
  * loadMediaIconSet();
  * ```

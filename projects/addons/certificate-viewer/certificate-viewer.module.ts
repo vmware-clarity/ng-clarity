@@ -9,14 +9,11 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { AppfxTranslateModule } from '@clr/addons/translate';
-import {
-  angleIcon,
-  ClarityIcons,
-  ClrAlertModule,
-  ClrSpinnerModule,
-  ClrTabsModule,
-  ClrTreeViewModule,
-} from '@clr/angular';
+import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { angleIcon, ClarityIcons } from '@clr/angular/icon';
+import { ClrTabsModule } from '@clr/angular/layout/tabs';
+import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
 
 import { CertificateViewerComponent } from './certificate-viewer/certificate-viewer.component';
 import { CertificateViewerDetailsComponent } from './certificate-viewer-details/certificate-viewer-details.component';

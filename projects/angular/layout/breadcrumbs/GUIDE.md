@@ -18,7 +18,7 @@ From the breadcrumbs documentation (no separate design guidance exists):
 ## Setup
 
 ```ts
-import { BreadcrumbItem, ClrBreadcrumbsModule } from '@clr/angular';
+import { BreadcrumbItem, ClrBreadcrumbsModule } from '@clr/angular/layout/breadcrumbs';
 
 @Component({ imports: [ClrBreadcrumbsModule] /* ... */ })
 ```

@@ -66,6 +66,11 @@ still work in v19.
 
 `ClarityModule` is deprecated. Import the modules your application uses instead.
 
+`ClarityModule` also registered the icons of every Clarity module. Each module still registers the icons its own
+components use, but shapes you use directly in your templates (`<clr-icon shape="...">`) must be registered by your
+application with `ClarityIcons.addIcons(...)` or a `load*IconSet()` function from `@clr/angular/icon`. A shape that is
+not registered renders as the `unknown` icon.
+
 `ClrPopoverModuleNext` in `@clr/angular/popover/common` is renamed to `ClrPopoverCommonModule`. The old name is
 removed.
 

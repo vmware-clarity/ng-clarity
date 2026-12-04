@@ -243,7 +243,7 @@ export const technologyCollectionAliases: IconAlias[] = [
  * Function that can be called to load the core icon set.
  *
  * ```typescript
- * import { loadTechnologyIconSet } from '@clr/angular';
+ * import { loadTechnologyIconSet } from '@clr/angular/icon';
  *
  * loadTechnologyIconSet();
  * ```

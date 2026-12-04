@@ -19,7 +19,8 @@ From the [button group guidance](https://guidance.clarity.design/1004):
 ## Setup
 
 ```ts
-import { ClrButtonModule, ClrIcon } from '@clr/angular'; // ClrButtonModule includes button group + loading button
+import { ClrButtonModule } from '@clr/angular/button';
+import { ClrIcon } from '@clr/angular/icon'; // ClrButtonModule includes button group + loading button
 
 @Component({ imports: [ClrButtonModule, ClrIcon] /* ... */ })
 export class Toolbar {
@@ -56,7 +57,7 @@ These are NgModules (not standalone) — import the modules, not the component c
 
 ## Imports
 
-- All from `@clr/angular`: `ClrButtonModule` (re-exports `ClrButtonGroupModule`, `ClrLoadingButtonModule`). Or use `ClarityModule`.
+- Import `ClrButtonModule` from `@clr/angular/button` (it re-exports `ClrButtonGroupModule` and `ClrLoadingButtonModule`). Do not use `ClarityModule` (deprecated).
 - A CSS-only `.btn-group` needs no Angular import, only Clarity styles.
 
 ## References

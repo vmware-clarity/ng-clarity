@@ -17,7 +17,8 @@ metadata:
 
 ```ts
 import { A11yModule } from '@angular/cdk/a11y'; // for cdkTrapFocus
-import { ClrIcon, ClrPopoverCommonModule, ClrPopoverService } from '@clr/angular';
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrPopoverCommonModule, ClrPopoverService } from '@clr/angular/popover/common';
 
 @Component({
   selector: 'app-host-details',

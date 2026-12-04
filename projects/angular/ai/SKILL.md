@@ -12,7 +12,9 @@ Follow these rules whenever you add or change Clarity UI.
 - Install `@clr/ui` together with `@clr/angular` (`npm install @clr/ui @clr/angular`) and add the minified
   `@clr/ui` stylesheet to the app's global styles (`angular.json` `styles`, or `@use` in the global
   stylesheet). Clarity's component styles come from `@clr/ui`.
-- Import what `@clr/angular` exports. Most components ship in NgModules: import the module, not the
+- Import from the `@clr/angular` entry points (`import { ClrDatagridModule } from '@clr/angular/data/datagrid'`,
+  `import { ClrIcon } from '@clr/angular/icon'`). Importing from the `@clr/angular` root and `ClarityModule` are
+  deprecated; do not use them. Most components ship in NgModules: import the module, not the
   component class (`imports: [ClrDatagridModule]`). These are standalone and imported directly:
   `ClrIcon`, `ClrBadge`, `ClrLabel`, `ClrIfExpanded`, `ClrIfActive`, `ClrIfOpen`.
 - No animations provider is needed: Clarity animates with CSS and the Web Animations API, not

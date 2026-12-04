@@ -23,7 +23,7 @@ import { IfExpandService } from '@clr/angular/utils';
 
 - The group component provides `CollapsiblePanelService` (one per group) and reports panel order with `updatePanelOrder(ids)`.
 - Each panel component provides its own `IfExpandService`; the base constructor injects `CollapsiblePanelService`, `IfExpandService` and `ChangeDetectorRef`.
-- `ClrIcon` is standalone. Everything is also re-exported from `@clr/angular`.
+- `ClrIcon` is standalone. Import from the entry points shown above, not from the `@clr/angular` root (deprecated).
 
 ## The pattern
 

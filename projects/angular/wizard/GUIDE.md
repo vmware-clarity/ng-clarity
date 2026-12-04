@@ -23,7 +23,9 @@ From the [wizard design guidance](https://guidance.clarity.design/1039):
 
 ```ts
 import { FormsModule } from '@angular/forms';
-import { ClrFormsModule, ClrSpinnerModule, ClrWizard, ClrWizardModule } from '@clr/angular';
+import { ClrFormsModule } from '@clr/angular/forms';
+import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
+import { ClrWizard, ClrWizardModule } from '@clr/angular/wizard';
 
 @Component({ imports: [ClrWizardModule, ClrFormsModule, FormsModule, ClrSpinnerModule] /* ... */ })
 ```
