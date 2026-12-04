@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, ContentChild, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ContentChild, Input, signal } from '@angular/core';
 import { uniqueIdFactory } from '@clr/angular/utils';
 
 import { ClrOptionItems } from './option-items.directive';
@@ -22,12 +22,20 @@ import { ClrOptionItems } from './option-items.directive';
     <ng-content></ng-content>
   `,
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrOptionGroup<T> {
-  @Input('clrOptionGroupLabel') label!: string;
-
   @ContentChild(ClrOptionItems) protected clrOptionItems!: ClrOptionItems<T>;
 
   protected labelId = uniqueIdFactory();
+
+  private readonly _label = signal<string>(undefined);
+
+  @Input('clrOptionGroupLabel')
+  get label(): string {
+    return this._label();
+  }
+  set label(label: string) {
+    this._label.set(label);
+  }
 }

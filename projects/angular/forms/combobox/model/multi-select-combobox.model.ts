@@ -7,8 +7,7 @@
 
 import { ComboboxModel } from './combobox.model';
 
-export class MultiSelectComboboxModel<T> extends ComboboxModel<T> {
-  override model: T[] | null | undefined;
+export class MultiSelectComboboxModel<T> extends ComboboxModel<T, T[] | null | undefined> {
   override displayField?: string;
 
   containsItem(item: T): boolean {
@@ -73,10 +72,10 @@ export class MultiSelectComboboxModel<T> extends ComboboxModel<T> {
     return displayString.trim();
   }
 
+  // The model is never changed in place: every change is a new array, so consumers get a new value too.
   private addItem(item: T) {
     if (!this.containsItem(item)) {
-      this.model = this.model || [];
-      this.model.push(item);
+      this.model = [...(this.model || []), item];
     }
   }
 
@@ -86,14 +85,9 @@ export class MultiSelectComboboxModel<T> extends ComboboxModel<T> {
     }
 
     const index = this.model.findIndex(m => this.identityFn(m) === this.identityFn(item));
-
-    if (index > -1) {
-      this.model.splice(index, 1);
-    }
+    const model = this.model.filter((_, i) => i !== index);
 
     // we intentionally set the model to null for form validation
-    if (this.model.length === 0) {
-      this.model = null;
-    }
+    this.model = model.length ? model : null;
   }
 }
