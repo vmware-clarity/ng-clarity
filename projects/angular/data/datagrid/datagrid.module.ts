@@ -15,6 +15,7 @@ import { ClrRadioModule } from '@clr/angular/forms/radio';
 import { ClrSelectModule } from '@clr/angular/forms/select';
 import {
   angleDoubleIcon,
+  angleIcon,
   arrowIcon,
   ClarityIcons,
   ClrIcon,
@@ -175,6 +176,7 @@ export class ClrDatagridModule {
       twoWayArrowsIcon,
       stepForward2Icon,
       angleDoubleIcon,
+      angleIcon,
       filterGridCircleIcon,
       filterGridIcon,
       pinIcon,
