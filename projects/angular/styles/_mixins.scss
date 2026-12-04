@@ -22,16 +22,53 @@ $imported-modules: () !default;
     @content;
   }
 }
+// Opt-in strong focus (cds-focus="strong" on the page): a 2px blue ring with a 2px light band on both sides and a soft
+// glow. The blue and the band are a dark/light pair with at least 9:1 contrast between them (azure 800 with white in the
+// light theme, azure 300 with black in the dark theme), so one 2px band has at least 3:1 on any solid background
+// (WCAG technique C40). The band colour is worked out from the ring colour. The ring itself is the outline, so it stays
+// in forced-colors mode, where box-shadow is removed.
+$focus-strong-scope: ':where([cds-focus="strong"])';
+$focus-strong-color: var(--cds-alias-object-interaction-focus-color-strong);
+$focus-strong-band: unquote('oklch(from #{$focus-strong-color} clamp(0, (0.6 - l) * 1000, 1) 0 0)');
+$focus-strong-glow: unquote('color-mix(in srgb, #{$focus-strong-color} 40%, transparent)');
+$focus-strong-blur: calc(6 * (1rem / var(--cds-global-base)));
+
+// Focus ring outside an element: 2px in the page ink, with a 2px gap so it never merges with the element's fill.
+// A surface with its own background (header, app-level alert, inverse button) sets
+// --cds-alias-object-interaction-focus-color to a colour that contrasts with it.
 @mixin include-outline-style-form-fields($offset: var(--cds-alias-object-interaction-outline-offset)) {
-  outline: var(--cds-alias-object-interaction-outline);
-  outline-color: -webkit-focus-ring-color;
+  outline: var(--cds-global-space-2) solid var(--cds-alias-object-interaction-focus-color);
   outline-offset: $offset;
+
+  // Strong: the first shadow is the light band, filling the gap and 2px past the ring (the outline is painted over its
+  // middle); the second is the glow. When motion is allowed, the ring settles in from 4px further out.
+  #{$focus-strong-scope} & {
+    --cds-focus-strong-offset: #{$offset};
+
+    outline-color: $focus-strong-color;
+    box-shadow:
+      0 0 0 calc(#{$offset} + 2 * var(--cds-global-space-2)) $focus-strong-band,
+      0 0 $focus-strong-blur calc(#{$offset} + 2 * var(--cds-global-space-2)) $focus-strong-glow;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: cds-focus-strong-settle 150ms ease-out;
+    }
+  }
 }
-@mixin include-slim-outline-style-form-fields($width: var(--cds-global-space-2)) {
-  outline-color: Highlight;
-  outline-color: -webkit-focus-ring-color;
-  outline-style: auto;
-  outline-width: $width;
+// Focus ring inside an element that fills a container (menu, nav, grid, header), where an outside ring would be
+// clipped or land on another surface. It is 3px wide so it still covers the area of a 2px ring around the element
+// (WCAG 2.4.13).
+@mixin focus-outline-inset($offset: var(--cds-alias-object-interaction-outline-offset-inset)) {
+  outline: calc(3 * (1rem / var(--cds-global-base))) solid var(--cds-alias-object-interaction-focus-color);
+  outline-offset: $offset;
+
+  // Strong: the blue ring with a light band on both sides of it (2px on the inner side) and the glow further in.
+  #{$focus-strong-scope} & {
+    outline-color: $focus-strong-color;
+    box-shadow:
+      inset 0 0 0 calc(-1 * (#{$offset}) + var(--cds-global-space-2)) $focus-strong-band,
+      inset 0 0 $focus-strong-blur calc(-1 * (#{$offset}) + var(--cds-global-space-2)) $focus-strong-glow;
+  }
 }
 @mixin overflow-ellipsis($leftAlignment: false) {
   white-space: nowrap;
@@ -58,14 +95,7 @@ $imported-modules: () !default;
 @mixin focus-within() {
   &:focus-within,
   &.focus-within {
-    outline: var(--cds-global-space-2) solid Highlight;
-  }
-
-  @media (-min-device-pixel-ratio: 0) {
-    &:focus-within,
-    &.focus-within {
-      outline: baselinePx(5) auto -webkit-focus-ring-color;
-    }
+    @include include-outline-style-form-fields();
   }
 }
 @mixin equilateral($size: 1.2rem) {

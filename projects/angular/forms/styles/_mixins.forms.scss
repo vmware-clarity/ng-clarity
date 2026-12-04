@@ -76,9 +76,16 @@
   box-shadow: none;
   background: none;
   height: $height;
+}
+// Focus ring for a field whose underline is drawn by a container (input group, combobox) instead of the input:
+// the container takes the ring when the text control inside it has focus, and the control draws none.
+@mixin focus-ring-around-field() {
+  &:has(:is(input, select):focus-visible) {
+    @include mixins.include-outline-style-form-fields();
+  }
 
-  &:focus {
-    outline: 0;
+  :is(input, select):focus-visible {
+    outline: none;
   }
 }
 @mixin form-fields-appearance(
@@ -146,10 +153,6 @@
   box-shadow: none;
   background: none;
   height: $height;
-
-  &:focus {
-    outline: 0;
-  }
 }
 @mixin range-style($height, $background-color) {
   appearance: none;
