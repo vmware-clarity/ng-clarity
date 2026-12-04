@@ -10,8 +10,6 @@ var ClrProgressBar = class ClrProgressBar {
 		this._labeled = false;
 		this._fade = false;
 		this._loop = false;
-		this._flash = false;
-		this._flashDanger = false;
 		this._compact = false;
 	}
 	get id() {
@@ -57,18 +55,6 @@ var ClrProgressBar = class ClrProgressBar {
 	get dangerClass() {
 		return this.color === "danger";
 	}
-	set clrFlash(value) {
-		this._flash = isBooleanAttributeSet(value);
-	}
-	get flashClass() {
-		return this._flash;
-	}
-	set clrFlashDanger(value) {
-		this._flashDanger = isBooleanAttributeSet(value);
-	}
-	get flashDangerClass() {
-		return this._flashDanger;
-	}
 	get displayValue() {
 		if (this.displayval) return this.displayval;
 		return `${this.value || 0}%`;
@@ -102,9 +88,7 @@ var ClrProgressBar = class ClrProgressBar {
 				clrCompact: "clrCompact",
 				clrLabeled: "clrLabeled",
 				clrFade: "clrFade",
-				clrLoop: "clrLoop",
-				clrFlash: "clrFlash",
-				clrFlashDanger: "clrFlashDanger"
+				clrLoop: "clrLoop"
 			},
 			host: { properties: {
 				"attr.id": "this.externalId",
@@ -115,9 +99,7 @@ var ClrProgressBar = class ClrProgressBar {
 				"class.loop": "this.loopClass",
 				"class.warning": "this.warningClass",
 				"class.success": "this.successClass",
-				"class.danger": "this.dangerClass",
-				"class.flash": "this.flashClass",
-				"class.flash-danger": "this.flashDangerClass"
+				"class.danger": "this.dangerClass"
 			} },
 			ngImport: i0,
 			template: `
@@ -219,22 +201,6 @@ i0.ɵɵngDeclareClassMetadata({
 		dangerClass: [{
 			type: HostBinding,
 			args: ["class.danger"]
-		}],
-		clrFlash: [{
-			type: Input,
-			args: ["clrFlash"]
-		}],
-		flashClass: [{
-			type: HostBinding,
-			args: ["class.flash"]
-		}],
-		clrFlashDanger: [{
-			type: Input,
-			args: ["clrFlashDanger"]
-		}],
-		flashDangerClass: [{
-			type: HostBinding,
-			args: ["class.flash-danger"]
 		}]
 	}
 });

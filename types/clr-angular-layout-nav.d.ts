@@ -66,12 +66,6 @@ export declare class ClrHeader implements OnDestroy {
   resetNavTriggers(): void;
   initializeNavTriggers(navList: number[]): void;
   closeOpenNav(): void;
-  /**
-   * @deprecated Will be removed in with @clr/angular v15.0.0
-   *
-   * Use `openNav(navLevel)` instead to open the navigation and ResponsiveNavService to close it.
-   */
-  toggleNav(navLevel: number): void;
   openNav(navLevel: number): void;
   ngOnDestroy(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrHeader, never>;

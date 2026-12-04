@@ -1498,7 +1498,6 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 			host: {
 				listeners: { "keydown": "onKeyUp($event)" },
 				properties: {
-					"class.aria-required": "true",
 					"class.clr-combobox": "true",
 					"class.clr-combobox-disabled": "control?.disabled"
 				}
@@ -1671,7 +1670,6 @@ i0.ɵɵngDeclareClassMetadata({
 			],
 			hostDirectives: [ClrPopoverHostDirective],
 			host: {
-				"[class.aria-required]": "true",
 				"[class.clr-combobox]": "true",
 				"[class.clr-combobox-disabled]": "control?.disabled"
 			},

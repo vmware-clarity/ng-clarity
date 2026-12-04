@@ -196,13 +196,6 @@ var ClrHeader = class ClrHeader {
 	closeOpenNav() {
 		this.responsiveNavService.closeAllNavs();
 	}
-	toggleNav(navLevel) {
-		if (this.openNavLevel === navLevel) {
-			this.responsiveNavService.sendControlMessage(ResponsiveNavCodes.NAV_CLOSE, navLevel);
-			return;
-		}
-		this.openNav(navLevel);
-	}
 	openNav(navLevel) {
 		this.openNavLevel = navLevel;
 		this.responsiveNavService.sendControlMessage(ResponsiveNavCodes.NAV_OPEN, navLevel);

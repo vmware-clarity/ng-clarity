@@ -14,8 +14,6 @@ export declare class ClrProgressBar {
   private _labeled;
   private _fade;
   private _loop;
-  private _flash;
-  private _flashDanger;
   private _compact;
   get id(): string | undefined;
   set id(value: string);
@@ -31,11 +29,6 @@ export declare class ClrProgressBar {
   get warningClass(): boolean;
   get successClass(): boolean;
   get dangerClass(): boolean;
-  set clrFlash(value: boolean | string);
-  get flashClass(): boolean;
-  /** @deprecated since 2.0, remove in 4.0 */
-  set clrFlashDanger(value: boolean | string);
-  get flashDangerClass(): boolean;
   /**
    * Make sure that we always will have something that is readable
    * for the screen reader
@@ -81,14 +74,6 @@ export declare class ClrProgressBar {
     };
     "clrLoop": {
       "alias": "clrLoop";
-      "required": false;
-    };
-    "clrFlash": {
-      "alias": "clrFlash";
-      "required": false;
-    };
-    "clrFlashDanger": {
-      "alias": "clrFlashDanger";
       "required": false;
     };
   }, {}, never, never, false, never>;
