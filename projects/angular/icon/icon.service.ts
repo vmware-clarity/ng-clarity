@@ -5,8 +5,9 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { Observable, Subject } from 'rxjs';
+
 import { IconAlias, IconRegistry, IconRegistrySources, IconShapeTuple } from './interfaces/icon.interfaces';
-import { GlobalStateService } from './services/global.service';
 import { unknownIcon } from './shapes/unknown';
 
 /**
@@ -16,17 +17,32 @@ import { unknownIcon } from './shapes/unknown';
  *
  * @privateRemarks
  *
- * The icon registry is private to the module. There is no way to access it directly
- * outside of the module.
+ * The icon registry is private to the class. There is no way to access it directly
+ * outside the class.
  *
  */
 // @dynamic
 export class ClarityIcons {
+  /*
+   * The registry is static because it is used outside an injection context (NgModule constructors, top-level code).
+   * Icon shapes are static data, so sharing them between applications or server requests is harmless.
+   * It touches neither `window` nor `document`, so it is safe to import during server-side rendering.
+   */
+  private static iconRegistry: IconRegistrySources = {};
+  private static readonly registryUpdates = new Subject<Readonly<IconRegistrySources>>();
+
+  /**
+   * Emits the current registry every time icons or aliases are added.
+   */
+  static get updates(): Observable<Readonly<IconRegistrySources>> {
+    return ClarityIcons.registryUpdates.asObservable();
+  }
+
   /**
    * Returns a readonly reference of the icon registry.
    */
   static get registry(): Readonly<IconRegistry> {
-    return { unknown: unknownIcon[1] as string, ...GlobalStateService.state.iconRegistry };
+    return { unknown: unknownIcon[1] as string, ...ClarityIcons.iconRegistry };
   }
 
   /**
@@ -37,18 +53,17 @@ export class ClarityIcons {
    * every access, which becomes expensive/memory-churning when many icons render or re-render.
    */
   static getIconShape(name: string): IconRegistrySources[string] | undefined {
-    const iconRegistry = GlobalStateService.state.iconRegistry;
+    const iconRegistry = ClarityIcons.iconRegistry;
     if (name in iconRegistry) {
-      return iconRegistry[name] as IconRegistrySources[string];
+      return iconRegistry[name];
     }
     return name === 'unknown' ? (unknownIcon[1] as string) : undefined;
   }
 
   static addIcons(...shapes: IconShapeTuple[]) {
-    // Use the static GlobalStateService
-    const currentRegistry = GlobalStateService.state.iconRegistry;
+    const currentRegistry = ClarityIcons.iconRegistry;
 
-    GlobalStateService.setValue('iconRegistry', {
+    ClarityIcons.setIconRegistry({
       ...currentRegistry,
       // Filter out any icons that already exist
       ...Object.fromEntries(shapes.filter(([name]) => !currentRegistry[name])),
@@ -64,19 +79,22 @@ export class ClarityIcons {
    * The team will revisit this method for possible deprecation.
    */
   static addAliases(...aliases: IconAlias[]) {
-    const currentGlobalRegistry = GlobalStateService.state.iconRegistry;
-
     const newAliases = aliases
       .filter(([name]) => ClarityIcons.getIconShape(name)) // Check if the icon to be aliased exists
       .map(([name, aliasNames]) => aliasNames.map(alias => [alias, ClarityIcons.getIconShape(name)])); // Map to [aliasName, iconTemplate]
 
-    GlobalStateService.setValue('iconRegistry', {
-      ...currentGlobalRegistry,
+    ClarityIcons.setIconRegistry({
+      ...ClarityIcons.iconRegistry,
       ...Object.fromEntries(newAliases.flat()),
     });
   }
 
   static getIconNameFromShape(iconShape: IconShapeTuple) {
     return iconShape[0];
+  }
+
+  private static setIconRegistry(registry: IconRegistrySources) {
+    ClarityIcons.iconRegistry = registry;
+    ClarityIcons.registryUpdates.next(registry);
   }
 }
