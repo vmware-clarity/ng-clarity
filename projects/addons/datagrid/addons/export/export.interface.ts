@@ -63,6 +63,10 @@ export interface ExportStatus {
 
   /**
    * Indicates whether the export operation is currently in progress.
+   *
+   * For a custom export, set it on the status object that the datagrid emitted, for example
+   * `status.inProgress = false` when the export finishes. The datagrid shows the loading state from that object
+   * only, so a copy of it (`{ ...status, inProgress: false }`) or a new object does not update the export button.
    */
   inProgress?: boolean;
 }
