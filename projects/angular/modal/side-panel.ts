@@ -16,6 +16,7 @@ import {
   OnDestroy,
   OnInit,
   Output,
+  signal,
   ViewChild,
 } from '@angular/core';
 import { ClrCommonStringsService } from '@clr/angular/utils';
@@ -29,27 +30,29 @@ import { ClrModalConfigurationService } from './modal-configuration.service';
   host: {
     '[class.side-panel]': 'true',
   },
+  // Each panel keeps its own backdrop and animation for its modal, so that other modals in the app keep theirs.
+  viewProviders: [ClrModalConfigurationService],
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrSidePanel implements OnInit, OnDestroy {
   @Output('clrSidePanelOpenChange') openChange = new EventEmitter<boolean>(false);
-  @Input('clrSidePanelCloseButtonAriaLabel') closeButtonAriaLabel = this.commonStrings.keys.close;
-  @Input('clrSidePanelSkipAnimation') skipAnimation = false;
-  @Input('clrSidePanelLabelledById') labelledById?: string;
-  @Input('clrSidePanelStaticBackdrop') staticBackdrop = false;
-  @Input('clrSidePanelClosable') closable = true;
-  @Input('clrSidePanelPreventClose') preventClose = false;
   @Output('clrSidePanelAlternateClose') altClose = new EventEmitter<boolean>(false);
 
-  private _pinnable = false;
-  private _pinned = false;
-  private originalStopClose!: boolean;
-  private _position = 'right';
+  /** A custom label; the default reads the common strings, so that it follows localize(). */
+  private readonly closeButtonAriaLabelState = signal<string | undefined>(undefined);
+  private readonly skipAnimationState = signal(false);
+  private readonly labelledByState = signal<string | undefined>(undefined);
+  private readonly staticBackdropState = signal(false);
+  private readonly closableState = signal(true);
+  private readonly preventCloseState = signal(false);
+  private readonly isPinnable = signal(false);
+  private readonly openState = signal(false);
+  private readonly sizeState = signal('md');
+  private readonly positionState = signal('right');
+  /** Whether the panel is pinned: a signal, so that togglePinned() also renders when called from code. */
+  private readonly isPinned = signal(false);
   private _modal!: ClrModal;
-  private __open = false;
-
-  private _size = 'md';
 
   constructor(
     private element: ElementRef<HTMLElement>,
@@ -57,13 +60,62 @@ export class ClrSidePanel implements OnInit, OnDestroy {
     public commonStrings: ClrCommonStringsService
   ) {}
 
+  // The inputs that the template reads are signal-backed, so that writing them from code also renders under OnPush.
+  @Input('clrSidePanelCloseButtonAriaLabel')
+  get closeButtonAriaLabel(): string {
+    return this.closeButtonAriaLabelState() || this.commonStrings.keys.close;
+  }
+  set closeButtonAriaLabel(value: string) {
+    this.closeButtonAriaLabelState.set(value);
+  }
+
+  @Input('clrSidePanelSkipAnimation')
+  get skipAnimation(): boolean {
+    return this.skipAnimationState();
+  }
+  set skipAnimation(value: boolean) {
+    this.skipAnimationState.set(value);
+  }
+
+  @Input('clrSidePanelLabelledById')
+  get labelledById(): string | undefined {
+    return this.labelledByState();
+  }
+  set labelledById(value: string | undefined) {
+    this.labelledByState.set(value);
+  }
+
+  @Input('clrSidePanelStaticBackdrop')
+  get staticBackdrop(): boolean {
+    return this.staticBackdropState();
+  }
+  set staticBackdrop(value: boolean) {
+    this.staticBackdropState.set(value);
+  }
+
+  @Input('clrSidePanelClosable')
+  get closable(): boolean {
+    return this.closableState();
+  }
+  set closable(value: boolean) {
+    this.closableState.set(value);
+  }
+
+  @Input('clrSidePanelPreventClose')
+  get preventClose(): boolean {
+    return this.preventCloseState();
+  }
+  set preventClose(value: boolean) {
+    this.preventCloseState.set(value);
+  }
+
   @Input('clrSidePanelOpen')
   get _open(): boolean {
-    return this.__open;
+    return this.openState();
   }
   set _open(open: boolean) {
-    if (open !== this.__open) {
-      this.__open = open;
+    if (open !== this.openState()) {
+      this.openState.set(open);
       if (this.pinned) {
         this.updateModalState();
       }
@@ -72,15 +124,15 @@ export class ClrSidePanel implements OnInit, OnDestroy {
 
   @Input('clrSidePanelSize')
   get size(): string {
-    return this._size;
+    return this.sizeState();
   }
 
   set size(value: string) {
     if (!value) {
       value = 'md';
     }
-    if (this._size !== value) {
-      this._size = value;
+    if (this.sizeState() !== value) {
+      this.sizeState.set(value);
       if (this.pinned) {
         this.updateModalState();
       }
@@ -89,15 +141,15 @@ export class ClrSidePanel implements OnInit, OnDestroy {
 
   @Input('clrSidePanelPosition')
   get position(): string {
-    return this._position;
+    return this.positionState();
   }
 
   set position(position: string) {
-    if (position && position !== this._position) {
-      this._position = position;
-      if (this._position === 'right') {
+    if (position && position !== this.positionState()) {
+      this.positionState.set(position);
+      if (position === 'right') {
         this.configuration.fadeMove = 'fadeLeft';
-      } else if (this._position === 'bottom') {
+      } else if (position === 'bottom') {
         this.configuration.fadeMove = 'fadeUp';
       }
     }
@@ -105,11 +157,11 @@ export class ClrSidePanel implements OnInit, OnDestroy {
 
   @Input('clrSidePanelPinned')
   get pinned(): boolean {
-    return this._pinned;
+    return this.isPinned();
   }
 
   set pinned(pinned: boolean) {
-    this._pinned = pinned;
+    this.isPinned.set(pinned);
     if (this.modal) {
       this.updateModalState();
     }
@@ -128,11 +180,11 @@ export class ClrSidePanel implements OnInit, OnDestroy {
 
   @Input()
   get clrSidePanelPinnable(): boolean {
-    return this._pinnable;
+    return this.isPinnable();
   }
 
   set clrSidePanelPinnable(pinnable: boolean) {
-    this._pinnable = pinnable;
+    this.isPinnable.set(pinnable);
   }
 
   @ViewChild(ClrModal)
@@ -142,7 +194,6 @@ export class ClrSidePanel implements OnInit, OnDestroy {
 
   private set modal(modal: ClrModal) {
     this._modal = modal;
-    this.originalStopClose = this.modal.stopClose;
     this.updateModalState();
   }
 
@@ -203,12 +254,10 @@ export class ClrSidePanel implements OnInit, OnDestroy {
       return;
     }
     if (this.pinned) {
-      this.modal.stopClose = true;
-      if (this.__open) {
+      if (this.openState()) {
         this.updatePinnedClasses();
       }
     } else {
-      this.modal.stopClose = this.originalStopClose;
       this.cleanupPinnedClasses();
     }
   }
