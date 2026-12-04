@@ -90,7 +90,7 @@ const unselectableRow = `
 const componentTS = `
 import { DatePipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { ClrDatagridModule } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
 import { Inventory } from './inventory/inventory';
 import { User } from './inventory/user';
 
@@ -172,7 +172,7 @@ const fullHtml = `
 const fullTS = `
 import { DatePipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { ClrDatagridModule } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
 import { Inventory } from './inventory/inventory';
 import { User } from './inventory/user';
 

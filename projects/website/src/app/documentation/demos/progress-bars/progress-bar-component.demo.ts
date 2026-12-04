@@ -6,7 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrCommonFormsModule, ClrProgressBarModule } from '@clr/angular';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrProgressBarModule } from '@clr/angular/progress/progress-bars';
 
 import { AnimatedExampleComponent } from '../../../shared/animated-example/animated-example.component';
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';

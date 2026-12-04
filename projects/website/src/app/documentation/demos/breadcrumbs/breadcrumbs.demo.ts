@@ -6,7 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClarityIcons, ClrBreadcrumbsModule, cogIcon, homeIcon, sunIcon, worldIcon } from '@clr/angular';
+import { ClarityIcons, cogIcon, homeIcon, sunIcon, worldIcon } from '@clr/angular/icon';
+import { ClrBreadcrumbsModule } from '@clr/angular/layout/breadcrumbs';
 
 import { BreadcrumbFullRoutingDemo } from './breadcrumbs-full-routing-example';
 import { BreadcrumbHrefDemo } from './breadcrumbs-href-example';

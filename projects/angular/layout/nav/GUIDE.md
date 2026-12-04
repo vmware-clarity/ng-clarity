@@ -21,7 +21,9 @@ From the [header design guidance](https://guidance.clarity.design/1013):
 
 ```ts
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { ClrDropdownModule, ClrIcon, ClrNavigationModule } from '@clr/angular';
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrNavigationModule } from '@clr/angular/layout/nav';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 
 @Component({ imports: [ClrNavigationModule, ClrIcon, ClrDropdownModule, RouterLink, RouterLinkActive] /* ... */ })
 ```

@@ -7,13 +7,13 @@
 
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrRadioModule } from '@clr/angular/forms/radio';
 
 import { RadiosDemo } from './radios.demo';
 import { ROUTING } from './radios.demo.routing';
 
 @NgModule({
-  imports: [ClarityModule, FormsModule, ROUTING],
+  imports: [ClrRadioModule, FormsModule, ROUTING],
   declarations: [RadiosDemo],
   exports: [RadiosDemo],
 })

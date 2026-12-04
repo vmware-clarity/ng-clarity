@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrSelectedState, ClrTreeNode, ClrTreeViewModule } from '@clr/angular';
+import { ClrSelectedState, ClrTreeNode, ClrTreeViewModule } from '@clr/angular/data/tree-view';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { CommonModules } from '@storybook-helpers/common';

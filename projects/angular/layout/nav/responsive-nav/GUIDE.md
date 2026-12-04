@@ -18,7 +18,9 @@ metadata:
 ## Setup
 
 ```ts
-import { ClrMainContainerModule, ClrNavigationModule, ClrVerticalNavModule } from '@clr/angular';
+import { ClrMainContainerModule } from '@clr/angular/layout/main-container';
+import { ClrNavigationModule } from '@clr/angular/layout/nav';
+import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 
 @Component({ imports: [ClrMainContainerModule, ClrNavigationModule, ClrVerticalNavModule] /* ... */ })
 ```

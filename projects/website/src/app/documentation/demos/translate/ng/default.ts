@@ -18,7 +18,7 @@ import {
   DateTimeKind,
   HourFormat,
 } from '@clr/addons/translate';
-import { ClrSelectModule } from '@clr/angular';
+import { ClrSelectModule } from '@clr/angular/forms/select';
 
 @Component({
   selector: 'app-example',

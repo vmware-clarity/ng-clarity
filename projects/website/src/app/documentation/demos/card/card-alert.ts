@@ -6,7 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClarityIcons, ClrAlertModule, ClrIcon, ClrIconModule, exclamationTriangleIcon } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClarityIcons, ClrIcon, ClrIconModule, exclamationTriangleIcon, timesIcon } from '@clr/angular/icon';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -62,6 +63,6 @@ export class CardAlertDemo {
   htmlExample = HTML_EXAMPLE;
 
   constructor() {
-    ClarityIcons.addIcons(exclamationTriangleIcon);
+    ClarityIcons.addIcons(timesIcon, exclamationTriangleIcon);
   }
 }

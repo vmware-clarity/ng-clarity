@@ -8,7 +8,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { TreeBasicDemo } from './basic-tree/tree-basic';
 import { TreeBasicDMDemo } from './basic-tree-DM/tree-basic-DM';
@@ -39,7 +38,6 @@ import { ThemedImageComponent } from '../../../shared/themed-image/themed-image.
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     RouterModule.forChild([{ path: '', component: TreeViewDemo }]),
     DocTabsModule,
     StyleDocsComponent,

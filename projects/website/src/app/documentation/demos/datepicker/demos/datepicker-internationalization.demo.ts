@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrAlertModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
 
 import { DatepickerENUSDemo } from './datepicker-enUS.demo';
 import { DatepickerFRDemo } from './datepicker-fr.demo';
@@ -31,7 +31,7 @@ registerLocaleData(localeFr);
 const LOCALE_DATE_FORMAT_EXAMPLE = `
 import { Component, LOCALE_ID, inject } from '@angular/core';
 import { AbstractControl, FormControl, ValidationErrors, ValidatorFn } from '@angular/forms';
-import { ClrLocaleDateFormat } from '@clr/angular';
+import { ClrLocaleDateFormat } from '@clr/angular/forms/datepicker';
 
 // Flags text that is not a valid date, which the date picker does not do by itself.
 export function validDate(dateFormat: ClrLocaleDateFormat): ValidatorFn {

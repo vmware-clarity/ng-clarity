@@ -6,12 +6,12 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
 import {
   barChartIcon,
   buildingIcon,
   calendarIcon,
   ClarityIcons,
-  ClrAlertModule,
   ClrIcon,
   ClrIconModule,
   dashboardIcon,
@@ -24,7 +24,7 @@ import {
   lineChartIcon,
   mapIcon,
   tasksIcon,
-} from '@clr/angular';
+} from '@clr/angular/icon';
 
 import { ClarityDocComponent } from '../clarity-doc';
 import { TreeBasicDemo } from './basic-tree/tree-basic';

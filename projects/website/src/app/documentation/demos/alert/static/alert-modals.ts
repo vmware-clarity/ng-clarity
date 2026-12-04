@@ -6,7 +6,9 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrAlertModule, ClrIcon, ClrIconModule, ClrModalModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClarityIcons, ClrIcon, ClrIconModule, timesIcon } from '@clr/angular/icon';
+import { ClrModalModule } from '@clr/angular/modal';
 
 import { StackblitzExampleComponent } from '../../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -51,4 +53,7 @@ const HTML_EXAMPLE = `
 })
 export class AlertModalsDemo {
   htmlExample = HTML_EXAMPLE;
+  constructor() {
+    ClarityIcons.addIcons(timesIcon);
+  }
 }

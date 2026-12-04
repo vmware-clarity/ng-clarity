@@ -6,7 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrAlertModule, ClrIcon, ClrIconModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { angleIcon, ClarityIcons, ClrIcon, ClrIconModule, timesIcon } from '@clr/angular/icon';
 
 import { StackblitzExampleComponent } from '../../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -117,4 +118,7 @@ const HTML_EXAMPLE = `
 })
 export class AlertStylesDemo {
   htmlExample = HTML_EXAMPLE;
+  constructor() {
+    ClarityIcons.addIcons(angleIcon, timesIcon);
+  }
 }

@@ -19,7 +19,7 @@ import {
   loadTechnologyIconSet,
   loadTextEditIconSet,
   loadTravelIconSet,
-} from '@clr/angular';
+} from '@clr/angular/icon';
 import { GlobalStateService } from '@clr/angular/icon/services/global.service';
 
 const ICON_COLLECTIONS: { name: string; load: () => void }[] = [

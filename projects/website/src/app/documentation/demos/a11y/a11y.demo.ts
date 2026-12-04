@@ -8,18 +8,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AppfxA11yModule } from '@clr/addons/a11y';
-import {
-  circleIcon,
-  ClarityIcons,
-  ClrCommonFormsModule,
-  ClrInputModule,
-  ClrPopoverHostDirective,
-  ClrStopEscapePropagationDirective,
-  ClrTabsModule,
-  dotCircleIcon,
-  errorStandardIcon,
-  successStandardIcon,
-} from '@clr/angular';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { circleIcon, ClarityIcons, dotCircleIcon, errorStandardIcon, successStandardIcon } from '@clr/angular/icon';
+import { ClrTabsModule } from '@clr/angular/layout/tabs';
+import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
 
 import { AiSkillComponent } from '../../../shared/ai-skill/ai-skill.component';
 import { CodeSnippetComponent } from '../../../shared/code-snippet/code-snippet.component';

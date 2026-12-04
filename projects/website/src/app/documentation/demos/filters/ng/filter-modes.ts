@@ -8,7 +8,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AppfxDatagridFiltersModule, FilterMode, PropertyFilter } from '@clr/addons/datagrid-filters';
-import { ClrSelectModule } from '@clr/angular';
+import { ClrSelectModule } from '@clr/angular/forms/select';
 
 import { AppliedFiltersComponent } from './applied-filters';
 import { vmProperties } from './vm-properties';

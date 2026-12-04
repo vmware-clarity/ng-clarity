@@ -6,7 +6,9 @@
  */
 
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ClrFormLayout, ClrFormsModule, ClrLayoutModule } from '@clr/angular';
+import { ClrFormsModule } from '@clr/angular/forms';
+import { ClrFormLayout } from '@clr/angular/forms/common';
+import { ClrLayoutModule } from '@clr/angular/layout';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { CommonModules } from '@storybook-helpers/common';

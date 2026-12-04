@@ -294,7 +294,7 @@ export const essentialCollectionAliases: IconAlias[] = [
  * Function that can be called to load the core icon set.
  *
  * ```typescript
- * import { loadEssentialIconSet } from '@clr/angular';
+ * import { loadEssentialIconSet } from '@clr/angular/icon';
  *
  * loadEssentialIconSet();
  * ```

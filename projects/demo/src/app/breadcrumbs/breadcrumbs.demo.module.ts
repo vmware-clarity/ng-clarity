@@ -7,7 +7,8 @@
 
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ClarityModule } from '@clr/angular';
+import { ClrBreadcrumbsModule } from '@clr/angular/layout/breadcrumbs';
+import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 
 import { BreadcrumbsHrefDemo } from './breadcrumbs-href.demo';
 import { BreadcrumbsRoutingDemo } from './breadcrumbs-routing.demo';
@@ -24,7 +25,7 @@ import { WatercolorListDemo } from './pages/watercolorList';
 import { WinsorNewtonDemo } from './pages/winsor-newton';
 
 @NgModule({
-  imports: [CommonModule, ClarityModule, ROUTING],
+  imports: [CommonModule, ClrBreadcrumbsModule, ClrVerticalNavModule, ROUTING],
   declarations: [
     BreadcrumbsHrefDemo,
     BreadcrumbsRoutingDemo,

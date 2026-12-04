@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { ClrAccordionModule } from '@clr/angular';
+import { ClrAccordionModule } from '@clr/angular/accordion';
 import { createArray } from '@storybook-helpers/common';
 
 @Component({

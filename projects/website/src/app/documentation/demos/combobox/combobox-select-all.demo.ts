@@ -7,14 +7,10 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  ClrComboboxModule,
-  ClrCommonFormsModule,
-  ClrIcon,
-  ClrIconModule,
-  ClrPopoverHostDirective,
-  ClrStopEscapePropagationDirective,
-} from '@clr/angular';
+import { ClrComboboxModule } from '@clr/angular/forms/combobox';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
 
 import { State, states } from './states';
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';

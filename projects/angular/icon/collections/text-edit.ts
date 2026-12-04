@@ -73,7 +73,7 @@ export const textEditCollectionAliases: IconAlias[] = [];
  * Function that can be called to load the core icon set.
  *
  * ```typescript
- * import { loadTextEditIconSet } from '@clr/angular';
+ * import { loadTextEditIconSet } from '@clr/angular/icon';
  *
  * loadTextEditIconSet();
  * ```

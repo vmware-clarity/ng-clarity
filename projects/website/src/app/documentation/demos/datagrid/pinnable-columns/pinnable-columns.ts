@@ -9,7 +9,8 @@ import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { ClrCheckboxModule, ClrDatagridModule } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
 
 import { EXAMPLES } from './examples';
 import { StackblitzExampleComponent } from '../../../../shared/stackblitz-example/stackblitz-example.component';

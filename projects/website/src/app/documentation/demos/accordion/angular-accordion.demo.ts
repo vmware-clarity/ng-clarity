@@ -6,7 +6,9 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrAccordionModule, ClrDatagridModule, ClrIfExpanded } from '@clr/angular';
+import { ClrAccordionModule } from '@clr/angular/accordion';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrIfExpanded } from '@clr/angular/utils/conditional';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 

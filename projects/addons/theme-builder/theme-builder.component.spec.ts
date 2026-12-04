@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ThemeType } from '@clr/angular';
+import { ThemeType } from '@clr/angular/utils';
 import { renderFixture } from '@clr/angular/utils/testing';
 
 import { ThemeBuilderComponent } from './theme-builder.component';

@@ -21,7 +21,7 @@ From the [vertical nav design guidance](https://guidance.clarity.design/1038):
 ## Setup
 
 ```ts
-import { ClrVerticalNavModule } from '@clr/angular';
+import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({ imports: [ClrVerticalNavModule, RouterLink, RouterLinkActive] /* ... */ }) // module also exports ClrIcon

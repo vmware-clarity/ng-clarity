@@ -7,7 +7,8 @@
 
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ClarityModule } from '@clr/angular';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 
 import { HeaderColorsDemo } from './header-colors';
 import { HeaderTypesDemo } from './header-types';
@@ -18,7 +19,7 @@ import { NavsDemo } from './navs';
 import { SubNavDemo } from './sub-nav';
 
 @NgModule({
-  imports: [CommonModule, ClarityModule, ROUTING],
+  imports: [CommonModule, ClrCommonFormsModule, ClrDropdownModule, ROUTING],
   declarations: [NavDemo, HeadersDemo, NavsDemo, HeaderColorsDemo, HeaderTypesDemo, SubNavDemo],
   exports: [NavDemo, HeadersDemo, NavsDemo, HeaderColorsDemo, HeaderTypesDemo, SubNavDemo],
 })

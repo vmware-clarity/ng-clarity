@@ -7,8 +7,10 @@
 
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ClarityModule } from '@clr/angular';
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrTabsModule } from '@clr/angular/layout/tabs';
 import { ClrKeyFocusModule } from '@clr/angular/utils';
+import { ClrIfActive } from '@clr/angular/utils/conditional';
 
 import { TabsActionsAngularDemo } from './tabs-actions-angular';
 import { TabsAngularDemo } from './tabs-angular';
@@ -17,7 +19,7 @@ import { TabsDemo } from './tabs.demo';
 import { ROUTING } from './tabs.demo.routing';
 
 @NgModule({
-  imports: [CommonModule, ClarityModule, ROUTING, ClrKeyFocusModule],
+  imports: [CommonModule, ClrIcon, ClrIfActive, ClrTabsModule, ROUTING, ClrKeyFocusModule],
   declarations: [TabsDemo, TabsStaticDemo, TabsAngularDemo, TabsActionsAngularDemo],
   exports: [TabsDemo, TabsStaticDemo, TabsAngularDemo, TabsActionsAngularDemo],
 })

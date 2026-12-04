@@ -14,7 +14,7 @@ import { ComboboxFocusHandler } from '@clr/angular/forms/combobox/providers/comb
 import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 import { ClrSignpostModule } from '@clr/angular/popover/signpost';
 
-import { ClrPopoverModuleNext } from './popover.module';
+import { ClrPopoverCommonModule } from './popover.module';
 import { ClrPopoverService } from './providers/popover.service';
 
 @Component({
@@ -66,7 +66,7 @@ describe('Popover notifications (zoneless, OnPush host)', () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
       declarations: [PopoverHost],
-      imports: [FormsModule, ClrDropdownModule, ClrSignpostModule, ClrComboboxModule, ClrPopoverModuleNext],
+      imports: [FormsModule, ClrDropdownModule, ClrSignpostModule, ClrComboboxModule, ClrPopoverCommonModule],
     });
     fixture = TestBed.createComponent(PopoverHost);
     fixture.autoDetectChanges();

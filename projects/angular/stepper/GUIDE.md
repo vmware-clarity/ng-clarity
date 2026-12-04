@@ -23,7 +23,9 @@ From the [stepper design guidance](https://guidance.clarity.design/1030):
 
 ```ts
 import { ReactiveFormsModule } from '@angular/forms';
-import { ClrConditionalModule, ClrFormsModule, ClrStepperModule } from '@clr/angular';
+import { ClrFormsModule } from '@clr/angular/forms';
+import { ClrStepperModule } from '@clr/angular/stepper';
+import { ClrConditionalModule } from '@clr/angular/utils/conditional';
 
 @Component({ imports: [ClrStepperModule, ClrConditionalModule, ClrFormsModule, ReactiveFormsModule] /* ... */ })
 ```

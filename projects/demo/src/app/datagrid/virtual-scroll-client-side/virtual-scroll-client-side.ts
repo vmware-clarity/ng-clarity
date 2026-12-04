@@ -14,7 +14,7 @@ import {
   Component,
   OnInit,
 } from '@angular/core';
-import { ClrDatagridItemsIdentityFunction, ClrDatagridSortOrder, SelectionType } from '@clr/angular';
+import { ClrDatagridItemsIdentityFunction, ClrDatagridSortOrder, SelectionType } from '@clr/angular/data/datagrid';
 import { BehaviorSubject, Observable } from 'rxjs';
 
 import { Column, DynamicData, Row } from '../inventory/dynamic-data';

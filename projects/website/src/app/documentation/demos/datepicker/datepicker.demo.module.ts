@@ -9,7 +9,6 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { DatepickerDemo } from './datepicker.demo';
 import { DatepickerAPIDemo } from './demos/datepicker-api.demo';
@@ -31,7 +30,6 @@ import { ThemedImageComponent } from '../../../shared/themed-image/themed-image.
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     FormsModule,
     DocTabsModule,
     FormsModule,

@@ -6,15 +6,13 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ClrLoadingButtonModule } from '@clr/angular/button';
 import {
   bookmarkIcon,
   checkIcon,
   ClarityIcons,
   ClrIcon,
   ClrIconModule,
-  ClrLoadingButtonModule,
-  ClrLoadingModule,
-  ClrModalModule,
   cogIcon,
   downloadIcon,
   envelopeIcon,
@@ -23,7 +21,9 @@ import {
   pinIcon,
   timesIcon,
   warningStandardIcon,
-} from '@clr/angular';
+} from '@clr/angular/icon';
+import { ClrModalModule } from '@clr/angular/modal';
+import { ClrLoadingModule } from '@clr/angular/utils/loading';
 
 import { ButtonLoadingDemo } from './button-loading';
 import { ButtonSizesDemo } from './button-sizes';

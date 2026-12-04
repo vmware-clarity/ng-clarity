@@ -7,7 +7,8 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { AppfxDatagridModule, ColumnDefinition } from '@clr/addons/datagrid';
-import { ClrAlertModule, SelectionType } from '@clr/angular';
+import { SelectionType } from '@clr/angular/data/datagrid';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
 
 import { Inventory, VmItem } from '../inventory/inventory';
 

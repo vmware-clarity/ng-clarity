@@ -8,7 +8,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { ClrAlertModule, ClrCommonFormsModule, ClrIcon, ClrIconModule, ClrSelectModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrSelectModule } from '@clr/angular/forms/select';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
 
 import { DocTabComponent } from '../../../shared/doc-tabs/doc-tab.component';
 import { DocTabsComponent } from '../../../shared/doc-tabs/doc-tabs.component';
@@ -30,7 +33,7 @@ const UiFull = require('raw-loader!./ui/full.html');
 const ngCode = `
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrSelectModule } from '@clr/angular';
+import { ClrSelectModule } from '@clr/angular/forms/select';
 
 @Component({
   selector: 'app-example',

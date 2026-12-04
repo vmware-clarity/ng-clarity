@@ -5,7 +5,9 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrHeader, ClrIcon, ClrMainContainerModule, ClrNavigationModule } from '@clr/angular';
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrMainContainerModule } from '@clr/angular/layout/main-container';
+import { ClrHeader, ClrNavigationModule } from '@clr/angular/layout/nav';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { CommonModules } from '@storybook-helpers/common';

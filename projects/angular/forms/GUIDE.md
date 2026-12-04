@@ -21,7 +21,8 @@ metadata:
 ## Setup
 
 ```ts
-import { ClrForm, ClrFormsModule } from '@clr/angular'; // all form controls, incl. combobox and datepicker
+import { ClrFormsModule } from '@clr/angular/forms';
+import { ClrForm } from '@clr/angular/forms/common'; // all form controls, incl. combobox and datepicker
 
 @Component({ imports: [ReactiveFormsModule, ClrFormsModule] /* or FormsModule */ })
 ```

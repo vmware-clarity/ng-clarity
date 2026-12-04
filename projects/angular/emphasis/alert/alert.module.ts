@@ -8,6 +8,7 @@
 import { CommonModule } from '@angular/common';
 import { NgModule, Type } from '@angular/core';
 import {
+  angleIcon,
   ClarityIcons,
   ClrIcon,
   errorStandardIcon,
@@ -15,6 +16,7 @@ import {
   infoStandardIcon,
   noteIcon,
   successStandardIcon,
+  timesIcon,
   warningStandardIcon,
   windowCloseIcon,
 } from '@clr/angular/icon';
@@ -37,11 +39,13 @@ export const CLR_ALERT_DIRECTIVES: Type<any>[] = [ClrAlert, ClrAlertItem, ClrAle
 export class ClrAlertModule {
   constructor() {
     ClarityIcons.addIcons(
+      angleIcon,
       errorStandardIcon,
       helpIcon,
       infoStandardIcon,
       noteIcon,
       successStandardIcon,
+      timesIcon,
       warningStandardIcon,
       windowCloseIcon
     );

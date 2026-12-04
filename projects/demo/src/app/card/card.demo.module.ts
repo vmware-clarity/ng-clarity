@@ -7,7 +7,9 @@
 
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ClarityModule } from '@clr/angular';
+import { ClrCardModule } from '@clr/angular/card';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
 
 import { CardAngularDemo } from './angular/card-angular';
 import { CardClickableDemo } from './card-clickable';
@@ -23,7 +25,7 @@ import { CardDemo } from './card.demo';
 import { ROUTING } from './card.demo.routing';
 
 @NgModule({
-  imports: [CommonModule, ClarityModule, ROUTING],
+  imports: [CommonModule, ClrAlertModule, ClrCardModule, ClrCommonFormsModule, ROUTING],
   declarations: [
     CardDemo,
     CardOldDemo,

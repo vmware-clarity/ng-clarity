@@ -8,19 +8,18 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrRadioModule } from '@clr/angular/forms/radio';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
 import {
-  ClrCheckboxModule,
-  ClrCommonFormsModule,
-  ClrDatagridModule,
-  ClrIcon,
-  ClrIconModule,
-  ClrIfExpanded,
   ClrPopoverContent,
   ClrPopoverHostDirective,
-  ClrRadioModule,
   ClrStopEscapePropagationDirective,
-  ClrTooltipModule,
-} from '@clr/angular';
+} from '@clr/angular/popover/common';
+import { ClrTooltipModule } from '@clr/angular/popover/tooltip';
+import { ClrIfExpanded } from '@clr/angular/utils/conditional';
 
 import { StackblitzExampleComponent } from '../../../../shared/stackblitz-example/stackblitz-example.component';
 import { Inventory } from '../inventory/inventory';
@@ -150,13 +149,11 @@ const FULL_EXAMPLE_TS = `
 import { DatePipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  ClrCheckboxModule,
-  ClrDatagridModule,
-  ClrIcon,
-  ClrRadioModule,
-  ClrTooltipModule,
-} from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrRadioModule } from '@clr/angular/forms/radio';
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrTooltipModule } from '@clr/angular/popover/tooltip';
 import { Inventory } from './inventory/inventory';
 import { User } from './inventory/user';
 

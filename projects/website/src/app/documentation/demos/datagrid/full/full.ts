@@ -8,16 +8,12 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  ClrCheckboxModule,
-  ClrCommonFormsModule,
-  ClrDatagridModule,
-  ClrDatagridStateInterface,
-  ClrNumberInputModule,
-  ClrPopoverHostDirective,
-  ClrSelectModule,
-  ClrStopEscapePropagationDirective,
-} from '@clr/angular';
+import { ClrDatagridModule, ClrDatagridStateInterface } from '@clr/angular/data/datagrid';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrNumberInputModule } from '@clr/angular/forms/number-input';
+import { ClrSelectModule } from '@clr/angular/forms/select';
+import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
 
 import { StackblitzExampleComponent } from '../../../../shared/stackblitz-example/stackblitz-example.component';
 import { FetchResult, Inventory } from '../inventory/inventory';
@@ -205,14 +201,11 @@ const exampleTs = `
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  ClrCheckboxModule,
-  ClrDatagridModule,
-  ClrDatagridStateInterface,
-  ClrFormsModule,
-  ClrLoadingModule,
-  ClrRadioModule,
-} from '@clr/angular';
+import { ClrDatagridModule, ClrDatagridStateInterface } from '@clr/angular/data/datagrid';
+import { ClrFormsModule } from '@clr/angular/forms';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrRadioModule } from '@clr/angular/forms/radio';
+import { ClrLoadingModule } from '@clr/angular/utils/loading';
 
 import { FetchResult, Inventory } from './inventory/inventory';
 import { User } from './inventory/user';

@@ -8,7 +8,11 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrNumberInputModule } from '@clr/angular/forms/number-input';
+import { ClrWizardModule } from '@clr/angular/wizard';
 
 import { WizardAltCancelDemo } from './wizard-alt-cancel.demo';
 import { WizardAltNextDemo } from './wizard-alt-next.demo';
@@ -30,7 +34,16 @@ import { WizardDemo } from './wizard.demo';
 import { ROUTING } from './wizard.demo.routing';
 
 @NgModule({
-  imports: [CommonModule, FormsModule, ClarityModule, ROUTING],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ClrAlertModule,
+    ClrCheckboxModule,
+    ClrInputModule,
+    ClrNumberInputModule,
+    ClrWizardModule,
+    ROUTING,
+  ],
   declarations: [
     WizardBasicDemo,
     WizardDemo,

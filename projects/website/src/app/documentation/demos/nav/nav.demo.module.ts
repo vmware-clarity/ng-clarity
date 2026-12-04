@@ -8,7 +8,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { LargeScreenNavDemo } from './large-screen-nav';
 import { LayoutNoSubnavDemo } from './layout-no-subnav';
@@ -29,7 +28,6 @@ import { ThemedImageComponent } from '../../../shared/themed-image/themed-image.
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     RouterModule.forChild([{ path: '', component: NavigationDemo }]),
     DocTabsModule,
     CodeSnippetComponent,

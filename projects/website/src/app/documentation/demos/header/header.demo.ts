@@ -7,18 +7,19 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
 import {
+  angleIcon,
   ClarityIcons,
-  ClrAlertModule,
-  ClrCommonFormsModule,
   ClrIcon,
   ClrIconModule,
-  ClrNavigationModule,
   cogIcon,
   fileIcon,
   userIcon,
   vmBugIcon,
-} from '@clr/angular';
+} from '@clr/angular/icon';
+import { ClrNavigationModule } from '@clr/angular/layout/nav';
 
 import { HeaderColorsDemo } from './header-colors';
 import { HeaderLinksDemo } from './header-links';
@@ -120,6 +121,6 @@ export class HeaderDemo extends ClarityDocComponent {
 
   constructor() {
     super('header');
-    ClarityIcons.addIcons(fileIcon, vmBugIcon, cogIcon, userIcon);
+    ClarityIcons.addIcons(angleIcon, fileIcon, vmBugIcon, cogIcon, userIcon);
   }
 }

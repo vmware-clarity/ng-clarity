@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrLabelColors } from '@clr/angular';
+import { ClrLabelColors } from '@clr/angular/emphasis/label';
 
 @Component({
   selector: 'clr-labels-with-badges-demo',

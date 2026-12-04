@@ -8,7 +8,9 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrStackViewModule } from '@clr/angular/data/stack-view';
+import { ClrModalModule } from '@clr/angular/modal';
+import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
 
 import { StackViewAngularBasicDemo } from './stack-view-angular-basic';
 import { StackViewAngularLazyloadDemo } from './stack-view-angular-lazyload';
@@ -18,7 +20,7 @@ import { StackViewDemo } from './stack-view.demo';
 import { ROUTING } from './stack-view.demo.routing';
 
 @NgModule({
-  imports: [CommonModule, ClarityModule, FormsModule, ROUTING],
+  imports: [CommonModule, ClrModalModule, ClrSpinnerModule, ClrStackViewModule, FormsModule, ROUTING],
   declarations: [
     StackViewDemo,
     StackViewAngularBasicDemo,

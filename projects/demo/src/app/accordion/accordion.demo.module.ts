@@ -8,13 +8,15 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrAccordionModule } from '@clr/angular/accordion';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrIcon } from '@clr/angular/icon';
 
 import { AccordionDemo } from './accordion.demo';
 import { ROUTING } from './accordion.routing';
 
 @NgModule({
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, ClarityModule, ROUTING],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, ClrAccordionModule, ClrDatagridModule, ClrIcon, ROUTING],
   declarations: [AccordionDemo],
   exports: [AccordionDemo],
 })

@@ -8,7 +8,9 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { BreadcrumbItem, ClrBreadcrumbsModule, ClrIcon, ClrIconModule, ClrVerticalNavModule } from '@clr/angular';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { BreadcrumbItem, ClrBreadcrumbsModule } from '@clr/angular/layout/breadcrumbs';
+import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 import { Observable } from 'rxjs';
 import { filter, map, startWith } from 'rxjs/operators';
 
@@ -41,14 +43,16 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
-import { BreadcrumbItem, ClarityIcons, ClarityModule, ClrBreadcrumbsModule, cogIcon } from '@clr/angular';
+import { ClarityIcons, ClrIcon, cogIcon } from '@clr/angular/icon';
+import { BreadcrumbItem, ClrBreadcrumbsModule } from '@clr/angular/layout/breadcrumbs';
+import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 import { filter, map, Observable, startWith } from 'rxjs';
 
 @Component({
   selector: 'app-example',
   templateUrl: './example.component.html',
   
-  imports: [ClrBreadcrumbsModule, ClarityModule, RouterModule, CommonModule],
+  imports: [ClrBreadcrumbsModule, ClrIcon, ClrVerticalNavModule, RouterModule, CommonModule],
 })
 export class ExampleComponent {
   readonly breadcrumbs: Observable<BreadcrumbItem[]>;

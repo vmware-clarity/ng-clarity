@@ -7,7 +7,8 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ClrCommonFormsModule, ClrFileInputModule } from '@clr/angular';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrFileInputModule } from '@clr/angular/forms/file-input';
 
 import { StackblitzExampleComponent } from '../../../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -25,7 +26,7 @@ const COMPONENT_TEMPLATE = `
 const COMPONENT_CLASS = `
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { ClrFileInputModule } from '@clr/angular';
+import { ClrFileInputModule } from '@clr/angular/forms/file-input';
 
 @Component({
   selector: 'app-example',

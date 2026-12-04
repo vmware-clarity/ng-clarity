@@ -8,15 +8,11 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  ClrComboboxModule,
-  ClrCommonFormsModule,
-  ClrIcon,
-  ClrIconModule,
-  ClrLoadingModule,
-  ClrPopoverHostDirective,
-  ClrStopEscapePropagationDirective,
-} from '@clr/angular';
+import { ClrComboboxModule } from '@clr/angular/forms/combobox';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
+import { ClrLoadingModule } from '@clr/angular/utils/loading';
 import { Observable, timer } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
 
@@ -63,7 +59,10 @@ import { timer, Observable } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
 
 import { states, State } from './states';
-import { ClrComboboxModule, ClrFormsModule, ClrIcon, ClrLoadingModule } from '@clr/angular';
+import { ClrFormsModule } from '@clr/angular/forms';
+import { ClrComboboxModule } from '@clr/angular/forms/combobox';
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrLoadingModule } from '@clr/angular/utils/loading';
 
 @Component({
   selector: 'app-example',

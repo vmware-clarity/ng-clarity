@@ -7,7 +7,8 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { OnStepValidate, StepModelHolder } from '@clr/addons/var';
-import { ClarityModule } from '@clr/angular';
+import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
+import { ClarityIcons, ClrIcon, folderOpenIcon } from '@clr/angular/icon';
 import { Observable, of } from 'rxjs';
 
 import { SelectVmModel } from './select-vm.model';
@@ -15,12 +16,16 @@ import { SelectVmModel } from './select-vm.model';
 @Component({
   selector: 'clr-demo-select-vm',
   standalone: true,
-  imports: [ClarityModule],
+  imports: [ClrIcon, ClrTreeViewModule],
   templateUrl: 'select-vm.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class SelectVmComponent implements StepModelHolder, OnStepValidate {
   model: SelectVmModel;
+
+  constructor() {
+    ClarityIcons.addIcons(folderOpenIcon);
+  }
 
   selectNode(resourceId: string, resourceName: string): void {
     this.model.vmId.value = resourceId;

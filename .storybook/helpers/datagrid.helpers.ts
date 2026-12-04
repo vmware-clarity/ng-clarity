@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { SelectionType } from '@clr/angular';
+import { SelectionType } from '@clr/angular/data/datagrid';
 import type { ArgTypes } from '@storybook/angular';
 
 /**

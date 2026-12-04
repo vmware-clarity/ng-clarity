@@ -7,7 +7,7 @@
 
 import { NgFor, NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
-import { ClrAccordionModule } from '@clr/angular';
+import { ClrAccordionModule } from '@clr/angular/accordion';
 
 @Component({
   selector: 'storybook-accordion-panel',

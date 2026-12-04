@@ -20,7 +20,8 @@ import {
 } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterModule } from '@angular/router';
-import { arrowIcon, ClarityIcons, ClrIcon, ClrTabsModule } from '@clr/angular';
+import { arrowIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
+import { ClrTabsModule } from '@clr/angular/layout/tabs';
 import { combineLatest, Observable, ReplaySubject } from 'rxjs';
 import { map, shareReplay, startWith, switchMap, tap } from 'rxjs/operators';
 

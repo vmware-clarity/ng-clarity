@@ -16,7 +16,8 @@ import {
   OnInit,
   PLATFORM_ID,
 } from '@angular/core';
-import { ClrIcon, ClrIconModule, ClrModalModule } from '@clr/angular';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrModalModule } from '@clr/angular/modal';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -53,7 +54,7 @@ import {
   ChangeDetectorRef,
   inject,
 } from '@angular/core';
-import { ClrModalModule } from '@clr/angular';
+import { ClrModalModule } from '@clr/angular/modal';
 
 @Component({
   selector: 'app-example',

@@ -7,7 +7,8 @@
 
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ClarityModule } from '@clr/angular';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrProgressBarModule } from '@clr/angular/progress/progress-bars';
 
 import { ProgressBarAnimationsDemo } from './progress-bar-animations';
 import { ProgressBarCardsDemo } from './progress-bar-cards';
@@ -23,7 +24,7 @@ import { ProgressBarsDemo } from './progress-bars.demo';
 import { ROUTING } from './progress-bars.demo.routing';
 
 @NgModule({
-  imports: [CommonModule, ClarityModule, ROUTING],
+  imports: [CommonModule, ClrCommonFormsModule, ClrProgressBarModule, ROUTING],
   declarations: [
     ProgressBarExamplesDemo,
     ProgressBarColorsDemo,

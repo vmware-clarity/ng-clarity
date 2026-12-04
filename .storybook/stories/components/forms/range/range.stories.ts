@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrRangeContainer, ClrRangeModule } from '@clr/angular';
+import { ClrRangeContainer, ClrRangeModule } from '@clr/angular/forms/range';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 
 /**

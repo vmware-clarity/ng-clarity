@@ -7,7 +7,9 @@
 
 import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { ClrInputModule, ClrStepperModule, ClrWizard, ClrWizardModule } from '@clr/angular';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrStepperModule } from '@clr/angular/stepper';
+import { ClrWizard, ClrWizardModule } from '@clr/angular/wizard';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 

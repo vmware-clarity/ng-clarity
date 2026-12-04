@@ -19,7 +19,7 @@ From the [progress bar guidance](https://guidance.clarity.design/1020):
 ## Setup
 
 ```ts
-import { ClrProgressBarModule } from '@clr/angular';
+import { ClrProgressBarModule } from '@clr/angular/progress/progress-bars';
 
 @Component({ imports: [ClrProgressBarModule] /* ... */ })
 ```

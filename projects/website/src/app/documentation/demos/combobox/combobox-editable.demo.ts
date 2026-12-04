@@ -7,7 +7,8 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrComboboxModule, ClrCommonFormsModule } from '@clr/angular';
+import { ClrComboboxModule } from '@clr/angular/forms/combobox';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
 
 import { State, states } from './states';
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
@@ -29,7 +30,8 @@ const basicHTML = `
 const basicComponent = `
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrComboboxModule, ClrCommonFormsModule } from '@clr/angular';
+import { ClrComboboxModule } from '@clr/angular/forms/combobox';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
 
 import { states, State } from './states';
 

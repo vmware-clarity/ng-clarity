@@ -23,7 +23,7 @@ import {
   ToggleFilter,
   UserPropertyDefinition,
 } from '@clr/addons/datagrid-filters';
-import { DateRangeOption } from '@clr/angular';
+import { DateRangeOption } from '@clr/angular/forms/datepicker';
 import { Observable, of, timer } from 'rxjs';
 import { map } from 'rxjs/operators';
 

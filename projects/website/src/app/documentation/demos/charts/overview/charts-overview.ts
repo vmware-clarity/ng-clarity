@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { accessibility2Icon, ClarityIcons, colorPaletteIcon } from '@clr/angular';
+import { accessibility2Icon, ClarityIcons, colorPaletteIcon } from '@clr/angular/icon';
 
 import { LinkCardsComponent, LinkCardsLink } from '../../../../shared/link-cards/link-cards.component';
 import { ThemedImageComponent } from '../../../../shared/themed-image/themed-image.component';

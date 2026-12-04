@@ -9,7 +9,6 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { ThemesDemo } from './themes.demo';
 import { CodeSnippetComponent } from '../../../shared/code-snippet/code-snippet.component';
@@ -20,7 +19,6 @@ import { ThemedImageComponent } from '../../../shared/themed-image/themed-image.
   imports: [
     CommonModule,
     FormsModule,
-    ClarityModule,
     RouterModule.forChild([{ path: '', component: ThemesDemo }]),
     DocTabsModule,
     CodeSnippetComponent,

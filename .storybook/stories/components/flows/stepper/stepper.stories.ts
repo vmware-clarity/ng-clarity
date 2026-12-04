@@ -6,7 +6,9 @@
  */
 
 import { AbstractControl, FormControl, FormGroup } from '@angular/forms';
-import { ClrConditionalModule, ClrInputModule, ClrStepper, ClrStepperModule } from '@clr/angular';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrStepper, ClrStepperModule } from '@clr/angular/stepper';
+import { ClrConditionalModule } from '@clr/angular/utils/conditional';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { CommonModules } from '@storybook-helpers/common';

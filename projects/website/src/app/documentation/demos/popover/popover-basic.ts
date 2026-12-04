@@ -6,7 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
-import { ClrIcon, ClrPopoverContent, ClrPopoverModuleNext, ClrPopoverService } from '@clr/angular';
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrPopoverCommonModule, ClrPopoverContent, ClrPopoverService } from '@clr/angular/popover/common';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -41,19 +42,14 @@ const EXAMPLE = `
 
 const EXAMPLE_TS = `
 import { Component } from '@angular/core';
-import {
-  ClarityIcons,
-  ClrPopoverService,
-  homeIcon,
-  timesIcon,
-  ClrPopoverModuleNext,
-} from '@clr/angular';
+import { ClarityIcons, homeIcon, timesIcon } from '@clr/angular/icon';
+import { ClrPopoverService, ClrPopoverCommonModule } from '@clr/angular/popover/common';
 
 @Component({
   selector: 'app-popover-example',
   templateUrl: './popover-example.component.html',
   providers: [ClrPopoverService],
-  imports: [ClrPopoverModuleNext],
+  imports: [ClrPopoverCommonModule],
 })
 export class PopoverExampleComponent {
   open = false;
@@ -71,7 +67,7 @@ export class PopoverExampleComponent {
   encapsulation: ViewEncapsulation.None,
   providers: [ClrPopoverService],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrPopoverContent, ClrIcon, ClrPopoverModuleNext, StackblitzExampleComponent],
+  imports: [ClrPopoverContent, ClrIcon, ClrPopoverCommonModule, StackblitzExampleComponent],
 })
 export class PopoverBasicDemo {
   open = false;
