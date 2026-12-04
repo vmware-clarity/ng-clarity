@@ -30,7 +30,7 @@ const meta = {
   component: ClrHeader,
   argTypes: {
     // methods
-    ...hideControls('closeOpenNav', 'initializeNavTriggers', 'openNav', 'resetNavTriggers', 'toggleNav'),
+    ...hideControls('closeOpenNav', 'initializeNavTriggers', 'openNav', 'resetNavTriggers'),
     // story helpers
   },
   args: {},
