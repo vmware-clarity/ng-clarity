@@ -197,11 +197,7 @@ const DEFAULT_OVERRIDES = {
 		"--cds-alias-typography-info-hover",
 		"--cds-alias-utility-blue-shade"
 	],
-	"--cds-alias-status-info-dark": [
-		"--cds-alias-object-interaction-info-click",
-		"--cds-alias-object-interaction-info-active",
-		"--cds-alias-object-interaction-info-selected"
-	],
+	"--cds-alias-status-info-dark": ["--cds-alias-object-interaction-info-active", "--cds-alias-object-interaction-info-selected"],
 	"--cds-alias-status-success": ["--cds-alias-utility-green"],
 	"--cds-alias-status-success-tint": ["--cds-alias-object-interaction-success-secondary-hover", "--cds-alias-utility-green-tint"],
 	"--cds-alias-status-success-shade": [
@@ -209,7 +205,7 @@ const DEFAULT_OVERRIDES = {
 		"--cds-alias-typography-success-hover",
 		"--cds-alias-utility-green-shade"
 	],
-	"--cds-alias-status-success-dark": ["--cds-alias-object-interaction-success-click", "--cds-alias-object-interaction-success-active"],
+	"--cds-alias-status-success-dark": ["--cds-alias-object-interaction-success-active"],
 	"--cds-alias-status-warning": ["--cds-alias-utility-yellow"],
 	"--cds-alias-status-warning-tint": ["--cds-alias-object-interaction-warning-secondary-hover", "--cds-alias-utility-yellow-tint"],
 	"--cds-alias-status-warning-shade": [
@@ -217,7 +213,7 @@ const DEFAULT_OVERRIDES = {
 		"--cds-alias-typography-warning-hover",
 		"--cds-alias-utility-yellow-shade"
 	],
-	"--cds-alias-status-warning-dark": ["--cds-alias-object-interaction-warning-click", "--cds-alias-object-interaction-warning-active"],
+	"--cds-alias-status-warning-dark": ["--cds-alias-object-interaction-warning-active"],
 	"--cds-alias-status-danger": ["--cds-alias-utility-red"],
 	"--cds-alias-status-danger-tint": ["--cds-alias-object-interaction-danger-secondary-hover", "--cds-alias-utility-red-tint"],
 	"--cds-alias-status-danger-shade": [
@@ -225,7 +221,7 @@ const DEFAULT_OVERRIDES = {
 		"--cds-alias-typography-danger-hover",
 		"--cds-alias-utility-red-shade"
 	],
-	"--cds-alias-status-danger-dark": ["--cds-alias-object-interaction-danger-click", "--cds-alias-object-interaction-danger-active"]
+	"--cds-alias-status-danger-dark": ["--cds-alias-object-interaction-danger-active"]
 };
 const BACKGROUND_TOKENS = [
 	{
@@ -1391,9 +1387,7 @@ var ThemeBuilderComponent = class ThemeBuilderComponent {
 						"clrCompact",
 						"clrLabeled",
 						"clrFade",
-						"clrLoop",
-						"clrFlash",
-						"clrFlashDanger"
+						"clrLoop"
 					]
 				},
 				{
