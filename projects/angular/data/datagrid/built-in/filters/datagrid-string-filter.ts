@@ -17,6 +17,7 @@ import {
   OnChanges,
   OnDestroy,
   Output,
+  signal,
   ViewChild,
 } from '@angular/core';
 import { ClrPopoverService } from '@clr/angular/popover/common';
@@ -51,18 +52,12 @@ import { DatagridFilterRegistrar } from '../../utils/datagrid-filter-registrar';
     </clr-dg-filter>
   `,
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DatagridStringFilter<T = any>
   extends DatagridFilterRegistrar<T, DatagridStringFilterImpl<T>>
   implements CustomFilter, OnChanges, OnDestroy, AfterViewInit
 {
-  /**
-   * Provide a way to pass external placeholder and aria-label to the filter input
-   */
-  @Input('clrFilterPlaceholder') placeholder?: string;
-  @Input('clrFilterLabel') label?: string;
-
   @Output('clrFilterValueChange') filterValueChange = new EventEmitter();
 
   /**
@@ -84,6 +79,9 @@ export class DatagridStringFilter<T = any>
   private initFilterValue?: string;
   private subs: Subscription[] = [];
 
+  private readonly _placeholder = signal<string | undefined>(undefined);
+  private readonly _label = signal<string | undefined>(undefined);
+
   constructor(
     filters: FiltersProvider<T>,
     private domAdapter: DomAdapter,
@@ -94,6 +92,25 @@ export class DatagridStringFilter<T = any>
     private ngZone: NgZone
   ) {
     super(filters);
+  }
+
+  /**
+   * Provide a way to pass external placeholder and aria-label to the filter input
+   */
+  @Input('clrFilterPlaceholder')
+  get placeholder(): string | undefined {
+    return this._placeholder();
+  }
+  set placeholder(value: string | undefined) {
+    this._placeholder.set(value);
+  }
+
+  @Input('clrFilterLabel')
+  get label(): string | undefined {
+    return this._label();
+  }
+  set label(value: string | undefined) {
+    this._label.set(value);
   }
 
   /**

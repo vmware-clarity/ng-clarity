@@ -27,6 +27,7 @@ import {
   QueryList,
   Renderer2,
   RendererStyleFlags2,
+  signal,
   TemplateRef,
   ViewChild,
   ViewChildren,
@@ -89,15 +90,9 @@ import { CellCoordinates, KeyNavigationGridController } from './utils/key-naviga
     '[class.datagrid-virtual-scroll]': '!!virtualScroll',
   },
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, OnDestroy, DoCheck {
-  @Input('clrLoadingMoreItems') loadingMoreItems = false;
-
-  @Input() clrDgSingleSelectionAriaLabel: string = this.commonStrings.keys.singleSelectionAriaLabel;
-  @Input() clrDgSingleActionableAriaLabel: string = this.commonStrings.keys.singleActionableAriaLabel;
-  @Input() clrDetailExpandableAriaLabel: string = this.commonStrings.keys.detailExpandableAriaLabel;
-
   // Allows disabling of the auto focus on page/state changes (excludes focus management inside of popups)
   @Input() clrDgDisablePageFocus = false;
 
@@ -111,8 +106,6 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
   /**
    * The application can provide custom select all logic.
    */
-  @Input('clrDgCustomSelectAllEnabled') customSelectAllEnabled = false;
-  @Input('clrDgSelectAllDisabled') selectAllDisabled = false;
   @Output('clrDgCustomSelectAll') customSelectAll = new EventEmitter<boolean>();
 
   /**
@@ -125,11 +118,6 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
    * We grab the smart iterator from projected content
    */
   @ContentChild(ClrDatagridItems) iterator!: ClrDatagridItems<T>;
-
-  /**
-   * Custom placeholder detection
-   */
-  @ContentChild(ClrDatagridPlaceholder) placeholder!: ClrDatagridPlaceholder<T>;
 
   /**
    * Hideable Column data source / detection.
@@ -183,6 +171,17 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
    */
   private fixedColumnViews: EmbeddedViewRef<void>[] = [];
 
+  // Content the template reads, held in signals so that it is shown when it is added later.
+  private readonly _placeholder = signal<ClrDatagridPlaceholder<T> | undefined>(undefined);
+  private readonly virtualScrollDirective = signal<ClrDatagridVirtualScrollDirective<any> | undefined>(undefined);
+  // Inputs that code can also write directly: signals, so that the datagrid renders those writes.
+  private readonly _loadingMoreItems = signal(false);
+  private readonly _singleSelectionAriaLabel = signal<string | undefined>(undefined);
+  private readonly _singleActionableAriaLabel = signal<string | undefined>(undefined);
+  private readonly _detailExpandableAriaLabel = signal<string | undefined>(undefined);
+  private readonly _customSelectAllEnabled = signal(false);
+  private readonly _selectAllDisabled = signal(false);
+
   private cachedRowsHeight = 0;
   private cachedContentHeight = 0;
   private resizeObserver: ResizeObserver = new ResizeObserver(entries => {
@@ -222,8 +221,67 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
   }
 
   /**
+   * Custom placeholder detection
+   */
+  @ContentChild(ClrDatagridPlaceholder)
+  get placeholder(): ClrDatagridPlaceholder<T> {
+    return this._placeholder();
+  }
+  set placeholder(placeholder: ClrDatagridPlaceholder<T>) {
+    this._placeholder.set(placeholder);
+  }
+
+  /**
    * Freezes the datagrid while data is loading
    */
+  @Input('clrLoadingMoreItems')
+  get loadingMoreItems(): boolean {
+    return this._loadingMoreItems();
+  }
+  set loadingMoreItems(value: boolean) {
+    this._loadingMoreItems.set(value);
+  }
+
+  @Input()
+  get clrDgSingleSelectionAriaLabel(): string {
+    return this._singleSelectionAriaLabel() ?? this.commonStrings.keys.singleSelectionAriaLabel;
+  }
+  set clrDgSingleSelectionAriaLabel(label: string) {
+    this._singleSelectionAriaLabel.set(label);
+  }
+
+  @Input()
+  get clrDgSingleActionableAriaLabel(): string {
+    return this._singleActionableAriaLabel() ?? this.commonStrings.keys.singleActionableAriaLabel;
+  }
+  set clrDgSingleActionableAriaLabel(label: string) {
+    this._singleActionableAriaLabel.set(label);
+  }
+
+  @Input()
+  get clrDetailExpandableAriaLabel(): string {
+    return this._detailExpandableAriaLabel() ?? this.commonStrings.keys.detailExpandableAriaLabel;
+  }
+  set clrDetailExpandableAriaLabel(label: string) {
+    this._detailExpandableAriaLabel.set(label);
+  }
+
+  @Input('clrDgCustomSelectAllEnabled')
+  get customSelectAllEnabled(): boolean {
+    return this._customSelectAllEnabled();
+  }
+  set customSelectAllEnabled(value: boolean) {
+    this._customSelectAllEnabled.set(value);
+  }
+
+  @Input('clrDgSelectAllDisabled')
+  get selectAllDisabled(): boolean {
+    return this._selectAllDisabled();
+  }
+  set selectAllDisabled(value: boolean) {
+    this._selectAllDisabled.set(value);
+  }
+
   @Input('clrDgLoading')
   get loading(): boolean {
     return this.items.loading;
@@ -306,7 +364,7 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
   }
 
   get virtualScroll(): ClrDatagridVirtualScrollDirective<any> | undefined {
-    return this._virtualScroll?.get(0);
+    return this.virtualScrollDirective();
   }
 
   protected get isDetailOverlay(): boolean {
@@ -314,6 +372,7 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
   }
 
   ngAfterContentInit() {
+    this.virtualScrollDirective.set(this._virtualScroll.first);
     if (!this.items.smart) {
       this.items.all = this.rows.map((row: ClrDatagridRow<T>) => row.item);
     }
@@ -336,6 +395,7 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
         }
       }),
       this._virtualScroll.changes.subscribe(() => {
+        this.virtualScrollDirective.set(this._virtualScroll.first);
         this.toggleVirtualScrollSubscriptions();
       }),
       this.rows.changes.subscribe(() => {

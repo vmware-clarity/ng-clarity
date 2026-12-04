@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, ContentChild, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ContentChild, Input, signal } from '@angular/core';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
 import { ClrDatagridDetailHeader } from './datagrid-detail-header';
@@ -39,18 +39,43 @@ import { DEFAULT_DETAIL_WIDTH, DetailService, MAX_DETAIL_WIDTH, MIN_DETAIL_WIDTH
     }
   `,
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrDatagridDetail {
-  @Input('clrDetailAriaLabelledBy') ariaLabelledBy?: string;
-  @Input('clrDetailAriaLabel') ariaLabel?: string;
+  // A query the template reads, so it is held in a signal for a header added later.
+  private readonly _header = signal<ClrDatagridDetailHeader | undefined>(undefined);
 
-  @ContentChild(ClrDatagridDetailHeader) header!: ClrDatagridDetailHeader;
+  private readonly _ariaLabelledBy = signal<string | undefined>(undefined);
+  private readonly _ariaLabel = signal<string | undefined>(undefined);
 
   constructor(
     public detailService: DetailService,
     public commonStrings: ClrCommonStringsService
   ) {}
+
+  @ContentChild(ClrDatagridDetailHeader)
+  get header(): ClrDatagridDetailHeader {
+    return this._header();
+  }
+  set header(header: ClrDatagridDetailHeader) {
+    this._header.set(header);
+  }
+
+  @Input('clrDetailAriaLabelledBy')
+  get ariaLabelledBy(): string | undefined {
+    return this._ariaLabelledBy();
+  }
+  set ariaLabelledBy(value: string | undefined) {
+    this._ariaLabelledBy.set(value);
+  }
+
+  @Input('clrDetailAriaLabel')
+  get ariaLabel(): string | undefined {
+    return this._ariaLabel();
+  }
+  set ariaLabel(value: string | undefined) {
+    this._ariaLabel.set(value);
+  }
 
   @Input('clrDetailWidth')
   get detailWidth(): number {
