@@ -141,4 +141,3 @@ export declare class AppfxTranslateModule {
   static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxTranslateModule, [typeof DateTimePipe, typeof TranslatePipe], [typeof i3.CommonModule], [typeof DateTimePipe, typeof TranslatePipe]>;
   static ɵinj: i0.ɵɵInjectorDeclaration<AppfxTranslateModule>;
 }
-export { AppfxLocale as Locale, AppfxTranslateModule as TranslateModule, AppfxTranslateService as TranslateService, AppfxTranslations as Translations };

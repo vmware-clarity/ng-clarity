@@ -5,7 +5,7 @@ import * as i0 from "@angular/core";
 import { ChangeDetectorRef, EventEmitter, OnDestroy, OnInit } from "@angular/core";
 import { ZoomLevel, ZoomLevelService } from "@clr/addons/a11y";
 import * as i4 from "@clr/addons/tabs";
-import { Tabs } from "@clr/addons/tabs";
+import { TabsComponent } from "@clr/addons/tabs";
 import * as i5 from "@clr/addons/var";
 import { CloseHandler, ModelChange, Step, StepValidationState, TabLayout, WorkflowConfigurationService, WorkflowModel } from "@clr/addons/var";
 import { WorkflowStrings } from "@clr/addons/workflow/strings";
@@ -146,7 +146,7 @@ export declare class DialogComponent implements OnInit, OnDestroy {
   onClose: EventEmitter<void>;
   /** Emits when opened input is changed. */
   openedChange: EventEmitter<boolean>;
-  tabs: Tabs;
+  tabs: TabsComponent;
   errorIconVisibleList: boolean[];
   closeHandlerValidationState: StepValidationState;
   currentZoomLevel: ZoomLevel;
@@ -313,4 +313,3 @@ export declare class AppfxMultiPageDialogModule {
   static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxMultiPageDialogModule, [typeof DialogComponent, typeof DialogHeaderComponent, typeof ToggleComponent], [typeof i4.AppfxTabsModule, typeof i5.AppfxWorkflowCoreModule, typeof i6.ClrCheckboxModule, typeof i7.ClrModalModule, typeof i8.CommonModule, typeof i9.FormsModule, typeof i9.ReactiveFormsModule], [typeof DialogComponent, typeof DialogHeaderComponent, typeof ToggleComponent]>;
   static ɵinj: i0.ɵɵInjectorDeclaration<AppfxMultiPageDialogModule>;
 }
-export { DialogComponent as Dialog, DialogHeaderComponent as DialogHeader, ToggleComponent as Toggle };

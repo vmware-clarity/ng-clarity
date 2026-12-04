@@ -2368,6 +2368,6 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => []
 });
-export { AppfxCertificateViewerModule, AppfxCertificateViewerModule as CertificateViewerModule, CertificateViewerComponent };
+export { AppfxCertificateViewerModule, CertificateViewerComponent };
 
 //# sourceMappingURL=clr-addons-certificate-viewer.mjs.map

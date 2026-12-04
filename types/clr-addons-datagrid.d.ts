@@ -971,16 +971,6 @@ export declare class DatagridComponent<T> implements OnInit, OnDestroy, AfterVie
    */
   serverDrivenDatagrid: boolean;
   /**
-   * All grid items count when no filter is added.
-   * Used for Export functionality when showExport is true.
-   * Should be provided only when the grid is server driven datagrid
-   * (serverDrivenDatagrid = true), otherwise the listItemsCount is calculated
-   * internally and shouldn't be set.
-   *
-   * @deprecated To be removed with VSUIP-4776
-   */
-  listItemsCount: number;
-  /**
    * Template for the content displayed when a row expands. Enables expandable row functionality.
    */
   rowDetailContent: TemplateRef<unknown>;
@@ -1300,6 +1290,11 @@ export declare class DatagridComponent<T> implements OnInit, OnDestroy, AfterVie
   protected get selectedItemsCount(): number;
   protected get showDeselectAll(): boolean;
   protected get deselectAllDisabled(): boolean;
+  /**
+   * All grid items count used by the export. Taken from `footerModel.clientSideExportConfig.allItemsCount`
+   * when provided (required for server-driven grids), otherwise from the length of `gridItems`.
+   */
+  protected get exportAllItemsCount(): number;
   protected get filteredItemsCount(): number;
   ngOnInit(): void;
   ngAfterViewInit(): void;
@@ -1468,10 +1463,6 @@ export declare class DatagridComponent<T> implements OnInit, OnDestroy, AfterVie
     };
     "serverDrivenDatagrid": {
       "alias": "serverDrivenDatagrid";
-      "required": false;
-    };
-    "listItemsCount": {
-      "alias": "listItemsCount";
       "required": false;
     };
     "rowDetailContent": {

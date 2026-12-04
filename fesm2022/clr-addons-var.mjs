@@ -3,7 +3,7 @@ import { CommonModule } from "@angular/common";
 import * as i0 from "@angular/core";
 import { ChangeDetectionStrategy, Component, EventEmitter, Injectable, InjectionToken, Input, NgModule, Optional, Output, SkipSelf, ViewChild, ViewContainerRef } from "@angular/core";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
-import { A11yModule } from "@clr/addons/a11y";
+import { AppfxA11yModule } from "@clr/addons/a11y";
 import { PropertyViewModule } from "@clr/addons/property-view";
 import * as i1$2 from "@clr/addons/workflow/strings";
 import { WorkflowStrings } from "@clr/addons/workflow/strings";
@@ -395,6 +395,7 @@ var WorkflowModelManager = class WorkflowModelManager {
 		const changes = [];
 		for (const [key, outputMapping] of Object.entries(outputMappings)) {
 			const stepModelValue = currentStep.modelInstance[key];
+			this.assertNotObservable(stepModelValue, key, currentStep.title);
 			const change = this.updateWizardModel(stepModelValue, outputMapping);
 			changes.push(change);
 		}
@@ -454,15 +455,8 @@ var WorkflowModelManager = class WorkflowModelManager {
 		const subscription = new Subscription();
 		for (const [propertyName, outputMapping] of Object.entries(mappings)) {
 			const propertyValue = page.modelInstance[propertyName];
-			if (propertyValue instanceof Observable) {
-				console.warn(`Step ${page.title} has property ${propertyName}: Observable.Using Observable in Step models is deprecated and will be removed soon. Use Var.from() instead`);
-				subscription.add(propertyValue.subscribe((value) => {
-					if (this.wizardModel) {
-						const change = this.updateWizardModel(value, outputMapping);
-						this.emitModelChange([change]);
-					}
-				}));
-			} else if (propertyValue instanceof SimpleVar) subscription.add(propertyValue.value$.subscribe((value) => {
+			this.assertNotObservable(propertyValue, propertyName, page.title);
+			if (propertyValue instanceof SimpleVar) subscription.add(propertyValue.value$.subscribe((value) => {
 				if (this.wizardModel) {
 					const change = this.updateWizardModel(value, outputMapping);
 					this.emitModelChange([change]);
@@ -497,8 +491,10 @@ var WorkflowModelManager = class WorkflowModelManager {
 		this.workflowModelSubs.forEach((s) => s.unsubscribe());
 		this.workflowModelSubs = [];
 	}
+	assertNotObservable(value, propertyName, stepTitle) {
+		if (value instanceof Observable) throw new Error(`Step ${stepTitle} has property ${propertyName}: Observable. Observable properties in Step models are not supported. Use Var.from() instead.`);
+	}
 	updateWizardModel(newValue, outputMapping) {
-		if (newValue instanceof Observable) return null;
 		if (newValue instanceof SimpleVar) {
 			newValue.updateValueIfDirty();
 			return null;
@@ -1581,7 +1577,7 @@ const clarityDependencies = [
 	ClrStackViewModule,
 	ClrSignpostModule
 ];
-const addonsDependencies = [PropertyViewModule, A11yModule];
+const addonsDependencies = [PropertyViewModule, AppfxA11yModule];
 var AppfxWorkflowCoreModule = class AppfxWorkflowCoreModule {
 	constructor() {
 		ClarityIcons.addIcons(angleIcon, barsIcon, exclamationCircleIcon, pencilIcon, refreshIcon, successStandardIcon);
@@ -1612,7 +1608,7 @@ var AppfxWorkflowCoreModule = class AppfxWorkflowCoreModule {
 			],
 			imports: [
 				PropertyViewModule,
-				A11yModule,
+				AppfxA11yModule,
 				ClrAlertModule,
 				ClrIcon,
 				ClrSpinnerModule,

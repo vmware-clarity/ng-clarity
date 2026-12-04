@@ -184,4 +184,3 @@ export declare class AppfxA11yModule {
   static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxA11yModule, [typeof OverflowClrTabsDirective, typeof OverrideClrStringsDirective, typeof RequiredFieldLegendComponent, typeof ZoomLevelIndicatorDirective], [typeof i5.AppfxTranslateModule], [typeof OverflowClrTabsDirective, typeof OverrideClrStringsDirective, typeof RequiredFieldLegendComponent, typeof ZoomLevelIndicatorDirective]>;
   static ɵinj: i0.ɵɵInjectorDeclaration<AppfxA11yModule>;
 }
-export { AppfxA11yModule as A11yModule };

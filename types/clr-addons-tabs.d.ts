@@ -237,4 +237,4 @@ export declare class AppfxTabsModule {
   static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxTabsModule, [typeof TabsComponent, typeof TabLinksComponent, typeof IfTabActiveDirective, typeof RenderAsButtonDirective], [typeof i5.AppfxWorkflowCoreModule, typeof i6.AppfxA11yModule, typeof i7.ClrTabsModule, typeof i8.ClrIcon, typeof i9.CommonModule, typeof i10.FormsModule, typeof i10.ReactiveFormsModule], [typeof TabsComponent, typeof TabLinksComponent, typeof IfTabActiveDirective]>;
   static ɵinj: i0.ɵɵInjectorDeclaration<AppfxTabsModule>;
 }
-export { TabsComponent as AppfxTabsComponent, TabsComponent as Tabs, IfTabActiveDirective as IfTabActive, TabLinksComponent as TabLinks };
+export { TabsComponent as AppfxTabsComponent };

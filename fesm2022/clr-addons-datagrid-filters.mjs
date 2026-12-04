@@ -4210,6 +4210,6 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => []
 });
-export { AppfxDatagridFiltersModule, AppfxDatagridFiltersModule as DatagridFiltersModule, ComparisonOperator, CompositeFiltersComponent, DataGridFiltersComponent, DatagridFiltersStrings, DatagridFiltersUserService, DateTimePropertyDefinition, EnumPropertyDefinition, FilterFormComponent, FilterMode, FilterablePropertyDefinition, LogicalOperator, NumericPropertyDefinition, PropertyFilter, PropertyPredicate, PropertyType, StringPropertyDefinition, TimeSpan, Unit, UserPropertyDefinition };
+export { AppfxDatagridFiltersModule, ComparisonOperator, CompositeFiltersComponent, DataGridFiltersComponent, DatagridFiltersStrings, DatagridFiltersUserService, DateTimePropertyDefinition, EnumPropertyDefinition, FilterFormComponent, FilterMode, FilterablePropertyDefinition, LogicalOperator, NumericPropertyDefinition, PropertyFilter, PropertyPredicate, PropertyType, StringPropertyDefinition, TimeSpan, Unit, UserPropertyDefinition };
 
 //# sourceMappingURL=clr-addons-datagrid-filters.mjs.map

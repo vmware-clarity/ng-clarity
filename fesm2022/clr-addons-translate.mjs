@@ -309,6 +309,6 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}]
 });
-export { AppfxLocale, AppfxLocale as Locale, AppfxTranslateModule, AppfxTranslateModule as TranslateModule, AppfxTranslateService, AppfxTranslateService as TranslateService, DateTimeKind, DateTimePipe, DateTimeService, HourFormat, TranslatePipe, appfxMissingTranslationToken, appfxTranslationsToken, defaultMissingTranslationHandler };
+export { AppfxLocale, AppfxTranslateModule, AppfxTranslateService, DateTimeKind, DateTimePipe, DateTimeService, HourFormat, TranslatePipe, appfxMissingTranslationToken, appfxTranslationsToken, defaultMissingTranslationHandler };
 
 //# sourceMappingURL=clr-addons-translate.mjs.map

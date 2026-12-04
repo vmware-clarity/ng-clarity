@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, Directive, EventEmitter, Host, Host
 import * as i1$2 from "@clr/angular/layout/tabs";
 import { ClrTabLink, ClrTabsModule } from "@clr/angular/layout/tabs";
 import * as i3 from "@clr/addons/a11y";
-import { A11yModule, ZoomLevel } from "@clr/addons/a11y";
+import { AppfxA11yModule, ZoomLevel } from "@clr/addons/a11y";
 import * as i1$1 from "@clr/addons/workflow/strings";
 import * as i2 from "@clr/angular/icon";
 import { ClrIcon } from "@clr/angular/icon";
@@ -679,7 +679,7 @@ const components = [
 	IfTabActiveDirective
 ];
 const clarityDependencies = [ClrTabsModule, ClrIcon];
-const appfxDependencies = [AppfxWorkflowCoreModule, A11yModule];
+const appfxDependencies = [AppfxWorkflowCoreModule, AppfxA11yModule];
 var AppfxTabsModule = class AppfxTabsModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -705,7 +705,7 @@ var AppfxTabsModule = class AppfxTabsModule {
 			],
 			imports: [
 				AppfxWorkflowCoreModule,
-				A11yModule,
+				AppfxA11yModule,
 				ClrTabsModule,
 				ClrIcon,
 				CommonModule,
@@ -755,6 +755,6 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}]
 });
-export { TabsComponent as AppfxTabsComponent, TabsComponent as Tabs, TabsComponent, AppfxTabsModule, IfTabActiveDirective as IfTabActive, IfTabActiveDirective, TabLinksComponent as TabLinks, TabLinksComponent };
+export { TabsComponent as AppfxTabsComponent, TabsComponent, AppfxTabsModule, IfTabActiveDirective, TabLinksComponent };
 
 //# sourceMappingURL=clr-addons-tabs.mjs.map

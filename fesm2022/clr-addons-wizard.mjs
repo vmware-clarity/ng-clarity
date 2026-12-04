@@ -766,6 +766,6 @@ var WorkflowService = class {
 		this.currentFlow = flowSteps;
 	}
 };
-export { AppfxWizardModule, Reason, SummaryComponent, SummaryModel, WizardComponent as Wizard, WizardComponent, WorkflowService, preventDisplayingWizardError };
+export { AppfxWizardModule, Reason, SummaryComponent, SummaryModel, WizardComponent, WorkflowService, preventDisplayingWizardError };
 
 //# sourceMappingURL=clr-addons-wizard.mjs.map

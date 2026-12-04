@@ -274,4 +274,4 @@ export declare abstract class WorkflowService {
    */
   switchToWorkflow(newFlowId: string): void;
 }
-export { WizardComponent as Wizard, WizardFooter, WizardFooterConfig };
+export { WizardFooter, WizardFooterConfig };

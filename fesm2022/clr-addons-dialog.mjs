@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, EventEmitter, Inject, Input, NgModu
 import * as i3$1 from "@clr/addons/a11y";
 import { ZoomLevel } from "@clr/addons/a11y";
 import * as i4 from "@clr/addons/tabs";
-import { AppfxTabsModule, Tabs } from "@clr/addons/tabs";
+import { AppfxTabsModule, TabsComponent } from "@clr/addons/tabs";
 import * as i2$1 from "@clr/addons/var";
 import { AppfxWorkflowCoreModule, StepValidationState, TabLayout, WorkflowModelMonitor, formatError, modalServiceToken } from "@clr/addons/var";
 import * as i1$1 from "@clr/addons/workflow/strings";
@@ -178,7 +178,7 @@ var DialogComponent = class DialogComponent {
 			viewQueries: [{
 				propertyName: "tabs",
 				first: true,
-				predicate: Tabs,
+				predicate: TabsComponent,
 				descendants: true,
 				static: true
 			}, {
@@ -349,7 +349,7 @@ i0.ɵɵngDeclareClassMetadata({
 		openedChange: [{ type: Output }],
 		tabs: [{
 			type: ViewChild,
-			args: [Tabs, { static: true }]
+			args: [TabsComponent, { static: true }]
 		}],
 		debugPopup: [{
 			type: ViewChild,
@@ -592,6 +592,6 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}]
 });
-export { AppfxMultiPageDialogModule, DialogComponent as Dialog, DialogComponent, DialogHeaderComponent as DialogHeader, DialogHeaderComponent, ToggleComponent as Toggle, ToggleComponent, notDisplayedError };
+export { AppfxMultiPageDialogModule, DialogComponent, DialogHeaderComponent, ToggleComponent, notDisplayedError };
 
 //# sourceMappingURL=clr-addons-dialog.mjs.map

@@ -213,6 +213,7 @@ export declare class WorkflowModelManager {
   private unbindStepModelListener;
   private processWorkflowModel;
   private unbindWorkflowModelListeners;
+  private assertNotObservable;
   private updateWizardModel;
   private injectPropertiesToPendingStepInternal;
   private injectWizardPropertiesToStepModel;
@@ -248,14 +249,6 @@ export interface InjectPropertiesResult {
   stepModelChanges?: ModelChanges;
   recreateComponent?: boolean;
 }
-/**
- * Interface which has to be implemented by each component (controller) which will
- * serve as a page in the wizard
- *
- * @deprecated Use finer-grained interfaces like {@link StepModelHolder},
- *    {@link OnStepActivate}, {@link OnStepValidate}
- */
-export interface StepComponent extends StepModelHolder, OnStepActivate, OnStepValidate {}
 /**
  * Interface that should be implemented by step component that has a model.
  */

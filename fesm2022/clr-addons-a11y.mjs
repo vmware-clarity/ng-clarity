@@ -524,6 +524,6 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}]
 });
-export { AppfxA11yModule as A11yModule, AppfxA11yModule, ElementResizeService, OverflowClrTabsDirective, OverrideClrStringsDirective, RequiredFieldLegendComponent, ZoomLevel, ZoomLevelIndicatorDirective, ZoomLevelService, a11ykeys };
+export { AppfxA11yModule, ElementResizeService, OverflowClrTabsDirective, OverrideClrStringsDirective, RequiredFieldLegendComponent, ZoomLevel, ZoomLevelIndicatorDirective, ZoomLevelService, a11ykeys };
 
 //# sourceMappingURL=clr-addons-a11y.mjs.map

@@ -160,7 +160,6 @@ export declare class MockAppfxDatagridComponent {
   filterMode: any;
   propertyFilters: any[];
   searchTerm: string;
-  listItemsCount: number;
   trackByGridItemProperty: string;
   isRowLocked: (rowItem: any) => boolean;
   detailHeader: any;
@@ -269,10 +268,6 @@ export declare class MockAppfxDatagridComponent {
     };
     "searchTerm": {
       "alias": "searchTerm";
-      "required": false;
-    };
-    "listItemsCount": {
-      "alias": "listItemsCount";
       "required": false;
     };
     "trackByGridItemProperty": {
