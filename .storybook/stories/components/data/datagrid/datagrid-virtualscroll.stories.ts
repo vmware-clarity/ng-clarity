@@ -5,14 +5,10 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import {
-  ClrConditionalModule,
-  ClrDatagrid,
-  ClrDatagridModule,
-  ClrDropdownModule,
-  commonStringsDefault,
-  SelectionType,
-} from '@clr/angular';
+import { ClrDatagrid, ClrDatagridModule, SelectionType } from '@clr/angular/data/datagrid';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
+import { commonStringsDefault } from '@clr/angular/utils';
+import { ClrConditionalModule } from '@clr/angular/utils/conditional';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { ELECTRONEGATIVITY_STYLES, FOOTER_NAV_STYLES, selectionTypeArgType } from '@storybook-helpers/datagrid.helpers';

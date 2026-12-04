@@ -6,7 +6,10 @@
  */
 
 import { FormControl, FormGroup } from '@angular/forms';
-import { ClrInputModule, ClrStepperModule, ClrWizard, ClrWizardModule, commonStringsDefault } from '@clr/angular';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrStepperModule } from '@clr/angular/stepper';
+import { commonStringsDefault } from '@clr/angular/utils';
+import { ClrWizard, ClrWizardModule } from '@clr/angular/wizard';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { CommonModules } from '@storybook-helpers/common';

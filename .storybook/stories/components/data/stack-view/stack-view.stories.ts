@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrStackView, ClrStackViewModule } from '@clr/angular';
+import { ClrStackView, ClrStackViewModule } from '@clr/angular/data/stack-view';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { CommonModules } from '@storybook-helpers/common';

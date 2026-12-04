@@ -8,7 +8,8 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrComboboxModule, ClrLoadingModule } from '@clr/angular';
+import { ClrComboboxModule } from '@clr/angular/forms/combobox';
+import { ClrLoadingModule } from '@clr/angular/utils/loading';
 import { elements } from '@storybook-helpers/elements.data';
 
 interface OptionGroup {
