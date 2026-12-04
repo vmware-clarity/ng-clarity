@@ -5,12 +5,10 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { AppfxDatagridModule, datagridStringsServiceFactory } from './datagrid.module';
 import { DatagridStrings } from './i18n/datagrid-strings.service';
-import { ErrorNotifiable } from './interfaces/tokens';
 
 describe('AppfxDatagridModule', () => {
   let module: AppfxDatagridModule;
@@ -23,9 +21,6 @@ describe('AppfxDatagridModule', () => {
   });
 
   it('should create an instance of the module', () => {
-    const mockErrorService = {} as Type<ErrorNotifiable>;
-    const forRootResult = AppfxDatagridModule.forRoot(mockErrorService);
-    expect(forRootResult).toBeDefined();
     expect(module).toBeTruthy();
   });
 
