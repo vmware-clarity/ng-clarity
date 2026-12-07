@@ -64,7 +64,7 @@ function acceptedValue(key: OptionKey, value: unknown): unknown {
 export function withoutFormValues(context: ClrPageContext): ClrPageContext {
   const withheld = (node: ClrComponentContext) =>
     withoutStateKeys(withoutValues(node, true), () => UNTRUSTED_WITHHELD_STATE_KEYS, true);
-  return { ...context, components: context.components.map(withheld), regions: context.regions.map(withheld) };
+  return { ...context, components: context.components.map(withheld), provided: context.provided.map(withheld) };
 }
 
 /**
@@ -91,7 +91,7 @@ export function withoutUrlDetails(
   const resolveAgainst = baseUrl && originOf(baseUrl) === origin ? baseUrl : (context.url ?? null);
   const scope: AddressScope = { origin, resolveAgainst, routePattern };
   shared.components = mapTree(context.components, node => withoutAddressDetails(node, scope));
-  shared.regions = mapTree(context.regions, node => withoutAddressDetails(node, scope));
+  shared.provided = mapTree(context.provided, node => withoutAddressDetails(node, scope));
   return shared;
 }
 

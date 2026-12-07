@@ -64,7 +64,7 @@ export class Firewall {
 - Keep the annotation's `state` small: it is serialised into every snapshot.
 - `[clrContext]` is reported on the node of the element it sits on (on an `<ng-container>`, the element around it), merged with what a Clarity component there publishes; the component's values win where both set a key. Registered providers are reported in `provided`.
 - `publish(element, read)` is the code form of `[clrContext]` and shares its slot, so use one or the other on an element. It never replaces what a Clarity component publishes about its own host, whose values win where both set a key.
-- `clrContextRedact` keeps a node and blanks its values: the node carries `state.redacted: true`. `clrContextIgnore` and `excludeSelectors` both leave a subtree out entirely: the directive marks it in a template, `excludeSelectors` names it in configuration.
+- `clrContextRedact` keeps a node and blanks its values: the node carries `state.redacted: true`. A frame that may not see form values gets `state.withheld: true` on each field that held one instead. `clrContextIgnore` and `excludeSelectors` both leave a subtree out entirely: the directive marks it in a template, `excludeSelectors` names it in configuration.
 - Put `clrContextIgnore` on your own assistant or chat panel, so the conversation is not read back into the next snapshot.
 - A grid is summarised, not walked: its `rows` list each row's cells in one string, such as `esx-01 | ok`, for every rendered row, so there is no need to publish them.
 - `root: 'modal'` reads only the open modal dialog, such as a wizard, and reads the whole page while none is open, so it can be set once for the application.

@@ -265,7 +265,7 @@ window.addEventListener('message', event => {
     message.kind === 'context-response' &&
     message.requestId === requestId
   ) {
-    render(message.context); // { title, url, route, regions, components, ... }
+    render(message.context); // { title, url, route, provided, components, ... }
   }
 });
 
