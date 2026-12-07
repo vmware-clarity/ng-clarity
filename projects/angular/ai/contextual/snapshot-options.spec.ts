@@ -6,11 +6,13 @@
  */
 
 import {
+  capSnapshotOptions,
   CLR_CONTEXT_DEFAULT_OPTIONS,
   resolveSnapshotOptions,
   warnIfExclusionsAreNotLists,
   withCallOptions,
 } from './snapshot-options';
+import { CLR_CONTEXT_UNTRUSTED_OPTION_KEYS, sanitizeUntrustedSnapshotOptions } from './untrusted-options';
 
 describe('snapshot options', () => {
   describe('resolveSnapshotOptions', () => {
@@ -132,10 +134,66 @@ describe('snapshot options', () => {
     });
   });
 
-  describe('the exported defaults', () => {
-    it('cannot be changed by an application, since they decide what every snapshot gets', () => {
+  describe('capSnapshotOptions', () => {
+    it('lets a caller ask for less than the ceiling, never more', () => {
+      expect(capSnapshotOptions({ depth: 1 }, { depth: 3 })).toEqual({ depth: 1 });
+      expect(capSnapshotOptions({ depth: 5 }, { depth: 3 })).toEqual({ depth: 3 });
+    });
+
+    it('applies the ceiling where the caller asked for nothing', () => {
+      expect(capSnapshotOptions({}, { depth: 2 })).toEqual({ depth: 2 });
+    });
+
+    it('leaves the request alone where there is no ceiling', () => {
+      expect(capSnapshotOptions({ depth: 5 }, undefined)).toEqual({ depth: 5 });
+    });
+
+    it('adds exclusions up and keeps the ceiling’s exclusions when the request’s list is not one', () => {
+      expect(capSnapshotOptions({ excludeTypes: ['text'] }, { excludeTypes: ['navigation'] })).toEqual({
+        excludeTypes: ['navigation', 'text'],
+      });
+      expect(
+        capSnapshotOptions({ excludeSelectors: 'x' as unknown as string[] }, { excludeSelectors: ['nav'] })
+      ).toEqual({ excludeSelectors: ['nav'] });
+    });
+
+    it('keeps a narrowing the ceiling chose', () => {
+      expect(capSnapshotOptions({ root: 'page' }, { root: 'main' }).root).toBe('main');
+      expect(capSnapshotOptions({ root: 'page' }, { root: 'modal' }).root).toBe('modal');
+      expect(capSnapshotOptions({ root: 'modal' }, { root: 'page' }).root).toBe('modal');
+    });
+  });
+
+  describe('sanitizeUntrustedSnapshotOptions', () => {
+    it('takes the depth, excluded types and the page or modal scope only', () => {
+      expect(CLR_CONTEXT_UNTRUSTED_OPTION_KEYS).toEqual(['depth', 'excludeTypes', 'root']);
+      expect(
+        sanitizeUntrustedSnapshotOptions({
+          depth: 2,
+          excludeTypes: ['navigation', 7, 'x'.repeat(40)],
+          excludeSelectors: ['nav'],
+          root: 'modal',
+        })
+      ).toEqual({ depth: 2, excludeTypes: ['navigation'], root: 'modal' });
+      expect(sanitizeUntrustedSnapshotOptions({ depth: 0 })).toEqual({});
+    });
+
+    it('refuses a selector as the scope, and a value of the wrong kind', () => {
+      expect(sanitizeUntrustedSnapshotOptions({ root: 'main', depth: '5', excludeTypes: 'text' })).toEqual({});
+      expect(sanitizeUntrustedSnapshotOptions('nonsense')).toBeUndefined();
+    });
+
+    it('bounds the type list an untrusted caller may send', () => {
+      const junk = Array.from({ length: 60 }, (_, index) => `junk-${index}`);
+      expect(sanitizeUntrustedSnapshotOptions({ excludeTypes: junk })?.excludeTypes?.length).toBe(50);
+    });
+  });
+
+  describe('the exported constants', () => {
+    it('cannot be changed by an application, since they decide what every snapshot and caller gets', () => {
       expect(Object.isFrozen(CLR_CONTEXT_DEFAULT_OPTIONS)).toBe(true);
       expect(Object.isFrozen(CLR_CONTEXT_DEFAULT_OPTIONS.excludeTypes)).toBe(true);
+      expect(Object.isFrozen(CLR_CONTEXT_UNTRUSTED_OPTION_KEYS)).toBe(true);
     });
   });
 });

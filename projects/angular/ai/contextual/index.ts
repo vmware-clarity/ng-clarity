@@ -16,5 +16,13 @@ export {
   ClrContextIgnore,
   ClrContextRedact,
 } from '@clr/angular/utils';
+// The host class stays internal so the application-wide options always apply.
+export { CLR_CONTEXT_PROTOCOL, clrRequestHostContext } from './iframe/context-frame-bridge';
+export type {
+  ClrContextFrameHostOptions,
+  ClrContextFrameRequest,
+  ClrContextFrameRequestOptions,
+  ClrContextFrameResponse,
+} from './iframe/context-frame-bridge';
 export * from './context';
 export * from './contextual.module';
