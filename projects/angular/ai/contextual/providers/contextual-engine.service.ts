@@ -31,10 +31,7 @@ import { jsonSafe, REGION_DEPTH, ROUTE_DATA_DEPTH } from '../json-safe';
 import { ContextRefRegistryService } from '../mutation/context-ref-registry.service';
 import { availableRoutes } from '../routes';
 import { CLR_PAGE_CONTEXT_SCHEMA_VERSION } from '../schema';
-import {
-  ResolvedSnapshotOptions,
-  warnIfExclusionsAreNotLists,
-} from '../snapshot-options';
+import { ResolvedSnapshotOptions, warnIfExclusionsAreNotLists } from '../snapshot-options';
 
 /** How long a snapshot waits for each asynchronous provider by default. */
 const DEFAULT_SOURCE_TIMEOUT_MS = 2000;
