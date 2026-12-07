@@ -10,14 +10,18 @@ import {
   CLR_CONTEXT_IGNORE_ATTRIBUTE,
   CLR_CONTEXT_REDACT_ATTRIBUTE,
   isContextHidden,
-  isWithinContextHidden,
 } from '@clr/angular/utils';
 
 import { CONTROL_SELECTOR } from './tables/selectors';
 
 /** Whether the element is in hidden, inert or ignored markup, or in a region `withheld` selects. */
 export function isHiddenFromContext(element: Element, withheld = ''): boolean {
-  return isWithinContextHidden(element) || (!!withheld && !!element.closest(withheld));
+  for (let node: Element | null = element; node; node = node.parentElement) {
+    if (isContextHidden(node)) {
+      return true;
+    }
+  }
+  return !!withheld && !!element.closest(withheld);
 }
 
 /** {@link isHiddenFromContext} judged on the element alone, for a walk that has already judged its ancestors. */
