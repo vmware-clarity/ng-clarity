@@ -537,7 +537,7 @@ describe('ClrContextService, slotted content', () => {
     document.body.appendChild(page);
     const root = (page.querySelector('card-host') as HTMLElement).attachShadow({ mode: 'open' });
     root.innerHTML = '<div><slot></slot></div><button>Pay</button>';
-    markContext(root.querySelector('div') as Element, 'redact');
+    (root.querySelector('div') as Element).setAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE, '');
   });
 
   afterEach(() => page.remove());
