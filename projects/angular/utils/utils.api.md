@@ -906,6 +906,11 @@ export const commonStringsDefault: ClrCommonStrings;
 // @public (undocumented)
 export const CONDITIONAL_DIRECTIVES: Type<any>[];
 
+// Warning: (ae-internal-missing-underscore) The name "contextText" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export function contextText(element: Element, skip?: (descendant: Element) => boolean): string;
+
 // @public (undocumented)
 export function customFocusableItemProvider<T>(implementation: Type<T>): (Type<T> | {
     provide: typeof FocusableItem;
@@ -1028,6 +1033,11 @@ export class FocusService {
 // @public (undocumented)
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6 | '1' | '2' | '3' | '4' | '5' | '6';
 
+// Warning: (ae-internal-missing-underscore) The name "holdsContextWithheld" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export function holdsContextWithheld(element: Element): boolean;
+
 // @public
 export class HostWrapper<W> implements Injector {
     constructor(containerType: Type<W>, vcr: ViewContainerRef, index?: number);
@@ -1094,6 +1104,11 @@ export function isBooleanAttributeSet(value: string | boolean): boolean;
 //
 // @internal
 export function isContextHidden(element: Element): boolean;
+
+// Warning: (ae-internal-missing-underscore) The name "isContextWithheld" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export function isContextWithheld(element: Element): boolean;
 
 // @public (undocumented)
 export function isKeyEitherLetterOrNumber(event: KeyboardEvent): boolean;
@@ -1206,6 +1221,11 @@ export class MockFocusableItem implements FocusableItem {
 
 // @public
 export function noopAnimations(): boolean;
+
+// Warning: (ae-internal-missing-underscore) The name "normalizeContextText" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export function normalizeContextText(text: string): string;
 
 // @public (undocumented)
 export const OUSTIDE_CLICK_DIRECTIVES: Type<any>[];
