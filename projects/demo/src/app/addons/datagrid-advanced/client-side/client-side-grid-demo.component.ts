@@ -141,10 +141,15 @@ export class ClientSideDatagridDemoComponent {
     this.exportConfig = this.getExportProperties();
     this.failingExportConfig = {
       ...this.exportConfig,
-      sort: true,
-      sortFunction: () => {
-        throw new Error('Simulated export failure');
-      },
+      // Every export reads the column names for the CSV header, so this fails whatever is exported.
+      columnDefinitions: [
+        {
+          field: 'name',
+          get displayName(): string {
+            throw new Error('Simulated export failure');
+          },
+        },
+      ],
     };
   }
 
