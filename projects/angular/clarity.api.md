@@ -2404,6 +2404,7 @@ export interface ClrComponentContext {
     children?: ClrComponentContext[];
     element?: string;
     label?: string;
+    ref?: string;
     state?: Record<string, unknown>;
     type: string;
 }
@@ -4277,6 +4278,8 @@ export abstract class ClrDateInputBase extends WrappedFormControl<ClrDateContain
     // (undocumented)
     ngAfterViewInit(): void;
     // (undocumented)
+    ngOnDestroy(): void;
+    // (undocumented)
     ngOnInit(): void;
     // (undocumented)
     onValueChange(target: HTMLInputElement): void;
@@ -4587,6 +4590,26 @@ export class ClrDropdownTrigger {
 //
 // @internal
 export type ClrElementContextCallback = (options?: Required<ClrContextSnapshotOptions>) => Partial<ClrPublishedContext> | null | undefined;
+
+// Warning: (ae-internal-missing-underscore) The name "ClrElementMutation" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export type ClrElementMutation = {
+    value: unknown;
+    refused?: undefined;
+} | {
+    refused: string;
+    value?: undefined;
+};
+
+// Warning: (ae-internal-missing-underscore) The name "ClrElementMutator" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export interface ClrElementMutator {
+    coerce?(proposed: unknown, options?: Required<ClrContextSnapshotOptions>): ClrElementMutation;
+    ownsContents?: boolean;
+    write?(proposed: unknown, options?: Required<ClrContextSnapshotOptions>): ClrElementMutation;
+}
 
 // @public (undocumented)
 export class ClrEmphasisModule {
@@ -9782,6 +9805,11 @@ export const eCheckIconName = "e-check";
 // @internal
 export function elementContextOf(host: Element): ClrElementContextCallback | undefined;
 
+// Warning: (ae-internal-missing-underscore) The name "elementMutatorOf" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export function elementMutatorOf(host: Element): ClrElementMutator | undefined;
+
 // @public (undocumented)
 export const ellipsisGridCircleIcon: IconShapeTuple;
 
@@ -11245,6 +11273,11 @@ export const processOnVmIconName = "process-on-vm";
 //
 // @internal
 export function publishElementContext(host: Element, callback: ClrElementContextCallback): () => void;
+
+// Warning: (ae-internal-missing-underscore) The name "publishElementMutator" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export function publishElementMutator(host: Element, mutator: ClrElementMutator): () => void;
 
 // @public (undocumented)
 export const qrCodeIcon: IconShapeTuple;

@@ -11,6 +11,7 @@ import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { ElementRef } from '@angular/core';
 import { EventEmitter } from '@angular/core';
 import { FactoryProvider } from '@angular/core';
+import { FormControlStatus } from '@angular/forms';
 import { FormGroup } from '@angular/forms';
 import * as i0 from '@angular/core';
 import * as i2_2 from '@angular/common';
@@ -31,6 +32,7 @@ import { Subject } from 'rxjs';
 import { Subscription } from 'rxjs';
 import { TemplateRef } from '@angular/core';
 import { Type } from '@angular/core';
+import { ValidationErrors } from '@angular/forms';
 import { ViewContainerRef } from '@angular/core';
 
 // @public
@@ -38,6 +40,9 @@ export const CLR_CONTEXT_IGNORE_ATTRIBUTE = "data-clr-context-ignore";
 
 // @public
 export const CLR_CONTEXT_REDACT_ATTRIBUTE = "data-clr-context-redact";
+
+// @public
+export const CLR_MUTATION_OPERATIONS_SCHEMA: Readonly<Record<string, unknown>>;
 
 // @public
 export const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>>;
@@ -60,6 +65,7 @@ export interface ClrComponentContext {
     children?: ClrComponentContext[];
     element?: string;
     label?: string;
+    ref?: string;
     state?: Record<string, unknown>;
     type: string;
 }
@@ -192,7 +198,73 @@ export interface ClrContextSnapshotOptions {
 export function clrDiffContext(previous: ClrPageContext | null, current: ClrPageContext): ClrContextChange;
 
 // @public
+export type ClrElementMutationResult = {
+    operation: 'setValue';
+    ref: string;
+    applied: true;
+    value: unknown;
+    previous: unknown;
+    status?: FormControlStatus;
+    errors?: ValidationErrors;
+    refused?: never;
+    detail?: never;
+} | {
+    operation: 'setValue';
+    ref: string;
+    applied: false;
+    refused: ClrMutationRefusal;
+    detail: string;
+    value?: never;
+    previous?: never;
+    status?: never;
+    errors?: never;
+};
+
+// @public
 export function clrIsEmptyContextChange(change: ClrContextChange): boolean;
+
+// @public
+export type ClrMutationOperation = ClrSetValueOperation | ClrNavigateOperation;
+
+// @public
+export type ClrMutationRefusal = 'stale' | 'unavailable' | 'unsupported' | 'invalid';
+
+// @public
+export type ClrMutationResult = ClrElementMutationResult | ClrNavigationMutationResult;
+
+// @public
+export class ClrMutationService {
+    apply(operations: ClrMutationOperation[], scope?: ClrContextSnapshotOptions): Promise<ClrMutationResult[]>;
+    // (undocumented)
+    static ɵfac: i0.ɵɵFactoryDeclaration<ClrMutationService, never>;
+    // (undocumented)
+    static ɵprov: i0.ɵɵInjectableDeclaration<any>;
+}
+
+// @public
+export interface ClrNavigateOperation {
+    operation: 'navigate';
+    params?: Record<string, string>;
+    path: string;
+    queryParams?: Record<string, string>;
+}
+
+// @public
+export type ClrNavigationMutationResult = {
+    operation: 'navigate';
+    path: string;
+    applied: true;
+    url: string;
+    refused?: never;
+    detail?: never;
+} | {
+    operation: 'navigate';
+    path: string;
+    applied: false;
+    refused: ClrMutationRefusal;
+    detail: string;
+    url?: string;
+};
 
 // @public
 export interface ClrPageContext {
@@ -227,6 +299,13 @@ export interface ClrRouteContext {
     path?: string;
     queryParams?: Record<string, string | string[]>;
     url: string;
+}
+
+// @public
+export interface ClrSetValueOperation {
+    operation: 'setValue';
+    ref: string;
+    value: unknown;
 }
 
 // (No @packageDocumentation comment for this package)

@@ -239,6 +239,85 @@ inject(ClrContextService).configure({
 });
 `;
 
+const REFS_EXAMPLE = `
+{
+  "type": "combobox",
+  "element": "clr-combobox",
+  "ref": "e0c9h3tzp",
+  "label": "Cluster",
+  "state": { "options": ["Alpha cluster", "Beta cluster"], "value": null }
+}
+`;
+
+const APPLY_EXAMPLE = `
+// In the component: private readonly mutation = inject(ClrMutationService);
+const results = await this.mutation.apply([
+  { operation: 'setValue', ref: 'e7mq2k4xa', value: 'Ada' },
+  { operation: 'setValue', ref: 'e0c9h3tzp', value: 'Beta cluster' },
+  { operation: 'setValue', ref: 'e5bw81nre', value: '2026-03-06' },
+  { operation: 'setValue', ref: 'e2kd6v0sm', value: ['esx-01', 'esx-02'] },
+  { operation: 'setValue', ref: 'e9yx4q7lf', value: null }, // empties the field
+]);
+
+// What each operation did: ClrMutationResult[]. Take a snapshot to see the page as it is now.
+const page = await this.context.snapshot();
+`;
+
+const RESULT_EXAMPLE = `
+[
+  {
+    "operation": "setValue",
+    "ref": "e7mq2k4xa",
+    "applied": true,
+    "value": "Ada",
+    "previous": "",
+    "status": "VALID"
+  },
+  {
+    "operation": "setValue",
+    "ref": "e0c9h3tzp",
+    "applied": true,
+    "value": "Beta cluster",
+    "previous": null,
+    "status": "VALID"
+  },
+  {
+    "operation": "setValue",
+    "ref": "e3pn5j2wd",
+    "applied": true,
+    "value": "",
+    "previous": "seed",
+    "status": "INVALID",
+    "errors": { "required": true }
+  },
+  {
+    "operation": "setValue",
+    "ref": "e0c9h3tzp",
+    "applied": false,
+    "refused": "invalid",
+    "detail": "No such option. The options are: \\"Alpha cluster\\", \\"Beta cluster\\"."
+  },
+  {
+    "operation": "setValue",
+    "ref": "e8ht0r6gu",
+    "applied": false,
+    "refused": "stale",
+    "detail": "The ref names nothing on the page now: the node is gone or changed since the snapshot. Take a new snapshot and use its refs."
+  }
+]
+`;
+
+const NAVIGATE_EXAMPLE = `
+const [result] = await this.mutation.apply([
+  { operation: 'navigate', path: 'clusters/:id', params: { id: '42' }, queryParams: { tab: 'hosts' } },
+]);
+
+result;
+// { operation: 'navigate', path: 'clusters/:id', applied: true, url: '/clusters/42?tab=hosts' }
+// or, when a guard refused: { operation: 'navigate', path: 'clusters/:id', applied: false,
+//   refused: 'unavailable', detail: 'The application did not go there: …', url: '/' }
+`;
+
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './contextual-engine.demo.html',
@@ -269,6 +348,10 @@ export class ContextualEngineDemo extends ClarityDocComponent {
   changesExample = CHANGES_EXAMPLE;
   elementContextExample = ELEMENT_CONTEXT_EXAMPLE;
   extractorExample = EXTRACTOR_EXAMPLE;
+  refsExample = REFS_EXAMPLE;
+  applyExample = APPLY_EXAMPLE;
+  resultExample = RESULT_EXAMPLE;
+  navigateExample = NAVIGATE_EXAMPLE;
 
   constructor() {
     super('contextual-engine');

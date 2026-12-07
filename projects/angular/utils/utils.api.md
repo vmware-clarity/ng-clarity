@@ -441,6 +441,7 @@ export interface ClrComponentContext {
     children?: ClrComponentContext[];
     element?: string;
     label?: string;
+    ref?: string;
     state?: Record<string, unknown>;
     type: string;
 }
@@ -507,6 +508,26 @@ export class ClrDestroyService extends Subject<void> implements OnDestroy {
 //
 // @internal
 export type ClrElementContextCallback = (options?: Required<ClrContextSnapshotOptions>) => Partial<ClrPublishedContext> | null | undefined;
+
+// Warning: (ae-internal-missing-underscore) The name "ClrElementMutation" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export type ClrElementMutation = {
+    value: unknown;
+    refused?: undefined;
+} | {
+    refused: string;
+    value?: undefined;
+};
+
+// Warning: (ae-internal-missing-underscore) The name "ClrElementMutator" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export interface ClrElementMutator {
+    coerce?(proposed: unknown, options?: Required<ClrContextSnapshotOptions>): ClrElementMutation;
+    ownsContents?: boolean;
+    write?(proposed: unknown, options?: Required<ClrContextSnapshotOptions>): ClrElementMutation;
+}
 
 // @public (undocumented)
 export class ClrExpandableAnimation extends BaseExpandableAnimation implements OnChanges {
@@ -953,6 +974,11 @@ export class DomAdapter {
 // @internal
 export function elementContextOf(host: Element): ClrElementContextCallback | undefined;
 
+// Warning: (ae-internal-missing-underscore) The name "elementMutatorOf" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export function elementMutatorOf(host: Element): ClrElementMutator | undefined;
+
 // @public (undocumented)
 export class EmptyAnchor {
     // (undocumented)
@@ -1259,6 +1285,11 @@ export function preventArrowKeyScroll(event: KeyboardEvent): void;
 //
 // @internal
 export function publishElementContext(host: Element, callback: ClrElementContextCallback): () => void;
+
+// Warning: (ae-internal-missing-underscore) The name "publishElementMutator" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export function publishElementMutator(host: Element, mutator: ClrElementMutator): () => void;
 
 // @public (undocumented)
 export class ScrollingService {

@@ -71,6 +71,7 @@ export const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>> = {
       required: ['type'],
       properties: {
         type: { type: 'string' },
+        ref: { type: 'string' },
         element: { type: 'string' },
         label: { type: 'string' },
         state: { type: 'object' },
