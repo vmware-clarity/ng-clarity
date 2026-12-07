@@ -9141,7 +9141,9 @@ export const containerVolumeIcon: IconShapeTuple;
 // @public (undocumented)
 export const containerVolumeIconName = "container-volume";
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "contextText" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export function contextText(element: Element, skip?: (descendant: Element) => boolean): string;
 
 // @public (undocumented)
@@ -10301,7 +10303,9 @@ export const historyIcon: IconShapeTuple;
 // @public (undocumented)
 export const historyIconName = "history";
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "holdsContextWithheld" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export function holdsContextWithheld(element: Element): boolean;
 
 // @public (undocumented)
@@ -10531,7 +10535,9 @@ export function isBooleanAttributeSet(value: string | boolean): boolean;
 // @internal
 export function isContextHidden(element: Element): boolean;
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "isContextWithheld" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export function isContextWithheld(element: Element): boolean;
 
 // @public (undocumented)
@@ -10998,7 +11004,9 @@ export const nodesIconName = "nodes";
 // @public
 export function noopAnimations(): boolean;
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "normalizeContextText" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export function normalizeContextText(text: string): string;
 
 // @public (undocumented)

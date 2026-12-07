@@ -37,12 +37,10 @@ export function isContextHidden(element: Element): boolean {
   return element.matches(CLR_CONTEXT_HIDDEN_SELECTOR);
 }
 
-/** Whether the element, or an ancestor, is hidden from page-context tooling. */
-export function isWithinContextHidden(element: Element): boolean {
-  return !!element.closest(CLR_CONTEXT_HIDDEN_SELECTOR);
-}
-
-/** Whether page-context tooling reads no text from the element: hidden, ignored, redacted or an editing host. */
+/**
+ * Whether page-context tooling reads no text from the element: hidden, ignored, redacted or an editing host.
+ * @internal
+ */
 export function isContextWithheld(element: Element): boolean {
   return (
     isContextHidden(element) ||
@@ -51,7 +49,10 @@ export function isContextWithheld(element: Element): boolean {
   );
 }
 
-/** Whether something inside the element is {@link isContextWithheld}. */
+/**
+ * Whether something inside the element is {@link isContextWithheld}.
+ * @internal
+ */
 export function holdsContextWithheld(element: Element): boolean {
   return Array.from(element.querySelectorAll('*')).some(isContextWithheld);
 }

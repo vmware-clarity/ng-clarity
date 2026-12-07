@@ -906,7 +906,9 @@ export const commonStringsDefault: ClrCommonStrings;
 // @public (undocumented)
 export const CONDITIONAL_DIRECTIVES: Type<any>[];
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "contextText" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export function contextText(element: Element, skip?: (descendant: Element) => boolean): string;
 
 // @public (undocumented)
@@ -1031,7 +1033,9 @@ export class FocusService {
 // @public (undocumented)
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6 | '1' | '2' | '3' | '4' | '5' | '6';
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "holdsContextWithheld" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export function holdsContextWithheld(element: Element): boolean;
 
 // @public
@@ -1101,7 +1105,9 @@ export function isBooleanAttributeSet(value: string | boolean): boolean;
 // @internal
 export function isContextHidden(element: Element): boolean;
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "isContextWithheld" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export function isContextWithheld(element: Element): boolean;
 
 // @public (undocumented)
@@ -1216,7 +1222,9 @@ export class MockFocusableItem implements FocusableItem {
 // @public
 export function noopAnimations(): boolean;
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "normalizeContextText" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export function normalizeContextText(text: string): string;
 
 // @public (undocumented)
