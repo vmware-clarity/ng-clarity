@@ -154,7 +154,7 @@
 .interface-schema {
   margin-top: 0.5rem;
   white-space: pre-wrap;
-  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .interface-schema {
@@ -167,7 +167,7 @@
 
   code {
     white-space: pre-wrap;
-    word-break: break-word;
+    overflow-wrap: anywhere;
   }
 }
 
