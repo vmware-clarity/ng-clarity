@@ -189,9 +189,9 @@ export class PageContextForChat {
       return {};
     }
     // Send the difference only: change.previous and change.current are whole snapshots.
-    const { added, removed, changed, routeChanged, regionsChanged, titleChanged, viewChanged } = change;
+    const { added, removed, changed, routeChanged, providedChanged, titleChanged, viewChanged } = change;
     return {
-      pageChanged: { added, removed, changed, routeChanged, regionsChanged, titleChanged, viewChanged },
+      pageChanged: { added, removed, changed, routeChanged, providedChanged, titleChanged, viewChanged },
     };
   }
 }

@@ -8,7 +8,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { CLR_CONTEXT_REDACT_ATTRIBUTE, ClrPublishedContext } from '@clr/angular/utils';
+import { CLR_CONTEXT_IGNORE_ATTRIBUTE, CLR_CONTEXT_REDACT_ATTRIBUTE, ClrPublishedContext } from '@clr/angular/utils';
 import { onTestFinished } from 'vitest';
 
 import { ContextRegistryService } from './context-registry.service';
@@ -361,7 +361,7 @@ describe('ClrContextService, identifying the application and view', () => {
   it('versions every snapshot and names the host when no application is configured', async () => {
     const snapshot = await TestBed.inject(ClrContextService).snapshot(quiet);
 
-    expect(snapshot.schemaVersion).toBe('2');
+    expect(snapshot.schemaVersion).toBe('1');
     expect(snapshot.application).toEqual({ id: document.location.hostname });
     expect(snapshot.metadata).toBeUndefined();
   });
@@ -402,12 +402,12 @@ describe('ClrContextService, identifying the application and view', () => {
   it('leaves out view metadata in an ignored, redacted or excluded region', async () => {
     annotateWith(page, () => ({ state: { accountSecret: 's3cr3t' } }));
     const engine = configuredService({ scope: { root: '.test-page' } });
-    for (const mark of ['ignore', 'redact'] as const) {
-      const unmark = markContext(document.body, mark);
+    for (const attribute of [CLR_CONTEXT_IGNORE_ATTRIBUTE, CLR_CONTEXT_REDACT_ATTRIBUTE]) {
+      document.body.setAttribute(attribute, '');
       try {
-        expect(JSON.stringify(await engine.snapshot(quiet)), mark).not.toContain('s3cr3t');
+        expect(JSON.stringify(await engine.snapshot(quiet)), attribute).not.toContain('s3cr3t');
       } finally {
-        unmark();
+        document.body.removeAttribute(attribute);
       }
     }
     expect(JSON.stringify(await engine.snapshot({ ...quiet, excludeSelectors: ['.test-page'] }))).not.toContain(
@@ -444,14 +444,14 @@ describe('ClrContextService, reading only enabled views', () => {
   let annotation: Partial<ClrPublishedContext> | null;
   let removeAnnotation: () => void;
   let engine: ClrContextService;
-  let registry: ClrContextRegistryService;
+  let registry: ContextRegistryService;
 
   beforeEach(() => {
     annotation = null;
     removeAnnotation = annotate(document.body, () => annotation);
     TestBed.configureTestingModule({});
     engine = configuredService({ application: { id: 'inventory' }, views: 'enabled' });
-    registry = TestBed.inject(ClrContextRegistryService);
+    registry = TestBed.inject(ContextRegistryService);
   });
 
   afterEach(() => removeAnnotation());
@@ -462,11 +462,11 @@ describe('ClrContextService, reading only enabled views', () => {
 
     const snapshot = await engine.snapshot();
     expect(snapshot).toEqual({
-      schemaVersion: '2',
+      schemaVersion: '1',
       application: { id: 'inventory' },
       enabled: false,
       title: '',
-      regions: [],
+      provided: [],
       components: [],
       collectedAt: expect.any(String),
     });
@@ -482,7 +482,7 @@ describe('ClrContextService, reading only enabled views', () => {
     expect(snapshot.enabled).toBe(true);
     expect(snapshot.metadata).toEqual({ purpose: 'Lists hosts' });
     expect(snapshot.title).toBe(document.title);
-    expect(snapshot.regions).toEqual([{ type: 'region', label: 'Hosts' }]);
+    expect(snapshot.provided).toEqual([{ type: 'region', label: 'Hosts' }]);
   });
 });
 
@@ -496,7 +496,7 @@ describe('ClrContextService, a view that changes while providers answer', () => 
     TestBed.configureTestingModule({});
     const engine = configuredService({ application: { id: 'inventory' } });
     let answer: (context: ClrComponentContext) => void = () => undefined;
-    TestBed.inject(ClrContextRegistryService).register({
+    TestBed.inject(ContextRegistryService).register({
       getClrContext: () =>
         view === 'hosts' ? new Promise(resolve => (answer = resolve)) : { type: 'region', label: 'VMs' },
     });
@@ -521,7 +521,7 @@ describe('ClrContextService, a view that changes while providers answer', () => 
     const engine = TestBed.inject(ClrContextService);
     const router = TestBed.inject(Router);
     const answers: ((context: ClrComponentContext) => void)[] = [];
-    TestBed.inject(ClrContextRegistryService).register({
+    TestBed.inject(ContextRegistryService).register({
       getClrContext: () => new Promise(resolve => answers.push(resolve)),
     });
     await router.navigateByUrl('/hosts');
@@ -536,7 +536,7 @@ describe('ClrContextService, a view that changes while providers answer', () => 
 
     const result = await snapshot;
     expect(result.route?.url).toBe('/vms');
-    expect(result.regions).toEqual([{ type: 'region', label: 'VMs' }]);
+    expect(result.provided).toEqual([{ type: 'region', label: 'VMs' }]);
   });
 });
 

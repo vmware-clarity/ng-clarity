@@ -8,18 +8,13 @@
 import { isPlatformBrowser } from '@angular/common';
 import { DOCUMENT, inject, Injectable, isDevMode, PLATFORM_ID } from '@angular/core';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
-import {
-  CLR_CONTEXT_IGNORE_ATTRIBUTE,
-  CLR_CONTEXT_REDACT_ATTRIBUTE,
-  publishElementContext,
-  usableSelectors,
-} from '@clr/angular/utils';
+import { CLR_CONTEXT_IGNORE_ATTRIBUTE, CLR_CONTEXT_REDACT_ATTRIBUTE, usableSelectors } from '@clr/angular/utils';
 
 import { ContextRegistryService } from './context-registry.service';
 import { ContextScopeService } from './context-scope.service';
 import { usableTimeout } from '../attempt';
 import { conformingSnapshot } from '../conform';
-import { annotationContext, viewAnnotationHosts } from '../dom/annotations';
+import { annotate, annotationContext, viewAnnotationHosts } from '../dom/annotations';
 import { ClrContextDomExtractor } from '../dom/dom-context-collector';
 import { closestAcrossShadow } from '../dom/shadow';
 import { collectContextTreeWithin, engineScope } from '../dom/walk';
@@ -106,10 +101,19 @@ export class ClrContextService {
     return annotate(element, () => read() ?? null);
   }
 
-  /** A fresh snapshot of the page, with `options` applied over the configured scope. */
-  snapshot(options?: ClrContextSnapshotOptions): Promise<ClrPageContext> {
+  /**
+   * Registers context that no element shows, such as the signed-in user's role; it is asked on every snapshot and
+   * reported in `provided`. Context about an element goes on it with `[clrContext]` or `publish()`. Returns the
+   * teardown, typically called from `ngOnDestroy`.
+   */
+  register(provider: ClrContextProvider): () => void {
+    return this.contextRegistry.register(provider);
+  }
+
+  /** A fresh snapshot of the page, with `scope` applied over the configured one. */
+  snapshot(scope?: ClrContextSnapshotOptions): Promise<ClrPageContext> {
     // What leaves the page always matches the schema a backend validates with.
-    return this.readAsync(options).then(conformingSnapshot);
+    return this.readAsync(scope).then(conformingSnapshot);
   }
 
   /**
@@ -177,13 +181,13 @@ export class ClrContextService {
 
   private read(options: ClrContextSnapshotOptions | undefined): ClrPageContext {
     this.snapshotTaken = true;
-    const resolved = resolveSnapshotOptions(withCallOptions(this.scope, options));
+    const resolved = this.contextScope.resolve(options);
     const snapshot = this.viewSnapshot(resolved);
     if (!snapshot.enabled) {
       return snapshot;
     }
-    const regions = this.contextRegistry.collect(resolved.maxTextLength);
-    return this.describePage(snapshot, resolved, regions);
+    const provided = this.contextRegistry.collect(resolved.maxTextLength);
+    return this.describePage(snapshot, resolved, provided);
   }
 
   /**
@@ -192,13 +196,13 @@ export class ClrContextService {
    */
   private async readAsync(options: ClrContextSnapshotOptions | undefined, retries = 1): Promise<ClrPageContext> {
     this.snapshotTaken = true;
-    const resolved = resolveSnapshotOptions(withCallOptions(this.scope, options));
+    const resolved = this.contextScope.resolve(options);
     const view = this.viewSnapshot(resolved);
     if (!view.enabled) {
       return view;
     }
     const address = this.address();
-    const regions = await this.contextRegistry.collectAsync(
+    const provided = await this.contextRegistry.collectAsync(
       resolved.maxTextLength,
       usableTimeout(this.config.timeoutMs, DEFAULT_SOURCE_TIMEOUT_MS)
     );
@@ -212,7 +216,7 @@ export class ClrContextService {
       return retries > 0 ? this.readAsync(options, retries - 1) : this.read(options);
     }
     // The page is read once providers have answered, so a region redacted meanwhile is read as it is now.
-    return this.describePage(snapshot, resolved, regions);
+    return this.describePage(snapshot, resolved, provided);
   }
 
   private describePage(
