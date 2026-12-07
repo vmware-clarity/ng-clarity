@@ -30,8 +30,8 @@ export interface ClrContextChange {
   changed: ClrComponentContextChange[];
   /** Whether the route or URL differs. */
   routeChanged: boolean;
-  /** Whether the application's annotations differ. */
-  regionsChanged: boolean;
+  /** Whether what the registered providers report, `provided`, differs. */
+  providedChanged: boolean;
   /** Whether the document title differs. */
   titleChanged: boolean;
 }
@@ -45,7 +45,7 @@ export function clrDiffContext(previous: ClrPageContext | null, current: ClrPage
     removed: [],
     changed: [],
     routeChanged: !previous || serialize(previous.route) !== serialize(current.route) || previous.url !== current.url,
-    regionsChanged: !previous || serialize(previous.regions) !== serialize(current.regions),
+    providedChanged: !previous || serialize(previous.provided) !== serialize(current.provided),
     titleChanged: !previous || previous.title !== current.title,
   };
   diffTree(previous?.components ?? [], current.components, change);
@@ -59,7 +59,7 @@ export function clrIsEmptyContextChange(change: ClrContextChange): boolean {
     !change.removed.length &&
     !change.changed.length &&
     !change.routeChanged &&
-    !change.regionsChanged &&
+    !change.providedChanged &&
     !change.titleChanged
   );
 }

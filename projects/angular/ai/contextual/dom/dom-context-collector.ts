@@ -10,7 +10,6 @@ import { ClrContextSnapshotOptions } from '@clr/angular/utils';
 import { ClrContextDomExtractor, ClrContextTreeResult, collectContextTreeWithin } from './walk';
 import { resolveSnapshotOptions } from '../snapshot-options';
 
-export { CLR_CONTEXT_DEFAULT_OPTIONS } from '../snapshot-options';
 export type { ClrContextDomExtractor, ClrContextTreeResult } from './walk';
 
 /**

@@ -12,11 +12,11 @@ import { ClrComponentContext, ClrContextProvider, ClrPublishedContext } from '..
 import { jsonSafe, REGION_DEPTH } from '../json-safe';
 
 /**
- * Registry of live context providers for what no element shows, such as the signed-in user's role; they are
- * polled at snapshot time, so nothing goes stale. Context about an element goes on it with `[clrContext]`.
+ * The live providers registered with `ClrContextService.register()`, for what no element shows; they are polled at
+ * snapshot time, so nothing goes stale.
  */
 @Injectable({ providedIn: 'root' })
-export class ClrContextRegistryService {
+export class ContextRegistryService {
   private readonly providers: ClrContextProvider[] = [];
   /** Answers still pending, shared by every snapshot taken until they settle. */
   private readonly pending = new Map<ClrContextProvider, Promise<ClrPublishedContext | null>>();
@@ -29,19 +29,9 @@ export class ClrContextRegistryService {
     return () => this.unregister(provider);
   }
 
-  /** Removes a provider, typically from `ngOnDestroy`. */
-  unregister(provider: ClrContextProvider): void {
-    const index = this.providers.indexOf(provider);
-    if (index > -1) {
-      this.providers.splice(index, 1);
-      this.pending.delete(provider);
-    }
-  }
-
   /**
    * Polls live providers, skipping ones that return `null` or throw; a pending one is reported as `clr-loading`.
    * Text longer than `maxTextLength` is cut.
-   * @internal The engine calls it while taking a snapshot.
    */
   collect(maxTextLength?: number): ClrComponentContext[] {
     return this.poll().flatMap(({ result }) =>
@@ -52,7 +42,6 @@ export class ClrContextRegistryService {
   /**
    * Like {@link collect}, awaiting each pending provider for up to `timeoutMs` (2 seconds by default).
    * One that fails or takes longer is reported as `clr-unavailable`, and one unregistered meanwhile is left out.
-   * @internal The engine calls it while taking a snapshot.
    */
   async collectAsync(maxTextLength?: number, timeout?: number): Promise<ClrComponentContext[]> {
     const timeoutMs = usableTimeout(timeout, DEFAULT_TIMEOUT_MS);
@@ -67,6 +56,14 @@ export class ClrContextRegistryService {
       }
       return answer === TIMED_OUT ? [{ type: UNAVAILABLE_TYPE }] : listOf(reported(answer, maxTextLength));
     });
+  }
+
+  private unregister(provider: ClrContextProvider): void {
+    const index = this.providers.indexOf(provider);
+    if (index > -1) {
+      this.providers.splice(index, 1);
+      this.pending.delete(provider);
+    }
   }
 
   private async settle(
