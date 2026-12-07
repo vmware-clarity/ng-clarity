@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { computed, contentChild, Directive, OnDestroy, Optional, signal } from '@angular/core';
+import { computed, contentChild, Directive, OnDestroy, Optional } from '@angular/core';
 import { NgControl } from '@angular/forms';
 import { Subscription } from 'rxjs';
 
@@ -20,26 +20,17 @@ import { NgControlService } from './providers/ng-control.service';
 
 @Directive()
 export abstract class ClrAbstractContainer implements OnDestroy {
-  controls: NgControl[] = [];
-
   protected subscriptions: Subscription[] = [];
-
-  // Consumers could always assign these members. An assigned value wins over the query result;
-  // assigning `undefined` goes back to the query result.
-  private readonly assignedLabel = signal<ClrControlLabel | undefined>(undefined);
-  private readonly assignedSuccess = signal<ClrControlSuccess | undefined>(undefined);
-  private readonly assignedError = signal<ClrControlError | undefined>(undefined);
-  private readonly assignedHelper = signal<ClrControlHelper | undefined>(undefined);
 
   private readonly labelQuery = contentChild(ClrControlLabel);
   private readonly successQuery = contentChild(ClrControlSuccess);
   private readonly errorQuery = contentChild(ClrControlError);
   private readonly helperQuery = contentChild(ClrControlHelper);
 
-  private readonly touched = computed(() => this.trackedControls().some(control => control.touched));
+  private readonly touched = computed(() => this.controls.some(control => control.touched));
 
   private readonly state = computed(() => {
-    const statuses = this.trackedControls().map(control => control.status);
+    const statuses = this.controls.map(control => control.status);
 
     // These status values are mutually exclusive, so a control
     // cannot be both valid AND invalid or invalid AND disabled.
@@ -58,48 +49,39 @@ export abstract class ClrAbstractContainer implements OnDestroy {
     protected controlClassService: ControlClassService,
     protected ngControlService: NgControlService
   ) {
-    this.subscriptions.push(
-      ngControlService.controlsChanges.subscribe(controls => {
-        this.controls = controls;
-      })
-    );
-
     ngControlService.container = this;
   }
 
-  get label(): ClrControlLabel {
-    return (this.assignedLabel() ?? this.labelQuery()) as ClrControlLabel;
+  /**
+   * Templates and computeds that read it follow each control's status and touched state.
+   */
+  get controls(): NgControl[] {
+    // Read only to register the dependency: Angular reads status and touched untracked.
+    this.ngControlService.changes();
+    return this.ngControlService.controls;
   }
-  set label(value: ClrControlLabel | undefined) {
-    this.assignedLabel.set(value);
+
+  get label(): ClrControlLabel {
+    return this.labelQuery() as ClrControlLabel;
   }
 
   get controlSuccessComponent(): ClrControlSuccess {
-    return (this.assignedSuccess() ?? this.successQuery()) as ClrControlSuccess;
-  }
-  set controlSuccessComponent(value: ClrControlSuccess | undefined) {
-    this.assignedSuccess.set(value);
+    return this.successQuery() as ClrControlSuccess;
   }
 
   get controlErrorComponent(): ClrControlError {
-    return (this.assignedError() ?? this.errorQuery()) as ClrControlError;
-  }
-  set controlErrorComponent(value: ClrControlError | undefined) {
-    this.assignedError.set(value);
+    return this.errorQuery() as ClrControlError;
   }
 
   get controlHelperComponent(): ClrControlHelper {
-    return (this.assignedHelper() ?? this.helperQuery()) as ClrControlHelper;
-  }
-  set controlHelperComponent(value: ClrControlHelper | undefined) {
-    this.assignedHelper.set(value);
+    return this.helperQuery() as ClrControlHelper;
   }
 
   /**
    * The first control. Templates that read it follow its status and touched state.
    */
   get control() {
-    return this.trackedControls()[0];
+    return this.controls[0];
   }
 
   /**
@@ -175,10 +157,5 @@ export abstract class ClrAbstractContainer implements OnDestroy {
 
   addGrid() {
     return this.layoutService && !this.layoutService.isVertical();
-  }
-
-  private trackedControls() {
-    this.ngControlService.changes();
-    return this.ngControlService.controls;
   }
 }

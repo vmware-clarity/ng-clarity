@@ -13,7 +13,6 @@ import { By } from '@angular/platform-browser';
 import { ClrCommonFormsModule } from './common.module';
 import { ClrControlContainer } from './control-container';
 import { ClrForm } from './form';
-import { ClrControlLabel } from './label';
 import { ClrFormLayout } from './providers/layout.service';
 import { NgControlService } from './providers/ng-control.service';
 
@@ -298,19 +297,6 @@ describe('ClrControlContainer (zoneless, OnPush host)', () => {
       next.setValue('');
       await fixture.whenStable();
       expect(controlContainer(fixture).classList).toContain('clr-error');
-    });
-
-    it('keeps label and the subtext components assignable', () => {
-      const instance = fixture.debugElement.query(By.directive(ClrControlContainer)).componentInstance;
-      const queried = instance.label;
-      expect(queried).toBeDefined();
-
-      const replacement = {} as ClrControlLabel;
-      instance.label = replacement;
-      expect(instance.label).toBe(replacement);
-
-      instance.label = undefined;
-      expect(instance.label).toBe(queried);
     });
 
     it('stops following the control when destroyed', () => {
