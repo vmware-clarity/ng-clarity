@@ -40,6 +40,15 @@ export const CLR_CONTEXT_IGNORE_ATTRIBUTE = "data-clr-context-ignore";
 export const CLR_CONTEXT_REDACT_ATTRIBUTE = "data-clr-context-redact";
 
 // @public
+export const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>>;
+
+// @public
+export interface ClrApplicationContext {
+    id: string;
+    version?: string;
+}
+
+// @public
 export interface ClrAvailableRoute {
     lazy?: boolean;
     path: string;
@@ -93,14 +102,17 @@ export interface ClrContextChange {
     removed: ClrComponentContext[];
     routeChanged: boolean;
     titleChanged: boolean;
+    viewChanged: boolean;
 }
 
 // @public
 export interface ClrContextConfig {
+    application?: ClrApplicationContext;
     extractors?: ClrContextDomExtractor[];
     routes?: boolean;
     scope?: ClrContextSnapshotOptions;
     timeoutMs?: number;
+    views?: 'all' | 'enabled';
 }
 
 // @public
@@ -184,12 +196,16 @@ export function clrIsEmptyContextChange(change: ClrContextChange): boolean;
 
 // @public
 export interface ClrPageContext {
+    application: ClrApplicationContext;
     availableRoutes?: ClrAvailableRoute[];
     collectedAt: string;
     components: ClrComponentContext[];
+    enabled: boolean;
+    metadata?: Record<string, unknown>;
     modal?: true;
     provided: ClrComponentContext[];
     route?: ClrRouteContext;
+    schemaVersion: string;
     title: string;
     truncated?: boolean;
     url?: string;

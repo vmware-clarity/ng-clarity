@@ -9,6 +9,7 @@ export * from './interfaces/context.interface';
 export * from './providers/contextual-engine.service';
 export type { ClrContextDomExtractor } from './dom/dom-context-collector';
 export * from './diff';
+export { CLR_PAGE_CONTEXT_SCHEMA } from './schema';
 export {
   CLR_CONTEXT_IGNORE_ATTRIBUTE,
   CLR_CONTEXT_REDACT_ATTRIBUTE,
