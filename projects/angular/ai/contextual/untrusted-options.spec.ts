@@ -15,7 +15,7 @@ describe('withoutUrlDetails', () => {
       ...ENVELOPE,
       title: 'Statement for ACC-1',
       url: 'https://app.example/statements/1',
-      regions: [],
+      provided: [],
       components: [
         { type: 'frame', element: 'iframe', state: { title: 'Statement for ACC-2', url: 'https://plugin.example/x' } },
       ],
@@ -32,7 +32,7 @@ describe('withoutUrlDetails', () => {
       ...ENVELOPE,
       title: '',
       url: 'https://app.example/',
-      regions: [],
+      provided: [],
       components: [
         {
           type: 'textbox',
@@ -47,38 +47,38 @@ describe('withoutUrlDetails', () => {
     expect(shared.components[0].state).toEqual({ url: 'https://app.example/' });
   });
 
-  it('reduces the addresses in provider regions as well', () => {
+  it('reduces the addresses in provided context as well', () => {
     const shared = withoutUrlDetails({
       ...ENVELOPE,
       title: '',
       url: 'https://app.example/',
-      regions: [{ type: 'link', state: { href: 'https://app.example/accounts/ACC-1?token=x' } }],
+      provided: [{ type: 'link', state: { href: 'https://app.example/accounts/ACC-1?token=x' } }],
       components: [],
       collectedAt: '',
     });
 
-    expect(JSON.stringify(shared.regions)).not.toContain('ACC-');
+    expect(JSON.stringify(shared.provided)).not.toContain('ACC-');
   });
 });
 
 describe('withoutFormValues', () => {
-  it('withholds what the user entered in provider regions as well', () => {
+  it('withholds what the user entered in provided context as well', () => {
     const shared = withoutFormValues({
       ...ENVELOPE,
       title: '',
-      regions: [{ type: 'region', children: [{ type: 'textbox', label: 'Name', state: { value: 's3cr3t' } }] }],
+      provided: [{ type: 'region', children: [{ type: 'textbox', label: 'Name', state: { value: 's3cr3t' } }] }],
       components: [],
       collectedAt: '',
     });
 
-    expect(JSON.stringify(shared.regions)).not.toContain('s3cr3t');
+    expect(JSON.stringify(shared.provided)).not.toContain('s3cr3t');
   });
 
   it('says a node lost what it published, rather than leaving it looking empty', () => {
     const shared = withoutFormValues({
       ...ENVELOPE,
       title: '',
-      regions: [],
+      provided: [],
       components: [{ type: 'grid', element: 'app-picker', state: { rows: ['Alice'] } }],
       collectedAt: '',
     });
@@ -90,7 +90,7 @@ describe('withoutFormValues', () => {
     const shared = withoutFormValues({
       ...ENVELOPE,
       title: '',
-      regions: [],
+      provided: [],
       components: [
         {
           type: 'grid',
@@ -108,7 +108,7 @@ describe('withoutFormValues', () => {
     const shared = withoutFormValues({
       ...ENVELOPE,
       title: '',
-      regions: [],
+      provided: [],
       components: [
         { type: 'grid', state: { rowCount: 2, selectedRows: 1 } },
         { type: 'progressbar', label: 'Upload', state: { value: 40, max: 100 } },
@@ -130,7 +130,7 @@ describe('withoutFormValues', () => {
     const shared = withoutFormValues({
       ...ENVELOPE,
       title: '',
-      regions: [],
+      provided: [],
       components: [
         {
           type: 'grid',
@@ -148,7 +148,7 @@ describe('withoutFormValues', () => {
     const shared = withoutFormValues({
       ...ENVELOPE,
       title: '',
-      regions: [],
+      provided: [],
       components: [
         {
           type: 'group',
@@ -167,7 +167,7 @@ describe('withoutFormValues', () => {
     const shared = withoutFormValues({
       ...ENVELOPE,
       title: '',
-      regions: [],
+      provided: [],
       components: [
         { type: 'textbox', label: 'Empty', state: { value: '', required: true } },
         { type: 'spinbutton', label: 'Count', state: { value: null } },
@@ -191,7 +191,7 @@ describe('withoutFormValues', () => {
     const shared = withoutFormValues({
       ...ENVELOPE,
       title: '',
-      regions: [],
+      provided: [],
       components: [
         {
           type: 'form',

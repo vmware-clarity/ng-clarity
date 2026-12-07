@@ -9,7 +9,12 @@ import { APP_BASE_HREF } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router, withHashLocation } from '@angular/router';
-import { ClrPublishedContext, markContext, publishElementContext } from '@clr/angular/utils';
+import {
+  CLR_CONTEXT_IGNORE_ATTRIBUTE,
+  CLR_CONTEXT_REDACT_ATTRIBUTE,
+  ClrPublishedContext,
+  publishElementContext,
+} from '@clr/angular/utils';
 import { type Mock, onTestFinished } from 'vitest';
 
 import { ContextRegistryService } from './context-registry.service';
@@ -30,7 +35,7 @@ function frameAccessor(
   options: ClrContextFrameHostOptions = {}
 ): (request?: unknown) => Promise<ClrPageContext> {
   const frame = document.createElement('iframe');
-  markContext(frame, 'ignore');
+  frame.setAttribute(CLR_CONTEXT_IGNORE_ATTRIBUTE, '');
   document.body.appendChild(frame);
   const postMessage = vi.spyOn(frame.contentWindow as Window, 'postMessage').mockImplementation(() => undefined);
   engine.enableFrameBridge({ minRequestIntervalMs: 0, ...options });
@@ -43,7 +48,7 @@ function frameAccessor(
     const requestId = `frame-accessor-${++requests}`;
     window.dispatchEvent(
       new MessageEvent('message', {
-        data: { protocol: CLR_CONTEXT_PROTOCOL, kind: 'context-request', requestId, options: request },
+        data: { protocol: CLR_CONTEXT_PROTOCOL, kind: 'context-request', requestId, scope: request },
         origin: window.location.origin,
         source: frame.contentWindow,
       })
@@ -113,10 +118,6 @@ describe('ClrContextService', () => {
       } finally {
         widget.remove();
       }
-    });
-
-    it('resolves host context with null when the page is not embedded', async () => {
-      expect(await engine.requestHostContext()).toBeNull();
     });
 
     describe('frame bridge', () => {
@@ -202,7 +203,7 @@ describe('ClrContextService', () => {
       it('says once when its ceiling has an exclusion list that is not one', () => {
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
 
-        engine.enableFrameBridge({ snapshot: { excludeSelectors: '.secret' } as unknown as ClrContextSnapshotOptions });
+        engine.enableFrameBridge({ scope: { excludeSelectors: '.secret' } as unknown as ClrContextSnapshotOptions });
 
         expect(warn).toHaveBeenCalledExactlyOnceWith(
           'Clarity context options: excludeSelectors must be a list, so ".secret" was ignored.'
@@ -367,7 +368,7 @@ describe('ClrContextService, configured once for the application', () => {
 
   it('keeps the application exclusions when a frame sends as many of its own as a list may hold', async () => {
     const engine = engineWith({ scope: { excludeTypes: ['navigation'], root: 'main, nav' } });
-    const ask = frameAccessor(engine, { snapshot: { excludeTypes: ['dialog'] } });
+    const ask = frameAccessor(engine, { scope: { excludeTypes: ['dialog'] } });
     const junk = Array.from({ length: 60 }, (_, index) => `junk-${index}`);
 
     expect(types(await ask({ excludeTypes: junk }))).toEqual(['main']);
@@ -375,7 +376,7 @@ describe('ClrContextService, configured once for the application', () => {
 
   it('ignores an exclusion list or a selector a frame sends, rather than failing', async () => {
     const engine = engineWith({ scope: { excludeTypes: ['navigation'], root: 'main, nav' } });
-    const ask = frameAccessor(engine, { snapshot: { excludeTypes: ['dialog'] } });
+    const ask = frameAccessor(engine, { scope: { excludeTypes: ['dialog'] } });
 
     expect(types(await ask({ excludeTypes: 'text', root: 'nav' }))).toEqual(['main']);
   });
@@ -1086,7 +1087,7 @@ describe('ClrContextService, the frame bridge as a boundary', () => {
   it('lets a frame ask for less depth than the host allows, never for more', async () => {
     form.innerHTML =
       '<div role="group" aria-label="A"><div role="group" aria-label="B"><button>one</button></div></div>';
-    const ask = frameAccessor(engine, { snapshot: { depth: 2 } });
+    const ask = frameAccessor(engine, { scope: { depth: 2 } });
 
     expect(nodeCount(await ask({ depth: 1 }))).toBe(1);
     expect(nodeCount(await ask({ depth: 5 }))).toBe(2);
@@ -1095,7 +1096,7 @@ describe('ClrContextService, the frame bridge as a boundary', () => {
   it('drops a depth that is not a number of one or more', async () => {
     form.innerHTML =
       '<div role="group" aria-label="A"><div role="group" aria-label="B"><button>one</button></div></div>';
-    const ask = frameAccessor(engine, { snapshot: { depth: 2 } });
+    const ask = frameAccessor(engine, { scope: { depth: 2 } });
 
     expect(nodeCount(await ask({ depth: Number.NaN }))).toBe(2);
   });

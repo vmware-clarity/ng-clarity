@@ -37,6 +37,9 @@ import { ViewContainerRef } from '@angular/core';
 export const CLR_CONTEXT_IGNORE_ATTRIBUTE = "data-clr-context-ignore";
 
 // @public
+export const CLR_CONTEXT_PROTOCOL = "ui-context/v1";
+
+// @public
 export const CLR_CONTEXT_REDACT_ATTRIBUTE = "data-clr-context-redact";
 
 // @public
@@ -122,6 +125,40 @@ export interface ClrContextDomExtractor {
 }
 
 // @public
+export interface ClrContextFrameHostOptions {
+    allowAnyOrigin?: boolean;
+    allowedOrigins?: string[];
+    minRequestIntervalMs?: number;
+    scope?: ClrContextSnapshotOptions;
+    shareFormValues?: boolean;
+    shareFullUrl?: boolean;
+}
+
+// @public
+export interface ClrContextFrameRequest {
+    kind: 'context-request';
+    protocol: typeof CLR_CONTEXT_PROTOCOL;
+    requestId: string;
+    scope?: ClrContextSnapshotOptions;
+}
+
+// @public
+export interface ClrContextFrameRequestOptions {
+    hostOrigin?: string;
+    scope?: ClrContextSnapshotOptions;
+    targetWindow?: Window;
+    timeoutMs?: number;
+}
+
+// @public
+export interface ClrContextFrameResponse {
+    context: ClrPageContext | string;
+    kind: 'context-response';
+    protocol: typeof CLR_CONTEXT_PROTOCOL;
+    requestId: string;
+}
+
+// @public
 export class ClrContextIgnore {
     readonly clrContextIgnore: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
@@ -169,8 +206,12 @@ export class ClrContextRedact {
 }
 
 // @public
-export class ClrContextService {
+export class ClrContextService implements OnDestroy {
     configure(config: ClrContextConfig): void;
+    disableFrameBridge(): void;
+    enableFrameBridge(options?: ClrContextFrameHostOptions): void;
+    // (undocumented)
+    ngOnDestroy(): void;
     publish(element: Element, read: () => Partial<ClrPublishedContext> | null | undefined): () => void;
     register(provider: ClrContextProvider): () => void;
     snapshot(scope?: ClrContextSnapshotOptions): Promise<ClrPageContext>;
@@ -219,6 +260,9 @@ export interface ClrPublishedContext {
     state?: Record<string, unknown>;
     type: string;
 }
+
+// @public
+export function clrRequestHostContext(options?: ClrContextFrameRequestOptions): Promise<ClrPageContext | null>;
 
 // @public
 export interface ClrRouteContext {

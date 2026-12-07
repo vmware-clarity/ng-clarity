@@ -72,15 +72,6 @@
       <td class="left clr-hidden-xs-down"><code cds-text="code">void</code></td>
       <td class="left">Stops answering frames.</td>
     </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">requestHostContext(options?)</b></td>
-      <td class="left clr-hidden-xs-down"><code cds-text="code">Promise&lt;ClrPageContext | null&gt;</code></td>
-      <td class="left">
-        For an application running inside a frame: asks the page that embeds it for its context. Resolves with
-        <code cds-text="code">null</code> when the host does not answer, or answers with a context that does not match
-        the snapshot schema, as a host on another Clarity version might.
-      </td>
-    </tr>
   </tbody>
 </table>
 
@@ -180,7 +171,7 @@
       <td class="left">Share what the user entered, or the full address and title (see Untrusted callers below).</td>
     </tr>
     <tr>
-      <td class="left"><b cds-text="medium">snapshot</b></td>
+      <td class="left"><b cds-text="medium">scope</b></td>
       <td class="left clr-hidden-xs-down">—</td>
       <td class="left">Snapshot options that cap what a frame may ask for. A frame can ask for less, never more.</td>
     </tr>
@@ -194,15 +185,15 @@
   </tbody>
 </table>
 <p class="clr-mt-16px" cds-text="body">
-  <code cds-text="code">ClrContextFrameRequestOptions</code>, for <code cds-text="code">requestHostContext()</code>
+  <code cds-text="code">ClrContextFrameRequestOptions</code>, for <code cds-text="code">clrRequestHostContext()</code>
   inside the frame:
   <code cds-text="code">targetWindow</code> (the window to ask, <code cds-text="code">window.parent</code> by default),
   <code cds-text="code">hostOrigin</code> (the only origin an answer is accepted from),
-  <code cds-text="code">timeoutMs</code> (2000 by default) and <code cds-text="code">options</code> (snapshot options to
-  ask the host for).
+  <code cds-text="code">timeoutMs</code> (2000 by default) and <code cds-text="code">scope</code> (what to ask the host
+  to describe; the host can narrow it, never widen it).
 </p>
 
-<h3 cds-text="section" class="clr-mt-32px"><code cds-text="code">ClrContextRegistryService</code></h3>
+<h3 cds-text="section" class="clr-mt-32px">Providers</h3>
 <p class="clr-mt-16px" cds-text="body">
   Adds context that no element shows, such as a workflow model held in a service. Pass
   <code cds-text="code">ClrContextService.register()</code> a <code cds-text="code">ClrContextProvider</code>, an object
@@ -556,17 +547,11 @@
       </td>
     </tr>
     <tr>
-      <td class="left"><b cds-text="medium">CLR_CONTEXT_DEFAULT_OPTIONS</b></td>
-      <td class="left">The default snapshot options.</td>
-    </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">CLR_CONTEXT_UNTRUSTED_OPTION_KEYS</b></td>
-      <td class="left">The snapshot options an untrusted caller may set.</td>
-    </tr>
-    <tr>
       <td class="left"><b cds-text="medium">clrRequestHostContext(options?)</b></td>
       <td class="left">
-        <code cds-text="code">requestHostContext()</code> without the service, for a page inside a frame.
+        For an application running inside a frame: asks the page that embeds it for its context. Resolves with
+        <code cds-text="code">null</code> when there is no host, the host does not answer, or it answers with a context
+        that does not match the snapshot schema.
       </td>
     </tr>
     <tr>
@@ -575,13 +560,6 @@
         The name of the <code cds-text="code">postMessage</code> protocol frames use, for a frame not built with
         Angular. Its messages are <code cds-text="code">ClrContextFrameRequest</code> and
         <code cds-text="code">ClrContextFrameResponse</code>.
-      </td>
-    </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">isWithinContextHidden(element)</b></td>
-      <td class="left">
-        Whether the engine treats the element as hidden: hidden, inert, or inside a
-        <code cds-text="code">clrContextIgnore</code> region. For publishers that label things from their content.
       </td>
     </tr>
   </tbody>

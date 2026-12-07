@@ -57,7 +57,7 @@ function dispatchMessage(init: { data: unknown; origin?: string; source?: unknow
 
 describe('Context frame bridge', () => {
   const pageContext: ClrPageContext = {
-    schemaVersion: '2',
+    schemaVersion: '1',
     application: { id: 'inventory' },
     enabled: true,
     title: 'Host page',
@@ -68,7 +68,7 @@ describe('Context frame bridge', () => {
       params: { id: '42' },
       queryParams: { tenant: 'acme', token: 'secret' },
     },
-    regions: [],
+    provided: [],
     components: [
       {
         type: 'form',
@@ -86,7 +86,7 @@ describe('Context frame bridge', () => {
       protocol: CLR_CONTEXT_PROTOCOL,
       kind: 'context-request',
       requestId,
-      options,
+      scope: options,
     };
   }
 
@@ -165,7 +165,7 @@ describe('Context frame bridge', () => {
     });
 
     it('caps the depth a frame asks for at what the host allows', () => {
-      restartHost({ snapshot: { depth: 2 } });
+      restartHost({ scope: { depth: 2 } });
 
       dispatchRequest(frameRequest('deep', { depth: 5 }));
       expect(getSnapshot.mock.lastCall[0].depth).toBe(2);
@@ -175,7 +175,7 @@ describe('Context frame bridge', () => {
     });
 
     it('drops a depth that is not a number of one or more', () => {
-      restartHost({ snapshot: { depth: 2 } });
+      restartHost({ scope: { depth: 2 } });
 
       dispatchRequest(frameRequest('nan', { depth: Number.NaN }));
       expect(getSnapshot.mock.lastCall[0].depth).toBe(2);
@@ -342,7 +342,7 @@ describe('Context frame bridge', () => {
     it('answers a request a same-origin frame posts itself, and only that frame', async () => {
       getSnapshot.mockReturnValue({
         title: 'Host page',
-        regions: [],
+        provided: [],
         components: [{ type: 'button', label: 'Save' }],
         collectedAt: '',
       } as ClrPageContext);
@@ -359,7 +359,12 @@ describe('Context frame bridge', () => {
       for (let level = 0; level < 3000; level++) {
         deepest = { type: 'group', children: [deepest] };
       }
-      getSnapshot.mockReturnValue({ title: '', regions: [], components: [deepest], collectedAt: '' } as ClrPageContext);
+      getSnapshot.mockReturnValue({
+        title: '',
+        provided: [],
+        components: [deepest],
+        collectedAt: '',
+      } as ClrPageContext);
 
       const served = await servedToFrame('real-deep');
 
@@ -434,12 +439,12 @@ describe('Context frame bridge', () => {
         restartHost(
           {},
           () => ({
-            schemaVersion: '2',
+            schemaVersion: '1',
             application: { id: 'inventory' },
             enabled: true,
             title: 'Host page',
             url: 'https://app.example/reset/4f9c-token',
-            regions: [],
+            provided: [],
             components: [{ type: 'link', label: 'Edit', state: { href: 'edit' } }],
             collectedAt: new Date(0).toISOString(),
           }),
@@ -697,11 +702,7 @@ describe('Context frame bridge', () => {
     it('resolves with null at once, warning, when the host answers with a context that does not match the schema', async () => {
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
       onTestFinished(() => warn.mockRestore());
-      const broken = [
-        undefined,
-        '{"schemaVersion":',
-        { ...pageContext, components: [{ type: 'button', script: 'alert(1)' }] },
-      ];
+      const broken = [undefined, '{"schemaVersion":', { ...pageContext, components: [{ type: 7 } as never] }];
 
       for (const context of broken) {
         // A timeout longer than the test's own: only an answer at once passes.

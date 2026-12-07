@@ -18,12 +18,7 @@ import { annotate, annotationContext, viewAnnotationHosts } from '../dom/annotat
 import { ClrContextDomExtractor } from '../dom/dom-context-collector';
 import { closestAcrossShadow } from '../dom/shadow';
 import { collectContextTreeWithin, engineScope } from '../dom/walk';
-import {
-  ClrContextFrameHost,
-  ClrContextFrameHostOptions,
-  ClrContextFrameRequestOptions,
-  clrRequestHostContext,
-} from '../iframe/context-frame-bridge';
+import { ClrContextFrameHost, ClrContextFrameHostOptions } from '../iframe/context-frame-bridge';
 import {
   ClrApplicationContext,
   ClrComponentContext,
@@ -39,7 +34,9 @@ import { CLR_PAGE_CONTEXT_SCHEMA_VERSION } from '../schema';
 import {
   capSnapshotOptions,
   ResolvedSnapshotOptions,
+  resolveSnapshotOptions,
   warnIfExclusionsAreNotLists,
+  withCallOptions,
 } from '../snapshot-options';
 
 /** How long a snapshot waits for each asynchronous provider by default. */
@@ -140,7 +137,7 @@ export class ClrContextService implements OnDestroy {
       return;
     }
     // The application's options cap what the host allows, so a frame cannot undo them either.
-    const ceiling = this.untrustedCeiling(options?.snapshot);
+    const ceiling = this.untrustedCeiling(options?.scope);
     // Built before the running bridge stops, so a refused configuration leaves current frames served.
     const frameHost = new ClrContextFrameHost(
       snapshotOptions =>
@@ -159,14 +156,6 @@ export class ClrContextService implements OnDestroy {
   disableFrameBridge(): void {
     this.frameHost?.stop();
     this.frameHost = null;
-  }
-
-  /** Requests the hosting page's context from inside an iframe; `null` when there is none or it does not answer. */
-  requestHostContext(options?: ClrContextFrameRequestOptions): Promise<ClrPageContext | null> {
-    if (!this.browserWindow()) {
-      return Promise.resolve(null);
-    }
-    return clrRequestHostContext(options);
   }
 
   /**
@@ -311,7 +300,8 @@ export class ClrContextService implements OnDestroy {
 
   /** The most an untrusted caller may get: the host can narrow the application's options, never widen them. */
   private untrustedCeiling(hostCeiling?: ClrContextSnapshotOptions): ClrContextSnapshotOptions {
-    return resolveSnapshotOptions(capSnapshotOptions(withCallOptions(this.scope, hostCeiling), this.scope));
+    const scope = this.contextScope.configured;
+    return resolveSnapshotOptions(capSnapshotOptions(withCallOptions(scope, hostCeiling), scope));
   }
 
   private browserWindow(): Window | null {

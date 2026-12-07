@@ -38,8 +38,8 @@ export interface ClrContextFrameRequest {
   kind: 'context-request';
   /** Correlates a response with its request. */
   requestId: string;
-  /** Snapshot options to apply; only `CLR_CONTEXT_UNTRUSTED_OPTION_KEYS`, and only to ask for less. */
-  options?: ClrContextSnapshotOptions;
+  /** What to describe; only `root`, `depth` and `excludeTypes` are read, and only to ask for less. */
+  scope?: ClrContextSnapshotOptions;
 }
 
 /** Message the hosting page posts back with a freshly computed snapshot. */
@@ -72,13 +72,13 @@ export interface ClrContextFrameHostOptions {
   shareFormValues?: boolean;
 
   /** The most a frame may ask for; it can request less, never more. */
-  snapshot?: ClrContextSnapshotOptions;
+  scope?: ClrContextSnapshotOptions;
 
   /** Shortest gap in milliseconds between snapshots served to one frame. Default `200`; `0` turns off throttling. */
   minRequestIntervalMs?: number;
 }
 
-/** How an embedded page asks its host for context; see `requestHostContext`. */
+/** How an embedded page asks its host for context; see `clrRequestHostContext`. */
 export interface ClrContextFrameRequestOptions {
   /** Window to ask for context. Defaults to `window.parent`. */
   targetWindow?: Window;
@@ -89,8 +89,8 @@ export interface ClrContextFrameRequestOptions {
   hostOrigin?: string;
   /** Milliseconds to wait before resolving with `null`. Default `2000`. */
   timeoutMs?: number;
-  /** Snapshot budgets the host should apply. */
-  options?: ClrContextSnapshotOptions;
+  /** What to ask the host to describe; the host can narrow it, never widen it. */
+  scope?: ClrContextSnapshotOptions;
 }
 
 /**
@@ -121,7 +121,7 @@ export class ClrContextFrameHost {
     this.shareFullUrl = options.shareFullUrl === true;
     this.shareFormValues = options.shareFormValues === true;
     // Resolved, so an unset budget is the default rather than whatever a frame asks for.
-    this.snapshotCeiling = resolveSnapshotOptions(options.snapshot);
+    this.snapshotCeiling = resolveSnapshotOptions(options.scope);
     const interval = options.minRequestIntervalMs;
     this.minRequestIntervalMs =
       typeof interval === 'number' && Number.isFinite(interval) && interval >= 0
@@ -175,7 +175,7 @@ export class ClrContextFrameHost {
       }
     };
     try {
-      const requested = capSnapshotOptions(sanitizeUntrustedSnapshotOptions(event.data.options), this.snapshotCeiling);
+      const requested = capSnapshotOptions(sanitizeUntrustedSnapshotOptions(event.data.scope), this.snapshotCeiling);
       const snapshot = this.getSnapshot(requested);
       if (snapshot instanceof Promise) {
         snapshot.then(answer).catch((): void => undefined);
@@ -251,6 +251,10 @@ export class ClrContextFrameHost {
 export async function clrRequestHostContext(
   options: ClrContextFrameRequestOptions = {}
 ): Promise<ClrPageContext | null> {
+  // Nothing to ask on the server.
+  if (typeof window === 'undefined') {
+    return null;
+  }
   const targetWindow = options.targetWindow || window.parent;
   if (!targetWindow || targetWindow === window) {
     return null;
@@ -262,7 +266,7 @@ export async function clrRequestHostContext(
     protocol: CLR_CONTEXT_PROTOCOL,
     kind: 'context-request',
     requestId,
-    options: options.options,
+    scope: options.scope,
   };
 
   return new Promise((resolve, reject) => {
