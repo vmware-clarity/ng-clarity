@@ -62,7 +62,7 @@ const SNAPSHOT_SHAPE_EXAMPLE = `
       ]
     }
   ],
-  "regions": [],
+  "provided": [],
   "collectedAt": "2026-11-24T10:00:00.000Z"
 }
 `;
@@ -170,8 +170,8 @@ export class PageContextForChat {
       return {};
     }
     // Send the difference only: change.previous and change.current are whole snapshots.
-    const { added, removed, changed, routeChanged, regionsChanged, titleChanged } = change;
-    return { pageChanged: { added, removed, changed, routeChanged, regionsChanged, titleChanged } };
+    const { added, removed, changed, routeChanged, providedChanged, titleChanged } = change;
+    return { pageChanged: { added, removed, changed, routeChanged, providedChanged, titleChanged } };
   }
 }
 `;

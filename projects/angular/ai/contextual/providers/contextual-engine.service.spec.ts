@@ -10,7 +10,6 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { onTestFinished } from 'vitest';
 
-import { ClrContextRegistryService } from './context-registry.service';
 import { ClrContextConfig, ClrContextService } from './contextual-engine.service';
 import { ClrPageContext } from '../interfaces/context.interface';
 
@@ -35,14 +34,13 @@ describe('ClrContextService', () => {
       expect(new Date(snapshot.collectedAt).getTime()).not.toBeNaN();
     });
 
-    it('includes application-registered regions', async () => {
-      const registry = TestBed.inject(ClrContextRegistryService);
-      const unregister = registry.register({ getClrContext: () => ({ type: 'region', label: 'inventory' }) });
+    it('includes what registered providers provide', async () => {
+      const unregister = engine.register({ getClrContext: () => ({ type: 'region', label: 'inventory' }) });
 
-      expect((await engine.snapshot()).regions).toEqual([{ type: 'region', label: 'inventory' }]);
+      expect((await engine.snapshot()).provided).toEqual([{ type: 'region', label: 'inventory' }]);
 
       unregister();
-      expect((await engine.snapshot()).regions).toEqual([]);
+      expect((await engine.snapshot()).provided).toEqual([]);
     });
 
     it('merges what a component publishes on its host into the node of its host, until it unpublishes', async () => {

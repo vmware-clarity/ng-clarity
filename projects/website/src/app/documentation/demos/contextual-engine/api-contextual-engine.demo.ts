@@ -11,7 +11,7 @@ import { CodeSnippetComponent } from '../../../shared/code-snippet/code-snippet.
 
 const REGISTRY_EXAMPLE = `
 import { DestroyRef, inject, Injectable } from '@angular/core';
-import { ClrContextRegistryService } from '@clr/angular/ai';
+import { ClrContextService } from '@clr/angular/ai';
 
 @Injectable({ providedIn: 'root' })
 export class CreateVmWorkflow {
@@ -19,7 +19,7 @@ export class CreateVmWorkflow {
   vmName = '';
 
   constructor() {
-    const unregister = inject(ClrContextRegistryService).register({
+    const unregister = inject(ClrContextService).register({
       getClrContext: () => ({
         type: 'workflow',
         label: 'Create virtual machine',

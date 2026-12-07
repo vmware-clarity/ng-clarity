@@ -12,11 +12,11 @@ import { ClrComponentContext, ClrContextProvider, ClrPublishedContext } from '..
 import { jsonSafe, REGION_DEPTH } from '../json-safe';
 
 /**
- * Registry of live context providers for what no element shows, such as the signed-in user's role; they are
- * polled at snapshot time, so nothing goes stale. Context about an element goes on it with `[clrContext]`.
+ * The live providers registered with `ClrContextService.register()`, for what no element shows; they are polled at
+ * snapshot time, so nothing goes stale.
  */
 @Injectable({ providedIn: 'root' })
-export class ClrContextRegistryService {
+export class ContextRegistryService {
   private readonly providers: ClrContextProvider[] = [];
 
   /** Registers a provider and returns its teardown. */
@@ -27,17 +27,8 @@ export class ClrContextRegistryService {
     return () => this.unregister(provider);
   }
 
-  /** Removes a provider, typically from `ngOnDestroy`. */
-  unregister(provider: ClrContextProvider): void {
-    const index = this.providers.indexOf(provider);
-    if (index > -1) {
-      this.providers.splice(index, 1);
-    }
-  }
-
   /**
    * Polls live providers, skipping ones that return `null` or throw; text longer than `maxTextLength` is cut.
-   * @internal The engine calls it while taking a snapshot.
    */
   collect(maxTextLength?: number): ClrComponentContext[] {
     const collected: ClrComponentContext[] = [];
@@ -52,6 +43,13 @@ export class ClrContextRegistryService {
       }
     }
     return collected;
+  }
+
+  private unregister(provider: ClrContextProvider): void {
+    const index = this.providers.indexOf(provider);
+    if (index > -1) {
+      this.providers.splice(index, 1);
+    }
   }
 }
 

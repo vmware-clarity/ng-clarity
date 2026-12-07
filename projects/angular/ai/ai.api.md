@@ -34,12 +34,6 @@ import { Type } from '@angular/core';
 import { ViewContainerRef } from '@angular/core';
 
 // @public
-export const CLR_CONTEXT_DEFAULT_OPTIONS: Readonly<Required<ClrContextSnapshotOptions>>;
-
-// @public
-export const CLR_CONTEXT_DIRECTIVES: Type<any>[];
-
-// @public
 export const CLR_CONTEXT_IGNORE_ATTRIBUTE = "data-clr-context-ignore";
 
 // @public
@@ -95,7 +89,7 @@ export interface ClrContextChange {
     changed: ClrComponentContextChange[];
     current: ClrPageContext;
     previous: ClrPageContext | null;
-    regionsChanged: boolean;
+    providedChanged: boolean;
     removed: ClrComponentContext[];
     routeChanged: boolean;
     titleChanged: boolean;
@@ -162,22 +156,11 @@ export class ClrContextRedact {
 }
 
 // @public
-export class ClrContextRegistryService {
-    // @internal
-    collect(maxTextLength?: number): ClrComponentContext[];
-    register(provider: ClrContextProvider): () => void;
-    unregister(provider: ClrContextProvider): void;
-    // (undocumented)
-    static ɵfac: i0.ɵɵFactoryDeclaration<ClrContextRegistryService, never>;
-    // (undocumented)
-    static ɵprov: i0.ɵɵInjectableDeclaration<any>;
-}
-
-// @public
 export class ClrContextService {
     configure(config: ClrContextConfig): void;
     publish(element: Element, read: () => Partial<ClrPublishedContext> | null | undefined): () => void;
-    snapshot(options?: ClrContextSnapshotOptions): Promise<ClrPageContext>;
+    register(provider: ClrContextProvider): () => void;
+    snapshot(scope?: ClrContextSnapshotOptions): Promise<ClrPageContext>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrContextService, never>;
     // (undocumented)
@@ -189,7 +172,7 @@ export interface ClrContextSnapshotOptions {
     depth?: number;
     excludeSelectors?: string[];
     excludeTypes?: string[];
-    root?: string;
+    root?: 'page' | 'modal' | (string & {});
 }
 
 // @public
@@ -204,7 +187,7 @@ export interface ClrPageContext {
     collectedAt: string;
     components: ClrComponentContext[];
     modal?: true;
-    regions: ClrComponentContext[];
+    provided: ClrComponentContext[];
     route?: ClrRouteContext;
     title: string;
     truncated?: boolean;
@@ -212,8 +195,12 @@ export interface ClrPageContext {
 }
 
 // @public
-export interface ClrPublishedContext extends ClrComponentContext {
+export interface ClrPublishedContext {
     children?: ClrPublishedContext[];
+    element?: string;
+    label?: string;
+    state?: Record<string, unknown>;
+    type: string;
 }
 
 // @public
