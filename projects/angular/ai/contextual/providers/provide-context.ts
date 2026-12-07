@@ -8,10 +8,17 @@
 import { EnvironmentProviders, InjectionToken, makeEnvironmentProviders } from '@angular/core';
 
 import { ClrContextDomExtractor } from '../dom/dom-context-collector';
-import { ClrContextSnapshotOptions } from '../interfaces/context.interface';
+import { ClrApplicationContext, ClrContextSnapshotOptions } from '../interfaces/context.interface';
 
 /** How the application wants its context read, given once with `provideClrContext()`. */
 export interface ClrContextConfig {
+  /** The application every snapshot describes. Default: the page's host name. */
+  application?: ClrApplicationContext;
+  /**
+   * Which views are read: `'all'` (the default) reads every view; `'enabled'` reads only views whose root has a
+   * `[clrContext]`, and reports the others as `enabled: false`, with nothing about the page.
+   */
+  views?: 'all' | 'enabled';
   /** What every snapshot reads. Default: the whole page. */
   scope?: ClrContextSnapshotOptions;
   /** List the router's routes in `availableRoutes`. Default `false`. */

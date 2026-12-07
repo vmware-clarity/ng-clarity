@@ -6,24 +6,29 @@
  */
 
 import { isPlatformBrowser } from '@angular/common';
-import { DOCUMENT, inject, Injectable, PLATFORM_ID } from '@angular/core';
+import { DOCUMENT, inject, Injectable, isDevMode, PLATFORM_ID } from '@angular/core';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
+import { CLR_CONTEXT_IGNORE_ATTRIBUTE, CLR_CONTEXT_REDACT_ATTRIBUTE, usableSelectors } from '@clr/angular/utils';
 
 import { ContextScopeService } from './context-scope.service';
 import { CLR_CONTEXT_CONFIG, ClrContextConfig } from './provide-context';
-import { annotate } from '../dom/annotations';
-import { collectContextTreeWithin } from '../dom/walk';
+import { conformingSnapshot } from '../conform';
+import { annotate, annotationContext, viewAnnotationHosts } from '../dom/annotations';
+import { closestAcrossShadow } from '../dom/shadow';
+import { collectContextTreeWithin, engineScope } from '../dom/walk';
 import {
+  ClrApplicationContext,
   ClrContextSnapshotOptions,
   ClrPageContext,
   ClrPublishedContext,
   ClrRouteContext,
 } from '../interfaces/context.interface';
-import { jsonSafe, ROUTE_DATA_DEPTH } from '../json-safe';
+import { jsonSafe, REGION_DEPTH, ROUTE_DATA_DEPTH } from '../json-safe';
 import { availableRoutes } from '../routes';
+import { CLR_PAGE_CONTEXT_SCHEMA_VERSION } from '../schema';
 import { ResolvedSnapshotOptions } from '../snapshot-options';
 
-/** Reads the current page for an AI agent: the route and the rendered components. Configure it with `provideClrContext()`. */
+/** Reads the current page for an AI agent: the application, the view, the route and the rendered components. */
 @Injectable({ providedIn: 'root' })
 export class ClrContextService {
   private readonly config: ClrContextConfig = inject(CLR_CONTEXT_CONFIG, { optional: true }) ?? {};
@@ -31,6 +36,13 @@ export class ClrContextService {
   private readonly document = inject(DOCUMENT);
   private readonly contextScope = inject(ContextScopeService);
   private readonly router = inject(Router, { optional: true });
+
+  constructor() {
+    const views = this.config.views;
+    if (isDevMode() && views !== undefined && views !== 'all' && views !== 'enabled') {
+      console.warn(`provideClrContext: views "${views}" is neither 'all' nor 'enabled'; only enabled views are read.`);
+    }
+  }
 
   /**
    * Says what the DOM cannot show about `element`: the code form of `[clrContext]`, sharing its slot, so use one
@@ -43,25 +55,76 @@ export class ClrContextService {
 
   /** A fresh snapshot of the page, with `scope` applied over the configured one. */
   snapshot(scope?: ClrContextSnapshotOptions): Promise<ClrPageContext> {
-    return Promise.resolve(this.read(scope));
+    // What leaves the page always matches the schema a backend validates with.
+    return Promise.resolve(conformingSnapshot(this.read(scope)));
   }
 
-  /** The route, with nothing about the page yet. */
-  private emptySnapshot(): ClrPageContext {
+  /**
+   * The application and view, with nothing about the page yet. The `[clrContext]` on the view root describes the
+   * view; with `views: 'enabled'`, a view without one is reported as not enabled and nothing else is read.
+   */
+  private viewSnapshot(options: ResolvedSnapshotOptions): ClrPageContext {
+    const route = this.routeContext();
     const snapshot: ClrPageContext = {
+      schemaVersion: CLR_PAGE_CONTEXT_SCHEMA_VERSION,
+      application: this.applicationContext(),
+      enabled: true,
       title: '',
       components: [],
       collectedAt: new Date().toISOString(),
     };
-    const route = this.routeContext();
+    const metadata = this.viewMetadata(options);
+    // A disabled view says nothing about itself.
+    if (!metadata && readsEnabledViewsOnly(this.config.views)) {
+      snapshot.enabled = false;
+      return snapshot;
+    }
+    if (metadata) {
+      snapshot.metadata = metadata;
+    }
     if (route) {
       snapshot.route = route;
     }
     return snapshot;
   }
 
+  /**
+   * What the annotations on the view's roots and their ancestors say, inner winning: their state, with `label`
+   * when one is given. A copy, so a consumer cannot change the application's value, and a cycle cannot break it.
+   */
+  private viewMetadata(options: ResolvedSnapshotOptions): Record<string, unknown> | undefined {
+    const hosts = this.viewAnnotationHosts(options);
+    if (!hosts.length) {
+      return undefined;
+    }
+    const metadata: Record<string, unknown> = {};
+    for (const host of hosts) {
+      const annotation = annotationContext(host);
+      Object.assign(metadata, annotation?.label ? { label: annotation.label } : null, annotation?.state);
+    }
+    const safe = jsonSafe(metadata, REGION_DEPTH, true);
+    return safe && typeof safe === 'object' && !Array.isArray(safe) ? (safe as Record<string, unknown>) : {};
+  }
+
+  private viewAnnotationHosts(options: ResolvedSnapshotOptions): Element[] {
+    if (!isPlatformBrowser(this.platformId)) {
+      return [];
+    }
+    const roots = engineScope(this.document, options).roots ?? [this.document.body ?? this.document.documentElement];
+    const excludeSelector = usableSelectors(this.document, options.excludeSelectors);
+    // An annotation in a region kept from agents is kept with it.
+    return viewAnnotationHosts(roots.filter(Boolean)).filter(
+      host =>
+        !closestAcrossShadow(host, `[${CLR_CONTEXT_IGNORE_ATTRIBUTE}]`) &&
+        !closestAcrossShadow(host, `[${CLR_CONTEXT_REDACT_ATTRIBUTE}]`) &&
+        !(excludeSelector && closestAcrossShadow(host, excludeSelector))
+    );
+  }
+
   private read(options: ClrContextSnapshotOptions | undefined): ClrPageContext {
-    return this.describePage(this.emptySnapshot(), this.contextScope.resolve(options));
+    const resolved = this.contextScope.resolve(options);
+    const snapshot = this.viewSnapshot(resolved);
+    return snapshot.enabled ? this.describePage(snapshot, resolved) : snapshot;
   }
 
   private describePage(snapshot: ClrPageContext, resolved: ResolvedSnapshotOptions): ClrPageContext {
@@ -81,6 +144,15 @@ export class ClrContextService {
       }
     }
     return snapshot;
+  }
+
+  private applicationContext(): ClrApplicationContext {
+    const application = this.config.application;
+    if (!application) {
+      return { id: this.document.location?.hostname ?? '' };
+    }
+    const { id, version } = application;
+    return version ? { id, version } : { id };
   }
 
   private currentUrl(): string | undefined {
@@ -129,4 +201,9 @@ export class ClrContextService {
     }
     return context;
   }
+}
+
+/** Whether only enabled views are read; an unrecognised `views` value reads only those, failing closed. */
+function readsEnabledViewsOnly(views: string | undefined): boolean {
+  return views !== undefined && views !== 'all';
 }

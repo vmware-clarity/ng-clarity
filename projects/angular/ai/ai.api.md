@@ -41,6 +41,15 @@ export const CLR_CONTEXT_IGNORE_ATTRIBUTE = "data-clr-context-ignore";
 export const CLR_CONTEXT_REDACT_ATTRIBUTE = "data-clr-context-redact";
 
 // @public
+export const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>>;
+
+// @public
+export interface ClrApplicationContext {
+    id: string;
+    version?: string;
+}
+
+// @public
 export interface ClrAvailableRoute {
     lazy?: boolean;
     path: string;
@@ -80,9 +89,11 @@ export type ClrContextAnnotation = Partial<ClrPublishedContext> | (() => Partial
 
 // @public
 export interface ClrContextConfig {
+    application?: ClrApplicationContext;
     extractors?: ClrContextDomExtractor[];
     routes?: boolean;
     scope?: ClrContextSnapshotOptions;
+    views?: 'all' | 'enabled';
 }
 
 // @public
@@ -135,6 +146,7 @@ export class ClrContextRedact {
 
 // @public
 export class ClrContextService {
+    constructor();
     publish(element: Element, read: () => Partial<ClrPublishedContext> | null | undefined): () => void;
     snapshot(scope?: ClrContextSnapshotOptions): Promise<ClrPageContext>;
     // (undocumented)
@@ -153,11 +165,15 @@ export interface ClrContextSnapshotOptions {
 
 // @public
 export interface ClrPageContext {
+    application: ClrApplicationContext;
     availableRoutes?: ClrAvailableRoute[];
     collectedAt: string;
     components: ClrComponentContext[];
+    enabled: boolean;
+    metadata?: Record<string, unknown>;
     modal?: true;
     route?: ClrRouteContext;
+    schemaVersion: string;
     title: string;
     truncated?: boolean;
     url?: string;
