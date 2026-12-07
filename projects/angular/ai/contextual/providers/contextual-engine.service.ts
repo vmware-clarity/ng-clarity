@@ -15,7 +15,8 @@ import {
   usableSelectors,
 } from '@clr/angular/utils';
 
-import { ClrContextRegistryService } from './context-registry.service';
+import { ContextRegistryService } from './context-registry.service';
+import { ContextScopeService } from './context-scope.service';
 import { usableTimeout } from '../attempt';
 import { conformingSnapshot } from '../conform';
 import { annotationContext, viewAnnotationHosts } from '../dom/annotations';
@@ -25,6 +26,7 @@ import { collectContextTreeWithin, engineScope } from '../dom/walk';
 import {
   ClrApplicationContext,
   ClrComponentContext,
+  ClrContextProvider,
   ClrContextSnapshotOptions,
   ClrPageContext,
   ClrPublishedContext,
@@ -35,9 +37,7 @@ import { availableRoutes } from '../routes';
 import { CLR_PAGE_CONTEXT_SCHEMA_VERSION } from '../schema';
 import {
   ResolvedSnapshotOptions,
-  resolveSnapshotOptions,
   warnIfExclusionsAreNotLists,
-  withCallOptions,
 } from '../snapshot-options';
 
 /** How long a snapshot waits for each asynchronous provider by default. */
@@ -66,12 +66,12 @@ export interface ClrContextConfig {
 @Injectable({ providedIn: 'root' })
 export class ClrContextService {
   private config: ClrContextConfig = {};
-  private scope: ClrContextSnapshotOptions = {};
   private configured = false;
   private snapshotTaken = false;
   private readonly platformId = inject(PLATFORM_ID);
   private readonly document = inject(DOCUMENT);
-  private readonly contextRegistry = inject(ClrContextRegistryService);
+  private readonly contextRegistry = inject(ContextRegistryService);
+  private readonly contextScope = inject(ContextScopeService);
   private readonly router = inject(Router, { optional: true });
 
   /**
@@ -93,16 +93,17 @@ export class ClrContextService {
     }
     this.config = { ...config };
     warnIfExclusionsAreNotLists(config.scope);
-    this.scope = { ...config.scope };
+    this.contextScope.set(config.scope);
     this.configured = true;
   }
 
   /**
-   * Publishes what the DOM cannot show about `element`, such as a component's own host: `read` is called on every
-   * snapshot and merged into the element's node. A `[clrContext]` on the element merges on top. Returns the teardown.
+   * Says what the DOM cannot show about `element`: the code form of `[clrContext]`, sharing its slot, so use one
+   * or the other on an element. `read` is called on every snapshot and merged over what the DOM says; what a
+   * Clarity component publishes about its own host wins over it. Returns the teardown.
    */
   publish(element: Element, read: () => Partial<ClrPublishedContext> | null | undefined): () => void {
-    return publishElementContext(element, () => read());
+    return annotate(element, () => read() ?? null);
   }
 
   /** A fresh snapshot of the page, with `options` applied over the configured scope. */
@@ -122,7 +123,7 @@ export class ClrContextService {
       application: this.applicationContext(),
       enabled: true,
       title: '',
-      regions: [],
+      provided: [],
       components: [],
       collectedAt: new Date().toISOString(),
     };
@@ -217,11 +218,11 @@ export class ClrContextService {
   private describePage(
     snapshot: ClrPageContext,
     resolved: ResolvedSnapshotOptions,
-    regions: ClrComponentContext[]
+    provided: ClrComponentContext[]
   ): ClrPageContext {
     snapshot.title = this.document.title;
     snapshot.url = this.currentUrl();
-    snapshot.regions = regions;
+    snapshot.provided = provided;
     if (this.config.routes && this.router?.config.length) {
       snapshot.availableRoutes = availableRoutes(this.router.config);
     }

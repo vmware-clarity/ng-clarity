@@ -6,9 +6,7 @@
  */
 
 export * from './interfaces/context.interface';
-export * from './providers/context-registry.service';
 export * from './providers/contextual-engine.service';
-export { CLR_CONTEXT_DEFAULT_OPTIONS } from './dom/dom-context-collector';
 export type { ClrContextDomExtractor } from './dom/dom-context-collector';
 export * from './diff';
 export * from './schema';

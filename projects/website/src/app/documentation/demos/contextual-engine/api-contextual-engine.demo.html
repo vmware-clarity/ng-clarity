@@ -34,10 +34,10 @@
       </td>
     </tr>
     <tr>
-      <td class="left"><b cds-text="medium">snapshot(options?)</b></td>
+      <td class="left"><b cds-text="medium">snapshot(scope?)</b></td>
       <td class="left clr-hidden-xs-down"><code cds-text="code">Promise&lt;ClrPageContext&gt;</code></td>
       <td class="left">
-        Describes the page as it is now. <code cds-text="code">options</code> apply over the configured
+        Describes the page as it is now. <code cds-text="code">scope</code> applies over the configured
         <code cds-text="code">scope</code> (see Snapshot options below). It first waits for providers that answer with a
         promise, up to <code cds-text="code">timeoutMs</code> each.
       </td>
@@ -46,9 +46,17 @@
       <td class="left"><b cds-text="medium">publish(element, read)</b></td>
       <td class="left clr-hidden-xs-down"><code cds-text="code">() =&gt; void</code></td>
       <td class="left">
-        Publishes what the DOM cannot show about an element, such as a component's own host.
-        <code cds-text="code">read</code> is called on every snapshot and merged into the element's node; a
-        <code cds-text="code">[clrContext]</code> on the element merges on top. Returns the teardown.
+        The code form of <code cds-text="code">[clrContext]</code>, sharing its slot, so use one or the other on an
+        element. <code cds-text="code">read</code> is called on every snapshot and merged into the element's node; what
+        a Clarity component publishes about its own host wins where both set a key. Returns the teardown.
+      </td>
+    </tr>
+    <tr>
+      <td class="left"><b cds-text="medium">register(provider)</b></td>
+      <td class="left clr-hidden-xs-down"><code cds-text="code">() =&gt; void</code></td>
+      <td class="left">
+        Adds context that no element shows, such as a workflow model held in a service (see Providers below). Returns
+        the teardown, typically called in <code cds-text="code">ngOnDestroy</code>.
       </td>
     </tr>
   </tbody>
@@ -96,7 +104,7 @@
       <td class="left clr-hidden-xs-down">2000</td>
       <td class="left">
         How long a snapshot waits for each provider that answers with a promise. A provider that fails or is too slow
-        appears as a region of type <code cds-text="code">'clr-unavailable'</code>.
+        appears in <code cds-text="code">provided</code> as type <code cds-text="code">'clr-unavailable'</code>.
       </td>
     </tr>
     <tr>
@@ -120,41 +128,19 @@
   </tbody>
 </table>
 
-<h3 cds-text="section" class="clr-mt-32px"><code cds-text="code">ClrContextRegistryService</code></h3>
+<h3 cds-text="section" class="clr-mt-32px">Providers</h3>
 <p class="clr-mt-16px" cds-text="body">
-  Adds context that no element shows, such as a workflow model held in a service. Register a
-  <code cds-text="code">ClrContextProvider</code>, an object with a <code cds-text="code">getClrContext()</code> method,
-  and the engine calls it on every snapshot. The answer appears in the snapshot's <code cds-text="code">regions</code>.
-  Context about an element goes on the element with <code cds-text="code">[clrContext]</code> instead.
+  Adds context that no element shows, such as a workflow model held in a service. Pass
+  <code cds-text="code">ClrContextService.register()</code> a <code cds-text="code">ClrContextProvider</code>, an object
+  with a <code cds-text="code">getClrContext()</code> method, and the engine calls it on every snapshot. The answer
+  appears in the snapshot's <code cds-text="code">provided</code>. Context about an element goes on the element with
+  <code cds-text="code">[clrContext]</code> instead. <code cds-text="code">getClrContext()</code> returns a
+  <code cds-text="code">ClrPublishedContext</code>, or <code cds-text="code">null</code> when there is nothing to say.
+  It may also return a promise, which <code cds-text="code">snapshot()</code> waits for.
 </p>
 <div class="clr-mt-16px">
   <app-code-snippet [code]="registryExample" language="typescript"></app-code-snippet>
 </div>
-<table class="table">
-  <thead>
-    <tr>
-      <th class="left">Member</th>
-      <th class="left clr-hidden-xs-down">Returns</th>
-      <th class="left">Effect</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td class="left"><b cds-text="medium">register(provider)</b></td>
-      <td class="left clr-hidden-xs-down"><code cds-text="code">() =&gt; void</code></td>
-      <td class="left">
-        Adds a provider and returns a function that removes it. <code cds-text="code">getClrContext()</code> returns a
-        <code cds-text="code">ClrPublishedContext</code>, or <code cds-text="code">null</code> when there is nothing to
-        say. It may also return a promise, which <code cds-text="code">snapshot()</code> waits for.
-      </td>
-    </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">unregister(provider)</b></td>
-      <td class="left clr-hidden-xs-down"><code cds-text="code">void</code></td>
-      <td class="left">Removes a provider, typically in <code cds-text="code">ngOnDestroy</code>.</td>
-    </tr>
-  </tbody>
-</table>
 
 <h2 id="directives" cds-text="title" class="clr-mt-48px">Directives</h2>
 
@@ -166,7 +152,6 @@
   the element. It is reported on that element's node in <code cds-text="code">components</code>, merged with what a
   component there publishes. Where both set the same key, the component's value wins. Standalone: import
   <code cds-text="code">ClrContext</code>, or <code cds-text="code">ClrContextModule</code> in an NgModule.
-  <code cds-text="code">CLR_CONTEXT_DIRECTIVES</code> lists the directives.
 </p>
 <table class="table">
   <thead>
@@ -375,12 +360,12 @@
       </td>
     </tr>
     <tr>
-      <td class="left"><b cds-text="medium">regions</b></td>
+      <td class="left"><b cds-text="medium">provided</b></td>
       <td class="left clr-hidden-xs-down"><code cds-text="code">ClrComponentContext[]</code></td>
       <td class="left">
-        What providers registered with <code cds-text="code">ClrContextRegistryService</code> said: context that no
-        element shows. A provider still answering is a region of type <code cds-text="code">'clr-loading'</code>, and
-        one that failed or was too slow is <code cds-text="code">'clr-unavailable'</code>.
+        What providers registered with <code cds-text="code">register()</code> said: context that no element shows. A
+        provider still answering is a node of type <code cds-text="code">'clr-loading'</code>, and one that failed or
+        was too slow is <code cds-text="code">'clr-unavailable'</code>.
       </td>
     </tr>
     <tr>
@@ -452,33 +437,10 @@
   </tbody>
 </table>
 
-<h2 id="publishing" cds-text="title" class="clr-mt-48px">Publishing from a component</h2>
-<p class="clr-mt-16px" cds-text="body">
-  For component authors: say what a component knows that its markup does not show. These live in
-  <code cds-text="code">&#64;clr/angular/utils</code>. An element holds one published context, so do not publish on an
-  element that already publishes; use a wrapper element.
-</p>
-<table class="table">
-  <thead>
-    <tr>
-      <th class="left">Member</th>
-      <th class="left clr-hidden-xs-down">Returns</th>
-      <th class="left">Effect</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td class="left"><b cds-text="medium">usableSelectors(root, selectors)</b></td>
-      <td class="left clr-hidden-xs-down"><code cds-text="code">string</code></td>
-      <td class="left">Joins the valid selectors into one and drops invalid ones.</td>
-    </tr>
-  </tbody>
-</table>
-
 <h3 cds-text="section" class="clr-mt-32px"><code cds-text="code">ClrPublishedContext</code></h3>
 <p class="clr-mt-16px" cds-text="body">
-  What publishers, extractors and providers return: a <code cds-text="code">ClrComponentContext</code> whose children
-  are published contexts too.
+  What <code cds-text="code">publish()</code>, extractors and providers return: a node as
+  <code cds-text="code">ClrComponentContext</code> describes it, whose children are published contexts too.
 </p>
 
 <h2 id="lower-level" cds-text="title" class="clr-mt-48px">Lower-level helpers</h2>
@@ -495,17 +457,6 @@
       <td class="left">
         What changed between two snapshots, as a <code cds-text="code">ClrContextChange</code>.
         <code cds-text="code">clrIsEmptyContextChange(change)</code> says whether nothing did.
-      </td>
-    </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">CLR_CONTEXT_DEFAULT_OPTIONS</b></td>
-      <td class="left">The default snapshot options.</td>
-    </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">isWithinContextHidden(element)</b></td>
-      <td class="left">
-        Whether the engine treats the element as hidden: hidden, inert, or inside a
-        <code cds-text="code">clrContextIgnore</code> region. For publishers that label things from their content.
       </td>
     </tr>
   </tbody>

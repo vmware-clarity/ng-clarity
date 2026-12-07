@@ -5,18 +5,18 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrContextRegistryService } from './context-registry.service';
+import { ContextRegistryService } from './context-registry.service';
 import { ClrComponentContext, ClrContextProvider } from '../interfaces/context.interface';
 
-describe('ClrContextRegistryService', () => {
-  let registry: ClrContextRegistryService;
+describe('ContextRegistryService', () => {
+  let registry: ContextRegistryService;
 
   function provider(context: ClrComponentContext | null): ClrContextProvider {
     return { getClrContext: () => context };
   }
 
   beforeEach(() => {
-    registry = new ClrContextRegistryService();
+    registry = new ContextRegistryService();
   });
 
   it('collects context from registered providers', () => {

@@ -66,7 +66,7 @@ const SNAPSHOT_SHAPE_EXAMPLE = `
       ]
     }
   ],
-  "regions": [],
+  "provided": [],
   "collectedAt": "2026-11-24T10:00:00.000Z"
 }
 `;
