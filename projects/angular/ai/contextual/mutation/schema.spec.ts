@@ -10,12 +10,7 @@ import { provideRouter } from '@angular/router';
 import Ajv from 'ajv/dist/2020';
 
 import { ClrMutationService } from './mutation-engine.service';
-import {
-  ClrClearOperation,
-  ClrMutationOperation,
-  ClrNavigateOperation,
-  ClrSetValueOperation,
-} from './mutation.interface';
+import { ClrMutationOperation, ClrNavigateOperation, ClrSetValueOperation } from './mutation.interface';
 import { CLR_MUTATION_OPERATIONS_SCHEMA } from './schema';
 import { validate as generatedValidator } from '../schemas/mutation-operations.validator';
 
@@ -27,12 +22,12 @@ describe('CLR_MUTATION_OPERATIONS_SCHEMA', () => {
   const validate = new Ajv().compile(CLR_MUTATION_OPERATIONS_SCHEMA);
   const valid: ClrMutationOperation[] = [
     { operation: 'setValue', ref: 'e1', value: 'Ada' },
-    { operation: 'clear', ref: 'e2' },
+    { operation: 'setValue', ref: 'e2', value: null },
     { operation: 'navigate', path: 'hosts/:id', params: { id: '42' }, queryParams: { tab: 'logs' } },
   ];
   const invalid = [
     [{ operation: 'setValue', ref: 'e1' }],
-    [{ operation: 'clear', ref: 'e2', value: '' }],
+    [{ operation: 'clear', ref: 'e2' }],
     [{ operation: 'navigate', path: 'hosts/:id', params: { id: 42 } }],
     [{ operation: 'submit', ref: 'e3' }],
   ];
@@ -47,13 +42,13 @@ describe('CLR_MUTATION_OPERATIONS_SCHEMA', () => {
   });
 
   it('lists the same fields as the operation types', () => {
-    const fields: [Keys<ClrSetValueOperation>, Keys<ClrClearOperation>, Keys<ClrNavigateOperation>] = [
+    const fields: [Keys<ClrSetValueOperation>, Keys<ClrNavigateOperation>] = [
       { operation: true, ref: true, value: true },
-      { operation: true, ref: true },
       { operation: true, path: true, params: true, queryParams: true },
     ];
+    const schema = CLR_MUTATION_OPERATIONS_SCHEMA as unknown as { items: { oneOf: { properties: object }[] } };
 
-    CLR_MUTATION_OPERATIONS_SCHEMA.items.oneOf.forEach((branch, index) => {
+    schema.items.oneOf.forEach((branch, index) => {
       expect(Object.keys(branch.properties).sort()).toEqual(Object.keys(fields[index]).sort());
     });
   });
@@ -74,19 +69,19 @@ describe('ClrMutationService, taking only what matches the schema', () => {
   });
 
   it('refuses an operation with a property the schema does not have, naming it', async () => {
-    const report = await engine.apply([{ operation: 'clear', ref: 'e1', value: '' } as never]);
+    const report = await engine.apply([{ operation: 'setValue', ref: 'e1', value: '', extra: true } as never]);
 
-    expect(report.results[0]).toEqual(
+    expect(report[0]).toEqual(
       expect.objectContaining({
         refused: 'unsupported',
         detail:
-          'The clear operation does not match CLR_MUTATION_OPERATIONS_SCHEMA: clear must NOT have additional properties (value).',
+          'The setValue operation does not match CLR_MUTATION_OPERATIONS_SCHEMA: setValue must NOT have additional properties (extra).',
       })
     );
   });
 
   it('refuses a value of the wrong type, naming its field', async () => {
-    const [entry] = (await engine.apply([{ operation: 'navigate', path: 7 } as never])).results;
+    const [entry] = await engine.apply([{ operation: 'navigate', path: 7 } as never]);
 
     expect(entry.refused).toBe('unsupported');
     expect(entry.detail).toContain('path must be string');

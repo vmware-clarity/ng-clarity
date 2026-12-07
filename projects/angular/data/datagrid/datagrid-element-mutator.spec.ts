@@ -382,7 +382,7 @@ describe('ClrDatagrid element mutator', () => {
   async function write(ref: string, value: unknown): Promise<ClrElementMutationResult> {
     const report = await engine.apply([{ operation: 'setValue', ref, value }]);
     await settle();
-    return report.results[0] as ClrElementMutationResult;
+    return report[0] as ClrElementMutationResult;
   }
 
   async function select(value: unknown): Promise<ClrElementMutationResult> {
@@ -446,7 +446,7 @@ describe('ClrDatagrid element mutator', () => {
       const report = await engine.apply([{ operation: 'setValue', ref: String(node.ref), value: 'esx-02' }], options);
       await settle();
 
-      expect(report.results[0].applied).toBe(true);
+      expect(report[0].applied).toBe(true);
       expect(names(host.selected)).toEqual(['esx-02']);
     });
 
@@ -460,8 +460,8 @@ describe('ClrDatagrid element mutator', () => {
       const report = await engine.apply([{ operation: 'setValue', ref: String(node.ref), value: 'esx-02' }], options);
       await settle();
 
-      expect(report.results[0].refused).toBeUndefined();
-      expect(report.results[0].applied).toBe(true);
+      expect(report[0].refused).toBeUndefined();
+      expect(report[0].applied).toBe(true);
       expect(names(host.selected)).toEqual(['esx-02']);
     });
   });
@@ -583,10 +583,10 @@ describe('ClrDatagrid element mutator', () => {
       host.selected = [host.items[0], host.items[1]];
       await settle();
 
-      const report = await engine.apply([{ operation: 'clear', ref: String(grid().ref) }]);
+      const report = await engine.apply([{ operation: 'setValue', ref: String(grid().ref), value: null }]);
       await settle();
 
-      expect(report.results[0].applied).toBe(true);
+      expect(report[0].applied).toBe(true);
       expect(names(host.selected)).toEqual(['esx-01']);
     });
 
@@ -742,7 +742,7 @@ describe('ClrDatagrid element mutator', () => {
       const host = await create(MultiHost);
       const ref = String(grid().ref);
 
-      const [refused] = (await engine.apply([{ operation: 'setValue', ref, value: ['esx-09'] }])).results;
+      const [refused] = await engine.apply([{ operation: 'setValue', ref, value: ['esx-09'] }]);
       expect(refused.refused).toBe('invalid');
       expect(refused.detail).toContain('No such row on this page');
       expect(names(host.selected)).toEqual([]);

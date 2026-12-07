@@ -362,7 +362,7 @@ describe('ClrDateInput element mutator', () => {
         const ref = refOf(TestBed.inject(ClrContextService)['read'](undefined), 'When');
         const report = await TestBed.inject(ClrMutationService).apply([{ operation: 'setValue', ref, value }]);
         await settle();
-        return report.results[0] as ClrElementMutationResult;
+        return report[0] as ClrElementMutationResult;
       }
 
       it('writes an ISO date as exactly that day and reads it back', async () => {
@@ -479,7 +479,7 @@ describe('ClrDateInput element mutator', () => {
       ]);
       await settle();
 
-      expect(report.results[0].applied).toBe(true);
+      expect(report[0].applied).toBe(true);
       expect(control.value).toBe('2026-11-02');
       expect(input.value).toBe('2026-11-02');
       expectSelectedDay(2026, 10, 2);

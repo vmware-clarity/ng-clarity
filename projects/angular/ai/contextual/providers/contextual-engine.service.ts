@@ -119,11 +119,6 @@ export class ClrContextService {
     return this.readAsync(scope).then(conformingSnapshot);
   }
 
-  /** @internal The scope snapshots are read in, with `options` over it; the mutation engine writes in the same one. */
-  resolveScope(options?: ClrContextSnapshotOptions): ResolvedSnapshotOptions {
-    return resolveSnapshotOptions(withCallOptions(this.scope, options));
-  }
-
   /**
    * The application and view, with nothing about the page yet. The `[clrContext]` on the view root describes the
    * view; with `views: 'enabled'`, a view without one is reported as not enabled and nothing else is read.
@@ -189,7 +184,7 @@ export class ClrContextService {
 
   private read(options: ClrContextSnapshotOptions | undefined): ClrPageContext {
     this.snapshotTaken = true;
-    const resolved = this.resolveScope(options);
+    const resolved = this.contextScope.resolve(options);
     const snapshot = this.viewSnapshot(resolved);
     if (!snapshot.enabled) {
       return snapshot;
@@ -204,7 +199,7 @@ export class ClrContextService {
    */
   private async readAsync(options: ClrContextSnapshotOptions | undefined, retries = 1): Promise<ClrPageContext> {
     this.snapshotTaken = true;
-    const resolved = this.resolveScope(options);
+    const resolved = this.contextScope.resolve(options);
     const view = this.viewSnapshot(resolved);
     if (!view.enabled) {
       return view;

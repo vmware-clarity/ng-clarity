@@ -4591,7 +4591,9 @@ export class ClrDropdownTrigger {
 // @internal
 export type ClrElementContextCallback = (options?: Required<ClrContextSnapshotOptions>) => Partial<ClrPublishedContext> | null | undefined;
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "ClrElementMutation" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export type ClrElementMutation = {
     value: unknown;
     refused?: undefined;
@@ -4600,7 +4602,9 @@ export type ClrElementMutation = {
     value?: undefined;
 };
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "ClrElementMutator" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export interface ClrElementMutator {
     coerce?(proposed: unknown, options?: Required<ClrContextSnapshotOptions>): ClrElementMutation;
     ownsContents?: boolean;
@@ -9801,7 +9805,9 @@ export const eCheckIconName = "e-check";
 // @internal
 export function elementContextOf(host: Element): ClrElementContextCallback | undefined;
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "elementMutatorOf" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export function elementMutatorOf(host: Element): ClrElementMutator | undefined;
 
 // @public (undocumented)
@@ -11268,7 +11274,9 @@ export const processOnVmIconName = "process-on-vm";
 // @internal
 export function publishElementContext(host: Element, callback: ClrElementContextCallback): () => void;
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "publishElementMutator" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export function publishElementMutator(host: Element, mutator: ClrElementMutator): () => void;
 
 // @public (undocumented)

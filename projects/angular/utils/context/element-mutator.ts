@@ -8,13 +8,17 @@
 import { ClrContextSnapshotOptions } from './context.interface';
 import { publishFor } from './publish';
 
-/** A coerced or written value, or an actionable refusal. */
+/**
+ * A coerced or written value, or an actionable refusal.
+ * @internal
+ */
 export type ClrElementMutation = { value: unknown; refused?: undefined } | { refused: string; value?: undefined };
 
 /**
  * How a component says it is written to, when its model is not what an agent sees (a combobox's option value, a
  * date input's locale string, datagrid selection). Every member is optional. The value after a write is read
  * from the `state.value` the component publishes with `publishElementContext`.
+ * @internal
  */
 export interface ClrElementMutator {
   /** `true` when the component is written as one thing and its rendered controls are internals. */
@@ -31,12 +35,16 @@ const mutators = new WeakMap<Element, ClrElementMutator>();
  * Internal to Clarity's components; an application's own control is written through its form binding.
  * Publishes a mutator for the host element. It is kept off the element, so other scripts on the page can neither
  * read nor replace it. The teardown only removes the mutator it published.
+ * @internal
  */
 export function publishElementMutator(host: Element, mutator: ClrElementMutator): () => void {
   return publishFor(mutators, host, mutator);
 }
 
-/** The mutator published for the element, if any. */
+/**
+ * The mutator published for the element, if any.
+ * @internal
+ */
 export function elementMutatorOf(host: Element): ClrElementMutator | undefined {
   return mutators.get(host);
 }

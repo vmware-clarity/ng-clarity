@@ -97,7 +97,7 @@ describe('ClrMutationService navigate', () => {
   async function navigate(path: string, params?: Record<string, string>, queryParams?: Record<string, string>) {
     const report = await engine.apply([{ operation: 'navigate', path, params, queryParams }]);
     await harness.fixture.whenStable();
-    return report.results[0] as ClrNavigationMutationResult;
+    return report[0] as ClrNavigationMutationResult;
   }
 
   it('navigates to a listed route with its parameters filled in', async () => {
@@ -154,7 +154,8 @@ describe('ClrMutationService navigate', () => {
   it('reports a guard that refused', async () => {
     const result = await navigate('admin');
 
-    expect(result).toEqual(expect.objectContaining({ applied: false, url: '/' }));
+    expect(result).toEqual(expect.objectContaining({ applied: false, refused: 'unavailable', url: '/' }));
+    expect(result.detail).toContain('a guard refused');
   });
 
   it('reports a navigation another one overtook', async () => {
@@ -173,7 +174,10 @@ describe('ClrMutationService navigate', () => {
     expect(result).toEqual(expect.objectContaining({ applied: false, detail: 'resolver broke', url: '/' }));
   });
 
-  it('reports a navigation to the URL it is on as not applied, as the router does', async () => {
-    expect(await navigate('/')).toEqual(expect.objectContaining({ applied: false, url: '/' }));
+  it('reports a navigation to the URL it is on as applied, without navigating', async () => {
+    const navigateByUrl = vi.spyOn(router, 'navigateByUrl');
+
+    expect(await navigate('/')).toEqual(expect.objectContaining({ applied: true, url: '/' }));
+    expect(navigateByUrl).not.toHaveBeenCalled();
   });
 });

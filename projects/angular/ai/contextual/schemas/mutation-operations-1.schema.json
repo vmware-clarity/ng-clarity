@@ -27,22 +27,6 @@
         "type": "object",
         "required": [
           "operation",
-          "ref"
-        ],
-        "additionalProperties": false,
-        "properties": {
-          "operation": {
-            "const": "clear"
-          },
-          "ref": {
-            "type": "string"
-          }
-        }
-      },
-      {
-        "type": "object",
-        "required": [
-          "operation",
           "path"
         ],
         "additionalProperties": false,

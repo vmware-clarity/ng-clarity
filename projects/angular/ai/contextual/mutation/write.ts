@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectorRef, getDebugNode } from '@angular/core';
-import { NgControl } from '@angular/forms';
+import { NgControl, ValidationErrors } from '@angular/forms';
 import {
   ClrElementMutation,
   ClrElementMutator,
@@ -16,7 +16,7 @@ import {
 } from '@clr/angular/utils';
 
 import { ContextRefTarget } from './context-ref-registry.service';
-import { ClrMutationRefusal } from './mutation.interface';
+import { ClrElementMutationResult, ClrMutationRefusal } from './mutation.interface';
 import { writeObstacle } from './writability';
 import { attempt } from '../attempt';
 import { accessibleName } from '../dom/accessible-name';
@@ -53,15 +53,10 @@ export type TargetResolution = { target: WriteTarget } | { refused: ClrMutationR
 /** What the form control is given, or why not. */
 export type Coerced = { value: unknown; refused?: never } | { refused: string; value?: never };
 
-export interface WriteOutcome {
-  applied: boolean;
-  value?: unknown;
-  previous?: unknown;
-  status?: string;
-  errors?: Record<string, unknown>;
-  refused?: ClrMutationRefusal;
-  detail?: string;
-}
+/** A `setValue` result without the operation and ref it names. */
+export type WriteOutcome = DistributiveOmit<ClrElementMutationResult, 'operation' | 'ref'>;
+
+type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
 
 const UNBOUND_DETAIL =
   'The control has no Angular form binding (formControlName, formControl or ngModel), which is required.';
@@ -251,7 +246,7 @@ export function writeValue(target: WriteTarget, value: unknown): WriteOutcome {
   const outcome: WriteOutcome = { applied: true, value: readValue(target), previous, status: control.status };
   const errors = jsonSafe(control.errors, STATE_DEPTH);
   if (errors && typeof errors === 'object') {
-    outcome.errors = errors as Record<string, unknown>;
+    outcome.errors = errors as ValidationErrors;
   }
   return outcome;
 }

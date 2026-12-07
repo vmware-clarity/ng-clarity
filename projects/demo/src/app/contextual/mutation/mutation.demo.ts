@@ -87,7 +87,7 @@ export class ContextualMutationDemo implements OnInit {
   }
 
   clearValue(): void {
-    this.applyOperation({ operation: 'clear', ref: this.targetRef });
+    this.applyOperation({ operation: 'setValue', ref: this.targetRef, value: null });
   }
 
   navigate(): void {
@@ -115,8 +115,8 @@ export class ContextualMutationDemo implements OnInit {
 
   private applyOperation(operation: ClrMutationOperation): void {
     this.mutationResult = 'Applying…';
-    this.mutationEngine.apply([operation]).then(report => {
-      this.mutationResult = JSON.stringify(report.results, null, 2);
+    this.mutationEngine.apply([operation]).then(results => {
+      this.mutationResult = JSON.stringify(results, null, 2);
       this.changeDetectorRef.markForCheck();
       this.readTargets();
     });
