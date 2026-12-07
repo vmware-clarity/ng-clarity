@@ -9,8 +9,10 @@ import { isPlatformBrowser } from '@angular/common';
 import { DOCUMENT, inject, Injectable, isDevMode, PLATFORM_ID } from '@angular/core';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
 
-import { ClrContextRegistryService } from './context-registry.service';
+import { ContextRegistryService } from './context-registry.service';
+import { ContextScopeService } from './context-scope.service';
 import { usableTimeout } from '../attempt';
+import { annotate } from '../dom/annotations';
 import { ClrContextDomExtractor } from '../dom/dom-context-collector';
 import { collectContextTreeWithin } from '../dom/walk';
 import {
@@ -82,9 +84,18 @@ export class ClrContextService {
     return annotate(element, () => read() ?? null);
   }
 
-  /** A fresh snapshot of the page, with `options` applied over the configured scope. */
-  snapshot(options?: ClrContextSnapshotOptions): Promise<ClrPageContext> {
-    return this.readAsync(options);
+  /**
+   * Registers context that no element shows, such as the signed-in user's role; it is asked on every snapshot and
+   * reported in `provided`. Context about an element goes on it with `[clrContext]` or `publish()`. Returns the
+   * teardown, typically called from `ngOnDestroy`.
+   */
+  register(provider: ClrContextProvider): () => void {
+    return this.contextRegistry.register(provider);
+  }
+
+  /** A fresh snapshot of the page, with `scope` applied over the configured one. */
+  snapshot(scope?: ClrContextSnapshotOptions): Promise<ClrPageContext> {
+    return this.readAsync(scope);
   }
 
   /** The route, with nothing about the page yet. */
@@ -113,13 +124,13 @@ export class ClrContextService {
   /** Like `read`, awaiting asynchronous providers for up to `timeoutMs` each. */
   private async readAsync(options: ClrContextSnapshotOptions | undefined): Promise<ClrPageContext> {
     this.snapshotTaken = true;
-    const resolved = resolveSnapshotOptions(withCallOptions(this.scope, options));
-    const regions = await this.contextRegistry.collectAsync(
+    const resolved = this.contextScope.resolve(options);
+    const provided = await this.contextRegistry.collectAsync(
       resolved.maxTextLength,
       usableTimeout(this.config.timeoutMs, DEFAULT_SOURCE_TIMEOUT_MS)
     );
     // The page is read once providers have answered, so a region redacted meanwhile is read as it is now.
-    return this.describePage(this.emptySnapshot(), resolved, regions);
+    return this.describePage(this.emptySnapshot(), resolved, provided);
   }
 
   private describePage(

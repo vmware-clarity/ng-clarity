@@ -34,12 +34,12 @@ Configure once at startup: `context.configure({ scope: { excludeTypes: ['navigat
 
 ## Adding context
 
-| Need                                             | Use                                                            |
-| ------------------------------------------------ | -------------------------------------------------------------- |
-| Say what an element of a view is for             | `[clrContext]` directive, bound to a value from the class      |
-| Context no element shows, maybe asynchronous     | `ClrContextProvider` registered on `ClrContextRegistryService` |
-| A component's state the DOM cannot show          | `context.publish(host, read)` on `ClrContextService`           |
-| Markup from another library with no role or name | `configure({ extractors: [{ selector, extract }] })`           |
+| Need                                             | Use                                                       |
+| ------------------------------------------------ | --------------------------------------------------------- |
+| Say what an element of a view is for             | `[clrContext]` directive, bound to a value from the class |
+| The same, from code rather than a template       | `context.publish(element, read)`                          |
+| Context no element shows, maybe asynchronous     | `context.register({ getClrContext })`                     |
+| Markup from another library with no role or name | `configure({ extractors: [{ selector, extract }] })`      |
 
 ```ts
 import { ClrContext } from '@clr/angular/ai';
