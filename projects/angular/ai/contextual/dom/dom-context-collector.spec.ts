@@ -20,6 +20,22 @@ function collectComponents(root: ParentNode, options?: ClrContextSnapshotOptions
 }
 
 /** Several reportable parts of one component are nested under a wrapper, so search the whole tree. */
+/** Every node under `contexts`, depth first. */
+function descendantsOf(contexts: ClrComponentContext[] | undefined): ClrComponentContext[] {
+  return (contexts ?? []).flatMap(context => [context, ...descendantsOf(context.children)]);
+}
+
+/** A grid's column names and the labels of its data rows, as the walk describes them. */
+function gridShape(grid: ClrComponentContext | undefined): { columns: string[]; rows: string[] } {
+  const nodes = descendantsOf(grid?.children);
+  return {
+    columns: nodes.filter(node => node.type === 'columnheader').map(node => node.label ?? ''),
+    rows: nodes
+      .filter(node => node.type === 'row' && !node.children?.some(cell => cell.type === 'columnheader'))
+      .map(node => node.label ?? ''),
+  };
+}
+
 function findContext(
   contexts: ClrComponentContext[],
   predicate: (context: ClrComponentContext) => boolean
@@ -134,13 +150,12 @@ describe('DOM context collector - Clarity Angular components', () => {
     const grid = contextOfType('grid');
 
     expect(grid?.element).toBe('clr-datagrid');
-    expect(grid?.state?.columns).toEqual(['Name', 'Status']);
-    expect(grid?.state?.rowCount).toBe(2);
+    expect(gridShape(grid)).toEqual({ columns: ['Name', 'Status'], rows: ['node-1 ok', 'node-2 down'] });
   });
 
   it('leaves screen-reader guidance out of the column names', () => {
     // Clarity's resize hint lives in the accessibility tree on purpose; it is not a column name.
-    expect(JSON.stringify(contextOfType('grid'))).not.toContain('left or right key');
+    expect(gridShape(contextOfType('grid')).columns.join()).not.toContain('left or right key');
   });
 
   it('does not describe a component that renders nothing and has nothing to publish right now', () => {
@@ -158,11 +173,10 @@ describe('DOM context collector - Clarity Angular components', () => {
   });
 
   it('describes tabs and which one is active', () => {
-    expect(contextOfType('tablist')?.state).toEqual({
-      tabCount: 2,
-      tabs: ['Details', 'Settings'],
-      activeTab: 'Details',
-    });
+    expect(contextOfType('tablist')?.children).toEqual([
+      { type: 'tab', label: 'Details', state: { selected: true } },
+      { type: 'tab', label: 'Settings', state: { selected: false } },
+    ]);
   });
 
   it('describes a form field by its label, type and validation constraints', () => {
@@ -173,12 +187,11 @@ describe('DOM context collector - Clarity Angular components', () => {
     expect(field?.state?.required).toBe(true);
   });
 
-  it('reports the choices a dropdown offers, which a collapsed dropdown cannot show', () => {
+  it('describes a dropdown by its label and current choice', () => {
     const select = contextOfType('form')?.children?.find(child => child.element === 'clr-select-container');
 
     expect(select?.type).toBe('combobox');
     expect(select?.label).toBe('Basic select');
-    expect(select?.state?.options).toEqual(['One', 'Two', 'Three']);
   });
 
   it('attaches the helper text to the field it describes', () => {
@@ -227,7 +240,10 @@ describe('DOM context collector - Clarity Angular components', () => {
     (root.querySelector('.datagrid-column-title') as HTMLButtonElement).click();
     fixture.detectChanges();
 
-    expect(contextOfType('grid')?.state?.sort).toEqual({ column: 'Name', direction: 'ascending' });
+    const name = descendantsOf(contextOfType('grid')?.children).find(
+      node => node.type === 'columnheader' && node.label === 'Name'
+    );
+    expect(name?.state?.sort).toBe('ascending');
   });
 
   it('carries the text of an element that has nothing but its content to offer', () => {
@@ -243,7 +259,7 @@ describe('DOM context collector - equivalence across rendering surfaces', () => 
   /** The claim under test is about what is described, not which element rendered it. */
   function shapeOf(root: ParentNode): unknown {
     const grid = findContext(collectComponents(root), context => context.type === 'grid');
-    return { type: grid?.type, columns: grid?.state?.columns, rowCount: grid?.state?.rowCount };
+    return { type: grid?.type, ...gridShape(grid) };
   }
 
   beforeEach(() => {
@@ -292,7 +308,7 @@ describe('DOM context collector - equivalence across rendering surfaces', () => 
   });
 
   it('describes a Clarity component, CSS-only markup and plain HTML identically', () => {
-    const expected = { type: 'grid', columns: ['Name', 'Status'], rowCount: 2 };
+    const expected = { type: 'grid', columns: ['Name', 'Status'], rows: ['node-1 ok', 'node-2 down'] };
 
     expect(shapeOf(fixture.nativeElement)).toEqual(expected);
     expect(shapeOf(cssOnly)).toEqual(expected);

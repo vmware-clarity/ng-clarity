@@ -51,7 +51,10 @@ const SNAPSHOT_SHAPE_EXAMPLE = `
       "type": "grid",
       "element": "clr-datagrid",
       "label": "Hosts",
-      "state": { "columns": ["Name", "Status"], "rowCount": 24 }
+      "children": [
+        { "type": "columnheader", "label": "Name", "state": { "sort": "ascending" } },
+        { "type": "row", "label": "esx-01 ok" }
+      ]
     },
     {
       "type": "form",

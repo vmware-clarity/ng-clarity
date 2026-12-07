@@ -64,7 +64,7 @@ export class Firewall {
 - `publish(element, read)` is the code form of `[clrContext]` and shares its slot, so use one or the other on an element. It never replaces what a Clarity component publishes about its own host, whose values win where both set a key.
 - `clrContextRedact` keeps a node and blanks its values: the node carries `state.redacted: true`. `clrContextIgnore` and `excludeSelectors` both leave a subtree out entirely: the directive marks it in a template, `excludeSelectors` names it in configuration.
 - Put `clrContextIgnore` on your own assistant or chat panel, so the conversation is not read back into the next snapshot.
-- A grid is summarised, not walked: its `rows` list each row's cells in one string, such as `esx-01 | ok`, for every rendered row, so there is no need to publish them.
+- A grid, list or tab list is walked like any other element: each rendered row, item or tab is a node of its own. Choices that are not rendered, such as the options of a closed `<select>`, are not read.
 - `root: 'modal'` reads only the open modal dialog, such as a wizard, and reads the whole page while none is open, so it can be set once for the application.
 - Prefer semantic HTML and ARIA over annotations: the engine reads the accessibility tree, so an unlabelled control is unnamed to the agent too.
 - Roles follow HTML-AAM and names Accessible Name Computation 1.2. State keys are ARIA attribute names without `aria-` (`readonly`, `haspopup`, `multiselectable`, `posinset`); `focused: true` marks the element with focus. An element with no role is `generic`.

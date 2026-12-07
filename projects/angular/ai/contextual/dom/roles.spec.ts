@@ -125,8 +125,7 @@ describe('isNameFromContents', () => {
 
 describe('isLeafRole and isNameFromContents are different questions', () => {
   it('treats a row as naming itself from contents without making it a leaf', () => {
-    // A row names itself from its cells, but a grid still needs its rows walked
-    // when it is not summarised.
+    // A row names itself from its cells, but a grid still needs its rows walked.
     expect(isNameFromContents('row')).toBe(true);
     expect(isLeafRole('row')).toBe(false);
   });

@@ -5,21 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { IMPLICIT_ROLES_BY_TAG, INPUT_ROLES_BY_TYPE, ROW_HEADER_SCOPES, WRITABLE_ROLES } from './roles';
-
 function withRole(...roles: string[]): string[] {
   return roles.map(role => `[role="${role}"]`);
-}
-
-/** Elements with any of `roles`: explicit, or native ones with that implicit role and no `role` attribute. */
-function roleSelector(...roles: string[]): string {
-  const natives = [
-    ...Object.keys(IMPLICIT_ROLES_BY_TAG).filter(tag => roles.includes(IMPLICIT_ROLES_BY_TAG[tag])),
-    ...Object.keys(INPUT_ROLES_BY_TYPE)
-      .filter(type => roles.includes(INPUT_ROLES_BY_TYPE[type]))
-      .map(type => `input[type="${type}"]`),
-  ];
-  return [...withRole(...roles), ...natives.map(native => `${native}:not([role])`)].join(', ');
 }
 
 /** What a user acts on; its text is not part of the surrounding name. */
@@ -55,19 +42,8 @@ export const CONTROL_SELECTOR = [
   ...withRole('option', 'treeitem', 'grid', 'table', 'dialog', 'alertdialog'),
 ].join(', ');
 
-/** A control holding a value the user sets. */
-export const VALUE_CONTROL_SELECTOR = [
-  'input',
-  'select',
-  'textarea',
-  '[contenteditable]',
-  ...withRole(...WRITABLE_ROLES),
-].join(', ');
-
 /** Anything the walk would describe as a node of its own. */
 export const DESCRIBABLE_SELECTOR = `[role], ${CONTROL_SELECTOR}, img, svg, iframe, frame, [aria-label], [aria-labelledby]`;
-
-export const CELL_SELECTOR = 'td, [role="cell"], [role="gridcell"]';
 
 /** Only a dialog that says it is modal; a non-modal dialog or side panel leaves the page in use. */
 export const MODAL_SELECTOR =
@@ -82,29 +58,3 @@ export const SECTIONING_SELECTOR = 'article, aside, main, nav, section';
 
 /** HTML sectioning content, which scopes an `aside`; `main` is not part of it. */
 export const SECTIONING_CONTENT_SELECTOR = 'article, aside, nav, section';
-
-const COLUMN_HEADER_CELL = `th:not([role])${ROW_HEADER_SCOPES.map(scope => `:not([scope="${scope}"])`).join('')}`;
-
-/** The items a collection summary counts, per item role. */
-export const ITEM_SELECTORS: Readonly<Record<string, string>> = {
-  columnheader: `${roleSelector('columnheader')}, ${COLUMN_HEADER_CELL}`,
-  row: roleSelector('row'),
-  tab: roleSelector('tab'),
-  listitem: roleSelector('listitem'),
-  option: roleSelector('option'),
-  menuitem: roleSelector('menuitem', 'menuitemcheckbox', 'menuitemradio'),
-  radio: roleSelector('radio'),
-};
-
-const TABLE_CONTAINER = 'table, [role="table"], [role="grid"], [role="treegrid"]';
-
-/** The collection an item belongs to, per item role, so a nested collection's items are left to it. */
-export const ITEM_CONTAINER_SELECTORS: Readonly<Record<string, string>> = {
-  columnheader: TABLE_CONTAINER,
-  row: TABLE_CONTAINER,
-  tab: '[role="tablist"]',
-  listitem: 'ul, ol, menu, [role="list"]',
-  option: 'select, datalist, [role="listbox"], [role="combobox"]',
-  menuitem: '[role="menu"], [role="menubar"]',
-  radio: '[role="radiogroup"]',
-};

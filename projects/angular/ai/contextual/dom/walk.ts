@@ -38,18 +38,10 @@ import {
   queryRendered,
   renderedChildNodes,
 } from './shadow';
-import { summarizeRole } from './summarizers';
 import type { ResolvedSnapshotOptions } from '../snapshot-options';
 import { mapTree } from '../tree';
 import { WRITABLE_ROLES } from './tables/roles';
-import {
-  CELL_SELECTOR,
-  CONTROL_SELECTOR,
-  DESCRIBABLE_SELECTOR,
-  LEGACY_MODAL_SELECTOR,
-  MODAL_SELECTOR,
-  VALUE_CONTROL_SELECTOR,
-} from './tables/selectors';
+import { CONTROL_SELECTOR, DESCRIBABLE_SELECTOR, LEGACY_MODAL_SELECTOR, MODAL_SELECTOR } from './tables/selectors';
 import { NAMING_TAGS, PHRASING_TAGS, SKIPPED_TAGS } from './tables/tags';
 import { accessibleText, isVisuallyHidden, truncate } from './text';
 import { hidesFromContext, isHiddenFromContext, isVisible } from './visibility';
@@ -81,7 +73,6 @@ interface Walk {
   referencedIds: Map<IdScope, ReferencedIds>;
   truncated: boolean;
   redactedDepth: number;
-  summarizedListDepth: number;
   /** Inside a node whose label already carries the text below it. */
   textDepth: number;
   /** Levels of described nodes above the one being described. */
@@ -119,7 +110,6 @@ export function collectContextTreeWithin(
     referencedIds: new Map(),
     truncated: false,
     redactedDepth: 0,
-    summarizedListDepth: 0,
     textDepth: 0,
     depth: 0,
     visited: { count: 0 },
@@ -333,7 +323,7 @@ function run<T>(step: Step<T>): T {
   return value as T;
 }
 
-type DepthCounter = 'depth' | 'redactedDepth' | 'summarizedListDepth' | 'textDepth';
+type DepthCounter = 'depth' | 'redactedDepth' | 'textDepth';
 
 function* within<T>(walk: Walk, counters: readonly DepthCounter[], step: Step<T>): Step<T> {
   for (const counter of counters) {
@@ -453,18 +443,6 @@ function* describeVisible(element: Element, walk: Walk, owner: Element | null): 
   if (role && isPresentationalRole(role)) {
     return yield* descend(describeChildren(element, walk, owner));
   }
-  // A summarised list's item with nothing to act on adds no node, so a huge list costs only its controls.
-  if (
-    role === 'listitem' &&
-    walk.summarizedListDepth > 0 &&
-    !hasElementContext(element) &&
-    !hasAnnotation(element) &&
-    !Array.from(element.attributes).some(attribute => attribute.name.startsWith('aria-')) &&
-    !hasRendered(element, CONTROL_SELECTOR)
-  ) {
-    return [];
-  }
-
   const isCustomElement = isCustomElementTag(element);
   // In a redacted region only an author-given name is used: a name from content is that content.
   const redacted = walk.redactedDepth > 0;
@@ -500,9 +478,7 @@ function* describeVisible(element: Element, walk: Walk, owner: Element | null): 
   if (fallbackLabel) {
     node.label = fallbackLabel;
   }
-  // Summarising collections keeps a ten-thousand-row grid from producing ten thousand nodes.
-  const summary = attempt(() => summarizeRole(element, role, walk.options, walk.excludeSelector), null);
-  const state = { ...ariaState(element, walk.options, redacted, walk.excludeSelector), ...summary };
+  const state = ariaState(element, walk.options, redacted, walk.excludeSelector);
   const title = element.getAttribute('title')?.trim();
   if (title && !redacted && !state['description'] && title !== label) {
     state['description'] = truncate(title, walk.options.maxTextLength);
@@ -514,15 +490,10 @@ function* describeVisible(element: Element, walk: Walk, owner: Element | null): 
     node.state = state;
   }
 
-  // Leaf widgets and summarised collections are not descended into; a summarised list still is, for its links.
-  const summarised = summary !== null;
-  const summarisedList = summarised && role === 'list';
-  const terminal = !!role && ((isLeafRole(role) && !mayContainControls(role)) || (summarised && !summarisedList));
+  // Leaf widgets are not descended into.
+  const terminal = !!role && isLeafRole(role) && !mayContainControls(role);
   if (!terminal) {
     const counters: DepthCounter[] = [];
-    if (summarisedList) {
-      counters.push('summarizedListDepth');
-    }
     if (role && isNameFromContents(role)) {
       counters.push('textDepth');
     }
@@ -531,11 +502,6 @@ function* describeVisible(element: Element, walk: Walk, owner: Element | null): 
     if (children.length) {
       node.children = children;
     }
-  } else if (summarised) {
-    const controls = yield* descend(describeCellControls(element, walk));
-    if (controls.length) {
-      node.children = controls;
-    }
   }
 
   const described = finish(node, element, walk);
@@ -543,9 +509,6 @@ function* describeVisible(element: Element, walk: Walk, owner: Element | null): 
     return [];
   }
 
-  if (role === 'listitem' && walk.summarizedListDepth > 0 && !described.state) {
-    return described.children ?? [];
-  }
   return [described];
 }
 
@@ -581,41 +544,6 @@ function* describeAnonymousCustomElement(
     return [];
   }
   return null;
-}
-
-/** Application controls in a summarised collection's cells, which the summary does not cover. */
-function* describeCellControls(collection: Element, walk: Walk): Step {
-  // Hidden, inert, ignored or excluded cells are skipped, as the walk would skip them.
-  const cells = new Map<Element, boolean>();
-  for (const control of queryRendered(collection, VALUE_CONTROL_SELECTOR)) {
-    const role = resolveRole(control);
-    const cell = role && WRITABLE_ROLES.has(role) ? closestAcrossShadow(control, CELL_SELECTOR) : null;
-    if (!cell || cells.has(cell) || !containsAcrossShadow(collection, cell)) {
-      continue;
-    }
-    const path = ancestryUntil(cell, collection);
-    if (path.some(element => shouldSkipSubtree(element, walk))) {
-      continue;
-    }
-    cells.set(
-      cell,
-      path.some(element => element.hasAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE))
-    );
-  }
-  const nodes: ClrComponentContext[] = [];
-  for (const [cell, redacted] of cells) {
-    const counters: DepthCounter[] = redacted ? ['textDepth', 'redactedDepth'] : ['textDepth'];
-    nodes.push(...(yield* within(walk, counters, describeNested(cell, walk, null))));
-  }
-  return nodes;
-}
-
-function ancestryUntil(element: Element, boundary: Element): Element[] {
-  const path: Element[] = [];
-  for (let current: Element | null = element; current && current !== boundary; current = parentAcrossShadow(current)) {
-    path.push(current);
-  }
-  return path;
 }
 
 function isTextBlock(element: Element, walk: Walk): boolean {

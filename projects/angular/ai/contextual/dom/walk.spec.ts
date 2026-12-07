@@ -105,8 +105,8 @@ describe('collectContextTreeWithin', () => {
     );
     expect(types(nodes)).toEqual(['listbox', 'checkbox']);
     expect(nodes[0].state?.redacted).toBe(true);
-    expect(nodes[0].state?.optionCount).toBe(2);
-    expect(nodes[0].state?.selected).toBeUndefined();
+    expect(types(nodes[0].children)).toEqual(['option', 'option']);
+    expect(JSON.stringify(nodes[0])).not.toMatch(/admin|viewer|"selected"/);
     expect(nodes[1].state?.redacted).toBe(true);
     expect(nodes[1].state?.checked).toBeUndefined();
   });
@@ -179,12 +179,12 @@ describe('collectContextTreeWithin', () => {
     expect(JSON.stringify(link)).not.toContain('4111');
   });
 
-  it('reports the suggestions of a text field backed by a datalist, without an explicit role', () => {
+  it('describes a text field backed by a datalist as a combobox, without an explicit role', () => {
     const [field] = collect(
       '<input aria-label="Tier" list="tiers" /><datalist id="tiers"><option>Gold</option><option>Silver</option></datalist>'
     );
     expect(field.type).toBe('combobox');
-    expect(field.state?.options).toEqual(['Gold', 'Silver']);
+    expect(field.label).toBe('Tier');
   });
 
   it('does not let a hidden or role-less element make visible text disappear by pointing at it', () => {
@@ -260,7 +260,7 @@ describe('collectContextTreeWithin', () => {
     expect(json).toContain('Owner');
   });
 
-  it('walks into a summarised grid’s cells only where the walk itself would go', () => {
+  it('walks into a grid’s cells only where the walk would go anywhere else', () => {
     const nodes = collect(
       `<div role="grid" aria-label="Accounts">
          <div role="row" data-clr-context-redact><div role="gridcell"><input aria-label="Secret" value="x-redacted" /></div></div>
@@ -292,12 +292,13 @@ describe('collectContextTreeWithin', () => {
     expect(nodes[0].state?.description).toBe('Opens in a new tab');
   });
 
-  it('counts a list’s own items, leaving a nested list to be summarised on its own', () => {
+  it('nests a list inside the item that holds it', () => {
     const [outer] = collect('<ul><li>Hosts<ul><li>esx-01</li><li>esx-02</li></ul></li><li>Clusters</li></ul>');
-    expect(outer.state?.itemCount).toBe(2);
-    const items = outer.state?.items as string[];
-    expect(items.length).toBe(2);
-    expect(items[1]).toBe('Clusters');
+    expect(types(outer.children)).toEqual(['listitem', 'listitem']);
+    expect(outer.children?.[1].label).toBe('Clusters');
+    const [inner] = outer.children?.[0].children ?? [];
+    expect(inner.type).toBe('list');
+    expect(inner.children?.map(item => item.label)).toEqual(['esx-01', 'esx-02']);
   });
 
   it('describes the contents of an element whose extractor throws or declines, and ignores one with a bad selector', () => {
@@ -370,11 +371,12 @@ describe('collectContextTreeWithin', () => {
     expect(nodes[0]).toEqual({ type: 'chat-log', state: { messages: 2 } });
   });
 
-  it('summarises a collection role instead of describing every item in it', () => {
+  it('walks a grid row by row', () => {
     const [grid] = collect('<table role="grid"><tbody><tr><td>a</td></tr><tr><td>b</td></tr></tbody></table>');
     expect(grid.type).toBe('grid');
-    expect(grid.state?.rowCount).toBe(2);
-    expect(grid.children).toBeUndefined();
+    const rows = grid.children?.[0].children;
+    expect(types(rows)).toEqual(['row', 'row']);
+    expect(rows?.map(row => row.children?.[0].label)).toEqual(['a', 'b']);
   });
 
   it('still walks a container role, whose structure is the point', () => {
@@ -456,7 +458,7 @@ describe('collectContextTreeWithin', () => {
   });
 });
 
-describe('collectContextTreeWithin, what a summary must not hide', () => {
+describe('collectContextTreeWithin, collections', () => {
   useContainer();
 
   it('reports the commands a menu offers', () => {
@@ -467,12 +469,13 @@ describe('collectContextTreeWithin, what a summary must not hide', () => {
        </div>`
     );
     expect(menu.type).toBe('menu');
-    expect(menu.state?.options).toEqual(['Rename', 'Delete']);
-    expect(menu.state?.disabledOptions).toEqual(['Delete']);
-    expect(menu.children).toBeUndefined();
+    expect(menu.children).toEqual([
+      { type: 'menuitem', label: 'Rename' },
+      { type: 'menuitem', label: 'Delete', state: { disabled: true } },
+    ]);
   });
 
-  it('walks a collection whose summary said nothing, rather than dropping its contents', () => {
+  it('walks a list whose children are not list items', () => {
     // A breadcrumb trail: role="list" around custom elements that are not list items.
     const [list] = collect(
       `<div role="list">
@@ -485,18 +488,19 @@ describe('collectContextTreeWithin, what a summary must not hide', () => {
     expect(list.children?.[1].state?.current).toBe('page');
   });
 
-  it('keeps the links inside a summarised list, which are the point of a navigation list', () => {
+  it('keeps the links inside a list, which are the point of a navigation list', () => {
     const [list] = collect('<ul><li><a href="/home">Home</a></li><li><a href="/hosts">Hosts</a></li></ul>');
-    expect(list.state?.itemCount).toBe(2);
-    expect(list.state?.items).toEqual(['Home', 'Hosts']);
-    expect(types(list.children)).toEqual(['link', 'link']);
-    expect(list.children?.[0].state?.href).toBe('/home');
+    expect(types(list.children)).toEqual(['listitem', 'listitem']);
+    const [link] = list.children?.[0].children ?? [];
+    expect(link).toEqual({ type: 'link', label: 'Home', state: { href: '/home' } });
   });
 
-  it('does not repeat a plain list item as a node of its own', () => {
+  it('describes each plain list item by its text', () => {
     const [list] = collect('<ul><li>one</li><li>two</li></ul>');
-    expect(list.state?.items).toEqual(['one', 'two']);
-    expect(list.children).toBeUndefined();
+    expect(list.children).toEqual([
+      { type: 'listitem', label: 'one' },
+      { type: 'listitem', label: 'two' },
+    ]);
   });
 
   it('keeps a list item that has state of its own to report', () => {
@@ -505,8 +509,10 @@ describe('collectContextTreeWithin, what a summary must not hide', () => {
       state: { status: 'success' },
     }));
     const [list] = collectContextTreeWithin(container, budgets()).components;
-    expect(list.children?.length).toBe(1);
-    expect(list.children?.[0]).toEqual({ type: 'listitem', label: 'Provision', state: { status: 'success' } });
+    expect(list.children).toEqual([
+      { type: 'listitem', label: 'Provision', state: { status: 'success' } },
+      { type: 'listitem', label: 'Configure' },
+    ]);
   });
 
   it('still describes an unlabeled password field, with its value withheld', () => {
@@ -537,7 +543,7 @@ describe('collectContextTreeWithin, what a summary must not hide', () => {
     expect(tree.components).toEqual([]);
   });
 
-  it('leaves the text of an excluded role out of a paragraph and out of a list summary', () => {
+  it('leaves the text of an excluded role out of a paragraph and out of a list', () => {
     const nodes = collect(
       `<p>Total due <span role="note">internal ref 77</span></p>
        <ul aria-label="Hosts"><li>alpha</li><li>beta</li></ul>`,
@@ -681,7 +687,7 @@ describe('collectContextTreeWithin, text and frames', () => {
       const nodes = collect('<h2>Overview <span>(beta)</span></h2><ul><li><span>one</span></li></ul>');
       expect(types(nodes)).toEqual(['heading', 'list']);
       expect(nodes[0].children).toBeUndefined();
-      expect(nodes[1].children).toBeUndefined();
+      expect(nodes[1].children).toEqual([{ type: 'listitem', label: 'one' }]);
     });
 
     it('does not report a label, legend or caption as text: they name something else', () => {
@@ -939,7 +945,7 @@ describe('collectContextTreeWithin, choosing what to collect', () => {
     expect(collectTree(html, { rootSelector: 'form.x', excludeSelectors: ['aside'] }).components).toEqual([]);
   });
 
-  it('never reads excluded text into a name, a description or a summary', () => {
+  it('never reads excluded text into a name or a description', () => {
     const { components } = collectTree(
       `<button aria-labelledby="l">Go</button><span id="l">Pay <span class="secret">ACC-1</span></span>
        <input aria-label="Amount" aria-describedby="d" /><div id="d">Limit <b class="secret">ACC-2</b></div>
@@ -1232,7 +1238,7 @@ describe('collectContextTreeWithin, markup it did not expect', () => {
     expect(result.components.map(node => node.label)).toEqual(['Deep']);
   });
 
-  it('does not read the plain items of a summarised list, whatever its length', () => {
+  it('walks every item of a long list within the default budget', () => {
     const items = Array.from({ length: 3000 }, (_, index) => `<li><span>Item ${index}</span></li>`).join('');
     const result = collectTree(
       `<ul aria-label="Many">${items}<li><a href="/x">Link</a></li></ul><button>After</button>`
@@ -1240,8 +1246,8 @@ describe('collectContextTreeWithin, markup it did not expect', () => {
 
     expect(result.truncated).toBe(false);
     const [list, button] = result.components;
-    expect(list.state?.['itemCount']).toBe(3001);
-    expect(list.children?.map(child => child.type)).toEqual(['link']);
+    expect(list.children?.length).toBe(3001);
+    expect(list.children?.[3000].children?.[0].type).toBe('link');
     expect(button.label).toBe('After');
   });
 
@@ -1689,7 +1695,7 @@ describe('collectContextTreeWithin, open shadow roots', () => {
       )
     );
 
-    expect(nodes.find(node => node.type === 'grid')?.state?.['rowCount']).toBe(2);
+    expect(nodes.filter(node => node.type === 'row').map(row => row.label)).toEqual(['a', 'b']);
   });
 
   it('focuses on a modal dialog inside a shadow root', () => {

@@ -54,7 +54,7 @@ export interface ClrPageContext {
   url?: string;
   /** Route information, present when the application uses the Angular router. */
   route?: ClrRouteContext;
-  /** Everything rendered with a role, name or text, as a tree; collections are summarised. */
+  /** Everything rendered with a role, name or text, as a tree. */
   components: ClrComponentContext[];
   /** `true` when the page was too large or too deeply nested to read in full; narrow `root` to read the part that matters. */
   truncated?: boolean;
