@@ -82,20 +82,6 @@
         <span class="label label-success">modal</span>
       }
     </div>
-    @if (change) {
-      <p class="playground-change">
-        Since the previous run: <strong>{{ change.added.length }}</strong> added
-        @if (change.added.length) {
-          ({{ labelsOf(change.added) }})
-        }
-        , <strong>{{ change.removed.length }}</strong> removed
-        @if (change.removed.length) {
-          ({{ labelsOf(change.removed) }})
-        }
-        , <strong>{{ change.changed.length }}</strong> changed — this is what
-        <code class="clr-code">clrDiffContext</code> reports.
-      </p>
-    }
     <pre class="playground-json playground-snapshot" tabindex="0" role="region" aria-label="Snapshot JSON">{{
       snapshotJson
     }}</pre>

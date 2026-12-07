@@ -13,7 +13,6 @@ import { ClrContext } from './context';
 import { ClrContextModule } from './contextual.module';
 import { hasAnnotation } from './dom/annotations';
 import { ClrComponentContext, ClrContextSnapshotOptions, ClrPageContext } from './interfaces/context.interface';
-import { ContextRegistryService } from './providers/context-registry.service';
 import { ClrContextService } from './providers/contextual-engine.service';
 
 function nodes(components: ClrComponentContext[]): ClrComponentContext[] {
@@ -51,13 +50,11 @@ class TestComponent {
 
 describe('ClrContext directive', () => {
   let fixture: ComponentFixture<TestComponent>;
-  let registry: ContextRegistryService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({ imports: [ClrContextModule], declarations: [TestComponent] });
     fixture = TestBed.createComponent(TestComponent);
     fixture.detectChanges();
-    registry = TestBed.inject(ContextRegistryService);
   });
 
   afterEach(() => {
@@ -68,7 +65,6 @@ describe('ClrContext directive', () => {
     expect(nodeLabelled('User management')).toEqual(
       expect.objectContaining({ type: 'section', label: 'User management', state: { cluster: 'alpha' } })
     );
-    expect(registry.collect()).toEqual([]);
   });
 
   it('merges with what a component publishes on the same element', () => {
@@ -182,7 +178,6 @@ describe('ClrContext directive, following the element it annotates', () => {
 
     expect(nodeLabelled('Visible')?.state).toEqual({ step: 1 });
     expect(JSON.stringify(snapshot)).not.toContain('4111');
-    expect(snapshot.provided).toEqual([]);
   });
 
   it('describes the element an annotation on an <ng-container> sits in', async () => {

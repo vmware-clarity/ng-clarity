@@ -11,7 +11,8 @@ import { ClrAvailableRoute } from './interfaces/context.interface';
 
 /**
  * The router configuration flattened to navigable path patterns, without wildcards, redirects or custom matchers.
- * An unloaded lazy route is reported as `lazy`.
+ * A route that loads its children lazily is reported as `lazy`, without them: the router has no public way to list
+ * children it has loaded.
  */
 export function availableRoutes(config: Route[]): ClrAvailableRoute[] {
   const routes: ClrAvailableRoute[] = [];
@@ -29,8 +30,7 @@ export function availableRoutes(config: Route[]): ClrAvailableRoute[] {
         continue;
       }
       const path = [prefix, segment].filter(Boolean).join('/');
-      const loaded = loadedChildren(entry);
-      const lazy = !!entry.loadChildren && !loaded;
+      const lazy = !!entry.loadChildren;
       if (entry.component || entry.loadComponent || (!entry.children && !entry.loadChildren)) {
         const route: ClrAvailableRoute = { path: path || '/' };
         const title = entry.title ?? (entry.data as Record<string, unknown> | undefined)?.['title'];
@@ -47,20 +47,8 @@ export function availableRoutes(config: Route[]): ClrAvailableRoute[] {
       if (entry.children) {
         visit(entry.children, path);
       }
-      if (loaded) {
-        visit(loaded, path);
-      }
     }
   };
   visit(config, '');
   return routes;
-}
-
-function loadedChildren(entry: Route): Route[] | null {
-  if (!entry.loadChildren) {
-    return null;
-  }
-  // TODO: use a public accessor once the router offers one; `_loadedRoutes` is private API.
-  const loaded = (entry as Route & { _loadedRoutes?: unknown })._loadedRoutes;
-  return Array.isArray(loaded) ? (loaded as Route[]) : null;
 }

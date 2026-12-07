@@ -10,7 +10,8 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { onTestFinished } from 'vitest';
 
-import { ClrContextConfig, ClrContextService } from './contextual-engine.service';
+import { ClrContextService } from './contextual-engine.service';
+import { ClrContextConfig, provideClrContext } from './provide-context';
 import { ClrPageContext } from '../interfaces/context.interface';
 
 @Component({ template: '', changeDetection: ChangeDetectionStrategy.Eager })
@@ -34,15 +35,6 @@ describe('ClrContextService', () => {
       expect(new Date(snapshot.collectedAt).getTime()).not.toBeNaN();
     });
 
-    it('includes what registered providers provide', async () => {
-      const unregister = engine.register({ getClrContext: () => ({ type: 'region', label: 'inventory' }) });
-
-      expect((await engine.snapshot()).provided).toEqual([{ type: 'region', label: 'inventory' }]);
-
-      unregister();
-      expect((await engine.snapshot()).provided).toEqual([]);
-    });
-
     it('merges what a component publishes on its host into the node of its host, until it unpublishes', async () => {
       const host = document.createElement('app-cluster-picker');
       host.setAttribute('role', 'radiogroup');
@@ -57,24 +49,6 @@ describe('ClrContextService', () => {
 
       unpublish();
       expect((await engine.snapshot()).components.find(node => node.label === 'Cluster')?.state).toBeUndefined();
-    });
-
-    it('lets other UI libraries register their own DOM extractors', async () => {
-      const widget = document.createElement('div');
-      widget.className = 'chat-widget';
-      document.body.appendChild(widget);
-      engine.configure({
-        extractors: [{ selector: '.chat-widget', extract: () => ({ type: 'chat', label: 'Support chat' }) }],
-      });
-
-      try {
-        expect((await engine.snapshot()).components).toContainEqual(expect.objectContaining({ type: 'chat' }));
-
-        engine.configure({});
-        expect((await engine.snapshot()).components).not.toContainEqual(expect.objectContaining({ type: 'chat' }));
-      } finally {
-        widget.remove();
-      }
     });
   });
 
@@ -147,10 +121,8 @@ describe('ClrContextService, configured once for the application', () => {
   afterEach(() => widgets.remove());
 
   function engineWith(config: ClrContextConfig): ClrContextService {
-    TestBed.configureTestingModule({});
-    const engine = TestBed.inject(ClrContextService);
-    engine.configure(config);
-    return engine;
+    TestBed.configureTestingModule({ providers: [provideClrContext(config)] });
+    return TestBed.inject(ClrContextService);
   }
 
   function types(snapshot: ClrPageContext): string[] {
@@ -192,19 +164,28 @@ describe('ClrContextService, configured once for the application', () => {
     expect(snapshot.components[0].children?.map(node => node.type)).toEqual(['button']);
   });
 
-  it('warns when configured again, or after a snapshot used the defaults', async () => {
+  it('lets other UI libraries add their own DOM extractors', async () => {
+    widgets.innerHTML = '<div class="chat-widget"></div>';
+    const engine = engineWith({
+      extractors: [{ selector: '.chat-widget', extract: () => ({ type: 'chat', label: 'Support chat' }) }],
+    });
+
+    expect((await engine.snapshot()).components).toContainEqual(expect.objectContaining({ type: 'chat' }));
+  });
+
+  it('reads with the defaults when the application provides no configuration', async () => {
     TestBed.configureTestingModule({});
-    const engine = TestBed.inject(ClrContextService);
+    const snapshot = await TestBed.inject(ClrContextService).snapshot();
+
+    expect(types(snapshot)).toEqual(['navigation', 'main', 'dialog']);
+    expect('availableRoutes' in snapshot).toBe(false);
+  });
+
+  it('warns when an exclusion is not a list', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    engineWith({ scope: { excludeTypes: 'button' as unknown as string[] } });
 
-    await engine.snapshot();
-    engine.configure({ scope: { depth: 2 } });
-    engine.configure({ scope: { root: 'modal' } });
-
-    expect(warn.mock.calls).toEqual([
-      ['ClrContextService.configure: called after a snapshot was taken; that snapshot used the defaults.'],
-      ['ClrContextService.configure: called again; the new configuration replaces the previous one.'],
-    ]);
+    expect(warn).toHaveBeenCalled();
   });
 });
 
@@ -212,6 +193,7 @@ describe('ClrContextService, the routes an application can navigate to', () => {
   it('lists configured paths with their titles, leaving wildcards and redirects out', async () => {
     TestBed.configureTestingModule({
       providers: [
+        provideClrContext({ routes: true }),
         provideRouter([
           { path: '', redirectTo: 'hosts', pathMatch: 'full' },
           { path: 'hosts', component: RoutedComponent, title: 'Hosts' },
@@ -227,7 +209,6 @@ describe('ClrContextService, the routes an application can navigate to', () => {
       ],
     });
     const engine = TestBed.inject(ClrContextService);
-    engine.configure({ routes: true });
 
     const routes = (await engine.snapshot()).availableRoutes;
 
@@ -242,10 +223,12 @@ describe('ClrContextService, the routes an application can navigate to', () => {
   it('lists the root path as "/", and every route', async () => {
     const many = Array.from({ length: 70 }, (_, index) => ({ path: `page-${index}`, component: RoutedComponent }));
     TestBed.configureTestingModule({
-      providers: [provideRouter([{ path: '', component: RoutedComponent, title: 'Home' }, ...many])],
+      providers: [
+        provideClrContext({ routes: true }),
+        provideRouter([{ path: '', component: RoutedComponent, title: 'Home' }, ...many]),
+      ],
     });
     const engine = TestBed.inject(ClrContextService);
-    engine.configure({ routes: true });
 
     const snapshot = await engine.snapshot();
     expect(snapshot.availableRoutes?.[0]).toEqual({ path: '/', title: 'Home' });
@@ -255,6 +238,7 @@ describe('ClrContextService, the routes an application can navigate to', () => {
   it('leaves out routes matched by a custom matcher, which have no pattern to navigate by, and lists each path once', async () => {
     TestBed.configureTestingModule({
       providers: [
+        provideClrContext({ routes: true }),
         provideRouter([
           {
             path: 'docs',
@@ -270,7 +254,6 @@ describe('ClrContextService, the routes an application can navigate to', () => {
       ],
     });
     const engine = TestBed.inject(ClrContextService);
-    engine.configure({ routes: true });
 
     const routes = (await engine.snapshot()).availableRoutes;
 
@@ -280,6 +263,7 @@ describe('ClrContextService, the routes an application can navigate to', () => {
   it('reports the segments a custom matcher consumed as wildcards, never as the values they held', async () => {
     TestBed.configureTestingModule({
       providers: [
+        provideClrContext({ routes: true }),
         provideRouter([
           {
             path: 'docs',
@@ -289,7 +273,6 @@ describe('ClrContextService, the routes an application can navigate to', () => {
       ],
     });
     const engine = TestBed.inject(ClrContextService);
-    engine.configure({ routes: true });
 
     await TestBed.inject(Router).navigateByUrl('/docs/contextual-engine/code');
 
@@ -302,9 +285,10 @@ describe('ClrContextService, the routes an application can navigate to', () => {
     expect('availableRoutes' in (await engine.snapshot())).toBe(false);
   });
 
-  it('lists the routes of a lazy module once it has loaded', async () => {
+  it('lists a lazy route without its children, even once they have loaded', async () => {
     TestBed.configureTestingModule({
       providers: [
+        provideClrContext({ routes: true }),
         provideRouter([
           {
             path: 'billing',
@@ -314,14 +298,9 @@ describe('ClrContextService, the routes an application can navigate to', () => {
       ],
     });
     const engine = TestBed.inject(ClrContextService);
-    engine.configure({ routes: true });
-    const before = (await engine.snapshot()).availableRoutes;
-    expect(before).toContainEqual({ path: 'billing', lazy: true });
 
     await TestBed.inject(Router).navigateByUrl('/billing/invoices');
 
-    const after = (await engine.snapshot()).availableRoutes;
-    expect(after).toContainEqual({ path: 'billing/invoices', title: 'Invoices' });
-    expect(after?.some(route => route.lazy)).toBe(false);
+    expect((await engine.snapshot()).availableRoutes).toEqual([{ path: 'billing', lazy: true }]);
   });
 });

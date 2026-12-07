@@ -9,6 +9,7 @@ import { AnimationCallbackEvent } from '@angular/core';
 import { CdkDrag } from '@angular/cdk/drag-drop';
 import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { ElementRef } from '@angular/core';
+import { EnvironmentProviders } from '@angular/core';
 import { EventEmitter } from '@angular/core';
 import { FactoryProvider } from '@angular/core';
 import { FormGroup } from '@angular/forms';
@@ -56,12 +57,6 @@ export interface ClrComponentContext {
 }
 
 // @public
-export interface ClrComponentContextChange {
-    after: ClrComponentContext;
-    before: ClrComponentContext;
-}
-
-// @public
 export class ClrContext implements OnInit, OnDestroy {
     readonly clrContext: InputSignal<ClrContextAnnotation>;
     // (undocumented)
@@ -82,18 +77,6 @@ export class ClrContext implements OnInit, OnDestroy {
 
 // @public
 export type ClrContextAnnotation = Partial<ClrPublishedContext> | (() => Partial<ClrPublishedContext> | null | undefined);
-
-// @public
-export interface ClrContextChange {
-    added: ClrComponentContext[];
-    changed: ClrComponentContextChange[];
-    current: ClrPageContext;
-    previous: ClrPageContext | null;
-    providedChanged: boolean;
-    removed: ClrComponentContext[];
-    routeChanged: boolean;
-    titleChanged: boolean;
-}
 
 // @public
 export interface ClrContextConfig {
@@ -136,11 +119,6 @@ export class ClrContextModule {
 }
 
 // @public
-export interface ClrContextProvider {
-    getClrContext(): ClrPublishedContext | null;
-}
-
-// @public
 export class ClrContextRedact {
     readonly clrContextRedact: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
@@ -157,9 +135,7 @@ export class ClrContextRedact {
 
 // @public
 export class ClrContextService {
-    configure(config: ClrContextConfig): void;
     publish(element: Element, read: () => Partial<ClrPublishedContext> | null | undefined): () => void;
-    register(provider: ClrContextProvider): () => void;
     snapshot(scope?: ClrContextSnapshotOptions): Promise<ClrPageContext>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrContextService, never>;
@@ -176,18 +152,11 @@ export interface ClrContextSnapshotOptions {
 }
 
 // @public
-export function clrDiffContext(previous: ClrPageContext | null, current: ClrPageContext): ClrContextChange;
-
-// @public
-export function clrIsEmptyContextChange(change: ClrContextChange): boolean;
-
-// @public
 export interface ClrPageContext {
     availableRoutes?: ClrAvailableRoute[];
     collectedAt: string;
     components: ClrComponentContext[];
     modal?: true;
-    provided: ClrComponentContext[];
     route?: ClrRouteContext;
     title: string;
     truncated?: boolean;
@@ -211,6 +180,9 @@ export interface ClrRouteContext {
     queryParams?: Record<string, string | string[]>;
     url: string;
 }
+
+// @public
+export function provideClrContext(config?: ClrContextConfig): EnvironmentProviders;
 
 // (No @packageDocumentation comment for this package)
 

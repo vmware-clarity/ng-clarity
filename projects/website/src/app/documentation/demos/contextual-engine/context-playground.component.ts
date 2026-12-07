@@ -8,14 +8,7 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ClarityModule } from '@clr/angular';
-import {
-  ClrContextChange,
-  ClrContextIgnore,
-  ClrContextService,
-  ClrContextSnapshotOptions,
-  clrDiffContext,
-  ClrPageContext,
-} from '@clr/angular/ai';
+import { ClrContextIgnore, ClrContextService, ClrContextSnapshotOptions } from '@clr/angular/ai';
 
 /** Live playground for the snapshot options; marked `clrContextIgnore` so it never describes itself. */
 @Component({
@@ -40,10 +33,7 @@ export class ContextPlaygroundComponent implements OnInit {
   nodes = 0;
   truncated = false;
   modal = false;
-  change: ClrContextChange | null = null;
   optionsJson = '{}';
-
-  private previous: ClrPageContext | null = null;
 
   constructor(private readonly contextEngine: ClrContextService) {}
 
@@ -79,15 +69,6 @@ export class ContextPlaygroundComponent implements OnInit {
     this.nodes = snapshot.components.reduce((total, node) => total + countNodes(node), 0);
     this.truncated = snapshot.truncated === true;
     this.modal = !!snapshot.modal;
-    this.change = this.previous ? clrDiffContext(this.previous, snapshot) : null;
-    this.previous = snapshot;
-  }
-
-  labelsOf(nodes: { type: string; label?: string }[]): string {
-    return nodes
-      .slice(0, 5)
-      .map(node => `${node.type}${node.label ? ` "${node.label}"` : ''}`)
-      .join(', ');
   }
 }
 

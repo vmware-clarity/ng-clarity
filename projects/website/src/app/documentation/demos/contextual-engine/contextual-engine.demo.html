@@ -102,7 +102,7 @@
     <p class="clr-mt-16px" cds-text="body">
       The engine is the <code cds-text="code">&#64;clr/angular/ai</code> entry point of
       <code cds-text="code">&#64;clr/angular</code>. If your application already uses Clarity, there is nothing to
-      install.
+      install. The entry point is experimental: its API can change in a minor release.
     </p>
     <div class="clr-mt-16px">
       <app-code-snippet [code]="installExample" language="bash"></app-code-snippet>
@@ -175,8 +175,8 @@
 
     <h3 data-toc-item id="choosing" class="clr-mt-32px" cds-text="section">Step 5: Send less</h3>
     <p class="clr-mt-16px" cds-text="body">
-      A whole page can cost thousands of tokens. Leave out what the agent does not need once, when the application
-      starts. <code cds-text="code">excludeTypes</code> takes the node types as a snapshot names them in
+      A whole page can cost thousands of tokens. Leave out what the agent does not need once, in the application's
+      providers. <code cds-text="code">excludeTypes</code> takes the node types as a snapshot names them in
       <code cds-text="code">type</code>:
     </p>
     <div class="clr-mt-16px">
@@ -220,15 +220,6 @@
       <code cds-text="code">ClrContextModule</code> instead of <code cds-text="code">ClrContext</code>.
     </p>
 
-    <h3 data-toc-item id="changes" class="clr-mt-32px" cds-text="section">Step 7: Send only what changed</h3>
-    <p class="clr-mt-16px" cds-text="body">
-      In a conversation, send the whole page on the first turn and only the difference after that.
-      <code cds-text="code">clrDiffContext()</code> compares two snapshots.
-    </p>
-    <div class="clr-mt-16px">
-      <app-code-snippet [code]="changesExample" language="typescript"></app-code-snippet>
-    </div>
-
     <h2 id="contributing" class="clr-mt-48px" cds-text="title">Other ways to add context</h2>
     <p class="clr-mt-16px" cds-text="body">
       <code cds-text="code">[clrContext]</code> covers most needs. Use one of these when it does not fit:
@@ -242,20 +233,12 @@
       </thead>
       <tbody>
         <tr>
-          <td class="left">The knowledge lives in a service, such as the user's role</td>
-          <td class="left">
-            A <code cds-text="code">ClrContextProvider</code> registered with
-            <code cds-text="code">ClrContextService.register()</code>, reported in
-            <code cds-text="code">provided</code>
-          </td>
-        </tr>
-        <tr>
           <td class="left">A component of yours holds state its markup does not show</td>
           <td class="left"><code cds-text="code">ClrContextService.publish()</code></td>
         </tr>
         <tr>
           <td class="left">Markup you cannot change has no role or name</td>
-          <td class="left">An extractor</td>
+          <td class="left">An extractor in <code cds-text="code">provideClrContext()</code></td>
         </tr>
       </tbody>
     </table>

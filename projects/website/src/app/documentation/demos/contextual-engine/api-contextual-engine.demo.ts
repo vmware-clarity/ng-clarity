@@ -7,36 +7,9 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { CodeSnippetComponent } from '../../../shared/code-snippet/code-snippet.component';
-
-const REGISTRY_EXAMPLE = `
-import { DestroyRef, inject, Injectable } from '@angular/core';
-import { ClrContextService } from '@clr/angular/ai';
-
-@Injectable({ providedIn: 'root' })
-export class CreateVmWorkflow {
-  step = 'compute-resource';
-  vmName = '';
-
-  constructor() {
-    const unregister = inject(ClrContextService).register({
-      getClrContext: () => ({
-        type: 'workflow',
-        label: 'Create virtual machine',
-        state: { step: this.step, vmName: this.vmName },
-      }),
-    });
-    inject(DestroyRef).onDestroy(unregister);
-  }
-}
-`;
-
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'clr-api-contextual-engine-demo',
   templateUrl: './api-contextual-engine.demo.html',
-  imports: [CodeSnippetComponent],
 })
-export class ApiContextualEngineDemo {
-  registryExample = REGISTRY_EXAMPLE;
-}
+export class ApiContextualEngineDemo {}

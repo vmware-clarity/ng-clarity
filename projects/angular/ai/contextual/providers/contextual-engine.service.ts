@@ -6,17 +6,14 @@
  */
 
 import { isPlatformBrowser } from '@angular/common';
-import { DOCUMENT, inject, Injectable, isDevMode, PLATFORM_ID } from '@angular/core';
+import { DOCUMENT, inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
 
-import { ContextRegistryService } from './context-registry.service';
 import { ContextScopeService } from './context-scope.service';
+import { CLR_CONTEXT_CONFIG, ClrContextConfig } from './provide-context';
 import { annotate } from '../dom/annotations';
-import { ClrContextDomExtractor } from '../dom/dom-context-collector';
 import { collectContextTreeWithin } from '../dom/walk';
 import {
-  ClrComponentContext,
-  ClrContextProvider,
   ClrContextSnapshotOptions,
   ClrPageContext,
   ClrPublishedContext,
@@ -24,47 +21,16 @@ import {
 } from '../interfaces/context.interface';
 import { jsonSafe, ROUTE_DATA_DEPTH } from '../json-safe';
 import { availableRoutes } from '../routes';
-import { ResolvedSnapshotOptions, warnIfExclusionsAreNotLists } from '../snapshot-options';
+import { ResolvedSnapshotOptions } from '../snapshot-options';
 
-/** How the application wants its context read; set once with `ClrContextService.configure`. */
-export interface ClrContextConfig {
-  /** What every snapshot reads. Default: the whole page. */
-  scope?: ClrContextSnapshotOptions;
-  /** List the router's routes in `availableRoutes`. Default `false`. */
-  routes?: boolean;
-  /** Describe markup with neither a role nor an accessible name, such as other libraries' components. */
-  extractors?: ClrContextDomExtractor[];
-}
-
-/** Reads the current page for an AI agent: route, rendered components and registered context. */
+/** Reads the current page for an AI agent: the route and the rendered components. Configure it with `provideClrContext()`. */
 @Injectable({ providedIn: 'root' })
 export class ClrContextService {
-  private config: ClrContextConfig = {};
-  private configured = false;
-  private snapshotTaken = false;
+  private readonly config: ClrContextConfig = inject(CLR_CONTEXT_CONFIG, { optional: true }) ?? {};
   private readonly platformId = inject(PLATFORM_ID);
   private readonly document = inject(DOCUMENT);
-  private readonly contextRegistry = inject(ContextRegistryService);
   private readonly contextScope = inject(ContextScopeService);
   private readonly router = inject(Router, { optional: true });
-
-  /**
-   * Sets how the application wants its context read. Call it once, at startup: a snapshot taken before uses the
-   * defaults, and a second call replaces the whole configuration.
-   */
-  configure(config: ClrContextConfig): void {
-    if (isDevMode() && (this.configured || this.snapshotTaken)) {
-      console.warn(
-        this.configured
-          ? 'ClrContextService.configure: called again; the new configuration replaces the previous one.'
-          : 'ClrContextService.configure: called after a snapshot was taken; that snapshot used the defaults.'
-      );
-    }
-    this.config = { ...config };
-    warnIfExclusionsAreNotLists(config.scope);
-    this.contextScope.set(config.scope);
-    this.configured = true;
-  }
 
   /**
    * Says what the DOM cannot show about `element`: the code form of `[clrContext]`, sharing its slot, so use one
@@ -73,15 +39,6 @@ export class ClrContextService {
    */
   publish(element: Element, read: () => Partial<ClrPublishedContext> | null | undefined): () => void {
     return annotate(element, () => read() ?? null);
-  }
-
-  /**
-   * Registers context that no element shows, such as the signed-in user's role; it is asked on every snapshot and
-   * reported in `provided`. Context about an element goes on it with `[clrContext]` or `publish()`. Returns the
-   * teardown, typically called from `ngOnDestroy`.
-   */
-  register(provider: ClrContextProvider): () => void {
-    return this.contextRegistry.register(provider);
   }
 
   /** A fresh snapshot of the page, with `scope` applied over the configured one. */
@@ -93,7 +50,6 @@ export class ClrContextService {
   private emptySnapshot(): ClrPageContext {
     const snapshot: ClrPageContext = {
       title: '',
-      provided: [],
       components: [],
       collectedAt: new Date().toISOString(),
     };
@@ -105,21 +61,12 @@ export class ClrContextService {
   }
 
   private read(options: ClrContextSnapshotOptions | undefined): ClrPageContext {
-    this.snapshotTaken = true;
-    const snapshot = this.emptySnapshot();
-    const resolved = this.contextScope.resolve(options);
-    const provided = this.contextRegistry.collect(resolved.maxTextLength);
-    return this.describePage(snapshot, resolved, provided);
+    return this.describePage(this.emptySnapshot(), this.contextScope.resolve(options));
   }
 
-  private describePage(
-    snapshot: ClrPageContext,
-    resolved: ResolvedSnapshotOptions,
-    provided: ClrComponentContext[]
-  ): ClrPageContext {
+  private describePage(snapshot: ClrPageContext, resolved: ResolvedSnapshotOptions): ClrPageContext {
     snapshot.title = this.document.title;
     snapshot.url = this.currentUrl();
-    snapshot.provided = provided;
     if (this.config.routes && this.router?.config.length) {
       snapshot.availableRoutes = availableRoutes(this.router.config);
     }

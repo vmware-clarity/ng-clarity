@@ -22,7 +22,7 @@ export class Assistant {
 }
 ```
 
-Configure once at startup: `context.configure({ scope: { excludeTypes: ['navigation', 'banner', 'contentinfo', 'paragraph', 'text'] }, routes: true })`. `scope` takes `root` (`'page'`, `'modal'` or a selector), `excludeSelectors`, `excludeTypes` (node types as a snapshot names them in `type`; `text` is loose prose, `frame` an embedded frame) and `depth` (levels below `root`; default every level).
+Configure it in the application's providers, before the service exists: `provideClrContext({ scope: { excludeTypes: ['navigation', 'banner', 'contentinfo', 'paragraph', 'text'] }, routes: true })`. Without it, snapshots read the whole page. `scope` takes `root` (`'page'`, `'modal'` or a selector), `excludeSelectors`, `excludeTypes` (node types as a snapshot names them in `type`; `text` is loose prose, `frame` an embedded frame) and `depth` (levels below `root`; default every level).
 
 ## Privacy first
 
@@ -34,12 +34,11 @@ Configure once at startup: `context.configure({ scope: { excludeTypes: ['navigat
 
 ## Adding context
 
-| Need                                             | Use                                                       |
-| ------------------------------------------------ | --------------------------------------------------------- |
-| Say what an element of a view is for             | `[clrContext]` directive, bound to a value from the class |
-| The same, from code rather than a template       | `context.publish(element, read)`                          |
-| Context no element shows, from a service         | `context.register({ getClrContext })`                     |
-| Markup from another library with no role or name | `configure({ extractors: [{ selector, extract }] })`      |
+| Need                                             | Use                                                          |
+| ------------------------------------------------ | ------------------------------------------------------------ |
+| Say what an element of a view is for             | `[clrContext]` directive, bound to a value from the class    |
+| The same, from code rather than a template       | `context.publish(element, read)`                             |
+| Markup from another library with no role or name | `provideClrContext({ extractors: [{ selector, extract }] })` |
 
 ```ts
 import { ClrContext } from '@clr/angular/ai';
@@ -60,7 +59,7 @@ export class Firewall {
 
 - `[clrContext]` takes a property binding only. Static text (`clrContext="..."`) would be readable in the DOM, so it is a type error and throws in dev mode. The annotation is kept off the element, so other scripts on the page can neither read nor plant it.
 - Keep the annotation's `state` small: it is serialised into every snapshot.
-- `[clrContext]` is reported on the node of the element it sits on (on an `<ng-container>`, the element around it), merged with what a Clarity component there publishes; the component's values win where both set a key. Registered providers are reported in `provided`.
+- `[clrContext]` is reported on the node of the element it sits on (on an `<ng-container>`, the element around it), merged with what a Clarity component there publishes; the component's values win where both set a key.
 - `publish(element, read)` is the code form of `[clrContext]` and shares its slot, so use one or the other on an element. It never replaces what a Clarity component publishes about its own host, whose values win where both set a key.
 - `clrContextRedact` keeps a node and blanks its values: the node carries `state.redacted: true`. `clrContextIgnore` and `excludeSelectors` both leave a subtree out entirely: the directive marks it in a template, `excludeSelectors` names it in configuration.
 - Put `clrContextIgnore` on your own assistant or chat panel, so the conversation is not read back into the next snapshot.

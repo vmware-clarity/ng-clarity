@@ -62,7 +62,6 @@ const SNAPSHOT_SHAPE_EXAMPLE = `
       ]
     }
   ],
-  "provided": [],
   "collectedAt": "2026-11-24T10:00:00.000Z"
 }
 `;
@@ -101,17 +100,15 @@ const REDACT_EXAMPLE = `
 `;
 
 const PROVIDE_EXAMPLE = `
-import { inject, provideAppInitializer } from '@angular/core';
-import { ClrContextService } from '@clr/angular/ai';
+import { ApplicationConfig } from '@angular/core';
+import { provideClrContext } from '@clr/angular/ai';
 
-export const appConfig = {
+export const appConfig: ApplicationConfig = {
   providers: [
     // Every snapshot starts from this scope: no header, navigation, footer or prose.
-    provideAppInitializer(() =>
-      inject(ClrContextService).configure({
-        scope: { excludeTypes: ['banner', 'navigation', 'contentinfo', 'paragraph', 'text'] },
-      })
-    ),
+    provideClrContext({
+      scope: { excludeTypes: ['banner', 'navigation', 'contentinfo', 'paragraph', 'text'] },
+    }),
   ],
 };
 `;
@@ -143,39 +140,6 @@ export class FirewallRulesComponent {
 }
 `;
 
-const CHANGES_EXAMPLE = `
-import { inject, Injectable } from '@angular/core';
-import {
-  clrDiffContext,
-  clrIsEmptyContextChange,
-  ClrContextService,
-  ClrPageContext,
-} from '@clr/angular/ai';
-
-@Injectable({ providedIn: 'root' })
-export class PageContextForChat {
-  private readonly context = inject(ClrContextService);
-  private previous: ClrPageContext | null = null;
-
-  async forThisTurn() {
-    const current = await this.context.snapshot();
-    const previous = this.previous;
-    this.previous = current;
-
-    if (!previous) {
-      return { page: current };
-    }
-    const change = clrDiffContext(previous, current);
-    if (clrIsEmptyContextChange(change)) {
-      return {};
-    }
-    // Send the difference only: change.previous and change.current are whole snapshots.
-    const { added, removed, changed, routeChanged, providedChanged, titleChanged } = change;
-    return { pageChanged: { added, removed, changed, routeChanged, providedChanged, titleChanged } };
-  }
-}
-`;
-
 const ELEMENT_CONTEXT_EXAMPLE = `
 import { Component, DestroyRef, ElementRef, inject } from '@angular/core';
 import { ClrContextService } from '@clr/angular/ai';
@@ -195,7 +159,7 @@ export class TagPickerComponent {
 `;
 
 const EXTRACTOR_EXAMPLE = `
-inject(ClrContextService).configure({
+provideClrContext({
   extractors: [
     {
       selector: 'legacy-chat-log',
@@ -235,7 +199,6 @@ export class ContextualEngineDemo extends ClarityDocComponent {
   provideExample = PROVIDE_EXAMPLE;
   optionsExample = OPTIONS_EXAMPLE;
   directiveExample = DIRECTIVE_EXAMPLE;
-  changesExample = CHANGES_EXAMPLE;
   elementContextExample = ELEMENT_CONTEXT_EXAMPLE;
   extractorExample = EXTRACTOR_EXAMPLE;
 

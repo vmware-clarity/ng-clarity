@@ -7,8 +7,9 @@
 
 export * from './interfaces/context.interface';
 export * from './providers/contextual-engine.service';
+export { provideClrContext } from './providers/provide-context';
+export type { ClrContextConfig } from './providers/provide-context';
 export type { ClrContextDomExtractor } from './dom/dom-context-collector';
-export * from './diff';
 export {
   CLR_CONTEXT_IGNORE_ATTRIBUTE,
   CLR_CONTEXT_REDACT_ATTRIBUTE,

@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrComponentContext, ClrPublishedContext } from '@clr/angular/utils';
+import { ClrComponentContext } from '@clr/angular/utils';
 
 /** Re-exported from `@clr/angular/utils`, so components can publish without depending on this entry point. */
 export type { ClrComponentContext, ClrContextSnapshotOptions, ClrPublishedContext } from '@clr/angular/utils';
@@ -30,7 +30,7 @@ export interface ClrAvailableRoute {
   path: string;
   /** The route's title, when the configuration names one. */
   title?: string;
-  /** Present when the route's children load lazily and are not listed until visited. */
+  /** Present when the route loads its children lazily; they are not listed. */
   lazy?: boolean;
 }
 
@@ -44,8 +44,6 @@ export interface ClrPageContext {
   route?: ClrRouteContext;
   /** Routable paths, when configured with `routes: true`, without wildcards or redirects. */
   availableRoutes?: ClrAvailableRoute[];
-  /** Context that no element shows, from the providers registered with `ClrContextService.register()`. */
-  provided: ClrComponentContext[];
   /** Everything rendered with a role, name or text, as a tree; collections are summarised. */
   components: ClrComponentContext[];
   /** `true` when the page was too large or too deeply nested to read in full; narrow `root` to read the part that matters. */
@@ -54,12 +52,4 @@ export interface ClrPageContext {
   modal?: true;
   /** ISO timestamp of the moment the snapshot was taken. */
   collectedAt: string;
-}
-
-/**
- * Contributes context to snapshots. Asked once per snapshot; return `null` when there is nothing to report.
- */
-export interface ClrContextProvider {
-  /** The provider's context as it is now, or `null` when it has nothing to report. */
-  getClrContext(): ClrPublishedContext | null;
 }

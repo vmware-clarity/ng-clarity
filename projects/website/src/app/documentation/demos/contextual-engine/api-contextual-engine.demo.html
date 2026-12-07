@@ -25,14 +25,6 @@
   </thead>
   <tbody>
     <tr>
-      <td class="left"><b cds-text="medium">configure(config)</b></td>
-      <td class="left clr-hidden-xs-down"><code cds-text="code">void</code></td>
-      <td class="left">
-        Sets how the application wants its context read (see Configuration below). Call it once, at startup. A second
-        call replaces the whole configuration, and a snapshot taken before it uses the defaults.
-      </td>
-    </tr>
-    <tr>
       <td class="left"><b cds-text="medium">snapshot(scope?)</b></td>
       <td class="left clr-hidden-xs-down"><code cds-text="code">Promise&lt;ClrPageContext&gt;</code></td>
       <td class="left">
@@ -49,21 +41,14 @@
         a Clarity component publishes about its own host wins where both set a key. Returns the teardown.
       </td>
     </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">register(provider)</b></td>
-      <td class="left clr-hidden-xs-down"><code cds-text="code">() =&gt; void</code></td>
-      <td class="left">
-        Adds context that no element shows, such as a workflow model held in a service (see Providers below). Returns
-        the teardown, typically called in <code cds-text="code">ngOnDestroy</code>.
-      </td>
-    </tr>
   </tbody>
 </table>
 
 <h4 id="configuration" cds-text="subsection" class="clr-mt-24px">Configuration</h4>
 <p class="clr-mt-16px" cds-text="body">
-  <code cds-text="code">ClrContextConfig</code>, passed to <code cds-text="code">configure()</code>. Every key is
-  optional.
+  <code cds-text="code">ClrContextConfig</code>, passed to <code cds-text="code">provideClrContext(config)</code> in the
+  application's providers. The service reads it once, when it is created. Without it, every key has its default. Every
+  key is optional.
 </p>
 <table class="table">
   <thead>
@@ -99,19 +84,6 @@
     </tr>
   </tbody>
 </table>
-
-<h3 cds-text="section" class="clr-mt-32px">Providers</h3>
-<p class="clr-mt-16px" cds-text="body">
-  Adds context that no element shows, such as a workflow model held in a service. Pass
-  <code cds-text="code">ClrContextService.register()</code> a <code cds-text="code">ClrContextProvider</code>, an object
-  with a <code cds-text="code">getClrContext()</code> method, and the engine calls it on every snapshot. The answer
-  appears in the snapshot's <code cds-text="code">provided</code>. Context about an element goes on the element with
-  <code cds-text="code">[clrContext]</code> instead. <code cds-text="code">getClrContext()</code> returns a
-  <code cds-text="code">ClrPublishedContext</code>, or <code cds-text="code">null</code> when there is nothing to say.
-</p>
-<div class="clr-mt-16px">
-  <app-code-snippet [code]="registryExample" language="typescript"></app-code-snippet>
-</div>
 
 <h2 id="directives" cds-text="title" class="clr-mt-48px">Directives</h2>
 
@@ -192,9 +164,9 @@
 <h2 id="snapshot-options" cds-text="title" class="clr-mt-48px">Snapshot options</h2>
 <p class="clr-mt-16px" cds-text="body">
   <code cds-text="code">ClrContextSnapshotOptions</code>. Set them for every snapshot with
-  <code cds-text="code">configure(&#123; scope &#125;)</code>, and pass them to a single call to change them for that
-  call. A call's value replaces the application's, except exclusion lists, which add up, so a call can only leave out
-  more. A call value of the wrong type is ignored, so the application's value stays.
+  <code cds-text="code">provideClrContext(&#123; scope &#125;)</code>, and pass them to a single call to change them for
+  that call. A call's value replaces the application's, except exclusion lists, which add up, so a call can only leave
+  out more. A call value of the wrong type is ignored, so the application's value stays.
 </p>
 <table class="table">
   <thead>
@@ -277,7 +249,9 @@
       <td class="left"><b cds-text="medium">availableRoutes</b></td>
       <td class="left clr-hidden-xs-down"><code cds-text="code">ClrAvailableRoute[]</code></td>
       <td class="left">
-        With <code cds-text="code">configure(&#123; routes: true &#125;)</code>: the routes the application can go to.
+        With <code cds-text="code">provideClrContext(&#123; routes: true &#125;)</code>: the routes the application can
+        go to. A route that loads its children lazily is listed with <code cds-text="code">lazy: true</code>, without
+        them.
       </td>
     </tr>
     <tr>
@@ -285,13 +259,6 @@
       <td class="left clr-hidden-xs-down"><code cds-text="code">ClrComponentContext[]</code></td>
       <td class="left">
         What is on the page right now, as a tree, with the application's annotations on the nodes they describe.
-      </td>
-    </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">provided</b></td>
-      <td class="left clr-hidden-xs-down"><code cds-text="code">ClrComponentContext[]</code></td>
-      <td class="left">
-        What providers registered with <code cds-text="code">register()</code> said: context that no element shows.
       </td>
     </tr>
     <tr>
@@ -365,25 +332,6 @@
 
 <h3 cds-text="section" class="clr-mt-32px"><code cds-text="code">ClrPublishedContext</code></h3>
 <p class="clr-mt-16px" cds-text="body">
-  What <code cds-text="code">publish()</code>, extractors and providers return: a node as
+  What <code cds-text="code">publish()</code> and extractors return: a node as
   <code cds-text="code">ClrComponentContext</code> describes it, whose children are published contexts too.
 </p>
-
-<h2 id="lower-level" cds-text="title" class="clr-mt-48px">Lower-level helpers</h2>
-<table class="table">
-  <thead>
-    <tr>
-      <th class="left">Member</th>
-      <th class="left">Effect</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td class="left"><b cds-text="medium">clrDiffContext(previous, current)</b></td>
-      <td class="left">
-        What changed between two snapshots, as a <code cds-text="code">ClrContextChange</code>.
-        <code cds-text="code">clrIsEmptyContextChange(change)</code> says whether nothing did.
-      </td>
-    </tr>
-  </tbody>
-</table>
