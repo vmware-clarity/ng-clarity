@@ -11,12 +11,12 @@ import { ClrComponentContext, ClrPageContext } from './interfaces/context.interf
 describe('clrDiffContext', () => {
   function page(components: ClrComponentContext[], overrides: Partial<ClrPageContext> = {}): ClrPageContext {
     return {
-      schemaVersion: '2',
+      schemaVersion: '1',
       application: { id: 'inventory' },
       enabled: true,
       title: 'Hosts',
       url: '/hosts',
-      regions: [],
+      provided: [],
       components,
       collectedAt: 'now',
       ...overrides,
@@ -113,12 +113,12 @@ describe('clrDiffContext', () => {
 
   it('notices the route, title and annotations moving', () => {
     const change = clrDiffContext(
-      page([], { url: '/hosts', title: 'Hosts', regions: [{ type: 'region', label: 'A' }] }),
-      page([], { url: '/vms', title: 'VMs', regions: [{ type: 'region', label: 'B' }] })
+      page([], { url: '/hosts', title: 'Hosts', provided: [{ type: 'region', label: 'A' }] }),
+      page([], { url: '/vms', title: 'VMs', provided: [{ type: 'region', label: 'B' }] })
     );
     expect(change.routeChanged).toBe(true);
     expect(change.titleChanged).toBe(true);
-    expect(change.regionsChanged).toBe(true);
+    expect(change.providedChanged).toBe(true);
     expect(change.viewChanged).toBe(false);
   });
 
@@ -132,7 +132,7 @@ describe('clrDiffContext', () => {
       const change = clrDiffContext(before, after);
       expect(change.viewChanged).toBe(true);
       expect(change.routeChanged).toBe(false);
-      expect(change.regionsChanged).toBe(false);
+      expect(change.providedChanged).toBe(false);
     }
   });
 

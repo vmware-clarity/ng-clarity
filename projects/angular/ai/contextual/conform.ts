@@ -16,7 +16,7 @@ export type SchemaValidator = ((data: unknown) => boolean) & {
 };
 
 const validatePage = validate as SchemaValidator;
-const NODE_LISTS = new Set(['components', 'regions', 'children']);
+const NODE_LISTS = new Set(['components', 'provided', 'children']);
 const OPTIONAL_FIELDS = new Set<keyof ClrPageContext>([
   'metadata',
   'url',

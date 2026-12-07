@@ -873,11 +873,10 @@ export const CLR_ALERT_DIRECTIVES: Type<any>[];
 // @public (undocumented)
 export const CLR_BUTTON_GROUP_DIRECTIVES: Type<any>[];
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "CLR_CONTEXT_EDITING_HOST_SELECTOR" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export const CLR_CONTEXT_EDITING_HOST_SELECTOR = "[contenteditable]:not([contenteditable=\"false\" i])";
-
-// @public
-export const CLR_CONTEXT_HIDDEN_SELECTOR = "[hidden], [aria-hidden=\"true\"], [inert], [data-clr-context-ignore]";
 
 // @public
 export const CLR_CONTEXT_IGNORE_ATTRIBUTE = "data-clr-context-ignore";
@@ -2435,9 +2434,6 @@ export class ClrContextIgnore {
 }
 
 // @public
-export type ClrContextMark = 'ignore' | 'redact';
-
-// @public
 export class ClrContextRedact {
     readonly clrContextRedact: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
@@ -2457,7 +2453,7 @@ export interface ClrContextSnapshotOptions {
     depth?: number;
     excludeSelectors?: string[];
     excludeTypes?: string[];
-    root?: string;
+    root?: 'page' | 'modal' | (string & {});
 }
 
 // @public (undocumented)
@@ -4587,7 +4583,9 @@ export class ClrDropdownTrigger {
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrDropdownTrigger, never>;
 }
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "ClrElementContextCallback" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export type ClrElementContextCallback = (options?: Required<ClrContextSnapshotOptions>) => Partial<ClrPublishedContext> | null | undefined;
 
 // @public (undocumented)
@@ -6646,8 +6644,12 @@ export class ClrProgressBarModule {
 }
 
 // @public
-export interface ClrPublishedContext extends ClrComponentContext {
+export interface ClrPublishedContext {
     children?: ClrPublishedContext[];
+    element?: string;
+    label?: string;
+    state?: Record<string, unknown>;
+    type: string;
 }
 
 // @public (undocumented)
@@ -9773,7 +9775,9 @@ export const eCheckIcon: IconShapeTuple;
 // @public (undocumented)
 export const eCheckIconName = "e-check";
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "elementContextOf" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export function elementContextOf(host: Element): ClrElementContextCallback | undefined;
 
 // @public (undocumented)
@@ -10522,7 +10526,9 @@ export const IS_TOGGLE_PROVIDER: {
 // @public (undocumented)
 export function isBooleanAttributeSet(value: string | boolean): boolean;
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "isContextHidden" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export function isContextHidden(element: Element): boolean;
 
 // @public
@@ -10533,9 +10539,6 @@ export function isKeyEitherLetterOrNumber(event: KeyboardEvent): boolean;
 
 // @public (undocumented)
 export function isToggleFactory(): BehaviorSubject<boolean>;
-
-// @public
-export function isWithinContextHidden(element: Element): boolean;
 
 // @public (undocumented)
 export const italicIcon: IconShapeTuple;
@@ -10753,9 +10756,6 @@ export const mapMarkerIconName = "map-marker";
 
 // @public (undocumented)
 export function mapPopoverKeyToPosition(key: ClrPopoverPosition, type: ClrPopoverType): ConnectedPosition;
-
-// @public
-export function markContext(element: Element, mark: ClrContextMark): () => void;
 
 // @public (undocumented)
 export class MarkControlService {
@@ -11233,7 +11233,9 @@ export const processOnVmIcon: IconShapeTuple;
 // @public (undocumented)
 export const processOnVmIconName = "process-on-vm";
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "publishElementContext" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export function publishElementContext(host: Element, callback: ClrElementContextCallback): () => void;
 
 // @public (undocumented)
@@ -12125,7 +12127,9 @@ export const uploadIcon: IconShapeTuple;
 // @public (undocumented)
 export const uploadIconName = "upload";
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "usableSelectors" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export function usableSelectors(root: ParentNode, selectors: readonly string[]): string;
 
 // @public (undocumented)

@@ -20,30 +20,19 @@ export const CLR_CONTEXT_REDACT_ATTRIBUTE = 'data-clr-context-redact';
  */
 export const CLR_CONTEXT_IGNORE_ATTRIBUTE = 'data-clr-context-ignore';
 
-/**
- * How page-context tooling treats an element and everything inside it. `ignore`: invisible to it.
- * `redact`: described, but its values and text are withheld, so an agent knows something is there.
- */
-export type ClrContextMark = 'ignore' | 'redact';
-
-const MARK_ATTRIBUTES: Record<ClrContextMark, string> = {
-  ignore: CLR_CONTEXT_IGNORE_ATTRIBUTE,
-  redact: CLR_CONTEXT_REDACT_ATTRIBUTE,
-};
-
-/** Marks the element; the teardown removes the mark. */
-export function markContext(element: Element, mark: ClrContextMark): () => void {
-  element.setAttribute(MARK_ATTRIBUTES[mark], '');
-  return () => element.removeAttribute(MARK_ATTRIBUTES[mark]);
-}
-
 /** What page-context tooling treats as not on the page; shared so the engine and components agree. */
-export const CLR_CONTEXT_HIDDEN_SELECTOR = `[hidden], [aria-hidden="true"], [inert], [${CLR_CONTEXT_IGNORE_ATTRIBUTE}]`;
+const CLR_CONTEXT_HIDDEN_SELECTOR = `[hidden], [aria-hidden="true"], [inert], [${CLR_CONTEXT_IGNORE_ATTRIBUTE}]`;
 
-/** An editing host; what it holds is user input, never text to read into a name. */
+/**
+ * An editing host; what it holds is user input, never text to read into a name.
+ * @internal
+ */
 export const CLR_CONTEXT_EDITING_HOST_SELECTOR = '[contenteditable]:not([contenteditable="false" i])';
 
-/** Whether the element is hidden from page-context tooling: hidden, inert or marked `ignore`. */
+/**
+ * Whether the element is hidden from page-context tooling: hidden, inert or marked `ignore`.
+ * @internal
+ */
 export function isContextHidden(element: Element): boolean {
   return element.matches(CLR_CONTEXT_HIDDEN_SELECTOR);
 }
