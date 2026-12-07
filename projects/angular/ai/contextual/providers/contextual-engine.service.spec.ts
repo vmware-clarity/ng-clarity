@@ -8,6 +8,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
+import { CLR_CONTEXT_REDACT_ATTRIBUTE } from '@clr/angular/utils';
 import { onTestFinished } from 'vitest';
 
 import { ClrContextService } from './contextual-engine.service';
@@ -302,5 +303,28 @@ describe('ClrContextService, the routes an application can navigate to', () => {
     await TestBed.inject(Router).navigateByUrl('/billing/invoices');
 
     expect((await engine.snapshot()).availableRoutes).toEqual([{ path: 'billing', lazy: true }]);
+  });
+});
+
+describe('ClrContextService, slotted content', () => {
+  let page: HTMLElement;
+
+  beforeEach(() => {
+    page = document.createElement('main');
+    page.innerHTML = '<card-host><input aria-label="Card number" value="4111111111111111" /></card-host>';
+    document.body.appendChild(page);
+    const root = (page.querySelector('card-host') as HTMLElement).attachShadow({ mode: 'open' });
+    root.innerHTML = '<div><slot></slot></div><button>Pay</button>';
+    (root.querySelector('div') as Element).setAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE, '');
+  });
+
+  afterEach(() => page.remove());
+
+  it('withholds what a redacted wrapper in a shadow root shows', async () => {
+    const snapshot = await TestBed.inject(ClrContextService).snapshot();
+    const text = JSON.stringify(snapshot.components);
+
+    expect(text).toContain('Pay');
+    expect(text).not.toContain('4111111111111111');
   });
 });

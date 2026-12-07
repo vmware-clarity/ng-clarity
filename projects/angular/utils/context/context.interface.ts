@@ -41,7 +41,10 @@ export interface ClrContextSnapshotOptions {
    */
   // `string & {}` keeps the keywords in autocompletion while accepting any selector.
   root?: 'page' | 'modal' | (string & {});
-  /** CSS selectors for elements to leave out with their subtree. Default none. */
+  /**
+   * CSS selectors for elements to leave out with their subtree, shadow content included. A selector matches
+   * within one tree, so `main .secret` does not reach into a shadow root; select the host instead. Default none.
+   */
   excludeSelectors?: string[];
   /**
    * Node types to leave out with their subtree, as a snapshot names them in `type`, e.g.
