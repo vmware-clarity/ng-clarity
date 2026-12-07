@@ -66,14 +66,6 @@
       <td class="left">What every snapshot reads, as snapshot options (see Snapshot options below).</td>
     </tr>
     <tr>
-      <td class="left"><b cds-text="medium">routes</b></td>
-      <td class="left clr-hidden-xs-down"><code cds-text="code">false</code></td>
-      <td class="left">
-        Lists the router's routes in <code cds-text="code">availableRoutes</code>, so an agent can suggest a page that
-        is not linked from the current one.
-      </td>
-    </tr>
-    <tr>
       <td class="left"><b cds-text="medium">extractors</b></td>
       <td class="left clr-hidden-xs-down"><code cds-text="code">[]</code></td>
       <td class="left">
@@ -306,15 +298,6 @@
       <td class="left"><b cds-text="medium">route</b></td>
       <td class="left clr-hidden-xs-down"><code cds-text="code">ClrRouteContext</code></td>
       <td class="left">With the router: the route pattern, its parameters, the query parameters and the route data.</td>
-    </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">availableRoutes</b></td>
-      <td class="left clr-hidden-xs-down"><code cds-text="code">ClrAvailableRoute[]</code></td>
-      <td class="left">
-        With <code cds-text="code">provideClrContext(&#123; routes: true &#125;)</code>: the routes the application can
-        go to. A route that loads its children lazily is listed with <code cds-text="code">lazy: true</code>, without
-        them.
-      </td>
     </tr>
     <tr>
       <td class="left"><b cds-text="medium">components</b></td>

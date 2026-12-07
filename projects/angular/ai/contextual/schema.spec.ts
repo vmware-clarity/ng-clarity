@@ -128,7 +128,6 @@ describe('CLR_PAGE_CONTEXT_SCHEMA and the TypeScript types', () => {
     title: true,
     url: true,
     route: true,
-    availableRoutes: true,
     components: true,
     truncated: true,
     modal: true,

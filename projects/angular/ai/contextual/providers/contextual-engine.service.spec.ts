@@ -180,7 +180,6 @@ describe('ClrContextService, configured once for the application', () => {
     const snapshot = await TestBed.inject(ClrContextService).snapshot();
 
     expect(types(snapshot)).toEqual(['navigation', 'main', 'dialog']);
-    expect('availableRoutes' in snapshot).toBe(false);
   });
 
   it('warns when an exclusion is not a list', () => {
@@ -191,81 +190,10 @@ describe('ClrContextService, configured once for the application', () => {
   });
 });
 
-describe('ClrContextService, the routes an application can navigate to', () => {
-  it('lists configured paths with their titles, leaving wildcards and redirects out', async () => {
-    TestBed.configureTestingModule({
-      providers: [
-        provideClrContext({ routes: true }),
-        provideRouter([
-          { path: '', redirectTo: 'hosts', pathMatch: 'full' },
-          { path: 'hosts', component: RoutedComponent, title: 'Hosts' },
-          {
-            path: 'clusters/:id',
-            component: RoutedComponent,
-            data: { title: 'Cluster' },
-            children: [{ path: 'hosts', component: RoutedComponent }],
-          },
-          { path: 'billing', loadChildren: () => Promise.resolve([]) },
-          { path: '**', component: RoutedComponent },
-        ]),
-      ],
-    });
-    const engine = TestBed.inject(ClrContextService);
-
-    const routes = (await engine.snapshot()).availableRoutes;
-
-    expect(routes).toEqual([
-      { path: 'hosts', title: 'Hosts' },
-      { path: 'clusters/:id', title: 'Cluster' },
-      { path: 'clusters/:id/hosts' },
-      { path: 'billing', lazy: true },
-    ]);
-  });
-
-  it('lists the root path as "/", and every route', async () => {
-    const many = Array.from({ length: 70 }, (_, index) => ({ path: `page-${index}`, component: RoutedComponent }));
-    TestBed.configureTestingModule({
-      providers: [
-        provideClrContext({ routes: true }),
-        provideRouter([{ path: '', component: RoutedComponent, title: 'Home' }, ...many]),
-      ],
-    });
-    const engine = TestBed.inject(ClrContextService);
-
-    const snapshot = await engine.snapshot();
-    expect(snapshot.availableRoutes?.[0]).toEqual({ path: '/', title: 'Home' });
-    expect(snapshot.availableRoutes?.length).toBe(71);
-  });
-
-  it('leaves out routes matched by a custom matcher, which have no pattern to navigate by, and lists each path once', async () => {
-    TestBed.configureTestingModule({
-      providers: [
-        provideClrContext({ routes: true }),
-        provideRouter([
-          {
-            path: 'docs',
-            children: [
-              { matcher: segments => (segments.length ? { consumed: segments } : null), component: RoutedComponent },
-              { matcher: () => null, loadChildren: () => Promise.resolve([]) },
-              { path: 'intro', component: RoutedComponent },
-            ],
-          },
-          { path: 'hosts', component: RoutedComponent },
-          { path: 'hosts', component: RoutedComponent, title: 'Duplicate' },
-        ]),
-      ],
-    });
-    const engine = TestBed.inject(ClrContextService);
-
-    const routes = (await engine.snapshot()).availableRoutes;
-
-    expect(routes).toEqual([{ path: 'docs/intro' }, { path: 'hosts' }]);
-  });
-
+describe('ClrContextService, the active route', () => {
   it('reports the segments a custom matcher consumed as wildcards, never as the values they held', async () => {
     TestBed.configureTestingModule({
       providers: [
-        provideClrContext({ routes: true }),
         provideRouter([
           {
             path: 'docs',
@@ -279,31 +207,6 @@ describe('ClrContextService, the routes an application can navigate to', () => {
     await TestBed.inject(Router).navigateByUrl('/docs/contextual-engine/code');
 
     expect((await engine.snapshot()).route?.path).toBe('docs/*/*');
-  });
-
-  it('lists nothing unless asked', async () => {
-    TestBed.configureTestingModule({ providers: [provideRouter([{ path: 'hosts', component: RoutedComponent }])] });
-    const engine = TestBed.inject(ClrContextService);
-    expect('availableRoutes' in (await engine.snapshot())).toBe(false);
-  });
-
-  it('lists a lazy route without its children, even once they have loaded', async () => {
-    TestBed.configureTestingModule({
-      providers: [
-        provideClrContext({ routes: true }),
-        provideRouter([
-          {
-            path: 'billing',
-            loadChildren: () => Promise.resolve([{ path: 'invoices', component: RoutedComponent, title: 'Invoices' }]),
-          },
-        ]),
-      ],
-    });
-    const engine = TestBed.inject(ClrContextService);
-
-    await TestBed.inject(Router).navigateByUrl('/billing/invoices');
-
-    expect((await engine.snapshot()).availableRoutes).toEqual([{ path: 'billing', lazy: true }]);
   });
 });
 

@@ -64,26 +64,6 @@
         }
       }
     },
-    "availableRoutes": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": [
-          "path"
-        ],
-        "properties": {
-          "path": {
-            "type": "string"
-          },
-          "title": {
-            "type": "string"
-          },
-          "lazy": {
-            "type": "boolean"
-          }
-        }
-      }
-    },
     "components": {
       "type": "array",
       "items": {

@@ -45,14 +45,6 @@ export const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>> = {
         data: { type: 'object' },
       },
     },
-    availableRoutes: {
-      type: 'array',
-      items: {
-        type: 'object',
-        required: ['path'],
-        properties: { path: { type: 'string' }, title: { type: 'string' }, lazy: { type: 'boolean' } },
-      },
-    },
     components: { type: 'array', items: { $ref: '#/$defs/component' } },
     truncated: { type: 'boolean' },
     modal: { const: true },

@@ -24,16 +24,6 @@ export interface ClrRouteContext {
   data?: Record<string, unknown>;
 }
 
-/** A route the application can navigate to, from its router configuration. */
-export interface ClrAvailableRoute {
-  /** The configured path pattern, e.g. `clusters/:id/hosts`. */
-  path: string;
-  /** The route's title, when the configuration names one. */
-  title?: string;
-  /** Present when the route loads its children lazily; they are not listed. */
-  lazy?: boolean;
-}
-
 /** Identifies the application a snapshot describes. */
 export interface ClrApplicationContext {
   /** A stable id for the application, e.g. `vcenter-ui`. */
@@ -64,8 +54,6 @@ export interface ClrPageContext {
   url?: string;
   /** Route information, present when the application uses the Angular router. */
   route?: ClrRouteContext;
-  /** Routable paths, when configured with `routes: true`, without wildcards or redirects. */
-  availableRoutes?: ClrAvailableRoute[];
   /** Everything rendered with a role, name or text, as a tree; collections are summarised. */
   components: ClrComponentContext[];
   /** `true` when the page was too large or too deeply nested to read in full; narrow `root` to read the part that matters. */

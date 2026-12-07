@@ -24,7 +24,6 @@ import {
   ClrRouteContext,
 } from '../interfaces/context.interface';
 import { jsonSafe, REGION_DEPTH, ROUTE_DATA_DEPTH } from '../json-safe';
-import { availableRoutes } from '../routes';
 import { CLR_PAGE_CONTEXT_SCHEMA_VERSION } from '../schema';
 import { ResolvedSnapshotOptions } from '../snapshot-options';
 
@@ -130,9 +129,6 @@ export class ClrContextService {
   private describePage(snapshot: ClrPageContext, resolved: ResolvedSnapshotOptions): ClrPageContext {
     snapshot.title = this.document.title;
     snapshot.url = this.currentUrl();
-    if (this.config.routes && this.router?.config.length) {
-      snapshot.availableRoutes = availableRoutes(this.router.config);
-    }
     if (isPlatformBrowser(this.platformId)) {
       const tree = collectContextTreeWithin(this.document, resolved, this.config.extractors ?? []);
       snapshot.components = tree.components;

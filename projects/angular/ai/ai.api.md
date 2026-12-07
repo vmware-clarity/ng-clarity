@@ -50,13 +50,6 @@ export interface ClrApplicationContext {
 }
 
 // @public
-export interface ClrAvailableRoute {
-    lazy?: boolean;
-    path: string;
-    title?: string;
-}
-
-// @public
 export interface ClrComponentContext {
     children?: ClrComponentContext[];
     element?: string;
@@ -91,7 +84,6 @@ export type ClrContextAnnotation = Partial<ClrPublishedContext> | (() => Partial
 export interface ClrContextConfig {
     application?: ClrApplicationContext;
     extractors?: ClrContextDomExtractor[];
-    routes?: boolean;
     scope?: ClrContextSnapshotOptions;
     views?: 'all' | 'enabled';
 }
@@ -166,7 +158,6 @@ export interface ClrContextSnapshotOptions {
 // @public
 export interface ClrPageContext {
     application: ClrApplicationContext;
-    availableRoutes?: ClrAvailableRoute[];
     collectedAt: string;
     components: ClrComponentContext[];
     enabled: boolean;

@@ -21,8 +21,6 @@ export interface ClrContextConfig {
   views?: 'all' | 'enabled';
   /** What every snapshot reads. Default: the whole page. */
   scope?: ClrContextSnapshotOptions;
-  /** List the router's routes in `availableRoutes`. Default `false`. */
-  routes?: boolean;
   /** Describe markup with neither a role nor an accessible name, such as other libraries' components. */
   extractors?: ClrContextDomExtractor[];
 }

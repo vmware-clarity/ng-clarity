@@ -17,14 +17,7 @@ export type SchemaValidator = ((data: unknown) => boolean) & {
 
 const validatePage = validate as SchemaValidator;
 const NODE_LISTS = new Set(['components', 'children']);
-const OPTIONAL_FIELDS = new Set<keyof ClrPageContext>([
-  'metadata',
-  'url',
-  'route',
-  'availableRoutes',
-  'truncated',
-  'modal',
-]);
+const OPTIONAL_FIELDS = new Set<keyof ClrPageContext>(['metadata', 'url', 'route', 'truncated', 'modal']);
 // Each pass removes one part; a snapshot with more broken parts than this is a bug, not data.
 const MAX_REMOVALS = 100;
 
