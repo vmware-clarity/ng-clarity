@@ -300,15 +300,13 @@ describe('ClrControlContainer (zoneless, OnPush host)', () => {
     });
 
     it('stops following the control when destroyed', () => {
-      const changes = fixture.debugElement
-        .query(By.directive(ClrControlContainer))
-        .injector.get(NgControlService).changes;
-      const before = changes();
+      const service = fixture.debugElement.query(By.directive(ClrControlContainer)).injector.get(NgControlService);
+      const before = service.controls;
 
       fixture.destroy();
       host.control().markAsTouched();
 
-      expect(changes()).toBe(before);
+      expect(service.controls).toBe(before);
     });
   });
 

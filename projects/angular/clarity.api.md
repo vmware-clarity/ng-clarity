@@ -5,7 +5,6 @@
 ```ts
 
 import { AbstractControl } from '@angular/forms';
-import { AfterContentChecked } from '@angular/core';
 import { AfterContentInit } from '@angular/core';
 import { AfterViewChecked } from '@angular/core';
 import { AfterViewInit } from '@angular/core';
@@ -62,7 +61,6 @@ import { RouterLinkActive } from '@angular/router';
 import { SafeHtml } from '@angular/platform-browser';
 import { ScrollDispatcher } from '@angular/cdk/scrolling';
 import { SelectMultipleControlValueAccessor } from '@angular/forms';
-import { Signal } from '@angular/core';
 import { SimpleChange } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
@@ -10713,7 +10711,6 @@ export const newIconName = "new";
 export class NgControlService implements OnDestroy {
     // (undocumented)
     addControl(control: NgControl): void;
-    get changes(): Signal<number>;
     // (undocumented)
     container?: ClrAbstractContainer;
     // (undocumented)
@@ -10726,7 +10723,6 @@ export class NgControlService implements OnDestroy {
     get hasMultipleControls(): boolean;
     // (undocumented)
     ngOnDestroy(): void;
-    refresh(): void;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<NgControlService, never>;
     // (undocumented)
@@ -12067,7 +12063,7 @@ export class WrappedColumn implements AfterViewInit, OnDestroy {
 }
 
 // @public (undocumented)
-export class WrappedFormControl<W> implements OnInit, DoCheck, AfterContentChecked, OnDestroy {
+export class WrappedFormControl<W> implements OnInit, DoCheck, OnDestroy {
     constructor(vcr: ViewContainerRef, wrapperType: Type<W>, injector: Injector, ngControl: NgControl | null, renderer: Renderer2, el: ElementRef<HTMLElement>);
     // (undocumented)
     protected controlIdService: ControlIdService;
@@ -12082,8 +12078,6 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, AfterContentCheck
     _id: string;
     // (undocumented)
     protected index: number;
-    // (undocumented)
-    ngAfterContentChecked(): void;
     // (undocumented)
     protected ngControlService: NgControlService | null;
     // (undocumented)

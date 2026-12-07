@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { computed } from '@angular/core';
 import { FormControl, FormControlDirective, NgControl, Validators } from '@angular/forms';
 
 import { NgControlService } from './ng-control.service';
@@ -28,40 +29,25 @@ describe('Forms common utilities', () => {
       sub.unsubscribe();
     });
 
-    describe('changes', () => {
+    describe('controls signal', () => {
       function ngControlFor(control: FormControl): NgControl {
         const directive = new FormControlDirective([], [], [], null, null);
         directive.form = control;
         return directive;
       }
 
-      it('changes when a status or touched state changes, not on every value', () => {
+      it('notifies readers when a status or touched state changes', () => {
         const control = new FormControl('', Validators.required);
         service.addControl(ngControlFor(control));
-        const added = service.changes();
+        const controls = computed(() => service.controls);
+        const added = controls();
 
         control.setValue('filled');
-        const valid = service.changes();
-        expect(valid).toBeGreaterThan(added);
-
-        control.setValue('still valid');
-        expect(service.changes()).toBe(valid);
+        const valid = controls();
+        expect(valid).not.toBe(added);
 
         control.markAsTouched();
-        control.disable();
-        expect(service.changes()).toBe(valid + 2);
-      });
-
-      it('catches changes made with emitEvent: false on refresh', () => {
-        const control = new FormControl('value');
-        service.addControl(ngControlFor(control));
-        const before = service.changes();
-
-        control.disable({ emitEvent: false });
-        expect(service.changes()).toBe(before);
-
-        service.refresh();
-        expect(service.changes()).toBe(before + 1);
+        expect(controls()).not.toBe(valid);
       });
 
       it('follows the new control after emitControlsChange and ignores the previous one', () => {
@@ -71,24 +57,26 @@ describe('Forms common utilities', () => {
 
         (ngControl as FormControlDirective).form = new FormControl('new');
         service.emitControlsChange(service.controls);
-        const before = service.changes();
+        const controls = computed(() => service.controls);
+        const before = controls();
 
         previous.disable();
-        expect(service.changes()).toBe(before);
+        expect(controls()).toBe(before);
 
         ngControl.control.disable();
-        expect(service.changes()).toBe(before + 1);
+        expect(controls()).not.toBe(before);
       });
 
       it('stops following controls when destroyed', () => {
         const control = new FormControl('value');
         service.addControl(ngControlFor(control));
-        const before = service.changes();
+        const controls = computed(() => service.controls);
+        const before = controls();
 
         service.ngOnDestroy();
         control.disable();
 
-        expect(service.changes()).toBe(before);
+        expect(controls()).toBe(before);
       });
     });
   });

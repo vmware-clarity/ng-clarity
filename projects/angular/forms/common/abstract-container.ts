@@ -56,8 +56,6 @@ export abstract class ClrAbstractContainer implements OnDestroy {
    * Templates and computeds that read it follow each control's status and touched state.
    */
   get controls(): NgControl[] {
-    // Read only to register the dependency: Angular reads status and touched untracked.
-    this.ngControlService.changes();
     return this.ngControlService.controls;
   }
 

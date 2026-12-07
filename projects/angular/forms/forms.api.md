@@ -5,7 +5,6 @@
 ```ts
 
 import { AbstractControl } from '@angular/forms';
-import { AfterContentChecked } from '@angular/core';
 import { AfterContentInit } from '@angular/core';
 import { AfterViewInit } from '@angular/core';
 import { AnimationCallbackEvent } from '@angular/core';
@@ -44,7 +43,6 @@ import { Renderer2 } from '@angular/core';
 import { RendererFactory2 } from '@angular/core';
 import { SafeHtml } from '@angular/platform-browser';
 import { SelectMultipleControlValueAccessor } from '@angular/forms';
-import { Signal } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
 import { Subscription } from 'rxjs';
@@ -2235,7 +2233,6 @@ export class MarkControlService {
 export class NgControlService implements OnDestroy {
     // (undocumented)
     addControl(control: NgControl): void;
-    get changes(): Signal<number>;
     // (undocumented)
     container?: ClrAbstractContainer;
     // (undocumented)
@@ -2248,7 +2245,6 @@ export class NgControlService implements OnDestroy {
     get hasMultipleControls(): boolean;
     // (undocumented)
     ngOnDestroy(): void;
-    refresh(): void;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<NgControlService, never>;
     // (undocumented)
@@ -2274,7 +2270,7 @@ export const TOGGLE_SERVICE_PROVIDER: {
 export function ToggleServiceFactory(): BehaviorSubject<boolean>;
 
 // @public (undocumented)
-export class WrappedFormControl<W> implements OnInit, DoCheck, AfterContentChecked, OnDestroy {
+export class WrappedFormControl<W> implements OnInit, DoCheck, OnDestroy {
     constructor(vcr: ViewContainerRef, wrapperType: Type<W>, injector: Injector, ngControl: NgControl | null, renderer: Renderer2, el: ElementRef<HTMLElement>);
     // (undocumented)
     protected controlIdService: ControlIdService;
@@ -2289,8 +2285,6 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, AfterContentCheck
     _id: string;
     // (undocumented)
     protected index: number;
-    // (undocumented)
-    ngAfterContentChecked(): void;
     // (undocumented)
     protected ngControlService: NgControlService | null;
     // (undocumented)
