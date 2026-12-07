@@ -34,172 +34,13 @@ import { Type } from '@angular/core';
 import { ViewContainerRef } from '@angular/core';
 
 // @public
-export const CLR_CONTEXT_DEFAULT_OPTIONS: Readonly<Required<ClrContextSnapshotOptions>>;
-
-// @public
-export const CLR_CONTEXT_DIRECTIVES: Type<any>[];
-
-// @public
 export const CLR_CONTEXT_IGNORE_ATTRIBUTE = "data-clr-context-ignore";
-
-// @public
-export const CLR_CONTEXT_PROTOCOL = "ui-context/v1";
 
 // @public
 export const CLR_CONTEXT_REDACT_ATTRIBUTE = "data-clr-context-redact";
 
 // @public
-export const CLR_CONTEXT_UNTRUSTED_OPTION_KEYS: readonly (keyof ClrContextSnapshotOptions)[];
-
-// @public
-export const CLR_PAGE_CONTEXT_SCHEMA: {
-    readonly $schema: "https://json-schema.org/draft/2020-12/schema";
-    readonly $id: "https://clarity.design/schemas/page-context-2.schema.json";
-    readonly title: "ClrPageContext";
-    readonly type: "object";
-    readonly required: readonly ["schemaVersion", "application", "enabled", "title", "regions", "components", "collectedAt"];
-    readonly properties: {
-        readonly schemaVersion: {
-            readonly const: "2";
-        };
-        readonly application: {
-            readonly type: "object";
-            readonly required: readonly ["id"];
-            readonly additionalProperties: false;
-            readonly properties: {
-                readonly id: {
-                    readonly type: "string";
-                };
-                readonly version: {
-                    readonly type: "string";
-                };
-            };
-        };
-        readonly metadata: {
-            readonly type: "object";
-        };
-        readonly enabled: {
-            readonly type: "boolean";
-        };
-        readonly title: {
-            readonly type: "string";
-        };
-        readonly url: {
-            readonly type: "string";
-        };
-        readonly route: {
-            readonly type: "object";
-            readonly required: readonly ["url"];
-            readonly additionalProperties: false;
-            readonly properties: {
-                readonly url: {
-                    readonly type: "string";
-                };
-                readonly path: {
-                    readonly type: "string";
-                };
-                readonly params: {
-                    readonly $ref: "#/$defs/strings";
-                };
-                readonly queryParams: {
-                    readonly $ref: "#/$defs/queryParams";
-                };
-                readonly data: {
-                    readonly type: "object";
-                };
-            };
-        };
-        readonly availableRoutes: {
-            readonly type: "array";
-            readonly items: {
-                readonly type: "object";
-                readonly required: readonly ["path"];
-                readonly additionalProperties: false;
-                readonly properties: {
-                    readonly path: {
-                        readonly type: "string";
-                    };
-                    readonly title: {
-                        readonly type: "string";
-                    };
-                    readonly lazy: {
-                        readonly type: "boolean";
-                    };
-                };
-            };
-        };
-        readonly regions: {
-            readonly type: "array";
-            readonly items: {
-                readonly $ref: "#/$defs/component";
-            };
-        };
-        readonly components: {
-            readonly type: "array";
-            readonly items: {
-                readonly $ref: "#/$defs/component";
-            };
-        };
-        readonly truncated: {
-            readonly type: "boolean";
-        };
-        readonly modal: {
-            readonly const: true;
-        };
-        readonly collectedAt: {
-            readonly type: "string";
-        };
-    };
-    readonly $defs: {
-        readonly strings: {
-            readonly type: "object";
-            readonly additionalProperties: {
-                readonly type: "string";
-            };
-        };
-        readonly queryParams: {
-            readonly type: "object";
-            readonly additionalProperties: {
-                readonly anyOf: readonly [{
-                    readonly type: "string";
-                }, {
-                    readonly type: "array";
-                    readonly items: {
-                        readonly type: "string";
-                    };
-                }];
-            };
-        };
-        readonly component: {
-            readonly type: "object";
-            readonly required: readonly ["type"];
-            readonly additionalProperties: false;
-            readonly properties: {
-                readonly type: {
-                    readonly type: "string";
-                };
-                readonly element: {
-                    readonly type: "string";
-                };
-                readonly label: {
-                    readonly type: "string";
-                };
-                readonly state: {
-                    readonly type: "object";
-                };
-                readonly children: {
-                    readonly type: "array";
-                    readonly items: {
-                        readonly $ref: "#/$defs/component";
-                    };
-                };
-            };
-        };
-    };
-};
-
-// @public
-export const CLR_PAGE_CONTEXT_SCHEMA_VERSION = "2";
+export const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>>;
 
 // @public
 export interface ClrApplicationContext {
@@ -257,7 +98,7 @@ export interface ClrContextChange {
     changed: ClrComponentContextChange[];
     current: ClrPageContext;
     previous: ClrPageContext | null;
-    regionsChanged: boolean;
+    providedChanged: boolean;
     removed: ClrComponentContext[];
     routeChanged: boolean;
     titleChanged: boolean;
@@ -278,40 +119,6 @@ export interface ClrContextConfig {
 export interface ClrContextDomExtractor {
     extract(element: HTMLElement, options: Required<ClrContextSnapshotOptions>): ClrPublishedContext | null;
     selector: string;
-}
-
-// @public
-export interface ClrContextFrameHostOptions {
-    allowAnyOrigin?: boolean;
-    allowedOrigins?: string[];
-    minRequestIntervalMs?: number;
-    shareFormValues?: boolean;
-    shareFullUrl?: boolean;
-    snapshot?: ClrContextSnapshotOptions;
-}
-
-// @public
-export interface ClrContextFrameRequest {
-    kind: 'context-request';
-    options?: ClrContextSnapshotOptions;
-    protocol: typeof CLR_CONTEXT_PROTOCOL;
-    requestId: string;
-}
-
-// @public
-export interface ClrContextFrameRequestOptions {
-    hostOrigin?: string;
-    options?: ClrContextSnapshotOptions;
-    targetWindow?: Window;
-    timeoutMs?: number;
-}
-
-// @public
-export interface ClrContextFrameResponse {
-    context: ClrPageContext | string;
-    kind: 'context-response';
-    protocol: typeof CLR_CONTEXT_PROTOCOL;
-    requestId: string;
 }
 
 // @public
@@ -362,29 +169,11 @@ export class ClrContextRedact {
 }
 
 // @public
-export class ClrContextRegistryService {
-    // @internal
-    collect(maxTextLength?: number): ClrComponentContext[];
-    // @internal
-    collectAsync(maxTextLength?: number, timeout?: number): Promise<ClrComponentContext[]>;
-    register(provider: ClrContextProvider): () => void;
-    unregister(provider: ClrContextProvider): void;
-    // (undocumented)
-    static ɵfac: i0.ɵɵFactoryDeclaration<ClrContextRegistryService, never>;
-    // (undocumented)
-    static ɵprov: i0.ɵɵInjectableDeclaration<any>;
-}
-
-// @public
-export class ClrContextService implements OnDestroy {
+export class ClrContextService {
     configure(config: ClrContextConfig): void;
-    disableFrameBridge(): void;
-    enableFrameBridge(options?: ClrContextFrameHostOptions): void;
-    // (undocumented)
-    ngOnDestroy(): void;
     publish(element: Element, read: () => Partial<ClrPublishedContext> | null | undefined): () => void;
-    requestHostContext(options?: ClrContextFrameRequestOptions): Promise<ClrPageContext | null>;
-    snapshot(options?: ClrContextSnapshotOptions): Promise<ClrPageContext>;
+    register(provider: ClrContextProvider): () => void;
+    snapshot(scope?: ClrContextSnapshotOptions): Promise<ClrPageContext>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrContextService, never>;
     // (undocumented)
@@ -396,7 +185,7 @@ export interface ClrContextSnapshotOptions {
     depth?: number;
     excludeSelectors?: string[];
     excludeTypes?: string[];
-    root?: string;
+    root?: 'page' | 'modal' | (string & {});
 }
 
 // @public
@@ -414,7 +203,7 @@ export interface ClrPageContext {
     enabled: boolean;
     metadata?: Record<string, unknown>;
     modal?: true;
-    regions: ClrComponentContext[];
+    provided: ClrComponentContext[];
     route?: ClrRouteContext;
     schemaVersion: string;
     title: string;
@@ -423,12 +212,13 @@ export interface ClrPageContext {
 }
 
 // @public
-export interface ClrPublishedContext extends ClrComponentContext {
+export interface ClrPublishedContext {
     children?: ClrPublishedContext[];
+    element?: string;
+    label?: string;
+    state?: Record<string, unknown>;
+    type: string;
 }
-
-// @public
-export function clrRequestHostContext(options?: ClrContextFrameRequestOptions): Promise<ClrPageContext | null>;
 
 // @public
 export interface ClrRouteContext {

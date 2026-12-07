@@ -13,7 +13,7 @@ import { onTestFinished } from 'vitest';
 
 import { conformingSnapshot } from './conform';
 import { ClrComponentContext, ClrPageContext } from './interfaces/context.interface';
-import { ClrContextRegistryService } from './providers/context-registry.service';
+import { ContextRegistryService } from './providers/context-registry.service';
 import { ClrContextService } from './providers/contextual-engine.service';
 import { CLR_PAGE_CONTEXT_SCHEMA } from './schema';
 import { validate as generatedValidator } from './schemas/page-context.validator';
@@ -53,7 +53,7 @@ describe('CLR_PAGE_CONTEXT_SCHEMA', () => {
 
   function engineWith(views: 'all' | 'enabled' = 'all') {
     TestBed.configureTestingModule({ providers: [provideRouter([{ path: 'hosts', component: RoutedComponent }])] });
-    TestBed.inject(ClrContextRegistryService).register({
+    TestBed.inject(ContextRegistryService).register({
       getClrContext: () => ({ type: 'region', label: 'Hosts', state: { count: 3 }, extra: 'dropped' }) as never,
     });
     const engine = TestBed.inject(ClrContextService);
@@ -65,12 +65,12 @@ describe('CLR_PAGE_CONTEXT_SCHEMA', () => {
     expect(validate(snapshot), JSON.stringify(validate.errors)).toBe(true);
   }
 
-  it('describes a page with provider regions and shadow content', async () => {
+  it('describes a page with provided context and shadow content', async () => {
     const snapshot = await engineWith().snapshot();
 
     expect(JSON.stringify(snapshot.components)).toContain('Pin');
-    expect(snapshot.regions.length).toBe(1);
-    expect(Object.keys(snapshot.regions[0])).not.toContain('extra');
+    expect(snapshot.provided.length).toBe(1);
+    expect(Object.keys(snapshot.provided[0])).not.toContain('extra');
     expectValid(snapshot);
   });
 
@@ -95,19 +95,29 @@ describe('CLR_PAGE_CONTEXT_SCHEMA', () => {
     expectValid({ ...(await engineWith().snapshot()), addedLater: true });
   });
 
-  it('rejects unknown properties below the top level, a missing enabled flag and a different schema version', async () => {
-    const { enabled, ...withoutEnabled } = await engineWith().snapshot();
-    const snapshot = { ...withoutEnabled, enabled };
+  it('accepts fields a later release adds at any level, so an older consumer keeps validating', async () => {
+    const snapshot = await engineWith().snapshot();
 
-    expect(validate({ ...snapshot, application: { ...snapshot.application, extra: true } })).toBe(false);
-    expect(validate({ ...snapshot, components: [{ type: 'button', extra: true }] })).toBe(false);
+    expectValid({ ...snapshot, application: { ...snapshot.application, addedLater: true } });
+    expectValid({ ...snapshot, components: [{ type: 'button', addedLater: true }] });
+  });
+
+  it('rejects a missing enabled flag and a different schema version', async () => {
+    const { enabled, ...withoutEnabled } = await engineWith().snapshot();
+
     expect(validate(withoutEnabled)).toBe(false);
-    expect(validate({ ...snapshot, schemaVersion: '1' })).toBe(false);
+    expect(validate({ ...withoutEnabled, enabled, schemaVersion: '2' })).toBe(false);
   });
 });
 
 /** Every key of `T`, so the compiler fails when the interface gains one the list below misses. */
 type Keys<T> = { [K in keyof Required<T>]: true };
+/** The parts of the schema this spec reads. */
+interface SchemaShape {
+  properties: object;
+  required: string[];
+  $defs: { component: { properties: object } };
+}
 /** The keys of `T` that are not optional. */
 type RequiredKeys<T> = { [K in keyof T]-?: object extends Pick<T, K> ? never : K }[keyof T];
 
@@ -121,7 +131,7 @@ describe('CLR_PAGE_CONTEXT_SCHEMA and the TypeScript types', () => {
     url: true,
     route: true,
     availableRoutes: true,
-    regions: true,
+    provided: true,
     components: true,
     truncated: true,
     modal: true,
@@ -133,17 +143,16 @@ describe('CLR_PAGE_CONTEXT_SCHEMA and the TypeScript types', () => {
     application: true,
     enabled: true,
     title: true,
-    regions: true,
+    provided: true,
     components: true,
     collectedAt: true,
   };
 
   it('lists the same fields as ClrPageContext and ClrComponentContext', () => {
-    expect(Object.keys(CLR_PAGE_CONTEXT_SCHEMA.properties).sort()).toEqual(Object.keys(page).sort());
-    expect(Object.keys(CLR_PAGE_CONTEXT_SCHEMA.$defs.component.properties).sort()).toEqual(
-      Object.keys(component).sort()
-    );
-    expect([...CLR_PAGE_CONTEXT_SCHEMA.required].sort()).toEqual(Object.keys(required).sort());
+    const schema = CLR_PAGE_CONTEXT_SCHEMA as unknown as SchemaShape;
+    expect(Object.keys(schema.properties).sort()).toEqual(Object.keys(page).sort());
+    expect(Object.keys(schema.$defs.component.properties).sort()).toEqual(Object.keys(component).sort());
+    expect([...schema.required].sort()).toEqual(Object.keys(required).sort());
   });
 });
 
@@ -152,11 +161,11 @@ describe('ClrContextService, sending only what matches the schema', () => {
 
   function page(overrides: Partial<ClrPageContext>): ClrPageContext {
     return {
-      schemaVersion: '2',
+      schemaVersion: '1',
       application: { id: 'inventory' },
       enabled: true,
       title: 'Hosts',
-      regions: [],
+      provided: [],
       components: [],
       collectedAt: new Date().toISOString(),
       ...overrides,
@@ -165,7 +174,7 @@ describe('ClrContextService, sending only what matches the schema', () => {
 
   it('validates with the generated validator exactly as with Ajv itself', () => {
     const good = page({ components: [{ type: 'button', label: 'Add' }] });
-    const bad = page({ components: [{ type: 'button', extra: true } as never] });
+    const bad = page({ components: [{ type: 7 } as never] });
 
     expect(generatedValidator(good)).toBe(true);
     expect(generatedValidator(bad)).toBe(false);
@@ -181,7 +190,7 @@ describe('ClrContextService, sending only what matches the schema', () => {
         { type: 'group', label: 'Hosts', children: [{ label: 'no type' } as never, { type: 'button', label: 'Add' }] },
         { type: 7 } as never,
       ],
-      regions: [{ type: 'region', label: 'Help' }],
+      provided: [{ type: 'region', label: 'Help' }],
     });
 
     const conformed = conformingSnapshot(snapshot);
@@ -191,7 +200,7 @@ describe('ClrContextService, sending only what matches the schema', () => {
       { type: 'group', label: 'Hosts', children: [{ type: 'button', label: 'Add' }] },
     ]);
     expect(conformed.route).toBeUndefined();
-    expect(conformed.regions).toEqual([{ type: 'region', label: 'Help' }]);
+    expect(conformed.provided).toEqual([{ type: 'region', label: 'Help' }]);
     expect(warn).toHaveBeenCalledTimes(3);
   });
 
@@ -217,7 +226,7 @@ describe('ClrContextService, sending only what matches the schema', () => {
     };
     TestBed.configureTestingModule({});
     const engine = TestBed.inject(ClrContextService);
-    const registry = TestBed.inject(ClrContextRegistryService);
+    const registry = TestBed.inject(ContextRegistryService);
     onTestFinished(registry.register({ getClrContext: () => ({ type: 'region', label: 'Hostile', state: hostile }) }));
     onTestFinished(registry.register({ getClrContext: () => ({ type: 42, label: ['x'], children: 'no' }) as never }));
     onTestFinished(registry.register({ getClrContext: () => Promise.reject(new Error('down')) }));

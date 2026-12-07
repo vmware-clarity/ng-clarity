@@ -8,17 +8,13 @@
 import { HashLocationStrategy, isPlatformBrowser, LocationStrategy } from '@angular/common';
 import { DOCUMENT, inject, Injectable, isDevMode, NgZone, OnDestroy, PLATFORM_ID } from '@angular/core';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
-import {
-  CLR_CONTEXT_IGNORE_ATTRIBUTE,
-  CLR_CONTEXT_REDACT_ATTRIBUTE,
-  publishElementContext,
-  usableSelectors,
-} from '@clr/angular/utils';
+import { CLR_CONTEXT_IGNORE_ATTRIBUTE, CLR_CONTEXT_REDACT_ATTRIBUTE, usableSelectors } from '@clr/angular/utils';
 
-import { ClrContextRegistryService } from './context-registry.service';
+import { ContextRegistryService } from './context-registry.service';
+import { ContextScopeService } from './context-scope.service';
 import { usableTimeout } from '../attempt';
 import { conformingSnapshot } from '../conform';
-import { annotationContext, viewAnnotationHosts } from '../dom/annotations';
+import { annotate, annotationContext, viewAnnotationHosts } from '../dom/annotations';
 import { ClrContextDomExtractor } from '../dom/dom-context-collector';
 import { closestAcrossShadow } from '../dom/shadow';
 import { collectContextTreeWithin, engineScope } from '../dom/walk';
@@ -31,6 +27,7 @@ import {
 import {
   ClrApplicationContext,
   ClrComponentContext,
+  ClrContextProvider,
   ClrContextSnapshotOptions,
   ClrPageContext,
   ClrPublishedContext,
@@ -42,9 +39,7 @@ import { CLR_PAGE_CONTEXT_SCHEMA_VERSION } from '../schema';
 import {
   capSnapshotOptions,
   ResolvedSnapshotOptions,
-  resolveSnapshotOptions,
   warnIfExclusionsAreNotLists,
-  withCallOptions,
 } from '../snapshot-options';
 
 /** How long a snapshot waits for each asynchronous provider by default. */
@@ -76,13 +71,13 @@ export interface ClrContextConfig {
 @Injectable({ providedIn: 'root' })
 export class ClrContextService implements OnDestroy {
   private config: ClrContextConfig = {};
-  private scope: ClrContextSnapshotOptions = {};
   private configured = false;
   private snapshotTaken = false;
   private readonly locationStrategy = inject(LocationStrategy, { optional: true });
   private readonly platformId = inject(PLATFORM_ID);
   private readonly document = inject(DOCUMENT);
-  private readonly contextRegistry = inject(ClrContextRegistryService);
+  private readonly contextRegistry = inject(ContextRegistryService);
+  private readonly contextScope = inject(ContextScopeService);
   private readonly router = inject(Router, { optional: true });
   private readonly zone = inject(NgZone);
   private frameHost: ClrContextFrameHost | null = null;
@@ -110,22 +105,32 @@ export class ClrContextService implements OnDestroy {
     }
     this.config = { ...config };
     warnIfExclusionsAreNotLists(config.scope);
-    this.scope = { ...config.scope };
+    this.contextScope.set(config.scope);
     this.configured = true;
   }
 
   /**
-   * Publishes what the DOM cannot show about `element`, such as a component's own host: `read` is called on every
-   * snapshot and merged into the element's node. A `[clrContext]` on the element merges on top. Returns the teardown.
+   * Says what the DOM cannot show about `element`: the code form of `[clrContext]`, sharing its slot, so use one
+   * or the other on an element. `read` is called on every snapshot and merged over what the DOM says; what a
+   * Clarity component publishes about its own host wins over it. Returns the teardown.
    */
   publish(element: Element, read: () => Partial<ClrPublishedContext> | null | undefined): () => void {
-    return publishElementContext(element, () => read());
+    return annotate(element, () => read() ?? null);
   }
 
-  /** A fresh snapshot of the page, with `options` applied over the configured scope. */
-  snapshot(options?: ClrContextSnapshotOptions): Promise<ClrPageContext> {
+  /**
+   * Registers context that no element shows, such as the signed-in user's role; it is asked on every snapshot and
+   * reported in `provided`. Context about an element goes on it with `[clrContext]` or `publish()`. Returns the
+   * teardown, typically called from `ngOnDestroy`.
+   */
+  register(provider: ClrContextProvider): () => void {
+    return this.contextRegistry.register(provider);
+  }
+
+  /** A fresh snapshot of the page, with `scope` applied over the configured one. */
+  snapshot(scope?: ClrContextSnapshotOptions): Promise<ClrPageContext> {
     // What leaves the page always matches the schema a backend validates with.
-    return this.readAsync(options).then(conformingSnapshot);
+    return this.readAsync(scope).then(conformingSnapshot);
   }
 
   /** Answers context requests from embedded frames over `postMessage`; by default only same-origin frames. */
@@ -175,7 +180,7 @@ export class ClrContextService implements OnDestroy {
       application: this.applicationContext(),
       enabled: true,
       title: '',
-      regions: [],
+      provided: [],
       components: [],
       collectedAt: new Date().toISOString(),
     };
@@ -229,13 +234,13 @@ export class ClrContextService implements OnDestroy {
 
   private read(options: ClrContextSnapshotOptions | undefined): ClrPageContext {
     this.snapshotTaken = true;
-    const resolved = resolveSnapshotOptions(withCallOptions(this.scope, options));
+    const resolved = this.contextScope.resolve(options);
     const snapshot = this.viewSnapshot(resolved);
     if (!snapshot.enabled) {
       return snapshot;
     }
-    const regions = this.contextRegistry.collect(resolved.maxTextLength);
-    return this.describePage(snapshot, resolved, regions);
+    const provided = this.contextRegistry.collect(resolved.maxTextLength);
+    return this.describePage(snapshot, resolved, provided);
   }
 
   /**
@@ -248,13 +253,13 @@ export class ClrContextService implements OnDestroy {
     retries = 1
   ): Promise<ClrPageContext> {
     this.snapshotTaken = true;
-    const resolved = resolveSnapshotOptions(withCallOptions(this.scope, options));
+    const resolved = this.contextScope.resolve(options);
     const view = this.viewSnapshot(resolved);
     if (!view.enabled) {
       return view;
     }
     const address = this.address();
-    const regions = await this.contextRegistry.collectAsync(
+    const provided = await this.contextRegistry.collectAsync(
       resolved.maxTextLength,
       usableTimeout(timeoutMs, DEFAULT_SOURCE_TIMEOUT_MS)
     );
@@ -268,17 +273,17 @@ export class ClrContextService implements OnDestroy {
       return retries > 0 ? this.readAsync(options, timeoutMs, retries - 1) : this.read(options);
     }
     // The page is read once providers have answered, so a region redacted meanwhile is read as it is now.
-    return this.describePage(snapshot, resolved, regions);
+    return this.describePage(snapshot, resolved, provided);
   }
 
   private describePage(
     snapshot: ClrPageContext,
     resolved: ResolvedSnapshotOptions,
-    regions: ClrComponentContext[]
+    provided: ClrComponentContext[]
   ): ClrPageContext {
     snapshot.title = this.document.title;
     snapshot.url = this.currentUrl();
-    snapshot.regions = regions;
+    snapshot.provided = provided;
     if (this.config.routes && this.router?.config.length) {
       snapshot.availableRoutes = availableRoutes(this.router.config);
     }
