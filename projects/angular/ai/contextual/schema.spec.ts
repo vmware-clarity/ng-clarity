@@ -11,12 +11,10 @@ import { provideRouter, Router } from '@angular/router';
 import Ajv from 'ajv/dist/2020';
 import { onTestFinished } from 'vitest';
 
-import { conformingSnapshot } from './conform';
 import { ClrComponentContext, ClrPageContext } from './interfaces/context.interface';
 import { ClrContextService } from './providers/contextual-engine.service';
 import { provideClrContext } from './providers/provide-context';
 import { CLR_PAGE_CONTEXT_SCHEMA } from './schema';
-import { validate as generatedValidator } from './schemas/page-context.validator';
 
 @Component({ template: '', changeDetection: ChangeDetectionStrategy.Eager })
 class RoutedComponent {}
@@ -151,50 +149,8 @@ describe('CLR_PAGE_CONTEXT_SCHEMA and the TypeScript types', () => {
   });
 });
 
-describe('ClrContextService, sending only what matches the schema', () => {
+describe('ClrContextService, sending what the schema accepts', () => {
   const validate = new Ajv().compile(CLR_PAGE_CONTEXT_SCHEMA);
-
-  function page(overrides: Partial<ClrPageContext>): ClrPageContext {
-    return {
-      schemaVersion: '1',
-      application: { id: 'inventory' },
-      enabled: true,
-      title: 'Hosts',
-      components: [],
-      collectedAt: new Date().toISOString(),
-      ...overrides,
-    };
-  }
-
-  it('validates with the generated validator exactly as with Ajv itself', () => {
-    const good = page({ components: [{ type: 'button', label: 'Add' }] });
-    const bad = page({ components: [{ type: 7 } as never] });
-
-    expect(generatedValidator(good)).toBe(true);
-    expect(generatedValidator(bad)).toBe(false);
-    expect(validate(good)).toBe(true);
-  });
-
-  it('leaves out the node that does not match, and a broken optional field, warning in dev mode', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-    onTestFinished(() => warn.mockRestore());
-    const snapshot = page({
-      route: { url: 42 } as never,
-      components: [
-        { type: 'group', label: 'Hosts', children: [{ label: 'no type' } as never, { type: 'button', label: 'Add' }] },
-        { type: 7 } as never,
-      ],
-    });
-
-    const conformed = conformingSnapshot(snapshot);
-
-    expect(validate(conformed)).toBe(true);
-    expect(conformed.components).toEqual([
-      { type: 'group', label: 'Hosts', children: [{ type: 'button', label: 'Add' }] },
-    ]);
-    expect(conformed.route).toBeUndefined();
-    expect(warn).toHaveBeenCalledTimes(3);
-  });
 
   it('sends a valid snapshot whatever components and annotations publish', async () => {
     const host = document.createElement('div');

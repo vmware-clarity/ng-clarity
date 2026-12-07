@@ -244,9 +244,9 @@
   <code cds-text="code">schemaVersion</code>.
 </p>
 <p class="clr-mt-16px" cds-text="body">
-  The page validates with the same schema: <code cds-text="code">snapshot()</code> leaves out any node or optional field
-  that does not match it, with a warning in dev mode, so what it returns always passes the backend's check. A released
-  schema version never changes; a change to the format comes as a new version and a new file.
+  What <code cds-text="code">snapshot()</code> returns always passes that check: annotation state is reduced to plain
+  JSON, and a label or type that is not a string is left out. A released schema version never changes; a change to the
+  format comes as a new version and a new file.
 </p>
 
 <h3 cds-text="section" class="clr-mt-32px"><code cds-text="code">ClrPageContext</code></h3>

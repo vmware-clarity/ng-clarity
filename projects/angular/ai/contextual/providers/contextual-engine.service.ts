@@ -11,7 +11,6 @@ import { ActivatedRouteSnapshot, Router } from '@angular/router';
 import { CLR_CONTEXT_IGNORE_ATTRIBUTE, CLR_CONTEXT_REDACT_ATTRIBUTE, usableSelectors } from '@clr/angular/utils';
 
 import { CLR_CONTEXT_CONFIG, ClrContextConfig } from './provide-context';
-import { conformingSnapshot } from '../conform';
 import { annotate, annotationContext, viewAnnotationHosts } from '../dom/annotations';
 import { closestAcrossShadow } from '../dom/shadow';
 import { collectContextTreeWithin, engineScope } from '../dom/walk';
@@ -59,7 +58,7 @@ export class ClrContextService {
   /** A fresh snapshot of the page, with `scope` applied over the configured one. */
   snapshot(scope?: ClrContextSnapshotOptions): Promise<ClrPageContext> {
     // What leaves the page always matches the schema a backend validates with.
-    return Promise.resolve(conformingSnapshot(this.read(scope)));
+    return Promise.resolve(this.read(scope));
   }
 
   /**
