@@ -382,7 +382,7 @@ describe('ClrMutationService write path', () => {
     const ref = refOf(contextEngine['read'](undefined), label);
     const report = await engine.apply([{ operation: 'setValue', ref, value }]);
     await settle(fixture);
-    return report.results[0] as ClrElementMutationResult;
+    return report[0] as ClrElementMutationResult;
   }
 
   describe('custom controls', () => {
@@ -440,10 +440,10 @@ describe('ClrMutationService write path', () => {
         { operation: 'setValue', ref: refOf(page, 'Name'), value: 'Ada' },
       ]);
 
-      expect(report.results[0]).toEqual(
+      expect(report[0]).toEqual(
         expect.objectContaining({ applied: false, refused: 'invalid', detail: 'The broken control refused.' })
       );
-      expect(report.results[1].applied).toBe(true);
+      expect(report[1].applied).toBe(true);
       expect(host.form.value.name).toBe('Ada');
       // The refused write leaves the control as the user left it, value included.
       expect(host.form.controls.broken.value).toBe('');
@@ -513,9 +513,9 @@ describe('ClrMutationService write path', () => {
 
     it('clears a select with no empty option to nothing, never to its first option', async () => {
       const ref = refOf(contextEngine['read'](undefined), 'Office');
-      const report = await engine.apply([{ operation: 'clear', ref }]);
+      const report = await engine.apply([{ operation: 'setValue', ref, value: null }]);
       await settle(fixture);
-      const result = report.results[0] as ClrElementMutationResult;
+      const result = report[0] as ClrElementMutationResult;
 
       expect(result).toEqual(expect.objectContaining({ applied: true, value: null, previous: 'Berlin' }));
       expect(host.form.value.office).toBeNull();
@@ -544,7 +544,7 @@ describe('ClrMutationService write path', () => {
       const report = await engine.apply([{ operation: 'setValue', ref, value: 8 }]);
       await settle(fixture);
 
-      expect(report.results[0]).toEqual(expect.objectContaining({ applied: true, value: 8, previous: 2 }));
+      expect(report[0]).toEqual(expect.objectContaining({ applied: true, value: 8, previous: 2 }));
       expect(valueOf(contextEngine['read'](undefined))?.['value']).toBe(8);
       expect(host.form.value.cpus).toBe(8);
     });
@@ -574,7 +574,7 @@ describe('ClrMutationService write path', () => {
     async function setRef(ref: string, value: unknown): Promise<ClrElementMutationResult> {
       const report = await engine.apply([{ operation: 'setValue', ref, value }]);
       await settle(fixture);
-      return report.results[0] as ClrElementMutationResult;
+      return report[0] as ClrElementMutationResult;
     }
 
     function addressRef(): string {
@@ -617,7 +617,7 @@ describe('ClrMutationService write path', () => {
       const ref = refOf(contextEngine['read'](options), label);
       const report = await engine.apply([{ operation: 'setValue', ref, value }], options);
       await settle(fixture);
-      return report.results[0] as ClrElementMutationResult;
+      return report[0] as ClrElementMutationResult;
     }
 
     it('takes a radio by the label the snapshot showed, and quotes nothing it left out', async () => {
@@ -660,7 +660,7 @@ describe('ClrMutationService write path', () => {
     it('does not write what a snapshot with the options of the write would leave out, whatever snapshot the ref came from', async () => {
       const ref = refOf(contextEngine['read'](undefined), 'Name');
       const write = async (snapshotOptions: ClrContextSnapshotOptions) =>
-        (await engine.apply([{ operation: 'setValue', ref, value: 'Ada' }], snapshotOptions)).results[0];
+        (await engine.apply([{ operation: 'setValue', ref, value: 'Ada' }], snapshotOptions))[0];
 
       expect((await write({ excludeSelectors: ['clr-input-container'] })).refused).toBe('unavailable');
       expect((await write({ excludeTypes: ['textbox'] })).refused).toBe('unavailable');
@@ -678,7 +678,7 @@ describe('ClrMutationService write path', () => {
       expect(JSON.stringify(contextEngine['read'](options).components)).not.toContain('Enabled');
       const report = await engine.apply([{ operation: 'setValue', ref, value: false }], options);
 
-      expect(report.results[0].refused).toBe('unavailable');
+      expect(report[0].refused).toBe('unavailable');
       expect(host.form.value.enabled).toBe(true);
     });
 
@@ -697,8 +697,8 @@ describe('ClrMutationService write path', () => {
         },
       ]);
 
-      expect(report.results[0].refused).toBe('unavailable');
-      expect(report.results[1].applied).toBe(true);
+      expect(report[0].refused).toBe('unavailable');
+      expect(report[1].applied).toBe(true);
       expect(host.inside.value).toBe('y');
     });
 
@@ -730,7 +730,7 @@ describe('ClrMutationService write path', () => {
 
       const report = await engine.apply([{ operation: 'setValue', ref: refOf(modal, 'New name'), value: 'web-02' }]);
 
-      expect(report.results[0].applied).toBe(true);
+      expect(report[0].applied).toBe(true);
       expect(host.renamed.value).toBe('web-02');
     });
 
@@ -740,7 +740,7 @@ describe('ClrMutationService write path', () => {
 
       const report = await engine.apply([{ operation: 'setValue', ref, value: 'Ada' }]);
 
-      expect(report.results[0].applied).toBe(true);
+      expect(report[0].applied).toBe(true);
     });
 
     it('never hands out a ref an agent could work out from another', () => {

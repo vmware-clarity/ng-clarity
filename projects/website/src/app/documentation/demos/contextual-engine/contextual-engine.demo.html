@@ -99,8 +99,10 @@
         <a routerLink="/documentation/contextual-engine/code" fragment="iframes">Serve context to an embedded frame</a>.
       </li>
       <li>
-        Keep <code cds-text="code">ClrMutationService</code> results in your own code. They carry the values a write
-        replaced, with nothing withheld.
+        Keep the <code cds-text="code">value</code> and <code cds-text="code">previous</code> of
+        <code cds-text="code">ClrMutationService</code> results in your own code. They carry the values a write
+        replaced, with nothing withheld. What goes back to the model is <code cds-text="code">applied</code>,
+        <code cds-text="code">refused</code> and <code cds-text="code">detail</code>, with a fresh snapshot.
       </li>
       <li>
         The engine never builds or parses JSON text, so labels and values in any language cannot inject JSON. Serialize
@@ -277,8 +279,8 @@
           <td class="left">The knowledge lives in a service, such as the user's role, or has to be fetched</td>
           <td class="left">
             A <code cds-text="code">ClrContextProvider</code> registered with
-            <code cds-text="code">ClrContextRegistryService</code>, reported in <code cds-text="code">regions</code>. It
-            may answer with a promise.
+            <code cds-text="code">ClrContextService.register()</code>, reported in
+            <code cds-text="code">provided</code>. It may answer with a promise.
           </td>
         </tr>
         <tr>
@@ -418,7 +420,9 @@
       <app-code-snippet [code]="resultExample" language="json"></app-code-snippet>
     </div>
     <p class="clr-mt-16px" cds-text="body">
-      Give the results back to the model, with a fresh snapshot, so it can fix what was refused.
+      Give the model each result's <code cds-text="code">applied</code>, <code cds-text="code">refused</code> and
+      <code cds-text="code">detail</code>, with a fresh snapshot, so it can fix what was refused. Keep
+      <code cds-text="code">value</code> and <code cds-text="code">previous</code> in your own code.
     </p>
 
     <h3 data-toc-item id="navigating" class="clr-mt-32px" cds-text="section">Step 4: Navigate</h3>

@@ -8,14 +8,14 @@
 /** Version of the {@link ClrMutationOperation} format; a released version never changes. */
 export const CLR_MUTATION_OPERATIONS_SCHEMA_VERSION = '1';
 
-const strings = { type: 'object', additionalProperties: { type: 'string' } } as const;
+const strings = { type: 'object', additionalProperties: { type: 'string' } };
 
 /**
  * JSON Schema (2020-12) of the operations `apply()` takes, at version `'1'`. A backend validates what a model
  * proposes with it before the page applies it, and it fits a tool definition's input as
  * `{ type: 'object', properties: { operations: CLR_MUTATION_OPERATIONS_SCHEMA } }`, since it holds no `$ref`.
  */
-export const CLR_MUTATION_OPERATIONS_SCHEMA = {
+export const CLR_MUTATION_OPERATIONS_SCHEMA: Readonly<Record<string, unknown>> = {
   $schema: 'https://json-schema.org/draft/2020-12/schema',
   $id: 'https://clarity.design/schemas/mutation-operations-1.schema.json',
   title: 'ClrMutationOperations',
@@ -34,12 +34,6 @@ export const CLR_MUTATION_OPERATIONS_SCHEMA = {
       },
       {
         type: 'object',
-        required: ['operation', 'ref'],
-        additionalProperties: false,
-        properties: { operation: { const: 'clear' }, ref: { type: 'string' } },
-      },
-      {
-        type: 'object',
         required: ['operation', 'path'],
         additionalProperties: false,
         properties: {
@@ -51,4 +45,4 @@ export const CLR_MUTATION_OPERATIONS_SCHEMA = {
       },
     ],
   },
-} as const;
+};

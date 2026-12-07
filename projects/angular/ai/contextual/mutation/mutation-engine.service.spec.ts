@@ -203,7 +203,7 @@ describe('ClrMutationService', () => {
     async function set(ref: string, value: unknown): Promise<ClrElementMutationResult> {
       const report = await engine.apply([{ operation: 'setValue', ref, value }]);
       await settle(fixture);
-      return report.results[0] as ClrElementMutationResult;
+      return report[0] as ClrElementMutationResult;
     }
 
     describe('refs', () => {
@@ -438,7 +438,7 @@ describe('ClrMutationService', () => {
         );
         await settle(fixture);
 
-        expect(report.results.map(result => result.refused)).toEqual(['unavailable', 'unavailable']);
+        expect(report.map(result => result.refused)).toEqual(['unavailable', 'unavailable']);
         expect(host.selectedHosts).toEqual([]);
         expect(host.form.value.cluster).not.toBe('beta');
       });
@@ -459,24 +459,24 @@ describe('ClrMutationService', () => {
       });
     });
 
-    describe('clear', () => {
+    describe('setValue null', () => {
       it('empties a text control and a combobox', async () => {
         host.form.patchValue({ name: 'Ada', cluster: 'alpha', tags: ['red'] });
         await settle(fixture);
         const page = snapshot();
 
         const report = await engine.apply([
-          { operation: 'clear', ref: refOf(page, 'Name') },
-          { operation: 'clear', ref: refOf(page, 'Cluster') },
-          { operation: 'clear', ref: refOf(page, 'Tags') },
+          { operation: 'setValue', ref: refOf(page, 'Name'), value: null },
+          { operation: 'setValue', ref: refOf(page, 'Cluster'), value: null },
+          { operation: 'setValue', ref: refOf(page, 'Tags'), value: null },
         ]);
 
-        expect(report.results.map(result => result.applied)).toEqual([true, true, true]);
-        expect(report.results.map(result => result.operation)).toEqual(['clear', 'clear', 'clear']);
+        expect(report.map(result => result.applied)).toEqual([true, true, true]);
+        expect(report.map(result => result.operation)).toEqual(['setValue', 'setValue', 'setValue']);
         expect(host.form.value.name).toBe('');
         expect(host.form.value.cluster).toBeNull();
         expect(host.form.value.tags).toEqual([]);
-        expect((report.results[0] as ClrElementMutationResult).status).toBe('INVALID');
+        expect((report[0] as ClrElementMutationResult).status).toBe('INVALID');
       });
 
       it('deselects every datagrid row', async () => {
@@ -490,9 +490,9 @@ describe('ClrMutationService', () => {
         );
         expect(grid.state?.['value']).toEqual(['esx-01 | Running', 'esx-02 | Stopped']);
 
-        const report = await engine.apply([{ operation: 'clear', ref: String(grid.ref) }]);
+        const report = await engine.apply([{ operation: 'setValue', ref: String(grid.ref), value: null }]);
 
-        expect(report.results[0].applied).toBe(true);
+        expect(report[0].applied).toBe(true);
         expect(host.selectedHosts).toEqual([]);
       });
     });
@@ -511,10 +511,10 @@ describe('ClrMutationService', () => {
       it('refuses an operation that names no ref as unsupported, not stale', async () => {
         const report = await engine.apply([
           { operation: 'setValue', value: 'x' } as never,
-          { operation: 'clear', ref: '' },
+          { operation: 'setValue', ref: '', value: null },
         ]);
 
-        for (const result of report.results) {
+        for (const result of report) {
           expect(result.refused).toBe('unsupported');
           expect(result.detail).toBe('The operation names no ref; only a node with a ref can be written to.');
         }
@@ -563,9 +563,9 @@ describe('ClrMutationService', () => {
         ]);
         await settle(fixture);
 
-        for (const result of report.results) {
+        for (const result of report) {
           expect(result.refused).toBe('unsupported');
-          expect(result.detail).toBe('setValue needs a value; use clear to empty the control.');
+          expect(result.detail).toBe('setValue needs a value; use null to empty the control.');
         }
         expect(host.form.value.tags).toEqual(['red']);
         expect(host.selectedHosts.map(selected => selected.name)).toEqual(['esx-01']);
@@ -574,7 +574,7 @@ describe('ClrMutationService', () => {
 
       it('refuses an operation it does not know', async () => {
         const report = await engine.apply([{ operation: 'submit' } as never]);
-        expect(report.results[0].refused).toBe('unsupported');
+        expect(report[0].refused).toBe('unsupported');
       });
     });
 
@@ -610,24 +610,22 @@ describe('ClrMutationService', () => {
 
     describe('report', () => {
       it('tolerates what is not a list of operations', async () => {
-        expect((await engine.apply('nope' as unknown as [])).results).toEqual([]);
+        expect(await engine.apply('nope' as unknown as [])).toEqual([]);
       });
 
-      it('carries only the results; the caller takes a snapshot when it wants one', async () => {
+      it('returns one result per operation; the caller takes a snapshot when it wants one', async () => {
         const report = await engine.apply([{ operation: 'setValue', ref: refOf(snapshot(), 'Name'), value: 'Ada' }]);
 
-        expect(Object.keys(report)).toEqual(['results']);
-        expect(report.results[0]).toEqual(expect.objectContaining({ applied: true, value: 'Ada' }));
+        expect(report.length).toBe(1);
+        expect(report[0]).toEqual(expect.objectContaining({ applied: true, value: 'Ada' }));
       });
 
       it('judges against the snapshot options it is given', async () => {
         const ref = refOf(snapshot(), 'Name');
         const operation = { operation: 'setValue' as const, ref, value: 'Ada' };
 
-        expect((await engine.apply([operation], { excludeSelectors: ['form'] })).results[0].refused).toBe(
-          'unavailable'
-        );
-        expect((await engine.apply([operation])).results[0].refused).toBeUndefined();
+        expect((await engine.apply([operation], { excludeSelectors: ['form'] }))[0].refused).toBe('unavailable');
+        expect((await engine.apply([operation]))[0].refused).toBeUndefined();
       });
     });
   });

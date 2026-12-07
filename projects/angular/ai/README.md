@@ -47,19 +47,19 @@ import { ClrMutationService, ClrMutationOperation } from '@clr/angular/ai';
 
 export class AssistantComponent {
   // ...the engine above.
-  private readonly mutationEngine = inject(ClrMutationService);
+  private readonly mutation = inject(ClrMutationService);
 
   // The operations the user accepted, with refs from the latest snapshot,
   // such as { operation: 'setValue', ref: 'e7mq2k4xa', value: 'web-01' }.
   async apply(accepted: ClrMutationOperation[]) {
-    const { results } = await this.mutationEngine.apply(accepted);
+    const results = await this.mutation.apply(accepted);
     return { results, page: await this.contextEngine.snapshot() }; // the page after, with fresh refs
   }
 }
 ```
 
-`apply()` resolves with each operation's result. A refused one carries `refused` (such as `unavailable`,
-`stale` or `unsupported`) and a `detail` saying why, so show those to the user rather than
+`apply()` resolves with each operation's result, in order. One with `applied: false` carries `refused` (such as
+`unavailable`, `stale` or `unsupported`) and a `detail` saying why, so show those to the user rather than
 treating the call as done. A written one carries the form control's `status` and `errors`, so a value
 the control's validators reject is reported, not hidden.
 

@@ -10,9 +10,10 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { CLR_CONTEXT_DEFAULT_OPTIONS, ClrContextService } from '@clr/angular/ai';
+import { ClrContextService } from '@clr/angular/ai';
 import { publishedOn } from '@clr/angular/testing';
 import {
+  CLR_CONTEXT_IGNORE_ATTRIBUTE,
   ClrComponentContext,
   ClrContextIgnore,
   ClrContextRedact,
@@ -20,11 +21,18 @@ import {
   ClrLoadingModule,
   elementContextOf,
   elementMutatorOf,
-  markContext,
 } from '@clr/angular/utils';
 
 import { ClrCombobox } from './combobox';
 import { ClrComboboxModule } from './combobox.module';
+
+/** The scope a snapshot reads when nothing narrows it. */
+const DEFAULT_SCOPE: Required<ClrContextSnapshotOptions> = {
+  root: 'page',
+  excludeSelectors: [],
+  excludeTypes: [],
+  depth: Infinity,
+};
 
 /** Creates a fixture and lets its comboboxes settle. */
 async function create<C>(component: Type<C>, imports: unknown[] = []): Promise<ComponentFixture<C>> {
@@ -319,7 +327,7 @@ class MarkedOptionTestComponent {
 
 describe('ClrCombobox element context, options marked or excluded themselves', () => {
   let fixture: ComponentFixture<MarkedOptionTestComponent>;
-  const options = { ...CLR_CONTEXT_DEFAULT_OPTIONS, excludeSelectors: ['.secret'] };
+  const options = { ...DEFAULT_SCOPE, excludeSelectors: ['.secret'] };
 
   beforeEach(async () => {
     fixture = await create(MarkedOptionTestComponent);
@@ -362,7 +370,7 @@ describe('ClrCombobox element context, options marked or excluded themselves', (
     // The list is not in the page while the popover is closed, so it is reached through the component.
     const combobox: ClrCombobox<string> = fixture.debugElement.query(By.directive(ClrCombobox)).componentInstance;
     const list: HTMLElement = combobox['options'].el.nativeElement;
-    markContext(list, 'ignore');
+    list.setAttribute(CLR_CONTEXT_IGNORE_ATTRIBUTE, '');
 
     expect(JSON.stringify(published(fixture, 'clr-combobox', options))).not.toMatch(/Checking|Savings/);
   });
@@ -423,7 +431,7 @@ describe('ClrCombobox element context, options matched by identity', () => {
   });
 
   it('refuses to replace that selection', () => {
-    expect(publishedMutator()?.coerce('Ops budget', CLR_CONTEXT_DEFAULT_OPTIONS).refused).toBe(
+    expect(publishedMutator()?.coerce('Ops budget', DEFAULT_SCOPE).refused).toBe(
       'The current choice is kept from agents, and cannot be changed by one.'
     );
   });
@@ -435,9 +443,7 @@ describe('ClrCombobox element context, options matched by identity', () => {
     fixture.detectChanges();
 
     expect(published(fixture).state['value']).toBe('Ops budget');
-    expect(publishedMutator()?.coerce({ id: 1 }, CLR_CONTEXT_DEFAULT_OPTIONS).value).toBe(
-      fixture.componentInstance.accounts[0]
-    );
+    expect(publishedMutator()?.coerce({ id: 1 }, DEFAULT_SCOPE).value).toBe(fixture.componentInstance.accounts[0]);
   });
 });
 

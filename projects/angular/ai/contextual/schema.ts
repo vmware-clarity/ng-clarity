@@ -9,26 +9,25 @@
  * Version of the {@link ClrPageContext} format; it changes only when a field changes meaning or is removed.
  * New top-level fields are added without changing it.
  */
-export const CLR_PAGE_CONTEXT_SCHEMA_VERSION = '2';
+export const CLR_PAGE_CONTEXT_SCHEMA_VERSION = '1';
 
 /**
- * JSON Schema (2020-12) of {@link ClrPageContext} at `schemaVersion` `'2'`, for consumers that validate
- * snapshots outside TypeScript. The top level accepts fields a later release adds, so ignore the ones you do
- * not know; everything below it is strict. Component `state` and the view's `metadata` are
- * application-specific and left open.
+ * JSON Schema (2020-12) of {@link ClrPageContext} at `schemaVersion` `'1'`, for consumers that validate
+ * snapshots outside TypeScript. Every object accepts fields a later release adds, so a consumer on an older
+ * release keeps validating newer snapshots; ignore the fields you do not know. Component `state` and the view's
+ * `metadata` are application-specific and left open.
  */
-export const CLR_PAGE_CONTEXT_SCHEMA = {
+export const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>> = {
   $schema: 'https://json-schema.org/draft/2020-12/schema',
-  $id: 'https://clarity.design/schemas/page-context-2.schema.json',
+  $id: 'https://clarity.design/schemas/page-context-1.schema.json',
   title: 'ClrPageContext',
   type: 'object',
-  required: ['schemaVersion', 'application', 'enabled', 'title', 'regions', 'components', 'collectedAt'],
+  required: ['schemaVersion', 'application', 'enabled', 'title', 'provided', 'components', 'collectedAt'],
   properties: {
     schemaVersion: { const: CLR_PAGE_CONTEXT_SCHEMA_VERSION },
     application: {
       type: 'object',
       required: ['id'],
-      additionalProperties: false,
       properties: { id: { type: 'string' }, version: { type: 'string' } },
     },
     metadata: { type: 'object' },
@@ -38,7 +37,6 @@ export const CLR_PAGE_CONTEXT_SCHEMA = {
     route: {
       type: 'object',
       required: ['url'],
-      additionalProperties: false,
       properties: {
         url: { type: 'string' },
         path: { type: 'string' },
@@ -52,11 +50,10 @@ export const CLR_PAGE_CONTEXT_SCHEMA = {
       items: {
         type: 'object',
         required: ['path'],
-        additionalProperties: false,
         properties: { path: { type: 'string' }, title: { type: 'string' }, lazy: { type: 'boolean' } },
       },
     },
-    regions: { type: 'array', items: { $ref: '#/$defs/component' } },
+    provided: { type: 'array', items: { $ref: '#/$defs/component' } },
     components: { type: 'array', items: { $ref: '#/$defs/component' } },
     truncated: { type: 'boolean' },
     modal: { const: true },
@@ -72,7 +69,6 @@ export const CLR_PAGE_CONTEXT_SCHEMA = {
     component: {
       type: 'object',
       required: ['type'],
-      additionalProperties: false,
       properties: {
         type: { type: 'string' },
         ref: { type: 'string' },
@@ -83,4 +79,4 @@ export const CLR_PAGE_CONTEXT_SCHEMA = {
       },
     },
   },
-} as const;
+};

@@ -36,12 +36,12 @@ Configure once at startup: `context.configure({ scope: { excludeTypes: ['navigat
 
 ## Adding context
 
-| Need                                             | Use                                                            |
-| ------------------------------------------------ | -------------------------------------------------------------- |
-| Say what an element of a view is for             | `[clrContext]` directive, bound to a value from the class      |
-| Context no element shows, maybe asynchronous     | `ClrContextProvider` registered on `ClrContextRegistryService` |
-| A component's state the DOM cannot show          | `context.publish(host, read)` on `ClrContextService`           |
-| Markup from another library with no role or name | `configure({ extractors: [{ selector, extract }] })`           |
+| Need                                             | Use                                                       |
+| ------------------------------------------------ | --------------------------------------------------------- |
+| Say what an element of a view is for             | `[clrContext]` directive, bound to a value from the class |
+| The same, from code rather than a template       | `context.publish(element, read)`                          |
+| Context no element shows, maybe asynchronous     | `context.register({ getClrContext })`                     |
+| Markup from another library with no role or name | `configure({ extractors: [{ selector, extract }] })`      |
 
 ```ts
 import { ClrContext } from '@clr/angular/ai';
@@ -62,8 +62,10 @@ export class Firewall {
 
 - `[clrContext]` takes a property binding only. Static text (`clrContext="..."`) would be readable in the DOM, so it is a type error and throws in dev mode. The annotation is kept off the element, so other scripts on the page can neither read nor plant it.
 - Keep the annotation's `state` small: it is serialised into every snapshot.
-- `[clrContext]` is reported on the node of the element it sits on (on an `<ng-container>`, the element around it), merged with what a Clarity component there publishes; the component's values win where both set a key. Registered providers are reported in `regions`.
-- An element holds one published context: `publish` on the host of a Clarity component replaces what the component publishes, or is replaced by it. Publish from an element of your own; a `[clrContext]` on it merges on top.
+- `[clrContext]` is reported on the node of the element it sits on (on an `<ng-container>`, the element around it), merged with what a Clarity component there publishes; the component's values win where both set a key. Registered providers are reported in `provided`.
+- `publish(element, read)` is the code form of `[clrContext]` and shares its slot, so use one or the other on an element. It never replaces what a Clarity component publishes about its own host, whose values win where both set a key.
+- `clrContextRedact` keeps a node and blanks its values: the node carries `state.redacted: true`. `clrContextIgnore` and `excludeSelectors` both leave a subtree out entirely: the directive marks it in a template, `excludeSelectors` names it in configuration.
+- Put `clrContextIgnore` on your own assistant or chat panel, so the conversation is not read back into the next snapshot.
 - A grid is summarised, not walked: its `rows` list each row's cells in one string, such as `esx-01 | ok`, for every rendered row, so there is no need to publish them.
 - `root: 'modal'` reads only the open modal dialog, such as a wizard, and reads the whole page while none is open, so it can be set once for the application.
 - Prefer semantic HTML and ARIA over annotations: the engine reads the accessibility tree, so an unlabelled control is unnamed to the agent too.
@@ -75,8 +77,15 @@ export class Firewall {
 
 ## Writing back
 
-- `mutationEngine.apply(operations)` writes what it is given; the application shows the proposed operations to the user and applies only what they accept.
-- `mutationEngine.apply(operations)` resolves with a result per operation; a refusal carries `refused` and a `detail`, so show it to the user. A written one carries the form control's `status` and `errors`.
+```ts
+import { ClrMutationService } from '@clr/angular/ai';
+
+private readonly mutation = inject(ClrMutationService);
+const results = await this.mutation.apply(accepted); // one result per operation, in order
+```
+
+- `apply(operations)` writes what it is given; the application shows the proposed operations to the user and applies only what they accept.
+- `apply(operations)` resolves with a result per operation. `applied: false` carries `refused` and a `detail`, so show it to the user. `applied: true` carries the form control's `status` and `errors`. `setValue` with `null` empties a control.
 - Give the model `CLR_MUTATION_OPERATIONS_SCHEMA` as its tool's input (`@clr/angular/ai/schemas/mutation-operations-1.schema.json` or `https://clarity.design/schemas/mutation-operations-1.schema.json` on a backend); an operation that does not match it is refused.
 - The combobox, the date input and the datagrid's row selection can be written as they are. A custom control of the application is written through its form binding when it renders a role the engine knows (textbox, checkbox or switch, spinbutton or slider, a radio group of radios) and its model holds what it shows; publish that value as `state.value` with `context.publish`. Any other control is refused as `unsupported`.
 - Password and other always-withheld fields, and controls without an Angular form binding, are never written (`unavailable`, `unsupported`).

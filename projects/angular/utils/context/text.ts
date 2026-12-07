@@ -11,6 +11,7 @@ import { BLOCK_TAGS } from './tags';
 /**
  * Text as page-context tooling compares it, shared so components and the engine agree on matches: one Unicode
  * form (NFC), without invisible format characters such as zero-width spaces, whitespace collapsed, lowercased.
+ * @internal
  */
 export function normalizeContextText(text: string): string {
   return collapse(text.normalize('NFC').replace(/\p{Cf}/gu, '')).toLowerCase();
@@ -19,6 +20,7 @@ export function normalizeContextText(text: string): string {
 /**
  * The text an element shows, without redacted, ignored or hidden descendants, with whitespace collapsed.
  * Style is only judged while the element is on the page; a closed combobox's options are read from markup.
+ * @internal
  */
 export function contextText(element: Element, skip?: (descendant: Element) => boolean): string {
   return collapse(textWithin(element, skip, 0));

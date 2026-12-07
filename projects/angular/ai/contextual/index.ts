@@ -6,12 +6,10 @@
  */
 
 export * from './interfaces/context.interface';
-export * from './providers/context-registry.service';
 export * from './providers/contextual-engine.service';
-export { CLR_CONTEXT_DEFAULT_OPTIONS } from './dom/dom-context-collector';
 export type { ClrContextDomExtractor } from './dom/dom-context-collector';
 export * from './diff';
-export * from './schema';
+export { CLR_PAGE_CONTEXT_SCHEMA } from './schema';
 export {
   CLR_CONTEXT_IGNORE_ATTRIBUTE,
   CLR_CONTEXT_REDACT_ATTRIBUTE,
@@ -30,5 +28,4 @@ export * from './context';
 export * from './contextual.module';
 export * from './mutation/mutation.interface';
 export * from './mutation/mutation-engine.service';
-export * from './mutation/schema';
-export { CLR_CONTEXT_UNTRUSTED_OPTION_KEYS } from './untrusted-options';
+export { CLR_MUTATION_OPERATIONS_SCHEMA } from './mutation/schema';

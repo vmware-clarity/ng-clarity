@@ -12,6 +12,7 @@ import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { ElementRef } from '@angular/core';
 import { EventEmitter } from '@angular/core';
 import { FactoryProvider } from '@angular/core';
+import { FormControlStatus } from '@angular/forms';
 import { FormGroup } from '@angular/forms';
 import * as i0 from '@angular/core';
 import * as i2_2 from '@angular/common';
@@ -32,13 +33,8 @@ import { Subject } from 'rxjs';
 import { Subscription } from 'rxjs';
 import { TemplateRef } from '@angular/core';
 import { Type } from '@angular/core';
+import { ValidationErrors } from '@angular/forms';
 import { ViewContainerRef } from '@angular/core';
-
-// @public
-export const CLR_CONTEXT_DEFAULT_OPTIONS: Readonly<Required<ClrContextSnapshotOptions>>;
-
-// @public
-export const CLR_CONTEXT_DIRECTIVES: Type<any>[];
 
 // @public
 export const CLR_CONTEXT_IGNORE_ATTRIBUTE = "data-clr-context-ignore";
@@ -50,223 +46,10 @@ export const CLR_CONTEXT_PROTOCOL = "ui-context/v1";
 export const CLR_CONTEXT_REDACT_ATTRIBUTE = "data-clr-context-redact";
 
 // @public
-export const CLR_CONTEXT_UNTRUSTED_OPTION_KEYS: readonly (keyof ClrContextSnapshotOptions)[];
+export const CLR_MUTATION_OPERATIONS_SCHEMA: Readonly<Record<string, unknown>>;
 
 // @public
-export const CLR_MUTATION_OPERATIONS_SCHEMA: {
-    readonly $schema: "https://json-schema.org/draft/2020-12/schema";
-    readonly $id: "https://clarity.design/schemas/mutation-operations-1.schema.json";
-    readonly title: "ClrMutationOperations";
-    readonly type: "array";
-    readonly items: {
-        readonly oneOf: readonly [{
-            readonly type: "object";
-            readonly required: readonly ["operation", "ref", "value"];
-            readonly additionalProperties: false;
-            readonly properties: {
-                readonly operation: {
-                    readonly const: "setValue";
-                };
-                readonly ref: {
-                    readonly type: "string";
-                };
-                readonly value: {};
-            };
-        }, {
-            readonly type: "object";
-            readonly required: readonly ["operation", "ref"];
-            readonly additionalProperties: false;
-            readonly properties: {
-                readonly operation: {
-                    readonly const: "clear";
-                };
-                readonly ref: {
-                    readonly type: "string";
-                };
-            };
-        }, {
-            readonly type: "object";
-            readonly required: readonly ["operation", "path"];
-            readonly additionalProperties: false;
-            readonly properties: {
-                readonly operation: {
-                    readonly const: "navigate";
-                };
-                readonly path: {
-                    readonly type: "string";
-                };
-                readonly params: {
-                    readonly type: "object";
-                    readonly additionalProperties: {
-                        readonly type: "string";
-                    };
-                };
-                readonly queryParams: {
-                    readonly type: "object";
-                    readonly additionalProperties: {
-                        readonly type: "string";
-                    };
-                };
-            };
-        }];
-    };
-};
-
-// @public
-export const CLR_MUTATION_OPERATIONS_SCHEMA_VERSION = "1";
-
-// @public
-export const CLR_PAGE_CONTEXT_SCHEMA: {
-    readonly $schema: "https://json-schema.org/draft/2020-12/schema";
-    readonly $id: "https://clarity.design/schemas/page-context-2.schema.json";
-    readonly title: "ClrPageContext";
-    readonly type: "object";
-    readonly required: readonly ["schemaVersion", "application", "enabled", "title", "regions", "components", "collectedAt"];
-    readonly properties: {
-        readonly schemaVersion: {
-            readonly const: "2";
-        };
-        readonly application: {
-            readonly type: "object";
-            readonly required: readonly ["id"];
-            readonly additionalProperties: false;
-            readonly properties: {
-                readonly id: {
-                    readonly type: "string";
-                };
-                readonly version: {
-                    readonly type: "string";
-                };
-            };
-        };
-        readonly metadata: {
-            readonly type: "object";
-        };
-        readonly enabled: {
-            readonly type: "boolean";
-        };
-        readonly title: {
-            readonly type: "string";
-        };
-        readonly url: {
-            readonly type: "string";
-        };
-        readonly route: {
-            readonly type: "object";
-            readonly required: readonly ["url"];
-            readonly additionalProperties: false;
-            readonly properties: {
-                readonly url: {
-                    readonly type: "string";
-                };
-                readonly path: {
-                    readonly type: "string";
-                };
-                readonly params: {
-                    readonly $ref: "#/$defs/strings";
-                };
-                readonly queryParams: {
-                    readonly $ref: "#/$defs/queryParams";
-                };
-                readonly data: {
-                    readonly type: "object";
-                };
-            };
-        };
-        readonly availableRoutes: {
-            readonly type: "array";
-            readonly items: {
-                readonly type: "object";
-                readonly required: readonly ["path"];
-                readonly additionalProperties: false;
-                readonly properties: {
-                    readonly path: {
-                        readonly type: "string";
-                    };
-                    readonly title: {
-                        readonly type: "string";
-                    };
-                    readonly lazy: {
-                        readonly type: "boolean";
-                    };
-                };
-            };
-        };
-        readonly regions: {
-            readonly type: "array";
-            readonly items: {
-                readonly $ref: "#/$defs/component";
-            };
-        };
-        readonly components: {
-            readonly type: "array";
-            readonly items: {
-                readonly $ref: "#/$defs/component";
-            };
-        };
-        readonly truncated: {
-            readonly type: "boolean";
-        };
-        readonly modal: {
-            readonly const: true;
-        };
-        readonly collectedAt: {
-            readonly type: "string";
-        };
-    };
-    readonly $defs: {
-        readonly strings: {
-            readonly type: "object";
-            readonly additionalProperties: {
-                readonly type: "string";
-            };
-        };
-        readonly queryParams: {
-            readonly type: "object";
-            readonly additionalProperties: {
-                readonly anyOf: readonly [{
-                    readonly type: "string";
-                }, {
-                    readonly type: "array";
-                    readonly items: {
-                        readonly type: "string";
-                    };
-                }];
-            };
-        };
-        readonly component: {
-            readonly type: "object";
-            readonly required: readonly ["type"];
-            readonly additionalProperties: false;
-            readonly properties: {
-                readonly type: {
-                    readonly type: "string";
-                };
-                readonly ref: {
-                    readonly type: "string";
-                };
-                readonly element: {
-                    readonly type: "string";
-                };
-                readonly label: {
-                    readonly type: "string";
-                };
-                readonly state: {
-                    readonly type: "object";
-                };
-                readonly children: {
-                    readonly type: "array";
-                    readonly items: {
-                        readonly $ref: "#/$defs/component";
-                    };
-                };
-            };
-        };
-    };
-};
-
-// @public
-export const CLR_PAGE_CONTEXT_SCHEMA_VERSION = "2";
+export const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>>;
 
 // @public
 export interface ClrApplicationContext {
@@ -279,12 +62,6 @@ export interface ClrAvailableRoute {
     lazy?: boolean;
     path: string;
     title?: string;
-}
-
-// @public
-export interface ClrClearOperation {
-    operation: 'clear';
-    ref: string;
 }
 
 // @public
@@ -331,7 +108,7 @@ export interface ClrContextChange {
     changed: ClrComponentContextChange[];
     current: ClrPageContext;
     previous: ClrPageContext | null;
-    regionsChanged: boolean;
+    providedChanged: boolean;
     removed: ClrComponentContext[];
     routeChanged: boolean;
     titleChanged: boolean;
@@ -359,23 +136,23 @@ export interface ClrContextFrameHostOptions {
     allowAnyOrigin?: boolean;
     allowedOrigins?: string[];
     minRequestIntervalMs?: number;
+    scope?: ClrContextSnapshotOptions;
     shareFormValues?: boolean;
     shareFullUrl?: boolean;
-    snapshot?: ClrContextSnapshotOptions;
 }
 
 // @public
 export interface ClrContextFrameRequest {
     kind: 'context-request';
-    options?: ClrContextSnapshotOptions;
     protocol: typeof CLR_CONTEXT_PROTOCOL;
     requestId: string;
+    scope?: ClrContextSnapshotOptions;
 }
 
 // @public
 export interface ClrContextFrameRequestOptions {
     hostOrigin?: string;
-    options?: ClrContextSnapshotOptions;
+    scope?: ClrContextSnapshotOptions;
     targetWindow?: Window;
     timeoutMs?: number;
 }
@@ -436,20 +213,6 @@ export class ClrContextRedact {
 }
 
 // @public
-export class ClrContextRegistryService {
-    // @internal
-    collect(maxTextLength?: number): ClrComponentContext[];
-    // @internal
-    collectAsync(maxTextLength?: number, timeout?: number): Promise<ClrComponentContext[]>;
-    register(provider: ClrContextProvider): () => void;
-    unregister(provider: ClrContextProvider): void;
-    // (undocumented)
-    static ɵfac: i0.ɵɵFactoryDeclaration<ClrContextRegistryService, never>;
-    // (undocumented)
-    static ɵprov: i0.ɵɵInjectableDeclaration<any>;
-}
-
-// @public
 export class ClrContextService implements OnDestroy {
     configure(config: ClrContextConfig): void;
     disableFrameBridge(): void;
@@ -457,12 +220,8 @@ export class ClrContextService implements OnDestroy {
     // (undocumented)
     ngOnDestroy(): void;
     publish(element: Element, read: () => Partial<ClrPublishedContext> | null | undefined): () => void;
-    requestHostContext(options?: ClrContextFrameRequestOptions): Promise<ClrPageContext | null>;
-    // Warning: (ae-forgotten-export) The symbol "ResolvedSnapshotOptions" needs to be exported by the entry point clr-angular-ai.d.ts
-    //
-    // @internal
-    resolveScope(options?: ClrContextSnapshotOptions): ResolvedSnapshotOptions;
-    snapshot(options?: ClrContextSnapshotOptions): Promise<ClrPageContext>;
+    register(provider: ClrContextProvider): () => void;
+    snapshot(scope?: ClrContextSnapshotOptions): Promise<ClrPageContext>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrContextService, never>;
     // (undocumented)
@@ -474,45 +233,50 @@ export interface ClrContextSnapshotOptions {
     depth?: number;
     excludeSelectors?: string[];
     excludeTypes?: string[];
-    root?: string;
+    root?: 'page' | 'modal' | (string & {});
 }
 
 // @public
 export function clrDiffContext(previous: ClrPageContext | null, current: ClrPageContext): ClrContextChange;
 
 // @public
-export interface ClrElementMutationResult {
-    applied: boolean;
-    detail?: string;
-    errors?: Record<string, unknown>;
-    operation: 'setValue' | 'clear';
-    previous?: unknown;
+export type ClrElementMutationResult = {
+    operation: 'setValue';
     ref: string;
-    refused?: ClrMutationRefusal;
-    status?: string;
-    value?: unknown;
-}
+    applied: true;
+    value: unknown;
+    previous: unknown;
+    status?: FormControlStatus;
+    errors?: ValidationErrors;
+    refused?: never;
+    detail?: never;
+} | {
+    operation: 'setValue';
+    ref: string;
+    applied: false;
+    refused: ClrMutationRefusal;
+    detail: string;
+    value?: never;
+    previous?: never;
+    status?: never;
+    errors?: never;
+};
 
 // @public
 export function clrIsEmptyContextChange(change: ClrContextChange): boolean;
 
 // @public
-export type ClrMutationOperation = ClrSetValueOperation | ClrClearOperation | ClrNavigateOperation;
+export type ClrMutationOperation = ClrSetValueOperation | ClrNavigateOperation;
 
 // @public
 export type ClrMutationRefusal = 'stale' | 'unavailable' | 'unsupported' | 'invalid';
-
-// @public
-export interface ClrMutationReport {
-    results: ClrMutationResult[];
-}
 
 // @public
 export type ClrMutationResult = ClrElementMutationResult | ClrNavigationMutationResult;
 
 // @public
 export class ClrMutationService {
-    apply(operations: ClrMutationOperation[], snapshotOptions?: ClrContextSnapshotOptions): Promise<ClrMutationReport>;
+    apply(operations: ClrMutationOperation[], scope?: ClrContextSnapshotOptions): Promise<ClrMutationResult[]>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrMutationService, never>;
     // (undocumented)
@@ -528,14 +292,21 @@ export interface ClrNavigateOperation {
 }
 
 // @public
-export interface ClrNavigationMutationResult {
-    applied: boolean;
-    detail?: string;
+export type ClrNavigationMutationResult = {
     operation: 'navigate';
     path: string;
-    refused?: ClrMutationRefusal;
+    applied: true;
+    url: string;
+    refused?: never;
+    detail?: never;
+} | {
+    operation: 'navigate';
+    path: string;
+    applied: false;
+    refused: ClrMutationRefusal;
+    detail: string;
     url?: string;
-}
+};
 
 // @public
 export interface ClrPageContext {
@@ -546,7 +317,7 @@ export interface ClrPageContext {
     enabled: boolean;
     metadata?: Record<string, unknown>;
     modal?: true;
-    regions: ClrComponentContext[];
+    provided: ClrComponentContext[];
     route?: ClrRouteContext;
     schemaVersion: string;
     title: string;
@@ -555,8 +326,12 @@ export interface ClrPageContext {
 }
 
 // @public
-export interface ClrPublishedContext extends ClrComponentContext {
+export interface ClrPublishedContext {
     children?: ClrPublishedContext[];
+    element?: string;
+    label?: string;
+    state?: Record<string, unknown>;
+    type: string;
 }
 
 // @public

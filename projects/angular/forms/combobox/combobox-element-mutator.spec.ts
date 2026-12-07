@@ -195,7 +195,7 @@ describe('ClrCombobox element mutator', () => {
     const ref = refOf(TestBed.inject(ClrContextService)['read'](undefined), label);
     const report = await TestBed.inject(ClrMutationService).apply([{ operation: 'setValue', ref, value }]);
     await settle();
-    return report.results[0] as ClrElementMutationResult;
+    return report[0] as ClrElementMutationResult;
   }
 
   beforeEach(async () => {

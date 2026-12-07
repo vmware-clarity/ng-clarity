@@ -10,7 +10,12 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { ClrContextService } from '@clr/angular/ai';
 import { publishedOn, publishedState } from '@clr/angular/testing';
-import { ClrComponentContext, elementContextOf, markContext } from '@clr/angular/utils';
+import {
+  CLR_CONTEXT_IGNORE_ATTRIBUTE,
+  CLR_CONTEXT_REDACT_ATTRIBUTE,
+  ClrComponentContext,
+  elementContextOf,
+} from '@clr/angular/utils';
 import { renderFixture } from '@clr/angular/utils/testing';
 
 import { ClrWizardModule } from './wizard.module';
@@ -95,16 +100,16 @@ describe('ClrWizard element context', () => {
   });
 
   it('publishes no title from a stepnav kept from agents', () => {
-    for (const mark of ['ignore', 'redact'] as const) {
+    for (const mark of [CLR_CONTEXT_IGNORE_ATTRIBUTE, CLR_CONTEXT_REDACT_ATTRIBUTE]) {
       const stepnav = wizard().querySelector('clr-wizard-stepnav') as HTMLElement;
-      const unmark = markContext(stepnav, mark);
+      stepnav.setAttribute(mark, '');
 
       const steps = publishedState(wizard()).steps as Record<string, unknown>[];
       expect(
         steps.some(step => 'title' in step),
         mark
       ).toBe(false);
-      unmark();
+      stepnav.removeAttribute(mark);
     }
   });
 

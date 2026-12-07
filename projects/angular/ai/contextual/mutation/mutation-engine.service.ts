@@ -10,11 +10,9 @@ import { Router, UrlTree } from '@angular/router';
 
 import { ContextRefRegistryService } from './context-ref-registry.service';
 import {
-  ClrClearOperation,
   ClrElementMutationResult,
   ClrMutationOperation,
   ClrMutationRefusal,
-  ClrMutationReport,
   ClrMutationResult,
   ClrNavigateOperation,
   ClrNavigationMutationResult,
@@ -33,10 +31,13 @@ import {
 import { SchemaValidator } from '../conform';
 import { isOutsideSnapshot } from '../dom/walk';
 import { ClrContextSnapshotOptions } from '../interfaces/context.interface';
-import { ClrContextService } from '../providers/contextual-engine.service';
+import { ContextScopeService } from '../providers/context-scope.service';
 import { availableRoutes } from '../routes';
 import { validate } from '../schemas/mutation-operations.validator';
 import { ResolvedSnapshotOptions } from '../snapshot-options';
+
+const CANCELLED_NAVIGATION =
+  'The application did not go there: a guard refused or redirected nowhere, or another navigation replaced it.';
 
 const STALE_REF =
   'The ref names nothing on the page now: the node is gone or changed since the snapshot. Take a new snapshot and use its refs.';
@@ -48,7 +49,7 @@ const STALE_REF =
  */
 @Injectable({ providedIn: 'root' })
 export class ClrMutationService {
-  private readonly context = inject(ClrContextService);
+  private readonly scope = inject(ContextScopeService);
   private readonly refs = inject(ContextRefRegistryService);
   private readonly router = inject(Router, { optional: true });
   private readonly zone = inject(NgZone);
@@ -56,18 +57,22 @@ export class ClrMutationService {
   // Batches run one at a time so agent turns do not interleave.
   private queue: Promise<unknown> = Promise.resolve();
 
-  /** Applies the operations in order and reports what each did. Take a snapshot afterwards to see the page. */
-  apply(operations: ClrMutationOperation[], snapshotOptions?: ClrContextSnapshotOptions): Promise<ClrMutationReport> {
-    const run = this.queue.then(() => this.run(operations, snapshotOptions));
+  /**
+   * Applies the operations in order and reports what each did, in the same order. `scope` narrows what may be
+   * written, as it narrows what `snapshot()` reads; pass the one the snapshot was taken with. Take a snapshot
+   * afterwards to see the page.
+   */
+  apply(operations: ClrMutationOperation[], scope?: ClrContextSnapshotOptions): Promise<ClrMutationResult[]> {
+    const run = this.queue.then(() => this.run(operations, scope));
     this.queue = run.catch((): void => undefined);
     return run;
   }
 
   private async run(
     operations: ClrMutationOperation[],
-    snapshotOptions?: ClrContextSnapshotOptions
-  ): Promise<ClrMutationReport> {
-    const options = this.scopeOptions(snapshotOptions);
+    scope?: ClrContextSnapshotOptions
+  ): Promise<ClrMutationResult[]> {
+    const options = this.scope.resolve(scope);
     const results: ClrMutationResult[] = [];
     for (const operation of listOf(operations)) {
       try {
@@ -77,7 +82,7 @@ export class ClrMutationService {
       }
     }
     await this.catchUp();
-    return { results };
+    return results;
   }
 
   private async applyOne(
@@ -103,7 +108,7 @@ export class ClrMutationService {
       };
     }
     markViewForCheck(write.element);
-    return { operation: prepared.operation.operation, ref: prepared.operation.ref, ...outcome };
+    return { operation: 'setValue', ref: prepared.operation.ref, ...outcome };
   }
 
   /** Checks every view (zoneless apps, writes outside the zone) and lets scheduled work run. */
@@ -112,21 +117,17 @@ export class ClrMutationService {
     await settle(this.zone);
   }
 
-  private scopeOptions(snapshotOptions?: ClrContextSnapshotOptions): ResolvedSnapshotOptions {
-    return this.context.resolveScope(snapshotOptions);
-  }
-
   private prepare(operation: ClrMutationOperation, options: ResolvedSnapshotOptions): Prepared | Refused {
     if (!operation || typeof operation !== 'object') {
       return { refused: 'unsupported', detail: 'An operation is expected.' };
     }
     const branch = OPERATIONS.indexOf(operation.operation);
     if (branch < 0) {
-      return { refused: 'unsupported', detail: 'Supported operations are setValue, clear and navigate.' };
+      return { refused: 'unsupported', detail: 'Supported operations are setValue and navigate.' };
     }
-    // A missing value is malformed, not a request to clear: `clear` says that.
+    // A missing value is malformed, not a request to clear: `null` says that.
     if (operation.operation === 'setValue' && operation.value === undefined) {
-      return { refused: 'unsupported', detail: 'setValue needs a value; use clear to empty the control.' };
+      return { refused: 'unsupported', detail: 'setValue needs a value; use null to empty the control.' };
     }
     if (operation.operation !== 'navigate' && (typeof operation.ref !== 'string' || !operation.ref)) {
       return {
@@ -158,7 +159,7 @@ export class ClrMutationService {
     ) {
       return { refused: 'unavailable', detail: 'The control is outside what snapshots with these options describe.' };
     }
-    const coerced = coerceValue(write, operation.operation === 'clear' ? null : operation.value);
+    const coerced = coerceValue(write, operation.value);
     if (coerced.refused !== undefined) {
       return { refused: 'invalid', detail: coerced.refused };
     }
@@ -193,14 +194,20 @@ export class ClrMutationService {
 
   private async navigate(prepared: PreparedNavigation): Promise<ClrNavigationMutationResult> {
     const { operation, router, url } = prepared;
-    const result: ClrNavigationMutationResult = { operation: 'navigate', path: operation.path, applied: false };
-    try {
-      result.applied = await this.zone.run(() => router.navigateByUrl(url));
-    } catch (error) {
-      result.detail = error instanceof Error ? error.message : 'The navigation failed.';
+    const path = operation.path;
+    // The router reports going where it already is as not navigating; the agent asked to be there, and is.
+    if (router.serializeUrl(url) === router.url) {
+      return { operation: 'navigate', path, applied: true, url: router.url };
     }
-    result.url = router.url;
-    return result;
+    let detail = CANCELLED_NAVIGATION;
+    try {
+      if (await this.zone.run(() => router.navigateByUrl(url))) {
+        return { operation: 'navigate', path, applied: true, url: router.url };
+      }
+    } catch (error) {
+      detail = error instanceof Error && error.message ? error.message : 'The navigation failed.';
+    }
+    return { operation: 'navigate', path, applied: false, refused: 'unavailable', detail, url: router.url };
   }
 }
 
@@ -208,7 +215,7 @@ type Prepared = PreparedWrite | PreparedNavigation;
 
 interface PreparedWrite {
   kind: 'write';
-  operation: ClrSetValueOperation | ClrClearOperation;
+  operation: ClrSetValueOperation;
   write: WriteTarget;
   /** What the form control is given. */
   value: unknown;
@@ -235,7 +242,7 @@ function refusal(operation: ClrMutationOperation, refused: ClrMutationRefusal, d
     return { operation: 'navigate', path: String(operation.path ?? ''), applied: false, refused, detail };
   }
   const result: ClrElementMutationResult = {
-    operation: operation?.operation === 'clear' ? 'clear' : 'setValue',
+    operation: 'setValue',
     ref: typeof operation?.ref === 'string' ? operation.ref : '',
     applied: false,
     refused,
@@ -246,7 +253,7 @@ function refusal(operation: ClrMutationOperation, refused: ClrMutationRefusal, d
 
 const validateOperations = validate as SchemaValidator;
 // In the order of the schema's `oneOf`, so an operation's errors are told apart from the other branches'.
-const OPERATIONS: string[] = ['setValue', 'clear', 'navigate'];
+const OPERATIONS: string[] = ['setValue', 'navigate'];
 
 /** Names what the operation's own branch of the schema refused, such as a property it does not have. */
 function schemaMismatch(operation: string, branch: number): string {
