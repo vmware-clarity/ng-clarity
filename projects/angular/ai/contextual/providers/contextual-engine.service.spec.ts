@@ -8,10 +8,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { ClrPublishedContext, markContext } from '@clr/angular/utils';
+import { CLR_CONTEXT_REDACT_ATTRIBUTE, ClrPublishedContext } from '@clr/angular/utils';
 import { onTestFinished } from 'vitest';
 
-import { ClrContextRegistryService } from './context-registry.service';
+import { ContextRegistryService } from './context-registry.service';
 import { ClrContextConfig, ClrContextService } from './contextual-engine.service';
 import { ClrComponentContext, ClrContextSnapshotOptions, ClrPageContext } from '../interfaces/context.interface';
 
@@ -36,14 +36,13 @@ describe('ClrContextService', () => {
       expect(new Date(snapshot.collectedAt).getTime()).not.toBeNaN();
     });
 
-    it('includes application-registered regions', async () => {
-      const registry = TestBed.inject(ClrContextRegistryService);
-      const unregister = registry.register({ getClrContext: () => ({ type: 'region', label: 'inventory' }) });
+    it('includes what registered providers provide', async () => {
+      const unregister = engine.register({ getClrContext: () => ({ type: 'region', label: 'inventory' }) });
 
-      expect((await engine.snapshot()).regions).toEqual([{ type: 'region', label: 'inventory' }]);
+      expect((await engine.snapshot()).provided).toEqual([{ type: 'region', label: 'inventory' }]);
 
       unregister();
-      expect((await engine.snapshot()).regions).toEqual([]);
+      expect((await engine.snapshot()).provided).toEqual([]);
     });
 
     it('merges what a component publishes on its host into the node of its host, until it unpublishes', async () => {
@@ -331,14 +330,14 @@ describe('ClrContextService, the routes an application can navigate to', () => {
 
 describe('ClrContextService, asynchronous providers', () => {
   let engine: ClrContextService;
-  let registry: ClrContextRegistryService;
-  // No page content, so only the providers' regions are read.
+  let registry: ContextRegistryService;
+  // No page content, so only what the providers provide is read.
   const quiet: ClrContextSnapshotOptions = { excludeSelectors: ['body > *'] };
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
     engine = TestBed.inject(ClrContextService);
-    registry = TestBed.inject(ClrContextRegistryService);
+    registry = TestBed.inject(ContextRegistryService);
   });
 
   /** A snapshot taken at once, reporting pending providers as loading. */
@@ -349,7 +348,7 @@ describe('ClrContextService, asynchronous providers', () => {
   it('reports a pending provider as loading in a synchronous snapshot', () => {
     registry.register({ getClrContext: () => new Promise<null>(() => undefined) });
 
-    expect(readNow(quiet).regions).toEqual([{ type: 'clr-loading' }]);
+    expect(readNow(quiet).provided).toEqual([{ type: 'clr-loading' }]);
   });
 
   it('merges what an asynchronous provider resolves to', async () => {
@@ -358,7 +357,7 @@ describe('ClrContextService, asynchronous providers', () => {
 
     const snapshot = await engine.snapshot(quiet);
 
-    expect(snapshot.regions).toEqual([
+    expect(snapshot.provided).toEqual([
       { type: 'region', label: 'sync' },
       { type: 'region', label: 'async' },
     ]);
@@ -370,7 +369,7 @@ describe('ClrContextService, asynchronous providers', () => {
 
     const snapshot = await engine.snapshot(quiet);
 
-    expect(snapshot.regions).toEqual([{ type: 'clr-unavailable' }]);
+    expect(snapshot.provided).toEqual([{ type: 'clr-unavailable' }]);
   });
 
   it('cuts long text in what providers report', () => {
@@ -379,8 +378,8 @@ describe('ClrContextService, asynchronous providers', () => {
 
     const snapshot = readNow(quiet);
 
-    expect(snapshot.regions[0].children?.length).toBe(3);
-    expect(snapshot.regions[0].children?.[0].label?.length).toBeLessThanOrEqual(100);
+    expect(snapshot.provided[0].children?.length).toBe(3);
+    expect(snapshot.provided[0].children?.[0].label?.length).toBeLessThanOrEqual(100);
   });
 
   it('stops at a cycle in what a provider reports', () => {
@@ -389,7 +388,7 @@ describe('ClrContextService, asynchronous providers', () => {
     region['children'] = [{ type: 'row', label: 'esx-01', state: { owner: region } }];
     registry.register({ getClrContext: () => region as unknown as ClrComponentContext });
 
-    expect(readNow(quiet).regions).toEqual([
+    expect(readNow(quiet).provided).toEqual([
       { type: 'region', label: 'Hosts', state: { count: 1 }, children: [{ type: 'row', label: 'esx-01' }] },
     ]);
   });
@@ -418,10 +417,10 @@ describe('ClrContextService, asynchronous providers', () => {
   it('forgets a pending answer when its provider is unregistered', () => {
     const getClrContext = vi.fn().mockReturnValue(new Promise<null>(() => undefined));
     const provider = { getClrContext };
-    registry.register(provider);
+    const unregister = registry.register(provider);
     readNow(quiet);
 
-    registry.unregister(provider);
+    unregister();
     registry.register(provider);
     readNow(quiet);
 
@@ -431,7 +430,7 @@ describe('ClrContextService, asynchronous providers', () => {
   it('reports a provider that rejects as unavailable, like one that does not answer in time', async () => {
     registry.register({ getClrContext: () => Promise.reject(new Error('offline')) });
 
-    expect((await engine.snapshot(quiet)).regions).toEqual([{ type: 'clr-unavailable' }]);
+    expect((await engine.snapshot(quiet)).provided).toEqual([{ type: 'clr-unavailable' }]);
   });
 
   it('accepts thenables without catch, and ignores a provider whose then throws', async () => {
@@ -445,7 +444,7 @@ describe('ClrContextService, asynchronous providers', () => {
     registry.register({ getClrContext: () => broken as Promise<ClrComponentContext> });
 
     expect(() => readNow(quiet)).not.toThrow();
-    expect((await engine.snapshot(quiet)).regions).toContainEqual({ type: 'region', label: 'thenable' });
+    expect((await engine.snapshot(quiet)).provided).toContainEqual({ type: 'region', label: 'thenable' });
   });
 
   it('asks a pending provider once, however many snapshots wait for it', async () => {
@@ -459,8 +458,8 @@ describe('ClrContextService, asynchronous providers', () => {
     const [first, second] = await Promise.all([engine.snapshot(quiet), engine.snapshot(quiet)]);
 
     expect(getClrContext).toHaveBeenCalledTimes(1);
-    expect(first.regions).toEqual([{ type: 'region', label: 'late' }]);
-    expect(second.regions).toEqual(first.regions);
+    expect(first.provided).toEqual([{ type: 'region', label: 'late' }]);
+    expect(second.provided).toEqual(first.provided);
   });
 
   it('reads the page once providers have answered, so a region redacted meanwhile is withheld', async () => {
@@ -472,7 +471,7 @@ describe('ClrContextService, asynchronous providers', () => {
     try {
       engine.configure({ timeoutMs: 1000 });
       const snapshot = engine.snapshot();
-      markContext(page, 'redact');
+      page.setAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE, '');
       answer(null);
 
       expect(JSON.stringify((await snapshot).components)).not.toContain('4111');
@@ -511,7 +510,7 @@ describe('ClrContextService, asynchronous providers', () => {
         }) as unknown as ClrComponentContext,
     });
 
-    expect(readNow(quiet).regions).toEqual([
+    expect(readNow(quiet).provided).toEqual([
       { type: 'region', label: 'Hosts', children: [{ type: 'button', label: 'Add' }] },
     ]);
   });
@@ -524,7 +523,7 @@ describe('ClrContextService, asynchronous providers', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     for (const timeoutMs of [Infinity, NaN, 2 ** 40]) {
       engine.configure({ timeoutMs });
-      expect((await engine.snapshot(quiet)).regions, String(timeoutMs)).toEqual([{ type: 'region', label: 'late' }]);
+      expect((await engine.snapshot(quiet)).provided, String(timeoutMs)).toEqual([{ type: 'region', label: 'late' }]);
     }
   });
 });
