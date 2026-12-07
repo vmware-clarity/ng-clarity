@@ -21,7 +21,6 @@ import { ElementRef } from '@angular/core';
 import { EventEmitter } from '@angular/core';
 import { FactoryProvider } from '@angular/core';
 import { FlexibleConnectedPositionStrategyOrigin } from '@angular/cdk/overlay';
-import { FormControlStatus } from '@angular/forms';
 import { FormGroup } from '@angular/forms';
 import * as i0 from '@angular/core';
 import * as i1 from '@angular/common';
@@ -104,7 +103,6 @@ export abstract class ClrAbstractContainer implements OnDestroy {
     constructor(layoutService: LayoutService, controlClassService: ControlClassService, ngControlService: NgControlService);
     // (undocumented)
     addGrid(): boolean;
-    // (undocumented)
     get control(): NgControl;
     // (undocumented)
     controlClass(): string;
@@ -118,7 +116,6 @@ export abstract class ClrAbstractContainer implements OnDestroy {
     set controlHelperComponent(value: ClrControlHelper | undefined);
     // (undocumented)
     controls: NgControl[];
-    protected readonly controlState: Signal<ControlState>;
     // (undocumented)
     get controlSuccessComponent(): ClrControlSuccess;
     set controlSuccessComponent(value: ClrControlSuccess | undefined);
@@ -1432,12 +1429,14 @@ export class ClrInputModule {
 }
 
 // @public (undocumented)
-export class ClrLayout {
+export class ClrLayout implements OnInit {
     constructor(layoutService: LayoutService);
-    get layout(): ClrFormLayout | string;
-    set layout(layout: ClrFormLayout | string);
+    // (undocumented)
+    layout: ClrFormLayout | string;
     // (undocumented)
     layoutService: LayoutService;
+    // (undocumented)
+    ngOnInit(): void;
     // (undocumented)
     static ɵdir: i0.ɵɵDirectiveDeclaration<ClrLayout, "[clrForm][clrLayout]", never, {
         "layout": {
@@ -2138,16 +2137,6 @@ export class ControlIdService {
     static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
 
-// @public
-export interface ControlState {
-    readonly disabled: boolean;
-    readonly errors: ValidationErrors | null;
-    readonly invalid: boolean;
-    readonly status: FormControlStatus | null;
-    readonly touched: boolean;
-    readonly value: unknown;
-}
-
 // @public (undocumented)
 export class DatalistIdService {
     // (undocumented)
@@ -2251,6 +2240,7 @@ export class MarkControlService {
 export class NgControlService implements OnDestroy {
     // (undocumented)
     addControl(control: NgControl): void;
+    get changes(): Signal<number>;
     // (undocumented)
     container?: ClrAbstractContainer;
     // (undocumented)
@@ -2263,10 +2253,7 @@ export class NgControlService implements OnDestroy {
     get hasMultipleControls(): boolean;
     // (undocumented)
     ngOnDestroy(): void;
-    // @internal
-    refreshStates(): void;
-    stateOf(control: NgControl): ControlState;
-    get states(): Signal<readonly ControlState[]>;
+    refresh(): void;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<NgControlService, never>;
     // (undocumented)
@@ -2296,7 +2283,6 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, AfterContentCheck
     constructor(vcr: ViewContainerRef, wrapperType: Type<W>, injector: Injector, ngControl: NgControl | null, renderer: Renderer2, el: ElementRef<HTMLElement>);
     // (undocumented)
     protected controlIdService: ControlIdService;
-    protected readonly controlState: Signal<ControlState>;
     // (undocumented)
     protected el: ElementRef<HTMLElement>;
     // (undocumented)

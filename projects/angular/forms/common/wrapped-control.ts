@@ -7,7 +7,6 @@
 
 import {
   AfterContentChecked,
-  computed,
   Directive,
   DoCheck,
   ElementRef,
@@ -21,7 +20,6 @@ import {
   OnDestroy,
   OnInit,
   Renderer2,
-  Signal,
   Type,
   ViewContainerRef,
 } from '@angular/core';
@@ -30,7 +28,6 @@ import { HostWrapper } from '@clr/angular/utils';
 import { Subscription } from 'rxjs';
 
 import { CONTROL_SUFFIX } from './abstract-control';
-import { ControlState, NO_CONTROL_STATE } from './control-state';
 import { ContainerIdService } from './providers/container-id.service';
 import { ControlClassService } from './providers/control-class.service';
 import { ControlIdService } from './providers/control-id.service';
@@ -51,13 +48,6 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, AfterContentCheck
   protected index = 0;
   protected subscriptions: Subscription[] = [];
 
-  /**
-   * The state of this element's control, for templates and host bindings. Updates on every control event.
-   */
-  protected readonly controlState: Signal<ControlState> = computed(() =>
-    this.ngControl ? this.stateService.stateOf(this.ngControl) : NO_CONTROL_STATE
-  );
-
   private controlClassService: ControlClassService | null = null;
   private markControlService: MarkControlService | null = null;
   private containerIdService: ContainerIdService | null = null;
@@ -65,8 +55,6 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, AfterContentCheck
   private differs: KeyValueDiffers | null = null;
   private differ: KeyValueDiffer<any, any> | undefined;
   private watchedControl: AbstractControl | null = null;
-  // The container's service, or one of its own when there is no container, so `controlState` always has a source.
-  private readonly stateService: NgControlService;
 
   // I lost way too much time trying to make this work without injecting the ViewContainerRef and the Injector,
   // I'm giving up. So we have to inject these two manually for now.
@@ -83,8 +71,6 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, AfterContentCheck
       this.markControlService = injector.get(MarkControlService, null);
       this.differs = injector.get(KeyValueDiffers, null);
     }
-
-    this.stateService = this.ngControlService ?? new NgControlService();
 
     if (this.markControlService) {
       this.subscriptions.push(
@@ -166,8 +152,8 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, AfterContentCheck
 
     this.watchControl();
 
-    if (this.ngControl) {
-      this.stateService.addControl(this.ngControl);
+    if (this.ngControlService && this.ngControl) {
+      this.ngControlService.addControl(this.ngControl);
     }
   }
 
@@ -186,16 +172,13 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, AfterContentCheck
     this.watchControl();
 
     // Changes made with `emitEvent: false` fire no control event. One refresh per service and check is enough.
-    if (this.stateService.controls[0] === this.ngControl) {
-      this.stateService.refreshStates();
+    if (this.ngControlService?.controls[0] === this.ngControl) {
+      this.ngControlService.refresh();
     }
   }
 
   ngOnDestroy() {
     this.subscriptions.forEach(sub => sub?.unsubscribe());
-    if (this.stateService !== this.ngControlService) {
-      this.stateService.ngOnDestroy();
-    }
   }
 
   // blur HostListener decorator MUST be 1 and on the parent.
@@ -264,8 +247,8 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, AfterContentCheck
     this.watchedControl = control;
 
     // A service that already has this NgControl still follows its previous control.
-    if (this.ngControl && this.stateService.controls.includes(this.ngControl)) {
-      this.stateService.emitControlsChange(this.stateService.controls);
+    if (this.ngControl && this.ngControlService?.controls.includes(this.ngControl)) {
+      this.ngControlService.emitControlsChange(this.ngControlService.controls);
     }
   }
 

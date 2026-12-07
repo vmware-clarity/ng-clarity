@@ -9,7 +9,6 @@ import { computed, contentChild, Directive, OnDestroy, Optional, signal } from '
 import { NgControl } from '@angular/forms';
 import { Subscription } from 'rxjs';
 
-import { ControlState, NO_CONTROL_STATE } from './control-state';
 import { ClrControlError } from './control-subtexts/error';
 import { ClrControlHelper } from './control-subtexts/helper';
 import { ClrControlSuccess } from './control-subtexts/success';
@@ -25,11 +24,6 @@ export abstract class ClrAbstractContainer implements OnDestroy {
 
   protected subscriptions: Subscription[] = [];
 
-  /**
-   * The state of the first control, for templates. Updates on every control event.
-   */
-  protected readonly controlState = computed<ControlState>(() => this.ngControlService.states()[0] ?? NO_CONTROL_STATE);
-
   // Consumers could always assign these members. An assigned value wins over the query result;
   // assigning `undefined` goes back to the query result.
   private readonly assignedLabel = signal<ClrControlLabel | undefined>(undefined);
@@ -42,10 +36,10 @@ export abstract class ClrAbstractContainer implements OnDestroy {
   private readonly errorQuery = contentChild(ClrControlError);
   private readonly helperQuery = contentChild(ClrControlHelper);
 
-  private readonly touched = computed(() => this.ngControlService.states().some(state => state.touched));
+  private readonly touched = computed(() => this.trackedControls().some(control => control.touched));
 
   private readonly state = computed(() => {
-    const statuses = this.ngControlService.states().map(state => state.status);
+    const statuses = this.trackedControls().map(control => control.status);
 
     // These status values are mutually exclusive, so a control
     // cannot be both valid AND invalid or invalid AND disabled.
@@ -101,8 +95,11 @@ export abstract class ClrAbstractContainer implements OnDestroy {
     this.assignedHelper.set(value);
   }
 
+  /**
+   * The first control. Templates that read it follow its status and touched state.
+   */
   get control() {
-    return this.controls[0];
+    return this.trackedControls()[0];
   }
 
   /**
@@ -178,5 +175,10 @@ export abstract class ClrAbstractContainer implements OnDestroy {
 
   addGrid() {
     return this.layoutService && !this.layoutService.isVertical();
+  }
+
+  private trackedControls() {
+    this.ngControlService.changes();
+    return this.ngControlService.controls;
   }
 }

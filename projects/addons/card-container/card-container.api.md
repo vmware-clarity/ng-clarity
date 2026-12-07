@@ -21,7 +21,6 @@ import { EmbeddedViewRef } from '@angular/core';
 import { EventEmitter } from '@angular/core';
 import { FactoryProvider } from '@angular/core';
 import { FlexibleConnectedPositionStrategyOrigin } from '@angular/cdk/overlay';
-import { FormControlStatus } from '@angular/forms';
 import { FormGroup } from '@angular/forms';
 import * as i0 from '@angular/core';
 import * as i7 from '@angular/common';
@@ -49,7 +48,6 @@ import { Subject } from 'rxjs';
 import { Subscription } from 'rxjs';
 import { TemplateRef } from '@angular/core';
 import { Type } from '@angular/core';
-import { ValidationErrors } from '@angular/forms';
 import { ViewContainerRef } from '@angular/core';
 
 // @public

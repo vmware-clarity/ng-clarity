@@ -5,18 +5,11 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { Injectable, OnDestroy, Signal, signal, untracked } from '@angular/core';
+import { Injectable, OnDestroy, Signal, signal } from '@angular/core';
 import { NgControl } from '@angular/forms';
-import { combineLatest, Observable, of, Subject, switchMap } from 'rxjs';
+import { EMPTY, merge, Observable, Subject, switchMap } from 'rxjs';
 
 import { ClrAbstractContainer } from '../abstract-container';
-import {
-  ControlState,
-  controlStateChanges,
-  NO_CONTROL_STATE,
-  readControlState,
-  sameControlState,
-} from '../control-state';
 
 export interface Helpers {
   show?: boolean;
@@ -33,11 +26,13 @@ export class NgControlService implements OnDestroy {
   // Observable to subscribe to the control, since its not available immediately for projected content
   private _controlsChanges = new Subject<NgControl[]>();
 
-  private readonly _states = signal<readonly ControlState[]>([]);
+  // Angular reads a control's status and touched state untracked, so this signal stands in for them.
+  private readonly _changes = signal(0);
+  private lastState = '';
 
-  private readonly statesSubscription = this._controlsChanges
-    .pipe(switchMap(controls => (controls.length ? combineLatest(controls.map(controlStateChanges)) : of([]))))
-    .subscribe(states => this._states.set(states));
+  private readonly eventsSubscription = this._controlsChanges
+    .pipe(switchMap(controls => merge(...controls.map(control => control.control?.events ?? EMPTY))))
+    .subscribe(() => this.refresh());
 
   get controls() {
     return this._controls;
@@ -48,40 +43,15 @@ export class NgControlService implements OnDestroy {
   }
 
   /**
-   * The state of each control, in the order of `controls`. Updates on every control event.
+   * Changes when a control's status or touched state changes. Read it before reading the controls in a template or
+   * a computed, so OnPush views follow them.
    */
-  get states(): Signal<readonly ControlState[]> {
-    return this._states.asReadonly();
+  get changes(): Signal<number> {
+    return this._changes.asReadonly();
   }
 
   get hasMultipleControls() {
     return this._controls?.length > 1;
-  }
-
-  /**
-   * The state of one control, or the empty state when the control is not added. Reads `states`, so it is reactive.
-   */
-  stateOf(control: NgControl): ControlState {
-    return this._states()[this._controls.indexOf(control)] ?? NO_CONTROL_STATE;
-  }
-
-  /**
-   * Re-reads the state of each control. Changes made with `emitEvent: false` fire no control event,
-   * so the first WrappedFormControl calls this once per check and the signal only changes when a value did.
-   * @internal
-   */
-  refreshStates() {
-    untracked(() => {
-      const current = this._states();
-      if (current.length !== this._controls.length) {
-        return;
-      }
-
-      const next = this._controls.map(readControlState);
-      if (next.some((state, index) => !sameControlState(state, current[index]))) {
-        this._states.set(next);
-      }
-    });
   }
 
   addControl(control: NgControl) {
@@ -92,9 +62,22 @@ export class NgControlService implements OnDestroy {
 
   emitControlsChange(controls: NgControl[]) {
     this._controlsChanges.next(controls);
+    this.refresh();
+  }
+
+  /**
+   * Compares the controls with their last known state. Changes made with `emitEvent: false` fire no event,
+   * so WrappedFormControl also calls this on each check.
+   */
+  refresh() {
+    const state = this._controls.map(control => `${control.status}:${control.touched}`).join();
+    if (state !== this.lastState) {
+      this.lastState = state;
+      this._changes.update(count => count + 1);
+    }
   }
 
   ngOnDestroy() {
-    this.statesSubscription.unsubscribe();
+    this.eventsSubscription.unsubscribe();
   }
 }
