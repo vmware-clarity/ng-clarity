@@ -100,6 +100,7 @@ export interface ClrContextConfig {
     extractors?: ClrContextDomExtractor[];
     routes?: boolean;
     scope?: ClrContextSnapshotOptions;
+    timeoutMs?: number;
 }
 
 // @public
@@ -137,7 +138,7 @@ export class ClrContextModule {
 
 // @public
 export interface ClrContextProvider {
-    getClrContext(): ClrPublishedContext | null;
+    getClrContext(): ClrPublishedContext | null | Promise<ClrPublishedContext | null>;
 }
 
 // @public

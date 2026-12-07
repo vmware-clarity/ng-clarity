@@ -37,7 +37,8 @@
       <td class="left clr-hidden-xs-down"><code cds-text="code">Promise&lt;ClrPageContext&gt;</code></td>
       <td class="left">
         Describes the page as it is now. <code cds-text="code">scope</code> applies over the configured
-        <code cds-text="code">scope</code> (see Snapshot options below).
+        <code cds-text="code">scope</code> (see Snapshot options below). It first waits for providers that answer with a
+        promise, up to <code cds-text="code">timeoutMs</code> each.
       </td>
     </tr>
     <tr>
@@ -97,6 +98,14 @@
         Its answer replaces the element and everything inside it.
       </td>
     </tr>
+    <tr>
+      <td class="left"><b cds-text="medium">timeoutMs</b></td>
+      <td class="left clr-hidden-xs-down">2000</td>
+      <td class="left">
+        How long a snapshot waits for each provider that answers with a promise. A provider that fails or is too slow
+        appears in <code cds-text="code">provided</code> as type <code cds-text="code">'clr-unavailable'</code>.
+      </td>
+    </tr>
   </tbody>
 </table>
 
@@ -108,6 +117,7 @@
   appears in the snapshot's <code cds-text="code">provided</code>. Context about an element goes on the element with
   <code cds-text="code">[clrContext]</code> instead. <code cds-text="code">getClrContext()</code> returns a
   <code cds-text="code">ClrPublishedContext</code>, or <code cds-text="code">null</code> when there is nothing to say.
+  It may also return a promise, which <code cds-text="code">snapshot()</code> waits for.
 </p>
 <div class="clr-mt-16px">
   <app-code-snippet [code]="registryExample" language="typescript"></app-code-snippet>
@@ -291,7 +301,9 @@
       <td class="left"><b cds-text="medium">provided</b></td>
       <td class="left clr-hidden-xs-down"><code cds-text="code">ClrComponentContext[]</code></td>
       <td class="left">
-        What providers registered with <code cds-text="code">register()</code> said: context that no element shows.
+        What providers registered with <code cds-text="code">register()</code> said: context that no element shows. A
+        provider still answering is a node of type <code cds-text="code">'clr-loading'</code>, and one that failed or
+        was too slow is <code cds-text="code">'clr-unavailable'</code>.
       </td>
     </tr>
     <tr>

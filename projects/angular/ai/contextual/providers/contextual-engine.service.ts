@@ -11,6 +11,7 @@ import { ActivatedRouteSnapshot, Router } from '@angular/router';
 
 import { ContextRegistryService } from './context-registry.service';
 import { ContextScopeService } from './context-scope.service';
+import { usableTimeout } from '../attempt';
 import { annotate } from '../dom/annotations';
 import { ClrContextDomExtractor } from '../dom/dom-context-collector';
 import { collectContextTreeWithin } from '../dom/walk';
@@ -26,6 +27,9 @@ import { jsonSafe, ROUTE_DATA_DEPTH } from '../json-safe';
 import { availableRoutes } from '../routes';
 import { ResolvedSnapshotOptions, warnIfExclusionsAreNotLists } from '../snapshot-options';
 
+/** How long a snapshot waits for each asynchronous provider by default. */
+const DEFAULT_SOURCE_TIMEOUT_MS = 2000;
+
 /** How the application wants its context read; set once with `ClrContextService.configure`. */
 export interface ClrContextConfig {
   /** What every snapshot reads. Default: the whole page. */
@@ -34,6 +38,8 @@ export interface ClrContextConfig {
   routes?: boolean;
   /** Describe markup with neither a role nor an accessible name, such as other libraries' components. */
   extractors?: ClrContextDomExtractor[];
+  /** How long `snapshot()` waits for each provider that answers with a promise. Default `2000`. */
+  timeoutMs?: number;
 }
 
 /** Reads the current page for an AI agent: route, rendered components and registered context. */
@@ -86,7 +92,7 @@ export class ClrContextService {
 
   /** A fresh snapshot of the page, with `scope` applied over the configured one. */
   snapshot(scope?: ClrContextSnapshotOptions): Promise<ClrPageContext> {
-    return Promise.resolve(this.read(scope));
+    return this.readAsync(scope);
   }
 
   /** The route, with nothing about the page yet. */
@@ -110,6 +116,18 @@ export class ClrContextService {
     const resolved = this.contextScope.resolve(options);
     const provided = this.contextRegistry.collect(resolved.maxTextLength);
     return this.describePage(snapshot, resolved, provided);
+  }
+
+  /** Like `read`, awaiting asynchronous providers for up to `timeoutMs` each. */
+  private async readAsync(options: ClrContextSnapshotOptions | undefined): Promise<ClrPageContext> {
+    this.snapshotTaken = true;
+    const resolved = this.contextScope.resolve(options);
+    const provided = await this.contextRegistry.collectAsync(
+      resolved.maxTextLength,
+      usableTimeout(this.config.timeoutMs, DEFAULT_SOURCE_TIMEOUT_MS)
+    );
+    // The page is read once providers have answered, so a region redacted meanwhile is read as it is now.
+    return this.describePage(this.emptySnapshot(), resolved, provided);
   }
 
   private describePage(
