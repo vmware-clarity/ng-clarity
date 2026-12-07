@@ -68,7 +68,8 @@
       &:has(> input:is([type='checkbox'], [type='radio']):focus-visible) {
         outline: buttons-variables.$clr-btn-group-focus-outline;
         outline-color: -webkit-focus-ring-color;
-        outline-offset: calc(-3 * tokens.$cds-alias-object-interaction-outline-offset);
+        outline-offset: calc(4 * tokens.$cds-alias-object-interaction-outline-offset);
+        z-index: 1;
       }
     }
 
