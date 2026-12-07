@@ -5,7 +5,15 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, Injectable, Injector } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  createEnvironmentInjector,
+  EnvironmentInjector,
+  importProvidersFrom,
+  Injectable,
+  Injector,
+} from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { angleDoubleIcon, angleIcon, banIcon, ClarityIcons, dragHandleIcon, plusIcon } from '@clr/angular/icon';
 
@@ -62,6 +70,20 @@ describe('provideAppfxDatagrid', () => {
 
     const host = TestBed.createComponent(StandaloneHost).componentInstance;
     expect(host.injector.get(DatagridStrings)).toBeInstanceOf(TestStrings);
+  });
+
+  it('uses the strings of a child injector over a parent that imports the module', () => {
+    const root = createEnvironmentInjector(
+      [importProvidersFrom(AppfxDatagridModule)],
+      TestBed.inject(EnvironmentInjector)
+    );
+    const lazy = createEnvironmentInjector(
+      [provideAppfxDatagrid({ strings: TestStrings }), importProvidersFrom(AppfxDatagridModule)],
+      root
+    );
+
+    expect(lazy.get(DatagridStrings)).toBeInstanceOf(TestStrings);
+    expect(root.get(DatagridStrings)).not.toBeInstanceOf(TestStrings);
   });
 
   it('keeps the default strings without a strings option', () => {

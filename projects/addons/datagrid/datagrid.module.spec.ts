@@ -7,8 +7,7 @@
 
 import { TestBed } from '@angular/core/testing';
 
-import { AppfxDatagridModule, datagridStringsServiceFactory } from './datagrid.module';
-import { DatagridStrings } from './i18n/datagrid-strings.service';
+import { AppfxDatagridModule } from './datagrid.module';
 
 describe('AppfxDatagridModule', () => {
   let module: AppfxDatagridModule;
@@ -22,11 +21,5 @@ describe('AppfxDatagridModule', () => {
 
   it('should create an instance of the module', () => {
     expect(module).toBeTruthy();
-  });
-
-  it('provides filters strings service factory', () => {
-    const datagridStrings = new DatagridStrings();
-    const stringsServiceFactory = datagridStringsServiceFactory(datagridStrings);
-    expect(stringsServiceFactory).toEqual(datagridStrings);
   });
 });

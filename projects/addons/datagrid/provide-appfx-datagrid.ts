@@ -7,7 +7,6 @@
 
 import {
   EnvironmentProviders,
-  InjectionToken,
   makeEnvironmentProviders,
   provideEnvironmentInitializer,
   Provider,
@@ -25,12 +24,6 @@ export interface AppfxDatagridOptions {
   /** Replaces the default strings, for example with a subclass of `DatagridStrings` that translates them. */
   strings?: Type<DatagridStrings>;
 }
-
-/**
- * The strings given to `provideAppfxDatagrid()`. `AppfxDatagridModule` provides `DatagridStrings` itself, so the
- * override goes through its own token: it applies whether the module is imported in the same injector or below it.
- */
-export const APPFX_DATAGRID_STRINGS = new InjectionToken<DatagridStrings>('APPFX_DATAGRID_STRINGS');
 
 export function registerDatagridIcons(): void {
   ClarityIcons.addIcons(angleDoubleIcon, angleIcon, banIcon, dragHandleIcon, plusIcon);
@@ -51,7 +44,7 @@ export function provideAppfxDatagrid(options: AppfxDatagridOptions = {}): Enviro
     providers.push({ provide: appfxDatagridErrorNotifiableToken, useClass: options.errorNotifiable });
   }
   if (options.strings) {
-    providers.push({ provide: APPFX_DATAGRID_STRINGS, useClass: options.strings });
+    providers.push({ provide: DatagridStrings, useClass: options.strings });
   }
   return makeEnvironmentProviders(providers);
 }
