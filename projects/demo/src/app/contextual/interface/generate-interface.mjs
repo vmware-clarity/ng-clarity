@@ -145,10 +145,11 @@ const byName = new Map();
 for (const entry of ENTRIES) {
   const source = program.getSourceFile(join(root, entry.file));
   for (const exported of checker.getExportsOfModule(checker.getSymbolAtLocation(source))) {
-    if (exported.name.startsWith('ɵ')) {
+    const symbol = exported.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(exported) : exported;
+    // Shared between Clarity's own entry points, not part of the public API.
+    if (exported.name.startsWith('ɵ') || tagsOf(symbol).some(tag => tag.name === 'internal')) {
       continue;
     }
-    const symbol = exported.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(exported) : exported;
     const known = byName.get(exported.name);
     if (known) {
       known.packages.push(entry.pkg);

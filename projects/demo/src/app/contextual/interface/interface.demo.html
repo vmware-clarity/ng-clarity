@@ -27,11 +27,7 @@
       </button>
       <button type="button" class="flow-box" (click)="scrollTo('area-publish')">
         <strong>Publish</strong>
-        <span>ClrContextRegistryService, ClrContextProvider</span>
-      </button>
-      <button type="button" class="flow-box" (click)="scrollTo('area-authoring')">
-        <strong>Components describe themselves</strong>
-        <span>publishElementContext, publishElementMutator</span>
+        <span>register(), publish(), ClrContextProvider</span>
       </button>
     </div>
     <div class="flow-arrow" aria-hidden="true">→</div>
@@ -39,7 +35,7 @@
       <div class="flow-heading">Engine</div>
       <button type="button" class="flow-box flow-box-main" (click)="scrollTo('area-read')">
         <strong>ClrContextService</strong>
-        <span>configure(), snapshot(), publish()</span>
+        <span>configure(), snapshot()</span>
       </button>
       <button type="button" class="flow-box" (click)="scrollTo('area-changes')">
         <strong>clrDiffContext</strong>
