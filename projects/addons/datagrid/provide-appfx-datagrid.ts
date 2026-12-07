@@ -29,11 +29,13 @@ export interface AppfxDatagridOptions {
  */
 export function provideAppfxDatagrid(options: AppfxDatagridOptions = {}): EnvironmentProviders {
   const providers: Provider[] = [];
+
   if (options.errorNotifiable) {
     providers.push({ provide: appfxDatagridErrorNotifiableToken, useClass: options.errorNotifiable });
   }
   if (options.strings) {
     providers.push({ provide: DatagridStrings, useClass: options.strings });
   }
+
   return makeEnvironmentProviders(providers);
 }

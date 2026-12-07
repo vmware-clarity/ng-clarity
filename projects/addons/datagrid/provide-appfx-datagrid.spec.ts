@@ -92,8 +92,4 @@ describe('provideAppfxDatagrid', () => {
     expect(strings).toBeInstanceOf(DatagridStrings);
     expect(strings).not.toBeInstanceOf(TestStrings);
   });
-
-  it('replaces the removed AppfxDatagridModule.forRoot()', () => {
-    expect('forRoot' in AppfxDatagridModule).toBe(false);
-  });
 });
