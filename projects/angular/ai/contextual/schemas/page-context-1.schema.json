@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://clarity.design/schemas/page-context-2.schema.json",
+  "$id": "https://clarity.design/schemas/page-context-1.schema.json",
   "title": "ClrPageContext",
   "type": "object",
   "required": [
@@ -8,20 +8,19 @@
     "application",
     "enabled",
     "title",
-    "regions",
+    "provided",
     "components",
     "collectedAt"
   ],
   "properties": {
     "schemaVersion": {
-      "const": "2"
+      "const": "1"
     },
     "application": {
       "type": "object",
       "required": [
         "id"
       ],
-      "additionalProperties": false,
       "properties": {
         "id": {
           "type": "string"
@@ -48,7 +47,6 @@
       "required": [
         "url"
       ],
-      "additionalProperties": false,
       "properties": {
         "url": {
           "type": "string"
@@ -74,7 +72,6 @@
         "required": [
           "path"
         ],
-        "additionalProperties": false,
         "properties": {
           "path": {
             "type": "string"
@@ -88,7 +85,7 @@
         }
       }
     },
-    "regions": {
+    "provided": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/component"
@@ -138,7 +135,6 @@
       "required": [
         "type"
       ],
-      "additionalProperties": false,
       "properties": {
         "type": {
           "type": "string"

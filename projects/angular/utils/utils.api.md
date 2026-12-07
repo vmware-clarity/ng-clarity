@@ -143,11 +143,10 @@ export class CdkTrapFocusModule_CdkTrapFocus extends CdkTrapFocus {
     static ɵfac: i0.ɵɵFactoryDeclaration<CdkTrapFocusModule_CdkTrapFocus, never>;
 }
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "CLR_CONTEXT_EDITING_HOST_SELECTOR" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export const CLR_CONTEXT_EDITING_HOST_SELECTOR = "[contenteditable]:not([contenteditable=\"false\" i])";
-
-// @public
-export const CLR_CONTEXT_HIDDEN_SELECTOR = "[hidden], [aria-hidden=\"true\"], [inert], [data-clr-context-ignore]";
 
 // @public
 export const CLR_CONTEXT_IGNORE_ATTRIBUTE = "data-clr-context-ignore";
@@ -473,9 +472,6 @@ export class ClrContextIgnore {
 }
 
 // @public
-export type ClrContextMark = 'ignore' | 'redact';
-
-// @public
 export class ClrContextRedact {
     readonly clrContextRedact: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
@@ -495,7 +491,7 @@ export interface ClrContextSnapshotOptions {
     depth?: number;
     excludeSelectors?: string[];
     excludeTypes?: string[];
-    root?: string;
+    root?: 'page' | 'modal' | (string & {});
 }
 
 // @public
@@ -508,7 +504,9 @@ export class ClrDestroyService extends Subject<void> implements OnDestroy {
     static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "ClrElementContextCallback" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export type ClrElementContextCallback = (options?: Required<ClrContextSnapshotOptions>) => Partial<ClrPublishedContext> | null | undefined;
 
 // @public
@@ -860,8 +858,12 @@ export enum ClrPosition {
 }
 
 // @public
-export interface ClrPublishedContext extends ClrComponentContext {
+export interface ClrPublishedContext {
     children?: ClrPublishedContext[];
+    element?: string;
+    label?: string;
+    state?: Record<string, unknown>;
+    type: string;
 }
 
 // @public (undocumented)
@@ -921,7 +923,9 @@ export const commonStringsDefault: ClrCommonStrings;
 // @public (undocumented)
 export const CONDITIONAL_DIRECTIVES: Type<any>[];
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "contextText" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export function contextText(element: Element, skip?: (descendant: Element) => boolean): string;
 
 // @public (undocumented)
@@ -961,7 +965,9 @@ export class DomAdapter {
     static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "elementContextOf" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export function elementContextOf(host: Element): ClrElementContextCallback | undefined;
 
 // @public
@@ -1047,7 +1053,9 @@ export class FocusService {
 // @public (undocumented)
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6 | '1' | '2' | '3' | '4' | '5' | '6';
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "holdsContextWithheld" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export function holdsContextWithheld(element: Element): boolean;
 
 // @public
@@ -1112,17 +1120,18 @@ export class IfExpandService implements LoadingListener {
 // @public (undocumented)
 export function isBooleanAttributeSet(value: string | boolean): boolean;
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "isContextHidden" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export function isContextHidden(element: Element): boolean;
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "isContextWithheld" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export function isContextWithheld(element: Element): boolean;
 
 // @public (undocumented)
 export function isKeyEitherLetterOrNumber(event: KeyboardEvent): boolean;
-
-// @public
-export function isWithinContextHidden(element: Element): boolean;
 
 // @public (undocumented)
 export enum Keys {
@@ -1170,9 +1179,6 @@ export abstract class LoadingListener {
     // (undocumented)
     abstract loadingStateChange(state: ClrLoadingState | string): void;
 }
-
-// @public
-export function markContext(element: Element, mark: ClrContextMark): () => void;
 
 // @public
 export function measureHeight(element: HTMLElement): number;
@@ -1236,7 +1242,9 @@ export class MockFocusableItem implements FocusableItem {
 // @public
 export function noopAnimations(): boolean;
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "normalizeContextText" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export function normalizeContextText(text: string): string;
 
 // @public (undocumented)
@@ -1267,7 +1275,9 @@ export class OutsideClick implements OnDestroy {
 // @public (undocumented)
 export function preventArrowKeyScroll(event: KeyboardEvent): void;
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "publishElementContext" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export function publishElementContext(host: Element, callback: ClrElementContextCallback): () => void;
 
 // @public
@@ -1314,7 +1324,9 @@ export function triggerAllFormControlValidation(formGroup: FormGroup): void;
 // @public (undocumented)
 export function uniqueIdFactory(): string;
 
-// @public
+// Warning: (ae-internal-missing-underscore) The name "usableSelectors" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
 export function usableSelectors(root: ParentNode, selectors: readonly string[]): string;
 
 // @public (undocumented)

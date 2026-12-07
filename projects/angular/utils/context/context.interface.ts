@@ -7,7 +7,7 @@
 
 /** Compact, serializable description of one piece of UI at the moment of the snapshot. */
 export interface ClrComponentContext {
-  /** ARIA role, e.g. `'dialog'` or `'grid'`; `'group'` for a component without one, `'text'` for prose. */
+  /** ARIA role, e.g. `'dialog'` or `'grid'`; `'generic'` for an element without one, `'text'` for prose. */
   type: string;
   /** Tag name when it adds to the role, e.g. the `clr-modal` rendering a dialog. */
   element?: string;
@@ -21,8 +21,16 @@ export interface ClrComponentContext {
   ref?: string;
 }
 
-/** Context that application code publishes. */
-export interface ClrPublishedContext extends ClrComponentContext {
+/** Context that application code publishes: a node as {@link ClrComponentContext} describes it, without a `ref`. */
+export interface ClrPublishedContext {
+  /** ARIA role, e.g. `'region'`, or a name of your own for what it is. */
+  type: string;
+  /** Tag name when it adds to the role. */
+  element?: string;
+  /** Human-readable label: a title, heading or accessible name. */
+  label?: string;
+  /** Current state that is relevant right now, e.g. `{ open: true }`. */
+  state?: Record<string, unknown>;
   /** Nested contexts. */
   children?: ClrPublishedContext[];
 }
@@ -33,7 +41,8 @@ export interface ClrContextSnapshotOptions {
    * What to describe: `'page'` (default) for the whole page, `'modal'` for the open modal dialog (the page when
    * none is open), or a CSS selector for the element(s) to describe.
    */
-  root?: string;
+  // `string & {}` keeps the keywords in autocompletion while accepting any selector.
+  root?: 'page' | 'modal' | (string & {});
   /**
    * CSS selectors for elements to leave out with their subtree, shadow content included. A selector matches
    * within one tree, so `main .secret` does not reach into a shadow root; select the host instead. Default none.

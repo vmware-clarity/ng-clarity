@@ -13,6 +13,7 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { CLR_CONTEXT_DEFAULT_OPTIONS, ClrContextService } from '@clr/angular/ai';
 import { publishedOn } from '@clr/angular/testing';
 import {
+  CLR_CONTEXT_IGNORE_ATTRIBUTE,
   ClrComponentContext,
   ClrContextIgnore,
   ClrContextRedact,
@@ -362,7 +363,7 @@ describe('ClrCombobox element context, options marked or excluded themselves', (
     // The list is not in the page while the popover is closed, so it is reached through the component.
     const combobox: ClrCombobox<string> = fixture.debugElement.query(By.directive(ClrCombobox)).componentInstance;
     const list: HTMLElement = combobox['options'].el.nativeElement;
-    markContext(list, 'ignore');
+    list.setAttribute(CLR_CONTEXT_IGNORE_ATTRIBUTE, '');
 
     expect(JSON.stringify(published(fixture, 'clr-combobox', options))).not.toMatch(/Checking|Savings/);
   });
