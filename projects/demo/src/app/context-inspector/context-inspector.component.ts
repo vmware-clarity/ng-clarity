@@ -18,7 +18,7 @@ import { ClrContextService, ClrPageContext } from '@clr/angular/ai';
 })
 export class ContextInspectorComponent {
   open = false;
-  snapshotJson = '';
+  snapshot: ClrPageContext | undefined;
   snapshotBytes = 0;
   snapshotCount = 0;
 
@@ -41,7 +41,7 @@ export class ContextInspectorComponent {
 
   private render(snapshot: ClrPageContext): void {
     this.snapshotCount++;
-    this.snapshotJson = JSON.stringify(snapshot, null, 2);
+    this.snapshot = snapshot;
     this.snapshotBytes = JSON.stringify(snapshot).length;
   }
 }

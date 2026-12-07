@@ -19,6 +19,7 @@ import { CdsThemeSelectComponent } from './cds-theme-select.component';
 import { AppContentContainerComponent } from './content-container.component';
 import { ContextInspectorComponent } from './context-inspector/context-inspector.component';
 import { LandingComponent } from './landing.component';
+import { SnapshotViewComponent } from './snapshot-view/snapshot-view.component';
 
 @NgModule({
   declarations: [
@@ -28,7 +29,16 @@ import { LandingComponent } from './landing.component';
     CdsThemeSelectComponent,
     ContextInspectorComponent,
   ],
-  imports: [BrowserModule, CommonModule, FormsModule, ReactiveFormsModule, ClarityModule, ClrContextIgnore, ROUTING],
+  imports: [
+    BrowserModule,
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    ClarityModule,
+    ClrContextIgnore,
+    SnapshotViewComponent,
+    ROUTING,
+  ],
   providers: [cdsThemePathLocationStrategyProvider],
   bootstrap: [AppComponent],
 })

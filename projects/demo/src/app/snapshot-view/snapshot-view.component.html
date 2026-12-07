@@ -1,0 +1,52 @@
+<!--
+  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.
+  ~ The term "Broadcom" refers to Broadcom Inc. and/or its subsidiaries.
+  ~ This software is released under MIT license.
+  ~ The full license information can be found in LICENSE in the root directory of this project.
+  -->
+
+<div class="snapshot-view-toolbar">
+  <div class="btn-group btn-sm" role="group" aria-label="Snapshot view">
+    <button
+      type="button"
+      class="btn"
+      [class.btn-primary]="mode === 'tree'"
+      [attr.aria-pressed]="mode === 'tree'"
+      (click)="mode = 'tree'"
+    >
+      Tree
+    </button>
+    <button
+      type="button"
+      class="btn"
+      [class.btn-primary]="mode === 'json'"
+      [attr.aria-pressed]="mode === 'json'"
+      (click)="mode = 'json'"
+    >
+      JSON
+    </button>
+  </div>
+  @if (mode === 'tree') {
+    <button type="button" class="btn btn-sm btn-link" (click)="expandAll(true)">Expand all</button>
+    <button type="button" class="btn btn-sm btn-link" (click)="expandAll(false)">Collapse all</button>
+  }
+</div>
+
+@if (mode === 'tree') {
+  <div class="snapshot-view-body" tabindex="-1">
+    <clr-tree aria-label="Snapshot">
+      <clr-tree-node
+        *clrRecursiveFor="let node of roots; getChildren: childrenOf"
+        [clrExpanded]="node.expanded"
+        (clrExpandedChange)="setExpanded(node, $event)"
+      >
+        @if (node.key) {
+          <span class="snapshot-view-key">{{ node.key }}:</span>
+        }
+        <span class="snapshot-view-value" [attr.data-kind]="node.kind">{{ node.preview }}</span>
+      </clr-tree-node>
+    </clr-tree>
+  </div>
+} @else {
+  <pre class="snapshot-view-body context-json" tabindex="0" role="region" aria-label="Snapshot JSON">{{ json }}</pre>
+}

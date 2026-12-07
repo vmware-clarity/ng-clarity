@@ -10,6 +10,8 @@ import { FormsModule } from '@angular/forms';
 import { ClarityModule } from '@clr/angular';
 import { ClrContextIgnore, ClrContextService, ClrContextSnapshotOptions, ClrPageContext } from '@clr/angular/ai';
 
+import { SnapshotViewComponent } from '../../snapshot-view/snapshot-view.component';
+
 const LEAN: ClrContextSnapshotOptions = {
   excludeTypes: ['banner', 'navigation', 'contentinfo', 'complementary', 'paragraph', 'text'],
 };
@@ -28,12 +30,12 @@ type Profile = keyof typeof PROFILES;
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'clr-context-live-panel',
   standalone: true,
-  imports: [FormsModule, ClarityModule, ClrContextIgnore],
+  imports: [FormsModule, ClarityModule, ClrContextIgnore, SnapshotViewComponent],
   templateUrl: './live-panel.component.html',
   styleUrls: ['./live-panel.component.scss'],
 })
 export class ContextLivePanelComponent implements OnInit {
-  snapshotJson = '';
+  snapshot: ClrPageContext | undefined;
   snapshotBytes = 0;
   snapshotCount = 0;
   snapshotTruncated = false;
@@ -60,7 +62,7 @@ export class ContextLivePanelComponent implements OnInit {
     this.snapshotTruncated = snapshot.truncated === true;
     this.snapshotModal = !!snapshot.modal;
     this.snapshotBytes = JSON.stringify(snapshot).length;
-    this.snapshotJson = JSON.stringify(snapshot, null, 2);
+    this.snapshot = snapshot;
   }
 
   private options(): ClrContextSnapshotOptions {

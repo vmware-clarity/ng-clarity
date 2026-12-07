@@ -26,6 +26,6 @@
       <span class="label">{{ snapshotBytes }} bytes</span>
       <button type="button" class="btn btn-sm btn-link" (click)="refresh()">Refresh now</button>
     </div>
-    <pre class="context-json" tabindex="0" role="region" aria-label="Snapshot JSON">{{ snapshotJson }}</pre>
+    <app-snapshot-view [snapshot]="snapshot"></app-snapshot-view>
   </div>
 </clr-side-panel>
