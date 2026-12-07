@@ -6,13 +6,16 @@
  */
 
 import { TestBed } from '@angular/core/testing';
+import { angleDoubleIcon, angleIcon, banIcon, ClarityIcons, dragHandleIcon, plusIcon } from '@clr/angular/icon';
 
 import { AppfxDatagridModule } from './datagrid.module';
 
 describe('AppfxDatagridModule', () => {
   let module: AppfxDatagridModule;
+  let addIcons: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
+    addIcons = vi.spyOn(ClarityIcons, 'addIcons');
     TestBed.configureTestingModule({
       imports: [AppfxDatagridModule],
     });
@@ -21,5 +24,10 @@ describe('AppfxDatagridModule', () => {
 
   it('should create an instance of the module', () => {
     expect(module).toBeTruthy();
+  });
+
+  it('registers the datagrid icons', () => {
+    expect(addIcons).toHaveBeenCalledWith(angleDoubleIcon, angleIcon, banIcon, dragHandleIcon, plusIcon);
+    addIcons.mockRestore();
   });
 });

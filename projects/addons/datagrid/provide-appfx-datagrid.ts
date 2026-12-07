@@ -5,14 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import {
-  EnvironmentProviders,
-  makeEnvironmentProviders,
-  provideEnvironmentInitializer,
-  Provider,
-  Type,
-} from '@angular/core';
-import { angleDoubleIcon, angleIcon, banIcon, ClarityIcons, dragHandleIcon, plusIcon } from '@clr/angular/icon';
+import { EnvironmentProviders, makeEnvironmentProviders, Provider, Type } from '@angular/core';
 
 import { DatagridStrings } from './i18n/datagrid-strings.service';
 import { appfxDatagridErrorNotifiableToken, ErrorNotifiable } from './interfaces/tokens';
@@ -25,10 +18,6 @@ export interface AppfxDatagridOptions {
   strings?: Type<DatagridStrings>;
 }
 
-export function registerDatagridIcons(): void {
-  ClarityIcons.addIcons(angleDoubleIcon, angleIcon, banIcon, dragHandleIcon, plusIcon);
-}
-
 /**
  * Sets up `appfx-datagrid` for the application. Add it to the application providers:
  *
@@ -39,7 +28,7 @@ export function registerDatagridIcons(): void {
  * ```
  */
 export function provideAppfxDatagrid(options: AppfxDatagridOptions = {}): EnvironmentProviders {
-  const providers: Array<Provider | EnvironmentProviders> = [provideEnvironmentInitializer(registerDatagridIcons)];
+  const providers: Provider[] = [];
   if (options.errorNotifiable) {
     providers.push({ provide: appfxDatagridErrorNotifiableToken, useClass: options.errorNotifiable });
   }

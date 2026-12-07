@@ -15,7 +15,6 @@ import {
   Injector,
 } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { angleDoubleIcon, angleIcon, banIcon, ClarityIcons, dragHandleIcon, plusIcon } from '@clr/angular/icon';
 
 import { AppfxDatagridModule } from './datagrid.module';
 import { DatagridStrings } from './i18n/datagrid-strings.service';
@@ -92,15 +91,6 @@ describe('provideAppfxDatagrid', () => {
     const strings = TestBed.inject(DatagridStrings);
     expect(strings).toBeInstanceOf(DatagridStrings);
     expect(strings).not.toBeInstanceOf(TestStrings);
-  });
-
-  it('registers the datagrid icons without the module', () => {
-    const addIcons = vi.spyOn(ClarityIcons, 'addIcons').mockReturnValue();
-    TestBed.configureTestingModule({ providers: [provideAppfxDatagrid()] });
-    TestBed.inject(Injector);
-
-    expect(addIcons).toHaveBeenCalledWith(angleDoubleIcon, angleIcon, banIcon, dragHandleIcon, plusIcon);
-    addIcons.mockRestore();
   });
 
   it('replaces the removed AppfxDatagridModule.forRoot()', () => {

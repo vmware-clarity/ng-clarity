@@ -15,7 +15,15 @@ import { AppfxA11yModule } from '@clr/addons/a11y';
 import { AppfxDatagridFiltersModule } from '@clr/addons/datagrid-filters';
 import { ClrDatagridModule } from '@clr/angular/data/datagrid';
 import { ClrCheckboxModule, ClrInputModule } from '@clr/angular/forms';
-import { ClrIcon } from '@clr/angular/icon';
+import {
+  angleDoubleIcon,
+  angleIcon,
+  banIcon,
+  ClarityIcons,
+  ClrIcon,
+  dragHandleIcon,
+  plusIcon,
+} from '@clr/angular/icon';
 import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 import { ClrLoadingModule } from '@clr/angular/utils/loading';
 
@@ -34,7 +42,6 @@ import { DatagridFilterContainerComponent } from './filters/datagrid-filter-cont
 import { DatagridFilterComponent } from './filters/datagrid-filter.component';
 import { IsRowSelectablePipe } from './pipes/is-row-selectable.pipe';
 import { DatagridPreserveSelectionDirective } from './preserve-selection/datagrid-preserve-selection.directive';
-import { registerDatagridIcons } from './provide-appfx-datagrid';
 
 const exportedComponents: Array<Type<any>> = [DatagridComponent, DatagridActionBarComponent, DatagridFilterComponent];
 
@@ -76,6 +83,6 @@ const exportedDirectives: Array<Type<any>> = [
 })
 export class AppfxDatagridModule {
   constructor() {
-    registerDatagridIcons();
+    ClarityIcons.addIcons(angleDoubleIcon, angleIcon, banIcon, dragHandleIcon, plusIcon);
   }
 }
