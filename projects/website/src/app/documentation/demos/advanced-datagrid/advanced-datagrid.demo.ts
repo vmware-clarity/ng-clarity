@@ -94,7 +94,9 @@ export class ExampleComponent {
 `;
 
 const APP_SETUP_EXAMPLE = `
-import { ErrorNotifiable, provideAppfxDatagrid } from '@clr/addons/datagrid';
+import { Injectable, NgModule } from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { DatagridStrings, ErrorNotifiable, provideAppfxDatagrid } from '@clr/addons/datagrid';
 
 @Injectable()
 export class MyErrorNotifier implements ErrorNotifiable {
@@ -103,9 +105,14 @@ export class MyErrorNotifier implements ErrorNotifiable {
   }
 }
 
+@Injectable()
+export class MyDatagridStrings extends DatagridStrings {
+  override noItemsFound = 'Keine Einträge gefunden';
+}
+
 // Standalone application
 bootstrapApplication(AppComponent, {
-  providers: [provideAppfxDatagrid({ errorNotifiable: MyErrorNotifier })],
+  providers: [provideAppfxDatagrid({ errorNotifiable: MyErrorNotifier, strings: MyDatagridStrings })],
 });
 
 // NgModule application
