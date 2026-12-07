@@ -26,7 +26,7 @@ export interface ClrContextConfig {
 }
 
 /**
- * The configuration `provideClrContext()` gives; read once, when the context services are created.
+ * The configuration `provideClrContext()` gives; read once, when the context service is created.
  *
  * @internal
  */

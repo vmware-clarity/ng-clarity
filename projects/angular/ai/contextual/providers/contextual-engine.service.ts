@@ -10,7 +10,6 @@ import { DOCUMENT, inject, Injectable, isDevMode, PLATFORM_ID } from '@angular/c
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
 import { CLR_CONTEXT_IGNORE_ATTRIBUTE, CLR_CONTEXT_REDACT_ATTRIBUTE, usableSelectors } from '@clr/angular/utils';
 
-import { ContextScopeService } from './context-scope.service';
 import { CLR_CONTEXT_CONFIG, ClrContextConfig } from './provide-context';
 import { conformingSnapshot } from '../conform';
 import { annotate, annotationContext, viewAnnotationHosts } from '../dom/annotations';
@@ -25,7 +24,12 @@ import {
 } from '../interfaces/context.interface';
 import { jsonSafe, REGION_DEPTH, ROUTE_DATA_DEPTH } from '../json-safe';
 import { CLR_PAGE_CONTEXT_SCHEMA_VERSION } from '../schema';
-import { ResolvedSnapshotOptions } from '../snapshot-options';
+import {
+  ResolvedSnapshotOptions,
+  resolveSnapshotOptions,
+  warnIfExclusionsAreNotLists,
+  withCallOptions,
+} from '../snapshot-options';
 
 /** Reads the current page for an AI agent: the application, the view, the route and the rendered components. */
 @Injectable({ providedIn: 'root' })
@@ -33,10 +37,10 @@ export class ClrContextService {
   private readonly config: ClrContextConfig = inject(CLR_CONTEXT_CONFIG, { optional: true }) ?? {};
   private readonly platformId = inject(PLATFORM_ID);
   private readonly document = inject(DOCUMENT);
-  private readonly contextScope = inject(ContextScopeService);
   private readonly router = inject(Router, { optional: true });
 
   constructor() {
+    warnIfExclusionsAreNotLists(this.config.scope);
     const views = this.config.views;
     if (isDevMode() && views !== undefined && views !== 'all' && views !== 'enabled') {
       console.warn(`provideClrContext: views "${views}" is neither 'all' nor 'enabled'; only enabled views are read.`);
@@ -121,7 +125,7 @@ export class ClrContextService {
   }
 
   private read(options: ClrContextSnapshotOptions | undefined): ClrPageContext {
-    const resolved = this.contextScope.resolve(options);
+    const resolved = resolveSnapshotOptions(withCallOptions(this.config.scope, options));
     const snapshot = this.viewSnapshot(resolved);
     return snapshot.enabled ? this.describePage(snapshot, resolved) : snapshot;
   }
