@@ -24,10 +24,7 @@ import {
 } from '../interfaces/context.interface';
 import { jsonSafe, ROUTE_DATA_DEPTH } from '../json-safe';
 import { availableRoutes } from '../routes';
-import {
-  ResolvedSnapshotOptions,
-  warnIfExclusionsAreNotLists,
-} from '../snapshot-options';
+import { ResolvedSnapshotOptions, warnIfExclusionsAreNotLists } from '../snapshot-options';
 
 /** How the application wants its context read; set once with `ClrContextService.configure`. */
 export interface ClrContextConfig {
