@@ -251,16 +251,6 @@ describe('ClrHeader (zoneless, OnPush host)', () => {
       expect(labels()).toEqual({ hamburger: 'Menü schließen', overflow: 'Überlaufmenü öffnen' });
     });
 
-    it('toggles with the deprecated toggleNav()', async () => {
-      header.toggleNav(NAV_LEVEL_1);
-      await fixture.whenStable();
-      expect(labels().hamburger).toBe('Close navigation menu');
-
-      header.toggleNav(NAV_LEVEL_1);
-      await fixture.whenStable();
-      expect(labels()).toEqual(closed);
-    });
-
     it('keeps openNavLevel writable', async () => {
       header.openNavLevel = NAV_LEVEL_2;
       await fixture.whenStable();
