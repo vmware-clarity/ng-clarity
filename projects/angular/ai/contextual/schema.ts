@@ -22,7 +22,7 @@ export const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>> = {
   $id: 'https://clarity.design/schemas/page-context-1.schema.json',
   title: 'ClrPageContext',
   type: 'object',
-  required: ['schemaVersion', 'application', 'enabled', 'title', 'components', 'collectedAt'],
+  required: ['schemaVersion', 'application', 'title', 'components', 'collectedAt'],
   properties: {
     schemaVersion: { const: CLR_PAGE_CONTEXT_SCHEMA_VERSION },
     application: {
@@ -31,7 +31,6 @@ export const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>> = {
       properties: { id: { type: 'string' }, version: { type: 'string' } },
     },
     metadata: { type: 'object' },
-    enabled: { type: 'boolean' },
     title: { type: 'string' },
     url: { type: 'string' },
     route: {

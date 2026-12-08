@@ -85,7 +85,6 @@ export interface ClrContextConfig {
     application?: ClrApplicationContext;
     extractors?: ClrContextDomExtractor[];
     scope?: ClrContextSnapshotOptions;
-    views?: 'all' | 'enabled';
 }
 
 // @public
@@ -149,6 +148,7 @@ export class ClrContextService {
 
 // @public
 export interface ClrContextSnapshotOptions {
+    annotatedOnly?: boolean;
     depth?: number;
     excludeSelectors?: string[];
     excludeTypes?: string[];
@@ -160,7 +160,6 @@ export interface ClrPageContext {
     application: ClrApplicationContext;
     collectedAt: string;
     components: ClrComponentContext[];
-    enabled: boolean;
     metadata?: Record<string, unknown>;
     route?: ClrRouteContext;
     schemaVersion: string;

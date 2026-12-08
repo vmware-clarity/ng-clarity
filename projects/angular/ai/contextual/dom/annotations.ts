@@ -13,15 +13,24 @@ export type ClrAnnotationReader = () => Partial<ClrPublishedContext> | null;
 
 // Kept off the elements, so other scripts on the page can neither read nor plant an annotation.
 const annotations = new WeakMap<Element, ClrAnnotationReader>();
+// The annotated elements, for `annotatedOnly`; a WeakMap cannot be listed. The teardown removes the element.
+const annotated = new Set<Element>();
 
 /** Annotates the element; the teardown removes only this annotation. */
 export function annotate(element: Element, read: ClrAnnotationReader): () => void {
   annotations.set(element, read);
+  annotated.add(element);
   return () => {
     if (annotations.get(element) === read) {
       annotations.delete(element);
+      annotated.delete(element);
     }
   };
+}
+
+/** The elements on the page whose annotation says something. */
+export function annotatedElements(): Element[] {
+  return Array.from(annotated).filter(element => element.isConnected && hasAnnotation(element));
 }
 
 /** Whether the element carries an annotation that says something. */

@@ -49,10 +49,10 @@ describe('CLR_PAGE_CONTEXT_SCHEMA', () => {
     host.remove();
   });
 
-  function engineWith(views: 'all' | 'enabled' = 'all') {
+  function engineWith() {
     TestBed.configureTestingModule({
       providers: [
-        provideClrContext({ application: { id: 'inventory' }, views }),
+        provideClrContext({ application: { id: 'inventory' } }),
         provideRouter([{ path: 'hosts', component: RoutedComponent }]),
       ],
     });
@@ -80,13 +80,6 @@ describe('CLR_PAGE_CONTEXT_SCHEMA', () => {
     expectValid(snapshot);
   });
 
-  it('describes the snapshot of a view that is not enabled', async () => {
-    const snapshot = await engineWith('enabled').snapshot();
-
-    expect(snapshot.enabled).toBe(false);
-    expectValid(snapshot);
-  });
-
   it('accepts top-level fields a later release adds', async () => {
     expectValid({ ...(await engineWith().snapshot()), addedLater: true });
   });
@@ -98,11 +91,11 @@ describe('CLR_PAGE_CONTEXT_SCHEMA', () => {
     expectValid({ ...snapshot, components: [{ type: 'button', addedLater: true }] });
   });
 
-  it('rejects a missing enabled flag and a different schema version', async () => {
-    const { enabled, ...withoutEnabled } = await engineWith().snapshot();
+  it('rejects a missing title and a different schema version', async () => {
+    const { title, ...withoutTitle } = await engineWith().snapshot();
 
-    expect(validate(withoutEnabled)).toBe(false);
-    expect(validate({ ...withoutEnabled, enabled, schemaVersion: '2' })).toBe(false);
+    expect(validate(withoutTitle)).toBe(false);
+    expect(validate({ ...withoutTitle, title, schemaVersion: '2' })).toBe(false);
   });
 });
 
@@ -122,7 +115,6 @@ describe('CLR_PAGE_CONTEXT_SCHEMA and the TypeScript types', () => {
     schemaVersion: true,
     application: true,
     metadata: true,
-    enabled: true,
     title: true,
     url: true,
     route: true,
@@ -134,7 +126,6 @@ describe('CLR_PAGE_CONTEXT_SCHEMA and the TypeScript types', () => {
   const required: Record<RequiredKeys<ClrPageContext>, true> = {
     schemaVersion: true,
     application: true,
-    enabled: true,
     title: true,
     components: true,
     collectedAt: true,

@@ -55,4 +55,10 @@ export interface ClrContextSnapshotOptions {
    * children too. Default: no limit.
    */
   depth?: number;
+  /**
+   * Describe only the elements annotated with `[clrContext]` or `publish()`, each with its content, such as an
+   * open modal and a section; everything else on the page is left out. An annotated element inside another one is
+   * described within it. With `root`, only annotated elements inside it. Default `false`: the whole page.
+   */
+  annotatedOnly?: boolean;
 }

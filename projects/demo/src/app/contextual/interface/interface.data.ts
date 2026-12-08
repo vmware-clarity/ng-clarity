@@ -144,12 +144,6 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
         tags: [],
       },
       {
-        name: 'views',
-        signature: "views?: 'all' | 'enabled'",
-        doc: "Which views are read: `'all'` (the default) reads every view; `'enabled'` reads only views whose root has a\n`[clrContext]`, and reports the others as `enabled: false`, with nothing about the page.",
-        tags: [],
-      },
-      {
         name: 'scope',
         signature: 'scope?: ClrContextSnapshotOptions',
         doc: 'What every snapshot reads. Default: the whole page.',
@@ -289,6 +283,12 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
         doc: 'How many levels of the snapshot tree below `root` to describe: `1` describes only the top-level nodes, `2` their\nchildren too. Default: no limit.',
         tags: [],
       },
+      {
+        name: 'annotatedOnly',
+        signature: 'annotatedOnly?: boolean',
+        doc: 'Describe only the elements annotated with `[clrContext]` or `publish()`, each with its content, such as an\nopen modal and a section; everything else on the page is left out. An annotated element inside another one is\ndescribed within it. With `root`, only annotated elements inside it. Default `false`: the whole page.',
+        tags: [],
+      },
     ],
     packages: ['@clr/angular/ai', '@clr/angular/utils'],
   },
@@ -316,12 +316,6 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
         name: 'metadata',
         signature: 'metadata?: Record<string, unknown>',
         doc: 'What the `[clrContext]` on the view root and its ancestors says about the view: its state, with its label,\ninner winning. The view root is the element `scope.root` selects, or the body.',
-        tags: [],
-      },
-      {
-        name: 'enabled',
-        signature: 'enabled: boolean',
-        doc: "Whether the engine reads this view: `false` when the application reads only enabled views and this one's\nroot has no `[clrContext]`, and then nothing else is read. It gates this engine only, not what the page renders.",
         tags: [],
       },
       {

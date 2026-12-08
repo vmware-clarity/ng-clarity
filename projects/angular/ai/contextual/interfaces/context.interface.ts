@@ -43,11 +43,6 @@ export interface ClrPageContext {
    * inner winning. The view root is the element `scope.root` selects, or the body.
    */
   metadata?: Record<string, unknown>;
-  /**
-   * Whether the engine reads this view: `false` when the application reads only enabled views and this one's
-   * root has no `[clrContext]`, and then nothing else is read. It gates this engine only, not what the page renders.
-   */
-  enabled: boolean;
   /** The document title. */
   title: string;
   /** The current URL (browser location, or router URL when available). */

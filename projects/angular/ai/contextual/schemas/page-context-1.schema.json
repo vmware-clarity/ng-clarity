@@ -6,7 +6,6 @@
   "required": [
     "schemaVersion",
     "application",
-    "enabled",
     "title",
     "components",
     "collectedAt"
@@ -31,9 +30,6 @@
     },
     "metadata": {
       "type": "object"
-    },
-    "enabled": {
-      "type": "boolean"
     },
     "title": {
       "type": "string"

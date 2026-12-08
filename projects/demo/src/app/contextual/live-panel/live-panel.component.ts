@@ -21,6 +21,7 @@ const PROFILES = {
   full: {},
   lean: LEAN,
   grid: { ...LEAN, root: 'clr-datagrid' },
+  annotated: { annotatedOnly: true },
 } satisfies Record<string, ClrContextSnapshotOptions>;
 
 type Profile = keyof typeof PROFILES;

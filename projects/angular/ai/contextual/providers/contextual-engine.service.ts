@@ -6,14 +6,14 @@
  */
 
 import { isPlatformBrowser } from '@angular/common';
-import { DOCUMENT, inject, Injectable, isDevMode, PLATFORM_ID } from '@angular/core';
+import { DOCUMENT, inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
 import { CLR_CONTEXT_IGNORE_ATTRIBUTE, CLR_CONTEXT_REDACT_ATTRIBUTE, usableSelectors } from '@clr/angular/utils';
 
 import { CLR_CONTEXT_CONFIG, ClrContextConfig } from './provide-context';
 import { annotate, annotationContext, viewAnnotationHosts } from '../dom/annotations';
 import { closestAcrossShadow } from '../dom/shadow';
-import { collectContextTreeWithin, engineScope } from '../dom/walk';
+import { collectContextTreeWithin, viewScope } from '../dom/walk';
 import {
   ClrApplicationContext,
   ClrContextSnapshotOptions,
@@ -40,10 +40,6 @@ export class ClrContextService {
 
   constructor() {
     warnIfExclusionsAreNotLists(this.config.scope);
-    const views = this.config.views;
-    if (isDevMode() && views !== undefined && views !== 'all' && views !== 'enabled') {
-      console.warn(`provideClrContext: views "${views}" is neither 'all' nor 'enabled'; only enabled views are read.`);
-    }
   }
 
   /**
@@ -63,24 +59,18 @@ export class ClrContextService {
 
   /**
    * The application and view, with nothing about the page yet. The `[clrContext]` on the view root describes the
-   * view; with `views: 'enabled'`, a view without one is reported as not enabled and nothing else is read.
+   * view.
    */
   private viewSnapshot(options: ResolvedSnapshotOptions): ClrPageContext {
     const route = this.routeContext();
     const snapshot: ClrPageContext = {
       schemaVersion: CLR_PAGE_CONTEXT_SCHEMA_VERSION,
       application: this.applicationContext(),
-      enabled: true,
       title: '',
       components: [],
       collectedAt: new Date().toISOString(),
     };
     const metadata = this.viewMetadata(options);
-    // A disabled view says nothing about itself.
-    if (!metadata && readsEnabledViewsOnly(this.config.views)) {
-      snapshot.enabled = false;
-      return snapshot;
-    }
     if (metadata) {
       snapshot.metadata = metadata;
     }
@@ -112,7 +102,7 @@ export class ClrContextService {
     if (!isPlatformBrowser(this.platformId)) {
       return [];
     }
-    const roots = engineScope(this.document, options) ?? [this.document.body ?? this.document.documentElement];
+    const roots = viewScope(this.document, options) ?? [this.document.body ?? this.document.documentElement];
     const excludeSelector = usableSelectors(this.document, options.excludeSelectors);
     // An annotation in a region kept from agents is kept with it.
     return viewAnnotationHosts(roots.filter(Boolean)).filter(
@@ -126,7 +116,7 @@ export class ClrContextService {
   private read(options: ClrContextSnapshotOptions | undefined): ClrPageContext {
     const resolved = resolveSnapshotOptions(withCallOptions(this.config.scope, options));
     const snapshot = this.viewSnapshot(resolved);
-    return snapshot.enabled ? this.describePage(snapshot, resolved) : snapshot;
+    return this.describePage(snapshot, resolved);
   }
 
   private describePage(snapshot: ClrPageContext, resolved: ResolvedSnapshotOptions): ClrPageContext {
@@ -197,9 +187,4 @@ export class ClrContextService {
     }
     return context;
   }
-}
-
-/** Whether only enabled views are read; an unrecognised `views` value reads only those, failing closed. */
-function readsEnabledViewsOnly(views: string | undefined): boolean {
-  return views !== undefined && views !== 'all';
 }

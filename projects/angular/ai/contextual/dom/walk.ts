@@ -16,7 +16,7 @@ import {
 } from '@clr/angular/utils';
 
 import { accessibleName } from './accessible-name';
-import { annotationContext, hasAnnotation } from './annotations';
+import { annotatedElements, annotationContext, hasAnnotation } from './annotations';
 import { ariaEnumValue, ariaState, isContentEditable, isRedacted, redactNode } from './aria-state';
 import { hasElementContext, mergeElementContext, publishedNode, readClrElementContext } from './element-context';
 import { withinReadScope } from './read-scope';
@@ -117,8 +117,9 @@ export function collectContextTreeWithin(
   return withinReadScope(() => {
     const rootScope = root.nodeType === Node.ELEMENT_NODE ? idScope(root as Element) : (root as IdScope);
     walk.referencedIds.set(rootScope, collectReferencedIds(root, walk));
-    const roots = engineScope(root, walk.options);
-    walk.viewRoots = roots ?? topOf(root);
+    const view = viewScope(root, walk.options);
+    const roots = walk.options.annotatedOnly ? annotatedScope(root, view, walk.options) : view;
+    walk.viewRoots = view ?? topOf(root);
     const components = run(describeScope(root, roots, walk));
     return { components, truncated: walk.truncated };
   });
@@ -146,7 +147,7 @@ export function isHiddenFromEngine(element: Element, excludeSelector = ''): bool
  * whole page. A selector that matches nothing readable, or that the document rejects, selects nothing: it must not
  * widen the snapshot to the whole page.
  */
-export function engineScope(root: ParentNode, options: ResolvedSnapshotOptions): Element[] | null {
+export function viewScope(root: ParentNode, options: ResolvedSnapshotOptions): Element[] | null {
   if (!options.root) {
     return null;
   }
@@ -158,6 +159,31 @@ export function engineScope(root: ParentNode, options: ResolvedSnapshotOptions):
     candidate => !isHiddenFromEngine(candidate, excludeSelector) && !hasExcludedRole(candidate, excludedRoles)
   );
   return element ? [element] : [];
+}
+
+/**
+ * With `annotatedOnly`: the annotated elements inside the view, outermost only, in page order, skipping what the
+ * walk would leave out. An annotated element inside another one is described within it.
+ */
+function annotatedScope(root: ParentNode, view: Element[] | null, options: ResolvedSnapshotOptions): Element[] {
+  const excludeSelector = usableSelectors(root, options.excludeSelectors);
+  const excludedRoles = new Set(options.excludeTypes);
+  const scopes: ParentNode[] = view ?? [root];
+  const candidates = annotatedElements().filter(
+    element =>
+      scopes.some(scope => isWithin(scope, element)) &&
+      !isHiddenFromEngine(element, excludeSelector) &&
+      !hasExcludedRole(element, excludedRoles)
+  );
+  return candidates
+    .filter(element => !candidates.some(other => other !== element && containsAcrossShadow(other, element)))
+    .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_PRECEDING ? 1 : -1));
+}
+
+function isWithin(scope: ParentNode, element: Element): boolean {
+  return scope.nodeType === Node.DOCUMENT_NODE
+    ? element.ownerDocument === scope
+    : containsAcrossShadow(scope as Element, element);
 }
 
 function hasExcludedRole(element: Element, excludedRoles: ReadonlySet<string>): boolean {

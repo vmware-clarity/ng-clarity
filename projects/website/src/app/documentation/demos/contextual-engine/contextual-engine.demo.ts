@@ -41,7 +41,6 @@ const SNAPSHOT_SHAPE_EXAMPLE = `
   "schemaVersion": "1",
   "application": { "id": "cluster-manager", "version": "2.4.0" },
   "metadata": { "purpose": "Cluster health and capacity" },
-  "enabled": true,
   "title": "Cluster alpha",
   "url": "https://app.example/clusters/alpha",
   "route": { "url": "/clusters/alpha", "path": "clusters/:id", "params": { "id": "alpha" } },

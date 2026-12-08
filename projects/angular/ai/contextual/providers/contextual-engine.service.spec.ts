@@ -313,52 +313,60 @@ describe('ClrContextService, identifying the application and view', () => {
   });
 });
 
-describe('ClrContextService, reading only enabled views', () => {
-  let annotation: Partial<ClrPublishedContext> | null;
-  let removeAnnotation: () => void;
-  let engine: ClrContextService;
+describe('ClrContextService, reading only annotated elements', () => {
+  let page: HTMLElement;
+  const teardowns: (() => void)[] = [];
 
   beforeEach(() => {
-    annotation = null;
-    removeAnnotation = annotate(document.body, () => annotation);
-    engine = configuredService({ application: { id: 'inventory' }, views: 'enabled' });
+    page = document.createElement('div');
+    page.innerHTML = `
+      <button>Outside</button>
+      <section class="rules"><button>Add rule</button><div class="inner"><button>Inner</button></div></section>
+      <div class="panel"><form class="filters"><input aria-label="Name" /></form></div>
+      <aside class="hidden" hidden><button>Hidden</button></aside>`;
+    document.body.appendChild(page);
+    const annotateAs = (selector: string, label: string) =>
+      teardowns.push(annotate(page.querySelector(selector) as Element, () => ({ label })));
+    annotateAs('.rules', 'Firewall rules');
+    annotateAs('.inner', 'Inner part');
+    annotateAs('.filters', 'Filters');
+    annotateAs('.hidden', 'Hidden panel');
   });
 
-  afterEach(() => removeAnnotation());
-
-  it('reports a view whose root has no annotation as not enabled, with nothing about the page', async () => {
-    const snapshot = await engine.snapshot();
-    expect(snapshot).toEqual({
-      schemaVersion: '1',
-      application: { id: 'inventory' },
-      enabled: false,
-      title: '',
-      components: [],
-      collectedAt: expect.any(String),
-    });
+  afterEach(() => {
+    teardowns.splice(0).forEach(teardown => teardown());
+    page.remove();
   });
 
-  it('reads a view once its root is annotated', async () => {
-    annotation = { state: { purpose: 'Lists hosts' } };
+  it('describes only the annotated elements, each once with its content, in page order', async () => {
+    const snapshot = await configuredService({ scope: { annotatedOnly: true } }).snapshot();
+    const json = JSON.stringify(snapshot.components);
 
-    const snapshot = await engine.snapshot();
-
-    expect(snapshot.enabled).toBe(true);
-    expect(snapshot.metadata).toEqual({ purpose: 'Lists hosts' });
-    expect(snapshot.title).toBe(document.title);
+    expect(snapshot.components.map(node => node.label)).toEqual(['Firewall rules', 'Filters']);
+    expect(json).toContain('Add rule');
+    expect(json.match(/"Inner part"/g)?.length).toBe(1);
+    expect(json).not.toContain('Outside');
+    expect(json).not.toContain('Hidden');
   });
-});
 
-describe('ClrContextService, an unrecognised views setting', () => {
-  it('reads only enabled views, with a dev-mode warning', async () => {
-    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-    const engine = configuredService({
-      application: { id: 'inventory' },
-      views: 'enable' as unknown as ClrContextConfig['views'],
-    });
+  it('describes only the annotated elements inside root', async () => {
+    const snapshot = await configuredService({}).snapshot({ annotatedOnly: true, root: '.panel' });
 
-    expect((await engine.snapshot()).enabled).toBe(false);
-    expect(console.warn).toHaveBeenCalled();
+    expect(snapshot.components.map(node => node.label)).toEqual(['Filters']);
+  });
+
+  it('describes nothing when no annotated element is on the page', async () => {
+    teardowns.splice(0).forEach(teardown => teardown());
+
+    const snapshot = await configuredService({ scope: { annotatedOnly: true } }).snapshot();
+
+    expect(snapshot.components).toEqual([]);
+  });
+
+  it('lets a call read the whole page again', async () => {
+    const snapshot = await configuredService({ scope: { annotatedOnly: true } }).snapshot({ annotatedOnly: false });
+
+    expect(JSON.stringify(snapshot.components)).toContain('Outside');
   });
 });
 

@@ -14,11 +14,6 @@ import { ClrApplicationContext, ClrContextSnapshotOptions } from '../interfaces/
 export interface ClrContextConfig {
   /** The application every snapshot describes. Default: the page's host name. */
   application?: ClrApplicationContext;
-  /**
-   * Which views are read: `'all'` (the default) reads every view; `'enabled'` reads only views whose root has a
-   * `[clrContext]`, and reports the others as `enabled: false`, with nothing about the page.
-   */
-  views?: 'all' | 'enabled';
   /** What every snapshot reads. Default: the whole page. */
   scope?: ClrContextSnapshotOptions;
   /** Describe markup with neither a role nor an accessible name, such as other libraries' components. */

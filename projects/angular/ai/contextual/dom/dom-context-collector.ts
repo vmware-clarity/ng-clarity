@@ -14,7 +14,7 @@ export type { ClrContextDomExtractor, ClrContextTreeResult } from './walk';
 
 /**
  * Describes everything rendered under `root` as a tree, and whether the budget ran out. Internal: it skips the
- * application's options, the enabled-views gate and registered extractors, so apps go through the engine.
+ * application's options and registered extractors, so apps go through the engine.
  * `customExtractors` describe markup with neither a role nor an accessible name.
  */
 export function clrCollectDomContextTree(

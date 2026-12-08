@@ -487,6 +487,7 @@ export class ClrContextRedact {
 
 // @public
 export interface ClrContextSnapshotOptions {
+    annotatedOnly?: boolean;
     depth?: number;
     excludeSelectors?: string[];
     excludeTypes?: string[];

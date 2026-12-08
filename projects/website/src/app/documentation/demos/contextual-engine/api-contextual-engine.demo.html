@@ -84,15 +84,6 @@
         <code cds-text="code">version</code>.
       </td>
     </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">views</b></td>
-      <td class="left clr-hidden-xs-down"><code cds-text="code">'all'</code></td>
-      <td class="left">
-        <code cds-text="code">'all'</code> reads every view. <code cds-text="code">'enabled'</code> reads only views
-        whose root has a <code cds-text="code">[clrContext]</code>, and reports the rest as
-        <code cds-text="code">enabled: false</code> with nothing about the page.
-      </td>
-    </tr>
   </tbody>
 </table>
 
@@ -230,6 +221,16 @@
         top-level nodes only, <code cds-text="code">2</code> their children too.
       </td>
     </tr>
+    <tr>
+      <td class="left"><b cds-text="medium">annotatedOnly</b></td>
+      <td class="left clr-hidden-xs-down"><code cds-text="code">false</code></td>
+      <td class="left clr-hidden-xs-down">Replaces the application's</td>
+      <td class="left">
+        Describes only the elements annotated with <code cds-text="code">[clrContext]</code> or
+        <code cds-text="code">publish()</code>, each with its content, in page order. An annotated element inside
+        another one is described within it. With <code cds-text="code">root</code>, only those inside it.
+      </td>
+    </tr>
   </tbody>
 </table>
 
@@ -279,14 +280,6 @@
         What the <code cds-text="code">[clrContext]</code> on the view root and its ancestors says about the view: its
         state, with its label, inner winning. The view root is the element <code cds-text="code">scope.root</code>
         selects, or the body.
-      </td>
-    </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">enabled</b></td>
-      <td class="left clr-hidden-xs-down">Boolean</td>
-      <td class="left">
-        <code cds-text="code">false</code> when the application turned the engine off for this view; the snapshot then
-        describes nothing on the page.
       </td>
     </tr>
     <tr>

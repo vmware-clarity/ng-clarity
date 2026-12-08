@@ -15,6 +15,7 @@ export const CLR_CONTEXT_DEFAULT_OPTIONS: Readonly<Required<ClrContextSnapshotOp
   excludeSelectors: [],
   excludeTypes: [],
   depth: Infinity,
+  annotatedOnly: false,
 });
 
 /** Longest text value in a snapshot; longer text is truncated. */
@@ -122,6 +123,9 @@ export function resolveSnapshotOptions(options?: ClrContextSnapshotOptions): Res
   }
   if (typeof options?.root === 'string' && options.root.trim()) {
     resolved.root = options.root.trim();
+  }
+  if (typeof options?.annotatedOnly === 'boolean') {
+    resolved.annotatedOnly = options.annotatedOnly;
   }
   return {
     ...resolved,
