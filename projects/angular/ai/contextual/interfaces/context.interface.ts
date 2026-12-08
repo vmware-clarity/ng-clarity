@@ -1,0 +1,65 @@
+/*
+ * Copyright (c) 2016-2026 Broadcom. All Rights Reserved.
+ * The term "Broadcom" refers to Broadcom Inc. and/or its subsidiaries.
+ * This software is released under MIT license.
+ * The full license information can be found in LICENSE in the root directory of this project.
+ */
+
+import { ClrComponentContext } from '@clr/angular/utils';
+
+/** Re-exported from `@clr/angular/utils`, so components can publish without depending on this entry point. */
+export type { ClrComponentContext, ClrContextSnapshotOptions, ClrPublishedContext } from '@clr/angular/utils';
+
+/** The active route, when the application uses the Angular router. */
+export interface ClrRouteContext {
+  /** The current router URL, e.g. `/users/42?tab=details`. */
+  url: string;
+  /** The configured route path pattern, e.g. `users/:id`. */
+  path?: string;
+  /** Route parameters of the active route chain. */
+  params?: Record<string, string>;
+  /** Query parameters of the current URL. */
+  queryParams?: Record<string, string | string[]>;
+  /** JSON-serializable subset of the route `data` of the active route chain. */
+  data?: Record<string, unknown>;
+}
+
+/** Identifies the application a snapshot describes. */
+export interface ClrApplicationContext {
+  /** A stable id for the application, e.g. `vcenter-ui`. */
+  id: string;
+  /** The application's version, when it reports one. */
+  version?: string;
+}
+
+/** A snapshot of the page context, always computed on demand from the live application. */
+export interface ClrPageContext {
+  /** Version of the snapshot format; it changes when a field changes meaning. */
+  schemaVersion: string;
+  /** The application, from `provideClrContext({ application })`; the page's host name when none is configured. */
+  application: ClrApplicationContext;
+  /**
+   * What the `[clrContext]` on the view root and its ancestors says about the view: its state, with its label,
+   * inner winning. The view root is the element `scope.root` selects, or the body.
+   */
+  metadata?: Record<string, unknown>;
+  /**
+   * Whether the engine reads this view: `false` when the application reads only enabled views and this one's
+   * root has no `[clrContext]`, and then nothing else is read. It gates this engine only, not what the page renders.
+   */
+  enabled: boolean;
+  /** The document title. */
+  title: string;
+  /** The current URL (browser location, or router URL when available). */
+  url?: string;
+  /** Route information, present when the application uses the Angular router. */
+  route?: ClrRouteContext;
+  /** Everything rendered with a role, name or text, as a tree. */
+  components: ClrComponentContext[];
+  /** `true` when the page was too large or too deeply nested to read in full; narrow `root` to read the part that matters. */
+  truncated?: boolean;
+  /** `true` when only the open modal dialog is described. */
+  modal?: true;
+  /** ISO timestamp of the moment the snapshot was taken. */
+  collectedAt: string;
+}
