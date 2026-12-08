@@ -21,8 +21,7 @@ describe('snapshot options', () => {
 
     it('describes the whole page with prose and frames, at any depth, by default', () => {
       const resolved = resolveSnapshotOptions();
-      expect(resolved.focus).toBe('page');
-      expect(resolved.rootSelector).toBe('');
+      expect(resolved.root).toBe('');
       expect(resolved.includeText).toBe(true);
       expect(resolved.includeFrames).toBe(true);
       expect(resolved.depth).toBe(Infinity);
@@ -41,18 +40,10 @@ describe('snapshot options', () => {
       expect(resolveSnapshotOptions({ depth: '2' as unknown as number }).depth).toBe(Infinity);
     });
 
-    it('reads root as the page, the open modal, or a selector', () => {
-      expect(resolveSnapshotOptions({ root: 'page' })).toEqual(
-        expect.objectContaining({ focus: 'page', rootSelector: '' })
-      );
-      expect(resolveSnapshotOptions({ root: 'modal' })).toEqual(
-        expect.objectContaining({ focus: 'modal', rootSelector: '' })
-      );
-      expect(resolveSnapshotOptions({ root: ' main ' })).toEqual(
-        expect.objectContaining({ root: 'main', focus: 'page', rootSelector: 'main' })
-      );
-      expect(resolveSnapshotOptions({ root: '  ' }).root).toBe('page');
-      expect(resolveSnapshotOptions({ root: 7 as unknown as string }).root).toBe('page');
+    it('reads root as a selector, or the whole page when it is empty or not a string', () => {
+      expect(resolveSnapshotOptions({ root: ' main ' }).root).toBe('main');
+      expect(resolveSnapshotOptions({ root: '  ' }).root).toBe('');
+      expect(resolveSnapshotOptions({ root: 7 as unknown as string }).root).toBe('');
     });
 
     it('keeps only usable selectors and types', () => {
@@ -83,9 +74,9 @@ describe('snapshot options', () => {
 
   describe('withCallOptions', () => {
     it('lets a call set the depth and the root over the application’s', () => {
-      expect(withCallOptions({ depth: 1, root: 'main' }, { depth: 3, root: 'modal' })).toEqual({
+      expect(withCallOptions({ depth: 1, root: 'main' }, { depth: 3, root: 'form' })).toEqual({
         depth: 3,
-        root: 'modal',
+        root: 'form',
       });
     });
 

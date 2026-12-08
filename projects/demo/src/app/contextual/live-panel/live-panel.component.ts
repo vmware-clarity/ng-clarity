@@ -20,7 +20,7 @@ const LEAN: ClrContextSnapshotOptions = {
 const PROFILES = {
   full: {},
   lean: LEAN,
-  modal: { ...LEAN, root: 'modal' },
+  grid: { ...LEAN, root: 'clr-datagrid' },
 } satisfies Record<string, ClrContextSnapshotOptions>;
 
 type Profile = keyof typeof PROFILES;
@@ -39,7 +39,6 @@ export class ContextLivePanelComponent implements OnInit {
   snapshotBytes = 0;
   snapshotCount = 0;
   snapshotTruncated = false;
-  snapshotModal = false;
   profile: Profile = 'full';
 
   constructor(private readonly context: ClrContextService) {}
@@ -60,7 +59,6 @@ export class ContextLivePanelComponent implements OnInit {
   private render(snapshot: ClrPageContext): void {
     this.snapshotCount++;
     this.snapshotTruncated = snapshot.truncated === true;
-    this.snapshotModal = !!snapshot.modal;
     this.snapshotBytes = JSON.stringify(snapshot).length;
     this.snapshot = snapshot;
   }

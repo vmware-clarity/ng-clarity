@@ -24,7 +24,7 @@ function useContainer(): void {
   afterEach(() => container.remove());
 }
 
-/** Resolved options with internal ones (`excludeTypes`, `rootSelector`...) set directly, to test the walk itself. */
+/** Resolved options with internal ones (`excludeTypes`, `includeText`...) set directly, to test the walk itself. */
 function budgets(overrides: Partial<ResolvedSnapshotOptions> = {}): ResolvedSnapshotOptions {
   return { ...resolveSnapshotOptions(), ...overrides };
 }
@@ -908,7 +908,7 @@ describe('collectContextTreeWithin, choosing what to collect', () => {
   });
 
   it('describes only what the root selector picks out', () => {
-    const { components } = collectTree(PAGE, { rootSelector: 'main' });
+    const { components } = collectTree(PAGE, { root: 'main' });
     expect(types(components)).toEqual(['main']);
     expect(types(components[0].children)).toEqual(['heading', 'paragraph', 'form']);
   });
@@ -917,7 +917,7 @@ describe('collectContextTreeWithin, choosing what to collect', () => {
     const { components } = collectTree(
       `${PAGE}<div data-clr-context-ignore><form><button>Secret</button></form></div>`,
       {
-        rootSelector: 'form',
+        root: 'form',
       }
     );
     expect(components.length).toBe(1);
@@ -927,7 +927,7 @@ describe('collectContextTreeWithin, choosing what to collect', () => {
   it('does not let a root selector reach into a redacted region', () => {
     const { components } = collectTree(
       `${PAGE}<div data-clr-context-redact><main><label for="c">Card</label><input id="c" value="4111 1111" /><p>CVC 123</p></main></div>`,
-      { rootSelector: 'main' }
+      { root: '[data-clr-context-redact] main' }
     );
     const json = JSON.stringify(components);
     expect(json).not.toContain('4111');
@@ -937,12 +937,12 @@ describe('collectContextTreeWithin, choosing what to collect', () => {
 
   it('does not let a root selector reach into a region hidden from assistive technology or inert', () => {
     const html = `${PAGE}<div aria-hidden="true"><form class="x"><button>Behind</button></form></div><div inert><form class="x"><button>Inert</button></form></div>`;
-    expect(collectTree(html, { rootSelector: 'form.x' }).components).toEqual([]);
+    expect(collectTree(html, { root: 'form.x' }).components).toEqual([]);
   });
 
   it('does not let a root selector reach into an excluded region', () => {
     const html = `${PAGE}<aside><form class="x"><button>Aside</button></form></aside>`;
-    expect(collectTree(html, { rootSelector: 'form.x', excludeSelectors: ['aside'] }).components).toEqual([]);
+    expect(collectTree(html, { root: 'form.x', excludeSelectors: ['aside'] }).components).toEqual([]);
   });
 
   it('never reads excluded text into a name or a description', () => {
@@ -960,8 +960,8 @@ describe('collectContextTreeWithin, choosing what to collect', () => {
   });
 
   it('describes nothing for a root selector the document rejects, rather than the whole page', () => {
-    expect(collectTree(PAGE, { rootSelector: '[[[' }).components).toEqual([]);
-    expect(collectTree(PAGE, { rootSelector: 'aside' }).components).toEqual([]);
+    expect(collectTree(PAGE, { root: '[[[' }).components).toEqual([]);
+    expect(collectTree(PAGE, { root: 'aside' }).components).toEqual([]);
   });
 
   it('keeps every valid exclusion when one entry of excludeSelectors is invalid', () => {
@@ -969,93 +969,9 @@ describe('collectContextTreeWithin, choosing what to collect', () => {
     expect(types(components)).toEqual(['main', 'contentinfo']);
   });
 
-  it('does not let modal focus reach into a redacted region', () => {
-    const { components } = collectTree(
-      `${PAGE}<div data-clr-context-redact><div role="dialog" aria-modal="true" aria-label="Pay"><input aria-label="Card" value="4111 1111" /></div></div>`,
-      { focus: 'modal' }
-    );
-    const json = JSON.stringify(components);
-    expect(types(components)).toEqual(['dialog']);
-    expect(json).not.toContain('4111');
-    expect(json).toContain('"redacted":true');
-  });
-
-  it('describes only the open modal dialog under modal focus', () => {
-    const result = collectTree(
-      `${PAGE}<div role="dialog" aria-modal="true" aria-label="Add host"><input aria-label="Name" /><button>Add</button></div>`,
-      { focus: 'modal' }
-    );
-    expect(result.modal).toBe(true);
-    expect(types(result.components)).toEqual(['dialog']);
-    expect(types(result.components[0].children)).toEqual(['textbox', 'button']);
-  });
-
-  it('takes the topmost dialog when several are open', () => {
-    const result = collectTree(
-      `<div role="dialog" aria-modal="true" aria-label="First"></div><div role="dialog" aria-modal="true" aria-label="Second"></div>`,
-      { focus: 'modal' }
-    );
-    expect(result.components.map(node => node.label)).toEqual(['Second']);
-  });
-
-  it('takes only a dialog that says it is modal for the open modal', () => {
-    container.innerHTML = `${PAGE}<dialog aria-label="Tip"><button>OK</button></dialog><div role="alertdialog" aria-label="Saved"></div>`;
-    const dialog = container.querySelector('dialog') as HTMLDialogElement;
-    // A dialog opened with show(), and an alert dialog that does not say it is modal,
-    // leave the page in use.
-    dialog.show();
-    expect(collectContextTreeWithin(container, resolveSnapshotOptions({ root: 'modal' })).modal).toBeUndefined();
-
-    dialog.close();
-    dialog.showModal();
-    try {
-      const result = collectContextTreeWithin(container, resolveSnapshotOptions({ root: 'modal' }));
-      expect(result.modal).toBe(true);
-      expect(result.components.map(node => node.label)).toEqual(['Tip']);
-    } finally {
-      dialog.close();
-    }
-  });
-
-  it('does not let modal focus step outside the root selector', () => {
-    const result = collectTree(
-      `${PAGE}<div role="dialog" aria-modal="true" aria-label="Elsewhere"><button>Leave</button></div>`,
-      { rootSelector: 'main', focus: 'modal' }
-    );
-    expect(result.modal).toBeUndefined();
-    expect(types(result.components)).toEqual(['main']);
-    expect(JSON.stringify(result.components)).not.toContain('Leave');
-  });
-
-  it('takes the topmost open dialog inside the root selector under modal focus', () => {
-    const result = collectTree(
-      `<main><div role="dialog" aria-modal="true" aria-label="Inside"><button>Stay</button></div></main>
-       <div role="dialog" aria-modal="true" aria-label="Outside"><button>Leave</button></div>`,
-      { rootSelector: 'main', focus: 'modal' }
-    );
-    expect(result.modal).toBe(true);
-    expect(result.components.map(node => node.label)).toEqual(['Inside']);
-  });
-
   it('does not let a root selector reach into a region of an excluded role', () => {
     const html = `${PAGE}<aside><form class="x"><button>Aside</button></form></aside>`;
-    expect(collectTree(html, { rootSelector: 'form.x', excludeTypes: ['complementary'] }).components).toEqual([]);
-  });
-
-  it('does not let modal focus reach into a region of an excluded role', () => {
-    const result = collectTree(
-      `${PAGE}<aside><div role="dialog" aria-modal="true" aria-label="Panel"><button>Hidden</button></div></aside>`,
-      { focus: 'modal', excludeTypes: ['complementary'] }
-    );
-    expect(result.modal).toBeUndefined();
-    expect(types(result.components)).toEqual(['banner', 'main', 'contentinfo']);
-    expect(JSON.stringify(result.components)).not.toContain('Hidden');
-  });
-
-  it('describes the whole page under modal focus while no modal is open', () => {
-    const result = collectTree(`${PAGE}<div role="dialog" aria-modal="true" hidden></div>`, { focus: 'modal' });
-    expect(result.modal).toBeUndefined();
-    expect(types(result.components)).toEqual(['banner', 'main', 'contentinfo']);
+    expect(collectTree(html, { root: 'form.x', excludeTypes: ['complementary'] }).components).toEqual([]);
   });
 
   it('describes only as many levels below the root as depth allows', () => {
@@ -1169,12 +1085,21 @@ describe('collectContextTreeWithin, markup it did not expect', () => {
     expect(designed.children).toBeUndefined();
   });
 
-  it('describes a root that sits inside another root once', () => {
+  it('describes the first element the root selector matches, like querySelector', () => {
     const { components } = collectTree(
-      '<section class="root"><section class="root" aria-label="Inner"><button>Save</button></section></section>',
-      { rootSelector: '.root' }
+      '<section class="root" aria-label="First"><button>Save</button></section><section class="root" aria-label="Second"></section>',
+      { root: '.root' }
     );
+    expect(components.map(node => node.label)).toEqual(['First']);
     expect(JSON.stringify(components).match(/"Save"/g)?.length).toBe(1);
+  });
+
+  it('skips a match the snapshot cannot read and takes the next one', () => {
+    const { components } = collectTree(
+      '<form class="x" hidden><button>Hidden</button></form><form class="x" aria-label="Shown"><button>Go</button></form>',
+      { root: 'form.x' }
+    );
+    expect(components.map(node => node.label)).toEqual(['Shown']);
   });
 
   it('reports how far a native progress bar or meter shows, and no value while indeterminate', () => {
@@ -1492,61 +1417,6 @@ describe('collectContextTreeWithin, names, text and state an agent would otherwi
       ['generic', 'my-footer'],
     ]);
   });
-
-  describe('modal focus on a dialog a component renders', () => {
-    const SR_ONLY = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)';
-    const FLOW = `<main><button>Behind</button></main>
-      <my-flow><my-dialog-host><div class="wrap">
-        <div role="dialog" aria-modal="true" aria-label="New VM"><button>Next</button></div>
-        <div style="${SR_ONLY}">End of dialog</div>
-        <div class="backdrop" aria-hidden="true"></div>
-      </div></my-dialog-host></my-flow>`;
-
-    function publishSteps(): void {
-      publishElementContext(container.querySelector('my-flow') as Element, () => ({ state: { stepCount: 2 } }));
-    }
-
-    it('starts from the outermost component the dialog is all of, keeping what it publishes and its tag', () => {
-      container.innerHTML = FLOW;
-      publishSteps();
-      const result = collectContextTreeWithin(container, budgets({ focus: 'modal' }));
-      expect(result.modal).toBe(true);
-      expect(result.components).toEqual([
-        {
-          type: 'dialog',
-          element: 'my-dialog-host',
-          label: 'New VM',
-          state: { modal: true, stepCount: 2 },
-          children: [{ type: 'button', label: 'Next' }],
-        },
-      ]);
-    });
-
-    it('stops at a component that renders something beside the dialog, or that has a name', () => {
-      container.innerHTML = FLOW.replace('<my-dialog-host>', '<my-dialog-host><button>Help</button>');
-      publishSteps();
-      const [beside] = collectContextTreeWithin(container, budgets({ focus: 'modal' })).components;
-      expect(beside.element).toBeUndefined();
-      expect(beside.state).toEqual({ modal: true });
-
-      container.innerHTML = FLOW.replace('<my-flow>', '<my-flow aria-label="Flow">');
-      publishSteps();
-      const [named] = collectContextTreeWithin(container, budgets({ focus: 'modal' })).components;
-      expect(named.element).toBe('my-dialog-host');
-      expect(named.state).toEqual({ modal: true });
-    });
-
-    it('does not climb out of the roots a root selector picked', () => {
-      container.innerHTML = FLOW;
-      publishSteps();
-      const [dialog] = collectContextTreeWithin(
-        container,
-        budgets({ focus: 'modal', rootSelector: 'my-dialog-host' })
-      ).components;
-      expect(dialog.element).toBe('my-dialog-host');
-      expect(dialog.state).toEqual({ modal: true });
-    });
-  });
 });
 
 describe('collectContextTreeWithin, open shadow roots', () => {
@@ -1698,14 +1568,14 @@ describe('collectContextTreeWithin, open shadow roots', () => {
     expect(nodes.filter(node => node.type === 'row').map(row => row.label)).toEqual(['a', 'b']);
   });
 
-  it('focuses on a modal dialog inside a shadow root', () => {
+  it('finds the root selector inside a shadow root', () => {
     container.innerHTML = '<button>Behind</button><modal-host></modal-host>';
     const root = (container.querySelector('modal-host') as HTMLElement).attachShadow({ mode: 'open' });
     root.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Confirm"><button>OK</button></div>';
 
-    const result = collectContextTreeWithin(container, budgets({ focus: 'modal' }));
+    const result = collectContextTreeWithin(container, budgets({ root: '[role="dialog"]' }));
 
-    expect(result.modal).toBe(true);
+    expect(result.components.map(node => node.label)).toEqual(['Confirm']);
     expect(JSON.stringify(result.components)).not.toContain('Behind');
   });
 

@@ -128,7 +128,6 @@ describe('CLR_PAGE_CONTEXT_SCHEMA and the TypeScript types', () => {
     route: true,
     components: true,
     truncated: true,
-    modal: true,
     collectedAt: true,
   };
   const component: Keys<ClrComponentContext> = { type: true, element: true, label: true, state: true, children: true };

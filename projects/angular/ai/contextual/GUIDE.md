@@ -22,7 +22,7 @@ export class Assistant {
 }
 ```
 
-Configure it in the application's providers, before the service exists: `provideClrContext({ scope: { excludeTypes: ['navigation', 'banner', 'contentinfo', 'paragraph', 'text'] }})`. Without it, snapshots read the whole page. `scope` takes `root` (`'page'`, `'modal'` or a selector), `excludeSelectors`, `excludeTypes` (node types as a snapshot names them in `type`; `text` is loose prose, `frame` an embedded frame) and `depth` (levels below `root`; default every level). Name the app with `provideClrContext({ application: { id: 'inventory' } })`. Describe a view with `[clrContext]` on its root (the element `scope.root` selects): its state becomes the snapshot's `metadata`.
+Configure it in the application's providers, before the service exists: `provideClrContext({ scope: { excludeTypes: ['navigation', 'banner', 'contentinfo', 'paragraph', 'text'] }})`. Without it, snapshots read the whole page. `scope` takes `root` (a CSS selector, resolved like `querySelector`; default the whole page), `excludeSelectors`, `excludeTypes` (node types as a snapshot names them in `type`; `text` is loose prose, `frame` an embedded frame) and `depth` (levels below `root`; default every level). Name the app with `provideClrContext({ application: { id: 'inventory' } })`. Describe a view with `[clrContext]` on its root (the element `scope.root` selects): its state becomes the snapshot's `metadata`.
 
 ## Privacy first
 
@@ -65,7 +65,7 @@ export class Firewall {
 - `clrContextRedact` keeps a node and blanks its values: the node carries `state.redacted: true`. `clrContextIgnore` and `excludeSelectors` both leave a subtree out entirely: the directive marks it in a template, `excludeSelectors` names it in configuration.
 - Put `clrContextIgnore` on your own assistant or chat panel, so the conversation is not read back into the next snapshot.
 - A grid, list or tab list is walked like any other element: each rendered row, item or tab is a node of its own. Choices that are not rendered, such as the options of a closed `<select>`, are not read.
-- `root: 'modal'` reads only the open modal dialog, such as a wizard, and reads the whole page while none is open, so it can be set once for the application.
+- `root` is a CSS selector resolved like `querySelector`: the snapshot reads the first match it can read, and nothing when no element matches.
 - Prefer semantic HTML and ARIA over annotations: the engine reads the accessibility tree, so an unlabelled control is unnamed to the agent too.
 - Roles follow HTML-AAM and names Accessible Name Computation 1.2. State keys are ARIA attribute names without `aria-` (`readonly`, `haspopup`, `multiselectable`, `posinset`); `focused: true` marks the element with focus. An element with no role is `generic`.
 - A `<form>` or `<section>` without a name has no role, so its fields read as part of the page: give a `clrForm` an `aria-label` to keep it as a `form` node.

@@ -36,11 +36,10 @@ export interface ClrPublishedContext {
 /** What a snapshot describes. */
 export interface ClrContextSnapshotOptions {
   /**
-   * What to describe: `'page'` (default) for the whole page, `'modal'` for the open modal dialog (the page when
-   * none is open), or a CSS selector for the element(s) to describe.
+   * A CSS selector for the element to describe, resolved like `querySelector`: the first match the snapshot can
+   * read. A selector that matches nothing describes nothing. Default: the whole page.
    */
-  // `string & {}` keeps the keywords in autocompletion while accepting any selector.
-  root?: 'page' | 'modal' | (string & {});
+  root?: string;
   /**
    * CSS selectors for elements to leave out with their subtree, shadow content included. A selector matches
    * within one tree, so `main .secret` does not reach into a shadow root; select the host instead. Default none.

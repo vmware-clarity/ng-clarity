@@ -11,7 +11,7 @@ import { ClrContextSnapshotOptions } from './interfaces/context.interface';
 
 /** Default snapshot options. */
 export const CLR_CONTEXT_DEFAULT_OPTIONS: Readonly<Required<ClrContextSnapshotOptions>> = deepFreeze({
-  root: 'page',
+  root: '',
   excludeSelectors: [],
   excludeTypes: [],
   depth: Infinity,
@@ -22,10 +22,6 @@ const MAX_TEXT_LENGTH = 100;
 
 /** The options as the walk reads them: the public ones resolved, and what they imply. */
 export interface ResolvedSnapshotOptions extends Required<ClrContextSnapshotOptions> {
-  /** `'modal'` when `root` is `'modal'`. */
-  focus: 'page' | 'modal';
-  /** The selector `root` names, or empty for the page and the modal. */
-  rootSelector: string;
   /** `false` when `text` is excluded. */
   includeText: boolean;
   /** `false` when `frame` is excluded. */
@@ -127,11 +123,8 @@ export function resolveSnapshotOptions(options?: ClrContextSnapshotOptions): Res
   if (typeof options?.root === 'string' && options.root.trim()) {
     resolved.root = options.root.trim();
   }
-  const isSelector = resolved.root !== 'page' && resolved.root !== 'modal';
   return {
     ...resolved,
-    focus: resolved.root === 'modal' ? 'modal' : 'page',
-    rootSelector: isSelector ? resolved.root : '',
     includeText: !resolved.excludeTypes.includes('text'),
     includeFrames: !resolved.excludeTypes.includes('frame'),
     maxTextLength: MAX_TEXT_LENGTH,

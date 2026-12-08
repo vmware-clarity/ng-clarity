@@ -34,7 +34,6 @@ export class ContextPlaygroundComponent implements OnInit {
   bytes = 0;
   nodes = 0;
   truncated = false;
-  modal = false;
   optionsJson = '{}';
 
   constructor(private readonly contextEngine: ClrContextService) {}
@@ -70,7 +69,6 @@ export class ContextPlaygroundComponent implements OnInit {
     this.bytes = JSON.stringify(snapshot).length;
     this.nodes = snapshot.components.reduce((total, node) => total + countNodes(node), 0);
     this.truncated = snapshot.truncated === true;
-    this.modal = !!snapshot.modal;
   }
 }
 

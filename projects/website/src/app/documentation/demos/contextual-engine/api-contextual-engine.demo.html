@@ -191,12 +191,12 @@
   <tbody>
     <tr>
       <td class="left"><b cds-text="medium">root</b></td>
-      <td class="left clr-hidden-xs-down"><code cds-text="code">'page'</code></td>
+      <td class="left clr-hidden-xs-down">The whole page</td>
       <td class="left clr-hidden-xs-down">Replaces the application's</td>
       <td class="left">
-        The part of the page to describe. <code cds-text="code">'modal'</code> describes only the open modal dialog, or
-        the whole page when no dialog is open, so it can be set once for the whole application. Anything else is a CSS
-        selector, such as <code cds-text="code">'main'</code>.
+        A CSS selector for the part of the page to describe, such as <code cds-text="code">'main'</code>. It is resolved
+        like <code cds-text="code">querySelector</code>: the snapshot describes the first matching element it can read,
+        and nothing when no element matches.
       </td>
     </tr>
     <tr>
@@ -317,11 +317,6 @@
       <td class="left">
         <code cds-text="code">true</code> when the page was too large or too deeply nested to read in full.
       </td>
-    </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">modal</b></td>
-      <td class="left clr-hidden-xs-down"><code cds-text="code">true</code></td>
-      <td class="left">Present when the snapshot describes only the open modal dialog.</td>
     </tr>
   </tbody>
 </table>

@@ -27,10 +27,11 @@
 
       <clr-input-container>
         <label>root</label>
-        <input clrInput name="root" placeholder="page" [(ngModel)]="root" (ngModelChange)="run()" />
+        <input clrInput name="root" placeholder="the whole page" [(ngModel)]="root" (ngModelChange)="run()" />
         <clr-control-helper
-          ><code class="clr-code">page</code>, <code class="clr-code">modal</code> (the open modal while one is open),
-          or a CSS selector such as <code class="clr-code">main</code>.</clr-control-helper
+          >A CSS selector such as <code class="clr-code">main</code>, resolved like
+          <code class="clr-code">querySelector</code>: the first match is described. Empty describes the whole
+          page.</clr-control-helper
         >
       </clr-input-container>
 
@@ -77,9 +78,6 @@
       <span class="label">{{ nodes }} nodes</span>
       @if (truncated) {
         <span class="label label-warning">truncated</span>
-      }
-      @if (modal) {
-        <span class="label label-success">modal</span>
       }
     </div>
     <clr-snapshot-view class="playground-snapshot" [snapshot]="snapshot"></clr-snapshot-view>

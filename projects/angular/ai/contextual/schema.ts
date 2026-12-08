@@ -47,7 +47,6 @@ export const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>> = {
     },
     components: { type: 'array', items: { $ref: '#/$defs/component' } },
     truncated: { type: 'boolean' },
-    modal: { const: true },
     collectedAt: { type: 'string' },
   },
   $defs: {

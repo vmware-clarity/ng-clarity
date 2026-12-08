@@ -73,9 +73,6 @@
     "truncated": {
       "type": "boolean"
     },
-    "modal": {
-      "const": true
-    },
     "collectedAt": {
       "type": "string"
     }

@@ -152,7 +152,7 @@ export interface ClrContextSnapshotOptions {
     depth?: number;
     excludeSelectors?: string[];
     excludeTypes?: string[];
-    root?: 'page' | 'modal' | (string & {});
+    root?: string;
 }
 
 // @public
@@ -162,7 +162,6 @@ export interface ClrPageContext {
     components: ClrComponentContext[];
     enabled: boolean;
     metadata?: Record<string, unknown>;
-    modal?: true;
     route?: ClrRouteContext;
     schemaVersion: string;
     title: string;

@@ -14,9 +14,6 @@
     @if (snapshotTruncated) {
       <span class="label label-warning">truncated</span>
     }
-    @if (snapshotModal) {
-      <span class="label label-info">modal</span>
-    }
   </div>
   <div class="card-block">
     <clr-select-container>
@@ -24,7 +21,7 @@
       <select clrSelect name="profile" [ngModel]="profile" (ngModelChange)="setProfile($event)">
         <option value="full">full — everything visible, prose included</option>
         <option value="lean">lean — no prose, no header/navigation/footer/side panels</option>
-        <option value="modal">modal — lean, only the open modal while one is open</option>
+        <option value="grid">grid — lean, only the first datagrid (root: 'clr-datagrid')</option>
       </select>
       <clr-control-helper>The same page, collected with different options; compare the size.</clr-control-helper>
     </clr-select-container>

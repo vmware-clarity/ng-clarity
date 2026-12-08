@@ -187,7 +187,8 @@
       <app-code-snippet [code]="provideExample" language="typescript"></app-code-snippet>
     </div>
     <p class="clr-mt-16px" cds-text="body">
-      Add <code cds-text="code">root: 'modal'</code> to describe only the open modal while one is open.
+      Add <code cds-text="code">root</code>, a CSS selector such as <code cds-text="code">'main'</code>, to describe
+      only the first element it matches.
     </p>
     <p class="clr-mt-16px" cds-text="body">
       One call can ask for less again. Its exclusions add to the configured ones, and its other options replace them:

@@ -45,14 +45,6 @@ export const CONTROL_SELECTOR = [
 /** Anything the walk would describe as a node of its own. */
 export const DESCRIBABLE_SELECTOR = `[role], ${CONTROL_SELECTOR}, img, svg, iframe, frame, [aria-label], [aria-labelledby]`;
 
-/** Only a dialog that says it is modal; a non-modal dialog or side panel leaves the page in use. */
-export const MODAL_SELECTOR =
-  '[role="dialog"][aria-modal="true"], [role="alertdialog"][aria-modal="true"], dialog:modal';
-
-/** Fallback for browsers without `:modal`: any open `<dialog>` counts as modal. */
-export const LEGACY_MODAL_SELECTOR =
-  '[role="dialog"][aria-modal="true"], [role="alertdialog"][aria-modal="true"], dialog[open]';
-
 /** Only a page-level `<header>`/`<footer>` is a landmark, per HTML-AAM. */
 export const SECTIONING_SELECTOR = 'article, aside, main, nav, section';
 

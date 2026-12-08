@@ -112,7 +112,7 @@ export class ClrContextService {
     if (!isPlatformBrowser(this.platformId)) {
       return [];
     }
-    const roots = engineScope(this.document, options).roots ?? [this.document.body ?? this.document.documentElement];
+    const roots = engineScope(this.document, options) ?? [this.document.body ?? this.document.documentElement];
     const excludeSelector = usableSelectors(this.document, options.excludeSelectors);
     // An annotation in a region kept from agents is kept with it.
     return viewAnnotationHosts(roots.filter(Boolean)).filter(
@@ -137,9 +137,6 @@ export class ClrContextService {
       snapshot.components = tree.components;
       if (tree.truncated) {
         snapshot.truncated = true;
-      }
-      if (tree.modal) {
-        snapshot.modal = true;
       }
     }
     return snapshot;

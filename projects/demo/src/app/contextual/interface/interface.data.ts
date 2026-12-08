@@ -267,8 +267,8 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
     members: [
       {
         name: 'root',
-        signature: "root?: 'page' | 'modal' | (string & {})",
-        doc: "What to describe: `'page'` (default) for the whole page, `'modal'` for the open modal dialog (the page when\nnone is open), or a CSS selector for the element(s) to describe.",
+        signature: 'root?: string',
+        doc: 'A CSS selector for the element to describe, resolved like `querySelector`: the first match the snapshot can\nread. A selector that matches nothing describes nothing. Default: the whole page.',
         tags: [],
       },
       {
@@ -352,12 +352,6 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
         name: 'truncated',
         signature: 'truncated?: boolean',
         doc: '`true` when the page was too large or too deeply nested to read in full; narrow `root` to read the part that matters.',
-        tags: [],
-      },
-      {
-        name: 'modal',
-        signature: 'modal?: true',
-        doc: '`true` when only the open modal dialog is described.',
         tags: [],
       },
       {

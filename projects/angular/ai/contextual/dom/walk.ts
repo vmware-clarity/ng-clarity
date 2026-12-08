@@ -41,7 +41,7 @@ import {
 import type { ResolvedSnapshotOptions } from '../snapshot-options';
 import { mapTree } from '../tree';
 import { WRITABLE_ROLES } from './tables/roles';
-import { CONTROL_SELECTOR, DESCRIBABLE_SELECTOR, LEGACY_MODAL_SELECTOR, MODAL_SELECTOR } from './tables/selectors';
+import { CONTROL_SELECTOR, DESCRIBABLE_SELECTOR } from './tables/selectors';
 import { NAMING_TAGS, PHRASING_TAGS, SKIPPED_TAGS } from './tables/tags';
 import { accessibleText, isVisuallyHidden, truncate } from './text';
 import { hidesFromContext, isHiddenFromContext, isVisible } from './visibility';
@@ -91,8 +91,6 @@ export interface ClrContextTreeResult {
   components: ClrComponentContext[];
   /** Whether a budget ran out before the page did. */
   truncated: boolean;
-  /** `true` when the walk was narrowed to the open modal dialog. */
-  modal?: true;
 }
 
 export function collectContextTreeWithin(
@@ -119,14 +117,10 @@ export function collectContextTreeWithin(
   return withinReadScope(() => {
     const rootScope = root.nodeType === Node.ELEMENT_NODE ? idScope(root as Element) : (root as IdScope);
     walk.referencedIds.set(rootScope, collectReferencedIds(root, walk));
-    const scope = engineScope(root, walk.options);
-    walk.viewRoots = scope.roots ?? topOf(root);
-    const components = run(describeScope(root, scope.roots, walk));
-    const result: ClrContextTreeResult = { components, truncated: walk.truncated };
-    if (scope.modal) {
-      result.modal = true;
-    }
-    return result;
+    const roots = engineScope(root, walk.options);
+    walk.viewRoots = roots ?? topOf(root);
+    const components = run(describeScope(root, roots, walk));
+    return { components, truncated: walk.truncated };
   });
 }
 
@@ -147,44 +141,23 @@ export function isHiddenFromEngine(element: Element, excludeSelector = ''): bool
   return !element.isConnected || isHiddenFromContext(element, excludeSelector) || !isVisible(element);
 }
 
-export interface ClrContextScope {
-  roots: Element[] | null;
-  modal?: true;
-}
-
-/** The whole page, the `rootSelector` roots, or with modal focus the topmost open dialog inside them. */
-export function engineScope(root: ParentNode, options: ResolvedSnapshotOptions): ClrContextScope {
+/**
+ * The element `root` selects, like `querySelector` but skipping what the walk would leave out, or `null` for the
+ * whole page. A selector that matches nothing readable, or that the document rejects, selects nothing: it must not
+ * widen the snapshot to the whole page.
+ */
+export function engineScope(root: ParentNode, options: ResolvedSnapshotOptions): Element[] | null {
+  if (!options.root) {
+    return null;
+  }
   const excludeSelector = usableSelectors(root, options.excludeSelectors);
   const excludedRoles = new Set(options.excludeTypes);
-  const roots = options.rootSelector ? selectedRoots(root, options.rootSelector, excludeSelector, excludedRoles) : null;
-  if (options.focus === 'modal') {
-    const dialogs = openModalDialogs(root, excludeSelector).filter(
-      dialog =>
-        !hasExcludedRole(dialog, excludedRoles) && (!roots || roots.some(scope => containsAcrossShadow(scope, dialog)))
-    );
-    if (dialogs.length) {
-      return { roots: [modalRoot(dialogs[dialogs.length - 1], roots, excludeSelector)], modal: true };
-    }
-  }
-  return { roots };
-}
-
-/** A selector the document rejects matches nothing; it must not widen the snapshot to the whole page. */
-function selectedRoots(
-  root: ParentNode,
-  rootSelector: string,
-  excludeSelector: string,
-  excludedRoles: ReadonlySet<string>
-): Element[] {
-  const selector = usableSelectors(root, [rootSelector]);
-  const roots = selector ? queryRendered(root, selector) : [];
-  // What keeps a region from the engine holds however the walk is pointed at it.
-  return roots.filter(
-    element =>
-      !isHiddenFromEngine(element, excludeSelector) &&
-      !hasExcludedRole(element, excludedRoles) &&
-      !roots.some(other => other !== element && containsAcrossShadow(other, element))
+  const selector = usableSelectors(root, [options.root]);
+  const element = (selector ? queryRendered(root, selector) : []).find(
+    // What keeps a region from the engine holds however the walk is pointed at it.
+    candidate => !isHiddenFromEngine(candidate, excludeSelector) && !hasExcludedRole(candidate, excludedRoles)
   );
+  return element ? [element] : [];
 }
 
 function hasExcludedRole(element: Element, excludedRoles: ReadonlySet<string>): boolean {
@@ -198,69 +171,6 @@ function hasExcludedRole(element: Element, excludedRoles: ReadonlySet<string>): 
     }
   }
   return false;
-}
-
-/** The dialog, or the anonymous custom element (e.g. a wizard) that renders nothing but it. */
-function modalRoot(dialog: Element, roots: Element[] | null, excludeSelector: string): Element {
-  let root = dialog;
-  const body = dialog.ownerDocument.body;
-  for (
-    let part = dialog, parent = parentAcrossShadow(dialog);
-    parent && parent !== body;
-    parent = parentAcrossShadow(parent)
-  ) {
-    if (roots && !roots.some(scope => containsAcrossShadow(scope, parent))) {
-      break;
-    }
-    if (resolveRole(parent) || accessibleName(parent, null, 1) || !rendersOnly(parent, part, excludeSelector)) {
-      break;
-    }
-    if (isCustomElementTag(parent)) {
-      root = parent;
-    }
-    part = parent;
-  }
-  return root;
-}
-
-function rendersOnly(parent: Element, part: Element, excludeSelector: string): boolean {
-  return renderedChildNodes(parent).every(node => {
-    if (node === part) {
-      return true;
-    }
-    if (node.nodeType === Node.TEXT_NODE) {
-      return !MEANINGFUL_TEXT.test(node.textContent ?? '');
-    }
-    if (node.nodeType !== Node.ELEMENT_NODE) {
-      return true;
-    }
-    const element = node as Element;
-    if (SKIPPED_TAGS.has(element.tagName.toLowerCase()) || isHiddenFromEngine(element, excludeSelector)) {
-      return true;
-    }
-    if (
-      hasElementContext(element) ||
-      hasAnnotation(element) ||
-      element.matches(DESCRIBABLE_SELECTOR) ||
-      hasRendered(element, DESCRIBABLE_SELECTOR)
-    ) {
-      return false;
-    }
-    // A screen reader's "end of dialog" marker is not content.
-    return !MEANINGFUL_TEXT.test(element.textContent ?? '') || isVisuallyHidden(element);
-  });
-}
-
-function openModalDialogs(root: ParentNode, excludeSelector = ''): Element[] {
-  return Array.from(modalDialogs(root)).filter(dialog => !isHiddenFromEngine(dialog, excludeSelector));
-}
-
-function modalDialogs(root: ParentNode): Element[] {
-  try {
-    return queryRendered(root, MODAL_SELECTOR);
-  } catch {
-    return queryRendered(root, LEGACY_MODAL_SELECTOR);
-  }
 }
 
 /** Checks each root's ancestry for redaction, which a walk starting at the root cannot see. */

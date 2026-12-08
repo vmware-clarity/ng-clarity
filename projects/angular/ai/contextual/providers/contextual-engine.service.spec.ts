@@ -152,13 +152,6 @@ describe('ClrContextService, configured once for the application', () => {
     expect((await engine.snapshot({ excludeTypes: ['button'] })).components[0].children).toBeUndefined();
   });
 
-  it('narrows to the open modal and says so', async () => {
-    const engine = engineWith({ scope: { root: 'modal' } });
-    const snapshot = await engine.snapshot();
-    expect(snapshot.modal).toBe(true);
-    expect(types(snapshot)).toEqual(['dialog']);
-  });
-
   it('leaves out prose by its types', async () => {
     const engine = engineWith({ scope: { root: 'main', excludeTypes: ['paragraph', 'text'] } });
     const snapshot = await engine.snapshot();
