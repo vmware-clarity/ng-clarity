@@ -29,7 +29,6 @@ import { EnvironmentInjector } from '@angular/core';
 import { EventEmitter } from '@angular/core';
 import { FactoryProvider } from '@angular/core';
 import { FlexibleConnectedPositionStrategyOrigin } from '@angular/cdk/overlay';
-import { FormControlStatus } from '@angular/forms';
 import { FormGroup } from '@angular/forms';
 import { FormGroupDirective } from '@angular/forms';
 import { FormGroupName } from '@angular/forms';
@@ -63,7 +62,6 @@ import { RouterLinkActive } from '@angular/router';
 import { SafeHtml } from '@angular/platform-browser';
 import { ScrollDispatcher } from '@angular/cdk/scrolling';
 import { SelectMultipleControlValueAccessor } from '@angular/forms';
-import { Signal } from '@angular/core';
 import { SimpleChange } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
@@ -943,7 +941,6 @@ export abstract class ClrAbstractContainer implements OnDestroy {
     constructor(layoutService: LayoutService, controlClassService: ControlClassService, ngControlService: NgControlService);
     // (undocumented)
     addGrid(): boolean;
-    // (undocumented)
     get control(): NgControl;
     // (undocumented)
     controlClass(): string;
@@ -951,16 +948,11 @@ export abstract class ClrAbstractContainer implements OnDestroy {
     protected controlClassService: ControlClassService;
     // (undocumented)
     get controlErrorComponent(): ClrControlError;
-    set controlErrorComponent(value: ClrControlError);
     // (undocumented)
     get controlHelperComponent(): ClrControlHelper;
-    set controlHelperComponent(value: ClrControlHelper);
-    // (undocumented)
-    controls: NgControl[];
-    protected readonly controlState: Signal<ControlState>;
+    get controls(): NgControl[];
     // (undocumented)
     get controlSuccessComponent(): ClrControlSuccess;
-    set controlSuccessComponent(value: ClrControlSuccess);
     // (undocumented)
     protected get errorMessagePresent(): boolean;
     get helpers(): {
@@ -971,7 +963,6 @@ export abstract class ClrAbstractContainer implements OnDestroy {
     };
     // (undocumented)
     get label(): ClrControlLabel;
-    set label(value: ClrControlLabel);
     // (undocumented)
     protected layoutService: LayoutService;
     // (undocumented)
@@ -4883,8 +4874,6 @@ export class ClrHeader implements OnDestroy {
     get responsiveOverflowCommonString(): string;
     // (undocumented)
     role: string;
-    // @deprecated (undocumented)
-    toggleNav(navLevel: number): void;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrHeader, "clr-header", never, {
         "role": {
@@ -5356,12 +5345,14 @@ export enum ClrLabelColors {
 }
 
 // @public (undocumented)
-export class ClrLayout {
+export class ClrLayout implements OnInit {
     constructor(layoutService: LayoutService);
-    get layout(): ClrFormLayout | string;
-    set layout(layout: ClrFormLayout | string);
+    // (undocumented)
+    layout: ClrFormLayout | string;
     // (undocumented)
     layoutService: LayoutService;
+    // (undocumented)
+    ngOnInit(): void;
     // (undocumented)
     static ɵdir: i0.ɵɵDirectiveDeclaration<ClrLayout, "[clrForm][clrLayout]", never, {
         "layout": {
@@ -6365,10 +6356,6 @@ export class ClrProgressBar {
     // (undocumented)
     set clrFade(value: boolean | string);
     // (undocumented)
-    set clrFlash(value: boolean | string);
-    // @deprecated (undocumented)
-    set clrFlashDanger(value: boolean | string);
-    // (undocumented)
     set clrLabeled(value: boolean | string);
     // (undocumented)
     set clrLoop(value: boolean | string);
@@ -6386,10 +6373,6 @@ export class ClrProgressBar {
     externalId: string | null;
     // (undocumented)
     get fadeClass(): boolean;
-    // (undocumented)
-    get flashClass(): boolean;
-    // (undocumented)
-    get flashDangerClass(): boolean;
     // (undocumented)
     get id(): string | undefined;
     set id(value: string);
@@ -6443,14 +6426,6 @@ export class ClrProgressBar {
         };
         "clrLoop": {
             "alias": "clrLoop";
-            "required": false;
-        };
-        "clrFlash": {
-            "alias": "clrFlash";
-            "required": false;
-        };
-        "clrFlashDanger": {
-            "alias": "clrFlashDanger";
             "required": false;
         };
     }, {}, never, never, false, never>;
@@ -8988,16 +8963,6 @@ export const controlLunIcon: IconShapeTuple;
 // @public (undocumented)
 export const controlLunIconName = "control-lun";
 
-// @public
-export interface ControlState {
-    readonly disabled: boolean;
-    readonly errors: ValidationErrors | null;
-    readonly invalid: boolean;
-    readonly status: FormControlStatus | null;
-    readonly touched: boolean;
-    readonly value: unknown;
-}
-
 // @public (undocumented)
 export const copyIcon: IconShapeTuple;
 
@@ -10752,10 +10717,6 @@ export class NgControlService implements OnDestroy {
     get hasMultipleControls(): boolean;
     // (undocumented)
     ngOnDestroy(): void;
-    // @internal
-    refreshStates(): void;
-    stateOf(control: NgControl): ControlState;
-    get states(): Signal<readonly ControlState[]>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<NgControlService, never>;
     // (undocumented)
@@ -12096,11 +12057,10 @@ export class WrappedColumn implements AfterViewInit, OnDestroy {
 }
 
 // @public (undocumented)
-export class WrappedFormControl<W> implements OnInit, DoCheck, AfterContentChecked, OnDestroy {
+export class WrappedFormControl<W> implements OnInit, DoCheck, OnDestroy {
     constructor(vcr: ViewContainerRef, wrapperType: Type<W>, injector: Injector, ngControl: NgControl | null, renderer: Renderer2, el: ElementRef<HTMLElement>);
     // (undocumented)
     protected controlIdService: ControlIdService;
-    protected readonly controlState: Signal<ControlState>;
     // (undocumented)
     protected el: ElementRef<HTMLElement>;
     // (undocumented)
@@ -12112,8 +12072,6 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, AfterContentCheck
     _id: string;
     // (undocumented)
     protected index: number;
-    // (undocumented)
-    ngAfterContentChecked(): void;
     // (undocumented)
     protected ngControlService: NgControlService | null;
     // (undocumented)
