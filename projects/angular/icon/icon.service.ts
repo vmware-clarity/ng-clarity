@@ -71,7 +71,7 @@ export class ClarityIcons {
       return;
     }
 
-    ClarityIcons.setIconRegistry({
+    ClarityIcons.setRegistry({
       ...currentRegistry,
       ...Object.fromEntries(newShapes),
     });
@@ -94,7 +94,7 @@ export class ClarityIcons {
       return;
     }
 
-    ClarityIcons.setIconRegistry({
+    ClarityIcons.setRegistry({
       ...ClarityIcons._registry,
       ...Object.fromEntries(newAliases),
     });
@@ -104,7 +104,7 @@ export class ClarityIcons {
     return iconShape[0];
   }
 
-  private static setIconRegistry(registry: IconRegistrySources) {
+  private static setRegistry(registry: IconRegistrySources) {
     ClarityIcons._registry = registry;
     registryUpdates.next();
   }
