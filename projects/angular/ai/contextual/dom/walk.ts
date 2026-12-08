@@ -19,7 +19,6 @@ import {
   resolveRole,
   roleCandidateSelector,
 } from './roles';
-import { usableSelectors } from './selectors';
 import {
   closestAcrossShadow,
   containsAcrossShadow,
@@ -85,7 +84,7 @@ export function collectContextTreeWithin(
     annotations,
     excludeTypes,
     excludeRoleCandidates: roleCandidateSelector(excludeTypes),
-    excludeSelector: usableSelectors(root, options.excludeSelectors),
+    excludeSelector: options.excludeSelectors.join(', '),
     referencedIds: new Map(),
     truncated: false,
     redactedDepth: 0,
@@ -123,17 +122,16 @@ export function isHiddenFromEngine(element: Element, excludeSelector = ''): bool
 
 /**
  * The element `root` selects, like `querySelector` but skipping what the walk would leave out, or `null` for the
- * whole page. A selector that matches nothing readable, or that the document rejects, selects nothing: it must not
- * widen the snapshot to the whole page.
+ * whole page. A selector that matches nothing readable selects nothing: it must not widen the snapshot to the whole
+ * page. An invalid selector throws the browser's SyntaxError.
  */
 export function viewScope(root: ParentNode, options: ResolvedSnapshotOptions): Element[] | null {
   if (!options.root) {
     return null;
   }
-  const excludeSelector = usableSelectors(root, options.excludeSelectors);
+  const excludeSelector = options.excludeSelectors.join(', ');
   const excludedRoles = new Set(options.excludeTypes);
-  const selector = usableSelectors(root, [options.root]);
-  const element = (selector ? queryRendered(root, selector) : []).find(
+  const element = queryRendered(root, options.root).find(
     // What keeps a region from the engine holds however the walk is pointed at it.
     candidate => !isHiddenFromEngine(candidate, excludeSelector) && !hasExcludedRole(candidate, excludedRoles)
   );
@@ -145,7 +143,7 @@ export function viewScope(root: ParentNode, options: ResolvedSnapshotOptions): E
  * walk would leave out. An annotated element inside another one is described within it.
  */
 function annotatedScope(root: ParentNode, view: Element[] | null, { options, annotations }: Walk): Element[] {
-  const excludeSelector = usableSelectors(root, options.excludeSelectors);
+  const excludeSelector = options.excludeSelectors.join(', ');
   const excludedRoles = new Set(options.excludeTypes);
   const scopes: ParentNode[] = view ?? [root];
   const candidates = Array.from(annotations.keys()).filter(

@@ -866,11 +866,6 @@ describe('collectContextTreeWithin, choosing what to collect', () => {
     expect(types(components)).toEqual(['main']);
   });
 
-  it('ignores a selector the document does not accept rather than failing the snapshot', () => {
-    const { components } = collectTree(PAGE, { excludeSelectors: ['[[nonsense'] });
-    expect(types(components)).toEqual(['banner', 'main', 'contentinfo']);
-  });
-
   it('describes only what the root selector picks out', () => {
     const { components } = collectTree(PAGE, { root: 'main' });
     expect(types(components)).toEqual(['main']);
@@ -923,14 +918,13 @@ describe('collectContextTreeWithin, choosing what to collect', () => {
     expect(json).toContain('Limit');
   });
 
-  it('describes nothing for a root selector the document rejects, rather than the whole page', () => {
-    expect(collectTree(PAGE, { root: '[[[' }).components).toEqual([]);
+  it('describes nothing for a root selector that matches nothing readable, rather than the whole page', () => {
     expect(collectTree(PAGE, { root: 'aside' }).components).toEqual([]);
   });
 
-  it('keeps every valid exclusion when one entry of excludeSelectors is invalid', () => {
-    const { components } = collectTree(PAGE, { excludeSelectors: ['[[[', 'header'] });
-    expect(types(components)).toEqual(['main', 'contentinfo']);
+  it('throws the browser error for an invalid selector', () => {
+    expect(() => collectTree(PAGE, { root: '[[[' })).toThrow(/not a valid selector/);
+    expect(() => collectTree(PAGE, { excludeSelectors: ['[[[', 'header'] })).toThrow(/not a valid selector/);
   });
 
   it('does not let a root selector reach into a region of an excluded role', () => {
