@@ -4872,8 +4872,6 @@ export class ClrHeader implements OnDestroy {
     get responsiveOverflowCommonString(): string;
     // (undocumented)
     role: string;
-    // @deprecated (undocumented)
-    toggleNav(navLevel: number): void;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrHeader, "clr-header", never, {
         "role": {
@@ -6350,10 +6348,6 @@ export class ClrProgressBar {
     // (undocumented)
     set clrFade(value: boolean | string);
     // (undocumented)
-    set clrFlash(value: boolean | string);
-    // @deprecated (undocumented)
-    set clrFlashDanger(value: boolean | string);
-    // (undocumented)
     set clrLabeled(value: boolean | string);
     // (undocumented)
     set clrLoop(value: boolean | string);
@@ -6371,10 +6365,6 @@ export class ClrProgressBar {
     externalId: string | null;
     // (undocumented)
     get fadeClass(): boolean;
-    // (undocumented)
-    get flashClass(): boolean;
-    // (undocumented)
-    get flashDangerClass(): boolean;
     // (undocumented)
     get id(): string | undefined;
     set id(value: string);
@@ -6428,14 +6418,6 @@ export class ClrProgressBar {
         };
         "clrLoop": {
             "alias": "clrLoop";
-            "required": false;
-        };
-        "clrFlash": {
-            "alias": "clrFlash";
-            "required": false;
-        };
-        "clrFlashDanger": {
-            "alias": "clrFlashDanger";
             "required": false;
         };
     }, {}, never, never, false, never>;
