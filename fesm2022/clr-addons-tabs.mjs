@@ -1,17 +1,17 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, Directive, EventEmitter, Host, HostBinding, Input, NgModule, Optional, Output, Self, ViewChildren } from "@angular/core";
-import * as i1$2 from "@clr/angular/layout/tabs";
-import { ClrTabLink, ClrTabsModule } from "@clr/angular/layout/tabs";
-import * as i3 from "@clr/addons/a11y";
-import { AppfxA11yModule, ZoomLevel } from "@clr/addons/a11y";
-import * as i1$1 from "@clr/addons/workflow/strings";
-import * as i2 from "@clr/angular/icon";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Directive, ElementRef, EventEmitter, Host, HostBinding, Input, NgModule, Optional, Output, Renderer2, Self, ViewChildren } from "@angular/core";
+import * as i3 from "@clr/angular/layout/tabs";
+import { ClrTab, ClrTabLink, ClrTabsModule } from "@clr/angular/layout/tabs";
+import * as i2 from "@clr/addons/a11y";
+import { AppfxA11yModule, ZoomLevel, ZoomLevelService } from "@clr/addons/a11y";
+import { WorkflowStrings } from "@clr/addons/workflow/strings";
+import * as i1$1 from "@clr/angular/icon";
 import { ClrIcon } from "@clr/angular/icon";
 import * as i1 from "@clr/addons/var";
-import { AppfxWorkflowCoreModule, RelevanceService, StepContainer, TabLayout, WorkflowModelManager } from "@clr/addons/var";
+import { AppfxWorkflowCoreModule, RelevanceService, StepContainer, TabLayout, WorkflowConfigurationService, WorkflowModelManager } from "@clr/addons/var";
 import { ReplaySubject, Subject, Subscription, combineLatest, of } from "rxjs";
 import { debounceTime, filter, map, shareReplay, switchMap, take, tap } from "rxjs/operators";
-import * as i6 from "@angular/common";
+import * as i5 from "@angular/common";
 import { CommonModule } from "@angular/common";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 var IfTabActiveDirective = class IfTabActiveDirective {
@@ -43,21 +43,21 @@ var IfTabActiveDirective = class IfTabActiveDirective {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: IfTabActiveDirective,
 			deps: [{
-				token: i1$2.ClrTab,
+				token: ClrTab,
 				host: true,
 				self: true
-			}, { token: i0.Renderer2 }],
+			}, { token: Renderer2 }],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
 	}
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: IfTabActiveDirective,
 			isStandalone: false,
 			selector: "[appfxIfTabActive]",
@@ -72,7 +72,7 @@ var IfTabActiveDirective = class IfTabActiveDirective {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: IfTabActiveDirective,
 	decorators: [{
@@ -83,9 +83,9 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [{
-		type: i1$2.ClrTab,
+		type: ClrTab,
 		decorators: [{ type: Host }, { type: Self }]
-	}, { type: i0.Renderer2 }],
+	}, { type: Renderer2 }],
 	propDecorators: {
 		appfxIfTabActiveChange: [{ type: Output }],
 		activeClass: [{ type: Input }],
@@ -108,17 +108,17 @@ var TabLinksComponent = class TabLinksComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: TabLinksComponent,
-			deps: [{ token: i1$1.WorkflowStrings }, { token: i0.ChangeDetectorRef }],
+			deps: [{ token: WorkflowStrings }, { token: ChangeDetectorRef }],
 			target: i0.ɵɵFactoryTarget.Component
 		});
 	}
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: TabLinksComponent,
 			isStandalone: false,
 			selector: "appfx-tab-links",
@@ -133,7 +133,7 @@ var TabLinksComponent = class TabLinksComponent {
 			styles: [":host .btn-show-tabs{cursor:pointer;display:inline-flex;border:0;background:transparent;padding-left:0;padding-top:0}:host .btn-show-tabs cds-icon{height:1.2rem;width:1rem;fill:var(--cds-alias-typography-color-400)}:host .btn-close-tabs{cursor:pointer;display:none;border:0;background:transparent;padding-left:0;margin-top:-.1rem}:host .btn-close-tabs cds-icon{height:1.2rem;width:1rem;fill:var(--cds-alias-typography-color-400)}:host .nav-step-title-wrapper{display:inline-flex}:host .nav-step-title-wrapper .nav-step-title{margin:0;padding:0 .15rem}:host.opened .btn-show-tabs{display:none}:host.opened .btn-close-tabs{display:inline-block}:host.opened .nav-step-title-wrapper{display:none}\n"],
 			dependencies: [{
 				kind: "component",
-				type: i2.ClrIcon,
+				type: i1$1.ClrIcon,
 				selector: "clr-icon, cds-icon",
 				inputs: [
 					"shape",
@@ -153,7 +153,7 @@ var TabLinksComponent = class TabLinksComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: TabLinksComponent,
 	decorators: [{
@@ -166,7 +166,7 @@ i0.ɵɵngDeclareClassMetadata({
 			styles: [":host .btn-show-tabs{cursor:pointer;display:inline-flex;border:0;background:transparent;padding-left:0;padding-top:0}:host .btn-show-tabs cds-icon{height:1.2rem;width:1rem;fill:var(--cds-alias-typography-color-400)}:host .btn-close-tabs{cursor:pointer;display:none;border:0;background:transparent;padding-left:0;margin-top:-.1rem}:host .btn-close-tabs cds-icon{height:1.2rem;width:1rem;fill:var(--cds-alias-typography-color-400)}:host .nav-step-title-wrapper{display:inline-flex}:host .nav-step-title-wrapper .nav-step-title{margin:0;padding:0 .15rem}:host.opened .btn-show-tabs{display:none}:host.opened .btn-close-tabs{display:inline-block}:host.opened .nav-step-title-wrapper{display:none}\n"]
 		}]
 	}],
-	ctorParameters: () => [{ type: i1$1.WorkflowStrings }, { type: i0.ChangeDetectorRef }],
+	ctorParameters: () => [{ type: WorkflowStrings }, { type: ChangeDetectorRef }],
 	propDecorators: {
 		opened: [{ type: Input }, {
 			type: HostBinding,
@@ -203,16 +203,16 @@ var RenderAsButtonDirective = class RenderAsButtonDirective {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: RenderAsButtonDirective,
 			deps: [
 				{
-					token: i1$2.ClrTabLink,
+					token: ClrTabLink,
 					host: true
 				},
-				{ token: i0.Renderer2 },
-				{ token: i0.ElementRef }
+				{ token: Renderer2 },
+				{ token: ElementRef }
 			],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
@@ -220,7 +220,7 @@ var RenderAsButtonDirective = class RenderAsButtonDirective {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: RenderAsButtonDirective,
 			isStandalone: false,
 			selector: "[renderAsButton]",
@@ -232,7 +232,7 @@ var RenderAsButtonDirective = class RenderAsButtonDirective {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: RenderAsButtonDirective,
 	decorators: [{
@@ -244,11 +244,11 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{
-			type: i1$2.ClrTabLink,
+			type: ClrTabLink,
 			decorators: [{ type: Host }]
 		},
-		{ type: i0.Renderer2 },
-		{ type: i0.ElementRef }
+		{ type: Renderer2 },
+		{ type: ElementRef }
 	],
 	propDecorators: { renderAsButton: [{ type: Input }] }
 });
@@ -450,17 +450,17 @@ var TabsComponent = class TabsComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: TabsComponent,
 			deps: [
-				{ token: i1.WorkflowModelManager },
-				{ token: i1.RelevanceService },
-				{ token: i0.ChangeDetectorRef },
-				{ token: i1$1.WorkflowStrings },
-				{ token: i1.WorkflowConfigurationService },
+				{ token: WorkflowModelManager },
+				{ token: RelevanceService },
+				{ token: ChangeDetectorRef },
+				{ token: WorkflowStrings },
+				{ token: WorkflowConfigurationService },
 				{
-					token: i3.ZoomLevelService,
+					token: ZoomLevelService,
 					optional: true
 				}
 			],
@@ -470,7 +470,7 @@ var TabsComponent = class TabsComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: TabsComponent,
 			isStandalone: false,
 			selector: "appfx-tabs",
@@ -528,35 +528,35 @@ var TabsComponent = class TabsComponent {
 				},
 				{
 					kind: "directive",
-					type: i3.OverflowClrTabsDirective,
+					type: i2.OverflowClrTabsDirective,
 					selector: "clr-tabs [appfxOverflowTabs]"
 				},
 				{
 					kind: "component",
-					type: i1$2.ClrTabContent,
+					type: i3.ClrTabContent,
 					selector: "clr-tab-content",
 					inputs: ["id"]
 				},
 				{
 					kind: "component",
-					type: i1$2.ClrTab,
+					type: i3.ClrTab,
 					selector: "clr-tab"
 				},
 				{
 					kind: "component",
-					type: i1$2.ClrTabs,
+					type: i3.ClrTabs,
 					selector: "clr-tabs",
 					inputs: ["clrLayout"]
 				},
 				{
 					kind: "directive",
-					type: i1$2.ClrTabLink,
+					type: i3.ClrTabLink,
 					selector: "[clrTabLink]",
 					inputs: ["id", "clrTabLinkInOverflow"]
 				},
 				{
 					kind: "component",
-					type: i2.ClrIcon,
+					type: i1$1.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -572,13 +572,13 @@ var TabsComponent = class TabsComponent {
 				},
 				{
 					kind: "directive",
-					type: i6.NgClass,
+					type: i5.NgClass,
 					selector: "[ngClass]",
 					inputs: ["class", "ngClass"]
 				},
 				{
 					kind: "directive",
-					type: i6.NgForOf,
+					type: i5.NgForOf,
 					selector: "[ngFor][ngForOf]",
 					inputs: [
 						"ngForOf",
@@ -588,7 +588,7 @@ var TabsComponent = class TabsComponent {
 				},
 				{
 					kind: "directive",
-					type: i6.NgIf,
+					type: i5.NgIf,
 					selector: "[ngIf]",
 					inputs: [
 						"ngIf",
@@ -623,7 +623,7 @@ var TabsComponent = class TabsComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: TabsComponent,
 	decorators: [{
@@ -638,13 +638,13 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i1.WorkflowModelManager },
-		{ type: i1.RelevanceService },
-		{ type: i0.ChangeDetectorRef },
-		{ type: i1$1.WorkflowStrings },
-		{ type: i1.WorkflowConfigurationService },
+		{ type: WorkflowModelManager },
+		{ type: RelevanceService },
+		{ type: ChangeDetectorRef },
+		{ type: WorkflowStrings },
+		{ type: WorkflowConfigurationService },
 		{
-			type: i3.ZoomLevelService,
+			type: ZoomLevelService,
 			decorators: [{ type: Optional }]
 		}
 	],
@@ -684,7 +684,7 @@ var AppfxTabsModule = class AppfxTabsModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxTabsModule,
 			deps: [],
@@ -694,7 +694,7 @@ var AppfxTabsModule = class AppfxTabsModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxTabsModule,
 			declarations: [
@@ -722,7 +722,7 @@ var AppfxTabsModule = class AppfxTabsModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxTabsModule,
 			imports: [
@@ -737,7 +737,7 @@ var AppfxTabsModule = class AppfxTabsModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: AppfxTabsModule,
 	decorators: [{

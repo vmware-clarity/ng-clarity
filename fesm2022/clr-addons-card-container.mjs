@@ -1,19 +1,18 @@
-import * as i7 from "@angular/cdk/drag-drop";
+import * as i2 from "@angular/cdk/drag-drop";
 import { CdkDrag, CdkDropList, DragDropModule } from "@angular/cdk/drag-drop";
 import * as i6 from "@angular/common";
 import { CommonModule } from "@angular/common";
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Injectable, Input, NgModule, Optional, Output, ViewChild, ViewContainerRef } from "@angular/core";
-import * as i8 from "@clr/addons/translate";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, EventEmitter, Injectable, Input, IterableDiffers, NgModule, Optional, Output, Renderer2, ViewChild, ViewContainerRef } from "@angular/core";
+import * as i3$1 from "@clr/addons/translate";
 import { AppfxTranslateModule, AppfxTranslateService, appfxMissingTranslationToken, appfxTranslationsToken, defaultMissingTranslationHandler } from "@clr/addons/translate";
 import * as i3 from "@clr/angular/forms/checkbox";
 import { ClrCheckboxModule } from "@clr/angular/forms/checkbox";
 import * as i4 from "@clr/angular/popover/dropdown";
 import { ClrDropdownModule } from "@clr/angular/popover/dropdown";
-import * as i5$1 from "@clr/addons/a11y";
-import { a11ykeys } from "@clr/addons/a11y";
-import * as i1$1 from "@clr/addons/drag-and-drop";
-import * as i6$1 from "@clr/angular/icon";
+import { ZoomLevelService, a11ykeys } from "@clr/addons/a11y";
+import { DragAndDropGroupService } from "@clr/addons/drag-and-drop";
+import * as i1$1 from "@clr/angular/icon";
 import { ClarityIcons, cogIcon, dragHandleIcon } from "@clr/angular/icon";
 import { noopAnimations } from "@clr/angular/utils";
 import { Subscription, of } from "rxjs";
@@ -92,7 +91,7 @@ var PersistenceService = class PersistenceService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: PersistenceService,
 			deps: [],
@@ -102,7 +101,7 @@ var PersistenceService = class PersistenceService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: PersistenceService
 		});
@@ -110,7 +109,7 @@ var PersistenceService = class PersistenceService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: PersistenceService,
 	decorators: [{ type: Injectable }]
@@ -214,7 +213,7 @@ var ContainerService = class ContainerService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ContainerService,
 			deps: [{ token: PersistenceService }],
@@ -224,7 +223,7 @@ var ContainerService = class ContainerService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ContainerService
 		});
@@ -232,7 +231,7 @@ var ContainerService = class ContainerService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ContainerService,
 	decorators: [{ type: Injectable }],
@@ -280,7 +279,7 @@ var A11yService = class A11yService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: A11yService,
 			deps: [{ token: ContainerService }],
@@ -290,7 +289,7 @@ var A11yService = class A11yService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: A11yService
 		});
@@ -298,7 +297,7 @@ var A11yService = class A11yService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: A11yService,
 	decorators: [{ type: Injectable }],
@@ -321,7 +320,7 @@ var DragDropService = class DragDropService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DragDropService,
 			deps: [{ token: ContainerService }],
@@ -331,7 +330,7 @@ var DragDropService = class DragDropService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DragDropService
 		});
@@ -339,7 +338,7 @@ var DragDropService = class DragDropService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DragDropService,
 	decorators: [{ type: Injectable }],
@@ -383,17 +382,17 @@ var LayoutService = class LayoutService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: LayoutService,
-			deps: [{ token: i0.Renderer2 }],
+			deps: [{ token: Renderer2 }],
 			target: i0.ɵɵFactoryTarget.Injectable
 		});
 	}
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: LayoutService
 		});
@@ -401,11 +400,11 @@ var LayoutService = class LayoutService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: LayoutService,
 	decorators: [{ type: Injectable }],
-	ctorParameters: () => [{ type: i0.Renderer2 }]
+	ctorParameters: () => [{ type: Renderer2 }]
 });
 var AppfxCardComponent = class AppfxCardComponent {
 	constructor(el, groupService, layoutService, dragDropService, a11yService, changeDetector, zoomLevelService) {
@@ -501,18 +500,18 @@ var AppfxCardComponent = class AppfxCardComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxCardComponent,
 			deps: [
-				{ token: i0.ElementRef },
-				{ token: i1$1.DragAndDropGroupService },
+				{ token: ElementRef },
+				{ token: DragAndDropGroupService },
 				{ token: LayoutService },
 				{ token: DragDropService },
 				{ token: A11yService },
-				{ token: i0.ChangeDetectorRef },
+				{ token: ChangeDetectorRef },
 				{
-					token: i5$1.ZoomLevelService,
+					token: ZoomLevelService,
 					optional: true
 				}
 			],
@@ -522,7 +521,7 @@ var AppfxCardComponent = class AppfxCardComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: AppfxCardComponent,
 			isStandalone: false,
 			selector: "appfx-card",
@@ -571,7 +570,7 @@ var AppfxCardComponent = class AppfxCardComponent {
 			dependencies: [
 				{
 					kind: "component",
-					type: i6$1.ClrIcon,
+					type: i1$1.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -587,7 +586,7 @@ var AppfxCardComponent = class AppfxCardComponent {
 				},
 				{
 					kind: "directive",
-					type: i7.CdkDropList,
+					type: i2.CdkDropList,
 					selector: "[cdkDropList], cdk-drop-list",
 					inputs: [
 						"cdkDropListConnectedTo",
@@ -614,7 +613,7 @@ var AppfxCardComponent = class AppfxCardComponent {
 				},
 				{
 					kind: "directive",
-					type: i7.CdkDrag,
+					type: i2.CdkDrag,
 					selector: "[cdkDrag]",
 					inputs: [
 						"cdkDragData",
@@ -642,19 +641,19 @@ var AppfxCardComponent = class AppfxCardComponent {
 				},
 				{
 					kind: "directive",
-					type: i7.CdkDragHandle,
+					type: i2.CdkDragHandle,
 					selector: "[cdkDragHandle]",
 					inputs: ["cdkDragHandleDisabled"]
 				},
 				{
 					kind: "directive",
-					type: i7.CdkDragPlaceholder,
+					type: i2.CdkDragPlaceholder,
 					selector: "ng-template[cdkDragPlaceholder]",
 					inputs: ["data"]
 				},
 				{
 					kind: "pipe",
-					type: i8.TranslatePipe,
+					type: i3$1.TranslatePipe,
 					name: "translate"
 				}
 			],
@@ -664,7 +663,7 @@ var AppfxCardComponent = class AppfxCardComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: AppfxCardComponent,
 	decorators: [{
@@ -689,14 +688,14 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i0.ElementRef },
-		{ type: i1$1.DragAndDropGroupService },
+		{ type: ElementRef },
+		{ type: DragAndDropGroupService },
 		{ type: LayoutService },
 		{ type: DragDropService },
 		{ type: A11yService },
-		{ type: i0.ChangeDetectorRef },
+		{ type: ChangeDetectorRef },
 		{
-			type: i5$1.ZoomLevelService,
+			type: ZoomLevelService,
 			decorators: [{ type: Optional }]
 		}
 	],
@@ -780,7 +779,7 @@ var AppfxCardContainerSettingsComponent = class AppfxCardContainerSettingsCompon
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxCardContainerSettingsComponent,
 			deps: [],
@@ -790,7 +789,7 @@ var AppfxCardContainerSettingsComponent = class AppfxCardContainerSettingsCompon
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: AppfxCardContainerSettingsComponent,
 			isStandalone: false,
 			selector: "appfx-card-container-settings",
@@ -819,7 +818,7 @@ var AppfxCardContainerSettingsComponent = class AppfxCardContainerSettingsCompon
 				},
 				{
 					kind: "component",
-					type: i6$1.ClrIcon,
+					type: i1$1.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -889,7 +888,7 @@ var AppfxCardContainerSettingsComponent = class AppfxCardContainerSettingsCompon
 				},
 				{
 					kind: "pipe",
-					type: i8.TranslatePipe,
+					type: i3$1.TranslatePipe,
 					name: "translate"
 				}
 			],
@@ -899,7 +898,7 @@ var AppfxCardContainerSettingsComponent = class AppfxCardContainerSettingsCompon
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: AppfxCardContainerSettingsComponent,
 	decorators: [{
@@ -1023,13 +1022,13 @@ var AppfxCardContainerComponent = class AppfxCardContainerComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxCardContainerComponent,
 			deps: [
 				{ token: ContainerService },
 				{ token: PersistenceService },
-				{ token: i0.IterableDiffers }
+				{ token: IterableDiffers }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -1037,7 +1036,7 @@ var AppfxCardContainerComponent = class AppfxCardContainerComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: AppfxCardContainerComponent,
 			isStandalone: false,
 			selector: "appfx-card-container",
@@ -1088,7 +1087,7 @@ var AppfxCardContainerComponent = class AppfxCardContainerComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: AppfxCardContainerComponent,
 	decorators: [{
@@ -1111,7 +1110,7 @@ i0.ɵɵngDeclareClassMetadata({
 	ctorParameters: () => [
 		{ type: ContainerService },
 		{ type: PersistenceService },
-		{ type: i0.IterableDiffers }
+		{ type: IterableDiffers }
 	],
 	propDecorators: {
 		containerId: [{ type: Input }],
@@ -1132,7 +1131,7 @@ var AppfxCardContainerModule = class AppfxCardContainerModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxCardContainerModule,
 			deps: [],
@@ -1142,7 +1141,7 @@ var AppfxCardContainerModule = class AppfxCardContainerModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxCardContainerModule,
 			declarations: [
@@ -1167,7 +1166,7 @@ var AppfxCardContainerModule = class AppfxCardContainerModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxCardContainerModule,
 			imports: [
@@ -1182,7 +1181,7 @@ var AppfxCardContainerModule = class AppfxCardContainerModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: AppfxCardContainerModule,
 	decorators: [{

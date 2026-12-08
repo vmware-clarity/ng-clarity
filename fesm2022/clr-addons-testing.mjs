@@ -12,7 +12,7 @@ var MockRequiredFieldLegendComponent = class MockRequiredFieldLegendComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockRequiredFieldLegendComponent,
 			deps: [],
@@ -22,7 +22,7 @@ var MockRequiredFieldLegendComponent = class MockRequiredFieldLegendComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockRequiredFieldLegendComponent,
 			isStandalone: false,
 			selector: "appfx-required-field-legend",
@@ -35,7 +35,7 @@ var MockRequiredFieldLegendComponent = class MockRequiredFieldLegendComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockRequiredFieldLegendComponent,
 	decorators: [{
@@ -52,7 +52,7 @@ var MockRequiredFieldLegendStandaloneComponent = class MockRequiredFieldLegendSt
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockRequiredFieldLegendStandaloneComponent,
 			deps: null,
@@ -62,7 +62,7 @@ var MockRequiredFieldLegendStandaloneComponent = class MockRequiredFieldLegendSt
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockRequiredFieldLegendStandaloneComponent,
 			isStandalone: true,
 			selector: "appfx-required-field-legend",
@@ -76,7 +76,7 @@ var MockRequiredFieldLegendStandaloneComponent = class MockRequiredFieldLegendSt
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockRequiredFieldLegendStandaloneComponent,
 	decorators: [{
@@ -104,7 +104,7 @@ var MockAppfxCardContainerComponent = class MockAppfxCardContainerComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockAppfxCardContainerComponent,
 			deps: [],
@@ -114,7 +114,7 @@ var MockAppfxCardContainerComponent = class MockAppfxCardContainerComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockAppfxCardContainerComponent,
 			isStandalone: false,
 			selector: "appfx-card-container",
@@ -134,7 +134,7 @@ var MockAppfxCardContainerComponent = class MockAppfxCardContainerComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockAppfxCardContainerComponent,
 	decorators: [{
@@ -158,7 +158,7 @@ var MockAppfxCardContainerStandaloneComponent = class MockAppfxCardContainerStan
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockAppfxCardContainerStandaloneComponent,
 			deps: null,
@@ -168,7 +168,7 @@ var MockAppfxCardContainerStandaloneComponent = class MockAppfxCardContainerStan
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockAppfxCardContainerStandaloneComponent,
 			isStandalone: true,
 			selector: "appfx-card-container",
@@ -182,7 +182,7 @@ var MockAppfxCardContainerStandaloneComponent = class MockAppfxCardContainerStan
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockAppfxCardContainerStandaloneComponent,
 	decorators: [{
@@ -225,7 +225,7 @@ var MockCardContainerComponent = class MockCardContainerComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockCardContainerComponent,
 			deps: [],
@@ -235,7 +235,7 @@ var MockCardContainerComponent = class MockCardContainerComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockCardContainerComponent,
 			isStandalone: false,
 			selector: "ng-component",
@@ -263,7 +263,7 @@ var MockCardContainerComponent = class MockCardContainerComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockCardContainerComponent,
 	decorators: [{
@@ -296,17 +296,17 @@ var SampleCardComponent = class SampleCardComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: SampleCardComponent,
-			deps: [{ token: i0.ElementRef }],
+			deps: [{ token: ElementRef }],
 			target: i0.ɵɵFactoryTarget.Component
 		});
 	}
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: SampleCardComponent,
 			isStandalone: false,
 			selector: "ng-component",
@@ -327,7 +327,7 @@ var SampleCardComponent = class SampleCardComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: SampleCardComponent,
 	decorators: [{
@@ -346,7 +346,7 @@ i0.ɵɵngDeclareClassMetadata({
   `
 		}]
 	}],
-	ctorParameters: () => [{ type: i0.ElementRef }]
+	ctorParameters: () => [{ type: ElementRef }]
 });
 var SampleCardWithoutFooterComponent = class SampleCardWithoutFooterComponent {
 	constructor(el) {
@@ -355,17 +355,17 @@ var SampleCardWithoutFooterComponent = class SampleCardWithoutFooterComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: SampleCardWithoutFooterComponent,
-			deps: [{ token: i0.ElementRef }],
+			deps: [{ token: ElementRef }],
 			target: i0.ɵɵFactoryTarget.Component
 		});
 	}
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: SampleCardWithoutFooterComponent,
 			isStandalone: false,
 			selector: "ng-component",
@@ -385,7 +385,7 @@ var SampleCardWithoutFooterComponent = class SampleCardWithoutFooterComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: SampleCardWithoutFooterComponent,
 	decorators: [{
@@ -403,7 +403,7 @@ i0.ɵɵngDeclareClassMetadata({
   `
 		}]
 	}],
-	ctorParameters: () => [{ type: i0.ElementRef }]
+	ctorParameters: () => [{ type: ElementRef }]
 });
 var SampleCardWithoutHeaderComponent = class SampleCardWithoutHeaderComponent {
 	constructor(el) {
@@ -412,17 +412,17 @@ var SampleCardWithoutHeaderComponent = class SampleCardWithoutHeaderComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: SampleCardWithoutHeaderComponent,
-			deps: [{ token: i0.ElementRef }],
+			deps: [{ token: ElementRef }],
 			target: i0.ɵɵFactoryTarget.Component
 		});
 	}
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: SampleCardWithoutHeaderComponent,
 			isStandalone: false,
 			selector: "ng-component",
@@ -442,7 +442,7 @@ var SampleCardWithoutHeaderComponent = class SampleCardWithoutHeaderComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: SampleCardWithoutHeaderComponent,
 	decorators: [{
@@ -460,7 +460,7 @@ i0.ɵɵngDeclareClassMetadata({
   `
 		}]
 	}],
-	ctorParameters: () => [{ type: i0.ElementRef }]
+	ctorParameters: () => [{ type: ElementRef }]
 });
 var MockElementRef = class extends ElementRef {
 	constructor() {
@@ -542,7 +542,7 @@ var MockAppfxDatagridComponent = class MockAppfxDatagridComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockAppfxDatagridComponent,
 			deps: [],
@@ -552,7 +552,7 @@ var MockAppfxDatagridComponent = class MockAppfxDatagridComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockAppfxDatagridComponent,
 			isStandalone: false,
 			selector: "appfx-datagrid",
@@ -612,7 +612,7 @@ var MockAppfxDatagridComponent = class MockAppfxDatagridComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockAppfxDatagridComponent,
 	decorators: [{
@@ -674,7 +674,7 @@ var MockStandaloneDatagridComponent = class MockStandaloneDatagridComponent exte
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockStandaloneDatagridComponent,
 			deps: null,
@@ -684,7 +684,7 @@ var MockStandaloneDatagridComponent = class MockStandaloneDatagridComponent exte
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockStandaloneDatagridComponent,
 			isStandalone: true,
 			selector: "appfx-datagrid",
@@ -698,7 +698,7 @@ var MockStandaloneDatagridComponent = class MockStandaloneDatagridComponent exte
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockStandaloneDatagridComponent,
 	decorators: [{
@@ -721,7 +721,7 @@ var MockDatagridActionBarComponent = class MockDatagridActionBarComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockDatagridActionBarComponent,
 			deps: [],
@@ -731,7 +731,7 @@ var MockDatagridActionBarComponent = class MockDatagridActionBarComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockDatagridActionBarComponent,
 			isStandalone: false,
 			selector: "appfx-datagrid-action-bar",
@@ -757,7 +757,7 @@ var MockDatagridActionBarComponent = class MockDatagridActionBarComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockDatagridActionBarComponent,
 	decorators: [{
@@ -797,7 +797,7 @@ var MockDatagridCellContainerComponent = class MockDatagridCellContainerComponen
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockDatagridCellContainerComponent,
 			deps: [],
@@ -807,7 +807,7 @@ var MockDatagridCellContainerComponent = class MockDatagridCellContainerComponen
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockDatagridCellContainerComponent,
 			isStandalone: false,
 			selector: "appfx-dg-cell-container",
@@ -837,7 +837,7 @@ var MockDatagridCellContainerComponent = class MockDatagridCellContainerComponen
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockDatagridCellContainerComponent,
 	decorators: [{
@@ -872,7 +872,7 @@ var MockDatagridColumnToggleComponent = class MockDatagridColumnToggleComponent 
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockDatagridColumnToggleComponent,
 			deps: [],
@@ -882,7 +882,7 @@ var MockDatagridColumnToggleComponent = class MockDatagridColumnToggleComponent 
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockDatagridColumnToggleComponent,
 			isStandalone: false,
 			selector: "appfx-dg-column-toggle",
@@ -896,7 +896,7 @@ var MockDatagridColumnToggleComponent = class MockDatagridColumnToggleComponent 
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockDatagridColumnToggleComponent,
 	decorators: [{
@@ -914,7 +914,7 @@ var MockDatagridPersistSettingsDirective = class MockDatagridPersistSettingsDire
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockDatagridPersistSettingsDirective,
 			deps: [],
@@ -924,7 +924,7 @@ var MockDatagridPersistSettingsDirective = class MockDatagridPersistSettingsDire
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockDatagridPersistSettingsDirective,
 			isStandalone: false,
 			selector: "appfx-datagrid[appfxPersistDatagridSettings]",
@@ -939,7 +939,7 @@ var MockDatagridPersistSettingsDirective = class MockDatagridPersistSettingsDire
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockDatagridPersistSettingsDirective,
 	decorators: [{
@@ -959,7 +959,7 @@ var MockDatagridPreserveSelectionDirective = class MockDatagridPreserveSelection
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockDatagridPreserveSelectionDirective,
 			deps: [],
@@ -969,7 +969,7 @@ var MockDatagridPreserveSelectionDirective = class MockDatagridPreserveSelection
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockDatagridPreserveSelectionDirective,
 			isStandalone: false,
 			selector: "[appfxPreserveSelection]",
@@ -980,7 +980,7 @@ var MockDatagridPreserveSelectionDirective = class MockDatagridPreserveSelection
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockDatagridPreserveSelectionDirective,
 	decorators: [{
@@ -1374,7 +1374,7 @@ var MockIsRowSelectablePipe = class MockIsRowSelectablePipe {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockIsRowSelectablePipe,
 			deps: [],
@@ -1384,7 +1384,7 @@ var MockIsRowSelectablePipe = class MockIsRowSelectablePipe {
 	static {
 		this.ɵpipe = i0.ɵɵngDeclarePipe({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockIsRowSelectablePipe,
 			isStandalone: false,
@@ -1394,7 +1394,7 @@ var MockIsRowSelectablePipe = class MockIsRowSelectablePipe {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockIsRowSelectablePipe,
 	decorators: [{
@@ -1418,7 +1418,7 @@ var MockDatagridFiltersComponent = class MockDatagridFiltersComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockDatagridFiltersComponent,
 			deps: [],
@@ -1428,7 +1428,7 @@ var MockDatagridFiltersComponent = class MockDatagridFiltersComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockDatagridFiltersComponent,
 			isStandalone: false,
 			selector: "appfx-datagrid-filters",
@@ -1454,7 +1454,7 @@ var MockDatagridFiltersComponent = class MockDatagridFiltersComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockDatagridFiltersComponent,
 	decorators: [{
@@ -1482,7 +1482,7 @@ var MockDatagridFiltersStandaloneComponent = class MockDatagridFiltersStandalone
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockDatagridFiltersStandaloneComponent,
 			deps: null,
@@ -1492,7 +1492,7 @@ var MockDatagridFiltersStandaloneComponent = class MockDatagridFiltersStandalone
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockDatagridFiltersStandaloneComponent,
 			isStandalone: true,
 			selector: "appfx-datagrid-filters",
@@ -1506,7 +1506,7 @@ var MockDatagridFiltersStandaloneComponent = class MockDatagridFiltersStandalone
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockDatagridFiltersStandaloneComponent,
 	decorators: [{
@@ -1528,7 +1528,7 @@ var MockAppfxDialogComponent = class MockAppfxDialogComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockAppfxDialogComponent,
 			deps: [],
@@ -1538,7 +1538,7 @@ var MockAppfxDialogComponent = class MockAppfxDialogComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockAppfxDialogComponent,
 			isStandalone: false,
 			selector: "appfx-dialog",
@@ -1573,7 +1573,7 @@ var MockAppfxDialogComponent = class MockAppfxDialogComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockAppfxDialogComponent,
 	decorators: [{
@@ -1610,7 +1610,7 @@ var MockAppfxDialogStandaloneComponent = class MockAppfxDialogStandaloneComponen
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockAppfxDialogStandaloneComponent,
 			deps: null,
@@ -1620,7 +1620,7 @@ var MockAppfxDialogStandaloneComponent = class MockAppfxDialogStandaloneComponen
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockAppfxDialogStandaloneComponent,
 			isStandalone: true,
 			selector: "appfx-dialog",
@@ -1634,7 +1634,7 @@ var MockAppfxDialogStandaloneComponent = class MockAppfxDialogStandaloneComponen
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockAppfxDialogStandaloneComponent,
 	decorators: [{
@@ -1651,7 +1651,7 @@ var MockAppfxDialogHeaderComponent = class MockAppfxDialogHeaderComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockAppfxDialogHeaderComponent,
 			deps: [],
@@ -1661,7 +1661,7 @@ var MockAppfxDialogHeaderComponent = class MockAppfxDialogHeaderComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockAppfxDialogHeaderComponent,
 			isStandalone: false,
 			selector: "appfx-dialog-header",
@@ -1674,7 +1674,7 @@ var MockAppfxDialogHeaderComponent = class MockAppfxDialogHeaderComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockAppfxDialogHeaderComponent,
 	decorators: [{
@@ -1691,7 +1691,7 @@ var MockAppfxDialogHeaderStandaloneComponent = class MockAppfxDialogHeaderStanda
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockAppfxDialogHeaderStandaloneComponent,
 			deps: null,
@@ -1701,7 +1701,7 @@ var MockAppfxDialogHeaderStandaloneComponent = class MockAppfxDialogHeaderStanda
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockAppfxDialogHeaderStandaloneComponent,
 			isStandalone: true,
 			selector: "appfx-dialog-header",
@@ -1715,7 +1715,7 @@ var MockAppfxDialogHeaderStandaloneComponent = class MockAppfxDialogHeaderStanda
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockAppfxDialogHeaderStandaloneComponent,
 	decorators: [{
@@ -1736,7 +1736,7 @@ var MockAppfxMenuActionComponent = class MockAppfxMenuActionComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockAppfxMenuActionComponent,
 			deps: [],
@@ -1746,7 +1746,7 @@ var MockAppfxMenuActionComponent = class MockAppfxMenuActionComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockAppfxMenuActionComponent,
 			isStandalone: false,
 			selector: "appfx-menu-action",
@@ -1767,7 +1767,7 @@ var MockAppfxMenuActionComponent = class MockAppfxMenuActionComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockAppfxMenuActionComponent,
 	decorators: [{
@@ -1792,7 +1792,7 @@ var MockAppfxMenuActionStandaloneComponent = class MockAppfxMenuActionStandalone
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockAppfxMenuActionStandaloneComponent,
 			deps: null,
@@ -1802,7 +1802,7 @@ var MockAppfxMenuActionStandaloneComponent = class MockAppfxMenuActionStandalone
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockAppfxMenuActionStandaloneComponent,
 			isStandalone: true,
 			selector: "appfx-menu-action",
@@ -1816,7 +1816,7 @@ var MockAppfxMenuActionStandaloneComponent = class MockAppfxMenuActionStandalone
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockAppfxMenuActionStandaloneComponent,
 	decorators: [{
@@ -1837,7 +1837,7 @@ var MockAppfxMenuComponent = class MockAppfxMenuComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockAppfxMenuComponent,
 			deps: [],
@@ -1847,7 +1847,7 @@ var MockAppfxMenuComponent = class MockAppfxMenuComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockAppfxMenuComponent,
 			isStandalone: false,
 			selector: "appfx-menu",
@@ -1865,7 +1865,7 @@ var MockAppfxMenuComponent = class MockAppfxMenuComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockAppfxMenuComponent,
 	decorators: [{
@@ -1887,7 +1887,7 @@ var MockAppfxMenuStandaloneComponent = class MockAppfxMenuStandaloneComponent ex
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockAppfxMenuStandaloneComponent,
 			deps: null,
@@ -1897,7 +1897,7 @@ var MockAppfxMenuStandaloneComponent = class MockAppfxMenuStandaloneComponent ex
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockAppfxMenuStandaloneComponent,
 			isStandalone: true,
 			selector: "appfx-menu",
@@ -1911,7 +1911,7 @@ var MockAppfxMenuStandaloneComponent = class MockAppfxMenuStandaloneComponent ex
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockAppfxMenuStandaloneComponent,
 	decorators: [{
@@ -1928,7 +1928,7 @@ var MockPropertyViewComponent = class MockPropertyViewComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockPropertyViewComponent,
 			deps: [],
@@ -1938,7 +1938,7 @@ var MockPropertyViewComponent = class MockPropertyViewComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockPropertyViewComponent,
 			isStandalone: false,
 			selector: "appfx-property-view",
@@ -1955,7 +1955,7 @@ var MockPropertyViewComponent = class MockPropertyViewComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockPropertyViewComponent,
 	decorators: [{
@@ -1976,7 +1976,7 @@ var MockPropertyViewStandaloneComponent = class MockPropertyViewStandaloneCompon
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockPropertyViewStandaloneComponent,
 			deps: null,
@@ -1986,7 +1986,7 @@ var MockPropertyViewStandaloneComponent = class MockPropertyViewStandaloneCompon
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockPropertyViewStandaloneComponent,
 			isStandalone: true,
 			selector: "appfx-property-view",
@@ -2000,7 +2000,7 @@ var MockPropertyViewStandaloneComponent = class MockPropertyViewStandaloneCompon
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockPropertyViewStandaloneComponent,
 	decorators: [{
@@ -2024,7 +2024,7 @@ var MockPropertyViewStrings = class MockPropertyViewStrings extends PropertyView
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockPropertyViewStrings,
 			deps: null,
@@ -2034,7 +2034,7 @@ var MockPropertyViewStrings = class MockPropertyViewStrings extends PropertyView
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockPropertyViewStrings
 		});
@@ -2042,7 +2042,7 @@ var MockPropertyViewStrings = class MockPropertyViewStrings extends PropertyView
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockPropertyViewStrings,
 	decorators: [{ type: Injectable }]
@@ -2065,7 +2065,7 @@ var MockStepperComponent = class MockStepperComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockStepperComponent,
 			deps: [],
@@ -2075,7 +2075,7 @@ var MockStepperComponent = class MockStepperComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockStepperComponent,
 			isStandalone: false,
 			selector: "appfx-stepper",
@@ -2097,7 +2097,7 @@ var MockStepperComponent = class MockStepperComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockStepperComponent,
 	decorators: [{
@@ -2121,7 +2121,7 @@ var MockStepperStandaloneComponent = class MockStepperStandaloneComponent extend
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockStepperStandaloneComponent,
 			deps: null,
@@ -2131,7 +2131,7 @@ var MockStepperStandaloneComponent = class MockStepperStandaloneComponent extend
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockStepperStandaloneComponent,
 			isStandalone: true,
 			selector: "appfx-stepper",
@@ -2145,7 +2145,7 @@ var MockStepperStandaloneComponent = class MockStepperStandaloneComponent extend
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockStepperStandaloneComponent,
 	decorators: [{
@@ -2221,7 +2221,7 @@ var MockStepComponent = class MockStepComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockStepComponent,
 			deps: [],
@@ -2231,7 +2231,7 @@ var MockStepComponent = class MockStepComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockStepComponent,
 			isStandalone: false,
 			selector: "appfx-mock-page-page",
@@ -2244,7 +2244,7 @@ var MockStepComponent = class MockStepComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockStepComponent,
 	decorators: [{
@@ -2266,7 +2266,7 @@ var InvalidMockComponent = class InvalidMockComponent extends MockStepComponent 
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: InvalidMockComponent,
 			deps: null,
@@ -2276,7 +2276,7 @@ var InvalidMockComponent = class InvalidMockComponent extends MockStepComponent 
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: InvalidMockComponent,
 			isStandalone: false,
 			selector: "appfx-invalid-mock-page-page",
@@ -2290,7 +2290,7 @@ var InvalidMockComponent = class InvalidMockComponent extends MockStepComponent 
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: InvalidMockComponent,
 	decorators: [{
@@ -2326,7 +2326,7 @@ var MockWorkflowTestModule = class MockWorkflowTestModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockWorkflowTestModule,
 			deps: [],
@@ -2336,7 +2336,7 @@ var MockWorkflowTestModule = class MockWorkflowTestModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockWorkflowTestModule,
 			declarations: [InvalidMockComponent, MockStepComponent]
@@ -2345,7 +2345,7 @@ var MockWorkflowTestModule = class MockWorkflowTestModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockWorkflowTestModule,
 			providers: [{
@@ -2357,7 +2357,7 @@ var MockWorkflowTestModule = class MockWorkflowTestModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockWorkflowTestModule,
 	decorators: [{
@@ -2381,7 +2381,7 @@ var MockAppfxWizardComponent = class MockAppfxWizardComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockAppfxWizardComponent,
 			deps: [],
@@ -2391,7 +2391,7 @@ var MockAppfxWizardComponent = class MockAppfxWizardComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockAppfxWizardComponent,
 			isStandalone: false,
 			selector: "appfx-wizard",
@@ -2418,7 +2418,7 @@ var MockAppfxWizardComponent = class MockAppfxWizardComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockAppfxWizardComponent,
 	decorators: [{
@@ -2447,7 +2447,7 @@ var MockWizardStandaloneComponent = class MockWizardStandaloneComponent extends 
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MockWizardStandaloneComponent,
 			deps: null,
@@ -2457,7 +2457,7 @@ var MockWizardStandaloneComponent = class MockWizardStandaloneComponent extends 
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: MockWizardStandaloneComponent,
 			isStandalone: true,
 			selector: "appfx-wizard",
@@ -2471,7 +2471,7 @@ var MockWizardStandaloneComponent = class MockWizardStandaloneComponent extends 
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MockWizardStandaloneComponent,
 	decorators: [{

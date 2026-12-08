@@ -1,26 +1,25 @@
 import * as i2$1 from "@angular/common";
 import { CommonModule } from "@angular/common";
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, EventEmitter, Inject, Input, NgModule, Optional, Output, ViewChild, ViewChildren } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Inject, Input, NgModule, Optional, Output, ViewChild, ViewChildren } from "@angular/core";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import * as i1$1 from "@clr/addons/property-view";
 import { PropertyViewBuilder, PropertyViewModule } from "@clr/addons/property-view";
 import * as i1 from "@clr/addons/var";
-import { AppfxWorkflowCoreModule, RelevanceService, StepContainer, StepValidationState, WorkflowModelManager, WorkflowModelMonitor, formatError, modalServiceToken } from "@clr/addons/var";
-import * as i5 from "@clr/angular/icon";
+import { AppfxWorkflowCoreModule, RelevanceService, StepContainer, StepValidationState, WorkflowConfigurationService, WorkflowModelManager, WorkflowModelMonitor, formatError, modalServiceToken } from "@clr/addons/var";
+import * as i3 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, dotCircleIcon } from "@clr/angular/icon";
-import * as i4 from "@clr/angular/wizard";
+import * as i2 from "@clr/angular/wizard";
 import { ClrWizardModule } from "@clr/angular/wizard";
-import * as i3 from "@clr/addons/a11y";
-import { ZoomLevel } from "@clr/addons/a11y";
-import * as i2 from "@clr/addons/workflow/strings";
+import { ZoomLevel, ZoomLevelService } from "@clr/addons/a11y";
+import { WorkflowStrings } from "@clr/addons/workflow/strings";
 import { ReplaySubject, Subject, Subscription, combineLatest, of } from "rxjs";
 import { filter, map, switchMap, take, tap } from "rxjs/operators";
 var SummaryComponent = class SummaryComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: SummaryComponent,
 			deps: [],
@@ -30,7 +29,7 @@ var SummaryComponent = class SummaryComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: SummaryComponent,
 			isStandalone: false,
 			selector: "appfx-summary",
@@ -58,7 +57,7 @@ var SummaryComponent = class SummaryComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: SummaryComponent,
 	decorators: [{
@@ -368,17 +367,17 @@ var WizardComponent = class WizardComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: WizardComponent,
 			deps: [
-				{ token: i0.ChangeDetectorRef },
-				{ token: i1.WorkflowModelManager },
-				{ token: i1.RelevanceService },
-				{ token: i1.WorkflowConfigurationService },
-				{ token: i2.WorkflowStrings },
+				{ token: ChangeDetectorRef },
+				{ token: WorkflowModelManager },
+				{ token: RelevanceService },
+				{ token: WorkflowConfigurationService },
+				{ token: WorkflowStrings },
 				{
-					token: i3.ZoomLevelService,
+					token: ZoomLevelService,
 					optional: true
 				},
 				{
@@ -392,7 +391,7 @@ var WizardComponent = class WizardComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: WizardComponent,
 			isStandalone: false,
 			selector: "appfx-wizard",
@@ -472,7 +471,7 @@ var WizardComponent = class WizardComponent {
 				},
 				{
 					kind: "component",
-					type: i4.ClrWizard,
+					type: i2.ClrWizard,
 					selector: "clr-wizard",
 					inputs: [
 						"clrWizardStepnavAriaLabel",
@@ -503,7 +502,7 @@ var WizardComponent = class WizardComponent {
 				},
 				{
 					kind: "component",
-					type: i4.ClrWizardPage,
+					type: i2.ClrWizardPage,
 					selector: "clr-wizard-page",
 					inputs: [
 						"id",
@@ -531,7 +530,7 @@ var WizardComponent = class WizardComponent {
 				},
 				{
 					kind: "component",
-					type: i4.ClrWizardButton,
+					type: i2.ClrWizardButton,
 					selector: "clr-wizard-button",
 					inputs: [
 						"type",
@@ -542,24 +541,24 @@ var WizardComponent = class WizardComponent {
 				},
 				{
 					kind: "directive",
-					type: i4.ClrWizardTitle,
+					type: i2.ClrWizardTitle,
 					selector: "clr-wizard-title",
 					inputs: ["clrHeadingLevel"]
 				},
 				{
 					kind: "directive",
-					type: i4.ClrWizardPageTitle,
+					type: i2.ClrWizardPageTitle,
 					selector: "[clrPageTitle]",
 					inputs: ["clrHeadingLevel"]
 				},
 				{
 					kind: "directive",
-					type: i4.ClrWizardPageNavTitle,
+					type: i2.ClrWizardPageNavTitle,
 					selector: "[clrPageNavTitle]"
 				},
 				{
 					kind: "component",
-					type: i5.ClrIcon,
+					type: i3.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -614,7 +613,7 @@ var WizardComponent = class WizardComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: WizardComponent,
 	decorators: [{
@@ -629,13 +628,13 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i0.ChangeDetectorRef },
-		{ type: i1.WorkflowModelManager },
-		{ type: i1.RelevanceService },
-		{ type: i1.WorkflowConfigurationService },
-		{ type: i2.WorkflowStrings },
+		{ type: ChangeDetectorRef },
+		{ type: WorkflowModelManager },
+		{ type: RelevanceService },
+		{ type: WorkflowConfigurationService },
+		{ type: WorkflowStrings },
 		{
-			type: i3.ZoomLevelService,
+			type: ZoomLevelService,
 			decorators: [{ type: Optional }]
 		},
 		{
@@ -685,7 +684,7 @@ var AppfxWizardModule = class AppfxWizardModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxWizardModule,
 			deps: [],
@@ -695,7 +694,7 @@ var AppfxWizardModule = class AppfxWizardModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxWizardModule,
 			declarations: [SummaryComponent, WizardComponent],
@@ -714,7 +713,7 @@ var AppfxWizardModule = class AppfxWizardModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxWizardModule,
 			imports: [
@@ -729,7 +728,7 @@ var AppfxWizardModule = class AppfxWizardModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: AppfxWizardModule,
 	decorators: [{

@@ -32,7 +32,7 @@ var WorkflowStrings = class WorkflowStrings {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: WorkflowStrings,
 			deps: [],
@@ -42,7 +42,7 @@ var WorkflowStrings = class WorkflowStrings {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: WorkflowStrings
 		});
@@ -50,7 +50,7 @@ var WorkflowStrings = class WorkflowStrings {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: WorkflowStrings,
 	decorators: [{ type: Injectable }]

@@ -1,20 +1,20 @@
-import * as i9 from "@angular/common";
+import * as i5 from "@angular/common";
 import { CommonModule } from "@angular/common";
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, EventEmitter, Injectable, Input, NgModule, Output, ViewChild, ViewChildren } from "@angular/core";
-import * as i4 from "@angular/forms";
-import { FormsModule, ReactiveFormsModule } from "@angular/forms";
-import * as i7 from "@clr/addons/a11y";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Injectable, Input, NgModule, Output, ViewChild, ViewChildren } from "@angular/core";
+import * as i6 from "@angular/forms";
+import { FormsModule, ReactiveFormsModule, UntypedFormBuilder } from "@angular/forms";
+import * as i2 from "@clr/addons/a11y";
 import { AppfxA11yModule } from "@clr/addons/a11y";
-import * as i6 from "@clr/addons/property-view";
+import * as i1 from "@clr/addons/property-view";
 import { AppfxPropertyViewModule, PropertyViewBuilder } from "@clr/addons/property-view";
 import * as i3 from "@clr/addons/var";
 import { AppfxWorkflowCoreModule, RelevanceService, StepContainer, WorkflowModelManager } from "@clr/addons/var";
-import * as i8 from "@clr/angular/stepper";
+import * as i4 from "@clr/angular/stepper";
 import { ClrStepButton, ClrStepper, ClrStepperModule, ClrStepperPanel, StepperPanelStatus } from "@clr/angular/stepper";
 import { BehaviorSubject, ReplaySubject, Subject, Subscription, combineLatest, of } from "rxjs";
 import { debounceTime, filter, first, map, switchMap, take, tap } from "rxjs/operators";
-import * as i2 from "@clr/addons/workflow/strings";
+import { WorkflowStrings } from "@clr/addons/workflow/strings";
 var SummaryService = class SummaryService {
 	getDescription(step) {
 		if (step.description) return this.getPropertyViewModelFromMessage(step.description);
@@ -47,7 +47,7 @@ var SummaryService = class SummaryService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: SummaryService,
 			deps: [],
@@ -57,7 +57,7 @@ var SummaryService = class SummaryService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: SummaryService
 		});
@@ -65,7 +65,7 @@ var SummaryService = class SummaryService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: SummaryService,
 	decorators: [{ type: Injectable }]
@@ -136,7 +136,7 @@ var StepperStateService = class StepperStateService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: StepperStateService,
 			deps: [{ token: SummaryService }],
@@ -146,7 +146,7 @@ var StepperStateService = class StepperStateService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: StepperStateService
 		});
@@ -154,7 +154,7 @@ var StepperStateService = class StepperStateService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: StepperStateService,
 	decorators: [{ type: Injectable }],
@@ -385,16 +385,16 @@ var StepperComponent = class StepperComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: StepperComponent,
 			deps: [
 				{ token: StepperStateService },
-				{ token: i2.WorkflowStrings },
-				{ token: i3.WorkflowModelManager },
-				{ token: i3.RelevanceService },
-				{ token: i4.UntypedFormBuilder },
-				{ token: i0.ChangeDetectorRef },
+				{ token: WorkflowStrings },
+				{ token: WorkflowModelManager },
+				{ token: RelevanceService },
+				{ token: UntypedFormBuilder },
+				{ token: ChangeDetectorRef },
 				{ token: SummaryService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
@@ -403,7 +403,7 @@ var StepperComponent = class StepperComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: StepperComponent,
 			isStandalone: false,
 			selector: "appfx-stepper",
@@ -455,13 +455,13 @@ var StepperComponent = class StepperComponent {
 			dependencies: [
 				{
 					kind: "component",
-					type: i6.PropertyViewComponent,
+					type: i1.PropertyViewComponent,
 					selector: "appfx-property-view",
 					inputs: ["data", "config"]
 				},
 				{
 					kind: "directive",
-					type: i7.OverrideClrStringsDirective,
+					type: i2.OverrideClrStringsDirective,
 					selector: "clr-stepper-panel [appfxOverrideClrStrings]",
 					inputs: ["appfxOverrideClrStrings"]
 				},
@@ -488,45 +488,45 @@ var StepperComponent = class StepperComponent {
 				},
 				{
 					kind: "component",
-					type: i8.ClrStepper,
+					type: i4.ClrStepper,
 					selector: "form[clrStepper]",
 					inputs: ["clrInitialStep"]
 				},
 				{
 					kind: "directive",
-					type: i8.ClrStepButton,
+					type: i4.ClrStepButton,
 					selector: "[clrStepButton]",
 					inputs: ["clrStepButton"]
 				},
 				{
 					kind: "component",
-					type: i8.ClrStepTitle,
+					type: i4.ClrStepTitle,
 					selector: "clr-step-title"
 				},
 				{
 					kind: "component",
-					type: i8.ClrStepDescription,
+					type: i4.ClrStepDescription,
 					selector: "clr-step-description"
 				},
 				{
 					kind: "component",
-					type: i8.ClrStepContent,
+					type: i4.ClrStepContent,
 					selector: "clr-step-content"
 				},
 				{
 					kind: "component",
-					type: i8.ClrStepperPanel,
+					type: i4.ClrStepperPanel,
 					selector: "clr-stepper-panel"
 				},
 				{
 					kind: "directive",
-					type: i9.NgClass,
+					type: i5.NgClass,
 					selector: "[ngClass]",
 					inputs: ["class", "ngClass"]
 				},
 				{
 					kind: "directive",
-					type: i9.NgForOf,
+					type: i5.NgForOf,
 					selector: "[ngFor][ngForOf]",
 					inputs: [
 						"ngForOf",
@@ -536,7 +536,7 @@ var StepperComponent = class StepperComponent {
 				},
 				{
 					kind: "directive",
-					type: i9.NgIf,
+					type: i5.NgIf,
 					selector: "[ngIf]",
 					inputs: [
 						"ngIf",
@@ -546,17 +546,17 @@ var StepperComponent = class StepperComponent {
 				},
 				{
 					kind: "directive",
-					type: i4.ɵNgNoValidate,
+					type: i6.ɵNgNoValidate,
 					selector: "form:not([ngNoForm]):not([ngNativeValidate])"
 				},
 				{
 					kind: "directive",
-					type: i4.NgControlStatusGroup,
+					type: i6.NgControlStatusGroup,
 					selector: "[formGroupName],[formArrayName],[ngModelGroup],[formGroup],[formArray],form:not([ngNoForm]),[ngForm]"
 				},
 				{
 					kind: "directive",
-					type: i4.FormGroupDirective,
+					type: i6.FormGroupDirective,
 					selector: "[formGroup]",
 					inputs: ["formGroup"],
 					outputs: ["ngSubmit"],
@@ -564,7 +564,7 @@ var StepperComponent = class StepperComponent {
 				},
 				{
 					kind: "directive",
-					type: i4.FormGroupName,
+					type: i6.FormGroupName,
 					selector: "[formGroupName]",
 					inputs: ["formGroupName"]
 				}
@@ -575,7 +575,7 @@ var StepperComponent = class StepperComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: StepperComponent,
 	decorators: [{
@@ -596,11 +596,11 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{ type: StepperStateService },
-		{ type: i2.WorkflowStrings },
-		{ type: i3.WorkflowModelManager },
-		{ type: i3.RelevanceService },
-		{ type: i4.UntypedFormBuilder },
-		{ type: i0.ChangeDetectorRef },
+		{ type: WorkflowStrings },
+		{ type: WorkflowModelManager },
+		{ type: RelevanceService },
+		{ type: UntypedFormBuilder },
+		{ type: ChangeDetectorRef },
 		{ type: SummaryService }
 	],
 	propDecorators: {
@@ -641,7 +641,7 @@ var AppfxStepperModule = class AppfxStepperModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxStepperModule,
 			deps: [],
@@ -651,7 +651,7 @@ var AppfxStepperModule = class AppfxStepperModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxStepperModule,
 			declarations: [StepperComponent],
@@ -670,7 +670,7 @@ var AppfxStepperModule = class AppfxStepperModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxStepperModule,
 			providers: [StepperStateService, SummaryService],
@@ -686,7 +686,7 @@ var AppfxStepperModule = class AppfxStepperModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: AppfxStepperModule,
 	decorators: [{

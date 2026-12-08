@@ -49,7 +49,7 @@ var AppfxTranslateService = class AppfxTranslateService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxTranslateService,
 			deps: [{ token: appfxTranslationsToken }, { token: appfxMissingTranslationToken }],
@@ -59,7 +59,7 @@ var AppfxTranslateService = class AppfxTranslateService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxTranslateService
 		});
@@ -67,7 +67,7 @@ var AppfxTranslateService = class AppfxTranslateService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: AppfxTranslateService,
 	decorators: [{ type: Injectable }],
@@ -149,7 +149,7 @@ var DateTimeService = class DateTimeService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DateTimeService,
 			deps: [{ token: AppfxTranslateService }],
@@ -159,7 +159,7 @@ var DateTimeService = class DateTimeService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DateTimeService
 		});
@@ -167,7 +167,7 @@ var DateTimeService = class DateTimeService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DateTimeService,
 	decorators: [{ type: Injectable }],
@@ -183,7 +183,7 @@ var DateTimePipe = class DateTimePipe {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DateTimePipe,
 			deps: [{ token: DateTimeService }],
@@ -193,7 +193,7 @@ var DateTimePipe = class DateTimePipe {
 	static {
 		this.ɵpipe = i0.ɵɵngDeclarePipe({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DateTimePipe,
 			isStandalone: false,
@@ -204,7 +204,7 @@ var DateTimePipe = class DateTimePipe {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DateTimePipe,
 	decorators: [{
@@ -227,7 +227,7 @@ var TranslatePipe = class TranslatePipe {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: TranslatePipe,
 			deps: [{ token: AppfxTranslateService }],
@@ -237,7 +237,7 @@ var TranslatePipe = class TranslatePipe {
 	static {
 		this.ɵpipe = i0.ɵɵngDeclarePipe({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: TranslatePipe,
 			isStandalone: false,
@@ -248,7 +248,7 @@ var TranslatePipe = class TranslatePipe {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: TranslatePipe,
 	decorators: [{
@@ -265,7 +265,7 @@ var AppfxTranslateModule = class AppfxTranslateModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxTranslateModule,
 			deps: [],
@@ -275,7 +275,7 @@ var AppfxTranslateModule = class AppfxTranslateModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxTranslateModule,
 			declarations: [DateTimePipe, TranslatePipe],
@@ -286,7 +286,7 @@ var AppfxTranslateModule = class AppfxTranslateModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxTranslateModule,
 			providers: [AppfxTranslateService, DateTimeService],
@@ -296,7 +296,7 @@ var AppfxTranslateModule = class AppfxTranslateModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: AppfxTranslateModule,
 	decorators: [{

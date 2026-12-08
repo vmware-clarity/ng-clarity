@@ -1,17 +1,16 @@
-import * as i3$1 from "@angular/common";
+import * as i3 from "@angular/common";
 import { CommonModule } from "@angular/common";
 import * as i0 from "@angular/core";
 import { ChangeDetectionStrategy, Component, EventEmitter, Injectable, InjectionToken, Input, NgModule, Optional, Output, SkipSelf, ViewChild, ViewContainerRef } from "@angular/core";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { AppfxA11yModule } from "@clr/addons/a11y";
 import { PropertyViewModule } from "@clr/addons/property-view";
-import * as i1$2 from "@clr/addons/workflow/strings";
 import { WorkflowStrings } from "@clr/addons/workflow/strings";
-import * as i3 from "@clr/angular/data/stack-view";
+import * as i2 from "@clr/angular/data/stack-view";
 import { ClrStackViewModule } from "@clr/angular/data/stack-view";
 import * as i1 from "@clr/angular/emphasis/alert";
 import { ClrAlertModule } from "@clr/angular/emphasis/alert";
-import * as i2 from "@clr/angular/icon";
+import * as i1$2 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, angleIcon, barsIcon, exclamationCircleIcon, pencilIcon, refreshIcon, successStandardIcon } from "@clr/angular/icon";
 import * as i1$3 from "@clr/angular/popover/signpost";
 import { ClrSignpostModule } from "@clr/angular/popover/signpost";
@@ -52,7 +51,7 @@ var WorkflowConfigurationService = class WorkflowConfigurationService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: WorkflowConfigurationService,
 			deps: [],
@@ -62,7 +61,7 @@ var WorkflowConfigurationService = class WorkflowConfigurationService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: WorkflowConfigurationService
 		});
@@ -70,7 +69,7 @@ var WorkflowConfigurationService = class WorkflowConfigurationService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: WorkflowConfigurationService,
 	decorators: [{ type: Injectable }],
@@ -712,7 +711,7 @@ var WorkflowModelManager = class WorkflowModelManager {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: WorkflowModelManager,
 			deps: [],
@@ -722,7 +721,7 @@ var WorkflowModelManager = class WorkflowModelManager {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: WorkflowModelManager
 		});
@@ -730,7 +729,7 @@ var WorkflowModelManager = class WorkflowModelManager {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: WorkflowModelManager,
 	decorators: [{ type: Injectable }]
@@ -823,7 +822,7 @@ var WorkflowModelMonitorComponent = class WorkflowModelMonitorComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: WorkflowModelMonitorComponent,
 			deps: [],
@@ -833,7 +832,7 @@ var WorkflowModelMonitorComponent = class WorkflowModelMonitorComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: WorkflowModelMonitorComponent,
 			isStandalone: false,
 			selector: "appfx-model-popup",
@@ -869,7 +868,7 @@ var WorkflowModelMonitorComponent = class WorkflowModelMonitorComponent {
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgForOf,
+					type: i3.NgForOf,
 					selector: "[ngFor][ngForOf]",
 					inputs: [
 						"ngForOf",
@@ -884,7 +883,7 @@ var WorkflowModelMonitorComponent = class WorkflowModelMonitorComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: WorkflowModelMonitorComponent,
 	decorators: [{
@@ -916,17 +915,17 @@ var ErrorComponent = class ErrorComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ErrorComponent,
-			deps: [{ token: i1$2.WorkflowStrings }],
+			deps: [{ token: WorkflowStrings }],
 			target: i0.ɵɵFactoryTarget.Component
 		});
 	}
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ErrorComponent,
 			isStandalone: false,
 			selector: "appfx-error",
@@ -938,7 +937,7 @@ var ErrorComponent = class ErrorComponent {
 			dependencies: [
 				{
 					kind: "component",
-					type: i2.ClrIcon,
+					type: i1$2.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -954,12 +953,12 @@ var ErrorComponent = class ErrorComponent {
 				},
 				{
 					kind: "component",
-					type: i3.ClrStackView,
+					type: i2.ClrStackView,
 					selector: "clr-stack-view"
 				},
 				{
 					kind: "component",
-					type: i3.ClrStackBlock,
+					type: i2.ClrStackBlock,
 					selector: "clr-stack-block",
 					inputs: [
 						"clrSbExpanded",
@@ -971,18 +970,18 @@ var ErrorComponent = class ErrorComponent {
 				},
 				{
 					kind: "component",
-					type: i3.ClrStackViewLabel,
+					type: i2.ClrStackViewLabel,
 					selector: "clr-stack-label",
 					inputs: ["id"]
 				},
 				{
 					kind: "directive",
-					type: i3.ClrStackViewCustomTags,
+					type: i2.ClrStackViewCustomTags,
 					selector: "clr-stack-content"
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgIf,
+					type: i3.NgIf,
 					selector: "[ngIf]",
 					inputs: [
 						"ngIf",
@@ -997,7 +996,7 @@ var ErrorComponent = class ErrorComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ErrorComponent,
 	decorators: [{
@@ -1010,7 +1009,7 @@ i0.ɵɵngDeclareClassMetadata({
 			styles: ["clr-stack-view ::ng-deep .stack-view{height:unset}.error-details-block{font-family:monospace}.error-details-block ::ng-deep div.stack-view-key{display:none}.error-details-block ::ng-deep div.stack-block-label{padding-left:0;width:100%}.stack-trace{white-space:pre;overflow-x:auto}.btn-primary cds-icon{margin-right:5px}\n"]
 		}]
 	}],
-	ctorParameters: () => [{ type: i1$2.WorkflowStrings }],
+	ctorParameters: () => [{ type: WorkflowStrings }],
 	propDecorators: {
 		error: [{ type: Input }],
 		onRetry: [{ type: Output }]
@@ -1029,7 +1028,7 @@ var SpinnerComponent = class SpinnerComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: SpinnerComponent,
 			deps: [],
@@ -1039,7 +1038,7 @@ var SpinnerComponent = class SpinnerComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: SpinnerComponent,
 			isStandalone: false,
 			selector: "appfx-spinner",
@@ -1069,7 +1068,7 @@ var SpinnerComponent = class SpinnerComponent {
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgIf,
+					type: i3.NgIf,
 					selector: "[ngIf]",
 					inputs: [
 						"ngIf",
@@ -1079,7 +1078,7 @@ var SpinnerComponent = class SpinnerComponent {
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgTemplateOutlet,
+					type: i3.NgTemplateOutlet,
 					selector: "[ngTemplateOutlet]",
 					inputs: [
 						"ngTemplateOutletContext",
@@ -1094,7 +1093,7 @@ var SpinnerComponent = class SpinnerComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: SpinnerComponent,
 	decorators: [{
@@ -1168,7 +1167,7 @@ var ValidationBannerInternalComponent = class ValidationBannerInternalComponent 
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ValidationBannerInternalComponent,
 			deps: [],
@@ -1178,7 +1177,7 @@ var ValidationBannerInternalComponent = class ValidationBannerInternalComponent 
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ValidationBannerInternalComponent,
 			isStandalone: false,
 			selector: "appfx-validation-banner-internal",
@@ -1231,7 +1230,7 @@ var ValidationBannerInternalComponent = class ValidationBannerInternalComponent 
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgForOf,
+					type: i3.NgForOf,
 					selector: "[ngFor][ngForOf]",
 					inputs: [
 						"ngForOf",
@@ -1241,7 +1240,7 @@ var ValidationBannerInternalComponent = class ValidationBannerInternalComponent 
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgIf,
+					type: i3.NgIf,
 					selector: "[ngIf]",
 					inputs: [
 						"ngIf",
@@ -1256,7 +1255,7 @@ var ValidationBannerInternalComponent = class ValidationBannerInternalComponent 
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ValidationBannerInternalComponent,
 	decorators: [{
@@ -1296,7 +1295,7 @@ var ValidationBannerComponent = class ValidationBannerComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ValidationBannerComponent,
 			deps: [],
@@ -1306,7 +1305,7 @@ var ValidationBannerComponent = class ValidationBannerComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ValidationBannerComponent,
 			isStandalone: false,
 			selector: "appfx-validation-banner",
@@ -1342,7 +1341,7 @@ var ValidationBannerComponent = class ValidationBannerComponent {
 			styles: [":host{display:block;margin-bottom:var(--cds-global-space-4)}\n"],
 			dependencies: [{
 				kind: "directive",
-				type: i3$1.NgIf,
+				type: i3.NgIf,
 				selector: "[ngIf]",
 				inputs: [
 					"ngIf",
@@ -1366,7 +1365,7 @@ var ValidationBannerComponent = class ValidationBannerComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ValidationBannerComponent,
 	decorators: [{
@@ -1480,7 +1479,7 @@ var StepContainerComponent = class StepContainerComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: StepContainerComponent,
 			deps: [],
@@ -1490,7 +1489,7 @@ var StepContainerComponent = class StepContainerComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: StepContainerComponent,
 			isStandalone: false,
 			selector: "appfx-step-container",
@@ -1511,7 +1510,7 @@ var StepContainerComponent = class StepContainerComponent {
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<div class=\"pr-1 clr-flex-grow-0 clr-flex-shrink-0\">\n  <span *ngIf=\"description\">{{ description }}</span>\n  <appfx-validation-banner\n    *ngIf=\"step.modelInstance?.validationState?.isEmpty() === false\"\n    [state]=\"step.modelInstance?.validationState\"\n  >\n  </appfx-validation-banner>\n</div>\n<div class=\"content-container clr-flex-column clr-flex-grow-1 clr-flex-shrink-1\">\n  <ng-template #componentContainer> </ng-template>\n</div>\n",
 			dependencies: [{
 				kind: "directive",
-				type: i3$1.NgIf,
+				type: i3.NgIf,
 				selector: "[ngIf]",
 				inputs: [
 					"ngIf",
@@ -1530,7 +1529,7 @@ var StepContainerComponent = class StepContainerComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: StepContainerComponent,
 	decorators: [{
@@ -1585,7 +1584,7 @@ var AppfxWorkflowCoreModule = class AppfxWorkflowCoreModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxWorkflowCoreModule,
 			deps: [],
@@ -1595,7 +1594,7 @@ var AppfxWorkflowCoreModule = class AppfxWorkflowCoreModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxWorkflowCoreModule,
 			declarations: [
@@ -1631,7 +1630,7 @@ var AppfxWorkflowCoreModule = class AppfxWorkflowCoreModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxWorkflowCoreModule,
 			providers: [{
@@ -1663,7 +1662,7 @@ var AppfxWorkflowCoreModule = class AppfxWorkflowCoreModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: AppfxWorkflowCoreModule,
 	decorators: [{
@@ -1779,7 +1778,7 @@ var RelevanceService = class RelevanceService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: RelevanceService,
 			deps: [],
@@ -1789,7 +1788,7 @@ var RelevanceService = class RelevanceService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: RelevanceService
 		});
@@ -1797,7 +1796,7 @@ var RelevanceService = class RelevanceService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: RelevanceService,
 	decorators: [{ type: Injectable }]

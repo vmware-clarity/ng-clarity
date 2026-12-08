@@ -1,17 +1,16 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, EventEmitter, Inject, Input, NgModule, Optional, Output, ViewChild } from "@angular/core";
-import * as i3$1 from "@clr/addons/a11y";
-import { ZoomLevel } from "@clr/addons/a11y";
-import * as i4 from "@clr/addons/tabs";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Inject, Input, NgModule, Optional, Output, ViewChild } from "@angular/core";
+import { ZoomLevel, ZoomLevelService } from "@clr/addons/a11y";
+import * as i1$1 from "@clr/addons/tabs";
 import { AppfxTabsModule, TabsComponent } from "@clr/addons/tabs";
 import * as i2$1 from "@clr/addons/var";
-import { AppfxWorkflowCoreModule, StepValidationState, TabLayout, WorkflowModelMonitor, formatError, modalServiceToken } from "@clr/addons/var";
-import * as i1$1 from "@clr/addons/workflow/strings";
+import { AppfxWorkflowCoreModule, StepValidationState, TabLayout, WorkflowConfigurationService, WorkflowModelMonitor, formatError, modalServiceToken } from "@clr/addons/var";
+import { WorkflowStrings } from "@clr/addons/workflow/strings";
 import { Subscription, isObservable, of } from "rxjs";
 import { filter, take } from "rxjs/operators";
-import * as i5 from "@clr/angular/modal";
+import * as i3$1 from "@clr/angular/modal";
 import { ClrModalModule } from "@clr/angular/modal";
-import * as i6 from "@angular/common";
+import * as i4 from "@angular/common";
 import { CommonModule } from "@angular/common";
 import * as i3 from "@angular/forms";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
@@ -127,19 +126,19 @@ var DialogComponent = class DialogComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DialogComponent,
 			deps: [
-				{ token: i0.ChangeDetectorRef },
-				{ token: i1$1.WorkflowStrings },
-				{ token: i2$1.WorkflowConfigurationService },
+				{ token: ChangeDetectorRef },
+				{ token: WorkflowStrings },
+				{ token: WorkflowConfigurationService },
 				{
 					token: modalServiceToken,
 					optional: true
 				},
 				{
-					token: i3$1.ZoomLevelService,
+					token: ZoomLevelService,
 					optional: true
 				}
 			],
@@ -149,7 +148,7 @@ var DialogComponent = class DialogComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: DialogComponent,
 			isStandalone: false,
 			selector: "appfx-dialog",
@@ -193,7 +192,7 @@ var DialogComponent = class DialogComponent {
 			dependencies: [
 				{
 					kind: "component",
-					type: i4.TabsComponent,
+					type: i1$1.TabsComponent,
 					selector: "appfx-tabs",
 					inputs: [
 						"disableTabsContent",
@@ -213,7 +212,7 @@ var DialogComponent = class DialogComponent {
 				},
 				{
 					kind: "component",
-					type: i4.TabLinksComponent,
+					type: i1$1.TabLinksComponent,
 					selector: "appfx-tab-links",
 					inputs: ["opened", "title"],
 					outputs: ["openedChange"]
@@ -246,7 +245,7 @@ var DialogComponent = class DialogComponent {
 				},
 				{
 					kind: "component",
-					type: i5.ClrModal,
+					type: i3$1.ClrModal,
 					selector: "clr-modal",
 					inputs: [
 						"clrModalOpen",
@@ -264,18 +263,18 @@ var DialogComponent = class DialogComponent {
 				},
 				{
 					kind: "directive",
-					type: i5.ClrModalBody,
+					type: i3$1.ClrModalBody,
 					selector: ".modal-body"
 				},
 				{
 					kind: "directive",
-					type: i6.NgClass,
+					type: i4.NgClass,
 					selector: "[ngClass]",
 					inputs: ["class", "ngClass"]
 				},
 				{
 					kind: "directive",
-					type: i6.NgIf,
+					type: i4.NgIf,
 					selector: "[ngIf]",
 					inputs: [
 						"ngIf",
@@ -285,13 +284,13 @@ var DialogComponent = class DialogComponent {
 				},
 				{
 					kind: "directive",
-					type: i6.NgStyle,
+					type: i4.NgStyle,
 					selector: "[ngStyle]",
 					inputs: ["ngStyle"]
 				},
 				{
 					kind: "pipe",
-					type: i6.AsyncPipe,
+					type: i4.AsyncPipe,
 					name: "async"
 				}
 			],
@@ -301,7 +300,7 @@ var DialogComponent = class DialogComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DialogComponent,
 	decorators: [{
@@ -315,9 +314,9 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i0.ChangeDetectorRef },
-		{ type: i1$1.WorkflowStrings },
-		{ type: i2$1.WorkflowConfigurationService },
+		{ type: ChangeDetectorRef },
+		{ type: WorkflowStrings },
+		{ type: WorkflowConfigurationService },
 		{
 			type: void 0,
 			decorators: [{
@@ -326,7 +325,7 @@ i0.ɵɵngDeclareClassMetadata({
 			}, { type: Optional }]
 		},
 		{
-			type: i3$1.ZoomLevelService,
+			type: ZoomLevelService,
 			decorators: [{ type: Optional }]
 		}
 	],
@@ -364,7 +363,7 @@ var DialogHeaderComponent = class DialogHeaderComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DialogHeaderComponent,
 			deps: [],
@@ -374,7 +373,7 @@ var DialogHeaderComponent = class DialogHeaderComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: DialogHeaderComponent,
 			isStandalone: false,
 			selector: "appfx-dialog-header",
@@ -387,7 +386,7 @@ var DialogHeaderComponent = class DialogHeaderComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DialogHeaderComponent,
 	decorators: [{
@@ -416,7 +415,7 @@ var ToggleComponent = class ToggleComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ToggleComponent,
 			deps: [],
@@ -426,7 +425,7 @@ var ToggleComponent = class ToggleComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ToggleComponent,
 			isStandalone: false,
 			selector: "appfx-toggle",
@@ -487,7 +486,7 @@ var ToggleComponent = class ToggleComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ToggleComponent,
 	decorators: [{
@@ -518,7 +517,7 @@ var AppfxMultiPageDialogModule = class AppfxMultiPageDialogModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxMultiPageDialogModule,
 			deps: [],
@@ -528,7 +527,7 @@ var AppfxMultiPageDialogModule = class AppfxMultiPageDialogModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxMultiPageDialogModule,
 			declarations: [
@@ -555,7 +554,7 @@ var AppfxMultiPageDialogModule = class AppfxMultiPageDialogModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxMultiPageDialogModule,
 			imports: [
@@ -572,7 +571,7 @@ var AppfxMultiPageDialogModule = class AppfxMultiPageDialogModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: AppfxMultiPageDialogModule,
 	decorators: [{

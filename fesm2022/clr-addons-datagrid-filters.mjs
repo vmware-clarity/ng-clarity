@@ -1,29 +1,29 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, EventEmitter, Injectable, Injector, Input, LOCALE_ID, NgModule, Optional, Output, SkipSelf, ViewChild, ViewChildren, afterNextRender, computed, inject, signal } from "@angular/core";
-import * as i6$1 from "@clr/angular/forms";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, EventEmitter, Injectable, Injector, Input, LOCALE_ID, NgModule, Optional, Output, SkipSelf, ViewChild, ViewChildren, afterNextRender, computed, inject, signal } from "@angular/core";
+import * as i3$1 from "@clr/angular/forms";
 import { ClrCheckboxModule, ClrCombobox, ClrComboboxModule, ClrDatepickerModule, ClrInputModule, ClrLocaleDateFormat, ClrRadioModule, ClrSelectModule } from "@clr/angular/forms";
-import * as i2 from "@clr/angular/popover/common";
+import * as i5 from "@clr/angular/popover/common";
 import { ClrPopoverHostDirective, ClrPopoverModuleNext, ClrPopoverPosition, ClrPopoverService, ClrPopoverType } from "@clr/angular/popover/common";
 import { uniqueIdFactory } from "@clr/angular/utils";
-import * as i3 from "@angular/cdk/a11y";
+import * as i1 from "@angular/cdk/a11y";
 import { A11yModule } from "@angular/cdk/a11y";
-import * as i5 from "@clr/angular/emphasis/label";
+import * as i3 from "@clr/angular/emphasis/label";
 import { ClrLabel } from "@clr/angular/emphasis/label";
-import * as i2$2 from "@clr/angular/forms/common";
-import * as i5$1 from "@clr/angular/icon";
+import * as i1$1 from "@clr/angular/forms/common";
+import * as i2$1 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, angleIcon, checkIcon, plusIcon, searchIcon, windowCloseIcon } from "@clr/angular/icon";
-import * as i7 from "@clr/angular/popover/tooltip";
+import * as i6 from "@clr/angular/popover/tooltip";
 import { ClrTooltipModule } from "@clr/angular/popover/tooltip";
-import * as i2$1 from "@angular/common";
+import * as i5$1 from "@angular/common";
 import { CommonModule, DatePipe, formatDate } from "@angular/common";
-import * as i3$1 from "@angular/forms";
-import { FormArray, FormControl, FormsModule, ReactiveFormsModule, Validators } from "@angular/forms";
+import * as i2$2 from "@angular/forms";
+import { FormArray, FormBuilder, FormControl, FormsModule, ReactiveFormsModule, Validators } from "@angular/forms";
 import { catchError, debounceTime, distinctUntilChanged, switchMap, takeUntil, tap } from "rxjs/operators";
-import * as i6 from "@clr/angular/progress/spinner";
+import * as i4 from "@clr/angular/progress/spinner";
 import { ClrSpinnerModule } from "@clr/angular/progress/spinner";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { Subject, distinctUntilChanged as distinctUntilChanged$1, map, of } from "rxjs";
-import * as i4 from "@clr/angular/emphasis/badge";
+import * as i2 from "@clr/angular/emphasis/badge";
 import { ClrBadge } from "@clr/angular/emphasis/badge";
 var ComparisonOperator;
 (function(ComparisonOperator) {
@@ -284,7 +284,7 @@ var DatagridFiltersStrings = class DatagridFiltersStrings {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatagridFiltersStrings,
 			deps: [],
@@ -294,7 +294,7 @@ var DatagridFiltersStrings = class DatagridFiltersStrings {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatagridFiltersStrings
 		});
@@ -302,7 +302,7 @@ var DatagridFiltersStrings = class DatagridFiltersStrings {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DatagridFiltersStrings,
 	decorators: [{ type: Injectable }]
@@ -498,7 +498,7 @@ var FilterFormComponent = class FilterFormComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: FilterFormComponent,
 			deps: [{ token: DatagridFiltersStrings }],
@@ -508,7 +508,7 @@ var FilterFormComponent = class FilterFormComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: FilterFormComponent,
 			isStandalone: false,
 			selector: "appfx-filter-form",
@@ -523,29 +523,29 @@ var FilterFormComponent = class FilterFormComponent {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i2$2.ClrForm,
+					type: i1$1.ClrForm,
 					selector: "[clrForm]",
 					inputs: ["clrLabelSize"]
 				},
 				{
 					kind: "directive",
-					type: i2$2.ClrLayout,
+					type: i1$1.ClrLayout,
 					selector: "[clrForm][clrLayout]",
 					inputs: ["clrLayout"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.ɵNgNoValidate,
+					type: i2$2.ɵNgNoValidate,
 					selector: "form:not([ngNoForm]):not([ngNativeValidate])"
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgControlStatusGroup,
+					type: i2$2.NgControlStatusGroup,
 					selector: "[formGroupName],[formArrayName],[ngModelGroup],[formGroup],[formArray],form:not([ngNoForm]),[ngForm]"
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgForm,
+					type: i2$2.NgForm,
 					selector: "form:not([ngNoForm]):not([formGroup]):not([formArray]),ng-form,[ngForm]",
 					inputs: ["ngFormOptions"],
 					outputs: ["ngSubmit"],
@@ -558,7 +558,7 @@ var FilterFormComponent = class FilterFormComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: FilterFormComponent,
 	decorators: [{
@@ -989,12 +989,12 @@ var DateTimeFilterComponent = class DateTimeFilterComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DateTimeFilterComponent,
 			deps: [
-				{ token: i3$1.FormBuilder },
-				{ token: i2$1.DatePipe },
+				{ token: FormBuilder },
+				{ token: DatePipe },
 				{ token: DatagridFiltersStrings }
 			],
 			target: i0.ɵɵFactoryTarget.Component
@@ -1003,7 +1003,7 @@ var DateTimeFilterComponent = class DateTimeFilterComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: DateTimeFilterComponent,
 			isStandalone: false,
 			selector: "appfx-datetime-filter",
@@ -1042,24 +1042,24 @@ var DateTimeFilterComponent = class DateTimeFilterComponent {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i2$2.ClrControlLabel,
+					type: i1$1.ClrControlLabel,
 					selector: "label",
 					inputs: ["id", "for"]
 				},
 				{
 					kind: "component",
-					type: i2$2.ClrControlError,
+					type: i1$1.ClrControlError,
 					selector: "clr-control-error"
 				},
 				{
 					kind: "directive",
-					type: i2$2.ClrIfError,
+					type: i1$1.ClrIfError,
 					selector: "[clrIfError]",
 					inputs: ["clrIfError"]
 				},
 				{
 					kind: "component",
-					type: i5$1.ClrIcon,
+					type: i2$1.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -1075,7 +1075,7 @@ var DateTimeFilterComponent = class DateTimeFilterComponent {
 				},
 				{
 					kind: "directive",
-					type: i6$1.ClrDateInput,
+					type: i3$1.ClrDateInput,
 					selector: "[clrDate]",
 					inputs: [
 						"clrDate",
@@ -1086,7 +1086,7 @@ var DateTimeFilterComponent = class DateTimeFilterComponent {
 				},
 				{
 					kind: "component",
-					type: i6$1.ClrDateContainer,
+					type: i3$1.ClrDateContainer,
 					selector: "clr-date-container, clr-date-range-container",
 					inputs: [
 						"clrFirstDayOfWeek",
@@ -1099,95 +1099,95 @@ var DateTimeFilterComponent = class DateTimeFilterComponent {
 				},
 				{
 					kind: "directive",
-					type: i6$1.ClrDateInputValidator,
+					type: i3$1.ClrDateInputValidator,
 					selector: "[clrDate], [clrStartDate], [clrEndDate]"
 				},
 				{
 					kind: "directive",
-					type: i6$1.ClrStartDateInput,
+					type: i3$1.ClrStartDateInput,
 					selector: "[clrStartDate]",
 					inputs: ["inputWidth", "clrStartDate"],
 					outputs: ["clrStartDateChange"]
 				},
 				{
 					kind: "directive",
-					type: i6$1.ClrEndDateInput,
+					type: i3$1.ClrEndDateInput,
 					selector: "[clrEndDate]",
 					inputs: ["inputWidth", "clrEndDate"],
 					outputs: ["clrEndDateChange"]
 				},
 				{
 					kind: "directive",
-					type: i6$1.ClrStartDateInputValidator,
+					type: i3$1.ClrStartDateInputValidator,
 					selector: "[clrStartDate]"
 				},
 				{
 					kind: "directive",
-					type: i6$1.ClrEndDateInputValidator,
+					type: i3$1.ClrEndDateInputValidator,
 					selector: "[clrEndDate]"
 				},
 				{
 					kind: "directive",
-					type: i6$1.ClrInput,
+					type: i3$1.ClrInput,
 					selector: "[clrInput]"
 				},
 				{
 					kind: "component",
-					type: i6$1.ClrInputContainer,
+					type: i3$1.ClrInputContainer,
 					selector: "clr-input-container"
 				},
 				{
 					kind: "directive",
-					type: i6$1.ClrSelect,
+					type: i3$1.ClrSelect,
 					selector: "[clrSelect]"
 				},
 				{
 					kind: "component",
-					type: i6$1.ClrSelectContainer,
+					type: i3$1.ClrSelectContainer,
 					selector: "clr-select-container"
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgSelectOption,
+					type: i2$2.NgSelectOption,
 					selector: "option",
 					inputs: ["ngValue", "value"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.ɵNgSelectMultipleOption,
+					type: i2$2.ɵNgSelectMultipleOption,
 					selector: "option",
 					inputs: ["ngValue", "value"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.DefaultValueAccessor,
+					type: i2$2.DefaultValueAccessor,
 					selector: "input:not([type=checkbox]):not([ngNoCva])[formControlName],textarea:not([ngNoCva])[formControlName],input:not([type=checkbox]):not([ngNoCva])[formControl],textarea:not([ngNoCva])[formControl],input:not([type=checkbox]):not([ngNoCva])[ngModel],textarea:not([ngNoCva])[ngModel],[ngDefaultControl]"
 				},
 				{
 					kind: "directive",
-					type: i3$1.SelectControlValueAccessor,
+					type: i2$2.SelectControlValueAccessor,
 					selector: "select:not([multiple]):not([ngNoCva])[formControlName],select:not([multiple]):not([ngNoCva])[formControl],select:not([multiple]):not([ngNoCva])[ngModel]",
 					inputs: ["compareWith"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgControlStatus,
+					type: i2$2.NgControlStatus,
 					selector: "[formControlName],[ngModel],[formControl]"
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgControlStatusGroup,
+					type: i2$2.NgControlStatusGroup,
 					selector: "[formGroupName],[formArrayName],[ngModelGroup],[formGroup],[formArray],form:not([ngNoForm]),[ngForm]"
 				},
 				{
 					kind: "directive",
-					type: i3$1.PatternValidator,
+					type: i2$2.PatternValidator,
 					selector: "[pattern][formControlName],[pattern][formControl],[pattern][ngModel]",
 					inputs: ["pattern"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.FormGroupDirective,
+					type: i2$2.FormGroupDirective,
 					selector: "[formGroup]",
 					inputs: ["formGroup"],
 					outputs: ["ngSubmit"],
@@ -1195,7 +1195,7 @@ var DateTimeFilterComponent = class DateTimeFilterComponent {
 				},
 				{
 					kind: "directive",
-					type: i3$1.FormControlName,
+					type: i2$2.FormControlName,
 					selector: "[formControlName]",
 					inputs: [
 						"formControlName",
@@ -1218,7 +1218,7 @@ var DateTimeFilterComponent = class DateTimeFilterComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DateTimeFilterComponent,
 	decorators: [{
@@ -1232,8 +1232,8 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i3$1.FormBuilder },
-		{ type: i2$1.DatePipe },
+		{ type: FormBuilder },
+		{ type: DatePipe },
 		{ type: DatagridFiltersStrings }
 	],
 	propDecorators: {
@@ -1436,13 +1436,13 @@ var EnumFilterComponent = class EnumFilterComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: EnumFilterComponent,
 			deps: [
-				{ token: i3$1.FormBuilder },
+				{ token: FormBuilder },
 				{ token: DatagridFiltersStrings },
-				{ token: i0.ChangeDetectorRef }
+				{ token: ChangeDetectorRef }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -1450,7 +1450,7 @@ var EnumFilterComponent = class EnumFilterComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: EnumFilterComponent,
 			isStandalone: false,
 			selector: "appfx-enum-filter",
@@ -1466,18 +1466,18 @@ var EnumFilterComponent = class EnumFilterComponent {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i2$2.ClrControlLabel,
+					type: i1$1.ClrControlLabel,
 					selector: "label",
 					inputs: ["id", "for"]
 				},
 				{
 					kind: "component",
-					type: i2$2.ClrControlHelper,
+					type: i1$1.ClrControlHelper,
 					selector: "clr-control-helper"
 				},
 				{
 					kind: "component",
-					type: i5$1.ClrIcon,
+					type: i2$1.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -1493,59 +1493,59 @@ var EnumFilterComponent = class EnumFilterComponent {
 				},
 				{
 					kind: "directive",
-					type: i6$1.ClrCheckbox,
+					type: i3$1.ClrCheckbox,
 					selector: "[clrCheckbox],[clrToggle]"
 				},
 				{
 					kind: "component",
-					type: i6$1.ClrCheckboxContainer,
+					type: i3$1.ClrCheckboxContainer,
 					selector: "clr-checkbox-container,clr-toggle-container",
 					inputs: ["clrInline"]
 				},
 				{
 					kind: "component",
-					type: i6$1.ClrCheckboxWrapper,
+					type: i3$1.ClrCheckboxWrapper,
 					selector: "clr-checkbox-wrapper,clr-toggle-wrapper"
 				},
 				{
 					kind: "directive",
-					type: i6$1.ClrInput,
+					type: i3$1.ClrInput,
 					selector: "[clrInput]"
 				},
 				{
 					kind: "component",
-					type: i6$1.ClrInputContainer,
+					type: i3$1.ClrInputContainer,
 					selector: "clr-input-container"
 				},
 				{
 					kind: "directive",
-					type: i6$1.ClrRadio,
+					type: i3$1.ClrRadio,
 					selector: "[clrRadio]"
 				},
 				{
 					kind: "component",
-					type: i6$1.ClrRadioContainer,
+					type: i3$1.ClrRadioContainer,
 					selector: "clr-radio-container",
 					inputs: ["clrInline"]
 				},
 				{
 					kind: "component",
-					type: i6$1.ClrRadioWrapper,
+					type: i3$1.ClrRadioWrapper,
 					selector: "clr-radio-wrapper"
 				},
 				{
 					kind: "directive",
-					type: i6$1.ClrSelect,
+					type: i3$1.ClrSelect,
 					selector: "[clrSelect]"
 				},
 				{
 					kind: "component",
-					type: i6$1.ClrSelectContainer,
+					type: i3$1.ClrSelectContainer,
 					selector: "clr-select-container"
 				},
 				{
 					kind: "component",
-					type: i6.ClrSpinner,
+					type: i4.ClrSpinner,
 					selector: "clr-spinner",
 					inputs: [
 						"clrInline",
@@ -1556,7 +1556,7 @@ var EnumFilterComponent = class EnumFilterComponent {
 				},
 				{
 					kind: "directive",
-					type: i2$1.NgForOf,
+					type: i5$1.NgForOf,
 					selector: "[ngFor][ngForOf]",
 					inputs: [
 						"ngForOf",
@@ -1566,7 +1566,7 @@ var EnumFilterComponent = class EnumFilterComponent {
 				},
 				{
 					kind: "directive",
-					type: i2$1.NgIf,
+					type: i5$1.NgIf,
 					selector: "[ngIf]",
 					inputs: [
 						"ngIf",
@@ -1576,35 +1576,35 @@ var EnumFilterComponent = class EnumFilterComponent {
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgSelectOption,
+					type: i2$2.NgSelectOption,
 					selector: "option",
 					inputs: ["ngValue", "value"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.ɵNgSelectMultipleOption,
+					type: i2$2.ɵNgSelectMultipleOption,
 					selector: "option",
 					inputs: ["ngValue", "value"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.DefaultValueAccessor,
+					type: i2$2.DefaultValueAccessor,
 					selector: "input:not([type=checkbox]):not([ngNoCva])[formControlName],textarea:not([ngNoCva])[formControlName],input:not([type=checkbox]):not([ngNoCva])[formControl],textarea:not([ngNoCva])[formControl],input:not([type=checkbox]):not([ngNoCva])[ngModel],textarea:not([ngNoCva])[ngModel],[ngDefaultControl]"
 				},
 				{
 					kind: "directive",
-					type: i3$1.CheckboxControlValueAccessor,
+					type: i2$2.CheckboxControlValueAccessor,
 					selector: "input[type=checkbox]:not([ngNoCva])[formControlName],input[type=checkbox]:not([ngNoCva])[formControl],input[type=checkbox]:not([ngNoCva])[ngModel]"
 				},
 				{
 					kind: "directive",
-					type: i3$1.SelectControlValueAccessor,
+					type: i2$2.SelectControlValueAccessor,
 					selector: "select:not([multiple]):not([ngNoCva])[formControlName],select:not([multiple]):not([ngNoCva])[formControl],select:not([multiple]):not([ngNoCva])[ngModel]",
 					inputs: ["compareWith"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.RadioControlValueAccessor,
+					type: i2$2.RadioControlValueAccessor,
 					selector: "input[type=radio]:not([ngNoCva])[formControlName],input[type=radio]:not([ngNoCva])[formControl],input[type=radio]:not([ngNoCva])[ngModel]",
 					inputs: [
 						"name",
@@ -1614,17 +1614,17 @@ var EnumFilterComponent = class EnumFilterComponent {
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgControlStatus,
+					type: i2$2.NgControlStatus,
 					selector: "[formControlName],[ngModel],[formControl]"
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgControlStatusGroup,
+					type: i2$2.NgControlStatusGroup,
 					selector: "[formGroupName],[formArrayName],[ngModelGroup],[formGroup],[formArray],form:not([ngNoForm]),[ngForm]"
 				},
 				{
 					kind: "directive",
-					type: i3$1.FormControlDirective,
+					type: i2$2.FormControlDirective,
 					selector: "[formControl]",
 					inputs: [
 						"formControl",
@@ -1636,7 +1636,7 @@ var EnumFilterComponent = class EnumFilterComponent {
 				},
 				{
 					kind: "directive",
-					type: i3$1.FormGroupDirective,
+					type: i2$2.FormGroupDirective,
 					selector: "[formGroup]",
 					inputs: ["formGroup"],
 					outputs: ["ngSubmit"],
@@ -1644,7 +1644,7 @@ var EnumFilterComponent = class EnumFilterComponent {
 				},
 				{
 					kind: "directive",
-					type: i3$1.FormControlName,
+					type: i2$2.FormControlName,
 					selector: "[formControlName]",
 					inputs: [
 						"formControlName",
@@ -1667,7 +1667,7 @@ var EnumFilterComponent = class EnumFilterComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: EnumFilterComponent,
 	decorators: [{
@@ -1681,9 +1681,9 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i3$1.FormBuilder },
+		{ type: FormBuilder },
 		{ type: DatagridFiltersStrings },
-		{ type: i0.ChangeDetectorRef }
+		{ type: ChangeDetectorRef }
 	],
 	propDecorators: {
 		filterProperty: [{ type: Input }],
@@ -1964,17 +1964,17 @@ var GeneralFilterComponent = class GeneralFilterComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: GeneralFilterComponent,
-			deps: [{ token: i3$1.FormBuilder }, { token: DatagridFiltersStrings }],
+			deps: [{ token: FormBuilder }, { token: DatagridFiltersStrings }],
 			target: i0.ɵɵFactoryTarget.Component
 		});
 	}
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: GeneralFilterComponent,
 			isStandalone: false,
 			selector: "appfx-general-filter",
@@ -1995,24 +1995,24 @@ var GeneralFilterComponent = class GeneralFilterComponent {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i2$2.ClrControlLabel,
+					type: i1$1.ClrControlLabel,
 					selector: "label",
 					inputs: ["id", "for"]
 				},
 				{
 					kind: "component",
-					type: i2$2.ClrControlError,
+					type: i1$1.ClrControlError,
 					selector: "clr-control-error"
 				},
 				{
 					kind: "directive",
-					type: i2$2.ClrIfError,
+					type: i1$1.ClrIfError,
 					selector: "[clrIfError]",
 					inputs: ["clrIfError"]
 				},
 				{
 					kind: "component",
-					type: i5$1.ClrIcon,
+					type: i2$1.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -2028,60 +2028,60 @@ var GeneralFilterComponent = class GeneralFilterComponent {
 				},
 				{
 					kind: "directive",
-					type: i6$1.ClrInput,
+					type: i3$1.ClrInput,
 					selector: "[clrInput]"
 				},
 				{
 					kind: "component",
-					type: i6$1.ClrInputContainer,
+					type: i3$1.ClrInputContainer,
 					selector: "clr-input-container"
 				},
 				{
 					kind: "directive",
-					type: i6$1.ClrSelect,
+					type: i3$1.ClrSelect,
 					selector: "[clrSelect]"
 				},
 				{
 					kind: "component",
-					type: i6$1.ClrSelectContainer,
+					type: i3$1.ClrSelectContainer,
 					selector: "clr-select-container"
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgSelectOption,
+					type: i2$2.NgSelectOption,
 					selector: "option",
 					inputs: ["ngValue", "value"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.ɵNgSelectMultipleOption,
+					type: i2$2.ɵNgSelectMultipleOption,
 					selector: "option",
 					inputs: ["ngValue", "value"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.DefaultValueAccessor,
+					type: i2$2.DefaultValueAccessor,
 					selector: "input:not([type=checkbox]):not([ngNoCva])[formControlName],textarea:not([ngNoCva])[formControlName],input:not([type=checkbox]):not([ngNoCva])[formControl],textarea:not([ngNoCva])[formControl],input:not([type=checkbox]):not([ngNoCva])[ngModel],textarea:not([ngNoCva])[ngModel],[ngDefaultControl]"
 				},
 				{
 					kind: "directive",
-					type: i3$1.SelectControlValueAccessor,
+					type: i2$2.SelectControlValueAccessor,
 					selector: "select:not([multiple]):not([ngNoCva])[formControlName],select:not([multiple]):not([ngNoCva])[formControl],select:not([multiple]):not([ngNoCva])[ngModel]",
 					inputs: ["compareWith"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgControlStatus,
+					type: i2$2.NgControlStatus,
 					selector: "[formControlName],[ngModel],[formControl]"
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgControlStatusGroup,
+					type: i2$2.NgControlStatusGroup,
 					selector: "[formGroupName],[formArrayName],[ngModelGroup],[formGroup],[formArray],form:not([ngNoForm]),[ngForm]"
 				},
 				{
 					kind: "directive",
-					type: i3$1.FormGroupDirective,
+					type: i2$2.FormGroupDirective,
 					selector: "[formGroup]",
 					inputs: ["formGroup"],
 					outputs: ["ngSubmit"],
@@ -2089,7 +2089,7 @@ var GeneralFilterComponent = class GeneralFilterComponent {
 				},
 				{
 					kind: "directive",
-					type: i3$1.FormControlName,
+					type: i2$2.FormControlName,
 					selector: "[formControlName]",
 					inputs: [
 						"formControlName",
@@ -2100,13 +2100,13 @@ var GeneralFilterComponent = class GeneralFilterComponent {
 				},
 				{
 					kind: "directive",
-					type: i3$1.FormGroupName,
+					type: i2$2.FormGroupName,
 					selector: "[formGroupName]",
 					inputs: ["formGroupName"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.FormArrayName,
+					type: i2$2.FormArrayName,
 					selector: "[formArrayName]",
 					inputs: ["formArrayName"]
 				},
@@ -2124,7 +2124,7 @@ var GeneralFilterComponent = class GeneralFilterComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: GeneralFilterComponent,
 	decorators: [{
@@ -2137,7 +2137,7 @@ i0.ɵɵngDeclareClassMetadata({
 			styles: [".form-compact{padding:0;text-align:left;font-weight:400}.form-control-compact{margin-top:var(--clr-base-vertical-offset-xs)}.btn-compact{min-width:var(--clr-base-row-height-s);padding:0 var(--clr-base-horizontal-offset-s);margin:0}.mt-compact{margin-top:var(--clr-base-vertical-offset-l)}.filter-options{padding:var(--cds-global-space-4);margin-inline:calc(-1 * var(--cds-global-space-4));margin-bottom:calc(-1 * var(--cds-global-space-4));scroll-padding:var(--cds-global-space-4)}:host-context(.zoom2x,.zoom4x) .form-max-height{max-height:8rem;overflow-y:auto;padding:var(--cds-global-space-4);margin:calc(-1 * var(--cds-global-space-4));scroll-padding:var(--cds-global-space-4)}:host-context(.zoom2x,.zoom4x) .filter-options{overflow-y:visible}select{max-width:18rem;text-overflow:ellipsis}.filter-popover{width:min(360px,100vw - 2 * var(--clr-base-horizontal-offset-l));min-width:min(320px,100vw - 2 * var(--clr-base-horizontal-offset-l));max-width:min(360px,100vw - 2 * var(--clr-base-horizontal-offset-l));max-height:400px;display:flex;flex-direction:column;overflow:hidden;padding:var(--clr-base-vertical-offset-l) var(--clr-base-horizontal-offset-l);background:var(--cds-alias-object-container-background);border:var(--cds-alias-object-border-width-100) solid var(--cds-alias-object-border-color);border-radius:var(--clr-base-border-radius-s);box-shadow:var(--cds-alias-object-shadow-200)}.filter-popover>*{display:flex;flex-direction:column;min-height:0}.filter-field{flex:1 1 auto;min-width:0;width:100%;margin-top:0}:host ::ng-deep .filter-field .clr-control-container,:host ::ng-deep .filter-field clr-combobox,:host ::ng-deep .filter-field .clr-combobox-wrapper{width:100%;min-width:0}:host ::ng-deep .filter-field clr-combobox{display:block}:host ::ng-deep .filter-field .clr-combobox-wrapper{display:flex}.loading-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:var(--clr-datagrid-loading-background);display:flex;align-items:center;justify-content:center;z-index:10}.loading-content{display:flex;flex-direction:column;align-items:center;gap:var(--clr-base-gap-s)}\n"]
 		}]
 	}],
-	ctorParameters: () => [{ type: i3$1.FormBuilder }, { type: DatagridFiltersStrings }],
+	ctorParameters: () => [{ type: FormBuilder }, { type: DatagridFiltersStrings }],
 	propDecorators: {
 		filterProperty: [{ type: Input }],
 		propertyFilter: [{ type: Input }],
@@ -2158,7 +2158,7 @@ var DatagridFiltersUserService = class DatagridFiltersUserService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatagridFiltersUserService,
 			deps: [],
@@ -2168,7 +2168,7 @@ var DatagridFiltersUserService = class DatagridFiltersUserService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatagridFiltersUserService
 		});
@@ -2176,7 +2176,7 @@ var DatagridFiltersUserService = class DatagridFiltersUserService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DatagridFiltersUserService,
 	decorators: [{ type: Injectable }]
@@ -2405,12 +2405,12 @@ var UsersFilterComponent = class UsersFilterComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: UsersFilterComponent,
 			deps: [
-				{ token: i3$1.FormBuilder },
-				{ token: i0.ChangeDetectorRef },
+				{ token: FormBuilder },
+				{ token: ChangeDetectorRef },
 				{ token: DatagridFiltersStrings },
 				{ token: DatagridFiltersUserService }
 			],
@@ -2420,7 +2420,7 @@ var UsersFilterComponent = class UsersFilterComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: UsersFilterComponent,
 			isStandalone: false,
 			selector: "appfx-users-filter",
@@ -2440,13 +2440,13 @@ var UsersFilterComponent = class UsersFilterComponent {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i2$2.ClrControlLabel,
+					type: i1$1.ClrControlLabel,
 					selector: "label",
 					inputs: ["id", "for"]
 				},
 				{
 					kind: "component",
-					type: i5$1.ClrIcon,
+					type: i2$1.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -2462,43 +2462,43 @@ var UsersFilterComponent = class UsersFilterComponent {
 				},
 				{
 					kind: "directive",
-					type: i6$1.ClrCheckbox,
+					type: i3$1.ClrCheckbox,
 					selector: "[clrCheckbox],[clrToggle]"
 				},
 				{
 					kind: "component",
-					type: i6$1.ClrCheckboxContainer,
+					type: i3$1.ClrCheckboxContainer,
 					selector: "clr-checkbox-container,clr-toggle-container",
 					inputs: ["clrInline"]
 				},
 				{
 					kind: "component",
-					type: i6$1.ClrCheckboxWrapper,
+					type: i3$1.ClrCheckboxWrapper,
 					selector: "clr-checkbox-wrapper,clr-toggle-wrapper"
 				},
 				{
 					kind: "directive",
-					type: i6$1.ClrInput,
+					type: i3$1.ClrInput,
 					selector: "[clrInput]"
 				},
 				{
 					kind: "component",
-					type: i6$1.ClrInputContainer,
+					type: i3$1.ClrInputContainer,
 					selector: "clr-input-container"
 				},
 				{
 					kind: "directive",
-					type: i6$1.ClrSelect,
+					type: i3$1.ClrSelect,
 					selector: "[clrSelect]"
 				},
 				{
 					kind: "component",
-					type: i6$1.ClrSelectContainer,
+					type: i3$1.ClrSelectContainer,
 					selector: "clr-select-container"
 				},
 				{
 					kind: "component",
-					type: i6.ClrSpinner,
+					type: i4.ClrSpinner,
 					selector: "clr-spinner",
 					inputs: [
 						"clrInline",
@@ -2509,7 +2509,7 @@ var UsersFilterComponent = class UsersFilterComponent {
 				},
 				{
 					kind: "directive",
-					type: i2$1.NgForOf,
+					type: i5$1.NgForOf,
 					selector: "[ngFor][ngForOf]",
 					inputs: [
 						"ngForOf",
@@ -2519,7 +2519,7 @@ var UsersFilterComponent = class UsersFilterComponent {
 				},
 				{
 					kind: "directive",
-					type: i2$1.NgIf,
+					type: i5$1.NgIf,
 					selector: "[ngIf]",
 					inputs: [
 						"ngIf",
@@ -2529,45 +2529,45 @@ var UsersFilterComponent = class UsersFilterComponent {
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgSelectOption,
+					type: i2$2.NgSelectOption,
 					selector: "option",
 					inputs: ["ngValue", "value"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.ɵNgSelectMultipleOption,
+					type: i2$2.ɵNgSelectMultipleOption,
 					selector: "option",
 					inputs: ["ngValue", "value"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.DefaultValueAccessor,
+					type: i2$2.DefaultValueAccessor,
 					selector: "input:not([type=checkbox]):not([ngNoCva])[formControlName],textarea:not([ngNoCva])[formControlName],input:not([type=checkbox]):not([ngNoCva])[formControl],textarea:not([ngNoCva])[formControl],input:not([type=checkbox]):not([ngNoCva])[ngModel],textarea:not([ngNoCva])[ngModel],[ngDefaultControl]"
 				},
 				{
 					kind: "directive",
-					type: i3$1.CheckboxControlValueAccessor,
+					type: i2$2.CheckboxControlValueAccessor,
 					selector: "input[type=checkbox]:not([ngNoCva])[formControlName],input[type=checkbox]:not([ngNoCva])[formControl],input[type=checkbox]:not([ngNoCva])[ngModel]"
 				},
 				{
 					kind: "directive",
-					type: i3$1.SelectControlValueAccessor,
+					type: i2$2.SelectControlValueAccessor,
 					selector: "select:not([multiple]):not([ngNoCva])[formControlName],select:not([multiple]):not([ngNoCva])[formControl],select:not([multiple]):not([ngNoCva])[ngModel]",
 					inputs: ["compareWith"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgControlStatus,
+					type: i2$2.NgControlStatus,
 					selector: "[formControlName],[ngModel],[formControl]"
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgControlStatusGroup,
+					type: i2$2.NgControlStatusGroup,
 					selector: "[formGroupName],[formArrayName],[ngModelGroup],[formGroup],[formArray],form:not([ngNoForm]),[ngForm]"
 				},
 				{
 					kind: "directive",
-					type: i3$1.FormControlDirective,
+					type: i2$2.FormControlDirective,
 					selector: "[formControl]",
 					inputs: [
 						"formControl",
@@ -2579,7 +2579,7 @@ var UsersFilterComponent = class UsersFilterComponent {
 				},
 				{
 					kind: "directive",
-					type: i3$1.FormGroupDirective,
+					type: i2$2.FormGroupDirective,
 					selector: "[formGroup]",
 					inputs: ["formGroup"],
 					outputs: ["ngSubmit"],
@@ -2587,7 +2587,7 @@ var UsersFilterComponent = class UsersFilterComponent {
 				},
 				{
 					kind: "directive",
-					type: i3$1.FormControlName,
+					type: i2$2.FormControlName,
 					selector: "[formControlName]",
 					inputs: [
 						"formControlName",
@@ -2610,7 +2610,7 @@ var UsersFilterComponent = class UsersFilterComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: UsersFilterComponent,
 	decorators: [{
@@ -2628,8 +2628,8 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i3$1.FormBuilder },
-		{ type: i0.ChangeDetectorRef },
+		{ type: FormBuilder },
+		{ type: ChangeDetectorRef },
 		{ type: DatagridFiltersStrings },
 		{ type: DatagridFiltersUserService }
 	],
@@ -2658,7 +2658,7 @@ var FilterEditorComponent = class FilterEditorComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: FilterEditorComponent,
 			deps: [],
@@ -2668,7 +2668,7 @@ var FilterEditorComponent = class FilterEditorComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: FilterEditorComponent,
 			isStandalone: false,
 			selector: "appfx-filter-editor",
@@ -2685,7 +2685,7 @@ var FilterEditorComponent = class FilterEditorComponent {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i2$1.NgTemplateOutlet,
+					type: i5$1.NgTemplateOutlet,
 					selector: "[ngTemplateOutlet]",
 					inputs: [
 						"ngTemplateOutletContext",
@@ -2728,7 +2728,7 @@ var FilterEditorComponent = class FilterEditorComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: FilterEditorComponent,
 	decorators: [{
@@ -2893,7 +2893,7 @@ var ManageFilterComponent = class ManageFilterComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ManageFilterComponent,
 			deps: [{ token: DatagridFiltersStrings }],
@@ -2903,7 +2903,7 @@ var ManageFilterComponent = class ManageFilterComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ManageFilterComponent,
 			isStandalone: false,
 			selector: "appfx-manage-filter",
@@ -2924,27 +2924,27 @@ var ManageFilterComponent = class ManageFilterComponent {
 				static: true
 			}],
 			usesOnChanges: true,
-			hostDirectives: [{ directive: i2.ClrPopoverHostDirective }],
+			hostDirectives: [{ directive: ClrPopoverHostDirective }],
 			ngImport: i0,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<clr-label class=\"filter-pill-label\" [clrColor]=\"active ? 'info' : ''\">\n  <clr-tooltip>\n    <button\n      #pillButton\n      type=\"button\"\n      class=\"filter-pill\"\n      [class.filter-pill-active]=\"active\"\n      clrTooltipTrigger\n      [attr.aria-label]=\"editFilterAriaLabel\"\n      [attr.aria-expanded]=\"open\"\n      [attr.aria-controls]=\"popoverId\"\n      (click)=\"togglePopover($event)\"\n    >\n      <span class=\"filter-pill-text\">\n        @if (active) {\n          {{ managedProperty.displayName }}: <span class=\"filter-pill-condition\">{{ pillCondition }}</span>\n        } @else {\n          {{ managedProperty.displayName }}\n        }\n      </span>\n      @if (additionalConditions > 0) {\n        <clr-badge class=\"filter-pill-count\" clrColor=\"info\" clrType=\"solid\" aria-hidden=\"true\"\n          >+{{ additionalConditions }}</clr-badge\n        >\n      }\n      <cds-icon shape=\"angle\" direction=\"down\" size=\"16\" aria-hidden=\"true\"></cds-icon>\n    </button>\n    @if (!open) {\n      <!-- Visual only: the pill's aria-label already holds the full filter. The empty id removes the trigger's\n           aria-describedby, which would be read even with aria-hidden. -->\n      <clr-tooltip-content [id]=\"''\" aria-hidden=\"true\" clrPosition=\"top-right\" clrSize=\"lg\">{{\n        tooltipText\n      }}</clr-tooltip-content>\n    }\n  </clr-tooltip>\n  @if (!predefined) {\n    <button\n      type=\"button\"\n      class=\"filter-pill-remove\"\n      data-test-id=\"remove-pill\"\n      [attr.aria-label]=\"filterStrings.removeFilterText + ' ' + managedProperty.displayName\"\n      (click)=\"filterRemoved.emit()\"\n    >\n      <cds-icon shape=\"window-close\" size=\"16\" aria-hidden=\"true\"></cds-icon>\n    </button>\n  }\n</clr-label>\n<div\n  class=\"filter-popover\"\n  role=\"dialog\"\n  [id]=\"popoverId\"\n  [attr.aria-label]=\"filterStrings.editFilterText + ' ' + managedProperty.displayName\"\n  cdkTrapFocus\n  [cdkTrapFocusAutoCapture]=\"true\"\n  *clrPopoverContent=\"open; at: popoverPosition; type: popoverType; outsideClickToClose: true; scrollToClose: false\"\n>\n  <ng-template #fieldSelector>\n    <h5 cds-layout=\"m-t:none\" data-test-id=\"filter-field-name\">\n      {{ managedProperty.displayName }}\n    </h5>\n  </ng-template>\n  <ng-template #filterActions>\n    @if (active) {\n      <button type=\"button\" class=\"btn btn-sm btn-link\" data-test-id=\"clear-filter\" (click)=\"removeFilter()\">\n        {{ predefined ? filterStrings.clearFilter : filterStrings.removeFilterText }}\n      </button>\n    }\n  </ng-template>\n  <appfx-filter-editor\n    [property]=\"managedProperty\"\n    [propertyFilter]=\"propertyFilter\"\n    [fieldTemplate]=\"fieldSelector\"\n    [actionsTemplate]=\"filterActions\"\n    (filterCriteriaChange)=\"onFilterCriteriaChange($event)\"\n  ></appfx-filter-editor>\n</div>\n",
 			styles: [".filter-pill-label{max-width:min(280px,100%);padding:0;margin:0}.filter-pill-label .clr-tooltip-container{display:inline-flex;align-self:stretch;max-width:100%;min-width:0;flex:0 1 auto;border-radius:inherit}.filter-pill-label:has(.filter-pill-remove) .clr-tooltip-container{border-start-end-radius:0;border-end-end-radius:0}.filter-pill-remove{display:inline-flex;align-items:center;align-self:stretch;flex-shrink:0;padding:0 var(--clr-base-horizontal-offset-xs);border:0;border-start-end-radius:inherit;border-end-end-radius:inherit;background:none;color:inherit;cursor:pointer}.filter-pill-remove:hover{background:var(--clr-label-bg-hover-color)}.filter-pill-remove:focus-visible{outline:var(--cds-alias-object-interaction-outline);outline-color:-webkit-focus-ring-color;outline-offset:var(--cds-alias-object-interaction-outline-offset)}.filter-pill>*{pointer-events:none}.filter-pill{display:inline-flex;align-items:center;gap:var(--clr-base-gap-s);max-width:100%;min-width:0;padding:var(--clr-base-vertical-offset-2xs) calc(var(--clr-base-horizontal-offset-xs) * 2);border:0;border-radius:inherit;background:none;color:inherit;font:inherit;cursor:pointer}.filter-pill:hover{background:var(--clr-label-bg-hover-color)}.filter-pill:focus-visible{outline:var(--cds-alias-object-interaction-outline);outline-color:-webkit-focus-ring-color;outline-offset:var(--cds-alias-object-interaction-outline-offset)}.filter-pill cds-icon{flex-shrink:0}.filter-pill-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.filter-pill-condition{font-weight:var(--cds-alias-typography-font-weight-bold)}.filter-pill-count{flex-shrink:0}\n", ".form-compact{padding:0;text-align:left;font-weight:400}.form-control-compact{margin-top:var(--clr-base-vertical-offset-xs)}.btn-compact{min-width:var(--clr-base-row-height-s);padding:0 var(--clr-base-horizontal-offset-s);margin:0}.mt-compact{margin-top:var(--clr-base-vertical-offset-l)}.filter-options{padding:var(--cds-global-space-4);margin-inline:calc(-1 * var(--cds-global-space-4));margin-bottom:calc(-1 * var(--cds-global-space-4));scroll-padding:var(--cds-global-space-4)}:host-context(.zoom2x,.zoom4x) .form-max-height{max-height:8rem;overflow-y:auto;padding:var(--cds-global-space-4);margin:calc(-1 * var(--cds-global-space-4));scroll-padding:var(--cds-global-space-4)}:host-context(.zoom2x,.zoom4x) .filter-options{overflow-y:visible}select{max-width:18rem;text-overflow:ellipsis}.filter-popover{width:min(360px,100vw - 2 * var(--clr-base-horizontal-offset-l));min-width:min(320px,100vw - 2 * var(--clr-base-horizontal-offset-l));max-width:min(360px,100vw - 2 * var(--clr-base-horizontal-offset-l));max-height:400px;display:flex;flex-direction:column;overflow:hidden;padding:var(--clr-base-vertical-offset-l) var(--clr-base-horizontal-offset-l);background:var(--cds-alias-object-container-background);border:var(--cds-alias-object-border-width-100) solid var(--cds-alias-object-border-color);border-radius:var(--clr-base-border-radius-s);box-shadow:var(--cds-alias-object-shadow-200)}.filter-popover>*{display:flex;flex-direction:column;min-height:0}.filter-field{flex:1 1 auto;min-width:0;width:100%;margin-top:0}:host ::ng-deep .filter-field .clr-control-container,:host ::ng-deep .filter-field clr-combobox,:host ::ng-deep .filter-field .clr-combobox-wrapper{width:100%;min-width:0}:host ::ng-deep .filter-field clr-combobox{display:block}:host ::ng-deep .filter-field .clr-combobox-wrapper{display:flex}.loading-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:var(--clr-datagrid-loading-background);display:flex;align-items:center;justify-content:center;z-index:10}.loading-content{display:flex;flex-direction:column;align-items:center;gap:var(--clr-base-gap-s)}\n"],
 			dependencies: [
 				{
 					kind: "directive",
-					type: i3.CdkTrapFocus,
+					type: i1.CdkTrapFocus,
 					selector: "[cdkTrapFocus]",
 					inputs: ["cdkTrapFocus", "cdkTrapFocusAutoCapture"],
 					exportAs: ["cdkTrapFocus"]
 				},
 				{
 					kind: "component",
-					type: i4.ClrBadge,
+					type: i2.ClrBadge,
 					selector: "clr-badge",
 					inputs: ["clrColor", "clrType"]
 				},
 				{
 					kind: "component",
-					type: i5.ClrLabel,
+					type: i3.ClrLabel,
 					selector: "clr-label",
 					inputs: [
 						"clrColor",
@@ -2957,7 +2957,7 @@ var ManageFilterComponent = class ManageFilterComponent {
 				},
 				{
 					kind: "component",
-					type: i5$1.ClrIcon,
+					type: i2$1.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -2973,7 +2973,7 @@ var ManageFilterComponent = class ManageFilterComponent {
 				},
 				{
 					kind: "directive",
-					type: i2.ClrPopoverContent,
+					type: i5.ClrPopoverContent,
 					selector: "[clrPopoverContent]",
 					inputs: [
 						"clrPopoverContent",
@@ -2987,17 +2987,17 @@ var ManageFilterComponent = class ManageFilterComponent {
 				},
 				{
 					kind: "component",
-					type: i7.ClrTooltip,
+					type: i6.ClrTooltip,
 					selector: "clr-tooltip"
 				},
 				{
 					kind: "directive",
-					type: i7.ClrTooltipTrigger,
+					type: i6.ClrTooltipTrigger,
 					selector: "[clrTooltipTrigger]"
 				},
 				{
 					kind: "component",
-					type: i7.ClrTooltipContent,
+					type: i6.ClrTooltipContent,
 					selector: "clr-tooltip-content",
 					inputs: [
 						"id",
@@ -3024,7 +3024,7 @@ var ManageFilterComponent = class ManageFilterComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ManageFilterComponent,
 	decorators: [{
@@ -3449,17 +3449,17 @@ var CompositeFiltersComponent = class CompositeFiltersComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: CompositeFiltersComponent,
-			deps: [{ token: DatagridFiltersStrings }, { token: i0.ChangeDetectorRef }],
+			deps: [{ token: DatagridFiltersStrings }, { token: ChangeDetectorRef }],
 			target: i0.ɵɵFactoryTarget.Component
 		});
 	}
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: CompositeFiltersComponent,
 			isStandalone: false,
 			selector: "appfx-composite-filter",
@@ -3527,21 +3527,21 @@ var CompositeFiltersComponent = class CompositeFiltersComponent {
 				}
 			],
 			usesOnChanges: true,
-			hostDirectives: [{ directive: i2.ClrPopoverHostDirective }],
+			hostDirectives: [{ directive: ClrPopoverHostDirective }],
 			ngImport: i0,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<div class=\"composite-filter-container\">\n  <!-- One wrapping flow: pills, then Hide, Add filter and Clear all, so the buttons wrap with the pills on narrow screens. -->\n  <div class=\"manage-filter-container\">\n    <ng-template #separator>\n      <span\n        class=\"filter-group-separator\"\n        role=\"separator\"\n        aria-orientation=\"vertical\"\n        data-test-id=\"filter-group-separator\"\n      ></span>\n    </ng-template>\n    @for (toggle of toggleFilters; track toggleKey(toggle.filter)) {\n      <clr-label class=\"semi-filter-option-label\" [clrColor]=\"isToggleOn(toggle) ? 'info' : ''\">\n        <clr-tooltip>\n          <button\n            #toggleButton\n            type=\"button\"\n            class=\"semi-filter-option\"\n            data-test-id=\"toggle-filter\"\n            clrTooltipTrigger\n            [attr.aria-pressed]=\"isToggleOn(toggle)\"\n            (click)=\"toggleFilter(toggle)\"\n          >\n            @if (isToggleOn(toggle)) {\n              <cds-icon shape=\"check\" size=\"16\" aria-hidden=\"true\"></cds-icon>\n            }\n            <span class=\"semi-filter-option-text\">{{ toggleText(toggle) }}</span>\n          </button>\n          <!-- The exact condition, also for a toggle with its own label. -->\n          <clr-tooltip-content clrPosition=\"top-right\" clrSize=\"lg\">{{\n            toggleCriteriaText(toggle.filter)\n          }}</clr-tooltip-content>\n        </clr-tooltip>\n      </clr-label>\n    }\n    @for (property of predefinedProperties; track property.property) {\n      <appfx-manage-filter\n        #predefinedPill\n        [filterProperty]=\"property\"\n        [propertyFilter]=\"filterFor(property)\"\n        [predefined]=\"true\"\n        (filterCriteriaChange)=\"onFilterCriteriaChange($event)\"\n        (filterRemoved)=\"clearFilter(property)\"\n      >\n      </appfx-manage-filter>\n    }\n    @for (property of semiPredefinedFilters; track property.property; let first = $first) {\n      <!-- Separator before the group and between semi-predefined filters. -->\n      @if (!first || hasPredefinedGroup) {\n        <ng-container [ngTemplateOutlet]=\"separator\"></ng-container>\n      }\n      <div\n        class=\"semi-filter-group\"\n        role=\"group\"\n        data-test-id=\"semi-filter-group\"\n        [attr.aria-labelledby]=\"popoverId + '-semi-' + property.property\"\n      >\n        <span class=\"semi-filter-label\" [id]=\"popoverId + '-semi-' + property.property\"\n          >{{ property.displayName }}:</span\n        >\n        @for (option of semiOptions(property); track option.key) {\n          <clr-label class=\"semi-filter-option-label\" [clrColor]=\"isOptionSelected(property, option.key) ? 'info' : ''\">\n            <button\n              #semiOptionButton\n              type=\"button\"\n              class=\"semi-filter-option\"\n              data-test-id=\"semi-filter-option\"\n              [attr.aria-pressed]=\"isOptionSelected(property, option.key)\"\n              (click)=\"toggleOption(property, option.key)\"\n            >\n              @if (isOptionSelected(property, option.key)) {\n                <cds-icon shape=\"check\" size=\"16\" aria-hidden=\"true\"></cds-icon>\n              }\n              <span class=\"semi-filter-option-text\">{{ option.label }}</span>\n            </button>\n          </clr-label>\n        }\n      </div>\n    }\n    @for (property of userAddedProperties; track property.property; let first = $first) {\n      @if (first && (hasPredefinedGroup || semiPredefinedFilters.length > 0)) {\n        <ng-container [ngTemplateOutlet]=\"separator\"></ng-container>\n      }\n      <appfx-manage-filter\n        [hidden]=\"collapsedFilters\"\n        [filterProperty]=\"property\"\n        [propertyFilter]=\"filterFor(property)\"\n        (filterCriteriaChange)=\"onFilterCriteriaChange($event)\"\n        (filterRemoved)=\"clearFilter(property)\"\n      >\n      </appfx-manage-filter>\n    }\n    @if (userAddedFiltersCount > 0) {\n      <button\n        type=\"button\"\n        class=\"btn btn-sm btn-link btn-compact\"\n        data-test-id=\"hide-filters\"\n        [attr.aria-label]=\"showHideFiltersAriaLabel\"\n        (click)=\"showHideAllFilters()\"\n      >\n        <cds-icon shape=\"angle\" class=\"is-solid\" [direction]=\"showHideFiltersArrowDir\"></cds-icon>\n        {{ showHideFiltersLabel }}\n      </button>\n    }\n    <button\n      #addButton\n      type=\"button\"\n      clrPopoverOrigin\n      clrPopoverOpenCloseButton\n      class=\"btn btn-sm btn-link btn-compact\"\n      data-test-id=\"add-button\"\n      [attr.aria-label]=\"filterStrings.addNewAriaLabel\"\n      [attr.aria-expanded]=\"signPostOpened\"\n      [attr.aria-controls]=\"popoverId\"\n      [disabled]=\"availableProperties.length === 0\"\n    >\n      {{ filterStrings.addNew }}\n    </button>\n    <div\n      class=\"filter-popover\"\n      role=\"dialog\"\n      [id]=\"popoverId\"\n      [attr.aria-label]=\"filterStrings.addNewAriaLabel\"\n      cdkTrapFocus\n      [cdkTrapFocusAutoCapture]=\"true\"\n      *clrPopoverContent=\"\n        signPostOpened;\n        at: popoverPosition;\n        type: popoverType;\n        outsideClickToClose: true;\n        scrollToClose: false\n      \"\n    >\n      <ng-template #fieldSelector>\n        <clr-combobox-container class=\"filter-field\">\n          <label class=\"clr-sr-only\">{{ filterStrings.filterLabel }}</label>\n          <clr-combobox\n            name=\"field\"\n            required\n            [placeholder]=\"filterStrings.filterLabel\"\n            [ngModelOptions]=\"{ standalone: true }\"\n            [(ngModel)]=\"selectedFilterableProperty\"\n            (ngModelChange)=\"onPropertyChange()\"\n          >\n            <clr-options>\n              <clr-option\n                *clrOptionItems=\"let property of availableProperties; field: 'displayName'\"\n                [clrValue]=\"property\"\n              >\n                {{ property.displayName }}\n              </clr-option>\n            </clr-options>\n          </clr-combobox>\n        </clr-combobox-container>\n      </ng-template>\n      @if (!selectedFilterableProperty) {\n        <appfx-filter-form [valid]=\"false\" (cancel)=\"onFilterCriteriaChange(undefined)\">\n          <div class=\"filter-field-row\">\n            <ng-container [ngTemplateOutlet]=\"fieldSelector\"></ng-container>\n          </div>\n        </appfx-filter-form>\n      }\n      <!-- Tracked by field, so changing the field creates a new editor without the previous field's draft. -->\n      @for (property of selectedFilterableProperty ? [selectedFilterableProperty] : []; track property.property) {\n        <appfx-filter-editor\n          [property]=\"property\"\n          [fieldTemplate]=\"fieldSelector\"\n          (filterCriteriaChange)=\"onFilterCriteriaChange($event)\"\n        ></appfx-filter-editor>\n      }\n    </div>\n    @if (hasActiveCriteria || externalCriteriaActive) {\n      <clr-tooltip>\n        <button\n          type=\"button\"\n          class=\"btn btn-sm btn-icon btn-link-neutral btn-compact clear-all-button\"\n          data-test-id=\"clear-all-button\"\n          clrTooltipTrigger\n          [attr.aria-label]=\"filterStrings.clearAllButtonAriaLabel\"\n          (click)=\"clearAllFilters()\"\n        >\n          <cds-icon shape=\"window-close\" size=\"20\" aria-hidden=\"true\"></cds-icon>\n        </button>\n        <!-- Visual only: the button's aria-label is the same text. -->\n        <clr-tooltip-content [id]=\"''\" aria-hidden=\"true\" clrPosition=\"top-right\" clrSize=\"sm\">{{\n          filterStrings.clearAllButtonAriaLabel\n        }}</clr-tooltip-content>\n      </clr-tooltip>\n    }\n  </div>\n</div>\n",
 			styles: [".composite-filter-container{display:flex;align-items:center;min-width:0}.manage-filter-container{display:flex;flex-wrap:wrap;align-items:center;gap:var(--clr-base-gap-m);min-width:0}.manage-filter-container>.btn,.manage-filter-container>clr-tooltip{flex-shrink:0}.filter-group-separator{align-self:stretch;width:var(--cds-alias-object-border-width-100);margin-block:var(--clr-base-vertical-offset-2xs);background:var(--cds-alias-object-border-color)}.semi-filter-group{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--clr-base-gap-s)}.semi-filter-option-label{max-width:280px;padding:0;margin:0}.semi-filter-option-label .clr-tooltip-container{display:inline-flex;align-self:stretch;max-width:100%;min-width:0;border-radius:inherit}.semi-filter-option{display:inline-flex;min-width:0;max-width:100%;align-items:center;align-self:stretch;gap:var(--clr-base-gap-xs);padding:var(--clr-base-vertical-offset-2xs) calc(var(--clr-base-horizontal-offset-xs) * 2);border:0;border-radius:inherit;background:none;color:inherit;font:inherit;cursor:pointer}.semi-filter-option:hover{background:var(--clr-label-bg-hover-color)}.semi-filter-option:focus-visible{outline:var(--cds-alias-object-interaction-outline);outline-color:-webkit-focus-ring-color;outline-offset:var(--cds-alias-object-interaction-outline-offset)}.semi-filter-option-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}appfx-manage-filter{max-width:280px}appfx-manage-filter:not([hidden]){display:inline-flex}:host-context(.zoom2x,.zoom4x) .composite-filter-container,:host-context(.zoom2x,.zoom4x) .manage-filter-container{display:contents}\n", ".form-compact{padding:0;text-align:left;font-weight:400}.form-control-compact{margin-top:var(--clr-base-vertical-offset-xs)}.btn-compact{min-width:var(--clr-base-row-height-s);padding:0 var(--clr-base-horizontal-offset-s);margin:0}.mt-compact{margin-top:var(--clr-base-vertical-offset-l)}.filter-options{padding:var(--cds-global-space-4);margin-inline:calc(-1 * var(--cds-global-space-4));margin-bottom:calc(-1 * var(--cds-global-space-4));scroll-padding:var(--cds-global-space-4)}:host-context(.zoom2x,.zoom4x) .form-max-height{max-height:8rem;overflow-y:auto;padding:var(--cds-global-space-4);margin:calc(-1 * var(--cds-global-space-4));scroll-padding:var(--cds-global-space-4)}:host-context(.zoom2x,.zoom4x) .filter-options{overflow-y:visible}select{max-width:18rem;text-overflow:ellipsis}.filter-popover{width:min(360px,100vw - 2 * var(--clr-base-horizontal-offset-l));min-width:min(320px,100vw - 2 * var(--clr-base-horizontal-offset-l));max-width:min(360px,100vw - 2 * var(--clr-base-horizontal-offset-l));max-height:400px;display:flex;flex-direction:column;overflow:hidden;padding:var(--clr-base-vertical-offset-l) var(--clr-base-horizontal-offset-l);background:var(--cds-alias-object-container-background);border:var(--cds-alias-object-border-width-100) solid var(--cds-alias-object-border-color);border-radius:var(--clr-base-border-radius-s);box-shadow:var(--cds-alias-object-shadow-200)}.filter-popover>*{display:flex;flex-direction:column;min-height:0}.filter-field{flex:1 1 auto;min-width:0;width:100%;margin-top:0}:host ::ng-deep .filter-field .clr-control-container,:host ::ng-deep .filter-field clr-combobox,:host ::ng-deep .filter-field .clr-combobox-wrapper{width:100%;min-width:0}:host ::ng-deep .filter-field clr-combobox{display:block}:host ::ng-deep .filter-field .clr-combobox-wrapper{display:flex}.loading-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:var(--clr-datagrid-loading-background);display:flex;align-items:center;justify-content:center;z-index:10}.loading-content{display:flex;flex-direction:column;align-items:center;gap:var(--clr-base-gap-s)}\n"],
 			dependencies: [
 				{
 					kind: "directive",
-					type: i3.CdkTrapFocus,
+					type: i1.CdkTrapFocus,
 					selector: "[cdkTrapFocus]",
 					inputs: ["cdkTrapFocus", "cdkTrapFocusAutoCapture"],
 					exportAs: ["cdkTrapFocus"]
 				},
 				{
 					kind: "component",
-					type: i5.ClrLabel,
+					type: i3.ClrLabel,
 					selector: "clr-label",
 					inputs: [
 						"clrColor",
@@ -3554,13 +3554,13 @@ var CompositeFiltersComponent = class CompositeFiltersComponent {
 				},
 				{
 					kind: "directive",
-					type: i2$2.ClrControlLabel,
+					type: i1$1.ClrControlLabel,
 					selector: "label",
 					inputs: ["id", "for"]
 				},
 				{
 					kind: "component",
-					type: i5$1.ClrIcon,
+					type: i2$1.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -3576,7 +3576,7 @@ var CompositeFiltersComponent = class CompositeFiltersComponent {
 				},
 				{
 					kind: "component",
-					type: i6$1.ClrCombobox,
+					type: i3$1.ClrCombobox,
 					selector: "clr-combobox",
 					inputs: [
 						"placeholder",
@@ -3594,24 +3594,24 @@ var CompositeFiltersComponent = class CompositeFiltersComponent {
 				},
 				{
 					kind: "component",
-					type: i6$1.ClrComboboxContainer,
+					type: i3$1.ClrComboboxContainer,
 					selector: "clr-combobox-container"
 				},
 				{
 					kind: "component",
-					type: i6$1.ClrOptions,
+					type: i3$1.ClrOptions,
 					selector: "clr-options",
 					inputs: ["id"]
 				},
 				{
 					kind: "component",
-					type: i6$1.ClrOption,
+					type: i3$1.ClrOption,
 					selector: "clr-option",
 					inputs: ["id", "clrValue"]
 				},
 				{
 					kind: "directive",
-					type: i6$1.ClrOptionItems,
+					type: i3$1.ClrOptionItems,
 					selector: "[clrOptionItems][clrOptionItemsOf]",
 					inputs: [
 						"clrOptionItemsOf",
@@ -3621,18 +3621,18 @@ var CompositeFiltersComponent = class CompositeFiltersComponent {
 				},
 				{
 					kind: "directive",
-					type: i2.ClrPopoverOrigin,
+					type: i5.ClrPopoverOrigin,
 					selector: "[clrPopoverOrigin]"
 				},
 				{
 					kind: "directive",
-					type: i2.ClrPopoverOpenCloseButton,
+					type: i5.ClrPopoverOpenCloseButton,
 					selector: "[clrPopoverOpenCloseButton]",
 					outputs: ["clrPopoverOpenCloseChange"]
 				},
 				{
 					kind: "directive",
-					type: i2.ClrPopoverContent,
+					type: i5.ClrPopoverContent,
 					selector: "[clrPopoverContent]",
 					inputs: [
 						"clrPopoverContent",
@@ -3646,17 +3646,17 @@ var CompositeFiltersComponent = class CompositeFiltersComponent {
 				},
 				{
 					kind: "component",
-					type: i7.ClrTooltip,
+					type: i6.ClrTooltip,
 					selector: "clr-tooltip"
 				},
 				{
 					kind: "directive",
-					type: i7.ClrTooltipTrigger,
+					type: i6.ClrTooltipTrigger,
 					selector: "[clrTooltipTrigger]"
 				},
 				{
 					kind: "component",
-					type: i7.ClrTooltipContent,
+					type: i6.ClrTooltipContent,
 					selector: "clr-tooltip-content",
 					inputs: [
 						"id",
@@ -3666,7 +3666,7 @@ var CompositeFiltersComponent = class CompositeFiltersComponent {
 				},
 				{
 					kind: "directive",
-					type: i2$1.NgTemplateOutlet,
+					type: i5$1.NgTemplateOutlet,
 					selector: "[ngTemplateOutlet]",
 					inputs: [
 						"ngTemplateOutletContext",
@@ -3676,18 +3676,18 @@ var CompositeFiltersComponent = class CompositeFiltersComponent {
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgControlStatus,
+					type: i2$2.NgControlStatus,
 					selector: "[formControlName],[ngModel],[formControl]"
 				},
 				{
 					kind: "directive",
-					type: i3$1.RequiredValidator,
+					type: i2$2.RequiredValidator,
 					selector: ":not([type=checkbox])[required][formControlName],:not([type=checkbox])[required][formControl],:not([type=checkbox])[required][ngModel]",
 					inputs: ["required"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgModel,
+					type: i2$2.NgModel,
 					selector: "[ngModel]:not([formControlName]):not([formControl])",
 					inputs: [
 						"name",
@@ -3735,7 +3735,7 @@ var CompositeFiltersComponent = class CompositeFiltersComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: CompositeFiltersComponent,
 	decorators: [{
@@ -3749,7 +3749,7 @@ i0.ɵɵngDeclareClassMetadata({
 			styles: [".composite-filter-container{display:flex;align-items:center;min-width:0}.manage-filter-container{display:flex;flex-wrap:wrap;align-items:center;gap:var(--clr-base-gap-m);min-width:0}.manage-filter-container>.btn,.manage-filter-container>clr-tooltip{flex-shrink:0}.filter-group-separator{align-self:stretch;width:var(--cds-alias-object-border-width-100);margin-block:var(--clr-base-vertical-offset-2xs);background:var(--cds-alias-object-border-color)}.semi-filter-group{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--clr-base-gap-s)}.semi-filter-option-label{max-width:280px;padding:0;margin:0}.semi-filter-option-label .clr-tooltip-container{display:inline-flex;align-self:stretch;max-width:100%;min-width:0;border-radius:inherit}.semi-filter-option{display:inline-flex;min-width:0;max-width:100%;align-items:center;align-self:stretch;gap:var(--clr-base-gap-xs);padding:var(--clr-base-vertical-offset-2xs) calc(var(--clr-base-horizontal-offset-xs) * 2);border:0;border-radius:inherit;background:none;color:inherit;font:inherit;cursor:pointer}.semi-filter-option:hover{background:var(--clr-label-bg-hover-color)}.semi-filter-option:focus-visible{outline:var(--cds-alias-object-interaction-outline);outline-color:-webkit-focus-ring-color;outline-offset:var(--cds-alias-object-interaction-outline-offset)}.semi-filter-option-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}appfx-manage-filter{max-width:280px}appfx-manage-filter:not([hidden]){display:inline-flex}:host-context(.zoom2x,.zoom4x) .composite-filter-container,:host-context(.zoom2x,.zoom4x) .manage-filter-container{display:contents}\n", ".form-compact{padding:0;text-align:left;font-weight:400}.form-control-compact{margin-top:var(--clr-base-vertical-offset-xs)}.btn-compact{min-width:var(--clr-base-row-height-s);padding:0 var(--clr-base-horizontal-offset-s);margin:0}.mt-compact{margin-top:var(--clr-base-vertical-offset-l)}.filter-options{padding:var(--cds-global-space-4);margin-inline:calc(-1 * var(--cds-global-space-4));margin-bottom:calc(-1 * var(--cds-global-space-4));scroll-padding:var(--cds-global-space-4)}:host-context(.zoom2x,.zoom4x) .form-max-height{max-height:8rem;overflow-y:auto;padding:var(--cds-global-space-4);margin:calc(-1 * var(--cds-global-space-4));scroll-padding:var(--cds-global-space-4)}:host-context(.zoom2x,.zoom4x) .filter-options{overflow-y:visible}select{max-width:18rem;text-overflow:ellipsis}.filter-popover{width:min(360px,100vw - 2 * var(--clr-base-horizontal-offset-l));min-width:min(320px,100vw - 2 * var(--clr-base-horizontal-offset-l));max-width:min(360px,100vw - 2 * var(--clr-base-horizontal-offset-l));max-height:400px;display:flex;flex-direction:column;overflow:hidden;padding:var(--clr-base-vertical-offset-l) var(--clr-base-horizontal-offset-l);background:var(--cds-alias-object-container-background);border:var(--cds-alias-object-border-width-100) solid var(--cds-alias-object-border-color);border-radius:var(--clr-base-border-radius-s);box-shadow:var(--cds-alias-object-shadow-200)}.filter-popover>*{display:flex;flex-direction:column;min-height:0}.filter-field{flex:1 1 auto;min-width:0;width:100%;margin-top:0}:host ::ng-deep .filter-field .clr-control-container,:host ::ng-deep .filter-field clr-combobox,:host ::ng-deep .filter-field .clr-combobox-wrapper{width:100%;min-width:0}:host ::ng-deep .filter-field clr-combobox{display:block}:host ::ng-deep .filter-field .clr-combobox-wrapper{display:flex}.loading-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:var(--clr-datagrid-loading-background);display:flex;align-items:center;justify-content:center;z-index:10}.loading-content{display:flex;flex-direction:column;align-items:center;gap:var(--clr-base-gap-s)}\n"]
 		}]
 	}],
-	ctorParameters: () => [{ type: DatagridFiltersStrings }, { type: i0.ChangeDetectorRef }],
+	ctorParameters: () => [{ type: DatagridFiltersStrings }, { type: ChangeDetectorRef }],
 	propDecorators: {
 		presetFilters: [{ type: Input }],
 		externalCriteriaActive: [{ type: Input }],
@@ -3885,7 +3885,7 @@ var DataGridFiltersComponent = class DataGridFiltersComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DataGridFiltersComponent,
 			deps: [{ token: DatagridFiltersStrings }],
@@ -3895,7 +3895,7 @@ var DataGridFiltersComponent = class DataGridFiltersComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: DataGridFiltersComponent,
 			isStandalone: false,
 			selector: "appfx-datagrid-filters",
@@ -3919,61 +3919,61 @@ var DataGridFiltersComponent = class DataGridFiltersComponent {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i2$2.ClrControlLabel,
+					type: i1$1.ClrControlLabel,
 					selector: "label",
 					inputs: ["id", "for"]
 				},
 				{
 					kind: "directive",
-					type: i6$1.ClrInput,
+					type: i3$1.ClrInput,
 					selector: "[clrInput]"
 				},
 				{
 					kind: "component",
-					type: i6$1.ClrInputContainer,
+					type: i3$1.ClrInputContainer,
 					selector: "clr-input-container"
 				},
 				{
 					kind: "directive",
-					type: i6$1.ClrSelect,
+					type: i3$1.ClrSelect,
 					selector: "[clrSelect]"
 				},
 				{
 					kind: "component",
-					type: i6$1.ClrSelectContainer,
+					type: i3$1.ClrSelectContainer,
 					selector: "clr-select-container"
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgSelectOption,
+					type: i2$2.NgSelectOption,
 					selector: "option",
 					inputs: ["ngValue", "value"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.ɵNgSelectMultipleOption,
+					type: i2$2.ɵNgSelectMultipleOption,
 					selector: "option",
 					inputs: ["ngValue", "value"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.DefaultValueAccessor,
+					type: i2$2.DefaultValueAccessor,
 					selector: "input:not([type=checkbox]):not([ngNoCva])[formControlName],textarea:not([ngNoCva])[formControlName],input:not([type=checkbox]):not([ngNoCva])[formControl],textarea:not([ngNoCva])[formControl],input:not([type=checkbox]):not([ngNoCva])[ngModel],textarea:not([ngNoCva])[ngModel],[ngDefaultControl]"
 				},
 				{
 					kind: "directive",
-					type: i3$1.SelectControlValueAccessor,
+					type: i2$2.SelectControlValueAccessor,
 					selector: "select:not([multiple]):not([ngNoCva])[formControlName],select:not([multiple]):not([ngNoCva])[formControl],select:not([multiple]):not([ngNoCva])[ngModel]",
 					inputs: ["compareWith"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgControlStatus,
+					type: i2$2.NgControlStatus,
 					selector: "[formControlName],[ngModel],[formControl]"
 				},
 				{
 					kind: "directive",
-					type: i3$1.NgModel,
+					type: i2$2.NgModel,
 					selector: "[ngModel]:not([formControlName]):not([formControl])",
 					inputs: [
 						"name",
@@ -4006,7 +4006,7 @@ var DataGridFiltersComponent = class DataGridFiltersComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DataGridFiltersComponent,
 	decorators: [{
@@ -4046,7 +4046,7 @@ var AppfxDatagridFiltersModule = class AppfxDatagridFiltersModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxDatagridFiltersModule,
 			deps: [],
@@ -4056,7 +4056,7 @@ var AppfxDatagridFiltersModule = class AppfxDatagridFiltersModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxDatagridFiltersModule,
 			declarations: [
@@ -4098,7 +4098,7 @@ var AppfxDatagridFiltersModule = class AppfxDatagridFiltersModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxDatagridFiltersModule,
 			providers: [
@@ -4145,7 +4145,7 @@ var AppfxDatagridFiltersModule = class AppfxDatagridFiltersModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: AppfxDatagridFiltersModule,
 	decorators: [{

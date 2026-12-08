@@ -1,15 +1,14 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, EventEmitter, HostBinding, Injectable, Input, NgModule, Optional, Output, SkipSelf, ViewChildren } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, HostBinding, Injectable, Input, NgModule, Optional, Output, SkipSelf, ViewChildren, ViewContainerRef } from "@angular/core";
 import { BehaviorSubject } from "rxjs";
-import * as i1 from "@angular/common";
+import * as i1$1 from "@angular/common";
 import { CommonModule } from "@angular/common";
-import * as i2 from "@clr/angular/popover/dropdown";
+import * as i1 from "@clr/angular/popover/dropdown";
 import { ClrDropdownModule } from "@clr/angular/popover/dropdown";
-import * as i3 from "@clr/angular/popover/common";
-import * as i4 from "@clr/angular/icon";
+import * as i2 from "@clr/angular/popover/common";
+import * as i3 from "@clr/angular/icon";
 import { ClarityIcons, angleIcon } from "@clr/angular/icon";
-import * as i2$1 from "@clr/addons/a11y";
-import { ZoomLevel } from "@clr/addons/a11y";
+import { ZoomLevel, ZoomLevelService } from "@clr/addons/a11y";
 var PropertyViewModelType;
 (function(PropertyViewModelType) {
 	PropertyViewModelType["Message"] = "Message";
@@ -443,7 +442,7 @@ var PropertyViewConfigProvider = class PropertyViewConfigProvider {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: PropertyViewConfigProvider,
 			deps: [],
@@ -453,7 +452,7 @@ var PropertyViewConfigProvider = class PropertyViewConfigProvider {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: PropertyViewConfigProvider
 		});
@@ -461,7 +460,7 @@ var PropertyViewConfigProvider = class PropertyViewConfigProvider {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: PropertyViewConfigProvider,
 	decorators: [{ type: Injectable }]
@@ -509,7 +508,7 @@ var PropertyViewSectionsExpandedStateManager = class PropertyViewSectionsExpande
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: PropertyViewSectionsExpandedStateManager,
 			deps: [],
@@ -519,7 +518,7 @@ var PropertyViewSectionsExpandedStateManager = class PropertyViewSectionsExpande
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: PropertyViewSectionsExpandedStateManager
 		});
@@ -527,7 +526,7 @@ var PropertyViewSectionsExpandedStateManager = class PropertyViewSectionsExpande
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: PropertyViewSectionsExpandedStateManager,
 	decorators: [{ type: Injectable }],
@@ -543,7 +542,7 @@ var PropertyViewStrings = class PropertyViewStrings {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: PropertyViewStrings,
 			deps: [],
@@ -553,7 +552,7 @@ var PropertyViewStrings = class PropertyViewStrings {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: PropertyViewStrings
 		});
@@ -561,7 +560,7 @@ var PropertyViewStrings = class PropertyViewStrings {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: PropertyViewStrings,
 	decorators: [{ type: Injectable }]
@@ -570,7 +569,7 @@ var PropertyViewMessageComponent = class PropertyViewMessageComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: PropertyViewMessageComponent,
 			deps: [],
@@ -580,7 +579,7 @@ var PropertyViewMessageComponent = class PropertyViewMessageComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: PropertyViewMessageComponent,
 			isStandalone: false,
 			selector: "[appfx-property-view-message]",
@@ -590,12 +589,12 @@ var PropertyViewMessageComponent = class PropertyViewMessageComponent {
 			styles: [":host.indented .pv-message-container{padding-left:.96rem}:host.collapsed{visibility:hidden}:host.collapsed .pv-message-container{padding-top:0;padding-bottom:0}:host.collapsed .pv-message-container .pv-message-content{display:block;height:0;overflow:hidden}:host .pv-message-container{padding-left:0;padding-right:0;line-height:inherit}:host .pv-message-container .pv-message-content{display:inline-block}:host .pv-message-container .pv-message-content .pv-message-icon{display:inline-block;margin:0;vertical-align:middle}:host .pv-message-container .pv-message-content .pv-message-text{vertical-align:middle}\n"],
 			dependencies: [{
 				kind: "directive",
-				type: i1.NgClass,
+				type: i1$1.NgClass,
 				selector: "[ngClass]",
 				inputs: ["class", "ngClass"]
 			}, {
 				kind: "directive",
-				type: i1.NgIf,
+				type: i1$1.NgIf,
 				selector: "[ngIf]",
 				inputs: [
 					"ngIf",
@@ -609,7 +608,7 @@ var PropertyViewMessageComponent = class PropertyViewMessageComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: PropertyViewMessageComponent,
 	decorators: [{
@@ -660,17 +659,17 @@ var PropertyViewPropertyValueContainerComponent = class PropertyViewPropertyValu
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: PropertyViewPropertyValueContainerComponent,
-			deps: [{ token: i0.ChangeDetectorRef }, { token: i0.ViewContainerRef }],
+			deps: [{ token: ChangeDetectorRef }, { token: ViewContainerRef }],
 			target: i0.ɵɵFactoryTarget.Component
 		});
 	}
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: PropertyViewPropertyValueContainerComponent,
 			isStandalone: false,
 			selector: "appfx-property-view-property-value-component",
@@ -688,7 +687,7 @@ var PropertyViewPropertyValueContainerComponent = class PropertyViewPropertyValu
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: PropertyViewPropertyValueContainerComponent,
 	decorators: [{
@@ -700,7 +699,7 @@ i0.ɵɵngDeclareClassMetadata({
 			changeDetection: ChangeDetectionStrategy.Eager
 		}]
 	}],
-	ctorParameters: () => [{ type: i0.ChangeDetectorRef }, { type: i0.ViewContainerRef }],
+	ctorParameters: () => [{ type: ChangeDetectorRef }, { type: ViewContainerRef }],
 	propDecorators: {
 		componentType: [{ type: Input }],
 		componentModel: [{ type: Input }]
@@ -734,11 +733,11 @@ var PropertyViewPropertyComponent = class PropertyViewPropertyComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: PropertyViewPropertyComponent,
 			deps: [{ token: PropertyViewConfigProvider }, {
-				token: i2$1.ZoomLevelService,
+				token: ZoomLevelService,
 				optional: true
 			}],
 			target: i0.ɵɵFactoryTarget.Component
@@ -747,7 +746,7 @@ var PropertyViewPropertyComponent = class PropertyViewPropertyComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: PropertyViewPropertyComponent,
 			isStandalone: false,
 			selector: "[appfx-property-view-property]",
@@ -760,13 +759,13 @@ var PropertyViewPropertyComponent = class PropertyViewPropertyComponent {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i1.NgClass,
+					type: i1$1.NgClass,
 					selector: "[ngClass]",
 					inputs: ["class", "ngClass"]
 				},
 				{
 					kind: "directive",
-					type: i1.NgForOf,
+					type: i1$1.NgForOf,
 					selector: "[ngFor][ngForOf]",
 					inputs: [
 						"ngForOf",
@@ -776,7 +775,7 @@ var PropertyViewPropertyComponent = class PropertyViewPropertyComponent {
 				},
 				{
 					kind: "directive",
-					type: i1.NgIf,
+					type: i1$1.NgIf,
 					selector: "[ngIf]",
 					inputs: [
 						"ngIf",
@@ -797,7 +796,7 @@ var PropertyViewPropertyComponent = class PropertyViewPropertyComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: PropertyViewPropertyComponent,
 	decorators: [{
@@ -811,7 +810,7 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [{ type: PropertyViewConfigProvider }, {
-		type: i2$1.ZoomLevelService,
+		type: ZoomLevelService,
 		decorators: [{ type: Optional }]
 	}],
 	propDecorators: {
@@ -847,7 +846,7 @@ var PropertyViewSectionComponent = class PropertyViewSectionComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: PropertyViewSectionComponent,
 			deps: [{ token: PropertyViewStrings }],
@@ -857,7 +856,7 @@ var PropertyViewSectionComponent = class PropertyViewSectionComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: PropertyViewSectionComponent,
 			isStandalone: false,
 			selector: "[appfx-property-view-section]",
@@ -873,24 +872,24 @@ var PropertyViewSectionComponent = class PropertyViewSectionComponent {
 			dependencies: [
 				{
 					kind: "component",
-					type: i2.ClrDropdown,
+					type: i1.ClrDropdown,
 					selector: "clr-dropdown",
 					inputs: ["clrCloseMenuOnItemClick"]
 				},
 				{
 					kind: "component",
-					type: i2.ClrDropdownMenu,
+					type: i1.ClrDropdownMenu,
 					selector: "clr-dropdown-menu",
 					inputs: ["clrPosition"]
 				},
 				{
 					kind: "directive",
-					type: i2.ClrDropdownTrigger,
+					type: i1.ClrDropdownTrigger,
 					selector: "[clrDropdownTrigger],[clrDropdownToggle]"
 				},
 				{
 					kind: "directive",
-					type: i2.ClrDropdownItem,
+					type: i1.ClrDropdownItem,
 					selector: "[clrDropdownItem]",
 					inputs: [
 						"role",
@@ -900,14 +899,14 @@ var PropertyViewSectionComponent = class PropertyViewSectionComponent {
 				},
 				{
 					kind: "directive",
-					type: i3.ClrIfOpen,
+					type: i2.ClrIfOpen,
 					selector: "[clrIfOpen]",
 					inputs: ["clrIfOpen"],
 					outputs: ["clrIfOpenChange"]
 				},
 				{
 					kind: "component",
-					type: i4.ClrIcon,
+					type: i3.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -923,13 +922,13 @@ var PropertyViewSectionComponent = class PropertyViewSectionComponent {
 				},
 				{
 					kind: "directive",
-					type: i1.NgClass,
+					type: i1$1.NgClass,
 					selector: "[ngClass]",
 					inputs: ["class", "ngClass"]
 				},
 				{
 					kind: "directive",
-					type: i1.NgForOf,
+					type: i1$1.NgForOf,
 					selector: "[ngFor][ngForOf]",
 					inputs: [
 						"ngForOf",
@@ -939,7 +938,7 @@ var PropertyViewSectionComponent = class PropertyViewSectionComponent {
 				},
 				{
 					kind: "directive",
-					type: i1.NgIf,
+					type: i1$1.NgIf,
 					selector: "[ngIf]",
 					inputs: [
 						"ngIf",
@@ -966,7 +965,7 @@ var PropertyViewSectionComponent = class PropertyViewSectionComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: PropertyViewSectionComponent,
 	decorators: [{
@@ -1018,7 +1017,7 @@ var PropertyViewCategoryComponent = class PropertyViewCategoryComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: PropertyViewCategoryComponent,
 			deps: [{ token: PropertyViewSectionsExpandedStateManager }, { token: PropertyViewStrings }],
@@ -1028,7 +1027,7 @@ var PropertyViewCategoryComponent = class PropertyViewCategoryComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: PropertyViewCategoryComponent,
 			isStandalone: false,
 			selector: "appfx-property-view-category",
@@ -1042,7 +1041,7 @@ var PropertyViewCategoryComponent = class PropertyViewCategoryComponent {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i1.NgForOf,
+					type: i1$1.NgForOf,
 					selector: "[ngFor][ngForOf]",
 					inputs: [
 						"ngForOf",
@@ -1052,7 +1051,7 @@ var PropertyViewCategoryComponent = class PropertyViewCategoryComponent {
 				},
 				{
 					kind: "directive",
-					type: i1.NgIf,
+					type: i1$1.NgIf,
 					selector: "[ngIf]",
 					inputs: [
 						"ngIf",
@@ -1078,7 +1077,7 @@ var PropertyViewCategoryComponent = class PropertyViewCategoryComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: PropertyViewCategoryComponent,
 	decorators: [{
@@ -1168,7 +1167,7 @@ var PropertyViewComponent = class PropertyViewComponent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: PropertyViewComponent,
 			deps: [{ token: PropertyViewSectionsExpandedStateManager }, { token: PropertyViewConfigProvider }],
@@ -1178,7 +1177,7 @@ var PropertyViewComponent = class PropertyViewComponent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: PropertyViewComponent,
 			isStandalone: false,
 			selector: "appfx-property-view",
@@ -1198,13 +1197,13 @@ var PropertyViewComponent = class PropertyViewComponent {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i1.NgClass,
+					type: i1$1.NgClass,
 					selector: "[ngClass]",
 					inputs: ["class", "ngClass"]
 				},
 				{
 					kind: "directive",
-					type: i1.NgForOf,
+					type: i1$1.NgForOf,
 					selector: "[ngFor][ngForOf]",
 					inputs: [
 						"ngForOf",
@@ -1214,7 +1213,7 @@ var PropertyViewComponent = class PropertyViewComponent {
 				},
 				{
 					kind: "directive",
-					type: i1.NgIf,
+					type: i1$1.NgIf,
 					selector: "[ngIf]",
 					inputs: [
 						"ngIf",
@@ -1235,7 +1234,7 @@ var PropertyViewComponent = class PropertyViewComponent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: PropertyViewComponent,
 	decorators: [{
@@ -1266,7 +1265,7 @@ var PropertyViewService = class PropertyViewService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: PropertyViewService,
 			deps: [],
@@ -1276,7 +1275,7 @@ var PropertyViewService = class PropertyViewService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: PropertyViewService
 		});
@@ -1284,7 +1283,7 @@ var PropertyViewService = class PropertyViewService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: PropertyViewService,
 	decorators: [{ type: Injectable }]
@@ -1299,7 +1298,7 @@ var AppfxPropertyViewModule = class AppfxPropertyViewModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxPropertyViewModule,
 			deps: [],
@@ -1309,7 +1308,7 @@ var AppfxPropertyViewModule = class AppfxPropertyViewModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxPropertyViewModule,
 			declarations: [
@@ -1327,7 +1326,7 @@ var AppfxPropertyViewModule = class AppfxPropertyViewModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxPropertyViewModule,
 			providers: [PropertyViewService, {
@@ -1345,7 +1344,7 @@ var AppfxPropertyViewModule = class AppfxPropertyViewModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: AppfxPropertyViewModule,
 	decorators: [{
