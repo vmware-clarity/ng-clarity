@@ -12,7 +12,6 @@ import { onTestFinished } from 'vitest';
 
 import { ClrContextService } from './contextual-engine.service';
 import { ClrContextConfig, provideClrContext } from './provide-context';
-import { annotate } from '../dom/annotations';
 import { ClrContextSnapshotOptions, ClrPageContext, ClrPublishedContext } from '../interfaces/context.interface';
 import { CLR_CONTEXT_IGNORE_ATTRIBUTE, CLR_CONTEXT_REDACT_ATTRIBUTE } from '../marks';
 
@@ -163,20 +162,27 @@ describe('ClrContextService, the active route', () => {
   });
 });
 
-/** The service, created with `config` in the application's providers. */
+/** Annotations for the next service {@link configuredService} creates, as `[clrContext]` would publish them. */
+const pending: [Element, () => Partial<ClrPublishedContext> | null][] = [];
+afterEach(() => pending.splice(0));
+
+/** The service, created with `config` in the application's providers, with the {@link pending} annotations. */
 function configuredService(config: ClrContextConfig): ClrContextService {
   TestBed.configureTestingModule({ providers: [provideClrContext(config)] });
-  return TestBed.inject(ClrContextService);
+  const service = TestBed.inject(ClrContextService);
+  for (const [element, read] of pending) {
+    service.publish(element, read);
+  }
+  return service;
 }
 
 describe('ClrContextService, versions and annotations', () => {
   const quiet: ClrContextSnapshotOptions = { depth: 1 };
-  const annotations: (() => void)[] = [];
   let page: HTMLElement;
 
   /** What `[clrContext]` on the element would say. */
   function annotateWith(element: Element, context: () => Partial<ClrPublishedContext> | null): void {
-    annotations.push(annotate(element, context));
+    pending.push([element, context]);
   }
 
   beforeEach(() => {
@@ -187,7 +193,6 @@ describe('ClrContextService, versions and annotations', () => {
 
   afterEach(() => {
     page.remove();
-    annotations.splice(0).forEach(remove => remove());
   });
 
   it('versions every snapshot', async () => {
@@ -265,7 +270,6 @@ describe('ClrContextService, versions and annotations', () => {
 
 describe('ClrContextService, reading only annotated elements', () => {
   let page: HTMLElement;
-  const teardowns: (() => void)[] = [];
 
   beforeEach(() => {
     page = document.createElement('div');
@@ -276,17 +280,14 @@ describe('ClrContextService, reading only annotated elements', () => {
       <aside class="hidden" hidden><button>Hidden</button></aside>`;
     document.body.appendChild(page);
     const annotateAs = (selector: string, label: string) =>
-      teardowns.push(annotate(page.querySelector(selector) as Element, () => ({ label })));
+      pending.push([page.querySelector(selector) as Element, () => ({ label })]);
     annotateAs('.rules', 'Firewall rules');
     annotateAs('.inner', 'Inner part');
     annotateAs('.filters', 'Filters');
     annotateAs('.hidden', 'Hidden panel');
   });
 
-  afterEach(() => {
-    teardowns.splice(0).forEach(teardown => teardown());
-    page.remove();
-  });
+  afterEach(() => page.remove());
 
   it('describes only the annotated elements, each once with its content, in page order', async () => {
     const snapshot = await configuredService({ scope: { annotatedOnly: true } }).snapshot();
@@ -306,7 +307,7 @@ describe('ClrContextService, reading only annotated elements', () => {
   });
 
   it('describes nothing when no annotated element is on the page', async () => {
-    teardowns.splice(0).forEach(teardown => teardown());
+    pending.splice(0);
 
     const snapshot = await configuredService({ scope: { annotatedOnly: true } }).snapshot();
 

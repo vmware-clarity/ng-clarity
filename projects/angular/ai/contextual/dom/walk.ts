@@ -8,9 +8,8 @@
 import { getAriaReferenceIds } from '@angular/cdk/a11y';
 
 import { accessibleName } from './accessible-name';
-import { annotatedElements, annotationContext, hasAnnotation } from './annotations';
 import { ariaEnumValue, ariaState, isRedacted, redactNode } from './aria-state';
-import { mergeElementContext } from './element-context';
+import { ClrAnnotations, mergeElementContext, readAnnotation } from './element-context';
 import { withinReadScope } from './read-scope';
 import {
   isLeafRole,
@@ -49,6 +48,7 @@ const MAX_ELEMENTS_VISITED = 25_000;
 
 interface Walk {
   readonly options: ResolvedSnapshotOptions;
+  readonly annotations: ClrAnnotations;
   readonly excludeTypes: ReadonlySet<string>;
   readonly excludeRoleCandidates: string;
   readonly excludeSelector: string;
@@ -74,10 +74,15 @@ export interface ClrContextTreeResult {
   truncated: boolean;
 }
 
-export function collectContextTreeWithin(root: ParentNode, options: ResolvedSnapshotOptions): ClrContextTreeResult {
+export function collectContextTreeWithin(
+  root: ParentNode,
+  options: ResolvedSnapshotOptions,
+  annotations: ClrAnnotations = new Map()
+): ClrContextTreeResult {
   const excludeTypes = new Set(options.excludeTypes);
   const walk: Walk = {
     options,
+    annotations,
     excludeTypes,
     excludeRoleCandidates: roleCandidateSelector(excludeTypes),
     excludeSelector: usableSelectors(root, options.excludeSelectors),
@@ -93,7 +98,7 @@ export function collectContextTreeWithin(root: ParentNode, options: ResolvedSnap
     const rootScope = root.nodeType === Node.ELEMENT_NODE ? idScope(root as Element) : (root as IdScope);
     walk.referencedIds.set(rootScope, collectReferencedIds(root, walk));
     const view = viewScope(root, walk.options);
-    const roots = walk.options.annotatedOnly ? annotatedScope(root, view, walk.options) : view;
+    const roots = walk.options.annotatedOnly ? annotatedScope(root, view, walk) : view;
     const components = run(describeScope(root, roots, walk));
     return { components, truncated: walk.truncated };
   });
@@ -139,12 +144,14 @@ export function viewScope(root: ParentNode, options: ResolvedSnapshotOptions): E
  * With `annotatedOnly`: the annotated elements inside the view, outermost only, in page order, skipping what the
  * walk would leave out. An annotated element inside another one is described within it.
  */
-function annotatedScope(root: ParentNode, view: Element[] | null, options: ResolvedSnapshotOptions): Element[] {
+function annotatedScope(root: ParentNode, view: Element[] | null, { options, annotations }: Walk): Element[] {
   const excludeSelector = usableSelectors(root, options.excludeSelectors);
   const excludedRoles = new Set(options.excludeTypes);
   const scopes: ParentNode[] = view ?? [root];
-  const candidates = annotatedElements().filter(
+  const candidates = Array.from(annotations.keys()).filter(
     element =>
+      element.isConnected &&
+      readAnnotation(annotations.get(element)) !== null &&
       scopes.some(scope => isWithin(scope, element)) &&
       !isHiddenFromEngine(element, excludeSelector) &&
       !hasExcludedRole(element, excludedRoles)
@@ -352,7 +359,7 @@ function* describeVisible(element: Element, walk: Walk, owner: Element | null): 
     if (parts) {
       return parts;
     }
-  } else if ((!role || role === 'paragraph') && !label && !annotationOf(element)) {
+  } else if ((!role || role === 'paragraph') && !label && !annotationOf(element, walk)) {
     return yield* descend(
       isTextBlock(element, walk)
         ? describeTextBlock(element, walk, owner, role === 'paragraph' ? role : 'text')
@@ -434,7 +441,7 @@ function* describeAnonymousCustomElement(
   if (holdsExcludedRole(element, walk)) {
     return [];
   }
-  if (!annotationOf(element) && !accessibleText(element, undefined, walk.excludeSelector).trim()) {
+  if (!annotationOf(element, walk) && !accessibleText(element, undefined, walk.excludeSelector).trim()) {
     return [];
   }
   return null;
@@ -548,7 +555,7 @@ function isPhrasing(element: Element, walk: Walk): boolean {
     !element.hasAttribute('title') &&
     !element.hasAttribute('aria-live') &&
     !element.hasAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE) &&
-    !hasAnnotation(element) &&
+    !walk.annotations.has(element) &&
     !isLabel(element, walk) &&
     !element.matches(DESCRIBABLE_SELECTOR) &&
     !hasRendered(element, DESCRIBABLE_SELECTOR)
@@ -585,7 +592,7 @@ function finish(
   const redacted = isRedacted(element, walk.redactedDepth > 0);
   // An annotation is not merged inside a redacted region: it would carry the application's state straight out.
   let described =
-    redacted || !annotated ? node : mergeElementContext(node, element, walk.options, annotationOf(element));
+    redacted || !annotated ? node : mergeElementContext(node, element, walk.options, annotationOf(element, walk));
   if (walk.excludeTypes.has(described.type)) {
     return null;
   }
@@ -612,8 +619,8 @@ function isEmptyContainer(node: ClrComponentContext): boolean {
 }
 
 /** What the application's `[clrContext]` or `publish()` says about the element. */
-function annotationOf(element: Element): Partial<ClrPublishedContext> | null {
-  return hasAnnotation(element) ? annotationContext(element) : null;
+function annotationOf(element: Element, walk: Walk): Partial<ClrPublishedContext> | null {
+  return readAnnotation(walk.annotations.get(element));
 }
 
 /** Whether a label read from content leaves the element out: only its resolved role counts, not any `role`. */

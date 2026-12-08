@@ -12,6 +12,30 @@ import { ClrComponentContext, ClrPublishedContext } from '../interfaces/context.
 import { defineOwn, jsonSafe, STATE_DEPTH } from '../json-safe';
 import type { ResolvedSnapshotOptions } from '../snapshot-options';
 
+/** Reads what `[clrContext]` or `publish()` says about an element, when a snapshot is taken. */
+export type ClrAnnotationReader = () => Partial<ClrPublishedContext> | null;
+
+/** The annotations of a page, by element; `ClrContextService` keeps them. */
+export type ClrAnnotations = ReadonlyMap<Element, ClrAnnotationReader>;
+
+/** What the reader says: its label, type and state, or `null` when it says nothing or throws. */
+export function readAnnotation(read: ClrAnnotationReader | undefined): Partial<ClrPublishedContext> | null {
+  if (!read) {
+    return null;
+  }
+  let context: Partial<ClrPublishedContext> | null | undefined;
+  try {
+    context = read();
+  } catch {
+    return null;
+  }
+  return context && typeof context === 'object' && saysSomething(context) ? context : null;
+}
+
+function saysSomething({ label, type, state }: Partial<ClrPublishedContext>): boolean {
+  return !!label || !!type || (!!state && typeof state === 'object' && Object.keys(state).length > 0);
+}
+
 /** Merges the element's annotation over the DOM-extracted context; annotated values win. */
 export function mergeElementContext(
   base: ClrComponentContext,

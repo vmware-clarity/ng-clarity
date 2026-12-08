@@ -10,7 +10,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ClrContext } from './context';
 import { ClrContextModule } from './contextual.module';
-import { hasAnnotation } from './dom/annotations';
 import { ClrComponentContext, ClrContextSnapshotOptions, ClrPageContext } from './interfaces/context.interface';
 import { ClrContextService } from './providers/contextual-engine.service';
 
@@ -77,12 +76,10 @@ describe('ClrContext directive', () => {
   });
 
   it('leaves the element when it is destroyed, and a label given later shows', () => {
-    const section = fixture.nativeElement.querySelector('section');
     fixture.componentInstance.show.set(false);
     fixture.componentInstance.emptyLabel.set('still here');
     fixture.detectChanges();
 
-    expect(hasAnnotation(section)).toBe(false);
     expect(labels()).toEqual(['still here']);
     expect(nodeLabelled('still here')?.type).toBe('generic');
   });

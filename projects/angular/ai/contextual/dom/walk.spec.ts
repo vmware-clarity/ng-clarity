@@ -5,11 +5,25 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { annotate } from './annotations';
 import { withoutValues } from './aria-state';
+import { ClrAnnotationReader } from './element-context';
 import { ClrContextTreeResult, collectContextTreeWithin } from './walk';
 import { ClrComponentContext, ClrContextSnapshotOptions } from '../interfaces/context.interface';
 import { ResolvedSnapshotOptions, resolveSnapshotOptions } from '../snapshot-options';
+
+/** Annotations a spec adds, kept as `ClrContextService` keeps them; cleared after each spec. */
+const annotations = new Map<Element, ClrAnnotationReader>();
+afterEach(() => annotations.clear());
+
+function annotate(element: Element, read: ClrAnnotationReader): () => void {
+  annotations.set(element, read);
+  return () => void annotations.delete(element);
+}
+
+/** The walk, with the annotations the spec added. */
+function walkPage(root: ParentNode, options: ResolvedSnapshotOptions): ClrContextTreeResult {
+  return collectContextTreeWithin(root, options, annotations);
+}
 
 /** The element each spec renders into, attached to the page for the spec's duration. */
 let container: HTMLElement;
@@ -31,7 +45,7 @@ function budgets(overrides: Partial<ResolvedSnapshotOptions> = {}): ResolvedSnap
 /** Renders `html` into the container and walks it. */
 function collectTree(html: string, overrides: Partial<ResolvedSnapshotOptions> = {}): ClrContextTreeResult {
   container.innerHTML = html;
-  return collectContextTreeWithin(container, budgets(overrides));
+  return walkPage(container, budgets(overrides));
 }
 
 function collect(html: string, overrides: Partial<ResolvedSnapshotOptions> = {}): ClrComponentContext[] {
@@ -79,7 +93,7 @@ describe('collectContextTreeWithin', () => {
     container.innerHTML = `<my-grid><div role="grid"><div role="row"><span role="columnheader">Name</span></div>
       <div role="row"><span role="gridcell">esx-01</span></div></div></my-grid>`;
     const unannotate = annotate(container.querySelector('my-grid')!, () => ({ state: { owner: 'Infra' } }));
-    const [node] = collectContextTreeWithin(container, budgets()).components;
+    const [node] = walkPage(container, budgets()).components;
     unannotate();
     expect(node.type).toBe('grid');
     expect(node.element).toBe('my-grid');
@@ -481,7 +495,7 @@ describe('collectContextTreeWithin, collections', () => {
     annotate(container.querySelector('li') as Element, () => ({
       state: { status: 'success' },
     }));
-    const [list] = collectContextTreeWithin(container, budgets()).components;
+    const [list] = walkPage(container, budgets()).components;
     expect(list.children).toEqual([
       { type: 'listitem', label: 'Provision', state: { status: 'success' } },
       { type: 'listitem', label: 'Configure' },
@@ -510,7 +524,7 @@ describe('collectContextTreeWithin, collections', () => {
     annotate(container.querySelector('my-grid') as Element, () => ({
       state: { rowCount: 40 },
     }));
-    const [widget] = collectContextTreeWithin(container, budgets()).components;
+    const [widget] = walkPage(container, budgets()).components;
     expect(widget.type).toBe('generic');
     expect(widget.element).toBe('my-grid');
     expect(widget.state).toEqual({ rowCount: 40 });
@@ -527,7 +541,7 @@ describe('collectContextTreeWithin, collections', () => {
       ],
     }));
 
-    const [tree] = collectContextTreeWithin(container, budgets({ excludeTypes: ['table'] })).components;
+    const [tree] = walkPage(container, budgets({ excludeTypes: ['table'] })).components;
 
     expect(tree.children).toEqual([{ type: 'row', label: 'Kept' }]);
   });
@@ -538,7 +552,7 @@ describe('collectContextTreeWithin, collections', () => {
       throw new Error('publisher broke');
     });
 
-    expect(collectContextTreeWithin(container, budgets()).components.map(node => node.element)).toEqual(['my-widget']);
+    expect(walkPage(container, budgets()).components.map(node => node.element)).toEqual(['my-widget']);
   });
 
   it('gives what a single-part component publishes to the part that stands in for it', () => {
@@ -546,7 +560,7 @@ describe('collectContextTreeWithin, collections', () => {
     annotate(container.querySelector('my-picker') as Element, () => ({
       state: { options: ['Alpha', 'Beta'] },
     }));
-    const [node] = collectContextTreeWithin(container, budgets()).components;
+    const [node] = walkPage(container, budgets()).components;
     expect(node.type).toBe('combobox');
     expect(node.element).toBe('my-picker');
     expect(node.state?.options).toEqual(['Alpha', 'Beta']);
@@ -678,14 +692,14 @@ describe('collectContextTreeWithin, text and frames', () => {
   describe('frames', () => {
     it('reports a frame by its name, without reading its content', async () => {
       await frameWith('<h1>Plugin</h1><button>Run</button>', { title: 'Inventory plugin' });
-      const [frame] = collectContextTreeWithin(container, budgets()).components;
+      const [frame] = walkPage(container, budgets()).components;
 
       expect(frame).toEqual({ type: 'frame', element: 'iframe', label: 'Inventory plugin' });
     });
 
     it('can leave frames out entirely', async () => {
       await frameWith('<button>Run</button>');
-      expect(collectContextTreeWithin(container, budgets({ includeFrames: false })).components).toEqual([]);
+      expect(walkPage(container, budgets({ includeFrames: false })).components).toEqual([]);
     });
   });
 });
@@ -695,7 +709,7 @@ describe('collectContextTreeWithin, its result', () => {
 
   it('describes every node of a large page, and is not truncated', () => {
     container.innerHTML = Array.from({ length: 400 }, (_, index) => `<button>b${index}</button>`).join('');
-    const result = collectContextTreeWithin(container, budgets());
+    const result = walkPage(container, budgets());
     expect(result.components.length).toBe(400);
     expect(result.truncated).toBe(false);
   });
@@ -818,7 +832,7 @@ describe('collectContextTreeWithin, leaving out whole kinds of content', () => {
     container.innerHTML = html;
     const flatten = (nodes: ClrComponentContext[]): string[] =>
       nodes.flatMap(node => [node.type, ...flatten(node.children ?? [])]);
-    return flatten(collectContextTreeWithin(container, resolveSnapshotOptions(options)).components);
+    return flatten(walkPage(container, resolveSnapshotOptions(options)).components);
   }
 
   const PAGE = `
@@ -926,7 +940,7 @@ describe('collectContextTreeWithin, markup it did not expect', () => {
     shallow.textContent = 'Shallow';
     container.appendChild(shallow);
 
-    const result = collectContextTreeWithin(container, budgets());
+    const result = walkPage(container, budgets());
     expect(result.components.map(node => node.label)).toEqual(['Deep', 'Shallow']);
     expect(result.truncated).toBe(false);
   });
@@ -941,7 +955,7 @@ describe('collectContextTreeWithin, markup it did not expect', () => {
     shallow.textContent = 'Shallow';
     container.appendChild(shallow);
 
-    const result = collectContextTreeWithin(container, budgets());
+    const result = walkPage(container, budgets());
     let levels = 0;
     for (let node = result.components[0]; node; node = node.children?.[0]) {
       levels++;
@@ -960,7 +974,7 @@ describe('collectContextTreeWithin, markup it did not expect', () => {
     }
     innermost.textContent = 'leaf';
 
-    const result = collectContextTreeWithin(container, budgets());
+    const result = walkPage(container, budgets());
     expect(result.components.map(node => node.label)).toEqual(['Deep']);
   });
 
@@ -979,7 +993,7 @@ describe('collectContextTreeWithin, markup it did not expect', () => {
 
   it('stops after looking at as many elements as a walk may, and says the snapshot was cut off', () => {
     container.innerHTML = '<div></div>'.repeat(25_100) + '<button>Late</button>';
-    const result = collectContextTreeWithin(container, budgets());
+    const result = walkPage(container, budgets());
 
     expect(result.components).toEqual([]);
     expect(result.truncated).toBe(true);
@@ -1035,12 +1049,10 @@ describe('collectContextTreeWithin, markup it did not expect', () => {
       annotate(container.querySelector('x-tabs') as Element, () => ({ state: { panels: 2 } })),
     ];
     try {
-      const json = JSON.stringify(collectContextTreeWithin(container, budgets()).components);
+      const json = JSON.stringify(walkPage(container, budgets()).components);
       expect(json).toContain('secret-row-1');
 
-      const excluded = JSON.stringify(
-        collectContextTreeWithin(container, budgets({ excludeTypes: ['grid'] })).components
-      );
+      const excluded = JSON.stringify(walkPage(container, budgets({ excludeTypes: ['grid'] })).components);
       expect(excluded).not.toContain('secret-row');
       // A component that holds the excluded role only inside another component still speaks.
       expect(excluded).toContain('"panels":2');
@@ -1185,14 +1197,14 @@ describe('collectContextTreeWithin, names, text and state an agent would otherwi
   it('marks the element that has focus, following aria-activedescendant', () => {
     container.innerHTML = '<input aria-label="Host" /><button>Go</button>';
     (container.querySelector('input') as HTMLInputElement).focus();
-    const nodes = collectContextTreeWithin(container, budgets()).components;
+    const nodes = walkPage(container, budgets()).components;
     expect(nodes.map(node => node.state?.['focused'])).toEqual([true, undefined]);
 
     container.innerHTML =
       '<div role="tree" tabindex="0" aria-label="Hosts" aria-activedescendant="b">' +
       '<div role="treeitem" id="a">a</div><div role="treeitem" id="b">b</div></div>';
     (container.querySelector('[role="tree"]') as HTMLElement).focus();
-    const [tree] = collectContextTreeWithin(container, budgets()).components;
+    const [tree] = walkPage(container, budgets()).components;
     expect(tree.state?.['focused']).toBeUndefined();
     expect(tree.children?.map(node => node.state?.['focused'])).toEqual([undefined, true]);
   });
@@ -1228,7 +1240,7 @@ describe('collectContextTreeWithin, open shadow roots', () => {
     container.innerHTML = `<shadow-host>${light}</shadow-host>`;
     const root = (container.querySelector('shadow-host') as HTMLElement).attachShadow({ mode: 'open' });
     root.innerHTML = shadow;
-    return collectContextTreeWithin(container, budgets()).components;
+    return walkPage(container, budgets()).components;
   }
 
   it('describes the controls of a form inside the shadow root', () => {
@@ -1267,7 +1279,7 @@ describe('collectContextTreeWithin, open shadow roots', () => {
     const root = (container.querySelector('shadow-host') as HTMLElement).attachShadow({ mode: 'open' });
     root.innerHTML = '<input aria-label="Secret" value="hunter2" />';
 
-    const nodes = all(collectContextTreeWithin(container, budgets()).components);
+    const nodes = all(walkPage(container, budgets()).components);
 
     expect(JSON.stringify(nodes)).not.toContain('hunter2');
     expect(nodes.find(node => node.label === 'Secret')).toEqual(expect.objectContaining({ type: 'textbox' }));
@@ -1309,7 +1321,7 @@ describe('collectContextTreeWithin, open shadow roots', () => {
     it('keeps the children of a slot that is not in a shadow root', () => {
       container.innerHTML = '<slot><button>Plain</button></slot>';
 
-      expect(all(collectContextTreeWithin(container, budgets()).components).map(node => node.label)).toContain('Plain');
+      expect(all(walkPage(container, budgets()).components).map(node => node.label)).toContain('Plain');
     });
   });
 
@@ -1323,7 +1335,7 @@ describe('collectContextTreeWithin, open shadow roots', () => {
     it('keeps an excluded role inside a shadow root out of the host, its label included', () => {
       inShadowOf('user-table', '<table><tr><th>Email</th></tr><tr><td>alice@corp</td></tr></table>');
 
-      const nodes = collectContextTreeWithin(container, budgets({ excludeTypes: ['table'] })).components;
+      const nodes = walkPage(container, budgets({ excludeTypes: ['table'] })).components;
 
       expect(JSON.stringify(nodes)).not.toContain('alice@corp');
     });
@@ -1332,7 +1344,7 @@ describe('collectContextTreeWithin, open shadow roots', () => {
       container.innerHTML = '<my-badge>3 <span role="presentation">hosts</span> up</my-badge>';
 
       for (const excludeTypes of [['button'], ['link']]) {
-        const nodes = all(collectContextTreeWithin(container, budgets({ excludeTypes })).components);
+        const nodes = all(walkPage(container, budgets({ excludeTypes })).components);
 
         expect(nodes.map(node => node.label)).toContain('3 hosts up');
       }
@@ -1341,7 +1353,7 @@ describe('collectContextTreeWithin, open shadow roots', () => {
     it('leaves only the excluded role out of a fallback label', () => {
       inShadowOf('host-summary', '<table><tr><td>alice@corp</td></tr></table><span role="note">3 hosts up</span>');
 
-      const nodes = collectContextTreeWithin(container, budgets({ excludeTypes: ['table'] })).components;
+      const nodes = walkPage(container, budgets({ excludeTypes: ['table'] })).components;
 
       expect(JSON.stringify(nodes)).not.toContain('alice@corp');
       expect(all(nodes).map(node => node.label)).toContain('3 hosts up');
@@ -1350,8 +1362,8 @@ describe('collectContextTreeWithin, open shadow roots', () => {
     it('hides the shadow content of an excluded host', () => {
       inShadowOf('my-card', '<input aria-label="Card number" value="4111111111111111" />', 'billing');
 
-      const nodes = collectContextTreeWithin(container, budgets({ excludeSelectors: ['.billing my-card'] })).components;
-      const kept = collectContextTreeWithin(container, budgets({ excludeSelectors: ['.other my-card'] })).components;
+      const nodes = walkPage(container, budgets({ excludeSelectors: ['.billing my-card'] })).components;
+      const kept = walkPage(container, budgets({ excludeSelectors: ['.other my-card'] })).components;
 
       expect(JSON.stringify(nodes)).not.toContain('Card number');
       expect(JSON.stringify(kept)).toContain('Card number');
@@ -1374,7 +1386,7 @@ describe('collectContextTreeWithin, open shadow roots', () => {
     const root = (container.querySelector('modal-host') as HTMLElement).attachShadow({ mode: 'open' });
     root.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Confirm"><button>OK</button></div>';
 
-    const result = collectContextTreeWithin(container, budgets({ root: '[role="dialog"]' }));
+    const result = walkPage(container, budgets({ root: '[role="dialog"]' }));
 
     expect(result.components.map(node => node.label)).toEqual(['Confirm']);
     expect(JSON.stringify(result.components)).not.toContain('Behind');
@@ -1386,7 +1398,7 @@ describe('collectContextTreeWithin, open shadow roots', () => {
     const root = (container.querySelector('shadow-host') as HTMLElement).attachShadow({ mode: 'open' });
     root.innerHTML = '<header><button>Menu</button></header>';
 
-    const inSection = all(collectContextTreeWithin(container, budgets()).components);
+    const inSection = all(walkPage(container, budgets()).components);
 
     expect(nodes.some(node => node.type === 'banner')).toBe(true);
     expect(inSection.some(node => node.type === 'banner')).toBe(false);
@@ -1400,7 +1412,7 @@ describe('collectContextTreeWithin, open shadow roots', () => {
         '<style>:host { color: red; }</style><svg></svg><span>Icon internals</span><button>Inner</button>';
     }
 
-    const nodes = all(collectContextTreeWithin(container, budgets()).components);
+    const nodes = all(walkPage(container, budgets()).components);
 
     // Read as a leaf: neither the shadow root's text nor its controls show up.
     expect(JSON.stringify(nodes)).not.toContain('color');
@@ -1438,20 +1450,20 @@ describe('collectContextTree, annotations', () => {
     container.innerHTML = '<nav aria-label="Hosts"><a href="#">h1</a></nav>';
     annotated('nav', { state: { purpose: 'Pick a host' } });
 
-    expect(collectContextTreeWithin(container, budgets()).components[0].state).toEqual({ purpose: 'Pick a host' });
+    expect(walkPage(container, budgets()).components[0].state).toEqual({ purpose: 'Pick a host' });
   });
 
   it('leaves the annotation on the view root to the snapshot', () => {
     container.innerHTML = '<button>Add</button>';
     annotated('#none', { state: { purpose: 'Hosts' } });
 
-    expect(collectContextTreeWithin(container, budgets()).components).toEqual([{ type: 'button', label: 'Add' }]);
+    expect(walkPage(container, budgets()).components).toEqual([{ type: 'button', label: 'Add' }]);
   });
 
   it('withholds the annotated state inside a redacted region', () => {
     container.innerHTML = '<div data-clr-context-redact><div id="card"><button>Pay</button></div></div>';
     annotated('#card', { label: 'Card', state: { card: '4111' } });
 
-    expect(JSON.stringify(collectContextTreeWithin(container, budgets()).components)).not.toContain('4111');
+    expect(JSON.stringify(walkPage(container, budgets()).components)).not.toContain('4111');
   });
 });

@@ -7,8 +7,8 @@
 
 import { Directive, ElementRef, HostAttributeToken, inject, input, isDevMode, OnDestroy, OnInit } from '@angular/core';
 
-import { annotate } from './dom/annotations';
 import { ClrPublishedContext } from './interfaces/context.interface';
+import { ClrContextService } from './providers/contextual-engine.service';
 
 /** What `[clrContext]` takes: the annotation, or a function that returns it when a snapshot is taken. */
 export type ClrContextAnnotation =
@@ -33,6 +33,7 @@ export class ClrContext implements OnInit, OnDestroy {
   readonly clrContext = input.required<ClrContextAnnotation>();
 
   private readonly host: ElementRef<Node> | null = inject(ElementRef, { optional: true });
+  private readonly context = inject(ClrContextService);
   private readonly staticText = inject(new HostAttributeToken('clrContext'), { optional: true });
   private unannotate: (() => void) | null = null;
 
@@ -48,7 +49,7 @@ export class ClrContext implements OnInit, OnDestroy {
     }
     const element = this.anchor();
     if (element) {
-      this.unannotate = annotate(element, () => this.annotation());
+      this.unannotate = this.context.publish(element, () => this.annotation());
     }
   }
 

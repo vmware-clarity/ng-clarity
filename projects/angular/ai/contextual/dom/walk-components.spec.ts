@@ -12,13 +12,27 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { ClarityModule } from '@clr/angular';
 
 import { ClrComponentContext, ClrContextSnapshotOptions } from '../interfaces/context.interface';
-import { resolveSnapshotOptions } from '../snapshot-options';
-import { annotate } from './annotations';
-import { collectContextTreeWithin } from './walk';
+import { ResolvedSnapshotOptions, resolveSnapshotOptions } from '../snapshot-options';
+import { ClrAnnotationReader } from './element-context';
+import { ClrContextTreeResult, collectContextTreeWithin } from './walk';
+
+/** Annotations a spec adds, kept as `ClrContextService` keeps them; cleared after each spec. */
+const annotations = new Map<Element, ClrAnnotationReader>();
+afterEach(() => annotations.clear());
+
+function annotate(element: Element, read: ClrAnnotationReader): () => void {
+  annotations.set(element, read);
+  return () => void annotations.delete(element);
+}
+
+/** The walk, with the annotations the spec added. */
+function walkPage(root: ParentNode, options: ResolvedSnapshotOptions): ClrContextTreeResult {
+  return collectContextTreeWithin(root, options, annotations);
+}
 
 /** What the collector describes under `root`, without whether a budget ran out. */
 function collectComponents(root: ParentNode, options?: ClrContextSnapshotOptions): ClrComponentContext[] {
-  return collectContextTreeWithin(root, resolveSnapshotOptions(options)).components;
+  return walkPage(root, resolveSnapshotOptions(options)).components;
 }
 
 /** Several reportable parts of one component are nested under a wrapper, so search the whole tree. */

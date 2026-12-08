@@ -10,7 +10,7 @@ import { DOCUMENT, inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
 
 import { CLR_CONTEXT_CONFIG, ClrContextConfig } from './provide-context';
-import { annotate } from '../dom/annotations';
+import { ClrAnnotationReader } from '../dom/element-context';
 import { collectContextTreeWithin } from '../dom/walk';
 import {
   ClrContextSnapshotOptions,
@@ -33,6 +33,8 @@ export class ClrContextService {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly document = inject(DOCUMENT);
   private readonly router = inject(Router, { optional: true });
+  /** What `[clrContext]` and `publish()` say, by element. Kept off the elements, so other scripts cannot read it. */
+  private readonly annotations = new Map<Element, ClrAnnotationReader>();
 
   constructor() {
     warnIfExclusionsAreNotLists(this.config.scope);
@@ -44,7 +46,13 @@ export class ClrContextService {
    * Clarity component publishes about its own host wins over it. Returns the teardown.
    */
   publish(element: Element, read: () => Partial<ClrPublishedContext> | null | undefined): () => void {
-    return annotate(element, () => read() ?? null);
+    const reader: ClrAnnotationReader = () => read() ?? null;
+    this.annotations.set(element, reader);
+    return () => {
+      if (this.annotations.get(element) === reader) {
+        this.annotations.delete(element);
+      }
+    };
   }
 
   /** A fresh snapshot of the page, with `scope` applied over the configured one. */
@@ -78,7 +86,7 @@ export class ClrContextService {
     snapshot.title = this.document.title;
     snapshot.url = this.currentUrl();
     if (isPlatformBrowser(this.platformId)) {
-      const tree = collectContextTreeWithin(this.document, resolved);
+      const tree = collectContextTreeWithin(this.document, resolved, this.annotations);
       snapshot.components = tree.components;
       if (tree.truncated) {
         snapshot.truncated = true;
