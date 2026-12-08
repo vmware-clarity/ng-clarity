@@ -42,13 +42,13 @@ breadcrumbs: BreadcrumbItem[] = [
 
 - `BreadcrumbItem`: `label` (required), and either `routerLink` (with optional `queryParams`) or `href`, plus optional `target`.
 - The last item is always rendered as plain text with `aria-current="page"`; it never becomes a link.
-- With more than three items, the leading items collapse behind an expand (ellipsis) button; all items are shown after expanding.
+- With more than three items, the leading items collapse behind an expand (ellipsis) button; all items are shown after expanding. A new `items` array collapses the trail again.
 - `(clrBreadcrumbItemClick)` emits the clicked `BreadcrumbItem`.
 - The component renders its own `role="navigation"` and a localized `aria-label`.
 
 ## Route-driven breadcrumbs
 
-Store a label in route `data` (e.g. `data: { breadcrumb: 'Hosts' }`) and build the `items` array from the `ActivatedRoute` tree on `NavigationEnd`. Keep the array immutable (assign a new array) so the view updates.
+Store a label in route `data` (e.g. `data: { breadcrumb: 'Hosts' }`) and build the `items` array from the `ActivatedRoute` tree on `NavigationEnd`. Keep the array immutable: assign a new array, through the binding or the component instance, so the view updates. Changes made in place (`push`, `splice`, editing an item) are not rendered.
 
 ## Rules
 

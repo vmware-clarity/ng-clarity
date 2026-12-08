@@ -110,11 +110,10 @@ export class ClrBreadcrumbs {
     // (undocumented)
     protected handleItemClick(breadcrumb: BreadcrumbItem): void;
     // (undocumented)
-    isExpanded: boolean;
-    // (undocumented)
-    items: BreadcrumbItem[];
-    // (undocumented)
-    protected limit: number;
+    get isExpanded(): boolean;
+    set isExpanded(value: boolean);
+    get items(): BreadcrumbItem[];
+    set items(value: BreadcrumbItem[]);
     // (undocumented)
     protected max: number;
     // (undocumented)
