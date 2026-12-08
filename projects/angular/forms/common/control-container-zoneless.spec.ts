@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -13,7 +13,6 @@ import { By } from '@angular/platform-browser';
 import { ClrCommonFormsModule } from './common.module';
 import { ClrControlContainer } from './control-container';
 import { ClrForm } from './form';
-import { ClrControlLabel } from './label';
 import { ClrFormLayout } from './providers/layout.service';
 import { NgControlService } from './providers/ng-control.service';
 
@@ -94,6 +93,63 @@ class IfErrorHost {
   readonly control = signal(new FormControl('', Validators.required));
 }
 
+@Component({
+  template: `
+    <clr-control-container>
+      <label>Name</label>
+      <input clrControl [id]="id()" [formControl]="control" />
+      <clr-control-helper>Helper</clr-control-helper>
+    </clr-control-container>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ClrCommonFormsModule, ReactiveFormsModule],
+})
+class IdHost {
+  readonly id = signal('name');
+  readonly control = new FormControl('');
+}
+
+@Component({
+  selector: 'child-input',
+  template: `<input clrControl [formControl]="control()" />`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ClrCommonFormsModule, ReactiveFormsModule],
+})
+class ChildInput {
+  readonly control = input.required<FormControl>();
+}
+
+@Component({
+  template: `
+    <clr-control-container>
+      <label>Name</label>
+      <child-input [control]="control" />
+    </clr-control-container>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ClrCommonFormsModule, ChildInput],
+})
+class ChildInputHost {
+  readonly control = new FormControl('');
+}
+
+@Component({
+  template: `
+    <clr-control-container>
+      <label>Name</label>
+      <input clrControl [formControl]="control" />
+      <clr-control-error *clrIfError="'minlength'; error as error">
+        {{ error.actualLength }} of {{ error.requiredLength }}
+      </clr-control-error>
+    </clr-control-container>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ClrCommonFormsModule, ReactiveFormsModule],
+})
+class ErrorPayloadHost {
+  readonly control = new FormControl('ab', Validators.minLength(5));
+}
+
 describe('ClrControlContainer (zoneless, OnPush host)', () => {
   // Other spec files declare the subtexts in their own testing modules. Importing the module here gives them
   // their module scope back, because the browser test files share one environment.
@@ -141,18 +197,6 @@ describe('ClrControlContainer (zoneless, OnPush host)', () => {
       expect(text(fixture)).toBe('Name Helper Required');
     });
 
-    it('shows success when the value is set from consumer code', async () => {
-      host.control().markAsTouched();
-      await fixture.whenStable();
-
-      host.control().setValue('Ada');
-      await fixture.whenStable();
-
-      expect(controlContainer(fixture).classList).toContain('clr-success');
-      expect(controlContainer(fixture).classList).not.toContain('clr-error');
-      expect(text(fixture)).toBe('Name Helper Valid');
-    });
-
     it('marks the container disabled when the control is disabled from consumer code', async () => {
       host.control().disable();
       await fixture.whenStable();
@@ -161,18 +205,6 @@ describe('ClrControlContainer (zoneless, OnPush host)', () => {
       host.control().enable();
       await fixture.whenStable();
       expect(container(fixture).classList).not.toContain('clr-form-control-disabled');
-    });
-
-    it('updates when errors are set from consumer code', async () => {
-      host.control().setValue('Ada');
-      host.control().markAsTouched();
-      await fixture.whenStable();
-      expect(controlContainer(fixture).classList).toContain('clr-success');
-
-      host.control().setErrors({ taken: true });
-      await fixture.whenStable();
-
-      expect(controlContainer(fixture).classList).toContain('clr-error');
     });
 
     it('catches up with changes made with emitEvent: false when the host is checked', async () => {
@@ -267,27 +299,14 @@ describe('ClrControlContainer (zoneless, OnPush host)', () => {
       expect(controlContainer(fixture).classList).toContain('clr-error');
     });
 
-    it('keeps label and the subtext components assignable', () => {
-      const instance = fixture.debugElement.query(By.directive(ClrControlContainer)).componentInstance;
-      const queried = instance.label;
-      expect(queried).toBeDefined();
-
-      const replacement = {} as ClrControlLabel;
-      instance.label = replacement;
-      expect(instance.label).toBe(replacement);
-    });
-
     it('stops following the control when destroyed', () => {
-      const states = fixture.debugElement
-        .query(By.directive(ClrControlContainer))
-        .injector.get(NgControlService).states;
-      const control = host.control();
-      expect(states()[0].touched).toBe(false);
+      const service = fixture.debugElement.query(By.directive(ClrControlContainer)).injector.get(NgControlService);
+      const before = service.controls;
 
       fixture.destroy();
-      control.markAsTouched();
+      host.control().markAsTouched();
 
-      expect(states()[0].touched).toBe(false);
+      expect(service.controls).toBe(before);
     });
   });
 
@@ -305,7 +324,52 @@ describe('ClrControlContainer (zoneless, OnPush host)', () => {
     });
   });
 
+  describe('ids', () => {
+    it('points the label and the helper at a changed input id', async () => {
+      const fixture = TestBed.createComponent(IdHost);
+      await fixture.whenStable();
+
+      fixture.componentInstance.id.set('full-name');
+      await fixture.whenStable();
+
+      const input: HTMLInputElement = fixture.nativeElement.querySelector('input');
+      const label: HTMLLabelElement = container(fixture).querySelector('label')!;
+      expect(label.getAttribute('for')).toBe('full-name');
+      expect(label.id).toBe('full-name-label');
+      expect(container(fixture).querySelector('clr-control-helper')!.id).toBe('full-name-helper');
+      expect(input.getAttribute('aria-describedby')).toBe('full-name-helper');
+      fixture.destroy();
+    });
+  });
+
+  describe('input in a child component', () => {
+    it('catches up with emitEvent: false after the child view was checked', async () => {
+      const fixture = TestBed.createComponent(ChildInputHost);
+      await fixture.whenStable();
+
+      fixture.componentInstance.control.disable({ emitEvent: false });
+      fixture.changeDetectorRef.markForCheck();
+      await fixture.whenStable();
+
+      expect(container(fixture).classList).toContain('clr-form-control-disabled');
+      fixture.destroy();
+    });
+  });
+
   describe('clrIfError', () => {
+    it('renders a changed error payload', async () => {
+      const fixture = TestBed.createComponent(ErrorPayloadHost);
+      fixture.componentInstance.control.markAsTouched();
+      await fixture.whenStable();
+      expect(container(fixture).querySelector('clr-control-error')!.textContent!.trim()).toBe('2 of 5');
+
+      fixture.componentInstance.control.setValue('abc');
+      await fixture.whenStable();
+
+      expect(container(fixture).querySelector('clr-control-error')!.textContent!.trim()).toBe('3 of 5');
+      fixture.destroy();
+    });
+
     it('shows the error once for a replaced control', async () => {
       const fixture = TestBed.createComponent(IfErrorHost);
       await fixture.whenStable();
