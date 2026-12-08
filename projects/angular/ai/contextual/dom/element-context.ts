@@ -18,7 +18,7 @@ export type ClrAnnotationReader = () => Partial<ClrPublishedContext> | null;
 /** The annotations of a page, by element; `ClrContextService` keeps them. */
 export type ClrAnnotations = ReadonlyMap<Element, ClrAnnotationReader>;
 
-/** What the reader says: its label, type and state, or `null` when it says nothing or throws. */
+/** What the reader says, or `null` when it returns nothing or throws. */
 export function readAnnotation(read: ClrAnnotationReader | undefined): Partial<ClrPublishedContext> | null {
   if (!read) {
     return null;
@@ -29,11 +29,7 @@ export function readAnnotation(read: ClrAnnotationReader | undefined): Partial<C
   } catch {
     return null;
   }
-  return context && typeof context === 'object' && saysSomething(context) ? context : null;
-}
-
-function saysSomething({ label, type, state }: Partial<ClrPublishedContext>): boolean {
-  return !!label || !!type || (!!state && typeof state === 'object' && Object.keys(state).length > 0);
+  return context ?? null;
 }
 
 /** Merges the element's annotation over the DOM-extracted context; annotated values win. */

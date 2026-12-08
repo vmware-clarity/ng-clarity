@@ -1114,19 +1114,6 @@ describe('collectContextTreeWithin, markup it did not expect', () => {
     expect(result.truncated).toBe(false);
   });
 
-  it('names an element whose content nests deeper than the stack holds, from what it can read', () => {
-    const button = container.appendChild(document.createElement('button'));
-    button.append('Deep ');
-    let innermost: Element = button;
-    for (let level = 0; level < 5000; level++) {
-      innermost = innermost.appendChild(document.createElement('span'));
-    }
-    innermost.textContent = 'leaf';
-
-    const result = walkPage(container, budgets());
-    expect(result.components.map(node => node.label)).toEqual(['Deep']);
-  });
-
   it('walks every item of a long list within the default budget', () => {
     const items = Array.from({ length: 3000 }, (_, index) => `<li><span>Item ${index}</span></li>`).join('');
     const result = collectTree(

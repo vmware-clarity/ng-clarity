@@ -37,25 +37,6 @@ describe('jsonSafe', () => {
     });
   });
 
-  it('drops a reference back to a value being reduced, but not a value seen twice side by side', () => {
-    const shared = { id: 1 };
-    const node: Record<string, unknown> = { name: 'root', left: shared, right: shared };
-    node['self'] = node;
-
-    expect(jsonSafe(node, 5)).toEqual({ name: 'root', left: { id: 1 }, right: { id: 1 } });
-  });
-
-  it('loses only the key whose getter throws', () => {
-    const value = {
-      name: 'Ada',
-      get broken(): string {
-        throw new Error('boom');
-      },
-    };
-
-    expect(jsonSafe(value, 3)).toEqual({ name: 'Ada' });
-  });
-
   it('keeps plain objects from another window and without a prototype', () => {
     const frame = document.createElement('iframe');
     document.body.appendChild(frame);

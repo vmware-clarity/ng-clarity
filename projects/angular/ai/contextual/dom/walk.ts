@@ -30,7 +30,6 @@ import {
   queryRendered,
   renderedChildNodes,
 } from './shadow';
-import { attempt } from '../attempt';
 import { CLR_CONTEXT_IGNORE_ATTRIBUTE, CLR_CONTEXT_REDACT_ATTRIBUTE } from '../marks';
 import type { ResolvedSnapshotOptions } from '../snapshot-options';
 import { mapTree, withoutTypes } from '../tree';
@@ -119,7 +118,7 @@ function focusedElement(root: ParentNode): Element | null {
 
 /** Whether the walk would leave this element out, judged from the element and its ancestry. */
 export function isHiddenFromEngine(element: Element, excludeSelector = ''): boolean {
-  return !element.isConnected || isHiddenFromContext(element, excludeSelector) || !isVisible(element);
+  return isHiddenFromContext(element, excludeSelector) || !isVisible(element);
 }
 
 /**
@@ -151,7 +150,6 @@ function annotatedScope(root: ParentNode, view: Element[] | null, { options, ann
   const scopes: ParentNode[] = view ?? [root];
   const candidates = Array.from(annotations.keys()).filter(
     element =>
-      element.isConnected &&
       readAnnotation(annotations.get(element)) !== null &&
       scopes.some(scope => isWithin(scope, element)) &&
       !isHiddenFromEngine(element, excludeSelector) &&
@@ -352,7 +350,7 @@ function* describeVisible(element: Element, walk: Walk, owner: Element | null): 
   const isCustomElement = isCustomElementTag(element);
   // In a redacted region only an author-given name is used: a name from content is that content.
   const redacted = walk.redactedDepth > 0;
-  const label = nameSafely(element, redacted ? null : role, walk);
+  const label = accessibleName(element, redacted ? null : role, walk.options.maxTextLength, walk.excludeSelector);
 
   // An annotation on a custom element merges onto what it renders, so it never turns the content into a name.
   if (!role && !label && isCustomElement) {
@@ -500,12 +498,12 @@ function* describeFrame(frame: HTMLIFrameElement, walk: Walk): Step {
 
   const node: ClrComponentContext = { type: 'frame', element: frame.tagName.toLowerCase() };
   const state: Record<string, unknown> = {};
-  const contents = attempt(() => frame.contentDocument, null);
+  const contents = frame.contentDocument;
   const roots = contents ? [contents.documentElement, contents.body].filter(root => !!root) : [];
   const ignored = roots.some(root => hidesFromContext(root, walk.excludeSelector));
   const redacted = walk.redactedDepth > 0 || roots.some(root => root.hasAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE));
   // The document title may be a record's name, so it is kept apart as `title` and withheld when redacted.
-  const label = nameSafely(frame, null, walk);
+  const label = accessibleName(frame, null, walk.options.maxTextLength, walk.excludeSelector);
   if (label) {
     node.label = truncate(label, walk.options.maxTextLength);
   }
@@ -561,15 +559,6 @@ function isStillNavigating(frame: HTMLIFrameElement, contents: Document): boolea
   return (
     contents.location.href === 'about:blank' && !!src && !src.startsWith('about:') && !frame.hasAttribute('srcdoc')
   );
-}
-
-/** A name that cannot be computed truncates the snapshot rather than break it. */
-function nameSafely(element: Element, role: string | null, walk: Walk): string {
-  const name = attempt(() => accessibleName(element, role, walk.options.maxTextLength, walk.excludeSelector), null);
-  if (name === null) {
-    walk.truncated = true;
-  }
-  return name ?? '';
 }
 
 function* describeNested(parent: ParentNode, walk: Walk, owner: Element | null, looseText?: LooseText): Step {

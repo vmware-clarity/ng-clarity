@@ -39,11 +39,7 @@ export class ClrContextService {
   publish(element: Element, read: () => Partial<ClrPublishedContext> | null | undefined): () => void {
     const reader: ClrAnnotationReader = () => read() ?? null;
     this.annotations.set(element, reader);
-    return () => {
-      if (this.annotations.get(element) === reader) {
-        this.annotations.delete(element);
-      }
-    };
+    return () => this.annotations.delete(element);
   }
 
   /** A fresh snapshot of the page, with `scope` applied over the configured one. */

@@ -119,21 +119,14 @@ export function accessibleText(
 /** Embedded choice lists name by their chosen value, which is user input, so they add nothing to a name. */
 const CHOICE_LIST_SELECTOR = 'select, [role="listbox" i]';
 
-/** Script can nest deeper than the parser's 512; deeper content is dropped rather than overflow the stack. */
-export const MAX_NESTING_DEPTH = 512;
-
 function textFor(
   element: Element,
   exclude: Element | undefined,
   includeClipped: boolean,
   withheld: string,
   withholds: ((child: Element) => boolean) | undefined,
-  depth = 0,
   embedding = true
 ): string {
-  if (depth >= MAX_NESTING_DEPTH) {
-    return '';
-  }
   let text = '';
   for (const node of renderedChildNodes(element)) {
     if (node.nodeType === Node.TEXT_NODE) {
@@ -163,7 +156,7 @@ function textFor(
     const embeds = embedding && !child.matches(ACTION_SELECTOR);
     const inner =
       (embeds ? embeddedName(child, withheld) : null) ??
-      textFor(child, exclude, includeClipped, withheld, withholds, depth + 1, embeds);
+      textFor(child, exclude, includeClipped, withheld, withholds, embeds);
     if (!inner.trim()) {
       continue;
     }
