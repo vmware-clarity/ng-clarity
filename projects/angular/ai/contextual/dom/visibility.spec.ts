@@ -38,28 +38,19 @@ describe('visibility', () => {
     ],
   ];
 
-  it('judges visibility the same way with and without Element.checkVisibility', () => {
+  it('judges visibility', () => {
     for (const [name, html, visible] of CASES) {
-      expect(isVisible(element(html)), `${name}, native`).toBe(visible);
-
-      // As in jsdom, where application unit tests run: the method does not exist.
-      const target = element(html);
-      Object.defineProperty(target, 'checkVisibility', { value: undefined, configurable: true });
-      expect(isVisible(target), `${name}, without checkVisibility`).toBe(visible);
+      expect(isVisible(element(html)), name).toBe(visible);
     }
   });
 
-  it('only judges display when asked to render rather than to be seen, with or without the native method', () => {
+  it('only judges display when asked to render rather than to be seen', () => {
     const target = element('<span id="target" style="visibility: hidden">x</span>');
-    expect(checkVisibility(target, false)).toBe(true);
-    Object.defineProperty(target, 'checkVisibility', { value: undefined, configurable: true });
     expect(checkVisibility(target, false)).toBe(true);
     expect(checkVisibility(target, true)).toBe(false);
   });
 
   it('treats an element that is not in the document as not visible', () => {
-    const detached = document.createElement('span');
-    Object.defineProperty(detached, 'checkVisibility', { value: undefined, configurable: true });
-    expect(checkVisibility(detached, true)).toBe(false);
+    expect(checkVisibility(document.createElement('span'), true)).toBe(false);
   });
 });

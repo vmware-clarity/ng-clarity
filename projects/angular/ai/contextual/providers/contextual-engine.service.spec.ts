@@ -133,13 +133,6 @@ describe('ClrContextService, configured once for the application', () => {
 
     expect(types(snapshot)).toEqual(['navigation', 'main', 'dialog']);
   });
-
-  it('warns when an exclusion is not a list', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-    engineWith({ scope: { excludeTypes: 'button' as unknown as string[] } });
-
-    expect(warn).toHaveBeenCalled();
-  });
 });
 
 describe('ClrContextService, the active route', () => {

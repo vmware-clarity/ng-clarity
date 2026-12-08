@@ -19,12 +19,7 @@ import {
   ClrRouteContext,
 } from '../interfaces/context.interface';
 import { CLR_PAGE_CONTEXT_SCHEMA_VERSION } from '../schema';
-import {
-  ResolvedSnapshotOptions,
-  resolveSnapshotOptions,
-  warnIfExclusionsAreNotLists,
-  withCallOptions,
-} from '../snapshot-options';
+import { ResolvedSnapshotOptions, resolveSnapshotOptions, withCallOptions } from '../snapshot-options';
 
 /** Reads the current page for an AI agent: the title, the URL, the route and the rendered components. */
 @Injectable({ providedIn: 'root' })
@@ -35,10 +30,6 @@ export class ClrContextService {
   private readonly router = inject(Router, { optional: true });
   /** What `[clrContext]` and `publish()` say, by element. Kept off the elements, so other scripts cannot read it. */
   private readonly annotations = new Map<Element, ClrAnnotationReader>();
-
-  constructor() {
-    warnIfExclusionsAreNotLists(this.config.scope);
-  }
 
   /**
    * Says what the DOM cannot show about `element`: the code form of `[clrContext]`, sharing its slot, so use one

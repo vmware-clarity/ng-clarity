@@ -8,7 +8,6 @@
 import { getAriaReferenceIds } from '@angular/cdk/a11y';
 
 import { isContextHidden } from '../marks';
-import { readScope } from './read-scope';
 import { closestAcrossShadow, idScope, IdScope, renderedChildNodes } from './shadow';
 import { ACTION_SELECTOR } from './tables/selectors';
 import { SKIPPED_TAGS } from './tables/tags';
@@ -37,10 +36,6 @@ export function truncate(text: string, maxLength: number): string {
 }
 
 function graphemesWithin(text: string, maxLength: number): string {
-  if (typeof Intl.Segmenter !== 'function') {
-    // Without segmentation, at least don't cut a surrogate pair in half.
-    return text.slice(0, maxLength).replace(/[\ud800-\udbff]$/, '');
-  }
   let end = 0;
   for (const { index, segment } of new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)) {
     if (index + segment.length > maxLength) {
@@ -76,17 +71,7 @@ export function isVisuallyHidden(element: Element): boolean {
 }
 
 function computedStyle(element: Element): CSSStyleDeclaration | null {
-  const styles = readScope()?.styles;
-  const cached = styles?.get(element);
-  if (cached) {
-    return cached;
-  }
-  const style = element.ownerDocument.defaultView?.getComputedStyle(element);
-  if (!style) {
-    return null;
-  }
-  styles?.set(element, style);
-  return style;
+  return element.ownerDocument.defaultView?.getComputedStyle(element) ?? null;
 }
 
 function isExcludedFromName(element: Element, style: CSSStyleDeclaration | null, includeClipped: boolean): boolean {

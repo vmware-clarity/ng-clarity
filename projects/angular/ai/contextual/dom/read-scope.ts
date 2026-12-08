@@ -7,9 +7,8 @@
 
 import type { IdScope } from './shadow';
 
-/** Per-walk cache of styles and labels; nothing outlives the walk, as jsdom styles go stale. */
+/** Per-walk cache of labels and shadow roots; nothing outlives the walk. */
 interface ReadScope {
-  styles: WeakMap<Element, CSSStyleDeclaration>;
   labels: WeakMap<IdScope, Map<Element, HTMLLabelElement[]>>;
   shadowRoots: WeakMap<ParentNode, ShadowRoot[]>;
 }
@@ -20,7 +19,7 @@ export function withinReadScope<T>(read: () => T): T {
   if (current) {
     return read();
   }
-  current = { styles: new WeakMap(), labels: new WeakMap(), shadowRoots: new WeakMap() };
+  current = { labels: new WeakMap(), shadowRoots: new WeakMap() };
   try {
     return read();
   } finally {

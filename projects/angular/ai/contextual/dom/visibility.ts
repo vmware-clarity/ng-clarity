@@ -70,27 +70,9 @@ function reachesControl(element: Element): boolean {
   return element.matches(CONTROL_SELECTOR) || hasRendered(element, CONTROL_SELECTOR);
 }
 
-/** `Element.checkVisibility`, falling back to computed style where it is missing (jsdom, older browsers). */
+/** `Element.checkVisibility`, judging `visibility` and `opacity` when asked. */
 export function checkVisibility(element: Element, judgeVisibility: boolean, judgeOpacity = judgeVisibility): boolean {
-  const native = (element as HTMLElement).checkVisibility;
-  if (typeof native === 'function') {
-    return judgeVisibility
-      ? native.call(element, { visibilityProperty: true, opacityProperty: judgeOpacity })
-      : native.call(element);
-  }
-  const view = element.ownerDocument.defaultView;
-  if (!element.isConnected || !view) {
-    return false;
-  }
-  const own = view.getComputedStyle(element);
-  if (own.display === 'contents' || (judgeVisibility && own.visibility === 'hidden')) {
-    return false;
-  }
-  for (let current: Element | null = element; current; current = current.parentElement) {
-    const style = current === element ? own : view.getComputedStyle(current);
-    if (style.display === 'none' || (judgeOpacity && style.opacity === '0')) {
-      return false;
-    }
-  }
-  return true;
+  return judgeVisibility
+    ? element.checkVisibility({ visibilityProperty: true, opacityProperty: judgeOpacity })
+    : element.checkVisibility();
 }

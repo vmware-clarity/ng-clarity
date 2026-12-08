@@ -50,15 +50,6 @@ describe('truncate', () => {
     expect(truncate('ab\u2067שלום עולם\u2069', 6)).toBe('abשל…');
     expect(truncate('a\u2067ש\u2069 bcdef', 6)).toBe('a\u2067ש\u2069 …');
   });
-
-  it('keeps surrogate pairs whole without Intl.Segmenter', () => {
-    vi.stubGlobal('Intl', { ...Intl, Segmenter: undefined });
-    try {
-      expect(truncate('ab\u{1F600}cd', 4)).toBe('ab…');
-    } finally {
-      vi.unstubAllGlobals();
-    }
-  });
 });
 
 describe('accessibleText', () => {
