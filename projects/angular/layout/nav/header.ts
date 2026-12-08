@@ -122,20 +122,6 @@ export class ClrHeader implements OnDestroy {
     this.responsiveNavService.closeAllNavs();
   }
 
-  /**
-   * @deprecated Will be removed in with @clr/angular v15.0.0
-   *
-   * Use `openNav(navLevel)` instead to open the navigation and ResponsiveNavService to close it.
-   */
-  toggleNav(navLevel: number) {
-    if (this.openNavLevel === navLevel) {
-      this.responsiveNavService.sendControlMessage(ResponsiveNavCodes.NAV_CLOSE, navLevel);
-      return;
-    }
-
-    this.openNav(navLevel);
-  }
-
   openNav(navLevel: number) {
     this.responsiveNavService.sendControlMessage(ResponsiveNavCodes.NAV_OPEN, navLevel);
   }
