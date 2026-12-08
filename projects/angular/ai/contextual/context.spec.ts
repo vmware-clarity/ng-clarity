@@ -111,7 +111,6 @@ describe('ClrContext directive, reading its state', () => {
     expect(nodeLabelled('User management')?.state).toEqual({ cluster: 'omega' });
     expect(nodeLabelled('User management')?.state).not.toBe(state);
   });
-
 });
 
 @Component({
