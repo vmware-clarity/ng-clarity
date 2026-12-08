@@ -1,15 +1,15 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, ContentChild, ContentChildren, Directive, ElementRef, HostBinding, HostListener, Injectable, Injector, Input, KeyValueDiffers, NgModule, Optional, Renderer2, Self, TemplateRef, Type, ViewContainerRef } from "@angular/core";
-import { BehaviorSubject, EMPTY, Subject, merge, of, tap } from "rxjs";
+import { ChangeDetectionStrategy, Component, ContentChild, ContentChildren, Directive, ElementRef, HostBinding, HostListener, Injectable, Injector, Input, KeyValueDiffers, NgModule, Optional, Renderer2, Self, TemplateRef, Type, ViewContainerRef, computed, contentChild, signal } from "@angular/core";
+import { BehaviorSubject, EMPTY, Subject, filter, merge, of, switchMap, tap } from "rxjs";
 import * as i1$1 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, errorStandardIcon, successStandardIcon } from "@clr/angular/icon";
 import { ClrSignpost } from "@clr/angular/popover/signpost";
+import { NgControl, StatusChangeEvent, TouchedChangeEvent } from "@angular/forms";
 import * as i1 from "@angular/common";
 import { CommonModule } from "@angular/common";
-import { NgControl } from "@angular/forms";
 import { HostWrapper } from "@clr/angular/utils";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
-import { startWith, switchMap } from "rxjs/operators";
+import { startWith, switchMap as switchMap$1 } from "rxjs/operators";
 let counter$1 = 0;
 var ContainerIdService = class ContainerIdService {
 	constructor() {
@@ -211,7 +211,7 @@ var ClrControlError = class ClrControlError extends ClrAbstractControl {
 					"innerOffset"
 				]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -236,7 +236,7 @@ i0.ɵɵngDeclareClassMetadata({
 				"[attr.id]": "id"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [{
@@ -285,7 +285,7 @@ var ClrControlHelper = class ClrControlHelper extends ClrAbstractControl {
 			ngImport: i0,
 			template: `<ng-content></ng-content>`,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -304,7 +304,7 @@ i0.ɵɵngDeclareClassMetadata({
 				"[attr.id]": "id"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [{
@@ -375,7 +375,7 @@ var ClrControlSuccess = class ClrControlSuccess extends ClrAbstractControl {
 					"innerOffset"
 				]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -400,7 +400,7 @@ i0.ɵɵngDeclareClassMetadata({
 				"[attr.id]": "id"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [{
@@ -426,15 +426,21 @@ var LayoutService = class LayoutService {
 	constructor() {
 		this.minLabelSize = 1;
 		this.maxLabelSize = 12;
-		this.layout = ClrFormLayout.HORIZONTAL;
 		this.layoutValues = Object.values(ClrFormLayout);
-		this._labelSize = 2;
+		this._layout = signal(ClrFormLayout.HORIZONTAL, ...ngDevMode ? [{ debugName: "_layout" }] : /* istanbul ignore next */ []);
+		this._labelSize = signal(2, ...ngDevMode ? [{ debugName: "_labelSize" }] : /* istanbul ignore next */ []);
+	}
+	get layout() {
+		return this._layout();
+	}
+	set layout(layout) {
+		this._layout.set(layout);
 	}
 	get labelSize() {
-		return this._labelSize;
+		return this._labelSize();
 	}
 	set labelSize(size) {
-		if (this.labelSizeIsValid(size)) this._labelSize = size;
+		if (this.labelSizeIsValid(size)) this._labelSize.set(size);
 	}
 	get layoutClass() {
 		return `clr-form-${this.layout}`;
@@ -482,24 +488,28 @@ i0.ɵɵngDeclareClassMetadata({
 });
 var NgControlService = class NgControlService {
 	constructor() {
-		this._controls = [];
+		this._controls = signal([], ...ngDevMode ? [{ debugName: "_controls" }] : /* istanbul ignore next */ []);
 		this._controlsChanges = new Subject();
+		this.eventsSubscription = this._controlsChanges.pipe(switchMap((controls) => merge(...controls.map((control) => control.control?.events ?? EMPTY))), filter((event) => event instanceof StatusChangeEvent || event instanceof TouchedChangeEvent)).subscribe(() => this._controls.update((controls) => [...controls]));
 	}
 	get controls() {
-		return this._controls;
+		return this._controls();
 	}
 	get controlsChanges() {
 		return this._controlsChanges.asObservable();
 	}
 	get hasMultipleControls() {
-		return this._controls?.length > 1;
+		return this.controls.length > 1;
 	}
 	addControl(control) {
-		this._controls.push(control);
-		this.emitControlsChange(this._controls);
+		this.emitControlsChange([...this.controls, control]);
 	}
 	emitControlsChange(controls) {
+		this._controls.set([...controls]);
 		this._controlsChanges.next(controls);
+	}
+	ngOnDestroy() {
+		this.eventsSubscription.unsubscribe();
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -536,6 +546,20 @@ var ClrControlLabel = class ClrControlLabel {
 		this.el = el;
 		this.enableGrid = true;
 		this.subscriptions = [];
+		this._idAttr = signal(void 0, ...ngDevMode ? [{ debugName: "_idAttr" }] : /* istanbul ignore next */ []);
+		this._forAttr = signal(void 0, ...ngDevMode ? [{ debugName: "_forAttr" }] : /* istanbul ignore next */ []);
+	}
+	get idAttr() {
+		return this._idAttr();
+	}
+	set idAttr(id) {
+		this._idAttr.set(id);
+	}
+	get forAttr() {
+		return this._forAttr();
+	}
+	set forAttr(id) {
+		this._forAttr.set(id);
 	}
 	get labelText() {
 		return this.el.nativeElement && this.el.nativeElement.textContent;
@@ -651,6 +675,10 @@ i0.ɵɵngDeclareClassMetadata({
 			type: Input,
 			args: ["id"]
 		}],
+		signpost: [{
+			type: ContentChild,
+			args: [ClrSignpost, { read: ElementRef }]
+		}],
 		idAttr: [{
 			type: HostBinding,
 			args: ["attr.id"]
@@ -661,10 +689,6 @@ i0.ɵɵngDeclareClassMetadata({
 		}, {
 			type: HostBinding,
 			args: ["attr.for"]
-		}],
-		signpost: [{
-			type: ContentChild,
-			args: [ClrSignpost, { read: ElementRef }]
 		}],
 		onClick: [{
 			type: HostListener,
@@ -739,12 +763,34 @@ var ClrAbstractContainer = class ClrAbstractContainer {
 		this.layoutService = layoutService;
 		this.controlClassService = controlClassService;
 		this.ngControlService = ngControlService;
-		this.controls = [];
 		this.subscriptions = [];
-		this.subscriptions.push(ngControlService.controlsChanges.subscribe((controls) => {
-			this.controls = controls;
-		}));
+		this.labelQuery = contentChild(ClrControlLabel, ...ngDevMode ? [{ debugName: "labelQuery" }] : /* istanbul ignore next */ []);
+		this.successQuery = contentChild(ClrControlSuccess, ...ngDevMode ? [{ debugName: "successQuery" }] : /* istanbul ignore next */ []);
+		this.errorQuery = contentChild(ClrControlError, ...ngDevMode ? [{ debugName: "errorQuery" }] : /* istanbul ignore next */ []);
+		this.helperQuery = contentChild(ClrControlHelper, ...ngDevMode ? [{ debugName: "helperQuery" }] : /* istanbul ignore next */ []);
+		this.touched = computed(() => this.controls.some((control) => control.touched), ...ngDevMode ? [{ debugName: "touched" }] : /* istanbul ignore next */ []);
+		this.state = computed(() => {
+			const statuses = this.controls.map((control) => control.status);
+			if (statuses.includes(CONTROL_STATE.INVALID)) return CONTROL_STATE.INVALID;
+			else if (statuses.includes(CONTROL_STATE.VALID)) return CONTROL_STATE.VALID;
+			else return null;
+		}, ...ngDevMode ? [{ debugName: "state" }] : /* istanbul ignore next */ []);
 		ngControlService.container = this;
+	}
+	get controls() {
+		return this.ngControlService.controls;
+	}
+	get label() {
+		return this.labelQuery();
+	}
+	get controlSuccessComponent() {
+		return this.successQuery();
+	}
+	get controlErrorComponent() {
+		return this.errorQuery();
+	}
+	get controlHelperComponent() {
+		return this.helperQuery();
 	}
 	get control() {
 		return this.controls[0];
@@ -761,10 +807,10 @@ var ClrAbstractContainer = class ClrAbstractContainer {
 		};
 	}
 	get showValid() {
-		return this.touched && this.state === CONTROL_STATE.VALID && this.successMessagePresent;
+		return this.touched() && this.state() === CONTROL_STATE.VALID && this.successMessagePresent;
 	}
 	get showInvalid() {
-		return this.touched && this.state === CONTROL_STATE.INVALID && this.errorMessagePresent;
+		return this.touched() && this.state() === CONTROL_STATE.INVALID && this.errorMessagePresent;
 	}
 	get successMessagePresent() {
 		return !!this.controlSuccessComponent;
@@ -772,22 +818,11 @@ var ClrAbstractContainer = class ClrAbstractContainer {
 	get errorMessagePresent() {
 		return !!this.controlErrorComponent;
 	}
-	get touched() {
-		return !!this.controls?.some((control) => control.touched);
-	}
-	get state() {
-		const controlStatuses = this.controls.map((control) => {
-			return control.status;
-		});
-		if (controlStatuses.includes(CONTROL_STATE.INVALID)) return CONTROL_STATE.INVALID;
-		else if (controlStatuses.includes(CONTROL_STATE.VALID)) return CONTROL_STATE.VALID;
-		else return null;
-	}
 	ngOnDestroy() {
 		this.subscriptions.forEach((subscription) => subscription.unsubscribe());
 	}
 	controlClass() {
-		const currentState = this.touched ? this.state : null;
+		const currentState = this.touched() ? this.state() : null;
 		return this.controlClassService.controlClass(currentState, this.addGrid());
 	}
 	addGrid() {
@@ -812,34 +847,38 @@ var ClrAbstractContainer = class ClrAbstractContainer {
 	}
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
-			minVersion: "14.0.0",
+			minVersion: "17.2.0",
 			version: "22.3.2",
 			type: ClrAbstractContainer,
 			isStandalone: true,
 			queries: [
 				{
-					propertyName: "label",
+					propertyName: "labelQuery",
 					first: true,
 					predicate: ClrControlLabel,
-					descendants: true
+					descendants: true,
+					isSignal: true
 				},
 				{
-					propertyName: "controlSuccessComponent",
+					propertyName: "successQuery",
 					first: true,
 					predicate: ClrControlSuccess,
-					descendants: true
+					descendants: true,
+					isSignal: true
 				},
 				{
-					propertyName: "controlErrorComponent",
+					propertyName: "errorQuery",
 					first: true,
 					predicate: ClrControlError,
-					descendants: true
+					descendants: true,
+					isSignal: true
 				},
 				{
-					propertyName: "controlHelperComponent",
+					propertyName: "helperQuery",
 					first: true,
 					predicate: ClrControlHelper,
-					descendants: true
+					descendants: true,
+					isSignal: true
 				}
 			],
 			ngImport: i0
@@ -861,21 +900,21 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: NgControlService }
 	],
 	propDecorators: {
-		label: [{
-			type: ContentChild,
-			args: [ClrControlLabel, { static: false }]
+		labelQuery: [{
+			type: i0.ContentChild,
+			args: [i0.forwardRef(() => ClrControlLabel), { isSignal: true }]
 		}],
-		controlSuccessComponent: [{
-			type: ContentChild,
-			args: [ClrControlSuccess]
+		successQuery: [{
+			type: i0.ContentChild,
+			args: [i0.forwardRef(() => ClrControlSuccess), { isSignal: true }]
 		}],
-		controlErrorComponent: [{
-			type: ContentChild,
-			args: [ClrControlError]
+		errorQuery: [{
+			type: i0.ContentChild,
+			args: [i0.forwardRef(() => ClrControlError), { isSignal: true }]
 		}],
-		controlHelperComponent: [{
-			type: ContentChild,
-			args: [ClrControlHelper]
+		helperQuery: [{
+			type: i0.ContentChild,
+			args: [i0.forwardRef(() => ClrControlHelper), { isSignal: true }]
 		}]
 	}
 });
@@ -941,7 +980,7 @@ var ClrControlContainer = class ClrControlContainer extends ClrAbstractContainer
 				selector: "label",
 				inputs: ["id", "for"]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -985,7 +1024,7 @@ i0.ɵɵngDeclareClassMetadata({
 				ControlClassService
 			],
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}]
 });
@@ -1044,6 +1083,8 @@ var WrappedFormControl = class WrappedFormControl {
 		this.markControlService = null;
 		this.containerIdService = null;
 		this.differs = null;
+		this.lastStatus = null;
+		this.lastTouched = null;
 		if (injector) {
 			this.ngControlService = injector.get(NgControlService, null);
 			this.markControlService = injector.get(MarkControlService, null);
@@ -1078,10 +1119,17 @@ var WrappedFormControl = class WrappedFormControl {
 		if (this._id) this.controlIdService.id = this._id;
 		else this._id = this.controlIdService.id;
 		if (this.ngControl && this.differs) this.differ = this.differs.find(this.ngControl).create();
-		if (this.ngControlService && this.ngControl) this.ngControlService.addControl(this.ngControl);
+		if (this.ngControlService && this.ngControl) {
+			this.ngControlService.addControl(this.ngControl);
+			this.lastStatus = this.ngControl.status;
+			this.lastTouched = this.ngControl.touched;
+		}
 	}
 	ngDoCheck() {
-		if (this.ngControl) this.triggerDoCheck(this.differ, this.ngControl);
+		if (this.ngControl) {
+			this.triggerDoCheck(this.differ, this.ngControl);
+			this.followSilentChanges(this.ngControl);
+		}
 	}
 	ngOnDestroy() {
 		this.subscriptions.forEach((sub) => sub?.unsubscribe());
@@ -1111,6 +1159,13 @@ var WrappedFormControl = class WrappedFormControl {
 					this.triggerValidation();
 				}
 			});
+		}
+	}
+	followSilentChanges(ngControl) {
+		if (ngControl.status !== this.lastStatus || ngControl.touched !== this.lastTouched) {
+			this.lastStatus = ngControl.status;
+			this.lastTouched = ngControl.touched;
+			this.ngControlService?.emitControlsChange(this.ngControlService.controls);
 		}
 	}
 	markAsTouched() {
@@ -1340,7 +1395,7 @@ var AbstractIfState = class AbstractIfState {
 		this.displayedContent = false;
 		if (ngControlService) ngControlService.controlsChanges.pipe(tap((controls) => {
 			this.controls = controls;
-		}), switchMap((controls) => {
+		}), switchMap$1((controls) => {
 			if (!controls || controls.length === 0) return EMPTY;
 			const statusStreams = controls.map((c) => this.getControlStatusChangesObservable(c));
 			return merge(...statusStreams);
@@ -1416,7 +1471,10 @@ var ClrIfError = class ClrIfError extends AbstractIfState {
 			if (this.displayedContent === false) {
 				this.embeddedViewRef = this.container.createEmbeddedView(this.template, { error: control.getError(this.error) });
 				this.displayedContent = true;
-			} else if (this.embeddedViewRef && this.embeddedViewRef.context) this.embeddedViewRef.context.error = control.getError(this.error);
+			} else if (this.embeddedViewRef && this.embeddedViewRef.context) {
+				this.embeddedViewRef.context.error = control.getError(this.error);
+				this.embeddedViewRef.markForCheck();
+			}
 		} else {
 			this.container.clear();
 			this.displayedContent = false;

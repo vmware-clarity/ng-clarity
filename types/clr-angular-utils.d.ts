@@ -551,9 +551,10 @@ export interface ClrCommonStrings {
   collapseCardAriaLabel: string;
 }
 export declare class ClrCommonStringsService {
-  private _strings;
+  private readonly _strings;
   /**
-   * Access to all of the keys as strings
+   * Access to all of the keys as strings.
+   * Reading it in a template or a computed tracks `localize()` calls.
    */
   get keys(): Readonly<ClrCommonStrings>;
   /**

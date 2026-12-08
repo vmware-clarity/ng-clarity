@@ -1,6 +1,6 @@
 import { FormControl, FormGroup } from "@angular/forms";
 import * as i0 from "@angular/core";
-import { ANIMATION_MODULE_TYPE, ChangeDetectionStrategy, Component, ContentChildren, DOCUMENT, Directive, ElementRef, EventEmitter, HostListener, Inject, Injectable, InjectionToken, Input, NgModule, NgZone, Optional, Output, PLATFORM_ID, Renderer2, SkipSelf, TemplateRef, ViewChild, inject } from "@angular/core";
+import { ANIMATION_MODULE_TYPE, ChangeDetectionStrategy, Component, ContentChildren, DOCUMENT, Directive, ElementRef, EventEmitter, HostListener, Inject, Injectable, InjectionToken, Input, NgModule, NgZone, Optional, Output, PLATFORM_ID, Renderer2, SkipSelf, TemplateRef, ViewChild, inject, signal } from "@angular/core";
 import { CommonModule, isPlatformBrowser } from "@angular/common";
 import { Observable, Subject, fromEvent, isObservable, of } from "rxjs";
 import { take, takeUntil } from "rxjs/operators";
@@ -875,16 +875,16 @@ const commonStringsDefault = {
 };
 var ClrCommonStringsService = class ClrCommonStringsService {
 	constructor() {
-		this._strings = commonStringsDefault;
+		this._strings = signal(commonStringsDefault, ...ngDevMode ? [{ debugName: "_strings" }] : /* istanbul ignore next */ []);
 	}
 	get keys() {
-		return this._strings;
+		return this._strings();
 	}
 	localize(overrides) {
-		this._strings = {
-			...this._strings,
+		this._strings.update((strings) => ({
+			...strings,
 			...overrides
-		};
+		}));
 	}
 	parse(source, tokens = {}) {
 		const names = Object.keys(tokens);

@@ -92,9 +92,11 @@ export declare enum ClrFormLayout {
 export declare class LayoutService {
   readonly minLabelSize = 1;
   readonly maxLabelSize = 12;
-  layout: ClrFormLayout | string;
   private layoutValues;
-  private _labelSize;
+  private readonly _layout;
+  private readonly _labelSize;
+  get layout(): ClrFormLayout | string;
+  set layout(layout: ClrFormLayout | string);
   get labelSize(): number;
   set labelSize(size: number);
   get layoutClass(): string;
@@ -112,15 +114,17 @@ export interface Helpers {
   showValid?: boolean;
   showHelper?: boolean;
 }
-export declare class NgControlService {
+export declare class NgControlService implements OnDestroy {
   container?: ClrAbstractContainer;
-  private _controls;
+  private readonly _controls;
   private _controlsChanges;
+  private readonly eventsSubscription;
   get controls(): NgControl[];
   get controlsChanges(): Observable<NgControl[]>;
   get hasMultipleControls(): boolean;
   addControl(control: NgControl): void;
   emitControlsChange(controls: NgControl[]): void;
+  ngOnDestroy(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<NgControlService, never>;
   static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
@@ -131,12 +135,16 @@ export declare class ClrControlLabel implements OnInit, OnDestroy {
   private renderer;
   private el;
   idInput?: string;
-  idAttr?: string;
-  forAttr?: string;
   private signpost?;
   private enableGrid;
   private subscriptions;
+  private readonly _idAttr;
+  private readonly _forAttr;
   constructor(controlIdService: ControlIdService, layoutService: LayoutService, ngControlService: NgControlService, renderer: Renderer2, el: ElementRef<HTMLLabelElement>);
+  get idAttr(): string | undefined;
+  set idAttr(id: string | undefined);
+  get forAttr(): string | undefined;
+  set forAttr(id: string | undefined);
   get labelText(): string;
   ngOnInit(): void;
   ngOnDestroy(): void;
@@ -181,13 +189,25 @@ export declare abstract class ClrAbstractContainer implements OnDestroy {
   protected layoutService: LayoutService;
   protected controlClassService: ControlClassService;
   protected ngControlService: NgControlService;
-  label: ClrControlLabel;
-  controlSuccessComponent: ClrControlSuccess;
-  controlErrorComponent: ClrControlError;
-  controlHelperComponent: ClrControlHelper;
-  controls: NgControl[];
   protected subscriptions: Subscription[];
+  private readonly labelQuery;
+  private readonly successQuery;
+  private readonly errorQuery;
+  private readonly helperQuery;
+  private readonly touched;
+  private readonly state;
   constructor(layoutService: LayoutService, controlClassService: ControlClassService, ngControlService: NgControlService);
+  /**
+   * Templates and computeds that read it follow each control's status and touched state.
+   */
+  get controls(): NgControl[];
+  get label(): ClrControlLabel;
+  get controlSuccessComponent(): ClrControlSuccess;
+  get controlErrorComponent(): ClrControlError;
+  get controlHelperComponent(): ClrControlHelper;
+  /**
+   * The first control. Templates that read it follow its status and touched state.
+   */
   get control(): NgControl;
   /**
    * @NOTE
@@ -212,15 +232,13 @@ export declare abstract class ClrAbstractContainer implements OnDestroy {
   get showInvalid(): boolean;
   protected get successMessagePresent(): boolean;
   protected get errorMessagePresent(): boolean;
-  private get touched();
-  private get state();
   ngOnDestroy(): void;
   controlClass(): string;
   addGrid(): boolean;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrAbstractContainer, [{
     optional: true;
   }, null, null]>;
-  static ɵdir: i0.ɵɵDirectiveDeclaration<ClrAbstractContainer, never, never, {}, {}, ["label", "controlSuccessComponent", "controlErrorComponent", "controlHelperComponent"], never, true, never>;
+  static ɵdir: i0.ɵɵDirectiveDeclaration<ClrAbstractContainer, never, never, {}, {}, ["labelQuery", "successQuery", "errorQuery", "helperQuery"], never, true, never>;
 }
 declare enum CONTROL_STATE {
   VALID = "VALID",
@@ -336,6 +354,8 @@ export declare class WrappedFormControl<W> implements OnInit, DoCheck, OnDestroy
   private _containerInjector;
   private differs;
   private differ;
+  private lastStatus;
+  private lastTouched;
   constructor(vcr: ViewContainerRef, wrapperType: Type<W>, injector: Injector, ngControl: NgControl | null, renderer: Renderer2, el: ElementRef<HTMLElement>);
   get id(): string;
   set id(value: string);
@@ -347,6 +367,7 @@ export declare class WrappedFormControl<W> implements OnInit, DoCheck, OnDestroy
   protected getProviderFromContainer<T>(token: Type<T> | InjectionToken<T>, notFoundValue?: T): T;
   private injectControlClassService;
   private triggerDoCheck;
+  private followSilentChanges;
   private markAsTouched;
   static ɵfac: i0.ɵɵFactoryDeclaration<WrappedFormControl<any>, never>;
   static ɵdir: i0.ɵɵDirectiveDeclaration<WrappedFormControl<any>, never, never, {
