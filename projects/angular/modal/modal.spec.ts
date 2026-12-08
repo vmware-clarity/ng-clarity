@@ -317,11 +317,11 @@ describe('Modal', () => {
     expect(compiled.querySelector('.modal-dialog').getAttribute('aria-labelledby')).toBe(modal.modalId);
   });
 
-  it('should allow a custom aria-labelledby attribute value', () => {
-    modal.labelledBy = 'custom-id';
+  it('should render a custom aria-labelledby attribute value written from code', () => {
+    expect(compiled.querySelector('.modal-dialog').getAttribute('aria-labelledby')).toBe(modal.modalId);
 
-    modal.open();
-    renderFixture(fixture);
+    modal.labelledBy = 'custom-id';
+    fixture.detectChanges();
 
     expect(compiled.querySelector('.modal-dialog').getAttribute('aria-labelledby')).toBe('custom-id');
   });

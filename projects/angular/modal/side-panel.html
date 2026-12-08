@@ -12,7 +12,7 @@
   [clrModalSkipAnimation]="skipAnimation"
   [clrModalStaticBackdrop]="staticBackdrop"
   [clrModalLabelledById]="labelledById"
-  [clrModalPreventClose]="preventClose"
+  [clrModalPreventClose]="preventClose || pinned"
   [clrModalClosable]="closable"
   (clrModalAlternateClose)="altClose.emit($event)"
   [clrModalOverrideScrollService]="true"
