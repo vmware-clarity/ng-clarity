@@ -6,68 +6,154 @@
  */
 
 import { Rule, SchematicContext, Tree } from '@angular-devkit/schematics';
+import * as ts from 'typescript';
 
 import { visitFiles } from '../utils/file-visitor';
 
-// `cds-icon` as a tag or element selector, not inside a longer name such as `.cds-icon-item`,
-// `--cds-icon-size` or `./cds-icon.ts`. Closing tags (`</cds-icon>`, `&lt;/cds-icon&gt;`) have their own branch.
-const CDS_ICON_RE = /(?:(?<=<\/|&lt;\/)|(?<![\w$.#/-]))cds-icon(?![\w-])/g;
+/** Symbols removed in v19; the standalone `ClrIcon` replaces each of them. */
+export const REMOVED_ICON_SYMBOLS = ['ClrIconModule', 'ClrIconCustomTag', 'CdsIconCustomTag', 'CLR_ICON_DIRECTIVES'];
+
+// `cds-icon` as a tag name in markup, including HTML-escaped code samples (`&lt;cds-icon`).
+const TAG_RE = /(?<=<\/?|&lt;\/?)cds-icon(?![\w-])/g;
+
+// `cds-icon` as an element selector. Not part of a longer name (`.cds-icon-item`, `--cds-icon-size`, `./cds-icon`),
+// a class or id (`.cds-icon`, `#cds-icon`), an attribute selector (`[cds-icon]`) or a quoted path (`@use 'cds-icon'`).
+const SELECTOR_RE = /(?<![\w$.#/@'"[-])cds-icon(?![\w-])/g;
+
+// In a string literal the opening quote may come right before the selector: `querySelector('cds-icon')`.
+const STRING_SELECTOR_RE = /(?<![\w$.#/@[-])cds-icon(?![\w-])/g;
 
 const CLR_IMPORT_RE = /import\s*\{[^}]*\}\s*from\s*['"]@clr\/angular(?:\/icon)?['"];?\n?/g;
 const ARRAY_RE = /\[[^[\]]*\]/g;
-const CLR_ICON_RE = /\bClrIcon\b/;
-const CLR_ICON_MODULE_RE = /\bClrIconModule\b/g;
+const REMOVED_SYMBOL = new RegExp(`\\b(?:${REMOVED_ICON_SYMBOLS.join('|')})\\b`);
+// A removed symbol, or a spread of one (`...CLR_ICON_DIRECTIVES`), anywhere in the file.
+const REMOVED_SYMBOL_RE = new RegExp(`(?:\\.\\.\\.)?${REMOVED_SYMBOL.source}`, 'g');
 
-/** Renames `cds-icon` to `clr-icon` in templates, styles, DOM queries and inline templates. */
-export function renameCdsIconTag(text: string): string {
-  return text.replace(CDS_ICON_RE, 'clr-icon');
+// A `ClrIcon` entry of an import or array list; `ClrIcon as Alias` is a separate name and is kept.
+const CLR_ICON_ENTRY = /\bClrIcon\b(?!\s+as\b)/;
+
+/** Renames `<cds-icon>` tags in markup. Attribute values, such as `class="cds-icon"`, are left alone. */
+export function renameInMarkup(text: string): string {
+  return text.replace(TAG_RE, 'clr-icon');
+}
+
+/** Renames `cds-icon` element selectors in a stylesheet. */
+export function renameInStyles(text: string): string {
+  return text.replace(SELECTOR_RE, 'clr-icon');
 }
 
 /**
- * Replaces `ClrIconModule` with the standalone `ClrIcon`. Where a list already has `ClrIcon`
- * (or the file already imports it), the `ClrIconModule` entry is dropped instead of renamed.
+ * Renames `cds-icon` in the string literals of a TypeScript file: tags in inline templates and other markup
+ * strings, element selectors in the rest (`querySelector('a > cds-icon')`, inline styles). Comments,
+ * identifiers and `customElements` calls are left alone.
  */
-export function replaceClrIconModule(text: string): string {
-  const clrImports = text.match(CLR_IMPORT_RE) ?? [];
-  if (!clrImports.some(statement => statement.includes('ClrIconModule'))) {
+export function renameInTypeScript(text: string, fileName = 'file.ts'): string {
+  if (!text.includes('cds-icon')) {
     return text;
   }
 
-  const importsClrIcon = clrImports.some(statement => CLR_ICON_RE.test(statement));
-  text = text.replace(CLR_IMPORT_RE, statement => {
-    if (!statement.includes('ClrIconModule') || !importsClrIcon) {
-      return statement;
+  const source = ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, true);
+  const edits: { start: number; end: number; text: string }[] = [];
+
+  const visit = (node: ts.Node) => {
+    if (isStringPart(node) && !isCustomElementsArgument(node)) {
+      const original = node.getText(source);
+      const renamed = original.includes('<')
+        ? renameInMarkup(original)
+        : original.replace(STRING_SELECTOR_RE, 'clr-icon');
+      if (renamed !== original) {
+        edits.push({ start: node.getStart(source), end: node.getEnd(), text: renamed });
+      }
     }
-    const remaining = removeListItem(statement, 'ClrIconModule');
-    return /\{\s*\}/.test(remaining) ? '' : remaining;
-  });
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
 
-  text = text.replace(ARRAY_RE, list =>
-    list.includes('ClrIconModule') && CLR_ICON_RE.test(list) ? removeListItem(list, 'ClrIconModule') : list
-  );
-
-  return text.replace(CLR_ICON_MODULE_RE, 'ClrIcon');
+  return edits.reduceRight((result, edit) => result.slice(0, edit.start) + edit.text + result.slice(edit.end), text);
 }
 
-function removeListItem(list: string, name: string): string {
-  return list.replace(new RegExp(`\\b${name}\\b\\s*,\\s*|\\s*,\\s*\\b${name}\\b|\\s*\\b${name}\\b\\s*`), '');
+/**
+ * Replaces the removed icon symbols imported from `@clr/angular` with `ClrIcon`, then removes the `ClrIcon`
+ * entries this repeats across the `@clr/angular` imports or within an array such as `imports: [...]`.
+ */
+export function replaceRemovedSymbols(text: string): string {
+  const clrImports = text.match(CLR_IMPORT_RE) ?? [];
+  if (!clrImports.some(statement => REMOVED_SYMBOL.test(statement))) {
+    return text;
+  }
+
+  text = text.replace(REMOVED_SYMBOL_RE, 'ClrIcon');
+
+  // The file's own imports share one ClrIcon; an import inside a string (a code sample) stands alone.
+  const source = ts.createSourceFile('file.ts', text, ts.ScriptTarget.Latest);
+  const importStarts = new Set(source.statements.filter(ts.isImportDeclaration).map(node => node.getStart(source)));
+  let imported = false;
+  text = text.replace(CLR_IMPORT_RE, (statement, offset: number) => {
+    const isFileImport = importStarts.has(offset);
+    const deduped = removeRepeatedClrIcon(statement, isFileImport && imported);
+    imported ||= isFileImport && CLR_ICON_ENTRY.test(deduped);
+    return /\{\s*\}/.test(deduped) ? '' : deduped;
+  });
+
+  return text.replace(ARRAY_RE, list => removeRepeatedClrIcon(list, false));
+}
+
+/** Removes the `ClrIcon` entries of a list after the first, or all of them when one is already imported. */
+function removeRepeatedClrIcon(list: string, alreadyImported: boolean): string {
+  const positions = [...list.matchAll(new RegExp(CLR_ICON_ENTRY, 'g'))].map(match => match.index);
+  const repeated = alreadyImported ? positions : positions.slice(1);
+  return repeated.reduceRight((result, index) => removeEntry(result, index, 'ClrIcon'.length), list);
+}
+
+/** Removes a list entry with its separator: the comma before it, or the one after it for a first entry. */
+function removeEntry(list: string, index: number, length: number): string {
+  const separatorBefore = /\s*,\s*$/.exec(list.slice(0, index));
+  if (separatorBefore) {
+    return list.slice(0, separatorBefore.index) + list.slice(index + length);
+  }
+  const separatorAfter = /^\s*,\s*/.exec(list.slice(index + length));
+  return list.slice(0, index) + list.slice(index + length + (separatorAfter?.[0].length ?? 0));
+}
+
+function isStringPart(node: ts.Node): boolean {
+  return (
+    ts.isStringLiteral(node) ||
+    ts.isNoSubstitutionTemplateLiteral(node) ||
+    ts.isTemplateHead(node) ||
+    ts.isTemplateMiddle(node) ||
+    ts.isTemplateTail(node)
+  );
+}
+
+/** `customElements.get('cds-icon')` and the like refer to the @cds/core web component, not to Clarity's. */
+function isCustomElementsArgument(node: ts.Node): boolean {
+  const call = node.parent;
+  return (
+    ts.isCallExpression(call) &&
+    ts.isPropertyAccessExpression(call.expression) &&
+    call.expression.expression.getText() === 'customElements'
+  );
 }
 
 export function migrateIcons(): Rule {
   return (tree: Tree, context: SchematicContext) => {
-    context.logger.info('  Migrating cds-icon to clr-icon and ClrIconModule to ClrIcon');
+    context.logger.info('  Migrating cds-icon to clr-icon and the removed icon symbols to ClrIcon');
 
     let updateCount = 0;
 
     visitFiles(tree, '**/*.{ts,html,css,scss,sass,less}', filePath => {
       const original = tree.read(filePath)?.toString('utf-8');
-      if (!original || (!original.includes('cds-icon') && !original.includes('ClrIconModule'))) {
+      if (!original || (!original.includes('cds-icon') && !REMOVED_SYMBOL.test(original))) {
         return;
       }
 
-      let text = renameCdsIconTag(original);
+      let text: string;
       if (filePath.endsWith('.ts')) {
-        text = replaceClrIconModule(text);
+        text = replaceRemovedSymbols(renameInTypeScript(original, filePath));
+      } else if (filePath.endsWith('.html')) {
+        text = renameInMarkup(original);
+      } else {
+        text = renameInStyles(original);
       }
 
       if (text !== original) {
