@@ -1,0 +1,148 @@
+<!--
+  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.
+  ~ The term "Broadcom" refers to Broadcom Inc. and/or its subsidiaries.
+  ~ This software is released under MIT license.
+  ~ The full license information can be found in LICENSE in the root directory of this project.
+  -->
+
+<section class="interface">
+  <h3>Public interface</h3>
+  <p>
+    Every export of <code class="clr-code">@clr/angular/ai</code>, with the signature and documentation read from the
+    sources. {{ total }} exports, {{ memberCount }} public members.
+  </p>
+  <p class="interface-regenerate">
+    Regenerate after an API change:
+    <code class="clr-code">node projects/demo/src/app/contextual/interface/generate-interface.mjs</code>
+  </p>
+
+  <h4>How the pieces fit</h4>
+  <div class="interface-flow" role="list">
+    <div class="flow-column" role="listitem">
+      <div class="flow-heading">Your application</div>
+      <button type="button" class="flow-box" (click)="scrollTo('area-annotate')">
+        <strong>Annotate</strong>
+        <span>[clrContext], [clrContextIgnore], [clrContextRedact], publish()</span>
+      </button>
+    </div>
+    <div class="flow-arrow" aria-hidden="true">→</div>
+    <div class="flow-column" role="listitem">
+      <div class="flow-heading">Engine</div>
+      <button type="button" class="flow-box flow-box-main" (click)="scrollTo('area-read')">
+        <strong>ClrContextService</strong>
+        <span>provideClrContext(), snapshot()</span>
+      </button>
+    </div>
+    <div class="flow-arrow" aria-hidden="true">→</div>
+    <div class="flow-column" role="listitem">
+      <div class="flow-heading">Agent</div>
+      <button type="button" class="flow-box" (click)="scrollTo('area-snapshot')">
+        <strong>Reads ClrPageContext</strong>
+        <span>JSON, described by CLR_PAGE_CONTEXT_SCHEMA</span>
+      </button>
+    </div>
+  </div>
+
+  @if (flags.length) {
+  <h4>For review</h4>
+  <div class="interface-flags">
+    @for (flag of flags; track flag.title) {
+    <div class="interface-flag">
+      <strong>{{ flag.title }}</strong> <span class="badge">{{ flag.names.length }}</span>
+      <p>{{ flag.detail }}</p>
+      <ul>
+        @for (name of flag.names; track name) {
+        <li>
+          @if (isExported(name)) {
+          <a [href]="'#' + name.split('.')[0]"><code>{{ name }}</code></a>
+          } @else {
+          <code>{{ name }}</code>
+          }
+        </li>
+        }
+      </ul>
+    </div>
+    }
+  </div>
+  }
+
+  <div class="interface-filters clr-form-compact">
+    <input
+      class="clr-input"
+      type="search"
+      placeholder="Filter by name, member or description"
+      aria-label="Filter exports"
+      [ngModel]="query()"
+      (ngModelChange)="query.set($event)"
+    />
+    <select class="clr-select" aria-label="Kind" [ngModel]="kind()" (ngModelChange)="kind.set($event)">
+      <option value="">All kinds</option>
+      @for (entry of counts; track entry.kind) {
+      <option [value]="entry.kind">{{ entry.kind }} ({{ entry.count }})</option>
+      }
+    </select>
+    <span class="interface-shown">{{ shownCount() }} of {{ total }} shown</span>
+    @if (shownCount() !== total) {
+    <button type="button" class="btn btn-sm btn-link" (click)="clearFilters()">Clear</button>
+    }
+  </div>
+
+  <nav class="interface-toc">
+    @for (area of areas(); track area.id) {
+    <button type="button" class="btn btn-sm btn-outline" (click)="scrollTo('area-' + area.id)">
+      {{ area.title }} <span class="badge">{{ area.exports.length }}</span>
+    </button>
+    }
+  </nav>
+
+  @for (area of areas(); track area.id) {
+  <section class="interface-area" [id]="'area-' + area.id">
+    <h4>{{ area.title }}</h4>
+    <p class="interface-area-summary">{{ area.summary }}</p>
+    @for (entry of area.exports; track entry.name) {
+    <article class="card interface-card" [id]="entry.name">
+      <div class="card-header">
+        <span class="interface-name">{{ entry.name }}</span>
+        <span class="label" [class]="'label kind-' + entry.kind">{{ entry.kind }}</span>
+        @if (entry.selector) {
+        <span class="label label-purple">{{ entry.selector }}</span>
+        }
+      </div>
+      <div class="card-block">
+        <div class="interface-doc" [innerHTML]="docHtml(entry.doc)"></div>
+        <pre class="interface-signature">{{ entry.signature }}</pre>
+        @for (tag of entry.tags; track $index) {
+        <p class="interface-tag"><strong>&#64;{{ tag.name }}</strong> {{ tag.text }}</p>
+        } @if (entry.members?.length) {
+        <table class="table table-compact interface-members">
+          <tbody>
+            @for (member of entry.members; track member.name) {
+            <tr>
+              <td class="left">
+                <code>{{ member.signature }}</code>
+                @if (member.doc) {
+                <div class="interface-doc" [innerHTML]="docHtml(member.doc)"></div>
+                } @else {
+                <div class="interface-missing">No documentation</div>
+                }
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+        } @if (schemaOf(entry.name); as schema) {
+        <button type="button" class="btn btn-sm btn-link" (click)="toggleSchema(entry.name)">
+          {{ openSchema() === entry.name ? 'Hide' : 'Show' }} the schema
+        </button>
+        @if (openSchema() === entry.name) {
+        <pre class="interface-schema">{{ schema }}</pre>
+        } }
+      </div>
+      <div class="card-footer interface-file">{{ entry.file }}</div>
+    </article>
+    }
+  </section>
+  } @empty {
+  <p>Nothing matches the filters.</p>
+  }
+</section>
