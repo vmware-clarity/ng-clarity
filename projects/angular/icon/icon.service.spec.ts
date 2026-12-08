@@ -134,6 +134,31 @@ describe('ClarityIcons service: ', () => {
       expect(ClarityIcons.getIconShape('toString')).toBe('prototype-name-test');
     });
 
+    it('does not emit when addIcons adds nothing new', () => {
+      ClarityIcons.addIcons(['no-op-test', 'ohai']);
+      const emissions: void[] = [];
+      const subscription = ClarityIcons.updates.subscribe(value => emissions.push(value));
+
+      ClarityIcons.addIcons(['no-op-test', 'something else']);
+      ClarityIcons.addIcons();
+
+      expect(emissions.length).toBe(0);
+      expect(ClarityIcons.getIconShape('no-op-test')).toBe('ohai');
+      subscription.unsubscribe();
+    });
+
+    it('does not emit when addAliases adds nothing new', () => {
+      const emissions: void[] = [];
+      const subscription = ClarityIcons.updates.subscribe(value => emissions.push(value));
+
+      ClarityIcons.addAliases(['no-op-missing-icon', ['no-op-alias']]);
+      ClarityIcons.addAliases();
+
+      expect(emissions.length).toBe(0);
+      expect(ClarityIcons.getIconShape('no-op-alias')).toBeUndefined();
+      subscription.unsubscribe();
+    });
+
     it('returns the same updates observable on every access', () => {
       expect(ClarityIcons.updates).toBe(ClarityIcons.updates);
     });

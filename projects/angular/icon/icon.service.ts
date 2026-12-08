@@ -65,10 +65,15 @@ export class ClarityIcons {
   static addIcons(...shapes: IconShapeTuple[]) {
     const currentRegistry = ClarityIcons._registry;
 
+    // Filter out any icons that already exist
+    const newShapes = shapes.filter(([name]) => !Object.hasOwn(currentRegistry, name));
+    if (!newShapes.length) {
+      return;
+    }
+
     ClarityIcons.setIconRegistry({
       ...currentRegistry,
-      // Filter out any icons that already exist
-      ...Object.fromEntries(shapes.filter(([name]) => !Object.hasOwn(currentRegistry, name))),
+      ...Object.fromEntries(newShapes),
     });
   }
 
@@ -83,11 +88,15 @@ export class ClarityIcons {
   static addAliases(...aliases: IconAlias[]) {
     const newAliases = aliases
       .filter(([name]) => ClarityIcons.getIconShape(name)) // Check if the icon to be aliased exists
-      .map(([name, aliasNames]) => aliasNames.map(alias => [alias, ClarityIcons.getIconShape(name)])); // Map to [aliasName, iconTemplate]
+      .flatMap(([name, aliasNames]) => aliasNames.map(alias => [alias, ClarityIcons.getIconShape(name)])); // Map to [aliasName, iconTemplate]
+
+    if (!newAliases.length) {
+      return;
+    }
 
     ClarityIcons.setIconRegistry({
       ...ClarityIcons._registry,
-      ...Object.fromEntries(newAliases.flat()),
+      ...Object.fromEntries(newAliases),
     });
   }
 
