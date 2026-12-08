@@ -38,7 +38,7 @@ const meta = {
   argTypes: {
     color: { control: { type: 'select' }, options: HEADER_VARIANTS },
     // methods
-    ...hideControls('closeOpenNav', 'initializeNavTriggers', 'openNav', 'resetNavTriggers', 'toggleNav'),
+    ...hideControls('closeOpenNav', 'initializeNavTriggers', 'openNav', 'resetNavTriggers'),
     // story helpers
     ...hideControls('HEADER_VARIANTS'),
   },

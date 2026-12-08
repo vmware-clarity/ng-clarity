@@ -21,8 +21,8 @@ import { isBooleanAttributeSet } from '@clr/angular/utils';
 })
 export class ClrProgressBar {
   @Input('clrMax') max: number | string = 100;
-  @Input('clrDisplayval') displayval: string;
-  @Input('clrColor') color: string;
+  @Input('clrDisplayval') displayval?: string;
+  @Input('clrColor') color?: string;
 
   /*
    * No need to convert to `number` cause we could have
@@ -33,18 +33,16 @@ export class ClrProgressBar {
    */
   @Input('clrValue') value: number | string = 0;
 
-  @HostBinding('attr.id') externalId = '';
+  @HostBinding('attr.id') externalId: string | null = '';
 
-  private _ID: string;
-  private _labeled: boolean;
-  private _fade: boolean;
-  private _loop: boolean;
-  private _flash: boolean;
-  private _flashDanger: boolean;
-  private _compact: boolean;
+  private _ID: string | undefined;
+  private _labeled = false;
+  private _fade = false;
+  private _loop = false;
+  private _compact = false;
 
   @Input()
-  get id() {
+  get id(): string | undefined {
     return this._ID;
   }
   set id(value: string) {
@@ -110,27 +108,6 @@ export class ClrProgressBar {
   @HostBinding('class.danger')
   get dangerClass() {
     return this.color === 'danger';
-  }
-
-  @Input('clrFlash')
-  set clrFlash(value: boolean | string) {
-    this._flash = isBooleanAttributeSet(value);
-  }
-
-  @HostBinding('class.flash')
-  get flashClass() {
-    return this._flash;
-  }
-
-  /** @deprecated since 2.0, remove in 4.0 */
-  @Input('clrFlashDanger')
-  set clrFlashDanger(value: boolean | string) {
-    this._flashDanger = isBooleanAttributeSet(value);
-  }
-
-  @HostBinding('class.flash-danger')
-  get flashDangerClass() {
-    return this._flashDanger;
   }
 
   /**

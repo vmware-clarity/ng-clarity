@@ -586,7 +586,7 @@ export class ClrIcon implements OnInit, OnDestroy {
     set flip(value: Orientations);
     // (undocumented)
     iconSVG: string;
-    get innerOffset(): number;
+    get innerOffset(): number | undefined;
     set innerOffset(value: number);
     // (undocumented)
     get inverse(): boolean;
@@ -605,9 +605,9 @@ export class ClrIcon implements OnInit, OnDestroy {
     ngOnInit(): void;
     // (undocumented)
     get shape(): string;
-    set shape(value: string);
+    set shape(value: string | undefined);
     // (undocumented)
-    get size(): string;
+    get size(): string | undefined;
     set size(value: string);
     // (undocumented)
     get solid(): boolean;

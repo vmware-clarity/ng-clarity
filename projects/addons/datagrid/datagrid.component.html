@@ -46,6 +46,8 @@
       <appfx-datagrid-filters
         [filterMode]="filterMode"
         [filterableProperties]="filterableProperties"
+        [propertyFilters]="propertyFilters"
+        [searchTerm]="searchTerm"
         (searchTermChange)="onAdvancedSearchTermChange($event)"
         (propertyFiltersChange)="onAdvancedFilterCriteriaChange($event)"
       >
@@ -477,7 +479,7 @@
 
     @if (enableExportButton) {
       <appfx-dg-export
-        [allItemsCount]="gridFooterModel.clientSideExportConfig?.allItemsCount || listItemsCount"
+        [allItemsCount]="exportAllItemsCount"
         [selectedItemsCount]="selectedItemsCount"
         [filteredItemsCount]="filteredItemsCount"
         (exportEventEmitter)="onExportEvent($event)"

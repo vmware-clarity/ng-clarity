@@ -8,6 +8,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
+import { renderFixture } from '@clr/angular/utils/testing';
 
 import { ClrProgressBar } from './progress-bar';
 import { ClrProgressBarModule } from './progress-bar.module';
@@ -34,17 +35,7 @@ class TestComponent {}
 class TestDisplayValueComponent {}
 
 @Component({
-  template: `
-    <clr-progress-bar
-      clrLabeled
-      clrFade
-      clrLoop
-      clrColor="danger"
-      clrFlash
-      clrFlashDanger
-      class="random"
-    ></clr-progress-bar>
-  `,
+  template: ` <clr-progress-bar clrLabeled clrFade clrLoop clrColor="danger" class="random"></clr-progress-bar> `,
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
@@ -53,7 +44,7 @@ class TestStylesComponent {}
 describe('ClrProgressBar component', () => {
   describe('View', () => {
     let fixture: ComponentFixture<any>;
-    let clrProgressBar;
+    let clrProgressBar: HTMLElement;
 
     beforeEach(function () {
       TestBed.configureTestingModule({
@@ -66,7 +57,7 @@ describe('ClrProgressBar component', () => {
       beforeEach(() => {
         fixture = TestBed.createComponent(TestComponent);
         fixture.componentInstance.progressValue = 20;
-        fixture.detectChanges();
+        renderFixture(fixture);
       });
 
       it('expect to project content', () => {
@@ -81,7 +72,7 @@ describe('ClrProgressBar component', () => {
       fixture = TestBed.createComponent(TestDisplayValueComponent);
       fixture.componentInstance.progressValue = 40;
       fixture.componentInstance.displayValue = 'Uploading';
-      fixture.detectChanges();
+      renderFixture(fixture);
       expect(
         fixture.debugElement.query(By.directive(ClrProgressBar)).nativeElement.querySelector('span').innerText
       ).toBe(fixture.componentInstance.displayValue);
@@ -95,24 +86,24 @@ describe('ClrProgressBar component', () => {
       fixture.componentInstance.displayValue = undefined;
       fixture.componentInstance.maxValue = 105;
 
-      fixture.detectChanges();
+      renderFixture(fixture);
       expect(clrProgressBar.querySelector('span').innerText).toBe('100%');
     });
 
     describe('Style & Animations', () => {
       beforeEach(() => {
         fixture = TestBed.createComponent(TestStylesComponent);
-        fixture.detectChanges();
+        renderFixture(fixture);
         clrProgressBar = fixture.debugElement.query(By.directive(ClrProgressBar)).nativeElement;
       });
 
-      it('should add classes based on attributes "labeled fade loop danger flash flash-danger"', () => {
+      it('should add classes based on attributes "labeled fade loop danger"', () => {
         const klasses = clrProgressBar
           .getAttribute('class')
           .split(' ')
           .sort((a, b) => (a > b ? 1 : -1))
           .join(' ');
-        expect(klasses).toContain('danger flash flash-danger labeled loop progress progress-fade random');
+        expect(klasses).toContain('danger labeled loop progress progress-fade random');
       });
 
       it('should be able to add custom class if needed', () => {
