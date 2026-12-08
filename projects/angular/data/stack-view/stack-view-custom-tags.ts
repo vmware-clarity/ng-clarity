@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, Directive, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Directive, Input, signal } from '@angular/core';
 import { uniqueIdFactory } from '@clr/angular/utils';
 
 @Directive({
@@ -24,30 +24,20 @@ export class ClrStackViewCustomTags {
     '[attr.id]': 'id',
   },
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ClrStackViewLabel implements OnInit {
-  private _generatedId: string | null = null;
+export class ClrStackViewLabel {
+  private readonly generatedId = 'clr-stack-label-' + uniqueIdFactory();
+  private readonly inputId = signal<string | null | undefined>(null);
 
-  private _id: string | null = null;
-
+  /**
+   * The id of the label. A generated id is used when it is not set or empty.
+   */
   @Input()
-  get id(): string | null {
-    return this._id;
+  get id(): string {
+    return this.inputId() || this.generatedId;
   }
-  set id(val: string) {
-    if (typeof val === 'string' && val !== '') {
-      this._id = val;
-    } else {
-      this._id = this._generatedId + '';
-    }
-  }
-
-  ngOnInit() {
-    this._generatedId = 'clr-stack-label-' + uniqueIdFactory();
-
-    if (!this.id) {
-      this._id = this._generatedId + '';
-    }
+  set id(value: string | null | undefined) {
+    this.inputId.set(value);
   }
 }
