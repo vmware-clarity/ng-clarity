@@ -37,7 +37,7 @@ import {
   `,
   host: {
     '[class.clr-form-control]': 'true',
-    '[class.clr-form-control-disabled]': 'controlState().disabled',
+    '[class.clr-form-control-disabled]': 'control?.disabled',
     '[class.clr-row]': 'addGrid()',
   },
   providers: [NgControlService, ControlIdService, ControlClassService],

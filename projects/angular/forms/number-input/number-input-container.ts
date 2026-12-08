@@ -34,7 +34,7 @@ import { ClrNumberInput } from './number-input';
               type="button"
               class="clr-input-group-icon-action"
               (click)="input.stepDown()"
-              [disabled]="controlState().disabled"
+              [disabled]="control?.disabled ?? null"
             >
               <cds-icon shape="minus" size="sm"></cds-icon>
             </button>
@@ -43,7 +43,7 @@ import { ClrNumberInput } from './number-input';
               type="button"
               class="clr-input-group-icon-action"
               (click)="input.stepUp()"
-              [disabled]="controlState().disabled"
+              [disabled]="control?.disabled ?? null"
             >
               <cds-icon shape="plus" size="sm"></cds-icon>
             </button>
@@ -63,7 +63,7 @@ import { ClrNumberInput } from './number-input';
   `,
   host: {
     '[class.clr-form-control]': 'true',
-    '[class.clr-form-control-disabled]': 'controlState().disabled',
+    '[class.clr-form-control-disabled]': 'control?.disabled',
     '[class.clr-form-control-readonly]': 'input?.readonly',
     '[class.clr-row]': 'addGrid()',
   },

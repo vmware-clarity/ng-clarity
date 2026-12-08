@@ -55,7 +55,7 @@ import { ClrRange } from './range';
   `,
   host: {
     '[class.clr-form-control]': 'true',
-    '[class.clr-form-control-disabled]': 'controlState().disabled',
+    '[class.clr-form-control-disabled]': 'control?.disabled',
     '[class.clr-row]': 'addGrid()',
   },
   providers: [NgControlService, ControlIdService, ControlClassService],
@@ -66,6 +66,7 @@ export class ClrRangeContainer extends ClrAbstractContainer implements AfterCont
   private readonly progress = signal(false);
   private readonly bounds = signal<RangeBounds | null>(null, { equal: sameBounds });
   private readonly trackWidth = signal(0);
+  private readonly value = signal<number | undefined>(undefined);
   private readonly input = contentChild(
     forwardRef(() => ClrRange),
     { read: ElementRef<HTMLInputElement> }
@@ -104,18 +105,18 @@ export class ClrRangeContainer extends ClrAbstractContainer implements AfterCont
     this.progress.set(!!val);
   }
 
-  // Consumer bindings set min and max before this hook runs, so they are read here, during the consumer's check.
+  // Consumer bindings set min, max and the value before this hook runs, so they are read in the consumer's check.
   ngAfterContentChecked() {
     const input = this.input()?.nativeElement;
     if (input) {
       this.bounds.set({ min: +input.min, max: +input.max });
     }
+    this.value.set(this.control?.value);
   }
 
   getRangeProgressFillWidth(): string {
     const bounds = this.bounds();
-    const value = this.control ? (this.controlState().value as number) : undefined;
-    return bounds ? rangeFillWidth(bounds, this.trackWidth(), value) : '';
+    return bounds ? rangeFillWidth(bounds, this.trackWidth(), this.value()) : '';
   }
 }
 

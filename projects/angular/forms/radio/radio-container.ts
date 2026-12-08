@@ -50,7 +50,7 @@ import { ClrRadio } from './radio';
   `,
   host: {
     '[class.clr-form-control]': 'true',
-    '[class.clr-form-control-disabled]': 'controlState().disabled',
+    '[class.clr-form-control-disabled]': 'control?.disabled',
     '[class.clr-row]': 'addGrid()',
     '[attr.role]': 'role',
     '[attr.aria-labelledby]': 'ariaLabelledBy',

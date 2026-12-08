@@ -91,8 +91,8 @@ export class ClrCheckboxContainer extends ClrAbstractContainer implements AfterC
   }
 
   protected get allCheckboxesDisabled() {
-    const states = this.ngControlService.states();
-    return states.length > 0 && states.every(state => state.disabled);
+    const controls = this.controls;
+    return controls.length > 0 && controls.every(control => control.disabled);
   }
 
   ngAfterContentInit() {
