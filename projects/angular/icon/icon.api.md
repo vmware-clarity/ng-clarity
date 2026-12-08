@@ -532,7 +532,7 @@ export class ClarityIcons {
     static getIconNameFromShape(iconShape: IconShapeTuple): string;
     static getIconShape(name: string): IconRegistrySources[string] | undefined;
     static get registry(): Readonly<IconRegistry>;
-    static get updates(): Observable<Readonly<IconRegistrySources>>;
+    static readonly updates: Observable<void>;
 }
 
 // @public (undocumented)

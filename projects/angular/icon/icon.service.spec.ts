@@ -134,17 +134,29 @@ describe('ClarityIcons service: ', () => {
       expect(ClarityIcons.getIconShape('toString')).toBe('prototype-name-test');
     });
 
-    it('emits the registry on updates', () => {
-      const updates: Record<string, unknown>[] = [];
-      const subscription = ClarityIcons.updates.subscribe(update => updates.push(update));
+    it('returns the same updates observable on every access', () => {
+      expect(ClarityIcons.updates).toBe(ClarityIcons.updates);
+    });
+
+    it('emits without a value after icons or aliases are added', () => {
+      const values: unknown[] = [];
+      const shapesAtEmission: unknown[][] = [];
+      const subscription = ClarityIcons.updates.subscribe(value => {
+        values.push(value);
+        shapesAtEmission.push([
+          ClarityIcons.getIconShape('updates-test'),
+          ClarityIcons.getIconShape('updates-test-alias'),
+        ]);
+      });
 
       ClarityIcons.addIcons(['updates-test', 'ohai']);
       ClarityIcons.addAliases(['updates-test', ['updates-test-alias']]);
 
-      expect(updates.length).toBe(2);
-      expect(updates[0]).toEqual(expect.objectContaining({ 'updates-test': 'ohai' }));
-      expect(updates[0]).not.toHaveProperty('updates-test-alias');
-      expect(updates[1]).toEqual(expect.objectContaining({ 'updates-test': 'ohai', 'updates-test-alias': 'ohai' }));
+      expect(values).toEqual([undefined, undefined]);
+      expect(shapesAtEmission).toEqual([
+        ['ohai', undefined],
+        ['ohai', 'ohai'],
+      ]);
       subscription.unsubscribe();
     });
   });

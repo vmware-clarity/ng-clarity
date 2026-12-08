@@ -10,6 +10,9 @@ import { Observable, Subject } from 'rxjs';
 import { IconAlias, IconRegistry, IconRegistrySources, IconShapeTuple } from './interfaces/icon.interfaces';
 import { unknownIcon } from './shapes/unknown';
 
+// Outside the class so the public `updates` field can be declared first and still read it.
+const registryUpdates = new Subject<void>();
+
 /**
  * ClarityIcons is a static class that gives users the ability to interact with
  * the icon registry. This includes capabilities to add, retrieve, or alias icons
@@ -23,6 +26,11 @@ import { unknownIcon } from './shapes/unknown';
  */
 // @dynamic
 export class ClarityIcons {
+  /**
+   * Emits every time icons or aliases are added. Read the new shapes with `getIconShape` or `registry`.
+   */
+  static readonly updates: Observable<void> = registryUpdates.asObservable();
+
   /*
    * The registry is static because it is used outside an injection context (NgModule constructors, top-level code).
    * Register shapes once at startup. The registry belongs to this copy of @clr/angular, so it is not shared with
@@ -31,14 +39,6 @@ export class ClarityIcons {
    * It touches neither `window` nor `document`, so it is safe to import during server-side rendering.
    */
   private static _registry: IconRegistrySources = {};
-  private static readonly registryUpdates = new Subject<Readonly<IconRegistrySources>>();
-
-  /**
-   * Emits the current registry every time icons or aliases are added.
-   */
-  static get updates(): Observable<Readonly<IconRegistrySources>> {
-    return ClarityIcons.registryUpdates.asObservable();
-  }
 
   /**
    * Returns a readonly reference of the icon registry.
@@ -97,6 +97,6 @@ export class ClarityIcons {
 
   private static setIconRegistry(registry: IconRegistrySources) {
     ClarityIcons._registry = registry;
-    ClarityIcons.registryUpdates.next(registry);
+    registryUpdates.next();
   }
 }
