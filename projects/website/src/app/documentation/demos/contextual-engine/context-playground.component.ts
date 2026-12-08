@@ -8,14 +8,16 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ClarityModule } from '@clr/angular';
-import { ClrContextIgnore, ClrContextService, ClrContextSnapshotOptions } from '@clr/angular/ai';
+import { ClrContextIgnore, ClrContextService, ClrContextSnapshotOptions, ClrPageContext } from '@clr/angular/ai';
+
+import { SnapshotViewComponent } from './snapshot-view.component';
 
 /** Live playground for the snapshot options; marked `clrContextIgnore` so it never describes itself. */
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'clr-context-playground',
   standalone: true,
-  imports: [FormsModule, ClarityModule],
+  imports: [FormsModule, ClarityModule, SnapshotViewComponent],
   hostDirectives: [ClrContextIgnore],
   host: { class: 'clr-context-playground' },
   templateUrl: './context-playground.component.html',
@@ -28,7 +30,7 @@ export class ContextPlaygroundComponent implements OnInit {
   excludeTypes = '';
   excludeSelectors = '';
 
-  snapshotJson = '';
+  snapshot: ClrPageContext | undefined;
   bytes = 0;
   nodes = 0;
   truncated = false;
@@ -64,7 +66,7 @@ export class ContextPlaygroundComponent implements OnInit {
     const options = this.currentOptions();
     const snapshot = await this.contextEngine.snapshot(options);
     this.optionsJson = JSON.stringify(options, null, 2);
-    this.snapshotJson = JSON.stringify(snapshot, null, 2);
+    this.snapshot = snapshot;
     this.bytes = JSON.stringify(snapshot).length;
     this.nodes = snapshot.components.reduce((total, node) => total + countNodes(node), 0);
     this.truncated = snapshot.truncated === true;
