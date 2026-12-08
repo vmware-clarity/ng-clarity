@@ -40,7 +40,6 @@ const SNAPSHOT_SHAPE_EXAMPLE = `
 {
   "schemaVersion": "1",
   "application": { "id": "cluster-manager", "version": "2.4.0" },
-  "metadata": { "purpose": "Cluster health and capacity" },
   "title": "Cluster alpha",
   "url": "https://app.example/clusters/alpha",
   "route": { "url": "/clusters/alpha", "path": "clusters/:id", "params": { "id": "alpha" } },
@@ -146,21 +145,6 @@ export class FirewallRulesComponent {
 }
 `;
 
-const VIEW_METADATA_EXAMPLE = `
-import { Component } from '@angular/core';
-import { ClrContext } from '@clr/angular/ai';
-
-// With provideClrContext({ scope: { root: 'main' } }), <main> is the view root.
-@Component({
-  selector: 'app-cluster',
-  imports: [ClrContext],
-  template: \`<main [clrContext]="view">...</main>\`,
-})
-export class ClusterComponent {
-  readonly view = { state: { purpose: 'Cluster health and capacity' } };
-}
-`;
-
 const ELEMENT_CONTEXT_EXAMPLE = `
 import { Component, DestroyRef, ElementRef, inject } from '@angular/core';
 import { ClrContextService } from '@clr/angular/ai';
@@ -220,7 +204,6 @@ export class ContextualEngineDemo extends ClarityDocComponent {
   provideExample = PROVIDE_EXAMPLE;
   optionsExample = OPTIONS_EXAMPLE;
   directiveExample = DIRECTIVE_EXAMPLE;
-  viewMetadataExample = VIEW_METADATA_EXAMPLE;
   elementContextExample = ELEMENT_CONTEXT_EXAMPLE;
   extractorExample = EXTRACTOR_EXAMPLE;
 

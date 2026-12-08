@@ -114,7 +114,6 @@ describe('CLR_PAGE_CONTEXT_SCHEMA and the TypeScript types', () => {
   const page: Keys<ClrPageContext> = {
     schemaVersion: true,
     application: true,
-    metadata: true,
     title: true,
     url: true,
     route: true,

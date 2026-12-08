@@ -14,8 +14,8 @@ export const CLR_PAGE_CONTEXT_SCHEMA_VERSION = '1';
 /**
  * JSON Schema (2020-12) of {@link ClrPageContext} at `schemaVersion` `'1'`, for consumers that validate
  * snapshots outside TypeScript. Every object accepts fields a later release adds, so a consumer on an older
- * release keeps validating newer snapshots; ignore the fields you do not know. Component `state` and the view's
- * `metadata` are application-specific and left open.
+ * release keeps validating newer snapshots; ignore the fields you do not know. Component `state` is
+ * application-specific and left open.
  */
 export const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>> = {
   $schema: 'https://json-schema.org/draft/2020-12/schema',
@@ -30,7 +30,6 @@ export const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>> = {
       required: ['id'],
       properties: { id: { type: 'string' }, version: { type: 'string' } },
     },
-    metadata: { type: 'object' },
     title: { type: 'string' },
     url: { type: 'string' },
     route: {

@@ -12,8 +12,6 @@ export const STATE_DEPTH = 3;
 
 export const ROUTE_DATA_DEPTH = 2;
 
-export const REGION_DEPTH = 10;
-
 /** The text length applied while reducing a value. */
 export interface JsonSafeLimits {
   maxTextLength: number;

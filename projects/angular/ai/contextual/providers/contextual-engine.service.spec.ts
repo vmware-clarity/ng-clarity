@@ -209,7 +209,7 @@ function configuredService(config: ClrContextConfig): ClrContextService {
   return TestBed.inject(ClrContextService);
 }
 
-describe('ClrContextService, identifying the application and view', () => {
+describe('ClrContextService, identifying the application and annotations', () => {
   const quiet: ClrContextSnapshotOptions = { depth: 1 };
   const annotations: (() => void)[] = [];
   let page: HTMLElement;
@@ -236,10 +236,9 @@ describe('ClrContextService, identifying the application and view', () => {
 
     expect(snapshot.schemaVersion).toBe('1');
     expect(snapshot.application).toEqual({ id: document.location.hostname });
-    expect(snapshot.metadata).toBeUndefined();
   });
 
-  it('reports the configured application, and the view from the annotation on the view root', async () => {
+  it('reports the configured application, and the annotation on the root element on its own node', async () => {
     annotateWith(page, () => ({
       label: 'Host list',
       state: { purpose: 'Lists hosts', load: () => 'not serializable' },
@@ -250,29 +249,23 @@ describe('ClrContextService, identifying the application and view', () => {
     }).snapshot(quiet);
 
     expect(snapshot.application).toEqual({ id: 'inventory', version: '2.4.0' });
-    expect(snapshot.metadata).toEqual({ label: 'Host list', purpose: 'Lists hosts' });
+    expect(snapshot.components[0]).toEqual(
+      expect.objectContaining({ label: 'Host list', state: { purpose: 'Lists hosts' } })
+    );
   });
 
-  it('merges the view root and its ancestors, inner winning', async () => {
-    annotateWith(document.body, () => ({ state: { purpose: 'Page', owner: 'core' } }));
-    annotateWith(page, () => ({ state: { purpose: 'Hosts' } }));
+  it('reports an annotation on its node whether root selects it or its parent', async () => {
+    page.innerHTML = '<section class="rules"><button>Add rule</button></section>';
+    annotateWith(page.querySelector('.rules')!, () => ({ label: 'Firewall rules' }));
+    const engine = configuredService({});
 
-    const snapshot = await configuredService({ scope: { root: '.test-page' } }).snapshot(quiet);
-
-    expect(snapshot.metadata).toEqual({ purpose: 'Hosts', owner: 'core' });
+    for (const root of ['.test-page', '.rules']) {
+      const labels = JSON.stringify((await engine.snapshot({ root })).components);
+      expect(labels, root).toContain('Firewall rules');
+    }
   });
 
-  it('reports an annotation inside the view on its node, not as the view metadata', async () => {
-    page.innerHTML = '<nav aria-label="Hosts"><a href="#">h1</a></nav>';
-    annotateWith(page.querySelector('nav')!, () => ({ state: { purpose: 'Pick a host' } }));
-
-    const snapshot = await configuredService({}).snapshot();
-
-    expect(snapshot.metadata).toBeUndefined();
-    expect(JSON.stringify(snapshot.components)).toContain('Pick a host');
-  });
-
-  it('leaves out view metadata in an ignored, redacted or excluded region', async () => {
+  it('leaves out an annotation in an ignored, redacted or excluded region', async () => {
     annotateWith(page, () => ({ state: { accountSecret: 's3cr3t' } }));
     const engine = configuredService({ scope: { root: '.test-page' } });
     for (const attribute of [CLR_CONTEXT_IGNORE_ATTRIBUTE, CLR_CONTEXT_REDACT_ATTRIBUTE]) {
@@ -288,18 +281,20 @@ describe('ClrContextService, identifying the application and view', () => {
     );
   });
 
-  it('gives each snapshot its own copy of the metadata, so a consumer cannot change the next one', async () => {
+  it('gives each snapshot its own copy of the annotation, so a consumer cannot change the next one', async () => {
     const settings: Record<string, unknown> = { allowed: true };
     settings['self'] = settings;
-    annotateWith(page, () => ({ state: { settings } }));
+    annotateWith(page, () => ({ label: 'Settings', state: { settings } }));
     const engine = configuredService({ scope: { root: '.test-page' } });
+    const settingsOf = (snapshot: ClrPageContext) =>
+      snapshot.components[0].state?.['settings'] as Record<string, unknown>;
 
     const snapshot = await engine.snapshot(quiet);
-    (snapshot.metadata?.['settings'] as Record<string, unknown>)['allowed'] = false;
+    settingsOf(snapshot)['allowed'] = false;
 
     expect(() => JSON.stringify(snapshot)).not.toThrow();
     expect(settings['allowed']).toBe(true);
-    expect(((await engine.snapshot(quiet)).metadata?.['settings'] as Record<string, unknown>)['allowed']).toBe(true);
+    expect(settingsOf(await engine.snapshot(quiet))['allowed']).toBe(true);
   });
 
   it('survives an annotation callback that throws', async () => {
@@ -309,7 +304,7 @@ describe('ClrContextService, identifying the application and view', () => {
 
     const snapshot = await configuredService({ scope: { root: '.test-page' } }).snapshot(quiet);
 
-    expect(snapshot.metadata).toBeUndefined();
+    expect(JSON.stringify(snapshot.components)).not.toContain('broken');
   });
 });
 

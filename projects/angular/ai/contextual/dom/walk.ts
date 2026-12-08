@@ -79,8 +79,6 @@ interface Walk {
   depth: number;
   /** Shared across the whole walk, probes included. */
   visited: { count: number };
-  /** Where the view starts; an annotation on these and their ancestors describes the view, not a node. */
-  viewRoots: Element[];
   /** Where assistive technology puts focus: the active descendant, else the focused element. */
   readonly focused: Element | null;
 }
@@ -111,7 +109,6 @@ export function collectContextTreeWithin(
     textDepth: 0,
     depth: 0,
     visited: { count: 0 },
-    viewRoots: [],
     focused: focusedElement(root),
   };
   return withinReadScope(() => {
@@ -119,7 +116,6 @@ export function collectContextTreeWithin(
     walk.referencedIds.set(rootScope, collectReferencedIds(root, walk));
     const view = viewScope(root, walk.options);
     const roots = walk.options.annotatedOnly ? annotatedScope(root, view, walk.options) : view;
-    walk.viewRoots = view ?? topOf(root);
     const components = run(describeScope(root, roots, walk));
     return { components, truncated: walk.truncated };
   });
@@ -390,7 +386,7 @@ function* describeVisible(element: Element, walk: Walk, owner: Element | null): 
     if (parts) {
       return parts;
     }
-  } else if ((!role || role === 'paragraph') && !label && !annotationOf(element, walk)) {
+  } else if ((!role || role === 'paragraph') && !label && !annotationOf(element)) {
     return yield* descend(
       isTextBlock(element, walk)
         ? describeTextBlock(element, walk, owner, role === 'paragraph' ? role : 'text')
@@ -474,7 +470,7 @@ function* describeAnonymousCustomElement(
   }
   if (
     !readClrElementContext(element, walk.options) &&
-    !annotationOf(element, walk) &&
+    !annotationOf(element) &&
     !accessibleText(element, undefined, walk.excludeSelector).trim()
   ) {
     return [];
@@ -695,7 +691,7 @@ function finish(
   const redacted = isRedacted(element, walk.redactedDepth > 0);
   // Published context is not merged inside a redacted region: it would carry the component's state straight out.
   let described =
-    redacted || !published ? node : mergeElementContext(node, element, walk.options, annotationOf(element, walk));
+    redacted || !published ? node : mergeElementContext(node, element, walk.options, annotationOf(element));
   if (walk.excludeTypes.has(described.type)) {
     return null;
   }
@@ -721,21 +717,9 @@ function isEmptyContainer(node: ClrComponentContext): boolean {
   return EMPTY_CONTAINER_ROLES.has(node.type) && !node.label && !node.state && !node.children;
 }
 
-/** The element's annotation; on a view root or an ancestor of one, it describes the view instead. */
-function annotationOf(element: Element, walk: Walk): Partial<ClrPublishedContext> | null {
-  if (!hasAnnotation(element) || walk.viewRoots.some(root => containsAcrossShadow(element, root))) {
-    return null;
-  }
-  return annotationContext(element);
-}
-
-/** The element a snapshot of the whole of `root` starts from. */
-function topOf(root: ParentNode): Element[] {
-  const top =
-    root.nodeType === Node.DOCUMENT_NODE
-      ? ((root as Document).body ?? (root as Document).documentElement)
-      : (root as Element);
-  return top ? [top] : [];
+/** What the application's `[clrContext]` or `publish()` says about the element. */
+function annotationOf(element: Element): Partial<ClrPublishedContext> | null {
+  return hasAnnotation(element) ? annotationContext(element) : null;
 }
 
 /** Whether a label read from content leaves the element out: only its resolved role counts, not any `role`. */

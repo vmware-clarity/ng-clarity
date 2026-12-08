@@ -31,7 +31,7 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
   {
     name: 'CLR_PAGE_CONTEXT_SCHEMA',
     file: 'projects/angular/ai/contextual/schema.ts',
-    doc: "JSON Schema (2020-12) of {@link ClrPageContext } at `schemaVersion` `'1'`, for consumers that validate\nsnapshots outside TypeScript. Every object accepts fields a later release adds, so a consumer on an older\nrelease keeps validating newer snapshots; ignore the fields you do not know. Component `state` and the view's\n`metadata` are application-specific and left open.",
+    doc: "JSON Schema (2020-12) of {@link ClrPageContext } at `schemaVersion` `'1'`, for consumers that validate\nsnapshots outside TypeScript. Every object accepts fields a later release adds, so a consumer on an older\nrelease keeps validating newer snapshots; ignore the fields you do not know. Component `state` is\napplication-specific and left open.",
     tags: [],
     kind: 'const',
     signature: 'const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>>',
@@ -310,12 +310,6 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
         name: 'application',
         signature: 'application: ClrApplicationContext',
         doc: "The application, from `provideClrContext({ application })`; the page's host name when none is configured.",
-        tags: [],
-      },
-      {
-        name: 'metadata',
-        signature: 'metadata?: Record<string, unknown>',
-        doc: 'What the `[clrContext]` on the view root and its ancestors says about the view: its state, with its label,\ninner winning. The view root is the element `scope.root` selects, or the body.',
         tags: [],
       },
       {

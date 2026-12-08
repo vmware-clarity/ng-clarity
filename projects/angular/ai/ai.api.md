@@ -160,7 +160,6 @@ export interface ClrPageContext {
     application: ClrApplicationContext;
     collectedAt: string;
     components: ClrComponentContext[];
-    metadata?: Record<string, unknown>;
     route?: ClrRouteContext;
     schemaVersion: string;
     title: string;

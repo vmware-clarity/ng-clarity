@@ -22,7 +22,7 @@ export class Assistant {
 }
 ```
 
-Configure it in the application's providers, before the service exists: `provideClrContext({ scope: { excludeTypes: ['navigation', 'banner', 'contentinfo', 'paragraph', 'text'] }})`. Without it, snapshots read the whole page. `scope` takes `root` (a CSS selector, resolved like `querySelector`; default the whole page), `excludeSelectors`, `excludeTypes` (node types as a snapshot names them in `type`; `text` is loose prose, `frame` an embedded frame) and `depth` (levels below `root`; default every level) and `annotatedOnly` (read only the elements annotated with `[clrContext]` or `publish()`, each with its content). Name the app with `provideClrContext({ application: { id: 'inventory' } })`. Describe a view with `[clrContext]` on its root (the element `scope.root` selects): its state becomes the snapshot's `metadata`.
+Configure it in the application's providers, before the service exists: `provideClrContext({ scope: { excludeTypes: ['navigation', 'banner', 'contentinfo', 'paragraph', 'text'] }})`. Without it, snapshots read the whole page. `scope` takes `root` (a CSS selector, resolved like `querySelector`; default the whole page), `excludeSelectors`, `excludeTypes` (node types as a snapshot names them in `type`; `text` is loose prose, `frame` an embedded frame) and `depth` (levels below `root`; default every level) and `annotatedOnly` (read only the elements annotated with `[clrContext]` or `publish()`, each with its content). Name the app with `provideClrContext({ application: { id: 'inventory' } })`.
 
 ## Privacy first
 

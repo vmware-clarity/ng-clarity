@@ -8,12 +8,10 @@
 import { isPlatformBrowser } from '@angular/common';
 import { DOCUMENT, inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
-import { CLR_CONTEXT_IGNORE_ATTRIBUTE, CLR_CONTEXT_REDACT_ATTRIBUTE, usableSelectors } from '@clr/angular/utils';
 
 import { CLR_CONTEXT_CONFIG, ClrContextConfig } from './provide-context';
-import { annotate, annotationContext, viewAnnotationHosts } from '../dom/annotations';
-import { closestAcrossShadow } from '../dom/shadow';
-import { collectContextTreeWithin, viewScope } from '../dom/walk';
+import { annotate } from '../dom/annotations';
+import { collectContextTreeWithin } from '../dom/walk';
 import {
   ClrApplicationContext,
   ClrContextSnapshotOptions,
@@ -21,7 +19,7 @@ import {
   ClrPublishedContext,
   ClrRouteContext,
 } from '../interfaces/context.interface';
-import { jsonSafe, REGION_DEPTH, ROUTE_DATA_DEPTH } from '../json-safe';
+import { jsonSafe, ROUTE_DATA_DEPTH } from '../json-safe';
 import { CLR_PAGE_CONTEXT_SCHEMA_VERSION } from '../schema';
 import {
   ResolvedSnapshotOptions,
@@ -57,11 +55,8 @@ export class ClrContextService {
     return Promise.resolve(this.read(scope));
   }
 
-  /**
-   * The application and view, with nothing about the page yet. The `[clrContext]` on the view root describes the
-   * view.
-   */
-  private viewSnapshot(options: ResolvedSnapshotOptions): ClrPageContext {
+  /** The application and the route, with nothing about the page yet. */
+  private viewSnapshot(): ClrPageContext {
     const route = this.routeContext();
     const snapshot: ClrPageContext = {
       schemaVersion: CLR_PAGE_CONTEXT_SCHEMA_VERSION,
@@ -70,52 +65,15 @@ export class ClrContextService {
       components: [],
       collectedAt: new Date().toISOString(),
     };
-    const metadata = this.viewMetadata(options);
-    if (metadata) {
-      snapshot.metadata = metadata;
-    }
     if (route) {
       snapshot.route = route;
     }
     return snapshot;
   }
 
-  /**
-   * What the annotations on the view's roots and their ancestors say, inner winning: their state, with `label`
-   * when one is given. A copy, so a consumer cannot change the application's value, and a cycle cannot break it.
-   */
-  private viewMetadata(options: ResolvedSnapshotOptions): Record<string, unknown> | undefined {
-    const hosts = this.viewAnnotationHosts(options);
-    if (!hosts.length) {
-      return undefined;
-    }
-    const metadata: Record<string, unknown> = {};
-    for (const host of hosts) {
-      const annotation = annotationContext(host);
-      Object.assign(metadata, annotation?.label ? { label: annotation.label } : null, annotation?.state);
-    }
-    const safe = jsonSafe(metadata, REGION_DEPTH, true);
-    return safe && typeof safe === 'object' && !Array.isArray(safe) ? (safe as Record<string, unknown>) : {};
-  }
-
-  private viewAnnotationHosts(options: ResolvedSnapshotOptions): Element[] {
-    if (!isPlatformBrowser(this.platformId)) {
-      return [];
-    }
-    const roots = viewScope(this.document, options) ?? [this.document.body ?? this.document.documentElement];
-    const excludeSelector = usableSelectors(this.document, options.excludeSelectors);
-    // An annotation in a region kept from agents is kept with it.
-    return viewAnnotationHosts(roots.filter(Boolean)).filter(
-      host =>
-        !closestAcrossShadow(host, `[${CLR_CONTEXT_IGNORE_ATTRIBUTE}]`) &&
-        !closestAcrossShadow(host, `[${CLR_CONTEXT_REDACT_ATTRIBUTE}]`) &&
-        !(excludeSelector && closestAcrossShadow(host, excludeSelector))
-    );
-  }
-
   private read(options: ClrContextSnapshotOptions | undefined): ClrPageContext {
     const resolved = resolveSnapshotOptions(withCallOptions(this.config.scope, options));
-    const snapshot = this.viewSnapshot(resolved);
+    const snapshot = this.viewSnapshot();
     return this.describePage(snapshot, resolved);
   }
 

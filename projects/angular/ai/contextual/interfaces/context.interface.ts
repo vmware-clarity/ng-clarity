@@ -38,11 +38,6 @@ export interface ClrPageContext {
   schemaVersion: string;
   /** The application, from `provideClrContext({ application })`; the page's host name when none is configured. */
   application: ClrApplicationContext;
-  /**
-   * What the `[clrContext]` on the view root and its ancestors says about the view: its state, with its label,
-   * inner winning. The view root is the element `scope.root` selects, or the body.
-   */
-  metadata?: Record<string, unknown>;
   /** The document title. */
   title: string;
   /** The current URL (browser location, or router URL when available). */

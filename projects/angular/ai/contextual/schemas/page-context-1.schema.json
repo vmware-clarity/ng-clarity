@@ -28,9 +28,6 @@
         }
       }
     },
-    "metadata": {
-      "type": "object"
-    },
     "title": {
       "type": "string"
     },

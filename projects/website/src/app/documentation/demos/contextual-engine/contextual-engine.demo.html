@@ -225,14 +225,7 @@
       <code cds-text="code">ClrContextModule</code> instead of <code cds-text="code">ClrContext</code>.
     </p>
 
-    <h4 class="clr-mt-24px" cds-text="subsection">Describe the view</h4>
-    <p class="clr-mt-16px" cds-text="body">
-      On the view root, the element <code cds-text="code">root</code> selects, or an element around it, the annotation
-      describes the whole view: its state becomes the snapshot's <code cds-text="code">metadata</code>.
-    </p>
-    <div class="clr-mt-16px">
-      <app-code-snippet [code]="viewMetadataExample" language="typescript"></app-code-snippet>
-    </div>
+    <h4 class="clr-mt-24px" cds-text="subsection">Read only what you annotate</h4>
     <p class="clr-mt-16px" cds-text="body">
       With <code cds-text="code">annotatedOnly: true</code> in the scope, only the elements annotated with
       <code cds-text="code">[clrContext]</code> are read, each with its content, such as an open modal or two sections
