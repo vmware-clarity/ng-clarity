@@ -2502,6 +2502,42 @@ describe('DatagridComponent', () => {
       });
     });
 
+    it('shows a disabled footer action tooltip on focus and hover', () => {
+      const { component, fixture } = testContext;
+      const tooltip = 'Select rows to use this action';
+      component.appfxDatagridComponent.footerModel = {
+        footerActions: [{ id: 'footer-action', label: 'Footer Action', enabled: false, tooltip }],
+      };
+      vi.spyOn(component, 'onActionClick');
+      renderFixture(fixture);
+
+      const trigger: HTMLElement = fixture.nativeElement.querySelector('clr-dg-footer .tooltip-trigger');
+      const button = trigger.querySelector('button')!;
+      expect(button.disabled).toBe(true);
+      button.click();
+      expect(component.onActionClick).not.toHaveBeenCalled();
+      expect(trigger.tabIndex).toBe(0);
+      expect(trigger.getAttribute('aria-disabled')).toBe('true');
+      expect(trigger.getAttribute('aria-label')).toBe('Footer Action');
+
+      trigger.focus();
+      renderFixture(fixture);
+      expect(document.activeElement).toBe(trigger);
+      expect(document.getElementById(trigger.getAttribute('aria-describedby') ?? '')?.textContent?.trim()).toBe(
+        tooltip
+      );
+
+      trigger.blur();
+      renderFixture(fixture);
+      expect(document.body.querySelector('clr-tooltip-content')).toBeNull();
+
+      trigger.dispatchEvent(new MouseEvent('mouseenter'));
+      renderFixture(fixture);
+      expect(document.getElementById(trigger.getAttribute('aria-describedby') ?? '')?.textContent?.trim()).toBe(
+        tooltip
+      );
+    });
+
     it('footer action with children emits events with correct context', () => {
       const untypedContext: any = testContext;
 

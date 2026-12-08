@@ -157,6 +157,9 @@ export interface GridFooterModel {
    * passing the specific {@link ActionDefinition} and the current datagrid
    * selection (single or multiple items) as context.
    *
+   * Set `tooltip` on a disabled footer action to explain why it is unavailable.
+   * Users can open the tooltip by hovering over the action or focusing it with the keyboard.
+   *
    * Note on Styling:
    * Unlike ActionBar actions, footer actions ignore the 'class' property and
    * apply a consistent style to maintain visual harmony with

@@ -25,6 +25,7 @@ import {
   plusIcon,
 } from '@clr/angular/icon';
 import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
+import { ClrTooltipModule } from '@clr/angular/popover/tooltip';
 import { ClrLoadingModule } from '@clr/angular/utils/loading';
 
 import { DatagridActionBarComponent } from './addons/action-bar/datagrid-action-bar.component';
@@ -80,6 +81,7 @@ const exportedDirectives: Array<Type<any>> = [
     ClrIcon,
     ClrInputModule,
     ClrLoadingModule,
+    ClrTooltipModule,
     CommonModule,
     DatagridColumnsOrderModule,
     FormsModule,

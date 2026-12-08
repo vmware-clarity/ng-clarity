@@ -498,42 +498,59 @@
     <!-- Custom footer actions -->
     @if (gridFooterModel?.footerActions) {
       @for (action of gridFooterModel.footerActions; track action) {
+        @let disabledTooltip = !action.enabled && action.tooltip;
         <div class="footer-actions column-switch-wrapper">
-          @if (action.children) {
-            <clr-dropdown>
+          <ng-template #footerAction>
+            @if (action.children) {
+              <clr-dropdown>
+                <button
+                  class="btn btn-sm column-toggle-action"
+                  clrDropdownTrigger
+                  [disabled]="!action.enabled"
+                  [attr.aria-label]="action.ariaLabel"
+                  [attr.aria-hidden]="disabledTooltip ? true : null"
+                >
+                  {{ action.label }}
+                  <cds-icon shape="angle" direction="up"></cds-icon>
+                </button>
+                <clr-dropdown-menu clrPosition="top-left" *clrIfOpen>
+                  @for (childAction of action.children; track childAction) {
+                    <button
+                      type="button"
+                      [disabled]="!childAction.enabled"
+                      [attr.aria-label]="childAction.ariaLabel"
+                      clrDropdownItem
+                      (click)="onActionClick(childAction)"
+                    >
+                      {{ childAction.label }}
+                    </button>
+                  }
+                </clr-dropdown-menu>
+              </clr-dropdown>
+            } @else {
               <button
-                class="btn btn-sm column-toggle-action"
-                clrDropdownTrigger
-                [disabled]="!action.enabled"
+                type="button"
+                class="column-toggle-action btn btn-sm"
                 [attr.aria-label]="action.ariaLabel"
+                [attr.aria-hidden]="disabledTooltip ? true : null"
+                [disabled]="!action.enabled"
+                (click)="onActionClick(action)"
               >
                 {{ action.label }}
-                <cds-icon shape="angle" direction="up"></cds-icon>
               </button>
-              <clr-dropdown-menu clrPosition="top-left" *clrIfOpen>
-                @for (childAction of action.children; track childAction) {
-                  <button
-                    type="button"
-                    [disabled]="!childAction.enabled"
-                    [attr.aria-label]="childAction.ariaLabel"
-                    clrDropdownItem
-                    (click)="onActionClick(childAction)"
-                  >
-                    {{ childAction.label }}
-                  </button>
-                }
-              </clr-dropdown-menu>
-            </clr-dropdown>
+            }
+          </ng-template>
+          @if (disabledTooltip) {
+            <clr-tooltip>
+              <span clrTooltipTrigger aria-disabled="true" [attr.aria-label]="action.ariaLabel ?? action.label">
+                <ng-container *ngTemplateOutlet="footerAction"></ng-container>
+              </span>
+              <clr-tooltip-content *clrIfOpen clrPosition="top-left" clrSize="md">
+                {{ disabledTooltip }}
+              </clr-tooltip-content>
+            </clr-tooltip>
           } @else {
-            <button
-              type="button"
-              class="column-toggle-action btn btn-sm"
-              [attr.aria-label]="action.ariaLabel"
-              [disabled]="!action.enabled"
-              (click)="onActionClick(action)"
-            >
-              {{ action.label }}
-            </button>
+            <ng-container *ngTemplateOutlet="footerAction"></ng-container>
           }
         </div>
       }
