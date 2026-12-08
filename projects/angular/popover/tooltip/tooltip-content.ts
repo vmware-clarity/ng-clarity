@@ -12,9 +12,11 @@ import {
   HostListener,
   Inject,
   Input,
+  OnDestroy,
   OnInit,
   Optional,
   Renderer2,
+  signal,
 } from '@angular/core';
 import {
   ClrPopoverContent,
@@ -45,10 +47,11 @@ const defaultSize = 'sm';
   },
   standalone: false,
   hostDirectives: [ClrPopoverContent],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ClrTooltipContent implements OnInit {
-  private _id!: string;
+export class ClrTooltipContent implements OnInit, OnDestroy {
+  // A signal, so that the [id] host binding also renders a value written from code.
+  private readonly idState = signal('');
   private _position!: ClrPopoverPosition;
   private _size!: string;
 
@@ -78,13 +81,13 @@ export class ClrTooltipContent implements OnInit {
 
   @Input()
   get id(): string {
-    return this._id;
+    return this.idState();
   }
   set id(value: string) {
     const id = value || '';
 
-    this._id = id;
-    this.tooltipIdService.updateId(id);
+    this.idState.set(id);
+    this.tooltipIdService.id.set(id);
   }
 
   @Input('clrPosition')
@@ -114,6 +117,13 @@ export class ClrTooltipContent implements OnInit {
   ngOnInit() {
     this.size = this.size || defaultSize;
     this.position = this.position || defaultPosition;
+  }
+
+  ngOnDestroy() {
+    // The trigger stops pointing at content that is gone, unless newer content already took over.
+    if (this.tooltipIdService.id() === this.id) {
+      this.tooltipIdService.id.set(undefined);
+    }
   }
 
   @HostListener('mouseenter')
