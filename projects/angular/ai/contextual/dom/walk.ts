@@ -6,19 +6,11 @@
  */
 
 import { getAriaReferenceIds } from '@angular/cdk/a11y';
-import {
-  CLR_CONTEXT_IGNORE_ATTRIBUTE,
-  CLR_CONTEXT_REDACT_ATTRIBUTE,
-  ClrComponentContext,
-  ClrContextSnapshotOptions,
-  ClrPublishedContext,
-  usableSelectors,
-} from '@clr/angular/utils';
 
 import { accessibleName } from './accessible-name';
 import { annotatedElements, annotationContext, hasAnnotation } from './annotations';
-import { ariaEnumValue, ariaState, isContentEditable, isRedacted, redactNode } from './aria-state';
-import { hasElementContext, mergeElementContext, publishedNode, readClrElementContext } from './element-context';
+import { ariaEnumValue, ariaState, isRedacted, redactNode } from './aria-state';
+import { mergeElementContext } from './element-context';
 import { withinReadScope } from './read-scope';
 import {
   isLeafRole,
@@ -28,6 +20,7 @@ import {
   resolveRole,
   roleCandidateSelector,
 } from './roles';
+import { usableSelectors } from './selectors';
 import {
   closestAcrossShadow,
   containsAcrossShadow,
@@ -38,34 +31,24 @@ import {
   queryRendered,
   renderedChildNodes,
 } from './shadow';
+import { attempt } from '../attempt';
+import { CLR_CONTEXT_IGNORE_ATTRIBUTE, CLR_CONTEXT_REDACT_ATTRIBUTE } from '../marks';
 import type { ResolvedSnapshotOptions } from '../snapshot-options';
-import { mapTree } from '../tree';
+import { mapTree, withoutTypes } from '../tree';
 import { WRITABLE_ROLES } from './tables/roles';
 import { CONTROL_SELECTOR, DESCRIBABLE_SELECTOR } from './tables/selectors';
 import { NAMING_TAGS, PHRASING_TAGS, SKIPPED_TAGS } from './tables/tags';
 import { accessibleText, isVisuallyHidden, truncate } from './text';
 import { hidesFromContext, isHiddenFromContext, isVisible } from './visibility';
-import { attempt } from '../attempt';
-import { withoutTypes } from '../budget';
-import { stripQueryAndFragment } from '../url';
+import { ClrComponentContext, ClrPublishedContext } from '../interfaces/context.interface';
 
 const EMPTY_CONTAINER_ROLES = new Set(['group', 'region', 'generic']);
-/**
- * Describes markup that has neither a role nor an accessible name, such as a bare `<div class="card">`.
- */
-export interface ClrContextDomExtractor {
-  /** CSS selector matching the elements this extractor understands. */
-  selector: string;
-  /** Describes the element's current state, or returns `null` when there is nothing to report. */
-  extract(element: HTMLElement, options: Required<ClrContextSnapshotOptions>): ClrPublishedContext | null;
-}
 
 /** Caps the elements one walk reads, so a page of empty wrappers is not read end to end. */
 const MAX_ELEMENTS_VISITED = 25_000;
 
 interface Walk {
   readonly options: ResolvedSnapshotOptions;
-  readonly extractors: ClrContextDomExtractor[];
   readonly excludeTypes: ReadonlySet<string>;
   readonly excludeRoleCandidates: string;
   readonly excludeSelector: string;
@@ -91,15 +74,10 @@ export interface ClrContextTreeResult {
   truncated: boolean;
 }
 
-export function collectContextTreeWithin(
-  root: ParentNode,
-  options: ResolvedSnapshotOptions,
-  extractors: ClrContextDomExtractor[] = []
-): ClrContextTreeResult {
+export function collectContextTreeWithin(root: ParentNode, options: ResolvedSnapshotOptions): ClrContextTreeResult {
   const excludeTypes = new Set(options.excludeTypes);
   const walk: Walk = {
     options,
-    extractors: extractors.filter(extractor => usableSelectors(root, [extractor.selector])),
     excludeTypes,
     excludeRoleCandidates: roleCandidateSelector(excludeTypes),
     excludeSelector: usableSelectors(root, options.excludeSelectors),
@@ -350,26 +328,14 @@ function* describeElement(element: Element, walk: Walk, owner: Element | null): 
 }
 
 function* describeVisible(element: Element, walk: Walk, owner: Element | null): Step {
-  // An excluded role is left out before an extractor could describe the element as something else.
   const role = resolveRole(element);
   if (role && walk.excludeTypes.has(role)) {
     return [];
   }
-  // Like published context, an extractor's state is not read inside a redacted region.
-  const extractor =
-    walk.redactedDepth > 0 ? undefined : walk.extractors.find(candidate => element.matches(candidate.selector));
-  if (extractor) {
-    const extracted = attempt(() => extractor.extract(element as HTMLElement, walk.options), null);
-    const described = extracted ? publishedNode(extracted, walk.options) : null;
-    if (!described) {
-      return yield* descend(describeChildren(element, walk, owner));
-    }
-    return listOf(finish(described, element, walk, { foreign: true }));
-  }
 
   const tagName = element.tagName.toLowerCase();
   if (tagName === 'iframe' || tagName === 'frame') {
-    return yield* descend(describeFrame(element as HTMLIFrameElement, walk));
+    return describeFrame(element, walk);
   }
 
   if (role && isPresentationalRole(role)) {
@@ -454,25 +420,21 @@ function* describeAnonymousCustomElement(
   walk: Walk
 ): Step<ClrComponentContext[] | null> {
   const rendered = yield* descend(describeChildren(element, walk, element));
-  const published = !rendered.length || !holdsExcludedRole(element, walk, true);
+  const annotated = !rendered.length || !holdsExcludedRole(element, walk, true);
   if (rendered.length === 1) {
     const only = rendered[0];
     if (only.type === 'text' && !only.children && !only.state) {
-      return listOf(finish({ type: 'generic', element: tagName, label: only.label }, element, walk, { published }));
+      return listOf(finish({ type: 'generic', element: tagName, label: only.label }, element, walk, { annotated }));
     }
-    return listOf(finish(only, element, walk, { published }));
+    return listOf(finish(only, element, walk, { annotated }));
   }
   if (rendered.length > 1) {
-    return listOf(finish({ type: 'generic', element: tagName, children: rendered }, element, walk, { published }));
+    return listOf(finish({ type: 'generic', element: tagName, children: rendered }, element, walk, { annotated }));
   }
   if (holdsExcludedRole(element, walk)) {
     return [];
   }
-  if (
-    !readClrElementContext(element, walk.options) &&
-    !annotationOf(element) &&
-    !accessibleText(element, undefined, walk.excludeSelector).trim()
-  ) {
+  if (!annotationOf(element) && !accessibleText(element, undefined, walk.excludeSelector).trim()) {
     return [];
   }
   return null;
@@ -519,78 +481,17 @@ function liveSetting(element: Element): string | null {
   return region && (region === element || !resolveRole(region)) ? ariaEnumValue(region, 'aria-live') : null;
 }
 
-/**
- * A same-origin frame is walked in place; a cross-origin one is reported
- * as an empty frame so an agent knows there is UI it cannot see.
- */
-function* describeFrame(frame: HTMLIFrameElement, walk: Walk): Step {
+/** A frame is reported by its name, without its content, so an agent knows there is UI it cannot see. */
+function describeFrame(frame: Element, walk: Walk): ClrComponentContext[] {
   if (!walk.options.includeFrames) {
     return [];
   }
-
   const node: ClrComponentContext = { type: 'frame', element: frame.tagName.toLowerCase() };
-  const state: Record<string, unknown> = {};
-  const contents = attempt(() => frame.contentDocument, null);
-  const roots = contents ? [contents.documentElement, contents.body].filter(root => !!root) : [];
-  const ignored = roots.some(root => hidesFromContext(root, walk.excludeSelector));
-  const redacted = walk.redactedDepth > 0 || roots.some(root => root.hasAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE));
-  // The document title may be a record's name, so it is kept apart as `title` and withheld when redacted.
   const label = nameSafely(frame, null, walk);
   if (label) {
     node.label = truncate(label, walk.options.maxTextLength);
   }
-  const title = redacted || ignored ? '' : (contents?.title ?? '');
-  if (!label && title.trim()) {
-    state.title = truncate(title, walk.options.maxTextLength);
-  }
-
-  const location = contents ? contents.location.href : (frame.getAttribute('src') ?? '');
-  if (location && !location.startsWith('about:')) {
-    state.url = truncate(stripQueryAndFragment(location), walk.options.maxTextLength);
-  }
-
-  if (contents === null) {
-    state.crossOrigin = true;
-  } else if (!contents.body) {
-    state.loading = true;
-  } else if (isStillNavigating(frame, contents)) {
-    state.loading = true;
-  } else if (ignored) {
-  } else if (contents.designMode === 'on' || contents.body.isContentEditable || isContentEditable(contents.body)) {
-    // A rich-text editor document is one text field, and its content is a value.
-    node.type = 'textbox';
-    if (redacted) {
-      state.redacted = true;
-    } else {
-      state.value = truncate(
-        accessibleText(contents.body, undefined, walk.excludeSelector),
-        walk.options.maxTextLength
-      );
-    }
-  } else {
-    const redactedRoot = redacted && walk.redactedDepth === 0;
-    const children = yield* within(
-      walk,
-      redactedRoot ? ['redactedDepth'] : [],
-      describeNested(contents.body, walk, null)
-    );
-    if (children.length) {
-      node.children = children;
-    }
-  }
-
-  if (Object.keys(state).length) {
-    node.state = state;
-  }
   return listOf(finish(node, frame, walk));
-}
-
-/** The initial blank document has a body too, so the body alone does not tell. */
-function isStillNavigating(frame: HTMLIFrameElement, contents: Document): boolean {
-  const src = frame.getAttribute('src');
-  return (
-    contents.location.href === 'about:blank' && !!src && !src.startsWith('about:') && !frame.hasAttribute('srcdoc')
-  );
 }
 
 /** A name that cannot be computed truncates the snapshot rather than break it. */
@@ -647,12 +548,10 @@ function isPhrasing(element: Element, walk: Walk): boolean {
     !element.hasAttribute('title') &&
     !element.hasAttribute('aria-live') &&
     !element.hasAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE) &&
-    !hasElementContext(element) &&
     !hasAnnotation(element) &&
     !isLabel(element, walk) &&
     !element.matches(DESCRIBABLE_SELECTOR) &&
-    !hasRendered(element, DESCRIBABLE_SELECTOR) &&
-    !walk.extractors.some(extractor => element.matches(extractor.selector))
+    !hasRendered(element, DESCRIBABLE_SELECTOR)
   );
 }
 
@@ -676,36 +575,31 @@ function describeLooseText(text: string, looseText: LooseText | undefined, walk:
   return [{ type: 'text', label }];
 }
 
-interface FinishOptions {
-  foreign?: boolean;
-  published?: boolean;
-}
-
-/** Redaction is re-applied after merging published context, so a component cannot reinstate a withheld value. */
+/** Redaction is re-applied after merging the annotation, so an annotation cannot reinstate a withheld value. */
 function finish(
   node: ClrComponentContext,
   element: Element,
   walk: Walk,
-  { foreign = false, published = true }: FinishOptions = {}
+  { annotated = true }: { annotated?: boolean } = {}
 ): ClrComponentContext | null {
   const redacted = isRedacted(element, walk.redactedDepth > 0);
-  // Published context is not merged inside a redacted region: it would carry the component's state straight out.
+  // An annotation is not merged inside a redacted region: it would carry the application's state straight out.
   let described =
-    redacted || !published ? node : mergeElementContext(node, element, walk.options, annotationOf(element));
+    redacted || !annotated ? node : mergeElementContext(node, element, walk.options, annotationOf(element));
   if (walk.excludeTypes.has(described.type)) {
     return null;
   }
-  // Published children are not walked, so excluded categories are dropped from them here.
-  if (described.children && (foreign || described.children !== node.children)) {
+  // Annotated children are not walked, so excluded categories are dropped from them here.
+  if (described.children && described.children !== node.children) {
     described = { ...described, children: withoutTypes(described.children, walk.excludeTypes) };
   }
-  const unpruned = foreign || described !== node;
+  const unpruned = described !== node;
 
   if (redacted || described.state?.['redacted'] === true) {
     described = redactNode(described);
   }
 
-  const pruned = pruneEmpty(described, { foreign: unpruned });
+  const pruned = pruneEmpty(described, unpruned);
   if (isEmptyContainer(pruned)) {
     return null;
   }
@@ -782,9 +676,9 @@ function shouldSkipSubtree(element: Element, walk: Walk): boolean {
   return !isVisible(element);
 }
 
-/** Without empty fields; a foreign node's descendants too, since nothing pruned them as they were read. */
-function pruneEmpty(context: ClrComponentContext, { foreign = false } = {}): ClrComponentContext {
-  return foreign ? mapTree([context], prunedNode)[0] : prunedNode(context);
+/** Without empty fields; with `deep`, its descendants too, since nothing pruned annotated children as they were read. */
+function pruneEmpty(context: ClrComponentContext, deep: boolean): ClrComponentContext {
+  return deep ? mapTree([context], prunedNode)[0] : prunedNode(context);
 }
 
 function prunedNode(context: ClrComponentContext): ClrComponentContext {

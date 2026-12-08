@@ -39,7 +39,6 @@ export class AssistantComponent {
 const SNAPSHOT_SHAPE_EXAMPLE = `
 {
   "schemaVersion": "1",
-  "application": { "id": "cluster-manager", "version": "2.4.0" },
   "title": "Cluster alpha",
   "url": "https://app.example/clusters/alpha",
   "route": { "url": "/clusters/alpha", "path": "clusters/:id", "params": { "id": "alpha" } },
@@ -163,21 +162,6 @@ export class TagPickerComponent {
 }
 `;
 
-const EXTRACTOR_EXAMPLE = `
-provideClrContext({
-  extractors: [
-    {
-      selector: 'legacy-chat-log',
-      extract: element => ({
-        type: 'log',
-        label: 'Chat history',
-        state: { messageCount: element.children.length },
-      }),
-    },
-  ],
-});
-`;
-
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './contextual-engine.demo.html',
@@ -205,7 +189,6 @@ export class ContextualEngineDemo extends ClarityDocComponent {
   optionsExample = OPTIONS_EXAMPLE;
   directiveExample = DIRECTIVE_EXAMPLE;
   elementContextExample = ELEMENT_CONTEXT_EXAMPLE;
-  extractorExample = EXTRACTOR_EXAMPLE;
 
   constructor() {
     super('contextual-engine');

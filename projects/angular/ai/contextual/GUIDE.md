@@ -22,7 +22,7 @@ export class Assistant {
 }
 ```
 
-Configure it in the application's providers, before the service exists: `provideClrContext({ scope: { excludeTypes: ['navigation', 'banner', 'contentinfo', 'paragraph', 'text'] }})`. Without it, snapshots read the whole page. `scope` takes `root` (a CSS selector, resolved like `querySelector`; default the whole page), `excludeSelectors`, `excludeTypes` (node types as a snapshot names them in `type`; `text` is loose prose, `frame` an embedded frame) and `depth` (levels below `root`; default every level) and `annotatedOnly` (read only the elements annotated with `[clrContext]` or `publish()`, each with its content). Name the app with `provideClrContext({ application: { id: 'inventory' } })`.
+Configure it in the application's providers, before the service exists: `provideClrContext({ scope: { excludeTypes: ['navigation', 'banner', 'contentinfo', 'paragraph', 'text'] }})`. Without it, snapshots read the whole page. `scope` takes `root` (a CSS selector, resolved like `querySelector`; default the whole page), `excludeSelectors`, `excludeTypes` (node types as a snapshot names them in `type`; `text` is loose prose, `frame` an embedded frame) and `depth` (levels below `root`; default every level) and `annotatedOnly` (read only the elements annotated with `[clrContext]` or `publish()`, each with its content).
 
 ## Privacy first
 
@@ -35,11 +35,10 @@ Configure it in the application's providers, before the service exists: `provide
 
 ## Adding context
 
-| Need                                             | Use                                                          |
-| ------------------------------------------------ | ------------------------------------------------------------ |
-| Say what an element of a view is for             | `[clrContext]` directive, bound to a value from the class    |
-| The same, from code rather than a template       | `context.publish(element, read)`                             |
-| Markup from another library with no role or name | `provideClrContext({ extractors: [{ selector, extract }] })` |
+| Need                                       | Use                                                       |
+| ------------------------------------------ | --------------------------------------------------------- |
+| Say what an element of a view is for       | `[clrContext]` directive, bound to a value from the class |
+| The same, from code rather than a template | `context.publish(element, read)`                          |
 
 ```ts
 import { ClrContext } from '@clr/angular/ai';
@@ -69,4 +68,4 @@ export class Firewall {
 - Prefer semantic HTML and ARIA over annotations: the engine reads the accessibility tree, so an unlabelled control is unnamed to the agent too.
 - Roles follow HTML-AAM and names Accessible Name Computation 1.2. State keys are ARIA attribute names without `aria-` (`readonly`, `haspopup`, `multiselectable`, `posinset`); `focused: true` marks the element with focus. An element with no role is `generic`.
 - A `<form>` or `<section>` without a name has no role, so its fields read as part of the page: give a `clrForm` an `aria-label` to keep it as a `form` node.
-- Unrendered virtual-scroll rows, canvas content, closed shadow roots and cross-origin frames are invisible to it.
+- Unrendered virtual-scroll rows, canvas content, closed shadow roots and the content of frames are invisible to it; a frame is reported by its name.

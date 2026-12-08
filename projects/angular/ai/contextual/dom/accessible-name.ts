@@ -5,8 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CLR_CONTEXT_EDITING_HOST_SELECTOR, CLR_CONTEXT_REDACT_ATTRIBUTE } from '@clr/angular/utils';
-
+import { CLR_CONTEXT_EDITING_HOST_SELECTOR, CLR_CONTEXT_REDACT_ATTRIBUTE } from '../marks';
 import { readScope } from './read-scope';
 import { isNameFromContents } from './roles';
 import { idScope } from './shadow';

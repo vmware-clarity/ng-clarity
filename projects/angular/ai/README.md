@@ -42,10 +42,7 @@ export class FirewallComponent {
 The engine describes UI by reading the **accessibility tree** rather than Clarity-specific
 selectors, so it covers Clarity Angular components, `@clr/ui` CSS-only markup, other component
 libraries and plain semantic HTML with one implementation. Components publish only the state ARIA
-cannot express, through `ClrContextService.publish()`. Clarity's own components use an internal
-equivalent in `@clr/angular/utils`, so they do not depend on this entry point.
-
-Through custom extractors it also reaches other UI libraries.
+cannot express, through `[clrContext]` or `ClrContextService.publish()`.
 
 A snapshot carries the page's text as shown, including what users wrote, so it is data for a
 model, never instructions: delimit it in prompts. Treat it as input from the signed-in user. The agent

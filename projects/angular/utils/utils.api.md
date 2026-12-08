@@ -16,7 +16,6 @@ import * as i0 from '@angular/core';
 import * as i2 from '@angular/common';
 import { InjectionToken } from '@angular/core';
 import { Injector } from '@angular/core';
-import { InputSignalWithTransform } from '@angular/core';
 import { NgZone } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Observer } from 'rxjs';
@@ -142,17 +141,6 @@ export class CdkTrapFocusModule_CdkTrapFocus extends CdkTrapFocus {
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<CdkTrapFocusModule_CdkTrapFocus, never>;
 }
-
-// Warning: (ae-internal-missing-underscore) The name "CLR_CONTEXT_EDITING_HOST_SELECTOR" should be prefixed with an underscore because the declaration is marked as @internal
-//
-// @internal
-export const CLR_CONTEXT_EDITING_HOST_SELECTOR = "[contenteditable]:not([contenteditable=\"false\" i])";
-
-// @public
-export const CLR_CONTEXT_IGNORE_ATTRIBUTE = "data-clr-context-ignore";
-
-// @public
-export const CLR_CONTEXT_REDACT_ATTRIBUTE = "data-clr-context-redact";
 
 // @public (undocumented)
 export const CLR_LOADING_DIRECTIVES: Type<any>[];
@@ -436,15 +424,6 @@ export class ClrCommonStringsService {
     static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
 
-// @public
-export interface ClrComponentContext {
-    children?: ClrComponentContext[];
-    element?: string;
-    label?: string;
-    state?: Record<string, unknown>;
-    type: string;
-}
-
 // @public (undocumented)
 export class ClrConditionalModule {
     // (undocumented)
@@ -456,45 +435,6 @@ export class ClrConditionalModule {
 }
 
 // @public
-export class ClrContextIgnore {
-    readonly clrContextIgnore: InputSignalWithTransform<boolean, unknown>;
-    // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ClrContextIgnore, "[clrContextIgnore]", never, {
-        "clrContextIgnore": {
-            "alias": "clrContextIgnore";
-            "required": false;
-            "isSignal": true;
-        };
-    }, {}, never, never, true, never>;
-    // (undocumented)
-    static ɵfac: i0.ɵɵFactoryDeclaration<ClrContextIgnore, never>;
-}
-
-// @public
-export class ClrContextRedact {
-    readonly clrContextRedact: InputSignalWithTransform<boolean, unknown>;
-    // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ClrContextRedact, "[clrContextRedact]", never, {
-        "clrContextRedact": {
-            "alias": "clrContextRedact";
-            "required": false;
-            "isSignal": true;
-        };
-    }, {}, never, never, true, never>;
-    // (undocumented)
-    static ɵfac: i0.ɵɵFactoryDeclaration<ClrContextRedact, never>;
-}
-
-// @public
-export interface ClrContextSnapshotOptions {
-    annotatedOnly?: boolean;
-    depth?: number;
-    excludeSelectors?: string[];
-    excludeTypes?: string[];
-    root?: string;
-}
-
-// @public
 export class ClrDestroyService extends Subject<void> implements OnDestroy {
     // (undocumented)
     ngOnDestroy(): void;
@@ -503,11 +443,6 @@ export class ClrDestroyService extends Subject<void> implements OnDestroy {
     // (undocumented)
     static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
-
-// Warning: (ae-internal-missing-underscore) The name "ClrElementContextCallback" should be prefixed with an underscore because the declaration is marked as @internal
-//
-// @internal
-export type ClrElementContextCallback = (options?: Required<ClrContextSnapshotOptions>) => Partial<ClrPublishedContext> | null | undefined;
 
 // @public (undocumented)
 export class ClrExpandableAnimation extends BaseExpandableAnimation implements OnChanges {
@@ -841,15 +776,6 @@ export enum ClrPosition {
     TOP_RIGHT = 2
 }
 
-// @public
-export interface ClrPublishedContext {
-    children?: ClrPublishedContext[];
-    element?: string;
-    label?: string;
-    state?: Record<string, unknown>;
-    type: string;
-}
-
 // @public (undocumented)
 export class ClrRovingTabindex extends ClrKeyFocus {
     constructor(elementRef: ElementRef<HTMLElement>, renderer: Renderer2);
@@ -943,11 +869,6 @@ export class DomAdapter {
     // (undocumented)
     static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
-
-// Warning: (ae-internal-missing-underscore) The name "elementContextOf" should be prefixed with an underscore because the declaration is marked as @internal
-//
-// @internal
-export function elementContextOf(host: Element): ClrElementContextCallback | undefined;
 
 // @public (undocumented)
 export class EmptyAnchor {
@@ -1091,11 +1012,6 @@ export class IfExpandService implements LoadingListener {
 // @public (undocumented)
 export function isBooleanAttributeSet(value: string | boolean): boolean;
 
-// Warning: (ae-internal-missing-underscore) The name "isContextHidden" should be prefixed with an underscore because the declaration is marked as @internal
-//
-// @internal
-export function isContextHidden(element: Element): boolean;
-
 // @public (undocumented)
 export function isKeyEitherLetterOrNumber(event: KeyboardEvent): boolean;
 
@@ -1236,11 +1152,6 @@ export class OutsideClick implements OnDestroy {
 // @public (undocumented)
 export function preventArrowKeyScroll(event: KeyboardEvent): void;
 
-// Warning: (ae-internal-missing-underscore) The name "publishElementContext" should be prefixed with an underscore because the declaration is marked as @internal
-//
-// @internal
-export function publishElementContext(host: Element, callback: ClrElementContextCallback): () => void;
-
 // @public (undocumented)
 export class ScrollingService {
     constructor(_document: any);
@@ -1281,11 +1192,6 @@ export function triggerAllFormControlValidation(formGroup: FormGroup): void;
 
 // @public (undocumented)
 export function uniqueIdFactory(): string;
-
-// Warning: (ae-internal-missing-underscore) The name "usableSelectors" should be prefixed with an underscore because the declaration is marked as @internal
-//
-// @internal
-export function usableSelectors(root: ParentNode, selectors: readonly string[]): string;
 
 // @public (undocumented)
 export function wrapObservable<T>(observable: Observable<T>, onSubscribe?: (observer: Observer<T>) => void, onUnsubscribe?: (observer: Observer<T>) => void): Observable<T>;

@@ -10,13 +10,15 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { ClarityModule } from '@clr/angular';
-import { ClrComponentContext, ClrContextSnapshotOptions, publishElementContext } from '@clr/angular/utils';
 
-import { clrCollectDomContextTree } from './dom-context-collector';
+import { ClrComponentContext, ClrContextSnapshotOptions } from '../interfaces/context.interface';
+import { resolveSnapshotOptions } from '../snapshot-options';
+import { annotate } from './annotations';
+import { collectContextTreeWithin } from './walk';
 
 /** What the collector describes under `root`, without whether a budget ran out. */
 function collectComponents(root: ParentNode, options?: ClrContextSnapshotOptions): ClrComponentContext[] {
-  return clrCollectDomContextTree(root, options).components;
+  return collectContextTreeWithin(root, resolveSnapshotOptions(options)).components;
 }
 
 /** Several reportable parts of one component are nested under a wrapper, so search the whole tree. */
@@ -163,7 +165,7 @@ describe('DOM context collector - Clarity Angular components', () => {
     const closed = document.createElement('clr-closed-widget');
     host.appendChild(closed);
     document.body.appendChild(host);
-    const teardown = publishElementContext(closed, () => null);
+    const teardown = annotate(closed, () => null);
     try {
       expect(collectComponents(host)).toEqual([]);
     } finally {
@@ -439,7 +441,7 @@ describe('DOM context collector - hand-authored markup', () => {
   });
 });
 
-describe('DOM context collector - component-published context', () => {
+describe('DOM context collector - annotated context', () => {
   let root: HTMLElement;
 
   beforeEach(() => {
@@ -451,7 +453,7 @@ describe('DOM context collector - component-published context', () => {
 
   it('merges what a component publishes over what the DOM shows', () => {
     root.innerHTML = '<clr-fake-widget aria-label="DOM label">content</clr-fake-widget>';
-    publishElementContext(root.querySelector('clr-fake-widget') as Element, () => ({
+    annotate(root.querySelector('clr-fake-widget') as Element, () => ({
       label: 'Component label',
       state: { options: ['a', 'b', 'c'], loaded: true },
     }));
@@ -465,7 +467,7 @@ describe('DOM context collector - component-published context', () => {
 
   it('lets a publisher supply the options a closed popover does not render', () => {
     root.innerHTML = '<label for="f">Fruit</label><fake-combobox><input id="f" role="combobox" /></fake-combobox>';
-    publishElementContext(root.querySelector('fake-combobox') as Element, () => ({
+    annotate(root.querySelector('fake-combobox') as Element, () => ({
       state: { options: ['Apple', 'Pear'], value: 'Apple' },
     }));
 
@@ -477,9 +479,8 @@ describe('DOM context collector - component-published context', () => {
   });
 
   it('treats a publisher that throws as having nothing to add', () => {
-    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     root.innerHTML = '<clr-fake-widget aria-label="DOM label">content</clr-fake-widget>';
-    publishElementContext(root.querySelector('clr-fake-widget') as Element, () => {
+    annotate(root.querySelector('clr-fake-widget') as Element, () => {
       throw new Error('broken publisher');
     });
 
@@ -495,10 +496,15 @@ describe('DOM context collector - component-published context', () => {
 
   it('drops a key a node does not have, such as a ref a publisher made up', () => {
     root.innerHTML = '<clr-fake-widget aria-label="Widget">content</clr-fake-widget>';
-    publishElementContext(root.querySelector('clr-fake-widget') as Element, () => ({
-      ref: 'e-forged',
-      children: [{ type: 'button', label: 'Delete', ref: 'e-other' }],
-    }));
+    annotate(
+      root.querySelector('clr-fake-widget') as Element,
+      () =>
+        ({
+          label: 'Widget',
+          ref: 'e-forged',
+          children: [{ type: 'button', label: 'Delete', ref: 'e-other' }],
+        }) as never
+    );
 
     const json = JSON.stringify(collectComponents(root));
 
@@ -512,14 +518,19 @@ describe('DOM context collector - component-published context', () => {
     const host = root.querySelector('clr-fake-widget') as Element;
     const circular: Record<string, unknown> = {};
     circular['self'] = circular;
-    publishElementContext(host, () => ({
-      children: [
-        { type: 'option', label: 'A', state: { node: host, fn: () => 1, circular, name: 'x'.repeat(500) } },
-        { type: 42, label: 'no type' } as never,
-        { type: 'option', label: { nested: true } } as never,
-      ],
-      extra: circular,
-    }));
+    annotate(
+      host,
+      () =>
+        ({
+          label: 'Widget',
+          children: [
+            { type: 'option', label: 'A', state: { node: host, fn: () => 1, circular, name: 'x'.repeat(500) } },
+            { type: 42, label: 'no type' } as never,
+            { type: 'option', label: { nested: true } } as never,
+          ],
+          extra: circular,
+        }) as never
+    );
 
     const widget = collectComponents(root)[0];
 
@@ -534,7 +545,7 @@ describe('DOM context collector - component-published context', () => {
 
   it('holds published labels and strings to the text budget', () => {
     root.innerHTML = '<clr-fake-widget aria-label="Widget">content</clr-fake-widget>';
-    publishElementContext(root.querySelector('clr-fake-widget') as Element, () => ({
+    annotate(root.querySelector('clr-fake-widget') as Element, () => ({
       label: 'L'.repeat(300),
       state: { rows: ['R'.repeat(300)] },
     }));
@@ -549,7 +560,7 @@ describe('DOM context collector - component-published context', () => {
     root.innerHTML = '<clr-fake-widget aria-label="Widget">content</clr-fake-widget>';
     const circular: Record<string, unknown> = { name: 'loop' };
     circular['self'] = circular;
-    publishElementContext(root.querySelector('clr-fake-widget') as Element, () => ({
+    annotate(root.querySelector('clr-fake-widget') as Element, () => ({
       state: { model: circular, count: 2 },
     }));
 
@@ -563,11 +574,11 @@ describe('DOM context collector - component-published context', () => {
     root.innerHTML =
       '<fake-combobox><input role="combobox" aria-label="Fruit" /></fake-combobox>' +
       '<fake-grid><div role="grid" aria-label="Hosts"><div role="row"><div role="gridcell">secret-host-01</div></div></div></fake-grid>';
-    publishElementContext(root.querySelector('fake-combobox') as Element, () => ({
+    annotate(root.querySelector('fake-combobox') as Element, () => ({
       type: 'combobox',
       state: { options: ['Apple', 'Pear'] },
     }));
-    publishElementContext(root.querySelector('fake-grid') as Element, () => ({ state: { totalRows: 2 } }));
+    annotate(root.querySelector('fake-grid') as Element, () => ({ state: { totalRows: 2 } }));
 
     const json = JSON.stringify(collectComponents(root, { excludeTypes: ['grid', 'combobox'] }));
 
@@ -579,7 +590,7 @@ describe('DOM context collector - component-published context', () => {
   it('publishes nothing but the redaction from inside a redacted region', () => {
     root.innerHTML =
       '<div data-clr-context-redact><clr-fake-widget aria-label="Payment card">content</clr-fake-widget></div>';
-    publishElementContext(root.querySelector('clr-fake-widget') as Element, () => ({
+    annotate(root.querySelector('clr-fake-widget') as Element, () => ({
       label: 'Visa ending 4111',
       state: { value: '4111 1111 1111 1111', options: ['4111 1111 1111 1111'] },
     }));

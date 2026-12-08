@@ -10,8 +10,7 @@ import {
   CLR_CONTEXT_IGNORE_ATTRIBUTE,
   CLR_CONTEXT_REDACT_ATTRIBUTE,
   isContextHidden,
-} from '@clr/angular/utils';
-
+} from '../marks';
 import { closestAcrossShadow, containsAcrossShadow, hasRendered } from './shadow';
 import { CONTROL_SELECTOR } from './tables/selectors';
 

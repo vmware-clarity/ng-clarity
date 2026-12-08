@@ -8,9 +8,8 @@
 <section class="interface">
   <h3>Public interface</h3>
   <p>
-    Every export of <code class="clr-code">@clr/angular/ai</code>, and the context helpers of
-    <code class="clr-code">@clr/angular/utils</code>, with the signature and documentation read from the sources. {{
-    total }} exports, {{ memberCount }} public members.
+    Every export of <code class="clr-code">@clr/angular/ai</code>, with the signature and documentation read from the
+    sources. {{ total }} exports, {{ memberCount }} public members.
   </p>
   <p class="interface-regenerate">
     Regenerate after an API change:
@@ -82,11 +81,6 @@
       <option [value]="entry.kind">{{ entry.kind }} ({{ entry.count }})</option>
       }
     </select>
-    <select class="clr-select" aria-label="Package" [ngModel]="pkg()" (ngModelChange)="pkg.set($event)">
-      <option value="">Both packages</option>
-      <option value="@clr/angular/ai">&#64;clr/angular/ai</option>
-      <option value="@clr/angular/utils">&#64;clr/angular/utils</option>
-    </select>
     <span class="interface-shown">{{ shownCount() }} of {{ total }} shown</span>
     @if (shownCount() !== total) {
     <button type="button" class="btn btn-sm btn-link" (click)="clearFilters()">Clear</button>
@@ -110,9 +104,7 @@
       <div class="card-header">
         <span class="interface-name">{{ entry.name }}</span>
         <span class="label" [class]="'label kind-' + entry.kind">{{ entry.kind }}</span>
-        @for (pkg of entry.packages; track pkg) {
-        <span class="label" [class.label-warning]="entry.packages.length > 1">{{ pkg }}</span>
-        } @if (entry.selector) {
+        @if (entry.selector) {
         <span class="label label-purple">{{ entry.selector }}</span>
         }
       </div>

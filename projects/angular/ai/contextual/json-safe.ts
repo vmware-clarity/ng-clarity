@@ -10,8 +10,6 @@ import { truncate } from './dom/text';
 
 export const STATE_DEPTH = 3;
 
-export const ROUTE_DATA_DEPTH = 2;
-
 /** The text length applied while reducing a value. */
 export interface JsonSafeLimits {
   maxTextLength: number;
@@ -72,11 +70,6 @@ function reduced(
 function isPlainObject(value: object): boolean {
   const prototype = Object.getPrototypeOf(value);
   return prototype === null || Object.getPrototypeOf(prototype) === null;
-}
-
-/** `JSON.stringify(value)` for comparing snapshots, or `null` when the value cannot be serialised. */
-export function serialize(value: unknown): string | null {
-  return attempt(() => JSON.stringify(value ?? null), null);
 }
 
 /** Defined rather than assigned: an own `__proto__` key from `JSON.parse` would otherwise set the prototype. */

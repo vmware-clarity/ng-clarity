@@ -133,8 +133,7 @@
               "projects/angular/schematics/**",
               "projects/angular/utils/testing/**",
               "projects/angular/forms/tests/**",
-              "**/*.mock.ts",
-              "projects/angular/ai/contextual/schemas/*.validator.ts"
+              "**/*.mock.ts"
             ],
             "exclude": ["schematics/**"],
             "browserViewport": "1280x1024"

@@ -9,13 +9,12 @@ export * from './interfaces/context.interface';
 export * from './providers/contextual-engine.service';
 export { provideClrContext } from './providers/provide-context';
 export type { ClrContextConfig } from './providers/provide-context';
-export type { ClrContextDomExtractor } from './dom/dom-context-collector';
 export { CLR_PAGE_CONTEXT_SCHEMA } from './schema';
 export {
   CLR_CONTEXT_IGNORE_ATTRIBUTE,
   CLR_CONTEXT_REDACT_ATTRIBUTE,
   ClrContextIgnore,
   ClrContextRedact,
-} from '@clr/angular/utils';
+} from './marks';
 export * from './context';
 export * from './contextual.module';

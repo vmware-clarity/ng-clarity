@@ -98,26 +98,10 @@ export const VALUELESS_INPUT_TYPES: ReadonlySet<string> = new Set([
 ]);
 
 /** State keys holding what the user entered or chose; withheld together. */
-export const VALUE_STATE_KEYS: readonly string[] = [
-  'value',
-  'selected',
-  'checked',
-  'pressed',
-  'selection',
-  'selectedRows',
-];
+export const VALUE_STATE_KEYS: readonly string[] = ['value', 'selected', 'checked', 'pressed'];
 
 /**
  * State keys listing what a collection shows; inside a redacted region they go with the values.
  * Addresses count too: a path can carry the account number or token the region withholds.
  */
-export const CONTENT_STATE_KEYS: readonly string[] = [
-  'items',
-  'options',
-  'rows',
-  'tabs',
-  'activeTab',
-  'disabledOptions',
-  'href',
-  'url',
-];
+export const CONTENT_STATE_KEYS: readonly string[] = ['href', 'url'];

@@ -8,13 +8,13 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { CLR_CONTEXT_IGNORE_ATTRIBUTE, CLR_CONTEXT_REDACT_ATTRIBUTE, ClrPublishedContext } from '@clr/angular/utils';
 import { onTestFinished } from 'vitest';
 
 import { ClrContextService } from './contextual-engine.service';
 import { ClrContextConfig, provideClrContext } from './provide-context';
 import { annotate } from '../dom/annotations';
-import { ClrContextSnapshotOptions, ClrPageContext } from '../interfaces/context.interface';
+import { ClrContextSnapshotOptions, ClrPageContext, ClrPublishedContext } from '../interfaces/context.interface';
+import { CLR_CONTEXT_IGNORE_ATTRIBUTE, CLR_CONTEXT_REDACT_ATTRIBUTE } from '../marks';
 
 @Component({ template: '', changeDetection: ChangeDetectionStrategy.Eager })
 class RoutedComponent {}
@@ -55,20 +55,13 @@ describe('ClrContextService', () => {
   });
 
   describe('with a router', () => {
-    it('describes the active route, dropping non-serializable route data', async () => {
+    it('describes the active route', async () => {
       TestBed.configureTestingModule({
         providers: [
           provideRouter([
             {
               path: 'items/:id',
               component: RoutedComponent,
-              data: {
-                section: 'items',
-                tags: ['inventory', () => 'not serializable'],
-                meta: { owner: 'core-team', load: () => 'not serializable' },
-                empty: { load: () => 'not serializable' },
-                resolver: () => 'not serializable',
-              },
             },
           ]),
         ],
@@ -81,30 +74,6 @@ describe('ClrContextService', () => {
       expect(route?.url).toBe('/items/42?tab=general');
       expect(route?.path).toBe('items/:id');
       expect(route?.params).toEqual({ id: '42' });
-      expect(route?.queryParams).toEqual({ tab: 'general' });
-      expect(route?.data).toEqual({ section: 'items', tags: ['inventory'], meta: { owner: 'core-team' } });
-    });
-
-    it('reports the route’s static data, never what a resolver fetched', async () => {
-      TestBed.configureTestingModule({
-        providers: [
-          provideRouter([
-            {
-              path: 'account',
-              component: RoutedComponent,
-              data: { section: 'account' },
-              resolve: { user: () => ({ email: 'someone@example.test', token: 'secret' }) },
-            },
-          ]),
-        ],
-      });
-      const engine = TestBed.inject(ClrContextService);
-
-      await TestBed.inject(Router).navigateByUrl('/account');
-      const snapshot = await engine.snapshot();
-
-      expect(snapshot.route?.data).toEqual({ section: 'account' });
-      expect(JSON.stringify(snapshot.route)).not.toContain('secret');
     });
   });
 });
@@ -159,15 +128,6 @@ describe('ClrContextService, configured once for the application', () => {
     expect(snapshot.components[0].children?.map(node => node.type)).toEqual(['button']);
   });
 
-  it('lets other UI libraries add their own DOM extractors', async () => {
-    widgets.innerHTML = '<div class="chat-widget"></div>';
-    const engine = engineWith({
-      extractors: [{ selector: '.chat-widget', extract: () => ({ type: 'chat', label: 'Support chat' }) }],
-    });
-
-    expect((await engine.snapshot()).components).toContainEqual(expect.objectContaining({ type: 'chat' }));
-  });
-
   it('reads with the defaults when the application provides no configuration', async () => {
     TestBed.configureTestingModule({});
     const snapshot = await TestBed.inject(ClrContextService).snapshot();
@@ -209,7 +169,7 @@ function configuredService(config: ClrContextConfig): ClrContextService {
   return TestBed.inject(ClrContextService);
 }
 
-describe('ClrContextService, identifying the application and annotations', () => {
+describe('ClrContextService, versions and annotations', () => {
   const quiet: ClrContextSnapshotOptions = { depth: 1 };
   const annotations: (() => void)[] = [];
   let page: HTMLElement;
@@ -230,25 +190,20 @@ describe('ClrContextService, identifying the application and annotations', () =>
     annotations.splice(0).forEach(remove => remove());
   });
 
-  it('versions every snapshot and names the host when no application is configured', async () => {
+  it('versions every snapshot', async () => {
     TestBed.configureTestingModule({});
     const snapshot = await TestBed.inject(ClrContextService).snapshot(quiet);
 
     expect(snapshot.schemaVersion).toBe('1');
-    expect(snapshot.application).toEqual({ id: document.location.hostname });
   });
 
-  it('reports the configured application, and the annotation on the root element on its own node', async () => {
+  it('reports the annotation on the root element on its own node', async () => {
     annotateWith(page, () => ({
       label: 'Host list',
       state: { purpose: 'Lists hosts', load: () => 'not serializable' },
     }));
-    const snapshot = await configuredService({
-      application: { id: 'inventory', version: '2.4.0' },
-      scope: { root: '.test-page' },
-    }).snapshot(quiet);
+    const snapshot = await configuredService({ scope: { root: '.test-page' } }).snapshot(quiet);
 
-    expect(snapshot.application).toEqual({ id: 'inventory', version: '2.4.0' });
     expect(snapshot.components[0]).toEqual(
       expect.objectContaining({ label: 'Host list', state: { purpose: 'Lists hosts' } })
     );

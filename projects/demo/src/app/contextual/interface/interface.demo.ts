@@ -26,7 +26,7 @@ const SCHEMAS: Record<string, unknown> = { CLR_PAGE_CONTEXT_SCHEMA };
 const KINDS: InterfaceKind[] = ['service', 'directive', 'module', 'interface', 'type', 'function', 'const', 'class'];
 const LIBRARY_NAME = /\b(?:Clr|Resolved)[A-Z]\w*/g;
 
-/** The public interface of @clr/angular/ai and its helpers in @clr/angular/utils, read from the sources, for review. */
+/** The public interface of @clr/angular/ai, read from the sources, for review. */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'clr-contextual-interface-demo',
@@ -39,7 +39,6 @@ export class ContextualInterfaceDemo {
   readonly kinds = KINDS;
   readonly query = signal('');
   readonly kind = signal<InterfaceKind | ''>('');
-  readonly pkg = signal<'' | '@clr/angular/ai' | '@clr/angular/utils'>('');
   readonly openSchema = signal<string | null>(null);
 
   readonly total = INTERFACE_EXPORTS.length;
@@ -53,10 +52,8 @@ export class ContextualInterfaceDemo {
   readonly areas = computed<AreaView[]>(() => {
     const query = this.query().trim().toLowerCase();
     const kind = this.kind();
-    const pkg = this.pkg();
     const shown = (entry: InterfaceExport) =>
       (!kind || entry.kind === kind) &&
-      (!pkg || entry.packages.includes(pkg)) &&
       (!query ||
         entry.name.toLowerCase().includes(query) ||
         entry.doc.toLowerCase().includes(query) ||
@@ -98,7 +95,6 @@ export class ContextualInterfaceDemo {
   clearFilters(): void {
     this.query.set('');
     this.kind.set('');
-    this.pkg.set('');
   }
 }
 
@@ -114,7 +110,7 @@ function areasOf(entries: InterfaceExport[]): AreaView[] {
   });
 }
 
-/** What a reviewer should look at: names in two packages, library types a signature uses but nobody exports, missing docs. */
+/** What a reviewer should look at: library types a signature uses but nobody exports, missing docs. */
 function reviewFlags(entries: InterfaceExport[]): ReviewFlag[] {
   const exported = new Set(entries.map(entry => entry.name));
   const unexported = new Set<string>();
@@ -128,11 +124,6 @@ function reviewFlags(entries: InterfaceExport[]): ReviewFlag[] {
     }
   }
   const flags: ReviewFlag[] = [
-    {
-      title: 'Exported from both packages',
-      detail: 'The same symbol is importable from @clr/angular/ai and @clr/angular/utils.',
-      names: entries.filter(entry => entry.packages.length > 1).map(entry => entry.name),
-    },
     {
       title: 'Used in a signature but not exported',
       detail: 'Consumers see these types but cannot import them by name.',

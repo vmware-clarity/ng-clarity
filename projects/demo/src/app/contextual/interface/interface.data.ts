@@ -12,21 +12,21 @@ import { InterfaceExport } from './interface.model';
 export const INTERFACE_EXPORTS: InterfaceExport[] = [
   {
     name: 'CLR_CONTEXT_IGNORE_ATTRIBUTE',
-    file: 'projects/angular/utils/context/marks.ts',
+    file: 'projects/angular/ai/contextual/marks.ts',
     doc: 'Elements carrying this attribute, and everything inside them, are invisible to the engine.\nIn a template, prefer the `clrContextIgnore` directive, which sets it.',
     tags: [],
     kind: 'const',
     signature: 'const CLR_CONTEXT_IGNORE_ATTRIBUTE: "data-clr-context-ignore" = \'data-clr-context-ignore\'',
-    packages: ['@clr/angular/ai', '@clr/angular/utils'],
+    packages: ['@clr/angular/ai'],
   },
   {
     name: 'CLR_CONTEXT_REDACT_ATTRIBUTE',
-    file: 'projects/angular/utils/context/marks.ts',
+    file: 'projects/angular/ai/contextual/marks.ts',
     doc: 'Marks an element whose value, and everything inside it, never appears in a snapshot.\nThe element is still described, so an agent knows the value is withheld rather than absent.\nIn a template, prefer the `clrContextRedact` directive, which sets it.',
     tags: [],
     kind: 'const',
     signature: 'const CLR_CONTEXT_REDACT_ATTRIBUTE: "data-clr-context-redact" = \'data-clr-context-redact\'',
-    packages: ['@clr/angular/ai', '@clr/angular/utils'],
+    packages: ['@clr/angular/ai'],
   },
   {
     name: 'CLR_PAGE_CONTEXT_SCHEMA',
@@ -38,31 +38,8 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
     packages: ['@clr/angular/ai'],
   },
   {
-    name: 'ClrApplicationContext',
-    file: 'projects/angular/ai/contextual/interfaces/context.interface.ts',
-    doc: 'Identifies the application a snapshot describes.',
-    tags: [],
-    kind: 'interface',
-    signature: 'export interface ClrApplicationContext',
-    members: [
-      {
-        name: 'id',
-        signature: 'id: string',
-        doc: 'A stable id for the application, e.g. `vcenter-ui`.',
-        tags: [],
-      },
-      {
-        name: 'version',
-        signature: 'version?: string',
-        doc: "The application's version, when it reports one.",
-        tags: [],
-      },
-    ],
-    packages: ['@clr/angular/ai'],
-  },
-  {
     name: 'ClrComponentContext',
-    file: 'projects/angular/utils/context/context.interface.ts',
+    file: 'projects/angular/ai/contextual/interfaces/context.interface.ts',
     doc: 'Compact, serializable description of one piece of UI at the moment of the snapshot.',
     tags: [],
     kind: 'interface',
@@ -89,7 +66,7 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
       {
         name: 'state',
         signature: 'state?: Record<string, unknown>',
-        doc: 'Current state that is relevant right now, e.g. `{ open: true }` or `{ selectedRows: 3 }`.',
+        doc: 'Current state that is relevant right now, e.g. `{ open: true }` or `{ checked: true }`.',
         tags: [],
       },
       {
@@ -99,7 +76,7 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
         tags: [],
       },
     ],
-    packages: ['@clr/angular/ai', '@clr/angular/utils'],
+    packages: ['@clr/angular/ai'],
   },
   {
     name: 'ClrContext',
@@ -138,45 +115,9 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
     signature: 'export interface ClrContextConfig',
     members: [
       {
-        name: 'application',
-        signature: 'application?: ClrApplicationContext',
-        doc: "The application every snapshot describes. Default: the page's host name.",
-        tags: [],
-      },
-      {
         name: 'scope',
         signature: 'scope?: ClrContextSnapshotOptions',
         doc: 'What every snapshot reads. Default: the whole page.',
-        tags: [],
-      },
-      {
-        name: 'extractors',
-        signature: 'extractors?: ClrContextDomExtractor[]',
-        doc: "Describe markup with neither a role nor an accessible name, such as other libraries' components.",
-        tags: [],
-      },
-    ],
-    packages: ['@clr/angular/ai'],
-  },
-  {
-    name: 'ClrContextDomExtractor',
-    file: 'projects/angular/ai/contextual/dom/walk.ts',
-    doc: 'Describes markup that has neither a role nor an accessible name, such as a bare `<div class="card">`.',
-    tags: [],
-    kind: 'interface',
-    signature: 'export interface ClrContextDomExtractor',
-    members: [
-      {
-        name: 'selector',
-        signature: 'selector: string',
-        doc: 'CSS selector matching the elements this extractor understands.',
-        tags: [],
-      },
-      {
-        name: 'extract',
-        signature:
-          'extract(element: HTMLElement, options: Required<ClrContextSnapshotOptions>): ClrPublishedContext | null',
-        doc: "Describes the element's current state, or returns `null` when there is nothing to report.",
         tags: [],
       },
     ],
@@ -184,7 +125,7 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
   },
   {
     name: 'ClrContextIgnore',
-    file: 'projects/angular/utils/context/marks.ts',
+    file: 'projects/angular/ai/contextual/marks.ts',
     doc: 'Hides the element and everything inside it from AI page context, by setting `data-clr-context-ignore`.\nPut it on UI that consumes context, such as a chat panel, to avoid feedback loops.',
     tags: [],
     kind: 'directive',
@@ -198,7 +139,7 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
         tags: [],
       },
     ],
-    packages: ['@clr/angular/ai', '@clr/angular/utils'],
+    packages: ['@clr/angular/ai'],
   },
   {
     name: 'ClrContextModule',
@@ -212,7 +153,7 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
   },
   {
     name: 'ClrContextRedact',
-    file: 'projects/angular/utils/context/marks.ts',
+    file: 'projects/angular/ai/contextual/marks.ts',
     doc: 'Withholds the values and text of the element and everything inside it from AI page context, by setting\n`data-clr-context-redact`. The element is still described, so an agent knows the value is withheld.',
     tags: [],
     kind: 'directive',
@@ -226,12 +167,12 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
         tags: [],
       },
     ],
-    packages: ['@clr/angular/ai', '@clr/angular/utils'],
+    packages: ['@clr/angular/ai'],
   },
   {
     name: 'ClrContextService',
     file: 'projects/angular/ai/contextual/providers/contextual-engine.service.ts',
-    doc: 'Reads the current page for an AI agent: the application, the view, the route and the rendered components.',
+    doc: 'Reads the current page for an AI agent: the title, the URL, the route and the rendered components.',
     tags: [],
     kind: 'service',
     signature: 'export class ClrContextService',
@@ -253,7 +194,7 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
   },
   {
     name: 'ClrContextSnapshotOptions',
-    file: 'projects/angular/utils/context/context.interface.ts',
+    file: 'projects/angular/ai/contextual/interfaces/context.interface.ts',
     doc: 'What a snapshot describes.',
     tags: [],
     kind: 'interface',
@@ -290,7 +231,7 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
         tags: [],
       },
     ],
-    packages: ['@clr/angular/ai', '@clr/angular/utils'],
+    packages: ['@clr/angular/ai'],
   },
   {
     name: 'ClrPageContext',
@@ -304,12 +245,6 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
         name: 'schemaVersion',
         signature: 'schemaVersion: string',
         doc: 'Version of the snapshot format; it changes when a field changes meaning.',
-        tags: [],
-      },
-      {
-        name: 'application',
-        signature: 'application: ClrApplicationContext',
-        doc: "The application, from `provideClrContext({ application })`; the page's host name when none is configured.",
         tags: [],
       },
       {
@@ -353,7 +288,7 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
   },
   {
     name: 'ClrPublishedContext',
-    file: 'projects/angular/utils/context/context.interface.ts',
+    file: 'projects/angular/ai/contextual/interfaces/context.interface.ts',
     doc: 'Context that application code publishes: a node as {@link ClrComponentContext} describes it, without a `ref`.',
     tags: [],
     kind: 'interface',
@@ -390,7 +325,7 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
         tags: [],
       },
     ],
-    packages: ['@clr/angular/ai', '@clr/angular/utils'],
+    packages: ['@clr/angular/ai'],
   },
   {
     name: 'ClrRouteContext',
@@ -416,18 +351,6 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
         name: 'params',
         signature: 'params?: Record<string, string>',
         doc: 'Route parameters of the active route chain.',
-        tags: [],
-      },
-      {
-        name: 'queryParams',
-        signature: 'queryParams?: Record<string, string | string[]>',
-        doc: 'Query parameters of the current URL.',
-        tags: [],
-      },
-      {
-        name: 'data',
-        signature: 'data?: Record<string, unknown>',
-        doc: 'JSON-serializable subset of the route `data` of the active route chain.',
         tags: [],
       },
     ],

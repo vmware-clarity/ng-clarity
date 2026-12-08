@@ -4,35 +4,12 @@
 
 ```ts
 
-import { AfterViewInit } from '@angular/core';
-import { AnimationCallbackEvent } from '@angular/core';
-import { CdkDrag } from '@angular/cdk/drag-drop';
-import { CdkTrapFocus } from '@angular/cdk/a11y';
-import { ElementRef } from '@angular/core';
 import { EnvironmentProviders } from '@angular/core';
-import { EventEmitter } from '@angular/core';
-import { FactoryProvider } from '@angular/core';
-import { FormGroup } from '@angular/forms';
 import * as i0 from '@angular/core';
-import * as i2_2 from '@angular/common';
-import { InjectionToken } from '@angular/core';
-import { Injector } from '@angular/core';
 import { InputSignal } from '@angular/core';
 import { InputSignalWithTransform } from '@angular/core';
-import { NgZone } from '@angular/core';
-import { Observable } from 'rxjs';
-import { Observer } from 'rxjs';
-import { OnChanges } from '@angular/core';
 import { OnDestroy } from '@angular/core';
 import { OnInit } from '@angular/core';
-import { QueryList } from '@angular/core';
-import { Renderer2 } from '@angular/core';
-import { SimpleChanges } from '@angular/core';
-import { Subject } from 'rxjs';
-import { Subscription } from 'rxjs';
-import { TemplateRef } from '@angular/core';
-import { Type } from '@angular/core';
-import { ViewContainerRef } from '@angular/core';
 
 // @public
 export const CLR_CONTEXT_IGNORE_ATTRIBUTE = "data-clr-context-ignore";
@@ -42,12 +19,6 @@ export const CLR_CONTEXT_REDACT_ATTRIBUTE = "data-clr-context-redact";
 
 // @public
 export const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>>;
-
-// @public
-export interface ClrApplicationContext {
-    id: string;
-    version?: string;
-}
 
 // @public
 export interface ClrComponentContext {
@@ -82,15 +53,7 @@ export type ClrContextAnnotation = Partial<ClrPublishedContext> | (() => Partial
 
 // @public
 export interface ClrContextConfig {
-    application?: ClrApplicationContext;
-    extractors?: ClrContextDomExtractor[];
     scope?: ClrContextSnapshotOptions;
-}
-
-// @public
-export interface ClrContextDomExtractor {
-    extract(element: HTMLElement, options: Required<ClrContextSnapshotOptions>): ClrPublishedContext | null;
-    selector: string;
 }
 
 // @public
@@ -114,10 +77,8 @@ export class ClrContextModule {
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrContextModule, never>;
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<ClrContextModule>;
-    // Warning: (ae-forgotten-export) The symbol "i2" needs to be exported by the entry point clr-angular-ai.d.ts
-    //
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrContextModule, never, [typeof ClrContext, typeof i2.ClrContextIgnore, typeof i2.ClrContextRedact], [typeof ClrContext, typeof i2.ClrContextIgnore, typeof i2.ClrContextRedact]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrContextModule, never, [typeof ClrContext, typeof ClrContextIgnore, typeof ClrContextRedact], [typeof ClrContext, typeof ClrContextIgnore, typeof ClrContextRedact]>;
 }
 
 // @public
@@ -157,7 +118,6 @@ export interface ClrContextSnapshotOptions {
 
 // @public
 export interface ClrPageContext {
-    application: ClrApplicationContext;
     collectedAt: string;
     components: ClrComponentContext[];
     route?: ClrRouteContext;
@@ -178,10 +138,8 @@ export interface ClrPublishedContext {
 
 // @public
 export interface ClrRouteContext {
-    data?: Record<string, unknown>;
     params?: Record<string, string>;
     path?: string;
-    queryParams?: Record<string, string | string[]>;
     url: string;
 }
 

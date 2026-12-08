@@ -67,7 +67,9 @@
         What is not rendered, such as rows a virtual scroller has not drawn, or a chart drawn on a
         <code cds-text="code">canvas</code>. Add those with an annotation.
       </li>
-      <li>Closed shadow roots and cross-origin frames. Open shadow roots and same-origin frames are read.</li>
+      <li>
+        Closed shadow roots, and what is inside frames. Open shadow roots are read; a frame is reported by its name.
+      </li>
       <li>
         Hidden text that <code cds-text="code">aria-labelledby</code> or
         <code cds-text="code">aria-describedby</code> points at. No user sees it, so it could carry instructions meant
@@ -234,26 +236,9 @@
 
     <h2 id="contributing" class="clr-mt-48px" cds-text="title">Other ways to add context</h2>
     <p class="clr-mt-16px" cds-text="body">
-      <code cds-text="code">[clrContext]</code> covers most needs. Use one of these when it does not fit:
+      <code cds-text="code">[clrContext]</code> covers most needs. When a component of yours holds state its markup does
+      not show, publish it from code with <code cds-text="code">ClrContextService.publish()</code>.
     </p>
-    <table class="table clr-mt-16px">
-      <thead>
-        <tr>
-          <th class="left">When</th>
-          <th class="left">Use</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="left">A component of yours holds state its markup does not show</td>
-          <td class="left"><code cds-text="code">ClrContextService.publish()</code></td>
-        </tr>
-        <tr>
-          <td class="left">Markup you cannot change has no role or name</td>
-          <td class="left">An extractor in <code cds-text="code">provideClrContext()</code></td>
-        </tr>
-      </tbody>
-    </table>
 
     <h3 data-toc-item id="element-context" class="clr-mt-32px" cds-text="section">Publish a component's state</h3>
     <p class="clr-mt-16px" cds-text="body">
@@ -262,17 +247,6 @@
     </p>
     <div class="clr-mt-16px">
       <app-code-snippet [code]="elementContextExample" language="typescript"></app-code-snippet>
-    </div>
-
-    <h3 data-toc-item id="other-ui-libraries" class="clr-mt-32px" cds-text="section">
-      Describe markup without semantics
-    </h3>
-    <p class="clr-mt-16px" cds-text="body">
-      An extractor's result replaces the element's node, and the engine does not read inside the element. Return the
-      children you want kept.
-    </p>
-    <div class="clr-mt-16px">
-      <app-code-snippet [code]="extractorExample" language="typescript"></app-code-snippet>
     </div>
   </app-doc-tab>
 

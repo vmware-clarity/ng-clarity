@@ -6,9 +6,9 @@
  */
 
 import { NgModule } from '@angular/core';
-import { ClrContextIgnore, ClrContextRedact } from '@clr/angular/utils';
 
 import { ClrContext } from './context';
+import { ClrContextIgnore, ClrContextRedact } from './marks';
 
 /** Makes the standalone `clrContext`, `clrContextIgnore` and `clrContextRedact` directives available to NgModule applications. */
 @NgModule({

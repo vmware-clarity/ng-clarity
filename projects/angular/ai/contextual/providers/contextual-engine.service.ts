@@ -13,13 +13,11 @@ import { CLR_CONTEXT_CONFIG, ClrContextConfig } from './provide-context';
 import { annotate } from '../dom/annotations';
 import { collectContextTreeWithin } from '../dom/walk';
 import {
-  ClrApplicationContext,
   ClrContextSnapshotOptions,
   ClrPageContext,
   ClrPublishedContext,
   ClrRouteContext,
 } from '../interfaces/context.interface';
-import { jsonSafe, ROUTE_DATA_DEPTH } from '../json-safe';
 import { CLR_PAGE_CONTEXT_SCHEMA_VERSION } from '../schema';
 import {
   ResolvedSnapshotOptions,
@@ -28,7 +26,7 @@ import {
   withCallOptions,
 } from '../snapshot-options';
 
-/** Reads the current page for an AI agent: the application, the view, the route and the rendered components. */
+/** Reads the current page for an AI agent: the title, the URL, the route and the rendered components. */
 @Injectable({ providedIn: 'root' })
 export class ClrContextService {
   private readonly config: ClrContextConfig = inject(CLR_CONTEXT_CONFIG, { optional: true }) ?? {};
@@ -55,12 +53,11 @@ export class ClrContextService {
     return Promise.resolve(this.read(scope));
   }
 
-  /** The application and the route, with nothing about the page yet. */
+  /** The route, with nothing about the page yet. */
   private viewSnapshot(): ClrPageContext {
     const route = this.routeContext();
     const snapshot: ClrPageContext = {
       schemaVersion: CLR_PAGE_CONTEXT_SCHEMA_VERSION,
-      application: this.applicationContext(),
       title: '',
       components: [],
       collectedAt: new Date().toISOString(),
@@ -81,22 +78,13 @@ export class ClrContextService {
     snapshot.title = this.document.title;
     snapshot.url = this.currentUrl();
     if (isPlatformBrowser(this.platformId)) {
-      const tree = collectContextTreeWithin(this.document, resolved, this.config.extractors ?? []);
+      const tree = collectContextTreeWithin(this.document, resolved);
       snapshot.components = tree.components;
       if (tree.truncated) {
         snapshot.truncated = true;
       }
     }
     return snapshot;
-  }
-
-  private applicationContext(): ClrApplicationContext {
-    const application = this.config.application;
-    if (!application) {
-      return { id: this.document.location?.hostname ?? '' };
-    }
-    const { id, version } = application;
-    return version ? { id, version } : { id };
   }
 
   private currentUrl(): string | undefined {
@@ -113,7 +101,6 @@ export class ClrContextService {
     }
     const pathSegments: string[] = [];
     const params: Record<string, string> = {};
-    const data: Record<string, unknown> = {};
     let route: ActivatedRouteSnapshot | null = this.router.routerState.snapshot.root;
     while (route) {
       if (route.routeConfig?.path) {
@@ -123,25 +110,11 @@ export class ClrContextService {
         pathSegments.push(...route.url.map(() => '*'));
       }
       Object.assign(params, route.params);
-      // `route.data` on the snapshot also carries resolver results, which are application data.
-      for (const [key, value] of Object.entries(route.routeConfig?.data ?? {})) {
-        const serializable = jsonSafe(value, ROUTE_DATA_DEPTH);
-        if (serializable !== undefined) {
-          data[key] = serializable;
-        }
-      }
       route = route.firstChild;
     }
     const context: ClrRouteContext = { url: this.router.url, path: pathSegments.join('/') };
     if (Object.keys(params).length) {
       context.params = params;
-    }
-    const queryParams = this.router.routerState.snapshot.root.queryParams;
-    if (Object.keys(queryParams).length) {
-      context.queryParams = { ...queryParams };
-    }
-    if (Object.keys(data).length) {
-      context.data = data;
     }
     return context;
   }

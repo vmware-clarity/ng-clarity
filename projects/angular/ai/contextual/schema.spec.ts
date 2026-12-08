@@ -13,7 +13,6 @@ import { onTestFinished } from 'vitest';
 
 import { ClrComponentContext, ClrPageContext } from './interfaces/context.interface';
 import { ClrContextService } from './providers/contextual-engine.service';
-import { provideClrContext } from './providers/provide-context';
 import { CLR_PAGE_CONTEXT_SCHEMA } from './schema';
 
 @Component({ template: '', changeDetection: ChangeDetectionStrategy.Eager })
@@ -51,10 +50,7 @@ describe('CLR_PAGE_CONTEXT_SCHEMA', () => {
 
   function engineWith() {
     TestBed.configureTestingModule({
-      providers: [
-        provideClrContext({ application: { id: 'inventory' } }),
-        provideRouter([{ path: 'hosts', component: RoutedComponent }]),
-      ],
+      providers: [provideRouter([{ path: 'hosts', component: RoutedComponent }])],
     });
     return TestBed.inject(ClrContextService);
   }
@@ -70,13 +66,13 @@ describe('CLR_PAGE_CONTEXT_SCHEMA', () => {
     expectValid(snapshot);
   });
 
-  it('describes a route with repeated query parameters', async () => {
+  it('describes a route', async () => {
     const engine = engineWith();
 
     await TestBed.inject(Router).navigateByUrl('/hosts?tag=a&tag=b&page=2');
     const snapshot = await engine.snapshot();
 
-    expect(snapshot.route?.queryParams).toEqual({ tag: ['a', 'b'], page: '2' });
+    expect(snapshot.route?.path).toBe('hosts');
     expectValid(snapshot);
   });
 
@@ -87,7 +83,7 @@ describe('CLR_PAGE_CONTEXT_SCHEMA', () => {
   it('accepts fields a later release adds at any level, so an older consumer keeps validating', async () => {
     const snapshot = await engineWith().snapshot();
 
-    expectValid({ ...snapshot, application: { ...snapshot.application, addedLater: true } });
+    expectValid({ ...snapshot, route: { ...snapshot.route, url: '/', addedLater: true } });
     expectValid({ ...snapshot, components: [{ type: 'button', addedLater: true }] });
   });
 
@@ -113,7 +109,6 @@ type RequiredKeys<T> = { [K in keyof T]-?: object extends Pick<T, K> ? never : K
 describe('CLR_PAGE_CONTEXT_SCHEMA and the TypeScript types', () => {
   const page: Keys<ClrPageContext> = {
     schemaVersion: true,
-    application: true,
     title: true,
     url: true,
     route: true,
@@ -124,7 +119,6 @@ describe('CLR_PAGE_CONTEXT_SCHEMA and the TypeScript types', () => {
   const component: Keys<ClrComponentContext> = { type: true, element: true, label: true, state: true, children: true };
   const required: Record<RequiredKeys<ClrPageContext>, true> = {
     schemaVersion: true,
-    application: true,
     title: true,
     components: true,
     collectedAt: true,

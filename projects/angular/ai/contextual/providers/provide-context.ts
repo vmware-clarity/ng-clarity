@@ -7,17 +7,12 @@
 
 import { EnvironmentProviders, InjectionToken, makeEnvironmentProviders } from '@angular/core';
 
-import { ClrContextDomExtractor } from '../dom/dom-context-collector';
-import { ClrApplicationContext, ClrContextSnapshotOptions } from '../interfaces/context.interface';
+import { ClrContextSnapshotOptions } from '../interfaces/context.interface';
 
 /** How the application wants its context read, given once with `provideClrContext()`. */
 export interface ClrContextConfig {
-  /** The application every snapshot describes. Default: the page's host name. */
-  application?: ClrApplicationContext;
   /** What every snapshot reads. Default: the whole page. */
   scope?: ClrContextSnapshotOptions;
-  /** Describe markup with neither a role nor an accessible name, such as other libraries' components. */
-  extractors?: ClrContextDomExtractor[];
 }
 
 /**

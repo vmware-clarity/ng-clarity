@@ -6,7 +6,7 @@
  */
 
 /**
- * Writes interface.data.ts: every export of @clr/angular/ai and of the context helpers in @clr/angular/utils,
+ * Writes interface.data.ts: every export of @clr/angular/ai,
  * with its signature and documentation, read from the sources by the TypeScript compiler.
  *
  * Run from the repository root: node projects/demo/src/app/contextual/interface/generate-interface.mjs
@@ -19,10 +19,7 @@ import ts from 'typescript';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../../../../../..');
-const ENTRIES = [
-  { pkg: '@clr/angular/ai', file: 'projects/angular/ai/index.ts' },
-  { pkg: '@clr/angular/utils', file: 'projects/angular/utils/context/index.ts' },
-];
+const ENTRIES = [{ pkg: '@clr/angular/ai', file: 'projects/angular/ai/index.ts' }];
 const LIFECYCLE = new Set(['ngOnInit', 'ngOnDestroy', 'ngOnChanges', 'ngAfterViewInit', 'constructor']);
 
 const config = ts.readConfigFile(join(root, 'tsconfig.json'), ts.sys.readFile).config;

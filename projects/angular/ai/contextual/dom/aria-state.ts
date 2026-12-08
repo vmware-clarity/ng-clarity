@@ -6,9 +6,11 @@
  */
 
 import { getAriaReferenceIds } from '@angular/cdk/a11y';
-import { CLR_CONTEXT_REDACT_ATTRIBUTE, ClrComponentContext } from '@clr/angular/utils';
 
+import { ClrComponentContext } from '../interfaces/context.interface';
+import { CLR_CONTEXT_REDACT_ATTRIBUTE } from '../marks';
 import { closestAcrossShadow } from './shadow';
+import type { ResolvedSnapshotOptions } from '../snapshot-options';
 import {
   CONTENT_STATE_KEYS,
   ENUM_ATTRIBUTES,
@@ -24,7 +26,6 @@ import {
 import { CONTENT_ROLES } from './tables/roles';
 import { accessibleText, referencedText, truncate } from './text';
 import { isHiddenFromContext, isRedactedWithin } from './visibility';
-import type { ResolvedSnapshotOptions } from '../snapshot-options';
 import { mapTree } from '../tree';
 
 export function ariaEnumValue(element: Element, attribute: string): string | null {

@@ -6,7 +6,7 @@
   -->
 <p class="clr-mt-24px" cds-text="body">
   Most applications need only a few of these: <code cds-text="code">ClrContextService</code> to read the page,
-  <code cds-text="code">provideClrContext(&#123; application &#125;)</code> to name the application, and
+  <code cds-text="code">provideClrContext(&#123; scope &#125;)</code> to set what every snapshot reads, and
   <code cds-text="code">clrContextRedact</code> for fields that hold secrets. Everything else is for finer control.
 </p>
 
@@ -64,25 +64,6 @@
       <td class="left"><b cds-text="medium">scope</b></td>
       <td class="left clr-hidden-xs-down">the whole page</td>
       <td class="left">What every snapshot reads, as snapshot options (see Snapshot options below).</td>
-    </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">extractors</b></td>
-      <td class="left clr-hidden-xs-down"><code cds-text="code">[]</code></td>
-      <td class="left">
-        Describe markup the engine cannot understand on its own, such as an element from another library with no role
-        and no name. Each is a <code cds-text="code">ClrContextDomExtractor</code>: a
-        <code cds-text="code">selector</code> and an <code cds-text="code">extract(element, options)</code> function.
-        Its answer replaces the element and everything inside it.
-      </td>
-    </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">application</b></td>
-      <td class="left clr-hidden-xs-down">the host name</td>
-      <td class="left">
-        Names the application: a <code cds-text="code">ClrApplicationContext</code> with an
-        <code cds-text="code">id</code>, such as <code cds-text="code">'inventory'</code>, and an optional
-        <code cds-text="code">version</code>.
-      </td>
     </tr>
   </tbody>
 </table>
@@ -266,14 +247,6 @@
       <td class="left">The snapshot format's version. New fields can appear without it changing.</td>
     </tr>
     <tr>
-      <td class="left"><b cds-text="medium">application</b></td>
-      <td class="left clr-hidden-xs-down"><code cds-text="code">ClrApplicationContext</code></td>
-      <td class="left">
-        The application's <code cds-text="code">id</code> and <code cds-text="code">version</code>. The id is the page's
-        host name when none is configured.
-      </td>
-    </tr>
-    <tr>
       <td class="left"><b cds-text="medium">title, url</b></td>
       <td class="left clr-hidden-xs-down">String</td>
       <td class="left">The document title and the current URL.</td>
@@ -281,7 +254,7 @@
     <tr>
       <td class="left"><b cds-text="medium">route</b></td>
       <td class="left clr-hidden-xs-down"><code cds-text="code">ClrRouteContext</code></td>
-      <td class="left">With the router: the route pattern, its parameters, the query parameters and the route data.</td>
+      <td class="left">With the router: the URL, the route pattern and its parameters.</td>
     </tr>
     <tr>
       <td class="left"><b cds-text="medium">components</b></td>
@@ -356,6 +329,6 @@
 
 <h3 cds-text="section" class="clr-mt-32px"><code cds-text="code">ClrPublishedContext</code></h3>
 <p class="clr-mt-16px" cds-text="body">
-  What <code cds-text="code">publish()</code> and extractors return: a node as
+  What <code cds-text="code">[clrContext]</code> and <code cds-text="code">publish()</code> give: a node as
   <code cds-text="code">ClrComponentContext</code> describes it, whose children are published contexts too.
 </p>

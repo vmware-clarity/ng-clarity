@@ -6,8 +6,8 @@
  */
 
 import { getAriaReferenceIds } from '@angular/cdk/a11y';
-import { isContextHidden } from '@clr/angular/utils';
 
+import { isContextHidden } from '../marks';
 import { readScope } from './read-scope';
 import { closestAcrossShadow, idScope, IdScope, renderedChildNodes } from './shadow';
 import { ACTION_SELECTOR } from './tables/selectors';

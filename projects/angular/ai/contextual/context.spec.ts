@@ -7,7 +7,6 @@
 
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { publishElementContext } from '@clr/angular/utils';
 
 import { ClrContext } from './context';
 import { ClrContextModule } from './contextual.module';
@@ -65,14 +64,6 @@ describe('ClrContext directive', () => {
     expect(nodeLabelled('User management')).toEqual(
       expect.objectContaining({ type: 'section', label: 'User management', state: { cluster: 'alpha' } })
     );
-  });
-
-  it('merges with what a component publishes on the same element', () => {
-    const section: Element = fixture.nativeElement.querySelector('section');
-    const unpublish = publishElementContext(section, () => ({ state: { total: 3, owner: 'ada' } }));
-
-    expect(nodeLabelled('User management')?.state).toEqual({ cluster: 'alpha', total: 3, owner: 'ada' });
-    unpublish();
   });
 
   it('reads its binding at snapshot time', () => {

@@ -5,8 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrComponentContext } from '@clr/angular/utils';
-
+import { ClrComponentContext } from './interfaces/context.interface';
 import { mapTree } from './tree';
 
 describe('mapTree', () => {

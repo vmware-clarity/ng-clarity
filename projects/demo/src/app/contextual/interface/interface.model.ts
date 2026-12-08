@@ -46,14 +46,7 @@ export const INTERFACE_AREAS: InterfaceArea[] = [
     id: 'read',
     title: 'Read the page',
     summary: 'The entry point: provide the configuration once, then take a snapshot whenever an agent needs one.',
-    names: [
-      'provideClrContext',
-      'ClrContextConfig',
-      'ClrContextService',
-      'ClrApplicationContext',
-      'ClrContextSnapshotOptions',
-      'ClrContextDomExtractor',
-    ],
+    names: ['provideClrContext', 'ClrContextConfig', 'ClrContextService', 'ClrContextSnapshotOptions'],
   },
   {
     id: 'snapshot',
@@ -76,11 +69,5 @@ export const INTERFACE_AREAS: InterfaceArea[] = [
       'CLR_CONTEXT_IGNORE_ATTRIBUTE',
       'CLR_CONTEXT_REDACT_ATTRIBUTE',
     ],
-  },
-  {
-    id: 'authoring',
-    title: 'Component authoring',
-    summary: 'Helpers in @clr/angular/utils that Clarity components use to describe themselves.',
-    names: [],
   },
 ];

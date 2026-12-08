@@ -6,65 +6,32 @@
  */
 
 import { isDevMode } from '@angular/core';
-import { ClrComponentContext, ClrPublishedContext, elementContextOf } from '@clr/angular/utils';
 
 import { truncate } from './text';
+import { ClrComponentContext, ClrPublishedContext } from '../interfaces/context.interface';
 import { defineOwn, jsonSafe, STATE_DEPTH } from '../json-safe';
 import type { ResolvedSnapshotOptions } from '../snapshot-options';
 
-/** Whether a component published context for the element. */
-export function hasElementContext(element: Element): boolean {
-  return elementContextOf(element) !== undefined;
-}
-
-/** Reads an element's published context. A callback that throws counts as nothing, with a dev-mode warning. */
-export function readClrElementContext(
-  element: Element,
-  options: ResolvedSnapshotOptions
-): Partial<ClrComponentContext> | null {
-  const callback = elementContextOf(element);
-  if (typeof callback !== 'function') {
-    return null;
-  }
-  try {
-    const published = callback(options);
-    return published && typeof published === 'object' ? (published as Partial<ClrComponentContext>) : null;
-  } catch (error) {
-    warnLeftOut(element, error);
-    return null;
-  }
-}
-
-function warnLeftOut(element: Element, error: unknown): void {
-  if (isDevMode()) {
-    console.warn(
-      `The context <${element.tagName.toLowerCase()}> published could not be read and was left out of the snapshot.`,
-      error
-    );
-  }
-}
-
-/**
- * Merges the element's annotation, then its published context, over the DOM-extracted one; published values
- * win.
- */
+/** Merges the element's annotation over the DOM-extracted context; annotated values win. */
 export function mergeElementContext(
   base: ClrComponentContext,
   element: Element,
   options: ResolvedSnapshotOptions,
-  annotation: Partial<ClrPublishedContext> | null = null
+  annotation: Partial<ClrPublishedContext> | null
 ): ClrComponentContext {
-  const published = readClrElementContext(element, options);
-  if (!published && !annotation) {
+  if (!annotation) {
     return base;
   }
   let own: Partial<ClrComponentContext>;
   try {
-    const annotated = annotation ? publishedParts(annotation, options, PUBLISHED_DEPTH) : {};
-    const component = published ? publishedParts(published, options, PUBLISHED_DEPTH) : {};
-    own = { ...annotated, ...component, state: { ...annotated.state, ...component.state } };
+    own = publishedParts(annotation, options, PUBLISHED_DEPTH);
   } catch (error) {
-    warnLeftOut(element, error);
+    if (isDevMode()) {
+      console.warn(
+        `The context of <${element.tagName.toLowerCase()}> could not be read and was left out of the snapshot.`,
+        error
+      );
+    }
     return base;
   }
   const merged: ClrComponentContext = { ...base, state: { ...base.state, ...own.state } };
@@ -89,7 +56,7 @@ const PUBLISHED_DEPTH = 4;
  * A node as application code published it, reduced to plain, budgeted, serialisable data.
  * A snapshot is data other code serialises and sends, so anything else is dropped.
  */
-export function publishedNode(
+function publishedNode(
   value: unknown,
   options: ResolvedSnapshotOptions,
   depth = PUBLISHED_DEPTH
@@ -127,10 +94,10 @@ function publishedParts(value: unknown, options: ResolvedSnapshotOptions, depth:
   const ownState: Record<string, unknown> = {};
   const parts: Partial<ClrComponentContext> = { state: ownState };
   if (typeof source['type'] === 'string' && source['type']) {
-    parts.type = truncate(source['type'], MAX_TYPE_LENGTH);
+    parts.type = source['type'];
   }
   if (typeof source['element'] === 'string' && source['element']) {
-    parts.element = truncate(source['element'], MAX_TYPE_LENGTH);
+    parts.element = source['element'];
   }
   if (typeof source['label'] === 'string') {
     parts.label = truncate(source['label'], options.maxTextLength);
@@ -151,5 +118,3 @@ function publishedParts(value: unknown, options: ResolvedSnapshotOptions, depth:
   }
   return parts;
 }
-
-const MAX_TYPE_LENGTH = 64;

@@ -5,7 +5,6 @@
   "type": "object",
   "required": [
     "schemaVersion",
-    "application",
     "title",
     "components",
     "collectedAt"
@@ -13,20 +12,6 @@
   "properties": {
     "schemaVersion": {
       "const": "1"
-    },
-    "application": {
-      "type": "object",
-      "required": [
-        "id"
-      ],
-      "properties": {
-        "id": {
-          "type": "string"
-        },
-        "version": {
-          "type": "string"
-        }
-      }
     },
     "title": {
       "type": "string"
@@ -48,12 +33,6 @@
         },
         "params": {
           "$ref": "#/$defs/strings"
-        },
-        "queryParams": {
-          "$ref": "#/$defs/queryParams"
-        },
-        "data": {
-          "type": "object"
         }
       }
     },
@@ -75,22 +54,6 @@
       "type": "object",
       "additionalProperties": {
         "type": "string"
-      }
-    },
-    "queryParams": {
-      "type": "object",
-      "additionalProperties": {
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        ]
       }
     },
     "component": {

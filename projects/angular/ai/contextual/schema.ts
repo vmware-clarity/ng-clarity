@@ -22,14 +22,9 @@ export const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>> = {
   $id: 'https://clarity.design/schemas/page-context-1.schema.json',
   title: 'ClrPageContext',
   type: 'object',
-  required: ['schemaVersion', 'application', 'title', 'components', 'collectedAt'],
+  required: ['schemaVersion', 'title', 'components', 'collectedAt'],
   properties: {
     schemaVersion: { const: CLR_PAGE_CONTEXT_SCHEMA_VERSION },
-    application: {
-      type: 'object',
-      required: ['id'],
-      properties: { id: { type: 'string' }, version: { type: 'string' } },
-    },
     title: { type: 'string' },
     url: { type: 'string' },
     route: {
@@ -39,8 +34,6 @@ export const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>> = {
         url: { type: 'string' },
         path: { type: 'string' },
         params: { $ref: '#/$defs/strings' },
-        queryParams: { $ref: '#/$defs/queryParams' },
-        data: { type: 'object' },
       },
     },
     components: { type: 'array', items: { $ref: '#/$defs/component' } },
@@ -49,11 +42,6 @@ export const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>> = {
   },
   $defs: {
     strings: { type: 'object', additionalProperties: { type: 'string' } },
-    // A repeated query key is reported as a list.
-    queryParams: {
-      type: 'object',
-      additionalProperties: { anyOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }] },
-    },
     component: {
       type: 'object',
       required: ['type'],

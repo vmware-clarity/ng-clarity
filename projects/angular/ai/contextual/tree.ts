@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrComponentContext } from '@clr/angular/utils';
+import { ClrComponentContext } from './interfaces/context.interface';
 
 /**
  * `nodes` with `reshape` applied to every node, top down, on an explicit stack, so a tree of any depth fits.
@@ -31,4 +31,9 @@ export function mapTree(
     }
   }
   return result;
+}
+
+/** `nodes` without those of an `excluded` type, which go with their children. For trees that are not walked: annotated children. */
+export function withoutTypes(nodes: ClrComponentContext[], excluded: ReadonlySet<string>): ClrComponentContext[] {
+  return mapTree(nodes, node => (excluded.has(node.type) ? null : node));
 }

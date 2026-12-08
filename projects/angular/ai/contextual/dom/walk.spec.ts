@@ -5,11 +5,10 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrComponentContext, ClrContextSnapshotOptions, publishElementContext } from '@clr/angular/utils';
-
 import { annotate } from './annotations';
 import { withoutValues } from './aria-state';
 import { ClrContextTreeResult, collectContextTreeWithin } from './walk';
+import { ClrComponentContext, ClrContextSnapshotOptions } from '../interfaces/context.interface';
 import { ResolvedSnapshotOptions, resolveSnapshotOptions } from '../snapshot-options';
 
 /** The element each spec renders into, attached to the page for the spec's duration. */
@@ -301,21 +300,6 @@ describe('collectContextTreeWithin', () => {
     expect(inner.children?.map(item => item.label)).toEqual(['esx-01', 'esx-02']);
   });
 
-  it('describes the contents of an element whose extractor throws or declines, and ignores one with a bad selector', () => {
-    container.innerHTML = '<my-widget><button>Inside</button></my-widget>';
-    const throwing = {
-      selector: 'my-widget',
-      extract: () => {
-        throw new Error('boom');
-      },
-    };
-    const declining = { selector: 'my-widget', extract: (): null => null };
-    const broken = { selector: '[[[', extract: () => ({ type: 'never' }) };
-    for (const extractors of [[throwing], [declining], [broken]]) {
-      expect(types(collectContextTreeWithin(container, budgets(), extractors).components)).toEqual(['button']);
-    }
-  });
-
   it('skips a container that carries neither role nor name', () => {
     expect(collect('<div class="card"></div>')).toEqual([]);
   });
@@ -358,17 +342,6 @@ describe('collectContextTreeWithin', () => {
     const [button] = collect('<button>Add <span role="img" aria-label="plus"></span></button>');
     expect(button.type).toBe('button');
     expect(button.children).toBeUndefined();
-  });
-
-  it('lets a custom extractor describe an element the collector would not understand', () => {
-    container.innerHTML = '<chat-log><div>a</div><div>b</div></chat-log>';
-    const nodes = collectContextTreeWithin(container, budgets(), [
-      {
-        selector: 'chat-log',
-        extract: element => ({ type: 'chat-log', state: { messages: element.children.length } }),
-      },
-    ]).components;
-    expect(nodes[0]).toEqual({ type: 'chat-log', state: { messages: 2 } });
   });
 
   it('walks a grid row by row', () => {
@@ -505,7 +478,7 @@ describe('collectContextTreeWithin, collections', () => {
 
   it('keeps a list item that has state of its own to report', () => {
     container.innerHTML = '<ul><li>Provision</li><li>Configure</li></ul>';
-    publishElementContext(container.querySelector('li') as Element, () => ({
+    annotate(container.querySelector('li') as Element, () => ({
       state: { status: 'success' },
     }));
     const [list] = collectContextTreeWithin(container, budgets()).components;
@@ -522,27 +495,6 @@ describe('collectContextTreeWithin, collections', () => {
     expect(JSON.stringify(field)).not.toContain('hunter2');
   });
 
-  it('does not run an extractor inside a sensitive region, so none of its state gets out', () => {
-    container.innerHTML = '<div data-clr-context-redact><my-field data-value="4111 1111"></my-field></div>';
-    const extractor = {
-      selector: 'my-field, [data-clr-context-redact]',
-      extract: (element: HTMLElement) => ({
-        type: 'textbox',
-        state: { value: element.getAttribute('data-value'), secret: 's3cr3t' },
-      }),
-    };
-    const tree = collectContextTreeWithin(container, budgets(), [extractor]);
-    expect(JSON.stringify(tree)).not.toContain('4111');
-    expect(JSON.stringify(tree)).not.toContain('s3cr3t');
-  });
-
-  it('leaves out an element of an excluded role before an extractor describes it as something else', () => {
-    container.innerHTML = '<nav aria-label="Main"><a href="/hosts">Hosts</a></nav>';
-    const extractor = { selector: 'nav', extract: () => ({ type: 'group', label: 'Navigation menu' }) };
-    const tree = collectContextTreeWithin(container, budgets({ excludeTypes: ['navigation'] }), [extractor]);
-    expect(tree.components).toEqual([]);
-  });
-
   it('leaves the text of an excluded role out of a paragraph and out of a list', () => {
     const nodes = collect(
       `<p>Total due <span role="note">internal ref 77</span></p>
@@ -555,7 +507,7 @@ describe('collectContextTreeWithin, collections', () => {
 
   it('merges what a multi-part component publishes onto the component, not onto each part', () => {
     container.innerHTML = '<my-grid><div role="grid"></div><my-grid-footer>2 of 40</my-grid-footer></my-grid>';
-    publishElementContext(container.querySelector('my-grid') as Element, () => ({
+    annotate(container.querySelector('my-grid') as Element, () => ({
       state: { rowCount: 40 },
     }));
     const [widget] = collectContextTreeWithin(container, budgets()).components;
@@ -567,7 +519,7 @@ describe('collectContextTreeWithin, collections', () => {
 
   it('leaves excluded types out of published children, with their own children', () => {
     container.innerHTML = '<my-tree aria-label="Tree"></my-tree>';
-    publishElementContext(container.querySelector('my-tree') as Element, () => ({
+    annotate(container.querySelector('my-tree') as Element, () => ({
       type: 'tree',
       children: [
         { type: 'table', label: 'Hidden', children: [{ type: 'row', label: 'Inside hidden' }] },
@@ -580,20 +532,18 @@ describe('collectContextTreeWithin, collections', () => {
     expect(tree.children).toEqual([{ type: 'row', label: 'Kept' }]);
   });
 
-  it('leaves out what a component fails to publish, and says so on the console in development', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+  it('leaves out an annotation that fails to read', () => {
     container.innerHTML = '<my-widget aria-label="Widget"><button>Go</button></my-widget>';
-    publishElementContext(container.querySelector('my-widget') as Element, () => {
+    annotate(container.querySelector('my-widget') as Element, () => {
       throw new Error('publisher broke');
     });
 
     expect(collectContextTreeWithin(container, budgets()).components.map(node => node.element)).toEqual(['my-widget']);
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining('<my-widget>'), expect.any(Error));
   });
 
   it('gives what a single-part component publishes to the part that stands in for it', () => {
     container.innerHTML = '<my-picker><input role="combobox" aria-label="Cluster" /></my-picker>';
-    publishElementContext(container.querySelector('my-picker') as Element, () => ({
+    annotate(container.querySelector('my-picker') as Element, () => ({
       state: { options: ['Alpha', 'Beta'] },
     }));
     const [node] = collectContextTreeWithin(container, budgets()).components;
@@ -726,127 +676,11 @@ describe('collectContextTreeWithin, text and frames', () => {
   });
 
   describe('frames', () => {
-    it('describes a same-origin frame in place, with its contents as children', async () => {
+    it('reports a frame by its name, without reading its content', async () => {
       await frameWith('<h1>Plugin</h1><button>Run</button>', { title: 'Inventory plugin' });
       const [frame] = collectContextTreeWithin(container, budgets()).components;
 
-      expect(frame.type).toBe('frame');
-      expect(frame.element).toBe('iframe');
-      expect(frame.label).toBe('Inventory plugin');
-      expect(types(frame.children)).toEqual(['heading', 'button']);
-    });
-
-    it('reports the frame’s document title apart from its name, when the frame itself has none', async () => {
-      await frameWith('<title>Billing</title><p>Invoices</p>');
-      const [frame] = collectContextTreeWithin(container, budgets()).components;
-
-      expect(frame.label).toBeUndefined();
-      expect(frame.state?.title).toBe('Billing');
-    });
-
-    it('does not take a name from the document title of a frame in a redacted region', async () => {
-      const region = document.createElement('div');
-      region.setAttribute('data-clr-context-redact', '');
-      container.appendChild(region);
-      await frameWith('<title>Statement 4111-2222</title><p>Balance</p>', {}, region);
-
-      expect(JSON.stringify(collectContextTreeWithin(container, budgets()).components)).not.toContain('4111');
-    });
-
-    it('honours a redaction marked on a frame document’s body or root', async () => {
-      await frameWith(
-        '<title>Account ACC-T</title><body data-clr-context-redact><label>Account <input value="ACC-1" /></label><p>ACC-P</p></body>'
-      );
-      await frameWith('<html data-clr-context-redact><body><input aria-label="Code" value="ACC-2" /></body></html>');
-      const described = collectContextTreeWithin(container, budgets()).components;
-
-      expect(JSON.stringify(described)).not.toContain('ACC-');
-      expect(described.map(frame => types(frame.children))).toEqual([['textbox'], ['textbox']]);
-      expect(described[0].children?.[0].state).toEqual({ redacted: true });
-    });
-
-    it('reports nothing inside a frame whose document ignores itself', async () => {
-      await frameWith('<body data-clr-context-ignore><p>chat transcript</p><button>Send</button></body>');
-      await frameWith('<html data-clr-context-ignore><title>Chat</title><body><p>chat transcript</p></body></html>');
-      const described = collectContextTreeWithin(container, budgets()).components;
-
-      expect(JSON.stringify(described)).not.toContain('chat');
-      expect(described.map(frame => frame.children)).toEqual([undefined, undefined]);
-    });
-
-    it('withholds the value of an editable frame whose document is redacted', async () => {
-      await frameWith('<body contenteditable data-clr-context-redact>Dear ACC-3</body>');
-      const [frame] = collectContextTreeWithin(container, budgets()).components;
-
-      expect(frame.type).toBe('textbox');
-      expect(frame.state).toEqual({ redacted: true });
-    });
-
-    it('walks frames inside frames', async () => {
-      const frame = await frameWith('<iframe title="Inner" srcdoc="<button>Deep</button>"></iframe>');
-      // The inner frame loads after the outer one: wait for it unless it already has.
-      const inner = frame.contentDocument?.querySelector('iframe') as HTMLIFrameElement;
-      if (!inner.contentDocument?.querySelector('button')) {
-        await new Promise(resolve => inner.addEventListener('load', resolve, { once: true }));
-      }
-      const [outer] = collectContextTreeWithin(container, budgets()).components;
-
-      expect(types(outer.children)).toEqual(['frame']);
-      expect(types(outer.children?.[0].children)).toEqual(['button']);
-    });
-
-    it('reports where a frame is, without the query string, and that it is still loading before it arrives', async () => {
-      const frame = document.createElement('iframe');
-      frame.title = 'Plugin';
-      frame.src = `${window.location.origin}${window.location.pathname}?token=secret#top`;
-      const loaded = new Promise<void>(resolve => frame.addEventListener('load', () => resolve(), { once: true }));
-      container.appendChild(frame);
-
-      const before = collectContextTreeWithin(container, budgets()).components[0];
-      expect(before.type).toBe('frame');
-      expect(before.state?.loading).toBe(true);
-
-      await loaded;
-      const after = collectContextTreeWithin(container, budgets()).components[0];
-      expect(after.state?.url).toBe(`${window.location.origin}${window.location.pathname}`);
-      expect(after.state?.loading).toBeUndefined();
-      frame.remove();
-    });
-
-    it('keeps a frame’s ids apart from the host’s, so a shared id folds or names nothing across the boundary', async () => {
-      await frameWith('<span id="hint">Frame hint</span><button aria-describedby="hint">In frame</button>');
-      const host = document.createElement('div');
-      host.innerHTML = '<p id="hint">Host hint</p><button aria-describedby="hint">On host</button>';
-      container.appendChild(host);
-
-      const nodes = collectContextTreeWithin(container, budgets()).components;
-      const labelled = (label: string) =>
-        JSON.stringify(nodes).match(new RegExp(`"label":"${label}","state":\\{[^}]*\\}`))?.[0];
-      expect(labelled('On host')).toContain('"description":"Host hint"');
-      expect(labelled('In frame')).toContain('"description":"Frame hint"');
-      // The host paragraph folded into the host button's description; the frame's hint into its own.
-      expect(JSON.stringify(nodes).match(/"type":"text"/g) ?? []).toEqual([]);
-    });
-
-    it('reports a frame it cannot read as such, so an agent knows there is UI it does not see', async () => {
-      // A sandbox without allow-same-origin gives the frame an opaque origin.
-      await frameWith('<button>Hidden</button>', { title: 'Third-party widget', sandbox: '' });
-      const [frame] = collectContextTreeWithin(container, budgets()).components;
-
-      expect(frame).toEqual({
-        type: 'frame',
-        element: 'iframe',
-        label: 'Third-party widget',
-        state: { crossOrigin: true },
-      });
-    });
-
-    it('honours redaction inside a frame', async () => {
-      await frameWith('<input type="password" value="hunter2" aria-label="Password" />');
-      const [frame] = collectContextTreeWithin(container, budgets()).components;
-
-      expect(frame.children?.[0].state?.redacted).toBe(true);
-      expect(JSON.stringify(frame)).not.toContain('hunter2');
+      expect(frame).toEqual({ type: 'frame', element: 'iframe', label: 'Inventory plugin' });
     });
 
     it('can leave frames out entirely', async () => {
@@ -864,17 +698,6 @@ describe('collectContextTreeWithin, its result', () => {
     const result = collectContextTreeWithin(container, budgets());
     expect(result.components.length).toBe(400);
     expect(result.truncated).toBe(false);
-  });
-
-  it('reads text inside a frame, whose nodes belong to another window', async () => {
-    const frame = document.createElement('iframe');
-    const loaded = new Promise<void>(resolve => frame.addEventListener('load', () => resolve()));
-    frame.srcdoc = '<p>Cluster health: <strong>degraded</strong>.</p>';
-    container.appendChild(frame);
-    await loaded;
-
-    const [node] = collectContextTreeWithin(container, budgets()).components;
-    expect(node.children?.[0]).toEqual({ type: 'paragraph', label: 'Cluster health: degraded.' });
   });
 });
 
@@ -1063,28 +886,6 @@ describe('collectContextTreeWithin, markup it did not expect', () => {
     expect(labels).not.toContain('typed secret');
   });
 
-  it('reads a frame whose document is being edited as one text field', async () => {
-    const frame = document.createElement('iframe');
-    frame.title = 'Rich text area';
-    const loaded = new Promise(resolve => frame.addEventListener('load', resolve, { once: true }));
-    frame.srcdoc = '<body contenteditable="true"><p>typed secret delta</p></body>';
-    container.appendChild(frame);
-    await loaded;
-
-    const [node] = collectContextTreeWithin(container, budgets()).components;
-    expect(node.type).toBe('textbox');
-    expect(node.label).toBe('Rich text area');
-    expect(node.state?.value).toBe('typed secret delta');
-    expect(node.children).toBeUndefined();
-
-    const contents = frame.contentDocument as Document;
-    contents.body.removeAttribute('contenteditable');
-    contents.designMode = 'on';
-    const [designed] = collectContextTreeWithin(container, budgets()).components;
-    expect(designed.type).toBe('textbox');
-    expect(designed.children).toBeUndefined();
-  });
-
   it('describes the first element the root selector matches, like querySelector', () => {
     const { components } = collectTree(
       '<section class="root" aria-label="First"><button>Save</button></section><section class="root" aria-label="Second"></section>',
@@ -1228,10 +1029,10 @@ describe('collectContextTreeWithin, markup it did not expect', () => {
       <x-tabs><x-panel><div role="grid"><div role="row"><div role="gridcell">b</div></div></div></x-panel>
         <div role="tablist"><div role="tab">Overview</div></div></x-tabs>`;
     const teardowns = [
-      publishElementContext(container.querySelector('x-grid') as Element, () => ({
+      annotate(container.querySelector('x-grid') as Element, () => ({
         state: { rows: ['secret-row-1'], selection: ['secret-row-1'] },
       })),
-      publishElementContext(container.querySelector('x-tabs') as Element, () => ({ state: { panels: 2 } })),
+      annotate(container.querySelector('x-tabs') as Element, () => ({ state: { panels: 2 } })),
     ];
     try {
       const json = JSON.stringify(collectContextTreeWithin(container, budgets()).components);
