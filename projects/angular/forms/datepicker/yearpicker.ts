@@ -5,7 +5,15 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, HostListener } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  HostListener,
+  signal,
+  WritableSignal,
+} from '@angular/core';
 import { ClrCommonStringsService, Keys } from '@clr/angular/utils';
 
 import { YearRangeModel } from './model/year-range.model';
@@ -78,18 +86,15 @@ import { ViewManagerService } from './providers/view-manager.service';
     role: 'application',
   },
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrYearpicker implements AfterViewInit {
-  /**
-   * YearRangeModel which is used to build the YearPicker view.
-   */
-  yearRangeModel: YearRangeModel;
-
   /**
    * Keeps track of the current focused year.
    */
   private _focusedYear: number;
+
+  private readonly _yearRangeModel: WritableSignal<YearRangeModel>;
 
   constructor(
     private _dateNavigationService: DateNavigationService,
@@ -98,8 +103,18 @@ export class ClrYearpicker implements AfterViewInit {
     private _elRef: ElementRef<HTMLElement>,
     public commonStrings: ClrCommonStringsService
   ) {
-    this.yearRangeModel = new YearRangeModel(this.calendarYear);
+    this._yearRangeModel = signal(new YearRangeModel(this.calendarYear));
     this._focusedYear = this.calendarYear;
+  }
+
+  /**
+   * YearRangeModel which is used to build the YearPicker view.
+   */
+  get yearRangeModel(): YearRangeModel {
+    return this._yearRangeModel();
+  }
+  set yearRangeModel(value: YearRangeModel) {
+    this._yearRangeModel.set(value);
   }
 
   get selectedStartYear(): number | undefined {

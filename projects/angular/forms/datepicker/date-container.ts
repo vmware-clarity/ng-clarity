@@ -13,6 +13,7 @@ import {
   Input,
   Optional,
   Renderer2,
+  signal,
   ViewChild,
 } from '@angular/core';
 import {
@@ -115,12 +116,11 @@ import { ViewManagerService } from './providers/view-manager.service';
     '[class.clr-row]': 'addGrid()',
   },
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrDateContainer extends ClrAbstractContainer implements AfterViewInit {
-  focus = false;
-
   protected popoverType = ClrPopoverType.DROPDOWN;
+  private readonly _focus = signal(false);
   private toggleButton!: ElementRef<HTMLButtonElement>;
 
   constructor(
@@ -229,6 +229,13 @@ export class ClrDateContainer extends ClrAbstractContainer implements AfterViewI
     this.toggleButton = button;
   }
 
+  get focus(): boolean {
+    return this._focus();
+  }
+  set focus(value: boolean) {
+    this._focus.set(value);
+  }
+
   get popoverPosition(): ClrPopoverPosition {
     return this.viewManagerService.position;
   }
@@ -249,9 +256,7 @@ export class ClrDateContainer extends ClrAbstractContainer implements AfterViewI
    */
   get isInputDateDisabled(): boolean {
     /* clrForm wrapper or without clrForm */
-    return (
-      (this.control && this.control.disabled) || (this.dateFormControlService && this.dateFormControlService.disabled)
-    );
+    return !!this.control?.disabled || this.dateFormControlService.disabled;
   }
 
   protected get isRangePicker(): boolean {

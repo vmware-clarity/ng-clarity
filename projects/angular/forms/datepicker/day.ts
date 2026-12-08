@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, EventEmitter, HostListener, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, HostListener, Input, Output, signal } from '@angular/core';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
 import { DayViewModel } from './model/day-view.model';
@@ -21,7 +21,7 @@ import { DateNavigationService } from './providers/date-navigation.service';
       [class.is-today]="dayView.isTodaysDate"
       [class.is-excluded]="dayView.isExcluded"
       [class.is-disabled]="dayView.isDisabled"
-      [class.is-selected]="dayView.isSelected"
+      [class.is-selected]="isSelected"
       [class.in-range]="isInRange()"
       [class.is-start-range]="isRangeStartDay"
       [class.is-end-range]="isRangeEndDay"
@@ -30,19 +30,19 @@ import { DateNavigationService } from './providers/date-navigation.service';
       (focus)="onDayViewFocus()"
       [attr.aria-current]="dayView.isTodaysDate ? 'date' : 'false'"
       [attr.aria-label]="dayString"
-      [attr.aria-selected]="dayView.isSelected"
+      [attr.aria-selected]="isSelected"
     >
       {{ dayView.dayModel.date }}
     </button>
   `,
   host: { '[class.day]': 'true' },
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrDay {
   @Output('selectDay') onSelectDay = new EventEmitter<DayModel>();
 
-  private _dayView!: DayViewModel;
+  private readonly _dayView = signal<DayViewModel | undefined>(undefined);
 
   constructor(
     private _dateNavigationService: DateNavigationService,
@@ -55,18 +55,31 @@ export class ClrDay {
 
   @Input('clrDayView')
   get dayView(): DayViewModel {
-    return this._dayView;
+    return this._dayView();
   }
   set dayView(day: DayViewModel) {
-    this._dayView = day;
+    this._dayView.set(day);
+  }
+
+  /**
+   * Whether this day is the selected day, or the start or end day of the selected range.
+   * Days shown from the previous and next months are never selected.
+   */
+  get isSelected(): boolean {
+    const { dayModel, isExcluded } = this.dayView;
+    return (
+      !isExcluded &&
+      (dayModel.isEqual(this._dateNavigationService.selectedDay) ||
+        dayModel.isEqual(this._dateNavigationService.selectedEndDay))
+    );
   }
 
   get dayString(): string {
-    return this.dayView.isSelected
+    return this.isSelected
       ? this.commonStrings.parse(this.commonStrings.keys.datepickerSelectedLabel, {
-          FULL_DATE: this._dayView.dayModel.toDateString(),
+          FULL_DATE: this.dayView.dayModel.toDateString(),
         })
-      : this._dayView.dayModel.toDateString();
+      : this.dayView.dayModel.toDateString();
   }
 
   get isRangeStartDay(): boolean {
@@ -121,13 +134,13 @@ export class ClrDay {
     }
     if (this._dateNavigationService.selectedDay && this._dateNavigationService.selectedEndDay) {
       return (
-        this._dayView.dayModel?.isAfter(this._dateNavigationService.selectedDay) &&
-        this._dayView.dayModel?.isBefore(this._dateNavigationService.selectedEndDay)
+        this.dayView.dayModel?.isAfter(this._dateNavigationService.selectedDay) &&
+        this.dayView.dayModel?.isBefore(this._dateNavigationService.selectedEndDay)
       );
     } else if (this._dateNavigationService.selectedDay && !this._dateNavigationService.selectedEndDay) {
       return (
-        this._dayView.dayModel?.isAfter(this._dateNavigationService.selectedDay) &&
-        this._dayView.dayModel?.isBefore(this._dateNavigationService.hoveredDay, true)
+        this.dayView.dayModel?.isAfter(this._dateNavigationService.selectedDay) &&
+        this.dayView.dayModel?.isBefore(this._dateNavigationService.hoveredDay, true)
       );
     } else {
       return false;
