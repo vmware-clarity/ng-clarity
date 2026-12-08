@@ -6,8 +6,6 @@
  */
 
 import {
-  AfterContentChecked,
-  computed,
   Directive,
   DoCheck,
   ElementRef,
@@ -21,16 +19,14 @@ import {
   OnDestroy,
   OnInit,
   Renderer2,
-  Signal,
   Type,
   ViewContainerRef,
 } from '@angular/core';
-import { AbstractControl, NgControl } from '@angular/forms';
+import { NgControl } from '@angular/forms';
 import { HostWrapper } from '@clr/angular/utils';
 import { Subscription } from 'rxjs';
 
 import { CONTROL_SUFFIX } from './abstract-control';
-import { ControlState, NO_CONTROL_STATE } from './control-state';
 import { ContainerIdService } from './providers/container-id.service';
 import { ControlClassService } from './providers/control-class.service';
 import { ControlIdService } from './providers/control-id.service';
@@ -43,7 +39,7 @@ export enum CHANGE_KEYS {
 }
 
 @Directive()
-export class WrappedFormControl<W> implements OnInit, DoCheck, AfterContentChecked, OnDestroy {
+export class WrappedFormControl<W> implements OnInit, DoCheck, OnDestroy {
   _id!: string;
 
   protected controlIdService!: ControlIdService;
@@ -51,22 +47,14 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, AfterContentCheck
   protected index = 0;
   protected subscriptions: Subscription[] = [];
 
-  /**
-   * The state of this element's control, for templates and host bindings. Updates on every control event.
-   */
-  protected readonly controlState: Signal<ControlState> = computed(() =>
-    this.ngControl ? this.stateService.stateOf(this.ngControl) : NO_CONTROL_STATE
-  );
-
   private controlClassService: ControlClassService | null = null;
   private markControlService: MarkControlService | null = null;
   private containerIdService: ContainerIdService | null = null;
   private _containerInjector!: Injector;
   private differs: KeyValueDiffers | null = null;
   private differ: KeyValueDiffer<any, any> | undefined;
-  private watchedControl: AbstractControl | null = null;
-  // The container's service, or one of its own when there is no container, so `controlState` always has a source.
-  private readonly stateService: NgControlService;
+  private lastStatus: string | null = null;
+  private lastTouched: boolean | null = null;
 
   // I lost way too much time trying to make this work without injecting the ViewContainerRef and the Injector,
   // I'm giving up. So we have to inject these two manually for now.
@@ -83,8 +71,6 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, AfterContentCheck
       this.markControlService = injector.get(MarkControlService, null);
       this.differs = injector.get(KeyValueDiffers, null);
     }
-
-    this.stateService = this.ngControlService ?? new NgControlService();
 
     if (this.markControlService) {
       this.subscriptions.push(
@@ -164,38 +150,22 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, AfterContentCheck
       this.differ = this.differs.find(this.ngControl).create();
     }
 
-    this.watchControl();
-
-    if (this.ngControl) {
-      this.stateService.addControl(this.ngControl);
+    if (this.ngControlService && this.ngControl) {
+      this.ngControlService.addControl(this.ngControl);
+      this.lastStatus = this.ngControl.status;
+      this.lastTouched = this.ngControl.touched;
     }
   }
 
   ngDoCheck() {
     if (this.ngControl) {
       this.triggerDoCheck(this.differ, this.ngControl);
-    }
-  }
-
-  ngAfterContentChecked() {
-    if (!this.ngControl) {
-      return;
-    }
-
-    // Content hooks run after every directive on the element ran ngOnChanges, so a late formControlName has its control.
-    this.watchControl();
-
-    // Changes made with `emitEvent: false` fire no control event. One refresh per service and check is enough.
-    if (this.stateService.controls[0] === this.ngControl) {
-      this.stateService.refreshStates();
+      this.followSilentChanges(this.ngControl);
     }
   }
 
   ngOnDestroy() {
     this.subscriptions.forEach(sub => sub?.unsubscribe());
-    if (this.stateService !== this.ngControlService) {
-      this.stateService.ngOnDestroy();
-    }
   }
 
   // blur HostListener decorator MUST be 1 and on the parent.
@@ -238,10 +208,7 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, AfterContentCheck
             (change.key === CHANGE_KEYS.FORM || change.key === CHANGE_KEYS.MODEL) &&
             change.currentValue !== change.previousValue
           ) {
-            if (change.key === CHANGE_KEYS.FORM) {
-              // A replaced [formControl]: follow the new control once.
-              this.watchControl();
-            } else if (this.ngControlService) {
+            if (this.ngControlService) {
               this.ngControlService.emitControlsChange(this.ngControlService.controls);
             }
 
@@ -252,20 +219,12 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, AfterContentCheck
     }
   }
 
-  /**
-   * Notices when the control behind the NgControl is set late (formControlName) or replaced ([formControl]).
-   */
-  private watchControl() {
-    const control = this.ngControl?.control ?? null;
-    if (!control || control === this.watchedControl) {
-      return;
-    }
-
-    this.watchedControl = control;
-
-    // A service that already has this NgControl still follows its previous control.
-    if (this.ngControl && this.stateService.controls.includes(this.ngControl)) {
-      this.stateService.emitControlsChange(this.stateService.controls);
+  // Changes made with `emitEvent: false` fire no control event, so compare once per check.
+  private followSilentChanges(ngControl: NgControl) {
+    if (ngControl.status !== this.lastStatus || ngControl.touched !== this.lastTouched) {
+      this.lastStatus = ngControl.status;
+      this.lastTouched = ngControl.touched;
+      this.ngControlService?.emitControlsChange(this.ngControlService.controls);
     }
   }
 
