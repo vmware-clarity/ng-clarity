@@ -123,6 +123,17 @@ describe('ClarityIcons service: ', () => {
       expect(ClarityIcons.getIconShape('custom-alias')).toEqual(renderIcon(outlineShape));
     });
 
+    // The registry is static and tests run in random order, so these two tests use different names.
+    it('does not treat Object.prototype members as registered shapes', () => {
+      expect(ClarityIcons.getIconShape('constructor')).toBeUndefined();
+      expect(ClarityIcons.getIconShape('hasOwnProperty')).toBeUndefined();
+    });
+
+    it('registers shapes named like Object.prototype members', () => {
+      ClarityIcons.addIcons(['toString', 'prototype-name-test']);
+      expect(ClarityIcons.getIconShape('toString')).toBe('prototype-name-test');
+    });
+
     it('emits the registry on updates', () => {
       const updates: Record<string, unknown>[] = [];
       const subscription = ClarityIcons.updates.subscribe(update => updates.push(update));

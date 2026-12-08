@@ -30,7 +30,7 @@ export class ClarityIcons {
    * keeps the first registration, so a request-specific shape under a fixed name would be served to later requests.
    * It touches neither `window` nor `document`, so it is safe to import during server-side rendering.
    */
-  private static iconRegistry: IconRegistrySources = {};
+  private static _registry: IconRegistrySources = {};
   private static readonly registryUpdates = new Subject<Readonly<IconRegistrySources>>();
 
   /**
@@ -44,7 +44,7 @@ export class ClarityIcons {
    * Returns a readonly reference of the icon registry.
    */
   static get registry(): Readonly<IconRegistry> {
-    return { unknown: unknownIcon[1] as string, ...ClarityIcons.iconRegistry };
+    return { unknown: unknownIcon[1] as string, ...ClarityIcons._registry };
   }
 
   /**
@@ -55,20 +55,20 @@ export class ClarityIcons {
    * every access, which becomes expensive/memory-churning when many icons render or re-render.
    */
   static getIconShape(name: string): IconRegistrySources[string] | undefined {
-    const iconRegistry = ClarityIcons.iconRegistry;
-    if (name in iconRegistry) {
+    const iconRegistry = ClarityIcons._registry;
+    if (Object.hasOwn(iconRegistry, name)) {
       return iconRegistry[name];
     }
     return name === 'unknown' ? (unknownIcon[1] as string) : undefined;
   }
 
   static addIcons(...shapes: IconShapeTuple[]) {
-    const currentRegistry = ClarityIcons.iconRegistry;
+    const currentRegistry = ClarityIcons._registry;
 
     ClarityIcons.setIconRegistry({
       ...currentRegistry,
       // Filter out any icons that already exist
-      ...Object.fromEntries(shapes.filter(([name]) => !currentRegistry[name])),
+      ...Object.fromEntries(shapes.filter(([name]) => !Object.hasOwn(currentRegistry, name))),
     });
   }
 
@@ -86,7 +86,7 @@ export class ClarityIcons {
       .map(([name, aliasNames]) => aliasNames.map(alias => [alias, ClarityIcons.getIconShape(name)])); // Map to [aliasName, iconTemplate]
 
     ClarityIcons.setIconRegistry({
-      ...ClarityIcons.iconRegistry,
+      ...ClarityIcons._registry,
       ...Object.fromEntries(newAliases.flat()),
     });
   }
@@ -96,7 +96,7 @@ export class ClarityIcons {
   }
 
   private static setIconRegistry(registry: IconRegistrySources) {
-    ClarityIcons.iconRegistry = registry;
+    ClarityIcons._registry = registry;
     ClarityIcons.registryUpdates.next(registry);
   }
 }
