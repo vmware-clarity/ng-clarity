@@ -11,6 +11,7 @@ import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
+  computed,
   ContentChildren,
   DoCheck,
   DOCUMENT,
@@ -65,6 +66,7 @@ let nbRow = 0;
     '[class.datagrid-row]': 'true',
     '[class.datagrid-row-skeleton]': 'skeletonLoading',
     '[class.datagrid-selected]': 'selected',
+    '[class.datagrid-row-replaced]': 'replaced',
     '[attr.aria-owns]': 'id',
     role: 'rowgroup',
   },
@@ -75,14 +77,11 @@ let nbRow = 0;
     { provide: DATAGRID_TREE_ROW, useExisting: ClrDatagridRow },
   ],
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContentInit, AfterViewInit {
   @Output('clrDgSelectedChange') selectedChanged = new EventEmitter<boolean>(false);
   @Output('clrDgExpandedChange') expandedChange = new EventEmitter<boolean>(false);
-  @Input('clrDgDetailDisabled') detailDisabled = false;
-  @Input('clrDgDetailHidden') detailHidden = false;
-  @Input('clrDgSkeletonLoading') skeletonLoading = false;
 
   /**
    * In a tree, whether the row can have children, like `clrExpandable` on a tree node, so that rows
@@ -95,9 +94,7 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
   radioId: string;
   checkboxId: string;
   expandableId: string;
-  replaced = false;
   displayCells = false;
-  expandAnimationTrigger = false;
 
   /* reference to the enum so that template can access */
   SELECTION_TYPE = SelectionType;
@@ -126,19 +123,22 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
 
   protected readonly tree = inject<DatagridTreeService<T>>(DatagridTreeService, { optional: true });
 
-  private _item!: T;
-  private _selected = false;
-  private _detailOpenLabel = '';
-  private _detailCloseLabel = '';
-  private _rowSelectionLabel = '';
+  private readonly _item = signal<T>(undefined);
+  // Inputs that code can also write directly: signals, so that the row renders those writes.
+  private readonly _selected = signal(false);
+  private readonly _detailOpenLabel = signal('');
+  private readonly _detailCloseLabel = signal('');
+  private readonly _rowSelectionLabel = signal('');
+  private readonly _detailDisabled = signal(false);
+  private readonly _detailHidden = signal(false);
+  private readonly _skeletonLoading = signal(false);
   private wrappedInjector!: Injector;
-  /** What `_tree` worked out in this check; `undefined` until it is read. */
-  private treeCells: DatagridTreeRowCells<T> | null | undefined;
   /**
-   * Counts the changes of the cells of the row. The cells rendered in a loop inside the row are
-   * checked before the row knows them, in its content hooks; reading this makes them checked again.
+   * The cells of the row. The cells rendered in a loop inside the row are checked before the row knows
+   * them, in its content hooks, and are checked again once it does.
    */
-  private readonly cellChanges = signal(0);
+  private readonly cells = signal<readonly ClrDatagridCell[]>([]);
+  private readonly treeCells = computed(() => this.workOutTreeCells());
   private subscriptions: Subscription[] = [];
 
   /**
@@ -155,6 +155,11 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
   // The expanded state in a tree, kept to be applied to the item when it is set, like the selectable state.
   private _treeExpanded: boolean | undefined;
 
+  /** Flipped to run the expand animation. */
+  private readonly animationTrigger = signal(false);
+  /** Whether the detail replaces the row while it is expanded. */
+  private readonly _replaced = signal(false);
+
   constructor(
     @Optional() public selection: Selection<T>,
     @Optional() public rowActionService: RowActionService,
@@ -163,6 +168,8 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
     @Optional() public detailService: DetailService,
     @Optional() private displayMode: DisplayModeService,
     private vcr: ViewContainerRef,
+    // Deprecated and not used anymore, the replaced state is a host class binding. Kept so that classes extending the
+    // row that call `super(...)` still compile; it will be removed in the next major version.
     renderer: Renderer2,
     public el: ElementRef<HTMLElement>,
     public commonStrings: ClrCommonStringsService,
@@ -189,16 +196,9 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
 
     this.subscriptions.push(
       combineLatest(expand.replace, expand.expandChange).subscribe(([expandReplaceValue, expandChangeValue]) => {
-        if (expandReplaceValue && expandChangeValue) {
-          // replaced and expanding
-          this.replaced = true;
-          renderer.addClass(el.nativeElement, 'datagrid-row-replaced');
-        } else {
-          this.replaced = false;
-          // Handles these cases: not replaced and collapsing & replaced and
-          // collapsing and not replaced and expanding.
-          renderer.removeClass(el.nativeElement, 'datagrid-row-replaced');
-        }
+        // Replaced when expanding with a detail that replaces the row; not replaced when collapsing,
+        // or when expanding a detail that does not replace the row.
+        this.replaced = expandReplaceValue && expandChangeValue;
       })
     );
     const tree = this.tree;
@@ -217,12 +217,36 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
   /**
    * Model of the row, to use for selection
    */
+  @Input('clrDgDetailDisabled')
+  get detailDisabled(): boolean {
+    return this._detailDisabled();
+  }
+  set detailDisabled(value: boolean) {
+    this._detailDisabled.set(value);
+  }
+
+  @Input('clrDgDetailHidden')
+  get detailHidden(): boolean {
+    return this._detailHidden();
+  }
+  set detailHidden(value: boolean) {
+    this._detailHidden.set(value);
+  }
+
+  @Input('clrDgSkeletonLoading')
+  get skeletonLoading(): boolean {
+    return this._skeletonLoading();
+  }
+  set skeletonLoading(value: boolean) {
+    this._skeletonLoading.set(value);
+  }
+
   @Input('clrDgItem')
   get item(): T {
-    return this._item;
+    return this._item();
   }
   set item(item: T) {
-    this._item = item;
+    this._item.set(item);
     this.itemChanges.next(item);
     this.clrDgSelectable = this._selectable;
   }
@@ -245,14 +269,14 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
   @Input('clrDgSelected')
   get selected() {
     if (this.selection.selectionType === SelectionType.None) {
-      return this._selected;
+      return this._selected();
     } else {
       return this.selection.isSelected(this.item);
     }
   }
   set selected(value: boolean | string) {
     if (this.selection.selectionType === SelectionType.None) {
-      this._selected = value as boolean;
+      this._selected.set(value as boolean);
     } else {
       if (this.tree?.cascading && this.item !== undefined) {
         // In a tree, a row's selection reaches its descendants and ancestors; ranges don't apply.
@@ -275,7 +299,7 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
   @Input('clrDgExpanded')
   get expanded() {
     const node = this._tree?.node;
-    return node ? node.expanded : this.expand.expanded;
+    return node ? node.expanded() : this.expand.expanded;
   }
   set expanded(value: boolean | string) {
     if (this.tree?.enabled()) {
@@ -288,27 +312,42 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
 
   @Input()
   get clrDgDetailOpenLabel(): string {
-    return this._detailOpenLabel ? this._detailOpenLabel : this.commonStrings.keys.open;
+    return this._detailOpenLabel() || this.commonStrings.keys.open;
   }
   set clrDgDetailOpenLabel(label: string) {
-    this._detailOpenLabel = label;
+    this._detailOpenLabel.set(label);
   }
 
   @Input()
   get clrDgDetailCloseLabel(): string {
-    return this._detailCloseLabel ? this._detailCloseLabel : this.commonStrings.keys.close;
+    return this._detailCloseLabel() || this.commonStrings.keys.close;
   }
   set clrDgDetailCloseLabel(label: string) {
-    this._detailCloseLabel = label;
+    this._detailCloseLabel.set(label);
   }
 
   // CDE-151: Rename this field to clrDgRowSelectionLabel in v16
   @Input()
   get clrDgRowSelectionLabel(): string {
-    return this._rowSelectionLabel ? this._rowSelectionLabel : this.commonStrings.keys.select;
+    return this._rowSelectionLabel() || this.commonStrings.keys.select;
   }
   set clrDgRowSelectionLabel(label: string) {
-    this._rowSelectionLabel = label;
+    this._rowSelectionLabel.set(label);
+  }
+
+  /** The detail replaces the row while it is expanded. */
+  get replaced(): boolean {
+    return this._replaced();
+  }
+  set replaced(replaced: boolean) {
+    this._replaced.set(replaced);
+  }
+
+  get expandAnimationTrigger(): boolean {
+    return this.animationTrigger();
+  }
+  set expandAnimationTrigger(trigger: boolean) {
+    this.animationTrigger.set(trigger);
   }
 
   get _view() {
@@ -321,17 +360,10 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
 
   /**
    * What the cells of this row render of the tree, when the datagrid renders one. The row and its
-   * cells read it many times per check, so it is worked out at the first read of each check.
-   *
-   * The cells read it while they are checked, which can be before the row's own content hooks run,
-   * when the cells are rendered in a loop inside the row; the row's `ngDoCheck` runs before them.
+   * cells read it many times per check, so it is worked out once per change of what it depends on.
    */
   get _tree(): DatagridTreeRowCells<T> | null {
-    this.cellChanges();
-    if (this.treeCells === undefined) {
-      this.treeCells = this.workOutTreeCells();
-    }
-    return this.treeCells;
+    return this.treeCells();
   }
 
   /**
@@ -365,8 +397,12 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
     this.selection.lockItem(this.item, this.clrDgSelectable === false);
   }
 
+  /**
+   * @deprecated Nothing is checked here anymore, the row reads signals instead. Kept so that classes extending
+   * the row that call it still compile. Will be removed in the next major version.
+   */
   ngDoCheck() {
-    this.treeCells = undefined;
+    // Intentionally empty.
   }
 
   ngAfterContentInit() {
@@ -419,7 +455,7 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
         }
       }),
       this.expand.animate.subscribe(() => {
-        this.expandAnimationTrigger = !this.expandAnimationTrigger;
+        this.animationTrigger.update(trigger => !trigger);
       })
     );
   }
@@ -510,10 +546,7 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
   }
 
   private cellsChanged() {
-    if (this.tree?.enabled()) {
-      this.treeCells = undefined;
-      this.cellChanges.update(changes => changes + 1);
-    }
+    this.cells.set(this.dgCells.toArray());
   }
 
   /**
@@ -534,20 +567,19 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
     if (!node) {
       return null;
     }
-    const columns = this.columnsService.columns;
+    const toggleColumns = tree.toggleColumns();
     const marked = new Set<ClrDatagridCell>();
     let first: ClrDatagridCell | undefined;
     let pinned: ClrDatagridCell | undefined;
-    this.dgCells?.forEach((cell, index) => {
-      const column = columns[index];
-      if (column?.value.hidden) {
+    this.cells().forEach((cell, index) => {
+      if (this.columnsService.isHidden(index)) {
         return;
       }
       first ??= cell;
-      if (column?.value.pinned) {
+      if (this.columnsService.isPinned(index)) {
         pinned ??= cell;
       }
-      if (tree.toggleColumns.has(column)) {
+      if (toggleColumns.has(this.columnsService.columnAt(index))) {
         marked.add(cell);
       }
     });

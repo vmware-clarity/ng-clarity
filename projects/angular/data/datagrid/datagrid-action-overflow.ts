@@ -15,6 +15,7 @@ import {
   OnDestroy,
   Output,
   PLATFORM_ID,
+  signal,
   viewChild,
 } from '@angular/core';
 import {
@@ -72,11 +73,9 @@ let clrDgActionId = 0;
     </div>
   `,
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrDatagridActionOverflow implements OnDestroy {
-  @Input('clrDgActionOverflowButtonLabel') buttonLabel?: string;
-
   @Output('clrDgActionOverflowOpenChange') openChange = new EventEmitter<boolean>(false);
 
   popoverId = uniqueIdFactory();
@@ -89,8 +88,10 @@ export class ClrDatagridActionOverflow implements OnDestroy {
 
   private readonly keyFocus = viewChild(ClrKeyFocus);
 
-  private _open = false;
+  private readonly _open = signal(false);
   private subscriptions: Subscription[] = [];
+
+  private readonly _buttonLabel = signal<string | undefined>(undefined);
 
   constructor(
     private rowActionService: RowActionService,
@@ -112,9 +113,17 @@ export class ClrDatagridActionOverflow implements OnDestroy {
     this.popoverId = 'clr-action-menu' + clrDgActionId++;
   }
 
+  @Input('clrDgActionOverflowButtonLabel')
+  get buttonLabel(): string | undefined {
+    return this._buttonLabel();
+  }
+  set buttonLabel(value: string | undefined) {
+    this._buttonLabel.set(value);
+  }
+
   @Input('clrDgActionOverflowOpen')
   get open() {
-    return this._open;
+    return this._open();
   }
   set open(open: boolean) {
     const openState = !!open;
@@ -122,7 +131,7 @@ export class ClrDatagridActionOverflow implements OnDestroy {
       // only react to real changes so we do not re-emit openChange in the same change detection cycle
       this.popoverService.open = openState;
       this.openChange.emit(openState);
-      this._open = openState;
+      this._open.set(openState);
     }
   }
 
