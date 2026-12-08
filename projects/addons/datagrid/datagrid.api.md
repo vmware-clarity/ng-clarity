@@ -35,7 +35,6 @@ import { FlexibleConnectedPositionStrategyOrigin } from '@angular/cdk/overlay';
 import { FormArray } from '@angular/forms';
 import { FormBuilder } from '@angular/forms';
 import { FormControl } from '@angular/forms';
-import { FormControlStatus } from '@angular/forms';
 import { FormGroup } from '@angular/forms';
 import { FormGroupName } from '@angular/forms';
 import * as i0 from '@angular/core';
@@ -404,6 +403,7 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
     // (undocumented)
     protected get enableToolBar(): boolean;
     expandAllTreeRows(): void;
+    protected get exportAllItemsCount(): number;
     exportDataEvent: EventEmitter<ExportStatus>;
     // Warning: (ae-forgotten-export) The symbol "FilterablePropertyDefinition" needs to be exported by the entry point clr-addons-datagrid.d.ts
     filterableProperties: FilterablePropertyDefinition[];
@@ -431,8 +431,6 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
     isRowLocked: (rowItem: T) => boolean;
     get layoutModel(): GridLayoutModel;
     set layoutModel(config: GridLayoutModel);
-    // @deprecated
-    listItemsCount: number;
     loading: boolean;
     loadingMoreItems: boolean;
     // (undocumented)
@@ -575,10 +573,6 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
         };
         "serverDrivenDatagrid": {
             "alias": "serverDrivenDatagrid";
-            "required": false;
-        };
-        "listItemsCount": {
-            "alias": "listItemsCount";
             "required": false;
         };
         "rowDetailContent": {
