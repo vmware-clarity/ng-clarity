@@ -46,7 +46,7 @@ import { ComboboxContainerService } from './providers/combobox-container.service
   host: {
     '[class.clr-form-control]': 'true',
     '[class.clr-combobox-form-control]': 'true',
-    '[class.clr-form-control-disabled]': 'controlState().disabled',
+    '[class.clr-form-control-disabled]': 'control?.disabled',
     '[class.clr-row]': 'addGrid()',
   },
   providers: [NgControlService, ControlIdService, ControlClassService, ComboboxContainerService],

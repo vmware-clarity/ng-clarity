@@ -30,6 +30,7 @@ import {
   QueryList,
   Renderer2,
   Self,
+  Signal,
   signal,
   ViewChild,
   ViewChildren,
@@ -62,6 +63,18 @@ import { ClrOptions } from './options';
 import { ComboboxContainerService } from './providers/combobox-container.service';
 import { COMBOBOX_FOCUS_HANDLER_PROVIDER, ComboboxFocusHandler } from './providers/combobox-focus-handler.service';
 import { OptionSelectionService } from './providers/option-selection.service';
+
+interface ComboboxControlState {
+  disabled: boolean;
+  invalid: boolean;
+  touched: boolean;
+}
+
+const NO_COMBOBOX_CONTROL_STATE: ComboboxControlState = {
+  disabled: false,
+  invalid: false,
+  touched: false,
+};
 
 @Component({
   selector: 'clr-combobox',
@@ -122,6 +135,8 @@ export class ClrCombobox<T>
   private readonly options = contentChild<ClrOptions<T>>(ClrOptions);
   private readonly _optionSelected = signal<ClrOptionSelected<T> | undefined>(undefined);
   private readonly _placeholder = signal('');
+
+  private readonly _controlState = signal(NO_COMBOBOX_CONTROL_STATE);
 
   private readonly _searchText = signal('');
   private onTouchedCallback?: () => any;
@@ -318,6 +333,13 @@ export class ClrCombobox<T>
     this._isTotalSelection.set(value);
   }
 
+  /**
+   * The state of this element's own control, with or without a container.
+   */
+  protected get controlState(): Signal<ComboboxControlState> {
+    return this._controlState.asReadonly();
+  }
+
   private get disabled() {
     return this.control?.disabled;
   }
@@ -346,6 +368,13 @@ export class ClrCombobox<T>
       }
       this.initialiseObserver();
     }
+  }
+
+  override ngDoCheck() {
+    super.ngDoCheck();
+    // Angular keeps the control's status and touched state in signals that NgControlStatus binds on this element,
+    // so every change to them, `emitEvent: false` included, refreshes the host view and runs this check.
+    this.refreshControlState();
   }
 
   override ngOnDestroy(): void {
@@ -520,6 +549,21 @@ export class ClrCombobox<T>
     });
     this.resizeObserver.observe(container);
     this.resizeObserver.observe(this.wrapper.nativeElement);
+  }
+
+  private refreshControlState() {
+    const control = this.control?.control;
+    if (!control) {
+      return;
+    }
+    const current = this._controlState();
+    if (
+      current.disabled !== control.disabled ||
+      current.invalid !== control.invalid ||
+      current.touched !== control.touched
+    ) {
+      this._controlState.set({ disabled: control.disabled, invalid: control.invalid, touched: control.touched });
+    }
   }
 
   private calculateLimit() {
