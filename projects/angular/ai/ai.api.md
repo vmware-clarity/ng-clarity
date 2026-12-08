@@ -98,7 +98,6 @@ export class ClrContextRedact {
 
 // @public
 export class ClrContextService {
-    constructor();
     publish(element: Element, read: () => Partial<ClrPublishedContext> | null | undefined): () => void;
     snapshot(scope?: ClrContextSnapshotOptions): Promise<ClrPageContext>;
     // (undocumented)
