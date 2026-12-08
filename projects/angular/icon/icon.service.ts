@@ -25,7 +25,9 @@ import { unknownIcon } from './shapes/unknown';
 export class ClarityIcons {
   /*
    * The registry is static because it is used outside an injection context (NgModule constructors, top-level code).
-   * Icon shapes are static data, so sharing them between applications or server requests is harmless.
+   * Register shapes once at startup. The registry belongs to this copy of @clr/angular, so it is not shared with
+   * @cds/core or with other bundled copies on the page. On the server it lives for the whole process and `addIcons`
+   * keeps the first registration, so a request-specific shape under a fixed name would be served to later requests.
    * It touches neither `window` nor `document`, so it is safe to import during server-side rendering.
    */
   private static iconRegistry: IconRegistrySources = {};
