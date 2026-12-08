@@ -6,10 +6,12 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'clr-api-contextual-engine-demo',
   templateUrl: './api-contextual-engine.demo.html',
+  imports: [RouterLink],
 })
 export class ApiContextualEngineDemo {}
