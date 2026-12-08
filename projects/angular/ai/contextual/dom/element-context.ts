@@ -9,7 +9,7 @@ import { isDevMode } from '@angular/core';
 
 import { truncate } from './text';
 import { ClrComponentContext, ClrPublishedContext } from '../interfaces/context.interface';
-import { defineOwn, jsonSafe, STATE_DEPTH } from '../json-safe';
+import { defineOwn, jsonSafe } from '../json-safe';
 import type { ResolvedSnapshotOptions } from '../snapshot-options';
 
 /** Reads what `[clrContext]` or `publish()` says about an element, when a snapshot is taken. */
@@ -44,7 +44,7 @@ export function mergeElementContext(
   }
   let own: Partial<ClrComponentContext>;
   try {
-    own = publishedParts(annotation, options, PUBLISHED_DEPTH);
+    own = publishedParts(annotation, options);
   } catch (error) {
     if (isDevMode()) {
       console.warn(
@@ -70,43 +70,13 @@ export function mergeElementContext(
   return merged;
 }
 
-const PUBLISHED_DEPTH = 4;
-
-/**
- * A node as application code published it, reduced to plain, budgeted, serialisable data.
- * A snapshot is data other code serialises and sends, so anything else is dropped.
- */
-function publishedNode(
-  value: unknown,
-  options: ResolvedSnapshotOptions,
-  depth = PUBLISHED_DEPTH
-): ClrComponentContext | null {
-  let parts: Partial<ClrComponentContext>;
-  try {
-    parts = publishedParts(value, options, depth);
-  } catch {
-    return null;
-  }
-  if (!parts.type) {
-    return null;
-  }
-  const node: ClrComponentContext = { type: parts.type };
-  if (parts.element) {
-    node.element = parts.element;
-  }
-  if (parts.label !== undefined) {
-    node.label = parts.label;
-  }
-  if (parts.state && Object.keys(parts.state).length) {
-    node.state = parts.state;
-  }
-  if (parts.children) {
-    node.children = parts.children;
-  }
-  return node;
+/** A node as application code published it, reduced to the JSON a snapshot carries. */
+function publishedNode(value: unknown, options: ResolvedSnapshotOptions): ClrComponentContext {
+  const { state, ...parts } = publishedParts(value, options);
+  return (state && Object.keys(state).length ? { ...parts, state } : parts) as ClrComponentContext;
 }
 
-function publishedParts(value: unknown, options: ResolvedSnapshotOptions, depth: number): Partial<ClrComponentContext> {
+function publishedParts(value: unknown, options: ResolvedSnapshotOptions): Partial<ClrComponentContext> {
   if (!value || typeof value !== 'object') {
     return {};
   }
@@ -125,16 +95,14 @@ function publishedParts(value: unknown, options: ResolvedSnapshotOptions, depth:
   const state = source['state'];
   if (state && typeof state === 'object' && !Array.isArray(state)) {
     for (const [key, entry] of Object.entries(state)) {
-      const safe = jsonSafe(entry, STATE_DEPTH, true, options);
+      const safe = jsonSafe(entry, true, options);
       if (safe !== undefined) {
         defineOwn(ownState, key, safe);
       }
     }
   }
-  if (depth > 0 && Array.isArray(source['children'])) {
-    parts.children = source['children']
-      .map(child => publishedNode(child, options, depth - 1))
-      .filter((child): child is ClrComponentContext => child !== null);
+  if (Array.isArray(source['children'])) {
+    parts.children = source['children'].map(child => publishedNode(child, options));
   }
   return parts;
 }

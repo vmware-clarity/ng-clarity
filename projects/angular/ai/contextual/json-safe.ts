@@ -7,31 +7,26 @@
 
 import { truncate } from './dom/text';
 
-export const STATE_DEPTH = 3;
-
 /** The text length applied while reducing a value. */
 export interface JsonSafeLimits {
   maxTextLength: number;
 }
 
 /**
- * Reduces a value to its JSON-serializable subset, at most `depth` levels deep, with strings and arrays
- * strings cut to `limits` when given. Empty arrays and objects are dropped unless `keepEmpty` is set.
+ * Reduces a value to its JSON-serializable subset, with strings cut to `limits` when given. Empty arrays and objects are dropped unless `keepEmpty` is set.
  */
-export function jsonSafe(value: unknown, depth: number, keepEmpty = false, limits?: JsonSafeLimits): unknown {
+export function jsonSafe(value: unknown, keepEmpty = false, limits?: JsonSafeLimits): unknown {
   if (typeof value === 'string') {
     return limits ? truncate(value, limits.maxTextLength) : value;
   }
   if (value === null || typeof value === 'number' || typeof value === 'boolean') {
     return value;
   }
-  if (depth <= 0 || typeof value !== 'object') {
+  if (typeof value !== 'object') {
     return undefined;
   }
   if (Array.isArray(value)) {
-    const items = value
-      .map(item => jsonSafe(item, depth - 1, keepEmpty, limits))
-      .filter(item => item !== undefined);
+    const items = value.map(item => jsonSafe(item, keepEmpty, limits)).filter(item => item !== undefined);
     return items.length || keepEmpty ? items : undefined;
   }
   if (!isPlainObject(value)) {
@@ -39,7 +34,7 @@ export function jsonSafe(value: unknown, depth: number, keepEmpty = false, limit
   }
   const result: Record<string, unknown> = {};
   for (const [key, entry] of Object.entries(value)) {
-    const serializable = jsonSafe(entry, depth - 1, keepEmpty, limits);
+    const serializable = jsonSafe(entry, keepEmpty, limits);
     if (serializable !== undefined) {
       defineOwn(result, key, serializable);
     }

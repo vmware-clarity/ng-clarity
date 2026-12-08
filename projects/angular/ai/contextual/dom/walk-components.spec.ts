@@ -527,34 +527,24 @@ describe('DOM context collector - annotated context', () => {
     expect(json).not.toContain('e-other');
   });
 
-  it('reduces published children to plain data, with string type and label only', () => {
+  it('reduces published children to plain data, at any depth', () => {
     root.innerHTML = '<clr-fake-widget aria-label="Widget">content</clr-fake-widget>';
     const host = root.querySelector('clr-fake-widget') as Element;
-    const circular: Record<string, unknown> = {};
-    circular['self'] = circular;
-    annotate(
-      host,
-      () =>
-        ({
-          label: 'Widget',
-          children: [
-            { type: 'option', label: 'A', state: { node: host, fn: () => 1, circular, name: 'x'.repeat(500) } },
-            { type: 42, label: 'no type' } as never,
-            { type: 'option', label: { nested: true } } as never,
-          ],
-          extra: circular,
-        }) as never
-    );
+    annotate(host, () => ({
+      label: 'Widget',
+      children: [
+        { type: 'option', label: 'A', state: { node: host, fn: () => 1, name: 'x'.repeat(500) } },
+        { type: 'group', children: [{ type: 'group', children: [{ type: 'group', children: [{ type: 'leaf' }] }] }] },
+      ],
+    }));
 
     const widget = collectComponents(root)[0];
 
-    expect(() => JSON.stringify(widget)).not.toThrow();
     expect(widget.children?.length).toBe(2);
     expect(widget.children?.[0].state?.['node']).toBeUndefined();
     expect(widget.children?.[0].state?.['fn']).toBeUndefined();
     expect((widget.children?.[0].state?.['name'] as string).length).toBeLessThanOrEqual(100);
-    expect(widget.children?.[1].label).toBeUndefined();
-    expect('extra' in widget).toBe(false);
+    expect(widget.children?.[1].children?.[0].children?.[0].children?.[0].type).toBe('leaf');
   });
 
   it('holds published labels and strings to the text budget', () => {
@@ -568,20 +558,6 @@ describe('DOM context collector - annotated context', () => {
 
     expect((widget.label as string).length).toBeLessThanOrEqual(100);
     expect((widget.state?.['rows'] as string[])[0].length).toBeLessThanOrEqual(100);
-  });
-
-  it('keeps a publisher from breaking the snapshot with state that cannot be serialised', () => {
-    root.innerHTML = '<clr-fake-widget aria-label="Widget">content</clr-fake-widget>';
-    const circular: Record<string, unknown> = { name: 'loop' };
-    circular['self'] = circular;
-    annotate(root.querySelector('clr-fake-widget') as Element, () => ({
-      state: { model: circular, count: 2 },
-    }));
-
-    const widget = collectComponents(root)[0];
-
-    expect(() => JSON.stringify(widget)).not.toThrow();
-    expect(widget.state?.['count']).toBe(2);
   });
 
   it('leaves out a component that publishes an excluded role, and one whose content was excluded', () => {

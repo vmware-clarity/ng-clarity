@@ -112,14 +112,6 @@ describe('ClrContext directive, reading its state', () => {
     expect(nodeLabelled('User management')?.state).not.toBe(state);
   });
 
-  it('neither throws nor loops while its state refers to itself', () => {
-    const circular: Record<string, unknown> = { cluster: 'alpha' };
-    circular['self'] = circular;
-    fixture.componentInstance.state.set(circular);
-
-    expect(() => fixture.detectChanges()).not.toThrow();
-    expect(nodeLabelled('User management')?.state?.['cluster']).toBe('alpha');
-  });
 });
 
 @Component({

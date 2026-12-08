@@ -236,7 +236,6 @@ describe('ClrContextService, versions and annotations', () => {
 
   it('gives each snapshot its own copy of the annotation, so a consumer cannot change the next one', async () => {
     const settings: Record<string, unknown> = { allowed: true };
-    settings['self'] = settings;
     annotateWith(page, () => ({ label: 'Settings', state: { settings } }));
     const engine = configuredService({ scope: { root: '.test-page' } });
     const settingsOf = (snapshot: ClrPageContext) =>

@@ -11,7 +11,7 @@ describe('jsonSafe', () => {
   it('copies an own __proto__ key as data, leaving the result a plain object', () => {
     const parsed = JSON.parse('{"__proto__": {"polluted": true}, "name": "Ada"}');
 
-    const safe = jsonSafe(parsed, 3) as Record<string, unknown>;
+    const safe = jsonSafe(parsed) as Record<string, unknown>;
 
     expect(Object.getPrototypeOf(safe)).toBe(Object.prototype);
     expect(Object.keys(safe)).toEqual(['__proto__', 'name']);
@@ -19,19 +19,22 @@ describe('jsonSafe', () => {
     expect(({} as Record<string, unknown>)['polluted']).toBeUndefined();
   });
 
-  it('drops functions, class instances and anything deeper than asked', () => {
-    expect(jsonSafe({ a: 1, f: () => 1, d: new Date(0), deep: { deeper: { deepest: 1 } } }, 2)).toEqual({ a: 1 });
+  it('drops functions and class instances, at any depth', () => {
+    expect(jsonSafe({ a: 1, f: () => 1, d: new Date(0), deep: { deeper: { deepest: 1 } } })).toEqual({
+      a: 1,
+      deep: { deeper: { deepest: 1 } },
+    });
   });
 
   it('keeps empty arrays and objects only when asked', () => {
-    expect(jsonSafe({ list: [], map: {}, n: 0 }, 3)).toEqual({ n: 0 });
-    expect(jsonSafe({ list: [], map: {}, n: 0 }, 3, true)).toEqual({ list: [], map: {}, n: 0 });
+    expect(jsonSafe({ list: [], map: {}, n: 0 })).toEqual({ n: 0 });
+    expect(jsonSafe({ list: [], map: {}, n: 0 }, true)).toEqual({ list: [], map: {}, n: 0 });
   });
 
   it('cuts strings to the limit, and keeps whole lists', () => {
     const limits = { maxTextLength: 5 };
 
-    expect(jsonSafe({ text: 'abcdefgh', list: [1, 2, 3, 4] }, 3, false, limits)).toEqual({
+    expect(jsonSafe({ text: 'abcdefgh', list: [1, 2, 3, 4] }, false, limits)).toEqual({
       text: 'abcd…',
       list: [1, 2, 3, 4],
     });
@@ -45,7 +48,7 @@ describe('jsonSafe', () => {
       foreign['id'] = 7;
       const bare = Object.assign(Object.create(null), { id: 8 });
 
-      expect(jsonSafe({ foreign, bare }, 3)).toEqual({ foreign: { id: 7 }, bare: { id: 8 } });
+      expect(jsonSafe({ foreign, bare })).toEqual({ foreign: { id: 7 }, bare: { id: 8 } });
     } finally {
       frame.remove();
     }
