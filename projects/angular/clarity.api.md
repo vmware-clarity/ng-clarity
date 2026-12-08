@@ -61,6 +61,7 @@ import { RouterLinkActive } from '@angular/router';
 import { SafeHtml } from '@angular/platform-browser';
 import { ScrollDispatcher } from '@angular/cdk/scrolling';
 import { SelectMultipleControlValueAccessor } from '@angular/forms';
+import { Signal } from '@angular/core';
 import { SimpleChange } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
@@ -8108,15 +8109,16 @@ export enum ClrWeekday {
 }
 
 // @public (undocumented)
-export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
-    constructor(platformId: any, commonStrings: ClrCommonStringsService, navService: WizardNavigationService, pageCollection: PageCollectionService, buttonService: ButtonHubService, headerActionService: HeaderActionService, elementRef: ElementRef<HTMLElement>, differs: IterableDiffers);
+export class ClrWizard implements OnDestroy, AfterContentInit {
+    constructor(platformId: any, commonStrings: ClrCommonStringsService, navService: WizardNavigationService, pageCollection: PageCollectionService, buttonService: ButtonHubService, headerActionService: HeaderActionService, elementRef: ElementRef<HTMLElement>);
     // Warning: (ae-forgotten-export) The symbol "ButtonHubService" needs to be exported by the entry point clr-angular.d.ts
     //
     // (undocumented)
     buttonService: ButtonHubService;
     cancel(): void;
     checkAndCancel(): void;
-    closable: boolean;
+    get closable(): boolean;
+    set closable(closable: boolean);
     close(): void;
     // (undocumented)
     protected ClrWizardFooterAlign: typeof ClrWizardFooterAlign;
@@ -8134,7 +8136,8 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     finish(skipChecksAndEmits?: boolean): void;
     // (undocumented)
     get footerAlign(): ClrWizardFooterAlign;
-    _footerAlign: ClrWizardFooterAlign | null;
+    get _footerAlign(): ClrWizardFooterAlign | null;
+    set _footerAlign(align: ClrWizardFooterAlign | null);
     forceFinish(): void;
     get forceForward(): boolean;
     set forceForward(value: boolean);
@@ -8146,9 +8149,12 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     //
     // (undocumented)
     headerActionService: HeaderActionService;
-    hideFooter: boolean;
-    inPage: boolean;
-    inPageFillContentArea: boolean;
+    get hideFooter(): boolean;
+    set hideFooter(hide: boolean);
+    get inPage(): boolean;
+    set inPage(inPage: boolean);
+    get inPageFillContentArea(): boolean;
+    set inPageFillContentArea(fill: boolean);
     // (undocumented)
     get isFirst(): boolean;
     // (undocumented)
@@ -8168,8 +8174,6 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     // (undocumented)
     ngAfterContentInit(): void;
     // (undocumented)
-    ngDoCheck(): void;
-    // (undocumented)
     ngOnDestroy(): void;
     onCancel: EventEmitter<any>;
     onMoveNext: EventEmitter<any>;
@@ -8177,7 +8181,8 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     onReset: EventEmitter<any>;
     open(): void;
     // (undocumented)
-    _open: boolean;
+    get _open(): boolean;
+    set _open(open: boolean);
     _openChanged: EventEmitter<boolean>;
     // Warning: (ae-forgotten-export) The symbol "PageCollectionService" needs to be exported by the entry point clr-angular.d.ts
     //
@@ -8193,14 +8198,18 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     get showFooter(): boolean;
     // (undocumented)
     get showHeader(): boolean;
-    size: string;
-    stepnavAriaLabel: string;
-    stepnavLayout: ClrWizardStepnavLayout;
+    get size(): string;
+    set size(size: string);
+    get stepnavAriaLabel(): string;
+    set stepnavAriaLabel(label: string);
+    get stepnavLayout(): ClrWizardStepnavLayout;
+    set stepnavLayout(layout: ClrWizardStepnavLayout);
     get stopCancel(): boolean;
     set stopCancel(value: boolean);
     // (undocumented)
     get stopModalAnimations(): boolean;
-    _stopModalAnimations: boolean;
+    get _stopModalAnimations(): boolean;
+    set _stopModalAnimations(stop: boolean);
     get stopNavigation(): boolean;
     set stopNavigation(value: boolean);
     get stopNext(): boolean;
@@ -8212,7 +8221,7 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     // (undocumented)
     wizardId: string;
     // (undocumented)
-    protected wizardTitle: ClrWizardTitle;
+    protected readonly wizardTitle: Signal<ClrWizardTitle>;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrWizard, "clr-wizard", never, {
         "stepnavAriaLabel": {
@@ -8296,11 +8305,13 @@ export class ClrWizardButton {
     // (undocumented)
     click(): void;
     // (undocumented)
-    disabled: boolean;
+    get disabled(): boolean;
+    set disabled(disabled: boolean);
     // (undocumented)
     get _disabledAttribute(): string | null;
     // (undocumented)
-    hidden: boolean;
+    get hidden(): boolean;
+    set hidden(hidden: boolean);
     // (undocumented)
     get isCancel(): boolean;
     // (undocumented)
@@ -8320,7 +8331,8 @@ export class ClrWizardButton {
     // (undocumented)
     navService: WizardNavigationService;
     // (undocumented)
-    type: string;
+    get type(): string;
+    set type(type: string);
     // (undocumented)
     wasClicked: EventEmitter<string>;
     // (undocumented)
@@ -8357,15 +8369,18 @@ export class ClrWizardHeaderAction {
     // (undocumented)
     click(): void;
     // (undocumented)
-    disabled: boolean;
+    get disabled(): boolean;
+    set disabled(disabled: boolean);
     // (undocumented)
     headerActionClicked: EventEmitter<string>;
     // (undocumented)
     get id(): string;
     // (undocumented)
-    _id: string;
+    get _id(): string;
+    set _id(id: string);
     // (undocumented)
-    title: string;
+    get title(): string;
+    set title(title: string);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrWizardHeaderAction, "clr-wizard-header-action", never, {
         "title": {
@@ -8422,7 +8437,8 @@ export class ClrWizardPage implements OnInit {
     get headerActions(): TemplateRef<any> | undefined;
     _headerActions: ClrWizardPageHeaderActions;
     get id(): string;
-    _id: any;
+    get _id(): any;
+    set _id(value: any);
     makeCurrent(): void;
     get navTitle(): TemplateRef<any>;
     nextButtonClicked: EventEmitter<ClrWizardPage>;
@@ -8454,12 +8470,12 @@ export class ClrWizardPage implements OnInit {
     get title(): TemplateRef<any>;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrWizardPage, "clr-wizard-page", never, {
-        "_id": {
-            "alias": "id";
-            "required": false;
-        };
         "preventDefault": {
             "alias": "clrWizardPagePreventDefault";
+            "required": false;
+        };
+        "_id": {
+            "alias": "id";
             "required": false;
         };
         "nextStepDisabled": {
@@ -8537,7 +8553,8 @@ export class ClrWizardPageNavTitle {
 export class ClrWizardPageTitle {
     constructor(pageTitleTemplateRef: TemplateRef<any>);
     // (undocumented)
-    headingLevel?: HeadingLevel;
+    get headingLevel(): HeadingLevel | undefined;
+    set headingLevel(value: HeadingLevel | undefined);
     // (undocumented)
     pageTitleTemplateRef: TemplateRef<any>;
     // (undocumented)
@@ -8552,12 +8569,11 @@ export class ClrWizardPageTitle {
 }
 
 // @public (undocumented)
-export class ClrWizardStepnav implements AfterViewInit, OnDestroy {
+export class ClrWizardStepnav implements OnDestroy {
     constructor(pageService: PageCollectionService, navService: WizardNavigationService, elementRef: ElementRef<HTMLElement>);
     // (undocumented)
-    label?: string;
-    // (undocumented)
-    ngAfterViewInit(): void;
+    get label(): string | undefined;
+    set label(value: string | undefined);
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
@@ -8567,9 +8583,9 @@ export class ClrWizardStepnav implements AfterViewInit, OnDestroy {
     // (undocumented)
     protected scrollRight(): void;
     // (undocumented)
-    protected showScrollLeftButton: boolean;
+    protected readonly showScrollLeftButton: WritableSignal<boolean>;
     // (undocumented)
-    protected showScrollRightButton: boolean;
+    protected readonly showScrollRightButton: WritableSignal<boolean>;
     // (undocumented)
     protected get stepnavLayout(): ClrWizardStepnavLayout;
     // (undocumented)
@@ -8655,7 +8671,8 @@ export enum ClrWizardStepnavLayout {
 // @public (undocumented)
 export class ClrWizardTitle {
     // (undocumented)
-    headingLevel?: HeadingLevel;
+    get headingLevel(): HeadingLevel | undefined;
+    set headingLevel(value: HeadingLevel | undefined);
     // (undocumented)
     static ɵdir: i0.ɵɵDirectiveDeclaration<ClrWizardTitle, "clr-wizard-title", never, {
         "headingLevel": {
