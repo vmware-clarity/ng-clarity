@@ -1411,10 +1411,11 @@ export class ClrBreadcrumbsModule {
 
 // @public (undocumented)
 export class ClrButton implements LoadingListener {
-    constructor(routerLinkActive: RouterLinkActive, buttonInGroupService: ButtonInGroupService);
+    constructor(routerLinkActive: RouterLinkActive,
+    buttonInGroupService: ButtonInGroupService);
     // Warning: (ae-forgotten-export) The symbol "ButtonInGroupService" needs to be exported by the entry point clr-angular.d.ts
     //
-    // (undocumented)
+    // @deprecated (undocumented)
     buttonInGroupService: ButtonInGroupService;
     // (undocumented)
     get classNames(): string;
@@ -1429,11 +1430,11 @@ export class ClrButton implements LoadingListener {
     // (undocumented)
     get id(): string;
     set id(value: string);
-    // (undocumented)
     get inMenu(): boolean;
     set inMenu(value: boolean);
     // (undocumented)
-    loading?: boolean;
+    get loading(): boolean;
+    set loading(value: boolean | undefined);
     // (undocumented)
     loadingStateChange(state: ClrLoadingState): void;
     // (undocumented)
@@ -1444,7 +1445,8 @@ export class ClrButton implements LoadingListener {
     // (undocumented)
     get role(): string | null;
     // (undocumented)
-    routerLinkActiveClasses?: string;
+    get routerLinkActiveClasses(): string | undefined;
+    set routerLinkActiveClasses(value: string | undefined);
     // (undocumented)
     templateRef: TemplateRef<ClrButton>;
     // (undocumented)
@@ -1495,13 +1497,14 @@ export class ClrButton implements LoadingListener {
 // @public (undocumented)
 export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
     // Warning: (ae-forgotten-export) The symbol "ButtonGroupFocusHandler" needs to be exported by the entry point clr-angular.d.ts
-    constructor(buttonGroupNewService: ButtonInGroupService, popoverService: ClrPopoverService, commonStrings: ClrCommonStringsService, destroy$: ClrDestroyService, focusHandler: ButtonGroupFocusHandler);
-    // (undocumented)
+    constructor(
+    buttonGroupNewService: ButtonInGroupService, popoverService: ClrPopoverService, commonStrings: ClrCommonStringsService, destroy$: ClrDestroyService, focusHandler: ButtonGroupFocusHandler);
+    // @deprecated (undocumented)
     buttonGroupNewService: ButtonInGroupService;
     // (undocumented)
     buttons: QueryList<ClrButton>;
-    // (undocumented)
-    clrToggleButtonAriaLabel: string;
+    get clrToggleButtonAriaLabel(): string;
+    set clrToggleButtonAriaLabel(label: string | undefined);
     // (undocumented)
     commonStrings: ClrCommonStringsService;
     getMoveIndex(buttonToMove: ClrButton): number;
@@ -1509,14 +1512,13 @@ export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
     //
     // (undocumented)
     InitialFocus: typeof InitialFocus;
-    // (undocumented)
     initializeButtons(): void;
     // (undocumented)
-    inlineButtons: ClrButton[];
+    get inlineButtons(): ClrButton[];
     // (undocumented)
     menu: ElementRef<HTMLElement>;
     // (undocumented)
-    menuButtons: ClrButton[];
+    get menuButtons(): ClrButton[];
     // (undocumented)
     get menuPosition(): ClrPopoverPosition;
     set menuPosition(pos: ClrPopoverPosition | string);
@@ -1533,6 +1535,7 @@ export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
     popoverId: string;
     // (undocumented)
     protected popoverType: ClrPopoverType;
+    // @deprecated (undocumented)
     rearrangeButton(button: ClrButton): void;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrButtonGroup, "clr-button-group", never, {
@@ -5410,7 +5413,8 @@ export class ClrLoadingButton implements LoadingListener {
     // (undocumented)
     clrLoadingChange: EventEmitter<ClrLoadingState>;
     // (undocumented)
-    disabled: boolean;
+    get disabled(): boolean;
+    set disabled(disabled: boolean);
     // (undocumented)
     el: ElementRef<HTMLButtonElement>;
     protected enterClass: string;
@@ -5419,7 +5423,8 @@ export class ClrLoadingButton implements LoadingListener {
     // (undocumented)
     loadingStateChange(state: ClrLoadingState): void;
     // (undocumented)
-    state: ClrLoadingState;
+    get state(): ClrLoadingState;
+    set state(value: ClrLoadingState);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrLoadingButton, "button[clrLoading]", never, {
         "disabled": {

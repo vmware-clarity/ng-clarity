@@ -8,7 +8,6 @@
 import {
   afterNextRender,
   ChangeDetectionStrategy,
-  ChangeDetectorRef,
   Component,
   DestroyRef,
   ElementRef,
@@ -18,6 +17,7 @@ import {
   Input,
   Output,
   Renderer2,
+  signal,
   ViewChild,
 } from '@angular/core';
 import { ClrLoadingState, LoadingListener, noopAnimations } from '@clr/angular/utils';
@@ -52,15 +52,12 @@ const MIN_BUTTON_WIDTH = 42;
   providers: [{ provide: LoadingListener, useExisting: ClrLoadingButton }],
   host: { '[attr.disabled]': "disabled? '' : null" },
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrLoadingButton implements LoadingListener {
-  @Input('disabled') disabled = false;
-
   @Output('clrLoadingChange') clrLoadingChange = new EventEmitter<ClrLoadingState>(false);
 
   buttonState = ClrLoadingState;
-  state: ClrLoadingState = ClrLoadingState.DEFAULT;
 
   /** Enter animation of the spinner and the button content: none on the first render. */
   protected enterClass = '';
@@ -68,7 +65,8 @@ export class ClrLoadingButton implements LoadingListener {
   protected readonly checkMarkClass: string;
 
   private readonly injector = inject(Injector);
-  private readonly cdr = inject(ChangeDetectorRef);
+  private readonly _state = signal(ClrLoadingState.DEFAULT);
+  private readonly _disabled = signal(false);
   private checkMarkElement: HTMLElement | undefined;
 
   constructor(
@@ -83,6 +81,22 @@ export class ClrLoadingButton implements LoadingListener {
       afterNextRender(() => (this.enterClass = 'clr-loading-btn-enter'));
     }
     inject(DestroyRef).onDestroy(() => (this.checkMarkElement = undefined));
+  }
+
+  // A signal, so that writing the input from code also renders under OnPush.
+  @Input('disabled')
+  get disabled(): boolean {
+    return this._disabled();
+  }
+  set disabled(disabled: boolean) {
+    this._disabled.set(disabled);
+  }
+
+  get state(): ClrLoadingState {
+    return this._state();
+  }
+  set state(value: ClrLoadingState) {
+    this._state.set(value);
   }
 
   // The button goes back to its default state once the check mark animation (see `_buttons.clarity.scss`) is over:
@@ -107,7 +121,7 @@ export class ClrLoadingButton implements LoadingListener {
     if (state === this.state) {
       return;
     }
-    this.state = state;
+    this._state.set(state);
 
     switch (state) {
       case ClrLoadingState.DEFAULT:
@@ -138,7 +152,6 @@ export class ClrLoadingButton implements LoadingListener {
   private checkMarkDone(checkMark: HTMLElement) {
     if (checkMark === this.checkMarkElement && this.state === ClrLoadingState.SUCCESS) {
       this.loadingStateChange(ClrLoadingState.DEFAULT);
-      this.cdr.markForCheck();
     }
   }
 
