@@ -40,7 +40,7 @@ var ClrSpinner = class ClrSpinner {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrSpinner,
 			deps: [],
@@ -50,7 +50,7 @@ var ClrSpinner = class ClrSpinner {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrSpinner,
 			isStandalone: false,
 			selector: "clr-spinner",
@@ -77,7 +77,7 @@ var ClrSpinner = class ClrSpinner {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrSpinner,
 	decorators: [{
@@ -134,7 +134,7 @@ var ClrSpinnerModule = class ClrSpinnerModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrSpinnerModule,
 			deps: [],
@@ -144,7 +144,7 @@ var ClrSpinnerModule = class ClrSpinnerModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrSpinnerModule,
 			declarations: [ClrSpinner],
@@ -155,7 +155,7 @@ var ClrSpinnerModule = class ClrSpinnerModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrSpinnerModule,
 			imports: [CommonModule]
@@ -164,7 +164,7 @@ var ClrSpinnerModule = class ClrSpinnerModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrSpinnerModule,
 	decorators: [{

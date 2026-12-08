@@ -1,12 +1,10 @@
 import * as i0 from "@angular/core";
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChild, DOCUMENT, Directive, ElementRef, HostBinding, HostListener, Inject, Injectable, Input, NgModule, Optional, PLATFORM_ID, ViewChild, inject } from "@angular/core";
-import * as i1$1 from "@clr/angular/popover/common";
-import { ClrIfOpen, ClrPopoverContent, ClrPopoverHostDirective, ClrPopoverModuleNext, ClrPopoverPosition, ClrPopoverType, POPOVER_HOST_ORIGIN, SIGNPOST_POSITIONS } from "@clr/angular/popover/common";
+import { ClrIfOpen, ClrPopoverContent, ClrPopoverHostDirective, ClrPopoverModuleNext, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, POPOVER_HOST_ORIGIN, SIGNPOST_POSITIONS } from "@clr/angular/popover/common";
+import { ClrCommonStringsService, ClrFocusOnViewInitModule, uniqueIdFactory } from "@clr/angular/utils";
 import { Subject } from "rxjs";
 import { CommonModule, isPlatformBrowser } from "@angular/common";
-import * as i1 from "@clr/angular/utils";
-import { ClrFocusOnViewInitModule, uniqueIdFactory } from "@clr/angular/utils";
-import * as i3 from "@clr/angular/icon";
+import * as i1 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, infoCircleIcon, windowCloseIcon } from "@clr/angular/icon";
 var SignpostFocusManager = class SignpostFocusManager {
 	set triggerEl(value) {
@@ -18,7 +16,7 @@ var SignpostFocusManager = class SignpostFocusManager {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: SignpostFocusManager,
 			deps: [],
@@ -28,7 +26,7 @@ var SignpostFocusManager = class SignpostFocusManager {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: SignpostFocusManager
 		});
@@ -36,7 +34,7 @@ var SignpostFocusManager = class SignpostFocusManager {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: SignpostFocusManager,
 	decorators: [{ type: Injectable }]
@@ -54,7 +52,7 @@ var SignpostIdService = class SignpostIdService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: SignpostIdService,
 			deps: [],
@@ -64,7 +62,7 @@ var SignpostIdService = class SignpostIdService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: SignpostIdService
 		});
@@ -72,7 +70,7 @@ var SignpostIdService = class SignpostIdService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: SignpostIdService,
 	decorators: [{ type: Injectable }]
@@ -117,12 +115,12 @@ var ClrSignpostTrigger = class ClrSignpostTrigger {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrSignpostTrigger,
 			deps: [
-				{ token: i1$1.ClrPopoverService },
-				{ token: i0.ElementRef },
+				{ token: ClrPopoverService },
+				{ token: ElementRef },
 				{ token: SignpostIdService },
 				{ token: SignpostFocusManager },
 				{ token: DOCUMENT },
@@ -134,7 +132,7 @@ var ClrSignpostTrigger = class ClrSignpostTrigger {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrSignpostTrigger,
 			isStandalone: false,
 			selector: "[clrSignpostTrigger]",
@@ -153,7 +151,7 @@ var ClrSignpostTrigger = class ClrSignpostTrigger {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrSignpostTrigger,
 	decorators: [{
@@ -170,8 +168,8 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i1$1.ClrPopoverService },
-		{ type: i0.ElementRef },
+		{ type: ClrPopoverService },
+		{ type: ElementRef },
 		{ type: SignpostIdService },
 		{ type: SignpostFocusManager },
 		{
@@ -213,17 +211,17 @@ var ClrSignpost = class ClrSignpost {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrSignpost,
-			deps: [{ token: i1.ClrCommonStringsService }, { token: i1$1.ClrPopoverService }],
+			deps: [{ token: ClrCommonStringsService }, { token: ClrPopoverService }],
 			target: i0.ɵɵFactoryTarget.Component
 		});
 	}
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrSignpost,
 			isStandalone: false,
 			selector: "clr-signpost",
@@ -239,7 +237,7 @@ var ClrSignpost = class ClrSignpost {
 				predicate: ClrSignpostTrigger,
 				descendants: true
 			}],
-			hostDirectives: [{ directive: i1$1.ClrPopoverHostDirective }],
+			hostDirectives: [{ directive: ClrPopoverHostDirective }],
 			ngImport: i0,
 			template: `
     @if (showDefaultTrigger) {
@@ -258,7 +256,7 @@ var ClrSignpost = class ClrSignpost {
 			isInline: true,
 			dependencies: [{
 				kind: "component",
-				type: i3.ClrIcon,
+				type: i1.ClrIcon,
 				selector: "clr-icon, cds-icon",
 				inputs: [
 					"shape",
@@ -282,7 +280,7 @@ var ClrSignpost = class ClrSignpost {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrSignpost,
 	decorators: [{
@@ -310,7 +308,7 @@ i0.ɵɵngDeclareClassMetadata({
 			changeDetection: ChangeDetectionStrategy.Eager
 		}]
 	}],
-	ctorParameters: () => [{ type: i1.ClrCommonStringsService }, { type: i1$1.ClrPopoverService }],
+	ctorParameters: () => [{ type: ClrCommonStringsService }, { type: ClrPopoverService }],
 	propDecorators: {
 		signpostTriggerAriaLabel: [{
 			type: Input,
@@ -380,7 +378,7 @@ var ClrSignpostContent = class ClrSignpostContent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrSignpostContent,
 			deps: [
@@ -388,14 +386,14 @@ var ClrSignpostContent = class ClrSignpostContent {
 					token: POPOVER_HOST_ORIGIN,
 					optional: true
 				},
-				{ token: i0.ElementRef },
-				{ token: i1.ClrCommonStringsService },
+				{ token: ElementRef },
+				{ token: ClrCommonStringsService },
 				{ token: SignpostIdService },
 				{ token: SignpostFocusManager },
 				{ token: PLATFORM_ID },
 				{ token: DOCUMENT },
-				{ token: i1$1.ClrPopoverService },
-				{ token: i1$1.ClrPopoverContent }
+				{ token: ClrPopoverService },
+				{ token: ClrPopoverContent }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -403,7 +401,7 @@ var ClrSignpostContent = class ClrSignpostContent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrSignpostContent,
 			isStandalone: false,
 			selector: "clr-signpost-content",
@@ -427,7 +425,7 @@ var ClrSignpostContent = class ClrSignpostContent {
 				descendants: true,
 				read: ElementRef
 			}],
-			hostDirectives: [{ directive: i1$1.ClrPopoverContent }],
+			hostDirectives: [{ directive: ClrPopoverContent }],
 			ngImport: i0,
 			template: `
     <div class="signpost-wrap">
@@ -453,7 +451,7 @@ var ClrSignpostContent = class ClrSignpostContent {
 			isInline: true,
 			dependencies: [{
 				kind: "component",
-				type: i3.ClrIcon,
+				type: i1.ClrIcon,
 				selector: "clr-icon, cds-icon",
 				inputs: [
 					"shape",
@@ -473,7 +471,7 @@ var ClrSignpostContent = class ClrSignpostContent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrSignpostContent,
 	decorators: [{
@@ -513,14 +511,14 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{
-			type: i0.ElementRef,
+			type: ElementRef,
 			decorators: [{ type: Optional }, {
 				type: Inject,
 				args: [POPOVER_HOST_ORIGIN]
 			}]
 		},
-		{ type: i0.ElementRef },
-		{ type: i1.ClrCommonStringsService },
+		{ type: ElementRef },
+		{ type: ClrCommonStringsService },
 		{ type: SignpostIdService },
 		{ type: SignpostFocusManager },
 		{
@@ -537,8 +535,8 @@ i0.ɵɵngDeclareClassMetadata({
 				args: [DOCUMENT]
 			}]
 		},
-		{ type: i1$1.ClrPopoverService },
-		{ type: i1$1.ClrPopoverContent }
+		{ type: ClrPopoverService },
+		{ type: ClrPopoverContent }
 	],
 	propDecorators: {
 		signpostCloseAriaLabel: [{
@@ -567,7 +565,7 @@ var ClrSignpostTitle = class ClrSignpostTitle {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrSignpostTitle,
 			deps: [],
@@ -577,7 +575,7 @@ var ClrSignpostTitle = class ClrSignpostTitle {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrSignpostTitle,
 			isStandalone: false,
 			selector: "clr-signpost-title",
@@ -591,7 +589,7 @@ var ClrSignpostTitle = class ClrSignpostTitle {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrSignpostTitle,
 	decorators: [{
@@ -618,7 +616,7 @@ var ClrSignpostModule = class ClrSignpostModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrSignpostModule,
 			deps: [],
@@ -628,7 +626,7 @@ var ClrSignpostModule = class ClrSignpostModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrSignpostModule,
 			declarations: [
@@ -656,7 +654,7 @@ var ClrSignpostModule = class ClrSignpostModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrSignpostModule,
 			imports: [
@@ -670,7 +668,7 @@ var ClrSignpostModule = class ClrSignpostModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrSignpostModule,
 	decorators: [{

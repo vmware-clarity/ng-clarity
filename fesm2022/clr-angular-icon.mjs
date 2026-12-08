@@ -1,6 +1,6 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, Directive, Input, NgModule, Pipe, ViewEncapsulation, booleanAttribute, numberAttribute } from "@angular/core";
-import * as i1 from "@angular/platform-browser";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Directive, ElementRef, Input, NgModule, Pipe, ViewEncapsulation, booleanAttribute, numberAttribute } from "@angular/core";
+import { DomSanitizer } from "@angular/platform-browser";
 import { CommonModule } from "@angular/common";
 import { Subject } from "rxjs";
 var IconHtmlPipe = class IconHtmlPipe {
@@ -13,17 +13,17 @@ var IconHtmlPipe = class IconHtmlPipe {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: IconHtmlPipe,
-			deps: [{ token: i1.DomSanitizer }],
+			deps: [{ token: DomSanitizer }],
 			target: i0.ɵɵFactoryTarget.Pipe
 		});
 	}
 	static {
 		this.ɵpipe = i0.ɵɵngDeclarePipe({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: IconHtmlPipe,
 			isStandalone: true,
@@ -33,20 +33,20 @@ var IconHtmlPipe = class IconHtmlPipe {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: IconHtmlPipe,
 	decorators: [{
 		type: Pipe,
 		args: [{ name: "iconHtml" }]
 	}],
-	ctorParameters: () => [{ type: i1.DomSanitizer }]
+	ctorParameters: () => [{ type: DomSanitizer }]
 });
 var ClrIconCustomTag = class ClrIconCustomTag {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrIconCustomTag,
 			deps: [],
@@ -56,7 +56,7 @@ var ClrIconCustomTag = class ClrIconCustomTag {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrIconCustomTag,
 			isStandalone: false,
 			selector: "clr-icon",
@@ -66,7 +66,7 @@ var ClrIconCustomTag = class ClrIconCustomTag {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrIconCustomTag,
 	decorators: [{
@@ -81,7 +81,7 @@ var CdsIconCustomTag = class CdsIconCustomTag {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: CdsIconCustomTag,
 			deps: [],
@@ -91,7 +91,7 @@ var CdsIconCustomTag = class CdsIconCustomTag {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: CdsIconCustomTag,
 			isStandalone: false,
 			selector: "cds-icon",
@@ -101,7 +101,7 @@ var CdsIconCustomTag = class CdsIconCustomTag {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: CdsIconCustomTag,
 	decorators: [{
@@ -117,7 +117,7 @@ var ClrIconModule = class ClrIconModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrIconModule,
 			deps: [],
@@ -127,7 +127,7 @@ var ClrIconModule = class ClrIconModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrIconModule,
 			declarations: [ClrIconCustomTag, CdsIconCustomTag],
@@ -138,7 +138,7 @@ var ClrIconModule = class ClrIconModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrIconModule,
 			imports: [CommonModule]
@@ -147,7 +147,7 @@ var ClrIconModule = class ClrIconModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrIconModule,
 	decorators: [{
@@ -502,17 +502,17 @@ var ClrIcon = class ClrIcon {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrIcon,
-			deps: [{ token: i0.ElementRef }, { token: i0.ChangeDetectorRef }],
+			deps: [{ token: ElementRef }, { token: ChangeDetectorRef }],
 			target: i0.ɵɵFactoryTarget.Component
 		});
 	}
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrIcon,
 			isStandalone: true,
 			selector: "clr-icon, cds-icon",
@@ -566,7 +566,7 @@ var ClrIcon = class ClrIcon {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrIcon,
 	decorators: [{
@@ -592,7 +592,7 @@ i0.ɵɵngDeclareClassMetadata({
 			styles: [":host{all:initial;display:block;visibility:inherit;font-family:var(--cds-alias-typography-font-family);contain:layout;box-sizing:border-box!important;appearance:none!important}*,*:before,*:after{box-sizing:inherit!important}slot{font-family:var(--cds-alias-typography-font-family);display:contents!important}::slotted(*){font-family:inherit;box-sizing:inherit}::slotted(*)::placeholder{color:var(--cds-alias-typography-color-200)}:host([role=button]),:host([_is-anchor]){cursor:pointer!important}:host([role=button]) ::slotted(*),:host([_is-anchor]) ::slotted(*){cursor:pointer!important}:host([role=button][disabled]){cursor:not-allowed!important}:host([role=button][disabled]) ::slotted(*){cursor:not-allowed!important;pointer-events:none}:host([hidden]),[hidden]{display:none!important}:host([hidden*=false]){display:block!important}[role=dialog][hidden],[role=dialog][hidden]>*,:host([role=dialog][hidden]),:host([role=dialog][hidden]) ::slotted(*){display:block!important;visibility:hidden!important}[role=dialog][hidden*=false],[role=dialog][hidden*=false]>*,:host([role=dialog][hidden*=false]),:host([role=dialog][hidden*=false]) ::slotted(*){visibility:visible!important}:host([tabindex=\"0\"]:focus),:host([tabindex=\"0\"]:focus) [focusable],:host([_focused]) [focusable],:host([_focused]) .input,[tabindex=\"0\"][focusable]:focus{outline:Highlight solid 2px;outline:5px auto -webkit-focus-ring-color;outline-offset:var(--cds-alias-object-interaction-outline-offset)}:host{--color: currentColor;--inner-offset: 0px;display:inline-block;height:var(--cds-global-space-7);width:var(--cds-global-space-7);min-height:var(--cds-global-space-7);min-width:var(--cds-global-space-7);margin:0;vertical-align:middle;fill:var(--color);color:var(--color);contain:strict;cursor:inherit}:host>svg:not([data-ng-owner]){display:none!important}svg{display:block;width:calc(100% + var(--inner-offset) * 2);height:calc(100% + var(--inner-offset) * 2);margin:calc(var(--inner-offset) * -1) 0 0 calc(var(--inner-offset) * -1)}:host([size*=xs]){height:var(--clr-base-icon-size-xs);width:var(--clr-base-icon-size-xs);min-height:var(--clr-base-icon-size-xs);min-width:var(--clr-base-icon-size-xs)}:host([size*=sm]){height:var(--clr-base-icon-size-s);width:var(--clr-base-icon-size-s);min-height:var(--clr-base-icon-size-s);min-width:var(--clr-base-icon-size-s)}:host([size*=md]){height:var(--clr-base-icon-size-m);width:var(--clr-base-icon-size-m);min-height:var(--clr-base-icon-size-m);min-width:var(--clr-base-icon-size-m)}:host([size*=lg]){height:var(--clr-base-icon-size-l);width:var(--clr-base-icon-size-l);min-height:var(--clr-base-icon-size-l);min-width:var(--clr-base-icon-size-l)}:host([size*=xl]){height:var(--clr-base-icon-size-xl);width:var(--clr-base-icon-size-xl);min-height:var(--clr-base-icon-size-xl);min-width:var(--clr-base-icon-size-xl)}:host([size*=xxl]){height:var(--clr-base-icon-size-2xl);width:var(--clr-base-icon-size-2xl);min-height:var(--clr-base-icon-size-2xl);min-width:var(--clr-base-icon-size-2xl)}:host([size*=\"3xl\"]){height:var(--clr-base-icon-size-3xl);width:var(--clr-base-icon-size-3xl);min-height:var(--clr-base-icon-size-3xl);min-width:var(--clr-base-icon-size-3xl)}:host([size*=\"4xl\"]){height:var(--clr-base-icon-size-4xl);width:var(--clr-base-icon-size-4xl);min-height:var(--clr-base-icon-size-4xl);min-width:var(--clr-base-icon-size-4xl)}:host([size*=fit]){height:auto;width:auto;contain:layout}:host([status=success]){--color: var(--cds-alias-status-success)}:host([status=danger]){--color: var(--cds-alias-status-danger)}:host([status=warning]){--color: var(--cds-alias-status-warning-dark)}:host([status=info]){--color: var(--cds-alias-status-info)}:host([status=neutral]){--color: var(--cds-alias-status-neutral)}:host([inverse]){--color: var(--cds-global-color-construction-200)}:host([direction=up]){transform:rotate(0)}:host([direction=down]){transform:rotate(180deg)}:host([direction=right]){transform:rotate(90deg)}:host([direction=left]){transform:rotate(270deg)}:host([flip=horizontal]){transform:scale(-1) rotateX(180deg)}:host([flip=vertical]){transform:scale(-1) rotateY(180deg)}.badge,.alert{fill:var(--badge-color, var(--cds-alias-status-danger))}:host([badge=success]){--badge-color: var(--cds-alias-status-success)}:host([badge=danger]){--badge-color: var(--cds-alias-status-danger)}:host([badge*=warning]){--badge-color: var(--cds-alias-status-warning-dark)}:host([badge=inherit]){--badge-color: currentColor}:host([badge=info]){--badge-color: var(--cds-alias-status-info)}:host([badge=neutral]){--badge-color: var(--cds-alias-status-neutral)}:host([badge=inherit-triangle]){--badge-color: currentColor}:host([badge][inverse]){--badge-color: var(--cds-alias-status-danger)}:host([badge=success][inverse]){--badge-color: var(--cds-alias-status-success)}:host([badge*=warning][inverse]){--badge-color: var(--cds-alias-status-warning-dark)}:host([badge*=inherit][inverse]){--badge-color: currentColor}:host([badge=info][inverse]){--badge-color: var(--cds-alias-status-info)}.cds-internal-dot-1{animation:fade-in-and-out 1.8s ease-in 0s infinite}.cds-internal-dot-2{animation:fade-in-and-out 1.8s ease-out .422s infinite}.cds-internal-dot-3{animation:fade-in-and-out 1.8s ease-out .675s infinite}@keyframes fade-in-and-out{0%{opacity:0}75%{opacity:1}to{opacity:0}}@media(prefers-reduced-motion){.cds-internal-dot-1,.cds-internal-dot-2,.cds-internal-dot-3{animation:none}}\n"]
 		}]
 	}],
-	ctorParameters: () => [{ type: i0.ElementRef }, { type: i0.ChangeDetectorRef }],
+	ctorParameters: () => [{ type: ElementRef }, { type: ChangeDetectorRef }],
 	propDecorators: {
 		shape: [{ type: Input }],
 		size: [{ type: Input }],

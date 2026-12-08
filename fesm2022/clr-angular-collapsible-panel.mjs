@@ -1,7 +1,6 @@
 import * as i0 from "@angular/core";
-import { DestroyRef, Directive, EventEmitter, Injectable, afterNextRender, inject } from "@angular/core";
-import * as i2 from "@clr/angular/utils";
-import { animateHeight, expandHeight, measureHeight, noopAnimations, uniqueIdFactory } from "@clr/angular/utils";
+import { ChangeDetectorRef, DestroyRef, Directive, EventEmitter, Injectable, afterNextRender, inject } from "@angular/core";
+import { IfExpandService, animateHeight, expandHeight, measureHeight, noopAnimations, uniqueIdFactory } from "@clr/angular/utils";
 import { filter, map, tap } from "rxjs/operators";
 import { BehaviorSubject } from "rxjs";
 let panelGroupCount = 0;
@@ -76,7 +75,7 @@ var CollapsiblePanelService = class CollapsiblePanelService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: CollapsiblePanelService,
 			deps: [],
@@ -86,7 +85,7 @@ var CollapsiblePanelService = class CollapsiblePanelService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: CollapsiblePanelService
 		});
@@ -94,7 +93,7 @@ var CollapsiblePanelService = class CollapsiblePanelService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: CollapsiblePanelService,
 	decorators: [{ type: Injectable }]
@@ -183,13 +182,13 @@ var CollapsiblePanel = class CollapsiblePanel {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: CollapsiblePanel,
 			deps: [
 				{ token: CollapsiblePanelService },
-				{ token: i2.IfExpandService },
-				{ token: i0.ChangeDetectorRef }
+				{ token: IfExpandService },
+				{ token: ChangeDetectorRef }
 			],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
@@ -197,7 +196,7 @@ var CollapsiblePanel = class CollapsiblePanel {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: CollapsiblePanel,
 			isStandalone: true,
 			ngImport: i0
@@ -206,14 +205,14 @@ var CollapsiblePanel = class CollapsiblePanel {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: CollapsiblePanel,
 	decorators: [{ type: Directive }],
 	ctorParameters: () => [
 		{ type: CollapsiblePanelService },
-		{ type: i2.IfExpandService },
-		{ type: i0.ChangeDetectorRef }
+		{ type: IfExpandService },
+		{ type: ChangeDetectorRef }
 	]
 });
 export { CollapsiblePanel, CollapsiblePanelGroupModel, CollapsiblePanelModel, CollapsiblePanelService };

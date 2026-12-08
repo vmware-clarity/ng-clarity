@@ -11,7 +11,7 @@ var ClrPopoverModule = class ClrPopoverModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrPopoverModule,
 			deps: [],
@@ -21,7 +21,7 @@ var ClrPopoverModule = class ClrPopoverModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrPopoverModule,
 			exports: [
@@ -34,7 +34,7 @@ var ClrPopoverModule = class ClrPopoverModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrPopoverModule,
 			imports: [
@@ -47,7 +47,7 @@ var ClrPopoverModule = class ClrPopoverModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrPopoverModule,
 	decorators: [{

@@ -1,12 +1,11 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, DOCUMENT, Directive, HostBinding, HostListener, Inject, Injectable, Input, NgModule, PLATFORM_ID, createComponent, linkedSignal, signal } from "@angular/core";
+import { ApplicationRef, ChangeDetectionStrategy, Component, DOCUMENT, Directive, ElementRef, EnvironmentInjector, HostBinding, HostListener, Inject, Injectable, Injector, Input, NgModule, PLATFORM_ID, Renderer2, createComponent, linkedSignal, signal } from "@angular/core";
+import { ClrCommonStringsService, ClrStandaloneCdkTrapFocus, LARGE_BREAKPOINT, commonStringsDefault } from "@clr/angular/utils";
 import { filter } from "rxjs/operators";
 import { ReplaySubject, Subject } from "rxjs";
-import * as i2 from "@clr/angular/utils";
-import { ClrStandaloneCdkTrapFocus, LARGE_BREAKPOINT, commonStringsDefault } from "@clr/angular/utils";
 import { CommonModule, isPlatformBrowser } from "@angular/common";
 import { ClarityIcons, ClrIcon, timesIcon } from "@clr/angular/icon";
-import * as i1 from "@angular/router";
+import { RouterLinkActive } from "@angular/router";
 import { ClrDropdownModule } from "@clr/angular/popover/dropdown";
 var ResponsiveNavCodes = class {
 	static {
@@ -115,7 +114,7 @@ var ResponsiveNavigationService = class ResponsiveNavigationService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ResponsiveNavigationService,
 			deps: [],
@@ -125,7 +124,7 @@ var ResponsiveNavigationService = class ResponsiveNavigationService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ResponsiveNavigationService,
 			providedIn: "root"
@@ -134,7 +133,7 @@ var ResponsiveNavigationService = class ResponsiveNavigationService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ResponsiveNavigationService,
 	decorators: [{
@@ -206,17 +205,17 @@ var ClrHeader = class ClrHeader {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrHeader,
-			deps: [{ token: ResponsiveNavigationService }, { token: i2.ClrCommonStringsService }],
+			deps: [{ token: ResponsiveNavigationService }, { token: ClrCommonStringsService }],
 			target: i0.ɵɵFactoryTarget.Component
 		});
 	}
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrHeader,
 			isStandalone: false,
 			selector: "clr-header",
@@ -257,7 +256,7 @@ var ClrHeader = class ClrHeader {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrHeader,
 	decorators: [{
@@ -293,7 +292,7 @@ i0.ɵɵngDeclareClassMetadata({
 			changeDetection: ChangeDetectionStrategy.Eager
 		}]
 	}],
-	ctorParameters: () => [{ type: ResponsiveNavigationService }, { type: i2.ClrCommonStringsService }],
+	ctorParameters: () => [{ type: ResponsiveNavigationService }, { type: ClrCommonStringsService }],
 	propDecorators: { role: [{ type: Input }, {
 		type: HostBinding,
 		args: ["attr.role"]
@@ -433,18 +432,18 @@ var ClrNavLevel = class ClrNavLevel {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrNavLevel,
 			deps: [
 				{ token: PLATFORM_ID },
-				{ token: i2.ClrStandaloneCdkTrapFocus },
+				{ token: ClrStandaloneCdkTrapFocus },
 				{ token: ResponsiveNavigationService },
-				{ token: i0.ElementRef },
-				{ token: i0.Renderer2 },
-				{ token: i0.Injector },
-				{ token: i0.EnvironmentInjector },
-				{ token: i0.ApplicationRef }
+				{ token: ElementRef },
+				{ token: Renderer2 },
+				{ token: Injector },
+				{ token: EnvironmentInjector },
+				{ token: ApplicationRef }
 			],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
@@ -452,7 +451,7 @@ var ClrNavLevel = class ClrNavLevel {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrNavLevel,
 			isStandalone: false,
 			selector: "[clr-nav-level]",
@@ -464,14 +463,14 @@ var ClrNavLevel = class ClrNavLevel {
 				"window:resize": "onResize($event)",
 				"click": "onMouseClick($event.target)"
 			} },
-			hostDirectives: [{ directive: i2.ClrStandaloneCdkTrapFocus }],
+			hostDirectives: [{ directive: ClrStandaloneCdkTrapFocus }],
 			ngImport: i0
 		});
 	}
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrNavLevel,
 	decorators: [{
@@ -490,13 +489,13 @@ i0.ɵɵngDeclareClassMetadata({
 				args: [PLATFORM_ID]
 			}]
 		},
-		{ type: i2.ClrStandaloneCdkTrapFocus },
+		{ type: ClrStandaloneCdkTrapFocus },
 		{ type: ResponsiveNavigationService },
-		{ type: i0.ElementRef },
-		{ type: i0.Renderer2 },
-		{ type: i0.Injector },
-		{ type: i0.EnvironmentInjector },
-		{ type: i0.ApplicationRef }
+		{ type: ElementRef },
+		{ type: Renderer2 },
+		{ type: Injector },
+		{ type: EnvironmentInjector },
+		{ type: ApplicationRef }
 	],
 	propDecorators: {
 		_level: [{
@@ -532,17 +531,17 @@ var ClrAriaCurrentLink = class ClrAriaCurrentLink {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrAriaCurrentLink,
-			deps: [{ token: i1.RouterLinkActive }],
+			deps: [{ token: RouterLinkActive }],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
 	}
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrAriaCurrentLink,
 			isStandalone: false,
 			selector: "[clrAriaCurrentLink]",
@@ -553,7 +552,7 @@ var ClrAriaCurrentLink = class ClrAriaCurrentLink {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrAriaCurrentLink,
 	decorators: [{
@@ -564,7 +563,7 @@ i0.ɵɵngDeclareClassMetadata({
 			standalone: false
 		}]
 	}],
-	ctorParameters: () => [{ type: i1.RouterLinkActive }]
+	ctorParameters: () => [{ type: RouterLinkActive }]
 });
 const CLR_NAVIGATION_DIRECTIVES = [
 	ClrHeader,
@@ -575,7 +574,7 @@ var ClrNavigationModule = class ClrNavigationModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrNavigationModule,
 			deps: [],
@@ -585,7 +584,7 @@ var ClrNavigationModule = class ClrNavigationModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrNavigationModule,
 			declarations: [
@@ -608,7 +607,7 @@ var ClrNavigationModule = class ClrNavigationModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrNavigationModule,
 			imports: [
@@ -621,7 +620,7 @@ var ClrNavigationModule = class ClrNavigationModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrNavigationModule,
 	decorators: [{

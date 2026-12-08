@@ -1,9 +1,7 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, ContentChildren, Directive, HostBinding, HostListener, Inject, Injectable, Input, NgModule, Optional, PLATFORM_ID, SkipSelf } from "@angular/core";
-import * as i1 from "@clr/angular/popover/common";
-import { ClrIfOpen, ClrPopoverContent, ClrPopoverHostDirective, ClrPopoverPosition, ClrPopoverType, DROPDOWN_POSITIONS, POPOVER_HOST_ORIGIN } from "@clr/angular/popover/common";
-import * as i2 from "@clr/angular/utils";
-import { ArrowKeyDirection, BASIC_FOCUSABLE_ITEM_PROVIDER, FOCUS_SERVICE_PROVIDER, FocusableItem, Linkers, customFocusableItemProvider, uniqueIdFactory, wrapObservable } from "@clr/angular/utils";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, Directive, ElementRef, HostBinding, HostListener, Inject, Injectable, Input, NgModule, Optional, PLATFORM_ID, Renderer2, SkipSelf } from "@angular/core";
+import { ClrIfOpen, ClrPopoverContent, ClrPopoverHostDirective, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, DROPDOWN_POSITIONS, POPOVER_HOST_ORIGIN } from "@clr/angular/popover/common";
+import { ArrowKeyDirection, BASIC_FOCUSABLE_ITEM_PROVIDER, FOCUS_SERVICE_PROVIDER, FocusService, FocusableItem, Linkers, customFocusableItemProvider, uniqueIdFactory, wrapObservable } from "@clr/angular/utils";
 import { CommonModule, isPlatformBrowser } from "@angular/common";
 import { EMPTY, ReplaySubject, Subject, Subscription, of, timer } from "rxjs";
 import { map, switchMap, take } from "rxjs/operators";
@@ -93,18 +91,18 @@ var DropdownFocusHandler = class DropdownFocusHandler {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DropdownFocusHandler,
 			deps: [
-				{ token: i0.Renderer2 },
+				{ token: Renderer2 },
 				{
 					token: DropdownFocusHandler,
 					optional: true,
 					skipSelf: true
 				},
-				{ token: i1.ClrPopoverService },
-				{ token: i2.FocusService },
+				{ token: ClrPopoverService },
+				{ token: FocusService },
 				{ token: PLATFORM_ID }
 			],
 			target: i0.ɵɵFactoryTarget.Injectable
@@ -113,7 +111,7 @@ var DropdownFocusHandler = class DropdownFocusHandler {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DropdownFocusHandler
 		});
@@ -121,18 +119,18 @@ var DropdownFocusHandler = class DropdownFocusHandler {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DropdownFocusHandler,
 	decorators: [{ type: Injectable }],
 	ctorParameters: () => [
-		{ type: i0.Renderer2 },
+		{ type: Renderer2 },
 		{
 			type: DropdownFocusHandler,
 			decorators: [{ type: SkipSelf }, { type: Optional }]
 		},
-		{ type: i1.ClrPopoverService },
-		{ type: i2.FocusService },
+		{ type: ClrPopoverService },
+		{ type: FocusService },
 		{
 			type: void 0,
 			decorators: [{
@@ -156,7 +154,7 @@ var RootDropdownService = class RootDropdownService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: RootDropdownService,
 			deps: [],
@@ -166,7 +164,7 @@ var RootDropdownService = class RootDropdownService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: RootDropdownService
 		});
@@ -174,7 +172,7 @@ var RootDropdownService = class RootDropdownService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: RootDropdownService,
 	decorators: [{ type: Injectable }]
@@ -210,7 +208,7 @@ var ClrDropdown = class ClrDropdown {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDropdown,
 			deps: [
@@ -219,9 +217,9 @@ var ClrDropdown = class ClrDropdown {
 					optional: true,
 					skipSelf: true
 				},
-				{ token: i1.ClrPopoverService },
+				{ token: ClrPopoverService },
 				{ token: DropdownFocusHandler },
-				{ token: i0.ChangeDetectorRef },
+				{ token: ChangeDetectorRef },
 				{ token: RootDropdownService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
@@ -230,7 +228,7 @@ var ClrDropdown = class ClrDropdown {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDropdown,
 			isStandalone: false,
 			selector: "clr-dropdown",
@@ -244,7 +242,7 @@ var ClrDropdown = class ClrDropdown {
 				FOCUS_SERVICE_PROVIDER,
 				DROPDOWN_FOCUS_HANDLER_PROVIDER
 			],
-			hostDirectives: [{ directive: i1.ClrPopoverHostDirective }],
+			hostDirectives: [{ directive: ClrPopoverHostDirective }],
 			ngImport: i0,
 			template: `<ng-content></ng-content>`,
 			isInline: true,
@@ -254,7 +252,7 @@ var ClrDropdown = class ClrDropdown {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDropdown,
 	decorators: [{
@@ -281,9 +279,9 @@ i0.ɵɵngDeclareClassMetadata({
 			type: ClrDropdown,
 			decorators: [{ type: SkipSelf }, { type: Optional }]
 		},
-		{ type: i1.ClrPopoverService },
+		{ type: ClrPopoverService },
 		{ type: DropdownFocusHandler },
-		{ type: i0.ChangeDetectorRef },
+		{ type: ChangeDetectorRef },
 		{ type: RootDropdownService }
 	],
 	propDecorators: { isMenuClosable: [{
@@ -323,7 +321,7 @@ var ClrDropdownMenu = class ClrDropdownMenu {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDropdownMenu,
 			deps: [
@@ -337,9 +335,9 @@ var ClrDropdownMenu = class ClrDropdownMenu {
 					skipSelf: true
 				},
 				{ token: DropdownFocusHandler },
-				{ token: i0.ElementRef },
-				{ token: i1.ClrPopoverService },
-				{ token: i1.ClrPopoverContent }
+				{ token: ElementRef },
+				{ token: ClrPopoverService },
+				{ token: ClrPopoverContent }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -347,7 +345,7 @@ var ClrDropdownMenu = class ClrDropdownMenu {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDropdownMenu,
 			isStandalone: false,
 			selector: "clr-dropdown-menu",
@@ -361,7 +359,7 @@ var ClrDropdownMenu = class ClrDropdownMenu {
 				propertyName: "items",
 				predicate: FocusableItem
 			}],
-			hostDirectives: [{ directive: i1.ClrPopoverContent }],
+			hostDirectives: [{ directive: ClrPopoverContent }],
 			ngImport: i0,
 			template: `<ng-content></ng-content>`,
 			isInline: true,
@@ -371,7 +369,7 @@ var ClrDropdownMenu = class ClrDropdownMenu {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDropdownMenu,
 	decorators: [{
@@ -390,7 +388,7 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{
-			type: i0.ElementRef,
+			type: ElementRef,
 			decorators: [{ type: Optional }, {
 				type: Inject,
 				args: [POPOVER_HOST_ORIGIN]
@@ -401,9 +399,9 @@ i0.ɵɵngDeclareClassMetadata({
 			decorators: [{ type: Optional }, { type: SkipSelf }]
 		},
 		{ type: DropdownFocusHandler },
-		{ type: i0.ElementRef },
-		{ type: i1.ClrPopoverService },
-		{ type: i1.ClrPopoverContent }
+		{ type: ElementRef },
+		{ type: ClrPopoverService },
+		{ type: ClrPopoverContent }
 	],
 	propDecorators: {
 		items: [{
@@ -437,13 +435,13 @@ var ClrDropdownTrigger = class ClrDropdownTrigger {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDropdownTrigger,
 			deps: [
 				{ token: ClrDropdown },
-				{ token: i1.ClrPopoverService },
-				{ token: i0.ElementRef },
+				{ token: ClrPopoverService },
+				{ token: ElementRef },
 				{ token: DropdownFocusHandler }
 			],
 			target: i0.ɵɵFactoryTarget.Directive
@@ -452,7 +450,7 @@ var ClrDropdownTrigger = class ClrDropdownTrigger {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDropdownTrigger,
 			isStandalone: false,
 			selector: "[clrDropdownTrigger],[clrDropdownToggle]",
@@ -473,7 +471,7 @@ var ClrDropdownTrigger = class ClrDropdownTrigger {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDropdownTrigger,
 	decorators: [{
@@ -493,8 +491,8 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{ type: ClrDropdown },
-		{ type: i1.ClrPopoverService },
-		{ type: i0.ElementRef },
+		{ type: ClrPopoverService },
+		{ type: ElementRef },
 		{ type: DropdownFocusHandler }
 	],
 	propDecorators: { onDropdownTriggerClick: [{
@@ -549,15 +547,15 @@ var ClrDropdownItem = class ClrDropdownItem {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDropdownItem,
 			deps: [
 				{ token: ClrDropdown },
 				{ token: RootDropdownService },
-				{ token: i2.FocusableItem },
-				{ token: i0.ElementRef },
-				{ token: i0.Renderer2 }
+				{ token: FocusableItem },
+				{ token: ElementRef },
+				{ token: Renderer2 }
 			],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
@@ -565,7 +563,7 @@ var ClrDropdownItem = class ClrDropdownItem {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDropdownItem,
 			isStandalone: false,
 			selector: "[clrDropdownItem]",
@@ -595,7 +593,7 @@ var ClrDropdownItem = class ClrDropdownItem {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDropdownItem,
 	decorators: [{
@@ -616,9 +614,9 @@ i0.ɵɵngDeclareClassMetadata({
 	ctorParameters: () => [
 		{ type: ClrDropdown },
 		{ type: RootDropdownService },
-		{ type: i2.FocusableItem },
-		{ type: i0.ElementRef },
-		{ type: i0.Renderer2 }
+		{ type: FocusableItem },
+		{ type: ElementRef },
+		{ type: Renderer2 }
 	],
 	propDecorators: {
 		role: [{ type: Input }],
@@ -664,7 +662,7 @@ var ClrDropdownModule = class ClrDropdownModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDropdownModule,
 			deps: [],
@@ -674,7 +672,7 @@ var ClrDropdownModule = class ClrDropdownModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDropdownModule,
 			declarations: [
@@ -701,7 +699,7 @@ var ClrDropdownModule = class ClrDropdownModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDropdownModule,
 			imports: [CommonModule, ClrIcon]
@@ -710,7 +708,7 @@ var ClrDropdownModule = class ClrDropdownModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDropdownModule,
 	decorators: [{

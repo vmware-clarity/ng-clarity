@@ -1,13 +1,13 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, Directive, HostListener, Injectable, Input, NgModule, Optional, Self } from "@angular/core";
+import { ChangeDetectionStrategy, Component, Directive, ElementRef, HostListener, Injectable, Injector, Input, NgModule, Optional, Renderer2, Self, ViewContainerRef } from "@angular/core";
 import { BehaviorSubject } from "rxjs";
-import * as i1 from "@clr/angular/forms/common";
-import { ClrAbstractContainer, ControlClassService, ControlIdService, FormsFocusService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
-import * as i2$1 from "@angular/common";
+import { NgControl } from "@angular/forms";
+import * as i2 from "@clr/angular/forms/common";
+import { ClrAbstractContainer, ControlClassService, ControlIdService, FormsFocusService, LayoutService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
+import * as i1 from "@angular/common";
 import { CommonModule } from "@angular/common";
 import * as i3 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, errorStandardIcon, successStandardIcon } from "@clr/angular/icon";
-import * as i2 from "@angular/forms";
 import { ClrInputModule } from "@clr/angular/forms/input";
 let counter = 0;
 var DatalistIdService = class DatalistIdService {
@@ -28,7 +28,7 @@ var DatalistIdService = class DatalistIdService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatalistIdService,
 			deps: [],
@@ -38,7 +38,7 @@ var DatalistIdService = class DatalistIdService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatalistIdService
 		});
@@ -46,7 +46,7 @@ var DatalistIdService = class DatalistIdService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DatalistIdService,
 	decorators: [{ type: Injectable }]
@@ -72,7 +72,7 @@ var ClrDatalist = class ClrDatalist {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatalist,
 			deps: [{
@@ -85,7 +85,7 @@ var ClrDatalist = class ClrDatalist {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatalist,
 			isStandalone: false,
 			selector: "datalist",
@@ -97,7 +97,7 @@ var ClrDatalist = class ClrDatalist {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatalist,
 	decorators: [{
@@ -130,17 +130,17 @@ var ClrDatalistContainer = class ClrDatalistContainer extends ClrAbstractContain
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatalistContainer,
 			deps: [
-				{ token: i1.ControlClassService },
+				{ token: ControlClassService },
 				{
-					token: i1.LayoutService,
+					token: LayoutService,
 					optional: true
 				},
-				{ token: i1.NgControlService },
-				{ token: i1.FormsFocusService }
+				{ token: NgControlService },
+				{ token: FormsFocusService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -148,7 +148,7 @@ var ClrDatalistContainer = class ClrDatalistContainer extends ClrAbstractContain
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatalistContainer,
 			isStandalone: false,
 			selector: "clr-datalist-container",
@@ -194,13 +194,13 @@ var ClrDatalistContainer = class ClrDatalistContainer extends ClrAbstractContain
 			dependencies: [
 				{
 					kind: "directive",
-					type: i2$1.NgClass,
+					type: i1.NgClass,
 					selector: "[ngClass]",
 					inputs: ["class", "ngClass"]
 				},
 				{
 					kind: "directive",
-					type: i1.ClrControlLabel,
+					type: i2.ClrControlLabel,
 					selector: "label",
 					inputs: ["id", "for"]
 				},
@@ -227,7 +227,7 @@ var ClrDatalistContainer = class ClrDatalistContainer extends ClrAbstractContain
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatalistContainer,
 	decorators: [{
@@ -275,13 +275,13 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i1.ControlClassService },
+		{ type: ControlClassService },
 		{
-			type: i1.LayoutService,
+			type: LayoutService,
 			decorators: [{ type: Optional }]
 		},
-		{ type: i1.NgControlService },
-		{ type: i1.FormsFocusService }
+		{ type: NgControlService },
+		{ type: FormsFocusService }
 	]
 });
 var ClrDatalistInput = class ClrDatalistInput extends WrappedFormControl {
@@ -304,23 +304,23 @@ var ClrDatalistInput = class ClrDatalistInput extends WrappedFormControl {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatalistInput,
 			deps: [
 				{
-					token: i1.FormsFocusService,
+					token: FormsFocusService,
 					optional: true
 				},
-				{ token: i0.ViewContainerRef },
-				{ token: i0.Injector },
+				{ token: ViewContainerRef },
+				{ token: Injector },
 				{
-					token: i2.NgControl,
+					token: NgControl,
 					optional: true,
 					self: true
 				},
-				{ token: i0.Renderer2 },
-				{ token: i0.ElementRef },
+				{ token: Renderer2 },
+				{ token: ElementRef },
 				{ token: DatalistIdService }
 			],
 			target: i0.ɵɵFactoryTarget.Directive
@@ -329,7 +329,7 @@ var ClrDatalistInput = class ClrDatalistInput extends WrappedFormControl {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatalistInput,
 			isStandalone: false,
 			selector: "[clrDatalistInput]",
@@ -347,7 +347,7 @@ var ClrDatalistInput = class ClrDatalistInput extends WrappedFormControl {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatalistInput,
 	decorators: [{
@@ -363,17 +363,17 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{
-			type: i1.FormsFocusService,
+			type: FormsFocusService,
 			decorators: [{ type: Optional }]
 		},
-		{ type: i0.ViewContainerRef },
-		{ type: i0.Injector },
+		{ type: ViewContainerRef },
+		{ type: Injector },
 		{
-			type: i2.NgControl,
+			type: NgControl,
 			decorators: [{ type: Self }, { type: Optional }]
 		},
-		{ type: i0.Renderer2 },
-		{ type: i0.ElementRef },
+		{ type: Renderer2 },
+		{ type: ElementRef },
 		{ type: DatalistIdService }
 	],
 	propDecorators: { triggerFocus: [{
@@ -388,7 +388,7 @@ var ClrDatalistModule = class ClrDatalistModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatalistModule,
 			deps: [],
@@ -398,7 +398,7 @@ var ClrDatalistModule = class ClrDatalistModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatalistModule,
 			declarations: [
@@ -421,7 +421,7 @@ var ClrDatalistModule = class ClrDatalistModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatalistModule,
 			imports: [
@@ -434,7 +434,7 @@ var ClrDatalistModule = class ClrDatalistModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatalistModule,
 	decorators: [{

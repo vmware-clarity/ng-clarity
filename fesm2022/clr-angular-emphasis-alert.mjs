@@ -1,12 +1,12 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, ContentChildren, Directive, EventEmitter, Injectable, Input, NgModule, Optional, Output } from "@angular/core";
-import * as i1 from "@clr/angular/utils";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, Directive, ElementRef, EventEmitter, Injectable, Input, NgModule, Optional, Output, Renderer2 } from "@angular/core";
+import { ClrCommonStringsService } from "@clr/angular/utils";
 import { Subject } from "rxjs";
-import * as i4 from "@angular/common";
+import * as i1 from "@angular/common";
 import { CommonModule } from "@angular/common";
-import * as i5 from "@clr/angular/icon";
+import * as i2$1 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, errorStandardIcon, helpIcon, infoStandardIcon, noteIcon, successStandardIcon, warningStandardIcon, windowCloseIcon } from "@clr/angular/icon";
-import * as i3 from "@clr/angular/progress/spinner";
+import * as i2 from "@clr/angular/progress/spinner";
 import { ClrSpinnerModule } from "@clr/angular/progress/spinner";
 import { ClrDropdownModule } from "@clr/angular/popover/dropdown";
 const ALERT_TYPES = [
@@ -89,17 +89,17 @@ var AlertIconAndTypesService = class AlertIconAndTypesService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AlertIconAndTypesService,
-			deps: [{ token: i1.ClrCommonStringsService }],
+			deps: [{ token: ClrCommonStringsService }],
 			target: i0.ɵɵFactoryTarget.Injectable
 		});
 	}
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: AlertIconAndTypesService
 		});
@@ -107,11 +107,11 @@ var AlertIconAndTypesService = class AlertIconAndTypesService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: AlertIconAndTypesService,
 	decorators: [{ type: Injectable }],
-	ctorParameters: () => [{ type: i1.ClrCommonStringsService }]
+	ctorParameters: () => [{ type: ClrCommonStringsService }]
 });
 var MultiAlertService = class MultiAlertService {
 	constructor() {
@@ -175,7 +175,7 @@ var MultiAlertService = class MultiAlertService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MultiAlertService,
 			deps: [],
@@ -185,7 +185,7 @@ var MultiAlertService = class MultiAlertService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: MultiAlertService
 		});
@@ -193,7 +193,7 @@ var MultiAlertService = class MultiAlertService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: MultiAlertService,
 	decorators: [{ type: Injectable }]
@@ -278,19 +278,19 @@ var ClrAlert = class ClrAlert {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrAlert,
 			deps: [
 				{ token: AlertIconAndTypesService },
-				{ token: i0.ChangeDetectorRef },
+				{ token: ChangeDetectorRef },
 				{
 					token: MultiAlertService,
 					optional: true
 				},
-				{ token: i1.ClrCommonStringsService },
-				{ token: i0.Renderer2 },
-				{ token: i0.ElementRef }
+				{ token: ClrCommonStringsService },
+				{ token: Renderer2 },
+				{ token: ElementRef }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -298,7 +298,7 @@ var ClrAlert = class ClrAlert {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrAlert,
 			isStandalone: false,
 			selector: "clr-alert",
@@ -318,12 +318,12 @@ var ClrAlert = class ClrAlert {
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n@if (!_closed) {\n<div\n  class=\"alert\"\n  [ngClass]=\"alertClass\"\n  [class.alert-sm]=\"isSmall\"\n  [class.alert-lightweight]=\"isLightweight\"\n  [class.alert-app-level]=\"isAppLevel\"\n>\n  <div class=\"alert-items\">\n    <ng-content></ng-content>\n  </div>\n  @if (closable) {\n  <button type=\"button\" class=\"close\" (click)=\"close()\" [attr.aria-label]=\"clrCloseButtonAriaLabel\">\n    <cds-icon shape=\"times\"></cds-icon>\n  </button>\n  }\n</div>\n}\n",
 			dependencies: [{
 				kind: "directive",
-				type: i4.NgClass,
+				type: i1.NgClass,
 				selector: "[ngClass]",
 				inputs: ["class", "ngClass"]
 			}, {
 				kind: "component",
-				type: i5.ClrIcon,
+				type: i2$1.ClrIcon,
 				selector: "clr-icon, cds-icon",
 				inputs: [
 					"shape",
@@ -343,7 +343,7 @@ var ClrAlert = class ClrAlert {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrAlert,
 	decorators: [{
@@ -358,14 +358,14 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{ type: AlertIconAndTypesService },
-		{ type: i0.ChangeDetectorRef },
+		{ type: ChangeDetectorRef },
 		{
 			type: MultiAlertService,
 			decorators: [{ type: Optional }]
 		},
-		{ type: i1.ClrCommonStringsService },
-		{ type: i0.Renderer2 },
-		{ type: i0.ElementRef }
+		{ type: ClrCommonStringsService },
+		{ type: Renderer2 },
+		{ type: ElementRef }
 	],
 	propDecorators: {
 		isSmall: [{
@@ -410,7 +410,7 @@ var ClrAlertItem = class ClrAlertItem {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrAlertItem,
 			deps: [{ token: AlertIconAndTypesService }],
@@ -420,7 +420,7 @@ var ClrAlertItem = class ClrAlertItem {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrAlertItem,
 			isStandalone: false,
 			selector: "clr-alert-item",
@@ -445,7 +445,7 @@ var ClrAlertItem = class ClrAlertItem {
 			isInline: true,
 			dependencies: [{
 				kind: "component",
-				type: i5.ClrIcon,
+				type: i2$1.ClrIcon,
 				selector: "clr-icon, cds-icon",
 				inputs: [
 					"shape",
@@ -460,7 +460,7 @@ var ClrAlertItem = class ClrAlertItem {
 				]
 			}, {
 				kind: "component",
-				type: i3.ClrSpinner,
+				type: i2.ClrSpinner,
 				selector: "clr-spinner",
 				inputs: [
 					"clrInline",
@@ -475,7 +475,7 @@ var ClrAlertItem = class ClrAlertItem {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrAlertItem,
 	decorators: [{
@@ -509,7 +509,7 @@ var ClrAlertText = class ClrAlertText {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrAlertText,
 			deps: [],
@@ -519,7 +519,7 @@ var ClrAlertText = class ClrAlertText {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrAlertText,
 			isStandalone: false,
 			selector: ".alert-text",
@@ -529,7 +529,7 @@ var ClrAlertText = class ClrAlertText {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrAlertText,
 	decorators: [{
@@ -591,17 +591,17 @@ var ClrAlertsPager = class ClrAlertsPager {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrAlertsPager,
-			deps: [{ token: MultiAlertService }, { token: i1.ClrCommonStringsService }],
+			deps: [{ token: MultiAlertService }, { token: ClrCommonStringsService }],
 			target: i0.ɵɵFactoryTarget.Component
 		});
 	}
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrAlertsPager,
 			isStandalone: false,
 			selector: "clr-alerts-pager",
@@ -618,7 +618,7 @@ var ClrAlertsPager = class ClrAlertsPager {
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<div class=\"alerts-pager-control\">\n  <div class=\"alerts-page-down\">\n    <button class=\"alerts-pager-button\" type=\"button\" (click)=\"pageDown()\" [attr.aria-label]=\"previousAlertAriaLabel\">\n      <cds-icon shape=\"angle\" direction=\"left\" [attr.title]=\"commonStrings.keys.previous\"></cds-icon>\n    </button>\n  </div>\n  <div class=\"alerts-pager-text\">{{multiAlertService.current+1}} / {{multiAlertService.count}}</div>\n  <div class=\"alerts-page-up\">\n    <button class=\"alerts-pager-button\" type=\"button\" (click)=\"pageUp()\" [attr.aria-label]=\"nextAlertAriaLabel\">\n      <cds-icon shape=\"angle\" direction=\"right\" [attr.title]=\"commonStrings.keys.next\"></cds-icon>\n    </button>\n  </div>\n</div>\n",
 			dependencies: [{
 				kind: "component",
-				type: i5.ClrIcon,
+				type: i2$1.ClrIcon,
 				selector: "clr-icon, cds-icon",
 				inputs: [
 					"shape",
@@ -638,7 +638,7 @@ var ClrAlertsPager = class ClrAlertsPager {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrAlertsPager,
 	decorators: [{
@@ -651,7 +651,7 @@ i0.ɵɵngDeclareClassMetadata({
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<div class=\"alerts-pager-control\">\n  <div class=\"alerts-page-down\">\n    <button class=\"alerts-pager-button\" type=\"button\" (click)=\"pageDown()\" [attr.aria-label]=\"previousAlertAriaLabel\">\n      <cds-icon shape=\"angle\" direction=\"left\" [attr.title]=\"commonStrings.keys.previous\"></cds-icon>\n    </button>\n  </div>\n  <div class=\"alerts-pager-text\">{{multiAlertService.current+1}} / {{multiAlertService.count}}</div>\n  <div class=\"alerts-page-up\">\n    <button class=\"alerts-pager-button\" type=\"button\" (click)=\"pageUp()\" [attr.aria-label]=\"nextAlertAriaLabel\">\n      <cds-icon shape=\"angle\" direction=\"right\" [attr.title]=\"commonStrings.keys.next\"></cds-icon>\n    </button>\n  </div>\n</div>\n"
 		}]
 	}],
-	ctorParameters: () => [{ type: MultiAlertService }, { type: i1.ClrCommonStringsService }],
+	ctorParameters: () => [{ type: MultiAlertService }, { type: ClrCommonStringsService }],
 	propDecorators: {
 		currentAlertChange: [{
 			type: Output,
@@ -718,7 +718,7 @@ var ClrAlerts = class ClrAlerts {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrAlerts,
 			deps: [{ token: MultiAlertService }],
@@ -728,7 +728,7 @@ var ClrAlerts = class ClrAlerts {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrAlerts,
 			isStandalone: false,
 			selector: "clr-alerts",
@@ -769,7 +769,7 @@ var ClrAlerts = class ClrAlerts {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrAlerts,
 	decorators: [{
@@ -829,7 +829,7 @@ var ClrAlertModule = class ClrAlertModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrAlertModule,
 			deps: [],
@@ -839,7 +839,7 @@ var ClrAlertModule = class ClrAlertModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrAlertModule,
 			declarations: [
@@ -867,7 +867,7 @@ var ClrAlertModule = class ClrAlertModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrAlertModule,
 			imports: [
@@ -881,7 +881,7 @@ var ClrAlertModule = class ClrAlertModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrAlertModule,
 	decorators: [{

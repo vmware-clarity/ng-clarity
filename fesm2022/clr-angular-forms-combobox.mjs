@@ -1,19 +1,19 @@
-import * as i3 from "@angular/common";
+import * as i1$1 from "@angular/common";
 import { CommonModule, NgForOf, isPlatformBrowser } from "@angular/common";
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, ContentChild, ContentChildren, DOCUMENT, Directive, EventEmitter, Host, HostBinding, HostListener, Inject, Injectable, Injector, Input, NgModule, Optional, Output, PLATFORM_ID, Self, ViewChild, ViewChildren, afterNextRender, booleanAttribute, inject } from "@angular/core";
-import * as i1 from "@angular/forms";
-import { FormsModule } from "@angular/forms";
-import * as i1$3 from "@clr/angular/forms/common";
-import { ClrAbstractContainer, ClrCommonFormsModule, ControlClassService, ControlIdService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
-import * as i9 from "@clr/angular/icon";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChild, ContentChildren, DOCUMENT, Directive, ElementRef, EventEmitter, Host, HostBinding, HostListener, Inject, Injectable, Injector, Input, IterableDiffers, NgModule, NgZone, Optional, Output, PLATFORM_ID, Renderer2, RendererFactory2, Self, TemplateRef, ViewChild, ViewChildren, ViewContainerRef, afterNextRender, booleanAttribute, inject } from "@angular/core";
+import * as i2 from "@angular/forms";
+import { FormsModule, NgControl } from "@angular/forms";
+import * as i2$1 from "@clr/angular/forms/common";
+import { ClrAbstractContainer, ClrCommonFormsModule, ControlClassService, ControlIdService, LayoutService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
+import * as i3 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, angleIcon, errorStandardIcon, successStandardIcon, windowCloseIcon } from "@clr/angular/icon";
-import * as i1$2 from "@clr/angular/popover/common";
-import { ClrPopoverHostDirective, ClrPopoverModuleNext, ClrPopoverPosition, ClrPopoverType, POPOVER_HOST_ORIGIN } from "@clr/angular/popover/common";
-import * as i5 from "@clr/angular/progress/spinner";
+import * as i5 from "@clr/angular/popover/common";
+import { ClrPopoverHostDirective, ClrPopoverModuleNext, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, POPOVER_HOST_ORIGIN } from "@clr/angular/popover/common";
+import * as i1 from "@clr/angular/progress/spinner";
 import { ClrSpinnerModule } from "@clr/angular/progress/spinner";
-import * as i1$1 from "@clr/angular/utils";
-import { ArrowKeyDirection, ClrConditionalModule, ClrKeyFocusModule, ClrLoadingState, FOCUS_SERVICE_PROVIDER, IF_ACTIVE_ID, IF_ACTIVE_ID_PROVIDER, Keys, LoadingListener, customFocusableItemProvider, uniqueIdFactory } from "@clr/angular/utils";
+import * as i4 from "@clr/angular/utils";
+import { ArrowKeyDirection, ClrCommonStringsService, ClrConditionalModule, ClrKeyFocusModule, ClrLoadingState, FOCUS_SERVICE_PROVIDER, IF_ACTIVE_ID, IF_ACTIVE_ID_PROVIDER, Keys, LoadingListener, customFocusableItemProvider, uniqueIdFactory } from "@clr/angular/utils";
 import { BehaviorSubject, EMPTY, ReplaySubject, Subject, Subscription, debounceTime, merge, timer } from "rxjs";
 import { map, switchMap, take } from "rxjs/operators";
 var ComboboxContainerService = class ComboboxContainerService {
@@ -23,7 +23,7 @@ var ComboboxContainerService = class ComboboxContainerService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ComboboxContainerService,
 			deps: [],
@@ -33,7 +33,7 @@ var ComboboxContainerService = class ComboboxContainerService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ComboboxContainerService
 		});
@@ -41,7 +41,7 @@ var ComboboxContainerService = class ComboboxContainerService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ComboboxContainerService,
 	decorators: [{ type: Injectable }]
@@ -61,18 +61,18 @@ var ClrComboboxContainer = class ClrComboboxContainer extends ClrAbstractContain
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrComboboxContainer,
 			deps: [
 				{
-					token: i1$3.LayoutService,
+					token: LayoutService,
 					optional: true
 				},
-				{ token: i1$3.ControlClassService },
-				{ token: i1$3.NgControlService },
+				{ token: ControlClassService },
+				{ token: NgControlService },
 				{ token: ComboboxContainerService },
-				{ token: i0.ElementRef }
+				{ token: ElementRef }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -80,7 +80,7 @@ var ClrComboboxContainer = class ClrComboboxContainer extends ClrAbstractContain
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrComboboxContainer,
 			isStandalone: false,
 			selector: "clr-combobox-container",
@@ -125,12 +125,12 @@ var ClrComboboxContainer = class ClrComboboxContainer extends ClrAbstractContain
 			isInline: true,
 			dependencies: [{
 				kind: "directive",
-				type: i3.NgClass,
+				type: i1$1.NgClass,
 				selector: "[ngClass]",
 				inputs: ["class", "ngClass"]
 			}, {
 				kind: "directive",
-				type: i1$3.ClrControlLabel,
+				type: i2$1.ClrControlLabel,
 				selector: "label",
 				inputs: ["id", "for"]
 			}],
@@ -140,7 +140,7 @@ var ClrComboboxContainer = class ClrComboboxContainer extends ClrAbstractContain
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrComboboxContainer,
 	decorators: [{
@@ -183,13 +183,13 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{
-			type: i1$3.LayoutService,
+			type: LayoutService,
 			decorators: [{ type: Optional }]
 		},
-		{ type: i1$3.ControlClassService },
-		{ type: i1$3.NgControlService },
+		{ type: ControlClassService },
+		{ type: NgControlService },
 		{ type: ComboboxContainerService },
-		{ type: i0.ElementRef }
+		{ type: ElementRef }
 	],
 	propDecorators: { controlContainer: [{
 		type: ViewChild,
@@ -284,17 +284,17 @@ var ClrOptionSelected = class ClrOptionSelected {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrOptionSelected,
-			deps: [{ token: i0.TemplateRef }],
+			deps: [{ token: TemplateRef }],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
 	}
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrOptionSelected,
 			isStandalone: false,
 			selector: "[clrOptionSelected]",
@@ -305,7 +305,7 @@ var ClrOptionSelected = class ClrOptionSelected {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrOptionSelected,
 	decorators: [{
@@ -315,27 +315,12 @@ i0.ɵɵngDeclareClassMetadata({
 			standalone: false
 		}]
 	}],
-	ctorParameters: () => [{ type: i0.TemplateRef }],
+	ctorParameters: () => [{ type: TemplateRef }],
 	propDecorators: { selected: [{
 		type: Input,
 		args: ["clrOptionSelected"]
 	}] }
 });
-var PseudoFocusModel = class extends SingleSelectComboboxModel {
-	constructor() {
-		super(...arguments);
-		this._focusChanged = new BehaviorSubject(null);
-	}
-	get focusChanged() {
-		return this._focusChanged.asObservable();
-	}
-	select(item) {
-		if (this.model !== item) {
-			this.model = item;
-			this._focusChanged.next(item);
-		}
-	}
-};
 var OptionSelectionService = class OptionSelectionService {
 	constructor() {
 		this.loading = false;
@@ -444,7 +429,7 @@ var OptionSelectionService = class OptionSelectionService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: OptionSelectionService,
 			deps: [],
@@ -454,7 +439,7 @@ var OptionSelectionService = class OptionSelectionService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: OptionSelectionService
 		});
@@ -462,12 +447,27 @@ var OptionSelectionService = class OptionSelectionService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: OptionSelectionService,
 	decorators: [{ type: Injectable }],
 	ctorParameters: () => []
 });
+var PseudoFocusModel = class extends SingleSelectComboboxModel {
+	constructor() {
+		super(...arguments);
+		this._focusChanged = new BehaviorSubject(null);
+	}
+	get focusChanged() {
+		return this._focusChanged.asObservable();
+	}
+	select(item) {
+		if (this.model !== item) {
+			this.model = item;
+			this._focusChanged.next(item);
+		}
+	}
+};
 var ComboboxFocusHandler = class ComboboxFocusHandler {
 	constructor(rendererFactory, popoverService, selectionService, platformId) {
 		this.popoverService = popoverService;
@@ -615,12 +615,12 @@ var ComboboxFocusHandler = class ComboboxFocusHandler {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ComboboxFocusHandler,
 			deps: [
-				{ token: i0.RendererFactory2 },
-				{ token: i1$2.ClrPopoverService },
+				{ token: RendererFactory2 },
+				{ token: ClrPopoverService },
 				{ token: OptionSelectionService },
 				{ token: PLATFORM_ID }
 			],
@@ -630,7 +630,7 @@ var ComboboxFocusHandler = class ComboboxFocusHandler {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ComboboxFocusHandler
 		});
@@ -638,13 +638,13 @@ var ComboboxFocusHandler = class ComboboxFocusHandler {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ComboboxFocusHandler,
 	decorators: [{ type: Injectable }],
 	ctorParameters: () => [
-		{ type: i0.RendererFactory2 },
-		{ type: i1$2.ClrPopoverService },
+		{ type: RendererFactory2 },
+		{ type: ClrPopoverService },
 		{ type: OptionSelectionService },
 		{
 			type: void 0,
@@ -711,12 +711,12 @@ var ClrOption = class ClrOption {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrOption,
 			deps: [
-				{ token: i0.ElementRef },
-				{ token: i1$1.ClrCommonStringsService },
+				{ token: ElementRef },
+				{ token: ClrCommonStringsService },
 				{ token: ComboboxFocusHandler },
 				{ token: OptionSelectionService }
 			],
@@ -726,7 +726,7 @@ var ClrOption = class ClrOption {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrOption,
 			isStandalone: false,
 			selector: "clr-option",
@@ -759,7 +759,7 @@ var ClrOption = class ClrOption {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrOption,
 	decorators: [{
@@ -783,8 +783,8 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i0.ElementRef },
-		{ type: i1$1.ClrCommonStringsService },
+		{ type: ElementRef },
+		{ type: ClrCommonStringsService },
 		{ type: ComboboxFocusHandler },
 		{ type: OptionSelectionService }
 	],
@@ -900,16 +900,16 @@ var ClrOptions = class ClrOptions {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrOptions,
 			deps: [
 				{ token: OptionSelectionService },
 				{ token: IF_ACTIVE_ID },
-				{ token: i0.ElementRef },
-				{ token: i1$1.ClrCommonStringsService },
+				{ token: ElementRef },
+				{ token: ClrCommonStringsService },
 				{ token: ComboboxFocusHandler },
-				{ token: i1$2.ClrPopoverService },
+				{ token: ClrPopoverService },
 				{
 					token: POPOVER_HOST_ORIGIN,
 					optional: true
@@ -922,7 +922,7 @@ var ClrOptions = class ClrOptions {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrOptions,
 			isStandalone: false,
 			selector: "clr-options",
@@ -992,7 +992,7 @@ var ClrOptions = class ClrOptions {
 			isInline: true,
 			dependencies: [{
 				kind: "component",
-				type: i5.ClrSpinner,
+				type: i1.ClrSpinner,
 				selector: "clr-spinner",
 				inputs: [
 					"clrInline",
@@ -1007,7 +1007,7 @@ var ClrOptions = class ClrOptions {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrOptions,
 	decorators: [{
@@ -1077,12 +1077,12 @@ i0.ɵɵngDeclareClassMetadata({
 				args: [IF_ACTIVE_ID]
 			}]
 		},
-		{ type: i0.ElementRef },
-		{ type: i1$1.ClrCommonStringsService },
+		{ type: ElementRef },
+		{ type: ClrCommonStringsService },
 		{ type: ComboboxFocusHandler },
-		{ type: i1$2.ClrPopoverService },
+		{ type: ClrPopoverService },
 		{
-			type: i0.ElementRef,
+			type: ElementRef,
 			decorators: [{ type: Optional }, {
 				type: Inject,
 				args: [POPOVER_HOST_ORIGIN]
@@ -1438,30 +1438,30 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCombobox,
 			deps: [
-				{ token: i0.ViewContainerRef },
-				{ token: i0.Injector },
+				{ token: ViewContainerRef },
+				{ token: Injector },
 				{
-					token: i1.NgControl,
+					token: NgControl,
 					optional: true,
 					self: true
 				},
-				{ token: i0.Renderer2 },
-				{ token: i0.ElementRef },
+				{ token: Renderer2 },
+				{ token: ElementRef },
 				{ token: OptionSelectionService },
-				{ token: i1$1.ClrCommonStringsService },
-				{ token: i1$2.ClrPopoverService },
+				{ token: ClrCommonStringsService },
+				{ token: ClrPopoverService },
 				{
 					token: ComboboxContainerService,
 					optional: true
 				},
 				{ token: PLATFORM_ID },
 				{ token: ComboboxFocusHandler },
-				{ token: i0.ChangeDetectorRef },
-				{ token: i0.NgZone },
+				{ token: ChangeDetectorRef },
+				{ token: NgZone },
 				{
 					token: ClrComboboxContainer,
 					host: true,
@@ -1474,7 +1474,7 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrCombobox,
 			isStandalone: false,
 			selector: "clr-combobox",
@@ -1556,13 +1556,13 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 				}
 			],
 			usesInheritance: true,
-			hostDirectives: [{ directive: i1$2.ClrPopoverHostDirective }],
+			hostDirectives: [{ directive: ClrPopoverHostDirective }],
 			ngImport: i0,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<!-- The (click) handler is needed to auto-focus on input field which can not currently occupy the whole\nwidth of the component, after being wrapped to a new line -->\n<div\n  #wrapper\n  class=\"clr-combobox-wrapper\"\n  clrPopoverOrigin\n  (click)=\"onWrapperClick($event)\"\n  [class.multi]=\"multiSelect\"\n  [class.invalid]=\"(control?.control?.touched && control?.invalid)\"\n  [class.disabled]=\"control?.disabled\"\n>\n  @if (multiSelect && multiSelectModel && multiSelectModel.length > 0) {\n  <span\n    role=\"grid\"\n    clrRovingTabindex\n    [clrRovingTabindexDisabled]=\"!!control?.disabled\"\n    clrDirection=\"both\"\n    [attr.aria-label]=\"getSelectionAriaLabel()\"\n    [attr.aria-disabled]=\"control?.disabled? true: null\"\n    class=\"clr-combobox-pills\"\n  >\n    <ng-template #pillTemplate let-item let-i=\"index\">\n      <span class=\"label label-combobox-pill\" role=\"row\">\n        <span role=\"gridcell\">\n          <span class=\"clr-combobox-pill-content\" clrKeyFocusItem>\n            @if (optionSelected) {\n            <ng-container\n              [ngTemplateOutlet]=\"optionSelected.template\"\n              [ngTemplateOutletContext]=\"{$implicit: item}\"\n            ></ng-container>\n            }\n          </span>\n        </span>\n        <span role=\"gridcell\">\n          <button\n            clrKeyFocusItem\n            type=\"button\"\n            class=\"clr-combobox-remove-btn\"\n            [disabled]=\"control?.disabled ? true : null\"\n            [attr.aria-label]=\"commonStrings.keys.comboboxDelete + ' ' + optionSelectionService.selectionModel.toString(displayField, i)\"\n            (click)=\"unselect(item)\"\n          >\n            <cds-icon shape=\"window-close\" size=\"12\"></cds-icon>\n          </button>\n        </span>\n      </span>\n    </ng-template>\n\n    @if (showSelectAll) { @if (isTotalSelection && !selectionExpanded) {\n    <span class=\"label label-combobox-pill\" role=\"row\">\n      <span role=\"gridcell\">\n        <span class=\"clr-combobox-pill-content\" clrKeyFocusItem>{{ allSelectedText }}</span>\n      </span>\n      <span role=\"gridcell\">\n        <button\n          clrKeyFocusItem\n          type=\"button\"\n          class=\"clr-combobox-remove-btn\"\n          (click)=\"clearSelection()\"\n          [attr.aria-label]=\"commonStrings.keys.comboboxUnselectAll\"\n        >\n          <cds-icon shape=\"window-close\" size=\"12\"></cds-icon>\n        </button>\n      </span>\n    </span>\n    } @if (showIndividualPills) { @for (item of multiSelectModel | slice:0:calculatedLimit; track item; let i = $index)\n    {\n    <ng-container\n      [ngTemplateOutlet]=\"pillTemplate\"\n      [ngTemplateOutletContext]=\"{$implicit: item, index: i}\"\n    ></ng-container>\n    } } @if (showTruncationToggle) {\n    <span role=\"row\" class=\"label label-combobox-pill clr-combobox-truncation-row\">\n      <span role=\"gridcell\" class=\"clr-combobox-truncation-cell\">\n        <span class=\"clr-combobox-pill-content\">\n          <button\n            #truncationButton\n            clrKeyFocusItem\n            type=\"button\"\n            class=\"btn btn-link clr-combobox-show-more-btn\"\n            (click)=\"toggleSelectionExpand()\"\n            [attr.aria-expanded]=\"selectionExpanded\"\n            [attr.aria-controls]=\"'expanded-selection-' + id\"\n          >\n            @if (!selectionExpanded) { {{ showAllText }} } @else { {{ commonStrings.keys.comboboxShowLess }} }\n          </button>\n        </span>\n      </span>\n    </span>\n    } } @else { @for (item of multiSelectModel; track item; let i = $index) {\n    <ng-container\n      [ngTemplateOutlet]=\"pillTemplate\"\n      [ngTemplateOutletContext]=\"{$implicit: item, index: i}\"\n    ></ng-container>\n    } }\n  </span>\n\n  @if (showSelectAll && shouldCalculate) {\n  <span class=\"clr-combobox-pills-calculation\" aria-hidden=\"true\">\n    @for (item of multiSelectModel; track item) {\n    <span class=\"label label-combobox-pill\" #pill>\n      <span class=\"clr-combobox-pill-content\">\n        @if (optionSelected) {\n        <ng-container\n          [ngTemplateOutlet]=\"optionSelected.template\"\n          [ngTemplateOutletContext]=\"{$implicit: item}\"\n        ></ng-container>\n        }\n      </span>\n      <button type=\"button\" class=\"clr-combobox-remove-btn\" tabindex=\"-1\">\n        <cds-icon shape=\"window-close\" size=\"12\"></cds-icon>\n      </button>\n    </span>\n    }\n  </span>\n  } }\n\n  <input\n    #textboxInput\n    type=\"text\"\n    role=\"combobox\"\n    [id]=\"inputId()\"\n    class=\"clr-input clr-combobox-input\"\n    [(ngModel)]=\"searchText\"\n    (blur)=\"onBlur($event)\"\n    (focus)=\"onFocus()\"\n    (change)=\"onChange()\"\n    [attr.aria-expanded]=\"openState\"\n    [attr.aria-owns]=\"ariaOwns\"\n    aria-haspopup=\"listbox\"\n    aria-autocomplete=\"list\"\n    autocomplete=\"off\"\n    [attr.aria-invalid]=\"control?.invalid? true: null\"\n    [disabled]=\"!!control?.disabled\"\n    [attr.aria-activedescendant]=\"getActiveDescendant()\"\n    [attr.placeholder]=\"placeholder\"\n  />\n\n  <!-- No click handler, as it uses the handler on the .clr-combobox-wrapper -->\n  <button\n    #trigger\n    type=\"button\"\n    class=\"clr-combobox-trigger\"\n    tabindex=\"-1\"\n    [disabled]=\"control?.disabled || null\"\n    [attr.aria-label]=\"commonStrings.keys.comboboxOpen\"\n  >\n    <cds-icon shape=\"angle\" direction=\"down\"></cds-icon>\n  </button>\n\n  <div class=\"clr-focus-indicator\" [class.clr-focus]=\"focused\"></div>\n</div>\n\n<!-- Both close handlers are handled manually.\n'outsideClickToClose' has complex handling that's necessary\nto be manual due to the component architecture -->\n<div role=\"dialog\" *clrPopoverContent=\"openState; at popoverPosition; type: popoverType;\">\n  <ng-content></ng-content>\n</div>\n",
 			dependencies: [
 				{
 					kind: "directive",
-					type: i3.NgTemplateOutlet,
+					type: i1$1.NgTemplateOutlet,
 					selector: "[ngTemplateOutlet]",
 					inputs: [
 						"ngTemplateOutletContext",
@@ -1572,17 +1572,17 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 				},
 				{
 					kind: "directive",
-					type: i1.DefaultValueAccessor,
+					type: i2.DefaultValueAccessor,
 					selector: "input:not([type=checkbox]):not([ngNoCva])[formControlName],textarea:not([ngNoCva])[formControlName],input:not([type=checkbox]):not([ngNoCva])[formControl],textarea:not([ngNoCva])[formControl],input:not([type=checkbox]):not([ngNoCva])[ngModel],textarea:not([ngNoCva])[ngModel],[ngDefaultControl]"
 				},
 				{
 					kind: "directive",
-					type: i1.NgControlStatus,
+					type: i2.NgControlStatus,
 					selector: "[formControlName],[ngModel],[formControl]"
 				},
 				{
 					kind: "directive",
-					type: i1.NgModel,
+					type: i2.NgModel,
 					selector: "[ngModel]:not([formControlName]):not([formControl])",
 					inputs: [
 						"name",
@@ -1595,7 +1595,7 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 				},
 				{
 					kind: "component",
-					type: i9.ClrIcon,
+					type: i3.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -1611,23 +1611,23 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 				},
 				{
 					kind: "component",
-					type: i1$1.ClrRovingTabindex,
+					type: i4.ClrRovingTabindex,
 					selector: "[clrRovingTabindex]",
 					inputs: ["clrRovingTabindex", "clrRovingTabindexDisabled"]
 				},
 				{
 					kind: "directive",
-					type: i1$1.ClrKeyFocusItem,
+					type: i4.ClrKeyFocusItem,
 					selector: "[clrKeyFocusItem]"
 				},
 				{
 					kind: "directive",
-					type: i1$2.ClrPopoverOrigin,
+					type: i5.ClrPopoverOrigin,
 					selector: "[clrPopoverOrigin]"
 				},
 				{
 					kind: "directive",
-					type: i1$2.ClrPopoverContent,
+					type: i5.ClrPopoverContent,
 					selector: "[clrPopoverContent]",
 					inputs: [
 						"clrPopoverContent",
@@ -1641,7 +1641,7 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 				},
 				{
 					kind: "pipe",
-					type: i3.SlicePipe,
+					type: i1$1.SlicePipe,
 					name: "slice"
 				}
 			],
@@ -1651,7 +1651,7 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrCombobox,
 	decorators: [{
@@ -1679,17 +1679,17 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i0.ViewContainerRef },
-		{ type: i0.Injector },
+		{ type: ViewContainerRef },
+		{ type: Injector },
 		{
-			type: i1.NgControl,
+			type: NgControl,
 			decorators: [{ type: Self }, { type: Optional }]
 		},
-		{ type: i0.Renderer2 },
-		{ type: i0.ElementRef },
+		{ type: Renderer2 },
+		{ type: ElementRef },
 		{ type: OptionSelectionService },
-		{ type: i1$1.ClrCommonStringsService },
-		{ type: i1$2.ClrPopoverService },
+		{ type: ClrCommonStringsService },
+		{ type: ClrPopoverService },
 		{
 			type: ComboboxContainerService,
 			decorators: [{ type: Optional }]
@@ -1702,8 +1702,8 @@ i0.ɵɵngDeclareClassMetadata({
 			}]
 		},
 		{ type: ComboboxFocusHandler },
-		{ type: i0.ChangeDetectorRef },
-		{ type: i0.NgZone },
+		{ type: ChangeDetectorRef },
+		{ type: NgZone },
 		{
 			type: ClrComboboxContainer,
 			decorators: [{ type: Optional }, { type: Host }]
@@ -1840,14 +1840,14 @@ var ClrOptionItems = class ClrOptionItems {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrOptionItems,
 			deps: [
-				{ token: i0.TemplateRef },
-				{ token: i0.IterableDiffers },
+				{ token: TemplateRef },
+				{ token: IterableDiffers },
 				{ token: OptionSelectionService },
-				{ token: i0.ViewContainerRef }
+				{ token: ViewContainerRef }
 			],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
@@ -1855,7 +1855,7 @@ var ClrOptionItems = class ClrOptionItems {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrOptionItems,
 			isStandalone: false,
 			selector: "[clrOptionItems][clrOptionItemsOf]",
@@ -1870,7 +1870,7 @@ var ClrOptionItems = class ClrOptionItems {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrOptionItems,
 	decorators: [{
@@ -1881,10 +1881,10 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i0.TemplateRef },
-		{ type: i0.IterableDiffers },
+		{ type: TemplateRef },
+		{ type: IterableDiffers },
 		{ type: OptionSelectionService },
-		{ type: i0.ViewContainerRef }
+		{ type: ViewContainerRef }
 	],
 	propDecorators: {
 		rawItems: [{
@@ -1911,7 +1911,7 @@ var ClrOptionGroup = class ClrOptionGroup {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrOptionGroup,
 			deps: [],
@@ -1921,7 +1921,7 @@ var ClrOptionGroup = class ClrOptionGroup {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrOptionGroup,
 			isStandalone: false,
 			selector: "clr-option-group",
@@ -1949,7 +1949,7 @@ var ClrOptionGroup = class ClrOptionGroup {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrOptionGroup,
 	decorators: [{
@@ -1987,7 +1987,7 @@ var ClrComboboxModule = class ClrComboboxModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrComboboxModule,
 			deps: [],
@@ -1997,7 +1997,7 @@ var ClrComboboxModule = class ClrComboboxModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrComboboxModule,
 			declarations: [
@@ -2035,7 +2035,7 @@ var ClrComboboxModule = class ClrComboboxModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrComboboxModule,
 			imports: [
@@ -2055,7 +2055,7 @@ var ClrComboboxModule = class ClrComboboxModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrComboboxModule,
 	decorators: [{

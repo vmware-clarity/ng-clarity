@@ -31,7 +31,7 @@ var ClrFormsModule = class ClrFormsModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrFormsModule,
 			deps: [],
@@ -41,7 +41,7 @@ var ClrFormsModule = class ClrFormsModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrFormsModule,
 			imports: [CommonModule],
@@ -65,7 +65,7 @@ var ClrFormsModule = class ClrFormsModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrFormsModule,
 			imports: [
@@ -89,7 +89,7 @@ var ClrFormsModule = class ClrFormsModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrFormsModule,
 	decorators: [{

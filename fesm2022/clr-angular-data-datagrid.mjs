@@ -1,38 +1,35 @@
 import * as i0 from "@angular/core";
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChild, ContentChildren, DOCUMENT, Directive, ElementRef, EnvironmentInjector, EventEmitter, HostListener, Inject, Injectable, InjectionToken, Injector, Input, IterableDiffers, NgModule, NgZone, Optional, Output, PLATFORM_ID, Renderer2, RendererStyleFlags2, SkipSelf, TemplateRef, ViewChild, ViewChildren, ViewContainerRef, afterNextRender, booleanAttribute, computed, createEnvironmentInjector, forwardRef, inject, runInInjectionContext, signal, viewChild } from "@angular/core";
-import * as i1 from "@clr/angular/utils";
+import * as i1$2 from "@clr/angular/utils";
 import { BASIC_FOCUSABLE_ITEM_PROVIDER, CdkDragModule, CdkTrapFocusModule, ClrCommonStringsService, ClrConditionalModule, ClrExpandableAnimationDirective, ClrExpandableAnimationModule, ClrIfExpanded, ClrKeyFocus, ClrKeyFocusModule, ClrLoadingModule, ClrLoadingState, ClrOutsideClickModule, DomAdapter, FOCUS_SERVICE_PROVIDER, FocusableItem, HostWrapper, IfExpandService, Keys, LoadingListener, uniqueIdFactory } from "@clr/angular/utils";
-import * as i12 from "rxjs";
 import { BehaviorSubject, ReplaySubject, Subject, animationFrameScheduler, asapScheduler, combineLatest, from, fromEvent, isObservable, merge, of } from "rxjs";
 import { auditTime, buffer, catchError, debounceTime, defaultIfEmpty, delay, distinctUntilChanged, filter, map, mergeMap, share, switchMap, take, takeUntil } from "rxjs/operators";
-import * as i3$1 from "@clr/angular/popover/common";
-import { ClrPopoverContent, ClrPopoverHostDirective, ClrPopoverModuleNext, ClrPopoverPosition, ClrPopoverType, mapPopoverKeyToPosition } from "@clr/angular/popover/common";
-import * as i7$1 from "@angular/common";
+import * as i3$2 from "@clr/angular/popover/common";
+import { ClrPopoverContent, ClrPopoverHostDirective, ClrPopoverModuleNext, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, mapPopoverKeyToPosition } from "@clr/angular/popover/common";
+import { ModalStackService } from "@clr/angular/modal";
+import * as i1 from "@angular/common";
 import { CommonModule, NgForOf, isPlatformBrowser } from "@angular/common";
-import * as i1$1 from "@clr/angular/modal";
-import * as i6$2 from "@clr/angular/icon";
+import * as i2$3 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, angleDoubleIcon, arrowIcon, ellipsisGridCircleIcon, ellipsisVerticalIcon, filterGridCircleIcon, filterGridIcon, pinIcon, stepForward2Icon, timesIcon, twoWayArrowsIcon, unpinIcon, viewColumnsIcon, windowCloseIcon } from "@clr/angular/icon";
-import * as i4 from "@clr/angular/forms/common";
+import * as i1$1 from "@clr/angular/forms/common";
 import { ClrControlLabel } from "@clr/angular/forms/common";
-import * as i5$1 from "@clr/angular/forms/number-input";
+import * as i2$2 from "@clr/angular/forms/number-input";
 import { ClrNumberInputModule } from "@clr/angular/forms/number-input";
-import * as i6$1 from "@angular/forms";
+import * as i3$1 from "@angular/forms";
 import { FormsModule, NG_VALUE_ACCESSOR } from "@angular/forms";
-import * as i5 from "@clr/angular/forms/input";
+import * as i2$1 from "@clr/angular/forms/input";
 import { ClrInputModule } from "@clr/angular/forms/input";
 import { ClrSignpost } from "@clr/angular/popover/signpost";
-import * as i2$1 from "@clr/angular/progress/spinner";
+import * as i2 from "@clr/angular/progress/spinner";
 import { ClrSpinnerModule } from "@clr/angular/progress/spinner";
-import * as i13 from "@clr/angular/forms/radio";
+import * as i4 from "@clr/angular/forms/radio";
 import { ClrRadioModule } from "@clr/angular/forms/radio";
-import * as i2 from "@angular/cdk/bidi";
 import { Directionality } from "@angular/cdk/bidi";
 import { coerceNumberProperty } from "@angular/cdk/coercion";
-import * as i3 from "@angular/cdk/scrolling";
 import { CDK_VIRTUAL_SCROLL_VIEWPORT, CdkVirtualForOf, CdkVirtualScrollViewport, CdkVirtualScrollable, FixedSizeVirtualScrollStrategy, ScrollDispatcher, VIRTUAL_SCROLL_STRATEGY, ViewportRuler } from "@angular/cdk/scrolling";
-import * as i6 from "@clr/angular/popover/dropdown";
-import { ClrDropdown, ClrDropdownItem, ClrDropdownMenu, ClrDropdownModule, DropdownFocusHandler, ROOT_DROPDOWN_PROVIDER } from "@clr/angular/popover/dropdown";
-import * as i7 from "@clr/angular/forms/checkbox";
+import * as i3 from "@clr/angular/popover/dropdown";
+import { ClrDropdown, ClrDropdownItem, ClrDropdownMenu, ClrDropdownModule, DropdownFocusHandler, ROOT_DROPDOWN_PROVIDER, RootDropdownService } from "@clr/angular/popover/dropdown";
+import * as i5 from "@clr/angular/forms/checkbox";
 import { ClrCheckboxModule } from "@clr/angular/forms/checkbox";
 import { ClrSelectModule } from "@clr/angular/forms/select";
 var NestedProperty = class {
@@ -234,7 +231,7 @@ var ColumnActionsService = class ColumnActionsService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ColumnActionsService,
 			deps: [],
@@ -244,7 +241,7 @@ var ColumnActionsService = class ColumnActionsService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ColumnActionsService
 		});
@@ -252,7 +249,7 @@ var ColumnActionsService = class ColumnActionsService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ColumnActionsService,
 	decorators: [{ type: Injectable }]
@@ -265,42 +262,186 @@ const COLUMN_STATE_PROVIDER = {
 	provide: COLUMN_STATE,
 	useFactory: columnStateFactory
 };
-var CustomFilter = class {};
-var DatagridTreeNode = class {
-	constructor(item, parent, level) {
-		this.item = item;
-		this.parent = parent;
-		this.level = level;
-		this.expanded = false;
-		this.children = null;
-		this.index = 0;
-		this.mayHaveChildren = true;
-		this.request = null;
-		this.locked = false;
-		this.unseen = false;
-		this.selectedWithParent = false;
+var ColumnsService = class ColumnsService {
+	constructor() {
+		this.columns = [];
+		this.columnsStateChange = new BehaviorSubject(null);
+		this._cache = [];
 	}
-	get loading() {
-		return this.request !== null;
+	get columnStates() {
+		return this.columns.map((column) => column.value);
 	}
-	get expandable() {
-		return this.mayHaveChildren && this.children?.length !== 0;
+	get hasHideableColumns() {
+		return this.columnStates.filter((state) => state.hideable).length > 0;
 	}
-	descendants() {
-		return [this, ...(this.children || []).flatMap((child) => child.descendants())];
+	get visibleColumns() {
+		return this.columnStates.filter((state) => !state.hidden);
+	}
+	get hasPinnedColumns() {
+		return this.columnStates.some((state) => state.pinned);
+	}
+	isPinned(columnIndex) {
+		return !!this.columns[columnIndex]?.value.pinned;
+	}
+	cache() {
+		this._cache = this.columns.map((subject) => {
+			const value = { ...subject.value };
+			delete value.changes;
+			return value;
+		});
+	}
+	hasCache() {
+		return !!this._cache.length;
+	}
+	resetToLastCache() {
+		this._cache.forEach((state, index) => {
+			const cachedState = {
+				...state,
+				changes: ALL_COLUMN_CHANGES
+			};
+			this.columns[index].next(cachedState);
+			this.columnsStateChange.next(cachedState);
+		});
+		this._cache = [];
+	}
+	emitStateChangeAt(columnIndex, diff) {
+		if (columnIndex === void 0 || !this.columns[columnIndex]) return;
+		this.emitStateChange(this.columns[columnIndex], diff);
+	}
+	emitStateChange(column, diff) {
+		const changedState = {
+			...column.value,
+			...diff
+		};
+		column.next(changedState);
+		this.columnsStateChange.next(changedState);
+	}
+	static {
+		this.ɵfac = i0.ɵɵngDeclareFactory({
+			minVersion: "12.0.0",
+			version: "22.3.2",
+			ngImport: i0,
+			type: ColumnsService,
+			deps: [],
+			target: i0.ɵɵFactoryTarget.Injectable
+		});
+	}
+	static {
+		this.ɵprov = i0.ɵɵngDeclareInjectable({
+			minVersion: "12.0.0",
+			version: "22.3.2",
+			ngImport: i0,
+			type: ColumnsService
+		});
 	}
 };
-var SelectionType;
-(function(SelectionType) {
-	SelectionType["None"] = "none";
-	SelectionType["Single"] = "single";
-	SelectionType["Multi"] = "multi";
-})(SelectionType || (SelectionType = {}));
-const SELECTION_TYPE_VALUES = new Set(Object.values(SelectionType));
-function selectionTypeAttribute(value) {
-	if (SELECTION_TYPE_VALUES.has(value)) return value;
-	throw new Error(`Invalid SelectionType: "${value}". Expected one of: ${[...SELECTION_TYPE_VALUES].join(", ")}`);
-}
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.3.2",
+	ngImport: i0,
+	type: ColumnsService,
+	decorators: [{ type: Injectable }]
+});
+var CustomFilter = class {};
+var DetailService = class DetailService {
+	constructor(modalStackService) {
+		this.modalStackService = modalStackService;
+		this.detailWidth = 66;
+		this.registeredPanes = 0;
+		this.preventScroll = false;
+		this.toggleState = false;
+		this._enabled = signal(false, ...ngDevMode ? [{ debugName: "_enabled" }] : /* istanbul ignore next */ []);
+		this._state = new BehaviorSubject(this.toggleState);
+	}
+	get enabled() {
+		return this._enabled();
+	}
+	set enabled(state) {
+		this._enabled.set(state);
+	}
+	get preventFocusScroll() {
+		return this.preventScroll;
+	}
+	set preventFocusScroll(preventScroll) {
+		this.preventScroll = preventScroll;
+	}
+	get state() {
+		return this.cache;
+	}
+	get stateChange() {
+		return this._state.asObservable();
+	}
+	get isOpen() {
+		return this.toggleState === true;
+	}
+	register() {
+		this.registeredPanes++;
+		this.enabled = true;
+		let registered = true;
+		return () => {
+			if (!registered) return;
+			registered = false;
+			if (--this.registeredPanes === 0) {
+				this.enabled = false;
+				if (this.isOpen) this.close();
+				this.cache = void 0;
+				this.button = void 0;
+			}
+		};
+	}
+	open(item, button) {
+		this.cache = item;
+		this.button = button;
+		this.toggleState = true;
+		this._state.next(this.toggleState);
+		this.modalStackService.trackModalOpen(this);
+	}
+	close() {
+		this.toggleState = false;
+		this.returnFocus();
+		this._state.next(this.toggleState);
+		this.modalStackService.trackModalClose(this);
+	}
+	returnFocus() {
+		if (this.button) {
+			this.button.focus({ preventScroll: this.preventFocusScroll });
+			this.button = void 0;
+		}
+	}
+	toggle(item, button) {
+		if (this.isRowOpen(item) || !item) this.close();
+		else this.open(item, button);
+	}
+	isRowOpen(item) {
+		return !!(this.toggleState && this.cache === item);
+	}
+	static {
+		this.ɵfac = i0.ɵɵngDeclareFactory({
+			minVersion: "12.0.0",
+			version: "22.3.2",
+			ngImport: i0,
+			type: DetailService,
+			deps: [{ token: ModalStackService }],
+			target: i0.ɵɵFactoryTarget.Injectable
+		});
+	}
+	static {
+		this.ɵprov = i0.ɵɵngDeclareInjectable({
+			minVersion: "12.0.0",
+			version: "22.3.2",
+			ngImport: i0,
+			type: DetailService
+		});
+	}
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.3.2",
+	ngImport: i0,
+	type: DetailService,
+	decorators: [{ type: Injectable }],
+	ctorParameters: () => [{ type: ModalStackService }]
+});
 var StateDebouncer = class StateDebouncer {
 	constructor() {
 		this.nbChanges = 0;
@@ -318,7 +459,7 @@ var StateDebouncer = class StateDebouncer {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: StateDebouncer,
 			deps: [],
@@ -328,7 +469,7 @@ var StateDebouncer = class StateDebouncer {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: StateDebouncer
 		});
@@ -336,7 +477,7 @@ var StateDebouncer = class StateDebouncer {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: StateDebouncer,
 	decorators: [{ type: Injectable }]
@@ -426,7 +567,7 @@ var Page = class Page {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: Page,
 			deps: [{ token: StateDebouncer }],
@@ -436,7 +577,7 @@ var Page = class Page {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: Page
 		});
@@ -444,7 +585,7 @@ var Page = class Page {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: Page,
 	decorators: [{ type: Injectable }],
@@ -497,7 +638,7 @@ var FiltersProvider = class FiltersProvider {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: FiltersProvider,
 			deps: [{ token: Page }, { token: StateDebouncer }],
@@ -507,7 +648,7 @@ var FiltersProvider = class FiltersProvider {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: FiltersProvider
 		});
@@ -515,7 +656,7 @@ var FiltersProvider = class FiltersProvider {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: FiltersProvider,
 	decorators: [{ type: Injectable }],
@@ -579,7 +720,7 @@ var Sort = class Sort {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: Sort,
 			deps: [{ token: StateDebouncer }],
@@ -589,7 +730,7 @@ var Sort = class Sort {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: Sort
 		});
@@ -597,7 +738,7 @@ var Sort = class Sort {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: Sort,
 	decorators: [{ type: Injectable }],
@@ -690,7 +831,7 @@ var Items = class Items {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: Items,
 			deps: [
@@ -704,7 +845,7 @@ var Items = class Items {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: Items
 		});
@@ -712,7 +853,7 @@ var Items = class Items {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: Items,
 	decorators: [{ type: Injectable }],
@@ -722,6 +863,17 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: Page }
 	]
 });
+var SelectionType;
+(function(SelectionType) {
+	SelectionType["None"] = "none";
+	SelectionType["Single"] = "single";
+	SelectionType["Multi"] = "multi";
+})(SelectionType || (SelectionType = {}));
+const SELECTION_TYPE_VALUES = new Set(Object.values(SelectionType));
+function selectionTypeAttribute(value) {
+	if (SELECTION_TYPE_VALUES.has(value)) return value;
+	throw new Error(`Invalid SelectionType: "${value}". Expected one of: ${[...SELECTION_TYPE_VALUES].join(", ")}`);
+}
 let nbSelection = 0;
 var Selection = class Selection {
 	constructor(_items, filters, differs) {
@@ -914,13 +1066,13 @@ var Selection = class Selection {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: Selection,
 			deps: [
 				{ token: Items },
 				{ token: FiltersProvider },
-				{ token: i0.IterableDiffers }
+				{ token: IterableDiffers }
 			],
 			target: i0.ɵɵFactoryTarget.Injectable
 		});
@@ -928,7 +1080,7 @@ var Selection = class Selection {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: Selection
 		});
@@ -936,16 +1088,40 @@ var Selection = class Selection {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: Selection,
 	decorators: [{ type: Injectable }],
 	ctorParameters: () => [
 		{ type: Items },
 		{ type: FiltersProvider },
-		{ type: i0.IterableDiffers }
+		{ type: IterableDiffers }
 	]
 });
+var DatagridTreeNode = class {
+	constructor(item, parent, level) {
+		this.item = item;
+		this.parent = parent;
+		this.level = level;
+		this.expanded = false;
+		this.children = null;
+		this.index = 0;
+		this.mayHaveChildren = true;
+		this.request = null;
+		this.locked = false;
+		this.unseen = false;
+		this.selectedWithParent = false;
+	}
+	get loading() {
+		return this.request !== null;
+	}
+	get expandable() {
+		return this.mayHaveChildren && this.children?.length !== 0;
+	}
+	descendants() {
+		return [this, ...(this.children || []).flatMap((child) => child.descendants())];
+	}
+};
 function firstChildren(children) {
 	return children.pipe(take(1), map((value) => value || []), defaultIfEmpty(null), catchError(() => of(null)));
 }
@@ -1250,7 +1426,7 @@ var DatagridTreeService = class DatagridTreeService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatagridTreeService,
 			deps: [
@@ -1265,7 +1441,7 @@ var DatagridTreeService = class DatagridTreeService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatagridTreeService
 		});
@@ -1273,7 +1449,7 @@ var DatagridTreeService = class DatagridTreeService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DatagridTreeService,
 	decorators: [{ type: Injectable }],
@@ -1311,7 +1487,7 @@ var DatagridFilterRegistrar = class DatagridFilterRegistrar {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatagridFilterRegistrar,
 			deps: [{ token: FiltersProvider }],
@@ -1321,7 +1497,7 @@ var DatagridFilterRegistrar = class DatagridFilterRegistrar {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: DatagridFilterRegistrar,
 			isStandalone: true,
 			ngImport: i0
@@ -1330,7 +1506,7 @@ var DatagridFilterRegistrar = class DatagridFilterRegistrar {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DatagridFilterRegistrar,
 	decorators: [{ type: Directive }],
@@ -1346,7 +1522,7 @@ var WrappedColumn = class WrappedColumn {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: WrappedColumn,
 			deps: [],
@@ -1356,7 +1532,7 @@ var WrappedColumn = class WrappedColumn {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: WrappedColumn,
 			isStandalone: false,
 			selector: "dg-wrapped-column",
@@ -1379,7 +1555,7 @@ var WrappedColumn = class WrappedColumn {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: WrappedColumn,
 	decorators: [{
@@ -1399,185 +1575,6 @@ i0.ɵɵngDeclareClassMetadata({
 		type: ViewChild,
 		args: ["columnPortal"]
 	}] }
-});
-var DetailService = class DetailService {
-	constructor(modalStackService) {
-		this.modalStackService = modalStackService;
-		this.detailWidth = 66;
-		this.registeredPanes = 0;
-		this.preventScroll = false;
-		this.toggleState = false;
-		this._enabled = signal(false, ...ngDevMode ? [{ debugName: "_enabled" }] : /* istanbul ignore next */ []);
-		this._state = new BehaviorSubject(this.toggleState);
-	}
-	get enabled() {
-		return this._enabled();
-	}
-	set enabled(state) {
-		this._enabled.set(state);
-	}
-	get preventFocusScroll() {
-		return this.preventScroll;
-	}
-	set preventFocusScroll(preventScroll) {
-		this.preventScroll = preventScroll;
-	}
-	get state() {
-		return this.cache;
-	}
-	get stateChange() {
-		return this._state.asObservable();
-	}
-	get isOpen() {
-		return this.toggleState === true;
-	}
-	register() {
-		this.registeredPanes++;
-		this.enabled = true;
-		let registered = true;
-		return () => {
-			if (!registered) return;
-			registered = false;
-			if (--this.registeredPanes === 0) {
-				this.enabled = false;
-				if (this.isOpen) this.close();
-				this.cache = void 0;
-				this.button = void 0;
-			}
-		};
-	}
-	open(item, button) {
-		this.cache = item;
-		this.button = button;
-		this.toggleState = true;
-		this._state.next(this.toggleState);
-		this.modalStackService.trackModalOpen(this);
-	}
-	close() {
-		this.toggleState = false;
-		this.returnFocus();
-		this._state.next(this.toggleState);
-		this.modalStackService.trackModalClose(this);
-	}
-	returnFocus() {
-		if (this.button) {
-			this.button.focus({ preventScroll: this.preventFocusScroll });
-			this.button = void 0;
-		}
-	}
-	toggle(item, button) {
-		if (this.isRowOpen(item) || !item) this.close();
-		else this.open(item, button);
-	}
-	isRowOpen(item) {
-		return !!(this.toggleState && this.cache === item);
-	}
-	static {
-		this.ɵfac = i0.ɵɵngDeclareFactory({
-			minVersion: "12.0.0",
-			version: "22.3.0",
-			ngImport: i0,
-			type: DetailService,
-			deps: [{ token: i1$1.ModalStackService }],
-			target: i0.ɵɵFactoryTarget.Injectable
-		});
-	}
-	static {
-		this.ɵprov = i0.ɵɵngDeclareInjectable({
-			minVersion: "12.0.0",
-			version: "22.3.0",
-			ngImport: i0,
-			type: DetailService
-		});
-	}
-};
-i0.ɵɵngDeclareClassMetadata({
-	minVersion: "12.0.0",
-	version: "22.3.0",
-	ngImport: i0,
-	type: DetailService,
-	decorators: [{ type: Injectable }],
-	ctorParameters: () => [{ type: i1$1.ModalStackService }]
-});
-var ColumnsService = class ColumnsService {
-	constructor() {
-		this.columns = [];
-		this.columnsStateChange = new BehaviorSubject(null);
-		this._cache = [];
-	}
-	get columnStates() {
-		return this.columns.map((column) => column.value);
-	}
-	get hasHideableColumns() {
-		return this.columnStates.filter((state) => state.hideable).length > 0;
-	}
-	get visibleColumns() {
-		return this.columnStates.filter((state) => !state.hidden);
-	}
-	get hasPinnedColumns() {
-		return this.columnStates.some((state) => state.pinned);
-	}
-	isPinned(columnIndex) {
-		return !!this.columns[columnIndex]?.value.pinned;
-	}
-	cache() {
-		this._cache = this.columns.map((subject) => {
-			const value = { ...subject.value };
-			delete value.changes;
-			return value;
-		});
-	}
-	hasCache() {
-		return !!this._cache.length;
-	}
-	resetToLastCache() {
-		this._cache.forEach((state, index) => {
-			const cachedState = {
-				...state,
-				changes: ALL_COLUMN_CHANGES
-			};
-			this.columns[index].next(cachedState);
-			this.columnsStateChange.next(cachedState);
-		});
-		this._cache = [];
-	}
-	emitStateChangeAt(columnIndex, diff) {
-		if (columnIndex === void 0 || !this.columns[columnIndex]) return;
-		this.emitStateChange(this.columns[columnIndex], diff);
-	}
-	emitStateChange(column, diff) {
-		const changedState = {
-			...column.value,
-			...diff
-		};
-		column.next(changedState);
-		this.columnsStateChange.next(changedState);
-	}
-	static {
-		this.ɵfac = i0.ɵɵngDeclareFactory({
-			minVersion: "12.0.0",
-			version: "22.3.0",
-			ngImport: i0,
-			type: ColumnsService,
-			deps: [],
-			target: i0.ɵɵFactoryTarget.Injectable
-		});
-	}
-	static {
-		this.ɵprov = i0.ɵɵngDeclareInjectable({
-			minVersion: "12.0.0",
-			version: "22.3.0",
-			ngImport: i0,
-			type: ColumnsService
-		});
-	}
-};
-i0.ɵɵngDeclareClassMetadata({
-	minVersion: "12.0.0",
-	version: "22.3.0",
-	ngImport: i0,
-	type: ColumnsService,
-	decorators: [{ type: Injectable }]
 });
 var DatagridRenderStep;
 (function(DatagridRenderStep) {
@@ -1609,7 +1606,7 @@ var DatagridRenderOrganizer = class DatagridRenderOrganizer {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatagridRenderOrganizer,
 			deps: [],
@@ -1619,7 +1616,7 @@ var DatagridRenderOrganizer = class DatagridRenderOrganizer {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatagridRenderOrganizer
 		});
@@ -1627,7 +1624,7 @@ var DatagridRenderOrganizer = class DatagridRenderOrganizer {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DatagridRenderOrganizer,
 	decorators: [{ type: Injectable }]
@@ -1672,12 +1669,12 @@ var ColumnResizerService = class ColumnResizerService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ColumnResizerService,
 			deps: [
-				{ token: i0.ElementRef },
-				{ token: i1.DomAdapter },
+				{ token: ElementRef },
+				{ token: DomAdapter },
 				{ token: DatagridRenderOrganizer }
 			],
 			target: i0.ɵɵFactoryTarget.Injectable
@@ -1686,7 +1683,7 @@ var ColumnResizerService = class ColumnResizerService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ColumnResizerService
 		});
@@ -1694,13 +1691,13 @@ var ColumnResizerService = class ColumnResizerService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ColumnResizerService,
 	decorators: [{ type: Injectable }],
 	ctorParameters: () => [
-		{ type: i0.ElementRef },
-		{ type: i1.DomAdapter },
+		{ type: ElementRef },
+		{ type: DomAdapter },
 		{ type: DatagridRenderOrganizer }
 	]
 });
@@ -1725,7 +1722,7 @@ var TableSizeService = class TableSizeService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: TableSizeService,
 			deps: [{ token: PLATFORM_ID }],
@@ -1735,7 +1732,7 @@ var TableSizeService = class TableSizeService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: TableSizeService
 		});
@@ -1743,7 +1740,7 @@ var TableSizeService = class TableSizeService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: TableSizeService,
 	decorators: [{ type: Injectable }],
@@ -1850,15 +1847,15 @@ var ClrDatagridColumnSeparator = class ClrDatagridColumnSeparator {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridColumnSeparator,
 			deps: [
 				{ token: ColumnResizerService },
-				{ token: i0.Renderer2 },
-				{ token: i0.NgZone },
+				{ token: Renderer2 },
+				{ token: NgZone },
 				{ token: TableSizeService },
-				{ token: i1.ClrCommonStringsService },
+				{ token: ClrCommonStringsService },
 				{ token: DOCUMENT }
 			],
 			target: i0.ɵɵFactoryTarget.Component
@@ -1867,7 +1864,7 @@ var ClrDatagridColumnSeparator = class ClrDatagridColumnSeparator {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridColumnSeparator,
 			isStandalone: false,
 			selector: "clr-dg-column-separator",
@@ -1905,7 +1902,7 @@ var ClrDatagridColumnSeparator = class ClrDatagridColumnSeparator {
 			isInline: true,
 			dependencies: [{
 				kind: "directive",
-				type: i1.CdkDragModule_CdkDrag,
+				type: i1$2.CdkDragModule_CdkDrag,
 				selector: "[cdkDrag]"
 			}],
 			changeDetection: i0.ChangeDetectionStrategy.Eager
@@ -1914,7 +1911,7 @@ var ClrDatagridColumnSeparator = class ClrDatagridColumnSeparator {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridColumnSeparator,
 	decorators: [{
@@ -1946,10 +1943,10 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{ type: ColumnResizerService },
-		{ type: i0.Renderer2 },
-		{ type: i0.NgZone },
+		{ type: Renderer2 },
+		{ type: NgZone },
 		{ type: TableSizeService },
-		{ type: i1.ClrCommonStringsService },
+		{ type: ClrCommonStringsService },
 		{
 			type: void 0,
 			decorators: [{
@@ -2421,17 +2418,17 @@ var KeyNavigationGridController = class KeyNavigationGridController {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: KeyNavigationGridController,
-			deps: [{ token: i0.NgZone }],
+			deps: [{ token: NgZone }],
 			target: i0.ɵɵFactoryTarget.Injectable
 		});
 	}
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: KeyNavigationGridController
 		});
@@ -2439,11 +2436,11 @@ var KeyNavigationGridController = class KeyNavigationGridController {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: KeyNavigationGridController,
 	decorators: [{ type: Injectable }],
-	ctorParameters: () => [{ type: i0.NgZone }]
+	ctorParameters: () => [{ type: NgZone }]
 });
 var ClrDatagridFilter = class ClrDatagridFilter extends DatagridFilterRegistrar {
 	constructor(_filters, commonStrings, popoverService, keyNavigation, columnActions) {
@@ -2488,13 +2485,13 @@ var ClrDatagridFilter = class ClrDatagridFilter extends DatagridFilterRegistrar 
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridFilter,
 			deps: [
 				{ token: FiltersProvider },
-				{ token: i1.ClrCommonStringsService },
-				{ token: i3$1.ClrPopoverService },
+				{ token: ClrCommonStringsService },
+				{ token: ClrPopoverService },
 				{
 					token: KeyNavigationGridController,
 					optional: true
@@ -2510,7 +2507,7 @@ var ClrDatagridFilter = class ClrDatagridFilter extends DatagridFilterRegistrar 
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridFilter,
 			isStandalone: false,
 			selector: "clr-dg-filter",
@@ -2583,12 +2580,12 @@ var ClrDatagridFilter = class ClrDatagridFilter extends DatagridFilterRegistrar 
 			dependencies: [
 				{
 					kind: "directive",
-					type: i1.CdkTrapFocusModule_CdkTrapFocus,
+					type: i1$2.CdkTrapFocusModule_CdkTrapFocus,
 					selector: "[cdkTrapFocus]"
 				},
 				{
 					kind: "component",
-					type: i6$2.ClrIcon,
+					type: i2$3.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -2604,24 +2601,24 @@ var ClrDatagridFilter = class ClrDatagridFilter extends DatagridFilterRegistrar 
 				},
 				{
 					kind: "directive",
-					type: i3$1.ClrPopoverOrigin,
+					type: i3$2.ClrPopoverOrigin,
 					selector: "[clrPopoverOrigin]"
 				},
 				{
 					kind: "directive",
-					type: i3$1.ClrPopoverCloseButton,
+					type: i3$2.ClrPopoverCloseButton,
 					selector: "[clrPopoverCloseButton]",
 					outputs: ["clrPopoverOnCloseChange"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.ClrPopoverOpenCloseButton,
+					type: i3$2.ClrPopoverOpenCloseButton,
 					selector: "[clrPopoverOpenCloseButton]",
 					outputs: ["clrPopoverOpenCloseChange"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.ClrPopoverContent,
+					type: i3$2.ClrPopoverContent,
 					selector: "[clrPopoverContent]",
 					inputs: [
 						"clrPopoverContent",
@@ -2640,7 +2637,7 @@ var ClrDatagridFilter = class ClrDatagridFilter extends DatagridFilterRegistrar 
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridFilter,
 	decorators: [{
@@ -2700,8 +2697,8 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{ type: FiltersProvider },
-		{ type: i1.ClrCommonStringsService },
-		{ type: i3$1.ClrPopoverService },
+		{ type: ClrCommonStringsService },
+		{ type: ClrPopoverService },
 		{
 			type: KeyNavigationGridController,
 			decorators: [{ type: Optional }]
@@ -2823,15 +2820,15 @@ var DatagridNumericFilter = class DatagridNumericFilter extends DatagridFilterRe
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatagridNumericFilter,
 			deps: [
 				{ token: FiltersProvider },
-				{ token: i1.DomAdapter },
-				{ token: i1.ClrCommonStringsService },
-				{ token: i3$1.ClrPopoverService },
-				{ token: i0.NgZone }
+				{ token: DomAdapter },
+				{ token: ClrCommonStringsService },
+				{ token: ClrPopoverService },
+				{ token: NgZone }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -2839,7 +2836,7 @@ var DatagridNumericFilter = class DatagridNumericFilter extends DatagridFilterRe
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: DatagridNumericFilter,
 			isStandalone: false,
 			selector: "clr-dg-numeric-filter",
@@ -2907,38 +2904,38 @@ var DatagridNumericFilter = class DatagridNumericFilter extends DatagridFilterRe
 			dependencies: [
 				{
 					kind: "directive",
-					type: i4.ClrControlLabel,
+					type: i1$1.ClrControlLabel,
 					selector: "label",
 					inputs: ["id", "for"]
 				},
 				{
 					kind: "directive",
-					type: i5$1.ClrNumberInput,
+					type: i2$2.ClrNumberInput,
 					selector: "input[type=\"number\"][clrNumberInput]"
 				},
 				{
 					kind: "component",
-					type: i5$1.ClrNumberInputContainer,
+					type: i2$2.ClrNumberInputContainer,
 					selector: "clr-number-input-container"
 				},
 				{
 					kind: "directive",
-					type: i6$1.DefaultValueAccessor,
+					type: i3$1.DefaultValueAccessor,
 					selector: "input:not([type=checkbox]):not([ngNoCva])[formControlName],textarea:not([ngNoCva])[formControlName],input:not([type=checkbox]):not([ngNoCva])[formControl],textarea:not([ngNoCva])[formControl],input:not([type=checkbox]):not([ngNoCva])[ngModel],textarea:not([ngNoCva])[ngModel],[ngDefaultControl]"
 				},
 				{
 					kind: "directive",
-					type: i6$1.NumberValueAccessor,
+					type: i3$1.NumberValueAccessor,
 					selector: "input[type=number]:not([ngNoCva])[formControlName],input[type=number]:not([ngNoCva])[formControl],input[type=number]:not([ngNoCva])[ngModel]"
 				},
 				{
 					kind: "directive",
-					type: i6$1.NgControlStatus,
+					type: i3$1.NgControlStatus,
 					selector: "[formControlName],[ngModel],[formControl]"
 				},
 				{
 					kind: "directive",
-					type: i6$1.NgModel,
+					type: i3$1.NgModel,
 					selector: "[ngModel]:not([formControlName]):not([formControl])",
 					inputs: [
 						"name",
@@ -2963,7 +2960,7 @@ var DatagridNumericFilter = class DatagridNumericFilter extends DatagridFilterRe
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DatagridNumericFilter,
 	decorators: [{
@@ -3014,10 +3011,10 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{ type: FiltersProvider },
-		{ type: i1.DomAdapter },
-		{ type: i1.ClrCommonStringsService },
-		{ type: i3$1.ClrPopoverService },
-		{ type: i0.NgZone }
+		{ type: DomAdapter },
+		{ type: ClrCommonStringsService },
+		{ type: ClrPopoverService },
+		{ type: NgZone }
 	],
 	propDecorators: {
 		minPlaceholder: [{
@@ -3126,17 +3123,17 @@ var DatagridStringFilter = class DatagridStringFilter extends DatagridFilterRegi
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatagridStringFilter,
 			deps: [
 				{ token: FiltersProvider },
-				{ token: i1.DomAdapter },
-				{ token: i1.ClrCommonStringsService },
-				{ token: i3$1.ClrPopoverService },
-				{ token: i0.ElementRef },
-				{ token: i0.ChangeDetectorRef },
-				{ token: i0.NgZone }
+				{ token: DomAdapter },
+				{ token: ClrCommonStringsService },
+				{ token: ClrPopoverService },
+				{ token: ElementRef },
+				{ token: ChangeDetectorRef },
+				{ token: NgZone }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -3144,7 +3141,7 @@ var DatagridStringFilter = class DatagridStringFilter extends DatagridFilterRegi
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: DatagridStringFilter,
 			isStandalone: false,
 			selector: "clr-dg-string-filter",
@@ -3194,33 +3191,33 @@ var DatagridStringFilter = class DatagridStringFilter extends DatagridFilterRegi
 			dependencies: [
 				{
 					kind: "directive",
-					type: i4.ClrControlLabel,
+					type: i1$1.ClrControlLabel,
 					selector: "label",
 					inputs: ["id", "for"]
 				},
 				{
 					kind: "directive",
-					type: i5.ClrInput,
+					type: i2$1.ClrInput,
 					selector: "[clrInput]"
 				},
 				{
 					kind: "component",
-					type: i5.ClrInputContainer,
+					type: i2$1.ClrInputContainer,
 					selector: "clr-input-container"
 				},
 				{
 					kind: "directive",
-					type: i6$1.DefaultValueAccessor,
+					type: i3$1.DefaultValueAccessor,
 					selector: "input:not([type=checkbox]):not([ngNoCva])[formControlName],textarea:not([ngNoCva])[formControlName],input:not([type=checkbox]):not([ngNoCva])[formControl],textarea:not([ngNoCva])[formControl],input:not([type=checkbox]):not([ngNoCva])[ngModel],textarea:not([ngNoCva])[ngModel],[ngDefaultControl]"
 				},
 				{
 					kind: "directive",
-					type: i6$1.NgControlStatus,
+					type: i3$1.NgControlStatus,
 					selector: "[formControlName],[ngModel],[formControl]"
 				},
 				{
 					kind: "directive",
-					type: i6$1.NgModel,
+					type: i3$1.NgModel,
 					selector: "[ngModel]:not([formControlName]):not([formControl])",
 					inputs: [
 						"name",
@@ -3245,7 +3242,7 @@ var DatagridStringFilter = class DatagridStringFilter extends DatagridFilterRegi
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DatagridStringFilter,
 	decorators: [{
@@ -3279,12 +3276,12 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{ type: FiltersProvider },
-		{ type: i1.DomAdapter },
-		{ type: i1.ClrCommonStringsService },
-		{ type: i3$1.ClrPopoverService },
-		{ type: i0.ElementRef },
-		{ type: i0.ChangeDetectorRef },
-		{ type: i0.NgZone }
+		{ type: DomAdapter },
+		{ type: ClrCommonStringsService },
+		{ type: ClrPopoverService },
+		{ type: ElementRef },
+		{ type: ChangeDetectorRef },
+		{ type: NgZone }
 	],
 	propDecorators: {
 		placeholder: [{
@@ -3546,17 +3543,17 @@ var ClrDatagridColumn = class ClrDatagridColumn extends DatagridFilterRegistrar 
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridColumn,
 			deps: [
-				{ token: i0.ElementRef },
+				{ token: ElementRef },
 				{ token: Sort },
 				{ token: FiltersProvider },
-				{ token: i0.ViewContainerRef },
+				{ token: ViewContainerRef },
 				{ token: DetailService },
-				{ token: i0.ChangeDetectorRef },
-				{ token: i1.ClrCommonStringsService },
+				{ token: ChangeDetectorRef },
+				{ token: ClrCommonStringsService },
 				{ token: ColumnsService },
 				{
 					token: COLUMN_STATE,
@@ -3569,7 +3566,7 @@ var ClrDatagridColumn = class ClrDatagridColumn extends DatagridFilterRegistrar 
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridColumn,
 			isStandalone: false,
 			selector: "clr-dg-column",
@@ -3627,7 +3624,7 @@ var ClrDatagridColumn = class ClrDatagridColumn extends DatagridFilterRegistrar 
 			}],
 			usesInheritance: true,
 			usesOnChanges: true,
-			hostDirectives: [{ directive: i3$1.ClrPopoverHostDirective }],
+			hostDirectives: [{ directive: ClrPopoverHostDirective }],
 			ngImport: i0,
 			template: `
     <div class="datagrid-column-flex">
@@ -3698,7 +3695,7 @@ var ClrDatagridColumn = class ClrDatagridColumn extends DatagridFilterRegistrar 
 			dependencies: [
 				{
 					kind: "directive",
-					type: i7$1.NgTemplateOutlet,
+					type: i1.NgTemplateOutlet,
 					selector: "[ngTemplateOutlet]",
 					inputs: [
 						"ngTemplateOutletContext",
@@ -3708,7 +3705,7 @@ var ClrDatagridColumn = class ClrDatagridColumn extends DatagridFilterRegistrar 
 				},
 				{
 					kind: "component",
-					type: i6$2.ClrIcon,
+					type: i2$3.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -3760,7 +3757,7 @@ var ClrDatagridColumn = class ClrDatagridColumn extends DatagridFilterRegistrar 
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridColumn,
 	decorators: [{
@@ -3844,16 +3841,16 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i0.ElementRef },
+		{ type: ElementRef },
 		{ type: Sort },
 		{ type: FiltersProvider },
-		{ type: i0.ViewContainerRef },
+		{ type: ViewContainerRef },
 		{ type: DetailService },
-		{ type: i0.ChangeDetectorRef },
-		{ type: i1.ClrCommonStringsService },
+		{ type: ChangeDetectorRef },
+		{ type: ClrCommonStringsService },
 		{ type: ColumnsService },
 		{
-			type: i12.BehaviorSubject,
+			type: BehaviorSubject,
 			decorators: [{ type: Optional }, {
 				type: Inject,
 				args: [COLUMN_STATE]
@@ -3976,14 +3973,14 @@ var ClrDatagridItems = class ClrDatagridItems {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridItems,
 			deps: [
-				{ token: i0.TemplateRef },
-				{ token: i0.IterableDiffers },
+				{ token: TemplateRef },
+				{ token: IterableDiffers },
 				{ token: Items },
-				{ token: i0.ViewContainerRef }
+				{ token: ViewContainerRef }
 			],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
@@ -3991,7 +3988,7 @@ var ClrDatagridItems = class ClrDatagridItems {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridItems,
 			isStandalone: false,
 			selector: "[clrDgItems][clrDgItemsOf]",
@@ -4005,7 +4002,7 @@ var ClrDatagridItems = class ClrDatagridItems {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridItems,
 	decorators: [{
@@ -4016,10 +4013,10 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i0.TemplateRef },
-		{ type: i0.IterableDiffers },
+		{ type: TemplateRef },
+		{ type: IterableDiffers },
 		{ type: Items },
-		{ type: i0.ViewContainerRef }
+		{ type: ViewContainerRef }
 	],
 	propDecorators: {
 		rawItems: [{
@@ -4042,7 +4039,7 @@ var ClrDatagridPlaceholder = class ClrDatagridPlaceholder {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridPlaceholder,
 			deps: [{ token: Items }],
@@ -4052,7 +4049,7 @@ var ClrDatagridPlaceholder = class ClrDatagridPlaceholder {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridPlaceholder,
 			isStandalone: false,
 			selector: "clr-dg-placeholder",
@@ -4077,7 +4074,7 @@ var ClrDatagridPlaceholder = class ClrDatagridPlaceholder {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridPlaceholder,
 	decorators: [{
@@ -4114,7 +4111,7 @@ var WrappedCell = class WrappedCell {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: WrappedCell,
 			deps: [],
@@ -4124,7 +4121,7 @@ var WrappedCell = class WrappedCell {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: WrappedCell,
 			isStandalone: false,
 			selector: "dg-wrapped-cell",
@@ -4147,7 +4144,7 @@ var WrappedCell = class WrappedCell {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: WrappedCell,
 	decorators: [{
@@ -4195,7 +4192,7 @@ var ClrDatagridTreeToggleButton = class ClrDatagridTreeToggleButton {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridTreeToggleButton,
 			deps: [],
@@ -4205,7 +4202,7 @@ var ClrDatagridTreeToggleButton = class ClrDatagridTreeToggleButton {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridTreeToggleButton,
 			isStandalone: false,
 			selector: "button[clrDgTreeToggleButton]",
@@ -4244,7 +4241,7 @@ var ClrDatagridTreeToggleButton = class ClrDatagridTreeToggleButton {
 			isInline: true,
 			dependencies: [{
 				kind: "component",
-				type: i6$2.ClrIcon,
+				type: i2$3.ClrIcon,
 				selector: "clr-icon, cds-icon",
 				inputs: [
 					"shape",
@@ -4259,7 +4256,7 @@ var ClrDatagridTreeToggleButton = class ClrDatagridTreeToggleButton {
 				]
 			}, {
 				kind: "component",
-				type: i2$1.ClrSpinner,
+				type: i2.ClrSpinner,
 				selector: "clr-spinner",
 				inputs: [
 					"clrInline",
@@ -4274,7 +4271,7 @@ var ClrDatagridTreeToggleButton = class ClrDatagridTreeToggleButton {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridTreeToggleButton,
 	decorators: [{
@@ -4348,17 +4345,17 @@ var ClrDatagridCell = class ClrDatagridCell {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridCell,
-			deps: [{ token: i0.ViewContainerRef }],
+			deps: [{ token: ViewContainerRef }],
 			target: i0.ɵɵFactoryTarget.Component
 		});
 	}
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridCell,
 			isStandalone: false,
 			selector: "clr-dg-cell",
@@ -4393,7 +4390,7 @@ var ClrDatagridCell = class ClrDatagridCell {
 			isInline: true,
 			dependencies: [{
 				kind: "directive",
-				type: i7$1.NgTemplateOutlet,
+				type: i1.NgTemplateOutlet,
 				selector: "[ngTemplateOutlet]",
 				inputs: [
 					"ngTemplateOutletContext",
@@ -4412,7 +4409,7 @@ var ClrDatagridCell = class ClrDatagridCell {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridCell,
 	decorators: [{
@@ -4444,7 +4441,7 @@ i0.ɵɵngDeclareClassMetadata({
 			changeDetection: ChangeDetectionStrategy.Eager
 		}]
 	}],
-	ctorParameters: () => [{ type: i0.ViewContainerRef }],
+	ctorParameters: () => [{ type: ViewContainerRef }],
 	propDecorators: { signpost: [{
 		type: ContentChildren,
 		args: [ClrSignpost]
@@ -4487,7 +4484,7 @@ var DatagridIfExpandService = class DatagridIfExpandService extends IfExpandServ
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatagridIfExpandService,
 			deps: [],
@@ -4497,7 +4494,7 @@ var DatagridIfExpandService = class DatagridIfExpandService extends IfExpandServ
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatagridIfExpandService
 		});
@@ -4505,7 +4502,7 @@ var DatagridIfExpandService = class DatagridIfExpandService extends IfExpandServ
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DatagridIfExpandService,
 	decorators: [{ type: Injectable }],
@@ -4516,6 +4513,135 @@ var DatagridDisplayMode;
 	DatagridDisplayMode[DatagridDisplayMode["DISPLAY"] = 0] = "DISPLAY";
 	DatagridDisplayMode[DatagridDisplayMode["CALCULATE"] = 1] = "CALCULATE";
 })(DatagridDisplayMode || (DatagridDisplayMode = {}));
+var DisplayModeService = class DisplayModeService {
+	constructor(renderOrganizer) {
+		this._view = new BehaviorSubject(DatagridDisplayMode.DISPLAY);
+		this.subscriptions = [];
+		this.subscriptions.push(renderOrganizer.filterRenderSteps(DatagridRenderStep.CALCULATE_MODE_ON).subscribe(() => this._view.next(DatagridDisplayMode.CALCULATE)));
+		this.subscriptions.push(renderOrganizer.filterRenderSteps(DatagridRenderStep.CALCULATE_MODE_OFF).subscribe(() => this._view.next(DatagridDisplayMode.DISPLAY)));
+	}
+	get view() {
+		return this._view.asObservable();
+	}
+	ngOnDestroy() {
+		this.subscriptions.forEach((sub) => sub.unsubscribe());
+	}
+	static {
+		this.ɵfac = i0.ɵɵngDeclareFactory({
+			minVersion: "12.0.0",
+			version: "22.3.2",
+			ngImport: i0,
+			type: DisplayModeService,
+			deps: [{ token: DatagridRenderOrganizer }],
+			target: i0.ɵɵFactoryTarget.Injectable
+		});
+	}
+	static {
+		this.ɵprov = i0.ɵɵngDeclareInjectable({
+			minVersion: "12.0.0",
+			version: "22.3.2",
+			ngImport: i0,
+			type: DisplayModeService
+		});
+	}
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.3.2",
+	ngImport: i0,
+	type: DisplayModeService,
+	decorators: [{ type: Injectable }],
+	ctorParameters: () => [{ type: DatagridRenderOrganizer }]
+});
+var ExpandableRowsCount = class ExpandableRowsCount {
+	constructor(detailService, tree) {
+		this.detailService = detailService;
+		this.tree = tree;
+		this.expandableCount = signal(0, ...ngDevMode ? [{ debugName: "expandableCount" }] : /* istanbul ignore next */ []);
+		this._hasExpandableRow = computed(() => !this.tree?.enabled() && !this.detailService.enabled && this.expandableCount() > 0, ...ngDevMode ? [{ debugName: "_hasExpandableRow" }] : /* istanbul ignore next */ []);
+	}
+	get hasExpandableRow() {
+		return this._hasExpandableRow();
+	}
+	register() {
+		this.expandableCount.update((count) => count + 1);
+	}
+	unregister() {
+		this.expandableCount.update((count) => count - 1);
+	}
+	static {
+		this.ɵfac = i0.ɵɵngDeclareFactory({
+			minVersion: "12.0.0",
+			version: "22.3.2",
+			ngImport: i0,
+			type: ExpandableRowsCount,
+			deps: [{ token: DetailService }, {
+				token: DatagridTreeService,
+				optional: true
+			}],
+			target: i0.ɵɵFactoryTarget.Injectable
+		});
+	}
+	static {
+		this.ɵprov = i0.ɵɵngDeclareInjectable({
+			minVersion: "12.0.0",
+			version: "22.3.2",
+			ngImport: i0,
+			type: ExpandableRowsCount
+		});
+	}
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.3.2",
+	ngImport: i0,
+	type: ExpandableRowsCount,
+	decorators: [{ type: Injectable }],
+	ctorParameters: () => [{ type: DetailService }, {
+		type: DatagridTreeService,
+		decorators: [{ type: Optional }]
+	}]
+});
+var RowActionService = class RowActionService {
+	constructor() {
+		this.actionableCount = signal(0, ...ngDevMode ? [{ debugName: "actionableCount" }] : /* istanbul ignore next */ []);
+		this._hasActionableRow = computed(() => this.actionableCount() > 0, ...ngDevMode ? [{ debugName: "_hasActionableRow" }] : /* istanbul ignore next */ []);
+	}
+	get hasActionableRow() {
+		return this._hasActionableRow();
+	}
+	register() {
+		this.actionableCount.update((count) => count + 1);
+	}
+	unregister() {
+		this.actionableCount.update((count) => count - 1);
+	}
+	static {
+		this.ɵfac = i0.ɵɵngDeclareFactory({
+			minVersion: "12.0.0",
+			version: "22.3.2",
+			ngImport: i0,
+			type: RowActionService,
+			deps: [],
+			target: i0.ɵɵFactoryTarget.Injectable
+		});
+	}
+	static {
+		this.ɵprov = i0.ɵɵngDeclareInjectable({
+			minVersion: "12.0.0",
+			version: "22.3.2",
+			ngImport: i0,
+			type: RowActionService
+		});
+	}
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.3.2",
+	ngImport: i0,
+	type: RowActionService,
+	decorators: [{ type: Injectable }]
+});
 var WrappedRow = class WrappedRow {
 	ngAfterViewInit() {
 		this.rowView = this.templateRef.createEmbeddedView(null);
@@ -4526,7 +4652,7 @@ var WrappedRow = class WrappedRow {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: WrappedRow,
 			deps: [],
@@ -4536,7 +4662,7 @@ var WrappedRow = class WrappedRow {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: WrappedRow,
 			isStandalone: false,
 			selector: "dg-wrapped-row",
@@ -4559,7 +4685,7 @@ var WrappedRow = class WrappedRow {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: WrappedRow,
 	decorators: [{
@@ -4579,135 +4705,6 @@ i0.ɵɵngDeclareClassMetadata({
 		type: ViewChild,
 		args: ["rowPortal"]
 	}] }
-});
-var RowActionService = class RowActionService {
-	constructor() {
-		this.actionableCount = signal(0, ...ngDevMode ? [{ debugName: "actionableCount" }] : /* istanbul ignore next */ []);
-		this._hasActionableRow = computed(() => this.actionableCount() > 0, ...ngDevMode ? [{ debugName: "_hasActionableRow" }] : /* istanbul ignore next */ []);
-	}
-	get hasActionableRow() {
-		return this._hasActionableRow();
-	}
-	register() {
-		this.actionableCount.update((count) => count + 1);
-	}
-	unregister() {
-		this.actionableCount.update((count) => count - 1);
-	}
-	static {
-		this.ɵfac = i0.ɵɵngDeclareFactory({
-			minVersion: "12.0.0",
-			version: "22.3.0",
-			ngImport: i0,
-			type: RowActionService,
-			deps: [],
-			target: i0.ɵɵFactoryTarget.Injectable
-		});
-	}
-	static {
-		this.ɵprov = i0.ɵɵngDeclareInjectable({
-			minVersion: "12.0.0",
-			version: "22.3.0",
-			ngImport: i0,
-			type: RowActionService
-		});
-	}
-};
-i0.ɵɵngDeclareClassMetadata({
-	minVersion: "12.0.0",
-	version: "22.3.0",
-	ngImport: i0,
-	type: RowActionService,
-	decorators: [{ type: Injectable }]
-});
-var ExpandableRowsCount = class ExpandableRowsCount {
-	constructor(detailService, tree) {
-		this.detailService = detailService;
-		this.tree = tree;
-		this.expandableCount = signal(0, ...ngDevMode ? [{ debugName: "expandableCount" }] : /* istanbul ignore next */ []);
-		this._hasExpandableRow = computed(() => !this.tree?.enabled() && !this.detailService.enabled && this.expandableCount() > 0, ...ngDevMode ? [{ debugName: "_hasExpandableRow" }] : /* istanbul ignore next */ []);
-	}
-	get hasExpandableRow() {
-		return this._hasExpandableRow();
-	}
-	register() {
-		this.expandableCount.update((count) => count + 1);
-	}
-	unregister() {
-		this.expandableCount.update((count) => count - 1);
-	}
-	static {
-		this.ɵfac = i0.ɵɵngDeclareFactory({
-			minVersion: "12.0.0",
-			version: "22.3.0",
-			ngImport: i0,
-			type: ExpandableRowsCount,
-			deps: [{ token: DetailService }, {
-				token: DatagridTreeService,
-				optional: true
-			}],
-			target: i0.ɵɵFactoryTarget.Injectable
-		});
-	}
-	static {
-		this.ɵprov = i0.ɵɵngDeclareInjectable({
-			minVersion: "12.0.0",
-			version: "22.3.0",
-			ngImport: i0,
-			type: ExpandableRowsCount
-		});
-	}
-};
-i0.ɵɵngDeclareClassMetadata({
-	minVersion: "12.0.0",
-	version: "22.3.0",
-	ngImport: i0,
-	type: ExpandableRowsCount,
-	decorators: [{ type: Injectable }],
-	ctorParameters: () => [{ type: DetailService }, {
-		type: DatagridTreeService,
-		decorators: [{ type: Optional }]
-	}]
-});
-var DisplayModeService = class DisplayModeService {
-	constructor(renderOrganizer) {
-		this._view = new BehaviorSubject(DatagridDisplayMode.DISPLAY);
-		this.subscriptions = [];
-		this.subscriptions.push(renderOrganizer.filterRenderSteps(DatagridRenderStep.CALCULATE_MODE_ON).subscribe(() => this._view.next(DatagridDisplayMode.CALCULATE)));
-		this.subscriptions.push(renderOrganizer.filterRenderSteps(DatagridRenderStep.CALCULATE_MODE_OFF).subscribe(() => this._view.next(DatagridDisplayMode.DISPLAY)));
-	}
-	get view() {
-		return this._view.asObservable();
-	}
-	ngOnDestroy() {
-		this.subscriptions.forEach((sub) => sub.unsubscribe());
-	}
-	static {
-		this.ɵfac = i0.ɵɵngDeclareFactory({
-			minVersion: "12.0.0",
-			version: "22.3.0",
-			ngImport: i0,
-			type: DisplayModeService,
-			deps: [{ token: DatagridRenderOrganizer }],
-			target: i0.ɵɵFactoryTarget.Injectable
-		});
-	}
-	static {
-		this.ɵprov = i0.ɵɵngDeclareInjectable({
-			minVersion: "12.0.0",
-			version: "22.3.0",
-			ngImport: i0,
-			type: DisplayModeService
-		});
-	}
-};
-i0.ɵɵngDeclareClassMetadata({
-	minVersion: "12.0.0",
-	version: "22.3.0",
-	ngImport: i0,
-	type: DisplayModeService,
-	decorators: [{ type: Injectable }],
-	ctorParameters: () => [{ type: DatagridRenderOrganizer }]
 });
 var ClrDatagridSingleSelectionValueAccessor = class ClrDatagridSingleSelectionValueAccessor {
 	constructor(renderer, elementRef) {
@@ -4745,17 +4742,17 @@ var ClrDatagridSingleSelectionValueAccessor = class ClrDatagridSingleSelectionVa
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridSingleSelectionValueAccessor,
-			deps: [{ token: i0.Renderer2 }, { token: i0.ElementRef }],
+			deps: [{ token: Renderer2 }, { token: ElementRef }],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
 	}
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridSingleSelectionValueAccessor,
 			isStandalone: true,
 			selector: "input[type=radio][clrDgSingleSelectionRadio]",
@@ -4778,7 +4775,7 @@ var ClrDatagridSingleSelectionValueAccessor = class ClrDatagridSingleSelectionVa
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridSingleSelectionValueAccessor,
 	decorators: [{
@@ -4796,7 +4793,7 @@ i0.ɵɵngDeclareClassMetadata({
 			}
 		}]
 	}],
-	ctorParameters: () => [{ type: i0.Renderer2 }, { type: i0.ElementRef }],
+	ctorParameters: () => [{ type: Renderer2 }, { type: ElementRef }],
 	propDecorators: {
 		value: [{ type: Input }],
 		clrDgIdentityFn: [{ type: Input }]
@@ -4813,7 +4810,7 @@ var ClrDatagridSelectionCellDirective = class ClrDatagridSelectionCellDirective 
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridSelectionCellDirective,
 			deps: [{ token: Selection }],
@@ -4823,7 +4820,7 @@ var ClrDatagridSelectionCellDirective = class ClrDatagridSelectionCellDirective 
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridSelectionCellDirective,
 			isStandalone: false,
 			selector: ".datagrid-select",
@@ -4834,7 +4831,7 @@ var ClrDatagridSelectionCellDirective = class ClrDatagridSelectionCellDirective 
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridSelectionCellDirective,
 	decorators: [{
@@ -5117,7 +5114,7 @@ var ClrDatagridRow = class ClrDatagridRow {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridRow,
 			deps: [
@@ -5142,10 +5139,10 @@ var ClrDatagridRow = class ClrDatagridRow {
 					token: DisplayModeService,
 					optional: true
 				},
-				{ token: i0.ViewContainerRef },
-				{ token: i0.Renderer2 },
-				{ token: i0.ElementRef },
-				{ token: i1.ClrCommonStringsService },
+				{ token: ViewContainerRef },
+				{ token: Renderer2 },
+				{ token: ElementRef },
+				{ token: ClrCommonStringsService },
 				{
 					token: Items,
 					optional: true
@@ -5162,7 +5159,7 @@ var ClrDatagridRow = class ClrDatagridRow {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridRow,
 			isStandalone: false,
 			selector: "clr-dg-row",
@@ -5269,13 +5266,13 @@ var ClrDatagridRow = class ClrDatagridRow {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i7$1.NgClass,
+					type: i1.NgClass,
 					selector: "[ngClass]",
 					inputs: ["class", "ngClass"]
 				},
 				{
 					kind: "directive",
-					type: i7$1.NgTemplateOutlet,
+					type: i1.NgTemplateOutlet,
 					selector: "[ngTemplateOutlet]",
 					inputs: [
 						"ngTemplateOutletContext",
@@ -5285,7 +5282,7 @@ var ClrDatagridRow = class ClrDatagridRow {
 				},
 				{
 					kind: "component",
-					type: i6$2.ClrIcon,
+					type: i2$3.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -5301,33 +5298,33 @@ var ClrDatagridRow = class ClrDatagridRow {
 				},
 				{
 					kind: "directive",
-					type: i4.ClrControlLabel,
+					type: i1$1.ClrControlLabel,
 					selector: "label",
 					inputs: ["id", "for"]
 				},
 				{
 					kind: "directive",
-					type: i13.ClrRadio,
+					type: i4.ClrRadio,
 					selector: "[clrRadio]"
 				},
 				{
 					kind: "component",
-					type: i13.ClrRadioWrapper,
+					type: i4.ClrRadioWrapper,
 					selector: "clr-radio-wrapper"
 				},
 				{
 					kind: "directive",
-					type: i6$1.DefaultValueAccessor,
+					type: i3$1.DefaultValueAccessor,
 					selector: "input:not([type=checkbox]):not([ngNoCva])[formControlName],textarea:not([ngNoCva])[formControlName],input:not([type=checkbox]):not([ngNoCva])[formControl],textarea:not([ngNoCva])[formControl],input:not([type=checkbox]):not([ngNoCva])[ngModel],textarea:not([ngNoCva])[ngModel],[ngDefaultControl]"
 				},
 				{
 					kind: "directive",
-					type: i6$1.CheckboxControlValueAccessor,
+					type: i3$1.CheckboxControlValueAccessor,
 					selector: "input[type=checkbox]:not([ngNoCva])[formControlName],input[type=checkbox]:not([ngNoCva])[formControl],input[type=checkbox]:not([ngNoCva])[ngModel]"
 				},
 				{
 					kind: "directive",
-					type: i6$1.RadioControlValueAccessor,
+					type: i3$1.RadioControlValueAccessor,
 					selector: "input[type=radio]:not([ngNoCva])[formControlName],input[type=radio]:not([ngNoCva])[formControl],input[type=radio]:not([ngNoCva])[ngModel]",
 					inputs: [
 						"name",
@@ -5337,12 +5334,12 @@ var ClrDatagridRow = class ClrDatagridRow {
 				},
 				{
 					kind: "directive",
-					type: i6$1.NgControlStatus,
+					type: i3$1.NgControlStatus,
 					selector: "[formControlName],[ngModel],[formControl]"
 				},
 				{
 					kind: "directive",
-					type: i6$1.NgModel,
+					type: i3$1.NgModel,
 					selector: "[ngModel]:not([formControlName]):not([formControl])",
 					inputs: [
 						"name",
@@ -5355,13 +5352,13 @@ var ClrDatagridRow = class ClrDatagridRow {
 				},
 				{
 					kind: "directive",
-					type: i1.ClrExpandableAnimationDirective,
+					type: i1$2.ClrExpandableAnimationDirective,
 					selector: "[clrExpandableAnimation]",
 					inputs: ["clrExpandableAnimation"]
 				},
 				{
 					kind: "component",
-					type: i2$1.ClrSpinner,
+					type: i2.ClrSpinner,
 					selector: "clr-spinner",
 					inputs: [
 						"clrInline",
@@ -5388,7 +5385,7 @@ var ClrDatagridRow = class ClrDatagridRow {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridRow,
 	decorators: [{
@@ -5444,10 +5441,10 @@ i0.ɵɵngDeclareClassMetadata({
 			type: DisplayModeService,
 			decorators: [{ type: Optional }]
 		},
-		{ type: i0.ViewContainerRef },
-		{ type: i0.Renderer2 },
-		{ type: i0.ElementRef },
-		{ type: i1.ClrCommonStringsService },
+		{ type: ViewContainerRef },
+		{ type: Renderer2 },
+		{ type: ElementRef },
+		{ type: ClrCommonStringsService },
 		{
 			type: Items,
 			decorators: [{ type: Optional }]
@@ -5818,22 +5815,22 @@ var ClrDatagridVirtualScrollDirective = class ClrDatagridVirtualScrollDirective 
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridVirtualScrollDirective,
 			deps: [
-				{ token: i0.ChangeDetectorRef },
-				{ token: i0.IterableDiffers },
+				{ token: ChangeDetectorRef },
+				{ token: IterableDiffers },
 				{ token: Items },
-				{ token: i0.NgZone },
-				{ token: i0.Renderer2 },
-				{ token: i0.TemplateRef },
-				{ token: i0.ViewContainerRef },
-				{ token: i2.Directionality },
-				{ token: i3.ScrollDispatcher },
-				{ token: i3.ViewportRuler },
+				{ token: NgZone },
+				{ token: Renderer2 },
+				{ token: TemplateRef },
+				{ token: ViewContainerRef },
+				{ token: Directionality },
+				{ token: ScrollDispatcher },
+				{ token: ViewportRuler },
 				{ token: forwardRef(() => ClrDatagrid) },
-				{ token: i0.EnvironmentInjector }
+				{ token: EnvironmentInjector }
 			],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
@@ -5841,7 +5838,7 @@ var ClrDatagridVirtualScrollDirective = class ClrDatagridVirtualScrollDirective 
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridVirtualScrollDirective,
 			isStandalone: false,
 			selector: "[clrVirtualScroll],[ClrVirtualScroll]",
@@ -5864,7 +5861,7 @@ var ClrDatagridVirtualScrollDirective = class ClrDatagridVirtualScrollDirective 
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridVirtualScrollDirective,
 	decorators: [{
@@ -5876,16 +5873,16 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i0.ChangeDetectorRef },
-		{ type: i0.IterableDiffers },
+		{ type: ChangeDetectorRef },
+		{ type: IterableDiffers },
 		{ type: Items },
-		{ type: i0.NgZone },
-		{ type: i0.Renderer2 },
-		{ type: i0.TemplateRef },
-		{ type: i0.ViewContainerRef },
-		{ type: i2.Directionality },
-		{ type: i3.ScrollDispatcher },
-		{ type: i3.ViewportRuler },
+		{ type: NgZone },
+		{ type: Renderer2 },
+		{ type: TemplateRef },
+		{ type: ViewContainerRef },
+		{ type: Directionality },
+		{ type: ScrollDispatcher },
+		{ type: ViewportRuler },
 		{
 			type: ClrDatagrid,
 			decorators: [{
@@ -5893,7 +5890,7 @@ i0.ɵɵngDeclareClassMetadata({
 				args: [forwardRef(() => ClrDatagrid)]
 			}]
 		},
-		{ type: i0.EnvironmentInjector }
+		{ type: EnvironmentInjector }
 	],
 	propDecorators: {
 		renderedRangeChange: [{ type: Output }],
@@ -5972,7 +5969,7 @@ var StateProvider = class StateProvider {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: StateProvider,
 			deps: [
@@ -5987,7 +5984,7 @@ var StateProvider = class StateProvider {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: StateProvider
 		});
@@ -5995,7 +5992,7 @@ var StateProvider = class StateProvider {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: StateProvider,
 	decorators: [{ type: Injectable }],
@@ -6042,12 +6039,12 @@ var DatagridCellRenderer = class DatagridCellRenderer {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatagridCellRenderer,
 			deps: [
-				{ token: i0.ElementRef },
-				{ token: i0.Renderer2 },
+				{ token: ElementRef },
+				{ token: Renderer2 },
 				{ token: DatagridRenderOrganizer }
 			],
 			target: i0.ɵɵFactoryTarget.Directive
@@ -6056,7 +6053,7 @@ var DatagridCellRenderer = class DatagridCellRenderer {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: DatagridCellRenderer,
 			isStandalone: false,
 			selector: "clr-dg-cell",
@@ -6066,7 +6063,7 @@ var DatagridCellRenderer = class DatagridCellRenderer {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DatagridCellRenderer,
 	decorators: [{
@@ -6077,8 +6074,8 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i0.ElementRef },
-		{ type: i0.Renderer2 },
+		{ type: ElementRef },
+		{ type: Renderer2 },
 		{ type: DatagridRenderOrganizer }
 	]
 });
@@ -6112,17 +6109,17 @@ var DatagridRowRenderer = class DatagridRowRenderer {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatagridRowRenderer,
-			deps: [{ token: ColumnsService }, { token: i0.ElementRef }],
+			deps: [{ token: ColumnsService }, { token: ElementRef }],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
 	}
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: DatagridRowRenderer,
 			isStandalone: false,
 			selector: "clr-dg-row",
@@ -6136,7 +6133,7 @@ var DatagridRowRenderer = class DatagridRowRenderer {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DatagridRowRenderer,
 	decorators: [{
@@ -6146,7 +6143,7 @@ i0.ɵɵngDeclareClassMetadata({
 			standalone: false
 		}]
 	}],
-	ctorParameters: () => [{ type: ColumnsService }, { type: i0.ElementRef }],
+	ctorParameters: () => [{ type: ColumnsService }, { type: ElementRef }],
 	propDecorators: { cells: [{
 		type: ContentChildren,
 		args: [DatagridCellRenderer]
@@ -6438,7 +6435,7 @@ var ClrDatagrid = class ClrDatagrid {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagrid,
 			deps: [
@@ -6449,14 +6446,14 @@ var ClrDatagrid = class ClrDatagrid {
 				{ token: RowActionService },
 				{ token: StateProvider },
 				{ token: DisplayModeService },
-				{ token: i0.Renderer2 },
+				{ token: Renderer2 },
 				{ token: DetailService },
 				{ token: DOCUMENT },
-				{ token: i0.ElementRef },
+				{ token: ElementRef },
 				{ token: Page },
-				{ token: i1.ClrCommonStringsService },
+				{ token: ClrCommonStringsService },
 				{ token: KeyNavigationGridController },
-				{ token: i0.NgZone },
+				{ token: NgZone },
 				{ token: ColumnsService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
@@ -6465,7 +6462,7 @@ var ClrDatagrid = class ClrDatagrid {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagrid,
 			isStandalone: false,
 			selector: "clr-datagrid",
@@ -6654,23 +6651,23 @@ var ClrDatagrid = class ClrDatagrid {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i4.ClrControlLabel,
+					type: i1$1.ClrControlLabel,
 					selector: "label",
 					inputs: ["id", "for"]
 				},
 				{
 					kind: "directive",
-					type: i6$1.CheckboxControlValueAccessor,
+					type: i3$1.CheckboxControlValueAccessor,
 					selector: "input[type=checkbox]:not([ngNoCva])[formControlName],input[type=checkbox]:not([ngNoCva])[formControl],input[type=checkbox]:not([ngNoCva])[ngModel]"
 				},
 				{
 					kind: "directive",
-					type: i6$1.NgControlStatus,
+					type: i3$1.NgControlStatus,
 					selector: "[formControlName],[ngModel],[formControl]"
 				},
 				{
 					kind: "directive",
-					type: i6$1.NgModel,
+					type: i3$1.NgModel,
 					selector: "[ngModel]:not([formControlName]):not([formControl])",
 					inputs: [
 						"name",
@@ -6683,7 +6680,7 @@ var ClrDatagrid = class ClrDatagrid {
 				},
 				{
 					kind: "component",
-					type: i2$1.ClrSpinner,
+					type: i2.ClrSpinner,
 					selector: "clr-spinner",
 					inputs: [
 						"clrInline",
@@ -6743,7 +6740,7 @@ var ClrDatagrid = class ClrDatagrid {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagrid,
 	decorators: [{
@@ -6787,7 +6784,7 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: RowActionService },
 		{ type: StateProvider },
 		{ type: DisplayModeService },
-		{ type: i0.Renderer2 },
+		{ type: Renderer2 },
 		{ type: DetailService },
 		{
 			type: void 0,
@@ -6796,11 +6793,11 @@ i0.ɵɵngDeclareClassMetadata({
 				args: [DOCUMENT]
 			}]
 		},
-		{ type: i0.ElementRef },
+		{ type: ElementRef },
 		{ type: Page },
-		{ type: i1.ClrCommonStringsService },
+		{ type: ClrCommonStringsService },
 		{ type: KeyNavigationGridController },
-		{ type: i0.NgZone },
+		{ type: NgZone },
 		{ type: ColumnsService }
 	],
 	propDecorators: {
@@ -6948,7 +6945,7 @@ var ClrDatagridActionBar = class ClrDatagridActionBar {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridActionBar,
 			deps: [],
@@ -6958,7 +6955,7 @@ var ClrDatagridActionBar = class ClrDatagridActionBar {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridActionBar,
 			isStandalone: false,
 			selector: "clr-dg-action-bar",
@@ -6972,7 +6969,7 @@ var ClrDatagridActionBar = class ClrDatagridActionBar {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridActionBar,
 	decorators: [{
@@ -7041,14 +7038,14 @@ var ClrDatagridActionOverflow = class ClrDatagridActionOverflow {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridActionOverflow,
 			deps: [
 				{ token: RowActionService },
-				{ token: i1.ClrCommonStringsService },
+				{ token: ClrCommonStringsService },
 				{ token: PLATFORM_ID },
-				{ token: i3$1.ClrPopoverService }
+				{ token: ClrPopoverService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -7056,7 +7053,7 @@ var ClrDatagridActionOverflow = class ClrDatagridActionOverflow {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.2.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridActionOverflow,
 			isStandalone: false,
 			selector: "clr-dg-action-overflow",
@@ -7072,7 +7069,7 @@ var ClrDatagridActionOverflow = class ClrDatagridActionOverflow {
 				descendants: true,
 				isSignal: true
 			}],
-			hostDirectives: [{ directive: i3$1.ClrPopoverHostDirective }],
+			hostDirectives: [{ directive: ClrPopoverHostDirective }],
 			ngImport: i0,
 			template: `
     <button
@@ -7115,12 +7112,12 @@ var ClrDatagridActionOverflow = class ClrDatagridActionOverflow {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i1.CdkTrapFocusModule_CdkTrapFocus,
+					type: i1$2.CdkTrapFocusModule_CdkTrapFocus,
 					selector: "[cdkTrapFocus]"
 				},
 				{
 					kind: "component",
-					type: i6$2.ClrIcon,
+					type: i2$3.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -7136,18 +7133,18 @@ var ClrDatagridActionOverflow = class ClrDatagridActionOverflow {
 				},
 				{
 					kind: "directive",
-					type: i3$1.ClrPopoverOrigin,
+					type: i3$2.ClrPopoverOrigin,
 					selector: "[clrPopoverOrigin]"
 				},
 				{
 					kind: "directive",
-					type: i3$1.ClrPopoverOpenCloseButton,
+					type: i3$2.ClrPopoverOpenCloseButton,
 					selector: "[clrPopoverOpenCloseButton]",
 					outputs: ["clrPopoverOpenCloseChange"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.ClrPopoverContent,
+					type: i3$2.ClrPopoverContent,
 					selector: "[clrPopoverContent]",
 					inputs: [
 						"clrPopoverContent",
@@ -7161,7 +7158,7 @@ var ClrDatagridActionOverflow = class ClrDatagridActionOverflow {
 				},
 				{
 					kind: "component",
-					type: i1.ClrKeyFocus,
+					type: i1$2.ClrKeyFocus,
 					selector: "[clrKeyFocus]",
 					inputs: [
 						"clrDirection",
@@ -7177,7 +7174,7 @@ var ClrDatagridActionOverflow = class ClrDatagridActionOverflow {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridActionOverflow,
 	decorators: [{
@@ -7228,7 +7225,7 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{ type: RowActionService },
-		{ type: i1.ClrCommonStringsService },
+		{ type: ClrCommonStringsService },
 		{
 			type: void 0,
 			decorators: [{
@@ -7236,7 +7233,7 @@ i0.ɵɵngDeclareClassMetadata({
 				args: [PLATFORM_ID]
 			}]
 		},
-		{ type: i3$1.ClrPopoverService }
+		{ type: ClrPopoverService }
 	],
 	propDecorators: {
 		buttonLabel: [{
@@ -7278,7 +7275,7 @@ var ColumnActionsFocusHandler = class ColumnActionsFocusHandler extends Dropdown
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ColumnActionsFocusHandler,
 			deps: null,
@@ -7288,7 +7285,7 @@ var ColumnActionsFocusHandler = class ColumnActionsFocusHandler extends Dropdown
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ColumnActionsFocusHandler
 		});
@@ -7296,7 +7293,7 @@ var ColumnActionsFocusHandler = class ColumnActionsFocusHandler extends Dropdown
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ColumnActionsFocusHandler,
 	decorators: [{ type: Injectable }]
@@ -7399,31 +7396,31 @@ var ClrDatagridColumnActions = class ClrDatagridColumnActions extends ClrDropdow
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridColumnActions,
 			deps: [
 				{ token: ClrDatagridColumn },
-				{ token: i1.ClrCommonStringsService },
+				{ token: ClrCommonStringsService },
 				{ token: ColumnActionsService },
 				{
-					token: i3$1.ClrPopoverService,
+					token: ClrPopoverService,
 					skipSelf: true
 				},
-				{ token: i0.ChangeDetectorRef },
-				{ token: i0.Injector },
+				{ token: ChangeDetectorRef },
+				{ token: Injector },
 				{
 					token: FiltersProvider,
 					optional: true
 				},
 				{
-					token: i6.ClrDropdown,
+					token: ClrDropdown,
 					optional: true,
 					skipSelf: true
 				},
-				{ token: i3$1.ClrPopoverService },
-				{ token: i6.DropdownFocusHandler },
-				{ token: i6.RootDropdownService }
+				{ token: ClrPopoverService },
+				{ token: DropdownFocusHandler },
+				{ token: RootDropdownService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -7431,7 +7428,7 @@ var ClrDatagridColumnActions = class ClrDatagridColumnActions extends ClrDropdow
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridColumnActions,
 			isStandalone: false,
 			selector: "clr-dg-column-actions",
@@ -7575,7 +7572,7 @@ var ClrDatagridColumnActions = class ClrDatagridColumnActions extends ClrDropdow
 			dependencies: [
 				{
 					kind: "component",
-					type: i6$2.ClrIcon,
+					type: i2$3.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -7591,25 +7588,25 @@ var ClrDatagridColumnActions = class ClrDatagridColumnActions extends ClrDropdow
 				},
 				{
 					kind: "directive",
-					type: i3$1.ClrIfOpen,
+					type: i3$2.ClrIfOpen,
 					selector: "[clrIfOpen]",
 					inputs: ["clrIfOpen"],
 					outputs: ["clrIfOpenChange"]
 				},
 				{
 					kind: "component",
-					type: i6.ClrDropdownMenu,
+					type: i3.ClrDropdownMenu,
 					selector: "clr-dropdown-menu",
 					inputs: ["clrPosition"]
 				},
 				{
 					kind: "directive",
-					type: i6.ClrDropdownTrigger,
+					type: i3.ClrDropdownTrigger,
 					selector: "[clrDropdownTrigger],[clrDropdownToggle]"
 				},
 				{
 					kind: "directive",
-					type: i6.ClrDropdownItem,
+					type: i3.ClrDropdownItem,
 					selector: "[clrDropdownItem]",
 					inputs: [
 						"role",
@@ -7624,7 +7621,7 @@ var ClrDatagridColumnActions = class ClrDatagridColumnActions extends ClrDropdow
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridColumnActions,
 	decorators: [{
@@ -7749,25 +7746,25 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{ type: ClrDatagridColumn },
-		{ type: i1.ClrCommonStringsService },
+		{ type: ClrCommonStringsService },
 		{ type: ColumnActionsService },
 		{
-			type: i3$1.ClrPopoverService,
+			type: ClrPopoverService,
 			decorators: [{ type: SkipSelf }]
 		},
-		{ type: i0.ChangeDetectorRef },
-		{ type: i0.Injector },
+		{ type: ChangeDetectorRef },
+		{ type: Injector },
 		{
 			type: FiltersProvider,
 			decorators: [{ type: Optional }]
 		},
 		{
-			type: i6.ClrDropdown,
+			type: ClrDropdown,
 			decorators: [{ type: SkipSelf }, { type: Optional }]
 		},
-		{ type: i3$1.ClrPopoverService },
-		{ type: i6.DropdownFocusHandler },
-		{ type: i6.RootDropdownService }
+		{ type: ClrPopoverService },
+		{ type: DropdownFocusHandler },
+		{ type: RootDropdownService }
 	],
 	propDecorators: {
 		trigger: [{
@@ -7808,15 +7805,15 @@ var ClrDatagridColumnAction = class ClrDatagridColumnAction extends ClrDropdownI
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridColumnAction,
 			deps: [
 				{ token: ClrDatagridColumnActions },
-				{ token: i1.FocusableItem },
-				{ token: i6.RootDropdownService },
-				{ token: i0.ElementRef },
-				{ token: i0.Renderer2 }
+				{ token: FocusableItem },
+				{ token: RootDropdownService },
+				{ token: ElementRef },
+				{ token: Renderer2 }
 			],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
@@ -7824,7 +7821,7 @@ var ClrDatagridColumnAction = class ClrDatagridColumnAction extends ClrDropdownI
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "16.1.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridColumnAction,
 			isStandalone: false,
 			selector: "[clrDgColumnAction]",
@@ -7845,7 +7842,7 @@ var ClrDatagridColumnAction = class ClrDatagridColumnAction extends ClrDropdownI
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridColumnAction,
 	decorators: [{
@@ -7858,10 +7855,10 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{ type: ClrDatagridColumnActions },
-		{ type: i1.FocusableItem },
-		{ type: i6.RootDropdownService },
-		{ type: i0.ElementRef },
-		{ type: i0.Renderer2 }
+		{ type: FocusableItem },
+		{ type: RootDropdownService },
+		{ type: ElementRef },
+		{ type: Renderer2 }
 	],
 	propDecorators: {
 		canClosePopover: [{
@@ -7907,17 +7904,17 @@ var ClrDatagridColumnToggleButton = class ClrDatagridColumnToggleButton {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridColumnToggleButton,
-			deps: [{ token: i1.ClrCommonStringsService }, { token: ColumnsService }],
+			deps: [{ token: ClrCommonStringsService }, { token: ColumnsService }],
 			target: i0.ɵɵFactoryTarget.Component
 		});
 	}
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridColumnToggleButton,
 			isStandalone: false,
 			selector: "clr-dg-column-toggle-button",
@@ -7940,7 +7937,7 @@ var ClrDatagridColumnToggleButton = class ClrDatagridColumnToggleButton {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridColumnToggleButton,
 	decorators: [{
@@ -7961,7 +7958,7 @@ i0.ɵɵngDeclareClassMetadata({
 			changeDetection: ChangeDetectionStrategy.Eager
 		}]
 	}],
-	ctorParameters: () => [{ type: i1.ClrCommonStringsService }, { type: ColumnsService }],
+	ctorParameters: () => [{ type: ClrCommonStringsService }, { type: ColumnsService }],
 	propDecorators: { clrAllSelected: [{
 		type: Output,
 		args: ["clrAllSelected"]
@@ -8010,13 +8007,13 @@ var ClrDatagridColumnToggle = class ClrDatagridColumnToggle {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridColumnToggle,
 			deps: [
-				{ token: i1.ClrCommonStringsService },
+				{ token: ClrCommonStringsService },
 				{ token: ColumnsService },
-				{ token: i3$1.ClrPopoverService }
+				{ token: ClrPopoverService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -8024,7 +8021,7 @@ var ClrDatagridColumnToggle = class ClrDatagridColumnToggle {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridColumnToggle,
 			isStandalone: false,
 			selector: "clr-dg-column-toggle",
@@ -8039,7 +8036,7 @@ var ClrDatagridColumnToggle = class ClrDatagridColumnToggle {
 				descendants: true,
 				read: ElementRef
 			}],
-			hostDirectives: [{ directive: i3$1.ClrPopoverHostDirective }],
+			hostDirectives: [{ directive: ClrPopoverHostDirective }],
 			ngImport: i0,
 			template: `
     <button
@@ -8109,7 +8106,7 @@ var ClrDatagridColumnToggle = class ClrDatagridColumnToggle {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i7$1.NgTemplateOutlet,
+					type: i1.NgTemplateOutlet,
 					selector: "[ngTemplateOutlet]",
 					inputs: [
 						"ngTemplateOutletContext",
@@ -8119,12 +8116,12 @@ var ClrDatagridColumnToggle = class ClrDatagridColumnToggle {
 				},
 				{
 					kind: "directive",
-					type: i1.CdkTrapFocusModule_CdkTrapFocus,
+					type: i1$2.CdkTrapFocusModule_CdkTrapFocus,
 					selector: "[cdkTrapFocus]"
 				},
 				{
 					kind: "component",
-					type: i6$2.ClrIcon,
+					type: i2$3.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -8140,33 +8137,33 @@ var ClrDatagridColumnToggle = class ClrDatagridColumnToggle {
 				},
 				{
 					kind: "directive",
-					type: i4.ClrControlLabel,
+					type: i1$1.ClrControlLabel,
 					selector: "label",
 					inputs: ["id", "for"]
 				},
 				{
 					kind: "directive",
-					type: i7.ClrCheckbox,
+					type: i5.ClrCheckbox,
 					selector: "[clrCheckbox],[clrToggle]"
 				},
 				{
 					kind: "component",
-					type: i7.ClrCheckboxWrapper,
+					type: i5.ClrCheckboxWrapper,
 					selector: "clr-checkbox-wrapper,clr-toggle-wrapper"
 				},
 				{
 					kind: "directive",
-					type: i6$1.CheckboxControlValueAccessor,
+					type: i3$1.CheckboxControlValueAccessor,
 					selector: "input[type=checkbox]:not([ngNoCva])[formControlName],input[type=checkbox]:not([ngNoCva])[formControl],input[type=checkbox]:not([ngNoCva])[ngModel]"
 				},
 				{
 					kind: "directive",
-					type: i6$1.NgControlStatus,
+					type: i3$1.NgControlStatus,
 					selector: "[formControlName],[ngModel],[formControl]"
 				},
 				{
 					kind: "directive",
-					type: i6$1.NgModel,
+					type: i3$1.NgModel,
 					selector: "[ngModel]:not([formControlName]):not([formControl])",
 					inputs: [
 						"name",
@@ -8179,24 +8176,24 @@ var ClrDatagridColumnToggle = class ClrDatagridColumnToggle {
 				},
 				{
 					kind: "directive",
-					type: i3$1.ClrPopoverOrigin,
+					type: i3$2.ClrPopoverOrigin,
 					selector: "[clrPopoverOrigin]"
 				},
 				{
 					kind: "directive",
-					type: i3$1.ClrPopoverCloseButton,
+					type: i3$2.ClrPopoverCloseButton,
 					selector: "[clrPopoverCloseButton]",
 					outputs: ["clrPopoverOnCloseChange"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.ClrPopoverOpenCloseButton,
+					type: i3$2.ClrPopoverOpenCloseButton,
 					selector: "[clrPopoverOpenCloseButton]",
 					outputs: ["clrPopoverOpenCloseChange"]
 				},
 				{
 					kind: "directive",
-					type: i3$1.ClrPopoverContent,
+					type: i3$2.ClrPopoverContent,
 					selector: "[clrPopoverContent]",
 					inputs: [
 						"clrPopoverContent",
@@ -8221,7 +8218,7 @@ var ClrDatagridColumnToggle = class ClrDatagridColumnToggle {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridColumnToggle,
 	decorators: [{
@@ -8302,9 +8299,9 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i1.ClrCommonStringsService },
+		{ type: ClrCommonStringsService },
 		{ type: ColumnsService },
-		{ type: i3$1.ClrPopoverService }
+		{ type: ClrPopoverService }
 	],
 	propDecorators: { allSelectedElement: [{
 		type: ViewChild,
@@ -8325,17 +8322,17 @@ var ClrDatagridDetailHeader = class ClrDatagridDetailHeader {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridDetailHeader,
-			deps: [{ token: DetailService }, { token: i1.ClrCommonStringsService }],
+			deps: [{ token: DetailService }, { token: ClrCommonStringsService }],
 			target: i0.ɵɵFactoryTarget.Component
 		});
 	}
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridDetailHeader,
 			isStandalone: false,
 			selector: "clr-dg-detail-header",
@@ -8365,7 +8362,7 @@ var ClrDatagridDetailHeader = class ClrDatagridDetailHeader {
 			isInline: true,
 			dependencies: [{
 				kind: "component",
-				type: i6$2.ClrIcon,
+				type: i2$3.ClrIcon,
 				selector: "clr-icon, cds-icon",
 				inputs: [
 					"shape",
@@ -8385,7 +8382,7 @@ var ClrDatagridDetailHeader = class ClrDatagridDetailHeader {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridDetailHeader,
 	decorators: [{
@@ -8412,7 +8409,7 @@ i0.ɵɵngDeclareClassMetadata({
 			changeDetection: ChangeDetectionStrategy.Eager
 		}]
 	}],
-	ctorParameters: () => [{ type: DetailService }, { type: i1.ClrCommonStringsService }],
+	ctorParameters: () => [{ type: DetailService }, { type: ClrCommonStringsService }],
 	propDecorators: { title: [{
 		type: ViewChild,
 		args: ["title"]
@@ -8462,17 +8459,17 @@ var ClrDatagridDetail = class ClrDatagridDetail {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridDetail,
-			deps: [{ token: DetailService }, { token: i1.ClrCommonStringsService }],
+			deps: [{ token: DetailService }, { token: ClrCommonStringsService }],
 			target: i0.ɵɵFactoryTarget.Component
 		});
 	}
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridDetail,
 			isStandalone: false,
 			selector: "clr-dg-detail",
@@ -8514,7 +8511,7 @@ var ClrDatagridDetail = class ClrDatagridDetail {
 			isInline: true,
 			dependencies: [{
 				kind: "directive",
-				type: i1.CdkTrapFocusModule_CdkTrapFocus,
+				type: i1$2.CdkTrapFocusModule_CdkTrapFocus,
 				selector: "[cdkTrapFocus]"
 			}],
 			changeDetection: i0.ChangeDetectionStrategy.Eager
@@ -8523,7 +8520,7 @@ var ClrDatagridDetail = class ClrDatagridDetail {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridDetail,
 	decorators: [{
@@ -8557,7 +8554,7 @@ i0.ɵɵngDeclareClassMetadata({
 			changeDetection: ChangeDetectionStrategy.Eager
 		}]
 	}],
-	ctorParameters: () => [{ type: DetailService }, { type: i1.ClrCommonStringsService }],
+	ctorParameters: () => [{ type: DetailService }, { type: ClrCommonStringsService }],
 	propDecorators: {
 		ariaLabelledBy: [{
 			type: Input,
@@ -8581,7 +8578,7 @@ var ClrDatagridDetailBody = class ClrDatagridDetailBody {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridDetailBody,
 			deps: [],
@@ -8591,7 +8588,7 @@ var ClrDatagridDetailBody = class ClrDatagridDetailBody {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridDetailBody,
 			isStandalone: false,
 			selector: "clr-dg-detail-body",
@@ -8609,7 +8606,7 @@ var ClrDatagridDetailBody = class ClrDatagridDetailBody {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridDetailBody,
 	decorators: [{
@@ -8668,12 +8665,12 @@ var ClrDatagridHideableColumn = class ClrDatagridHideableColumn {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridHideableColumn,
 			deps: [
-				{ token: i0.TemplateRef },
-				{ token: i0.ViewContainerRef },
+				{ token: TemplateRef },
+				{ token: ViewContainerRef },
 				{ token: ColumnsService },
 				{
 					token: COLUMN_STATE,
@@ -8686,7 +8683,7 @@ var ClrDatagridHideableColumn = class ClrDatagridHideableColumn {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridHideableColumn,
 			isStandalone: false,
 			selector: "[clrDgHideableColumn]",
@@ -8701,7 +8698,7 @@ var ClrDatagridHideableColumn = class ClrDatagridHideableColumn {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridHideableColumn,
 	decorators: [{
@@ -8712,11 +8709,11 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i0.TemplateRef },
-		{ type: i0.ViewContainerRef },
+		{ type: TemplateRef },
+		{ type: ViewContainerRef },
 		{ type: ColumnsService },
 		{
-			type: i12.BehaviorSubject,
+			type: BehaviorSubject,
 			decorators: [{ type: Optional }, {
 				type: Inject,
 				args: [COLUMN_STATE]
@@ -8796,12 +8793,12 @@ var ClrIfDetail = class ClrIfDetail {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrIfDetail,
 			deps: [
-				{ token: i0.TemplateRef },
-				{ token: i0.ViewContainerRef },
+				{ token: TemplateRef },
+				{ token: ViewContainerRef },
 				{ token: DetailService }
 			],
 			target: i0.ɵɵFactoryTarget.Directive
@@ -8810,7 +8807,7 @@ var ClrIfDetail = class ClrIfDetail {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrIfDetail,
 			isStandalone: false,
 			selector: "[clrIfDetail]",
@@ -8822,7 +8819,7 @@ var ClrIfDetail = class ClrIfDetail {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrIfDetail,
 	decorators: [{
@@ -8833,8 +8830,8 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i0.TemplateRef },
-		{ type: i0.ViewContainerRef },
+		{ type: TemplateRef },
+		{ type: ViewContainerRef },
 		{ type: DetailService }
 	],
 	propDecorators: {
@@ -8930,7 +8927,7 @@ var DatagridTreeRenderer = class DatagridTreeRenderer {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatagridTreeRenderer,
 			deps: [],
@@ -8940,7 +8937,7 @@ var DatagridTreeRenderer = class DatagridTreeRenderer {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: DatagridTreeRenderer,
 			isStandalone: true,
 			usesOnChanges: true,
@@ -8950,7 +8947,7 @@ var DatagridTreeRenderer = class DatagridTreeRenderer {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DatagridTreeRenderer,
 	decorators: [{ type: Directive }],
@@ -8977,7 +8974,7 @@ var ClrDatagridTreeItems = class ClrDatagridTreeItems extends DatagridTreeRender
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridTreeItems,
 			deps: [],
@@ -8987,7 +8984,7 @@ var ClrDatagridTreeItems = class ClrDatagridTreeItems extends DatagridTreeRender
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "16.1.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridTreeItems,
 			isStandalone: false,
 			selector: "[clrDgTreeItems][clrDgTreeItemsOf]",
@@ -9007,7 +9004,7 @@ var ClrDatagridTreeItems = class ClrDatagridTreeItems extends DatagridTreeRender
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridTreeItems,
 	decorators: [{
@@ -9124,7 +9121,7 @@ var ClrDatagridVirtualTree = class ClrDatagridVirtualTree extends DatagridTreeRe
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridVirtualTree,
 			deps: null,
@@ -9134,7 +9131,7 @@ var ClrDatagridVirtualTree = class ClrDatagridVirtualTree extends DatagridTreeRe
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "16.1.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridVirtualTree,
 			isStandalone: false,
 			selector: "[ClrVirtualScroll][clrVirtualTreeOf],[clrVirtualScroll][clrVirtualTreeOf],[ClrVirtualScroll][clrVirtualTreeDataRange],[clrVirtualScroll][clrVirtualTreeDataRange]",
@@ -9156,7 +9153,7 @@ var ClrDatagridVirtualTree = class ClrDatagridVirtualTree extends DatagridTreeRe
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridVirtualTree,
 	decorators: [{
@@ -9263,7 +9260,7 @@ var ClrDatagridRowDetail = class ClrDatagridRowDetail {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridRowDetail,
 			deps: [
@@ -9271,7 +9268,7 @@ var ClrDatagridRowDetail = class ClrDatagridRowDetail {
 				{ token: RowActionService },
 				{ token: DatagridIfExpandService },
 				{ token: ExpandableRowsCount },
-				{ token: i1.ClrCommonStringsService },
+				{ token: ClrCommonStringsService },
 				{ token: ColumnsService },
 				{ token: DisplayModeService }
 			],
@@ -9281,7 +9278,7 @@ var ClrDatagridRowDetail = class ClrDatagridRowDetail {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridRowDetail,
 			isStandalone: false,
 			selector: "clr-dg-row-detail",
@@ -9364,7 +9361,7 @@ var ClrDatagridRowDetail = class ClrDatagridRowDetail {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i7$1.NgTemplateOutlet,
+					type: i1.NgTemplateOutlet,
 					selector: "[ngTemplateOutlet]",
 					inputs: [
 						"ngTemplateOutletContext",
@@ -9389,7 +9386,7 @@ var ClrDatagridRowDetail = class ClrDatagridRowDetail {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridRowDetail,
 	decorators: [{
@@ -9445,7 +9442,7 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: RowActionService },
 		{ type: DatagridIfExpandService },
 		{ type: ExpandableRowsCount },
-		{ type: i1.ClrCommonStringsService },
+		{ type: ClrCommonStringsService },
 		{ type: ColumnsService },
 		{ type: DisplayModeService }
 	],
@@ -9494,14 +9491,14 @@ var ClrDatagridFooter = class ClrDatagridFooter {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridFooter,
 			deps: [
 				{ token: Selection },
 				{ token: DetailService },
 				{ token: ColumnsService },
-				{ token: i1.ClrCommonStringsService }
+				{ token: ClrCommonStringsService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -9509,7 +9506,7 @@ var ClrDatagridFooter = class ClrDatagridFooter {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridFooter,
 			isStandalone: false,
 			selector: "clr-dg-footer",
@@ -9539,18 +9536,18 @@ var ClrDatagridFooter = class ClrDatagridFooter {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i4.ClrControlLabel,
+					type: i1$1.ClrControlLabel,
 					selector: "label",
 					inputs: ["id", "for"]
 				},
 				{
 					kind: "directive",
-					type: i7.ClrCheckbox,
+					type: i5.ClrCheckbox,
 					selector: "[clrCheckbox],[clrToggle]"
 				},
 				{
 					kind: "component",
-					type: i7.ClrCheckboxWrapper,
+					type: i5.ClrCheckboxWrapper,
 					selector: "clr-checkbox-wrapper,clr-toggle-wrapper"
 				},
 				{
@@ -9565,7 +9562,7 @@ var ClrDatagridFooter = class ClrDatagridFooter {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridFooter,
 	decorators: [{
@@ -9601,7 +9598,7 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: Selection },
 		{ type: DetailService },
 		{ type: ColumnsService },
-		{ type: i1.ClrCommonStringsService }
+		{ type: ClrCommonStringsService }
 	]
 });
 var ClrDatagridPageSize = class ClrDatagridPageSize {
@@ -9619,7 +9616,7 @@ var ClrDatagridPageSize = class ClrDatagridPageSize {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridPageSize,
 			deps: [{ token: Page }],
@@ -9629,7 +9626,7 @@ var ClrDatagridPageSize = class ClrDatagridPageSize {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridPageSize,
 			isStandalone: false,
 			selector: "clr-dg-page-size",
@@ -9659,36 +9656,36 @@ var ClrDatagridPageSize = class ClrDatagridPageSize {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i4.ClrControlLabel,
+					type: i1$1.ClrControlLabel,
 					selector: "label",
 					inputs: ["id", "for"]
 				},
 				{
 					kind: "directive",
-					type: i6$1.NgSelectOption,
+					type: i3$1.NgSelectOption,
 					selector: "option",
 					inputs: ["ngValue", "value"]
 				},
 				{
 					kind: "directive",
-					type: i6$1.ɵNgSelectMultipleOption,
+					type: i3$1.ɵNgSelectMultipleOption,
 					selector: "option",
 					inputs: ["ngValue", "value"]
 				},
 				{
 					kind: "directive",
-					type: i6$1.SelectControlValueAccessor,
+					type: i3$1.SelectControlValueAccessor,
 					selector: "select:not([multiple]):not([ngNoCva])[formControlName],select:not([multiple]):not([ngNoCva])[formControl],select:not([multiple]):not([ngNoCva])[ngModel]",
 					inputs: ["compareWith"]
 				},
 				{
 					kind: "directive",
-					type: i6$1.NgControlStatus,
+					type: i3$1.NgControlStatus,
 					selector: "[formControlName],[ngModel],[formControl]"
 				},
 				{
 					kind: "directive",
-					type: i6$1.NgModel,
+					type: i3$1.NgModel,
 					selector: "[ngModel]:not([formControlName]):not([formControl])",
 					inputs: [
 						"name",
@@ -9706,7 +9703,7 @@ var ClrDatagridPageSize = class ClrDatagridPageSize {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridPageSize,
 	decorators: [{
@@ -9818,12 +9815,12 @@ var ClrDatagridPagination = class ClrDatagridPagination {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridPagination,
 			deps: [
 				{ token: Page },
-				{ token: i1.ClrCommonStringsService },
+				{ token: ClrCommonStringsService },
 				{ token: DetailService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
@@ -9832,7 +9829,7 @@ var ClrDatagridPagination = class ClrDatagridPagination {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatagridPagination,
 			isStandalone: false,
 			selector: "clr-dg-pagination",
@@ -9962,7 +9959,7 @@ var ClrDatagridPagination = class ClrDatagridPagination {
 			isInline: true,
 			dependencies: [{
 				kind: "component",
-				type: i6$2.ClrIcon,
+				type: i2$3.ClrIcon,
 				selector: "clr-icon, cds-icon",
 				inputs: [
 					"shape",
@@ -9982,7 +9979,7 @@ var ClrDatagridPagination = class ClrDatagridPagination {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridPagination,
 	decorators: [{
@@ -10097,7 +10094,7 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{ type: Page },
-		{ type: i1.ClrCommonStringsService },
+		{ type: ClrCommonStringsService },
 		{ type: DetailService }
 	],
 	propDecorators: {
@@ -10146,7 +10143,7 @@ var DatagridDetailRegisterer = class DatagridDetailRegisterer {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatagridDetailRegisterer,
 			deps: [{
@@ -10159,7 +10156,7 @@ var DatagridDetailRegisterer = class DatagridDetailRegisterer {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: DatagridDetailRegisterer,
 			isStandalone: false,
 			selector: "[clrIfExpanded]",
@@ -10169,7 +10166,7 @@ var DatagridDetailRegisterer = class DatagridDetailRegisterer {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DatagridDetailRegisterer,
 	decorators: [{
@@ -10252,14 +10249,14 @@ var DatagridHeaderRenderer = class DatagridHeaderRenderer {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatagridHeaderRenderer,
 			deps: [
-				{ token: i0.ElementRef },
-				{ token: i0.Renderer2 },
+				{ token: ElementRef },
+				{ token: Renderer2 },
 				{ token: DatagridRenderOrganizer },
-				{ token: i1.DomAdapter },
+				{ token: DomAdapter },
 				{ token: ColumnResizerService },
 				{ token: ColumnsService },
 				{ token: COLUMN_STATE }
@@ -10270,7 +10267,7 @@ var DatagridHeaderRenderer = class DatagridHeaderRenderer {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: DatagridHeaderRenderer,
 			isStandalone: false,
 			selector: "clr-dg-column",
@@ -10282,7 +10279,7 @@ var DatagridHeaderRenderer = class DatagridHeaderRenderer {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DatagridHeaderRenderer,
 	decorators: [{
@@ -10294,14 +10291,14 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i0.ElementRef },
-		{ type: i0.Renderer2 },
+		{ type: ElementRef },
+		{ type: Renderer2 },
 		{ type: DatagridRenderOrganizer },
-		{ type: i1.DomAdapter },
+		{ type: DomAdapter },
 		{ type: ColumnResizerService },
 		{ type: ColumnsService },
 		{
-			type: i12.BehaviorSubject,
+			type: BehaviorSubject,
 			decorators: [{
 				type: Inject,
 				args: [COLUMN_STATE]
@@ -10343,7 +10340,7 @@ var NoopDomAdapter = class NoopDomAdapter {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: NoopDomAdapter,
 			deps: [],
@@ -10353,7 +10350,7 @@ var NoopDomAdapter = class NoopDomAdapter {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: NoopDomAdapter
 		});
@@ -10361,7 +10358,7 @@ var NoopDomAdapter = class NoopDomAdapter {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: NoopDomAdapter,
 	decorators: [{ type: Injectable }]
@@ -10573,7 +10570,7 @@ var DatagridMainRenderer = class DatagridMainRenderer {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatagridMainRenderer,
 			deps: [
@@ -10581,14 +10578,14 @@ var DatagridMainRenderer = class DatagridMainRenderer {
 				{ token: DatagridRenderOrganizer },
 				{ token: Items },
 				{ token: Page },
-				{ token: i0.ElementRef },
-				{ token: i0.Renderer2 },
+				{ token: ElementRef },
+				{ token: Renderer2 },
 				{ token: DetailService },
 				{ token: TableSizeService },
 				{ token: ColumnsService },
-				{ token: i0.NgZone },
+				{ token: NgZone },
 				{ token: KeyNavigationGridController },
-				{ token: i0.ChangeDetectorRef }
+				{ token: ChangeDetectorRef }
 			],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
@@ -10596,7 +10593,7 @@ var DatagridMainRenderer = class DatagridMainRenderer {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: DatagridMainRenderer,
 			isStandalone: false,
 			selector: "clr-datagrid",
@@ -10618,7 +10615,7 @@ var DatagridMainRenderer = class DatagridMainRenderer {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DatagridMainRenderer,
 	decorators: [{
@@ -10638,14 +10635,14 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: DatagridRenderOrganizer },
 		{ type: Items },
 		{ type: Page },
-		{ type: i0.ElementRef },
-		{ type: i0.Renderer2 },
+		{ type: ElementRef },
+		{ type: Renderer2 },
 		{ type: DetailService },
 		{ type: TableSizeService },
 		{ type: ColumnsService },
-		{ type: i0.NgZone },
+		{ type: NgZone },
 		{ type: KeyNavigationGridController },
-		{ type: i0.ChangeDetectorRef }
+		{ type: ChangeDetectorRef }
 	],
 	propDecorators: {
 		headers: [{
@@ -10671,13 +10668,13 @@ var DatagridRowDetailRenderer = class DatagridRowDetailRenderer extends Datagrid
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatagridRowDetailRenderer,
 			deps: [
 				{ token: DatagridRowRenderer },
 				{ token: ColumnsService },
-				{ token: i0.ElementRef }
+				{ token: ElementRef }
 			],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
@@ -10685,7 +10682,7 @@ var DatagridRowDetailRenderer = class DatagridRowDetailRenderer extends Datagrid
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: DatagridRowDetailRenderer,
 			isStandalone: false,
 			selector: "clr-dg-row-detail",
@@ -10696,7 +10693,7 @@ var DatagridRowDetailRenderer = class DatagridRowDetailRenderer extends Datagrid
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DatagridRowDetailRenderer,
 	decorators: [{
@@ -10709,7 +10706,7 @@ i0.ɵɵngDeclareClassMetadata({
 	ctorParameters: () => [
 		{ type: DatagridRowRenderer },
 		{ type: ColumnsService },
-		{ type: i0.ElementRef }
+		{ type: ElementRef }
 	]
 });
 const CLR_DATAGRID_DIRECTIVES = [
@@ -10764,7 +10761,7 @@ var ClrDatagridModule = class ClrDatagridModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridModule,
 			deps: [],
@@ -10774,7 +10771,7 @@ var ClrDatagridModule = class ClrDatagridModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridModule,
 			declarations: [
@@ -10885,7 +10882,7 @@ var ClrDatagridModule = class ClrDatagridModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatagridModule,
 			imports: [
@@ -10913,7 +10910,7 @@ var ClrDatagridModule = class ClrDatagridModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatagridModule,
 	decorators: [{

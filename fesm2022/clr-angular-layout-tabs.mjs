@@ -1,13 +1,12 @@
 import * as i0 from "@angular/core";
 import { ChangeDetectionStrategy, Component, ContentChild, ContentChildren, Directive, ElementRef, HostBinding, HostListener, Inject, Injectable, InjectionToken, Input, NgModule, Optional, ViewChild, ViewContainerRef } from "@angular/core";
-import * as i2 from "@clr/angular/popover/common";
-import { ClrPopoverHostDirective } from "@clr/angular/popover/common";
-import * as i1 from "@clr/angular/utils";
-import { ClrConditionalModule, ClrKeyFocus, ClrKeyFocusModule, ClrTemplateRefModule, IF_ACTIVE_ID, IF_ACTIVE_ID_PROVIDER, IfActiveService, TemplateRefContainer } from "@clr/angular/utils";
+import { ClrPopoverHostDirective, ClrPopoverService } from "@clr/angular/popover/common";
+import * as i3 from "@clr/angular/utils";
+import { ClrCommonStringsService, ClrConditionalModule, ClrKeyFocus, ClrKeyFocusModule, ClrTemplateRefModule, IF_ACTIVE_ID, IF_ACTIVE_ID_PROVIDER, IfActiveService, TemplateRefContainer } from "@clr/angular/utils";
 import { startWith } from "rxjs/operators";
-import * as i4 from "@angular/common";
+import * as i1 from "@angular/common";
 import { CommonModule } from "@angular/common";
-import * as i5 from "@clr/angular/icon";
+import * as i2 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, ellipsisHorizontalIcon } from "@clr/angular/icon";
 var TabsLayout;
 (function(TabsLayout) {
@@ -41,7 +40,7 @@ var TabsService = class TabsService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: TabsService,
 			deps: [],
@@ -51,7 +50,7 @@ var TabsService = class TabsService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: TabsService
 		});
@@ -59,7 +58,7 @@ var TabsService = class TabsService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: TabsService,
 	decorators: [{ type: Injectable }]
@@ -89,12 +88,12 @@ var ClrTabContent = class ClrTabContent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTabContent,
 			deps: [
 				{
-					token: i1.IfActiveService,
+					token: IfActiveService,
 					optional: true
 				},
 				{
@@ -112,7 +111,7 @@ var ClrTabContent = class ClrTabContent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrTabContent,
 			isStandalone: false,
 			selector: "clr-tab-content",
@@ -147,7 +146,7 @@ var ClrTabContent = class ClrTabContent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTabContent,
 	decorators: [{
@@ -175,7 +174,7 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{
-			type: i1.IfActiveService,
+			type: IfActiveService,
 			decorators: [{ type: Optional }]
 		},
 		{
@@ -247,20 +246,20 @@ var ClrTabLink = class ClrTabLink {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTabLink,
 			deps: [
 				{
-					token: i1.IfActiveService,
+					token: IfActiveService,
 					optional: true
 				},
 				{
 					token: IF_ACTIVE_ID,
 					optional: true
 				},
-				{ token: i0.ElementRef },
-				{ token: i0.ViewContainerRef },
+				{ token: ElementRef },
+				{ token: ViewContainerRef },
 				{
 					token: TabsService,
 					optional: true
@@ -276,7 +275,7 @@ var ClrTabLink = class ClrTabLink {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrTabLink,
 			isStandalone: false,
 			selector: "[clrTabLink]",
@@ -307,7 +306,7 @@ var ClrTabLink = class ClrTabLink {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTabLink,
 	decorators: [{
@@ -324,7 +323,7 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{
-			type: i1.IfActiveService,
+			type: IfActiveService,
 			decorators: [{ type: Optional }]
 		},
 		{
@@ -334,8 +333,8 @@ i0.ɵɵngDeclareClassMetadata({
 				args: [IF_ACTIVE_ID]
 			}]
 		},
-		{ type: i0.ElementRef },
-		{ type: i0.ViewContainerRef },
+		{ type: ElementRef },
+		{ type: ViewContainerRef },
 		{
 			type: TabsService,
 			decorators: [{ type: Optional }]
@@ -404,11 +403,11 @@ var ClrTab = class ClrTab {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTab,
 			deps: [
-				{ token: i1.IfActiveService },
+				{ token: IfActiveService },
 				{ token: IF_ACTIVE_ID },
 				{ token: TabsService }
 			],
@@ -418,7 +417,7 @@ var ClrTab = class ClrTab {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrTab,
 			isStandalone: false,
 			selector: "clr-tab",
@@ -445,7 +444,7 @@ var ClrTab = class ClrTab {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTab,
 	decorators: [{
@@ -459,7 +458,7 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i1.IfActiveService },
+		{ type: IfActiveService },
 		{
 			type: void 0,
 			decorators: [{
@@ -484,7 +483,7 @@ var ClrTabAction = class ClrTabAction {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTabAction,
 			deps: [],
@@ -494,7 +493,7 @@ var ClrTabAction = class ClrTabAction {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrTabAction,
 			isStandalone: false,
 			selector: "[clrTabAction]",
@@ -505,7 +504,7 @@ var ClrTabAction = class ClrTabAction {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTabAction,
 	decorators: [{
@@ -521,7 +520,7 @@ var ClrTabOverflowContent = class ClrTabOverflowContent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTabOverflowContent,
 			deps: [],
@@ -531,7 +530,7 @@ var ClrTabOverflowContent = class ClrTabOverflowContent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrTabOverflowContent,
 			isStandalone: false,
 			selector: "clr-tab-overflow-content",
@@ -545,7 +544,7 @@ var ClrTabOverflowContent = class ClrTabOverflowContent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTabOverflowContent,
 	decorators: [{
@@ -657,15 +656,15 @@ var ClrTabs = class ClrTabs {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTabs,
 			deps: [
-				{ token: i1.IfActiveService },
-				{ token: i2.ClrPopoverService },
+				{ token: IfActiveService },
+				{ token: ClrPopoverService },
 				{ token: TabsService },
 				{ token: TABS_ID },
-				{ token: i1.ClrCommonStringsService }
+				{ token: ClrCommonStringsService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -673,7 +672,7 @@ var ClrTabs = class ClrTabs {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrTabs,
 			isStandalone: false,
 			selector: "clr-tabs",
@@ -717,7 +716,7 @@ var ClrTabs = class ClrTabs {
 					static: true
 				}
 			],
-			hostDirectives: [{ directive: i2.ClrPopoverHostDirective }],
+			hostDirectives: [{ directive: ClrPopoverHostDirective }],
 			ngImport: i0,
 			template: `
     <ul
@@ -783,7 +782,7 @@ var ClrTabs = class ClrTabs {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i4.NgTemplateOutlet,
+					type: i1.NgTemplateOutlet,
 					selector: "[ngTemplateOutlet]",
 					inputs: [
 						"ngTemplateOutletContext",
@@ -793,7 +792,7 @@ var ClrTabs = class ClrTabs {
 				},
 				{
 					kind: "component",
-					type: i5.ClrIcon,
+					type: i2.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -809,7 +808,7 @@ var ClrTabs = class ClrTabs {
 				},
 				{
 					kind: "component",
-					type: i1.ClrKeyFocus,
+					type: i3.ClrKeyFocus,
 					selector: "[clrKeyFocus]",
 					inputs: [
 						"clrDirection",
@@ -830,7 +829,7 @@ var ClrTabs = class ClrTabs {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTabs,
 	decorators: [{
@@ -908,8 +907,8 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i1.IfActiveService },
-		{ type: i2.ClrPopoverService },
+		{ type: IfActiveService },
+		{ type: ClrPopoverService },
 		{ type: TabsService },
 		{
 			type: void 0,
@@ -918,7 +917,7 @@ i0.ɵɵngDeclareClassMetadata({
 				args: [TABS_ID]
 			}]
 		},
-		{ type: i1.ClrCommonStringsService }
+		{ type: ClrCommonStringsService }
 	],
 	propDecorators: {
 		keyFocus: [{
@@ -964,7 +963,7 @@ var ClrTabsActions = class ClrTabsActions {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTabsActions,
 			deps: [],
@@ -974,7 +973,7 @@ var ClrTabsActions = class ClrTabsActions {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrTabsActions,
 			isStandalone: false,
 			selector: "clr-tabs-actions",
@@ -996,7 +995,7 @@ var ClrTabsActions = class ClrTabsActions {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTabsActions,
 	decorators: [{
@@ -1034,7 +1033,7 @@ var ClrTabsModule = class ClrTabsModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTabsModule,
 			deps: [],
@@ -1044,7 +1043,7 @@ var ClrTabsModule = class ClrTabsModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTabsModule,
 			declarations: [
@@ -1078,7 +1077,7 @@ var ClrTabsModule = class ClrTabsModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTabsModule,
 			imports: [
@@ -1094,7 +1093,7 @@ var ClrTabsModule = class ClrTabsModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTabsModule,
 	decorators: [{

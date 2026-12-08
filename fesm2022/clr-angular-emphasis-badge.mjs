@@ -28,7 +28,7 @@ var ClrBadge = class ClrBadge {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrBadge,
 			deps: [],
@@ -38,7 +38,7 @@ var ClrBadge = class ClrBadge {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrBadge,
 			isStandalone: true,
 			selector: "clr-badge",
@@ -62,7 +62,7 @@ var ClrBadge = class ClrBadge {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrBadge,
 	decorators: [{

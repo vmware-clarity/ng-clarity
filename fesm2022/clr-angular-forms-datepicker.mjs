@@ -1,21 +1,20 @@
-import * as i5 from "@angular/common";
+import * as i1 from "@angular/common";
 import { CommonModule, FormStyle, FormatWidth, TranslationWidth, getLocaleDateFormat, getLocaleDayNames, getLocaleFirstDayOfWeek, getLocaleMonthNames, isPlatformBrowser } from "@angular/common";
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, DOCUMENT, Directive, EventEmitter, HostBinding, HostListener, Inject, Injectable, Input, LOCALE_ID, NgModule, Optional, Output, PLATFORM_ID, Self, ViewChild, afterNextRender, forwardRef } from "@angular/core";
-import * as i7 from "@clr/angular/forms/common";
-import { ClrAbstractContainer, ClrCommonFormsModule, ControlClassService, ControlIdService, FormsFocusService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
-import * as i5$1 from "@clr/angular/utils";
-import { CdkTrapFocusModule, ClrConditionalModule, ClrHostWrappingModule, DATEPICKER_ENABLE_BREAKPOINT, Keys, isBooleanAttributeSet } from "@clr/angular/utils";
+import { ChangeDetectionStrategy, Component, DOCUMENT, Directive, ElementRef, EventEmitter, HostBinding, HostListener, Inject, Injectable, Injector, Input, LOCALE_ID, NgModule, Optional, Output, PLATFORM_ID, Renderer2, Self, ViewChild, ViewContainerRef, afterNextRender, forwardRef } from "@angular/core";
+import { NG_VALIDATORS, NgControl } from "@angular/forms";
+import * as i5 from "@clr/angular/forms/common";
+import { ClrAbstractContainer, ClrCommonFormsModule, ControlClassService, ControlIdService, FormsFocusService, LayoutService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
+import * as i2 from "@clr/angular/utils";
+import { CdkTrapFocusModule, ClrCommonStringsService, ClrConditionalModule, ClrHostWrappingModule, DATEPICKER_ENABLE_BREAKPOINT, Keys, isBooleanAttributeSet } from "@clr/angular/utils";
 import { Subject, Subscription, tap } from "rxjs";
 import { filter, startWith } from "rxjs/operators";
-import * as i6$1 from "@clr/angular/popover/common";
-import { ClrPopoverHostDirective, ClrPopoverModuleNext, ClrPopoverPosition, ClrPopoverType, DROPDOWN_POSITIONS } from "@clr/angular/popover/common";
-import * as i6$2 from "@clr/angular/icon";
+import * as i3 from "@clr/angular/popover/common";
+import { ClrPopoverHostDirective, ClrPopoverModuleNext, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, DROPDOWN_POSITIONS } from "@clr/angular/popover/common";
+import * as i1$1 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, angleIcon, calendarIcon, errorStandardIcon, eventIcon, successStandardIcon } from "@clr/angular/icon";
-import * as i6 from "@clr/angular/layout/vertical-nav";
+import * as i2$1 from "@clr/angular/layout/vertical-nav";
 import { ClrVerticalNavModule } from "@clr/angular/layout/vertical-nav";
-import * as i1 from "@angular/forms";
-import { NG_VALIDATORS } from "@angular/forms";
 var DateFormControlService = class DateFormControlService {
 	constructor() {
 		this.disabled = false;
@@ -40,7 +39,7 @@ var DateFormControlService = class DateFormControlService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DateFormControlService,
 			deps: [],
@@ -50,7 +49,7 @@ var DateFormControlService = class DateFormControlService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DateFormControlService
 		});
@@ -58,10 +57,112 @@ var DateFormControlService = class DateFormControlService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DateFormControlService,
 	decorators: [{ type: Injectable }]
+});
+var ClrWeekday;
+(function(ClrWeekday) {
+	ClrWeekday[ClrWeekday["Sunday"] = 0] = "Sunday";
+	ClrWeekday[ClrWeekday["Monday"] = 1] = "Monday";
+	ClrWeekday[ClrWeekday["Tuesday"] = 2] = "Tuesday";
+	ClrWeekday[ClrWeekday["Wednesday"] = 3] = "Wednesday";
+	ClrWeekday[ClrWeekday["Thursday"] = 4] = "Thursday";
+	ClrWeekday[ClrWeekday["Friday"] = 5] = "Friday";
+	ClrWeekday[ClrWeekday["Saturday"] = 6] = "Saturday";
+})(ClrWeekday || (ClrWeekday = {}));
+var LocaleHelperService = class LocaleHelperService {
+	constructor(locale) {
+		this.locale = locale;
+		this._firstDayOfWeek = ClrWeekday.Sunday;
+		this.initializeLocaleData();
+	}
+	get firstDayOfWeek() {
+		return this._firstDayOfWeek;
+	}
+	get localeDays() {
+		return this._localeDays;
+	}
+	get localeDaysNarrow() {
+		return this._localeDays.map((day) => day.narrow);
+	}
+	get localeMonthsAbbreviated() {
+		return this._localeMonthsAbbreviated;
+	}
+	get localeMonthsWide() {
+		return this._localeMonthsWide;
+	}
+	updateFirstDayOfWeek(day) {
+		if (day === null || day < ClrWeekday.Sunday || day > ClrWeekday.Saturday) {
+			this.initializeLocaleFirstDayOfWeek();
+			this.initializeLocaleDays();
+			return;
+		}
+		this._firstDayOfWeek = day;
+		this.initializeLocaleDays();
+	}
+	initializeLocaleData() {
+		this.initializeLocaleFirstDayOfWeek();
+		this.initializeLocaleMonthsAbbreviated();
+		this.initializeLocaleMonthsWide();
+		this.initializeLocaleDays();
+	}
+	initializeLocaleDays() {
+		const tempArr = [];
+		const tempWideArr = getLocaleDayNames(this.locale, FormStyle.Standalone, TranslationWidth.Wide).slice();
+		const tempNarrowArr = getLocaleDayNames(this.locale, FormStyle.Standalone, TranslationWidth.Narrow).slice();
+		for (let i = 0; i < 7; i++) tempArr.push({
+			day: tempWideArr[i],
+			narrow: tempNarrowArr[i]
+		});
+		if (this.firstDayOfWeek > ClrWeekday.Sunday) {
+			const prevDays = tempArr.splice(0, this.firstDayOfWeek);
+			tempArr.push(...prevDays);
+		}
+		this._localeDays = tempArr;
+	}
+	initializeLocaleMonthsAbbreviated() {
+		this._localeMonthsAbbreviated = getLocaleMonthNames(this.locale, FormStyle.Standalone, TranslationWidth.Abbreviated).slice();
+	}
+	initializeLocaleMonthsWide() {
+		this._localeMonthsWide = getLocaleMonthNames(this.locale, FormStyle.Standalone, TranslationWidth.Wide).slice();
+	}
+	initializeLocaleFirstDayOfWeek() {
+		this._firstDayOfWeek = getLocaleFirstDayOfWeek(this.locale);
+	}
+	static {
+		this.ɵfac = i0.ɵɵngDeclareFactory({
+			minVersion: "12.0.0",
+			version: "22.3.2",
+			ngImport: i0,
+			type: LocaleHelperService,
+			deps: [{ token: LOCALE_ID }],
+			target: i0.ɵɵFactoryTarget.Injectable
+		});
+	}
+	static {
+		this.ɵprov = i0.ɵɵngDeclareInjectable({
+			minVersion: "12.0.0",
+			version: "22.3.2",
+			ngImport: i0,
+			type: LocaleHelperService
+		});
+	}
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.3.2",
+	ngImport: i0,
+	type: LocaleHelperService,
+	decorators: [{ type: Injectable }],
+	ctorParameters: () => [{
+		type: void 0,
+		decorators: [{
+			type: Inject,
+			args: [LOCALE_ID]
+		}]
+	}]
 });
 var DayModel = class DayModel {
 	constructor(year, month, date) {
@@ -217,108 +318,6 @@ var ClrLocaleDateFormat = class {
 		return result !== -1 ? new Date(result, m, d) : null;
 	}
 };
-var ClrWeekday;
-(function(ClrWeekday) {
-	ClrWeekday[ClrWeekday["Sunday"] = 0] = "Sunday";
-	ClrWeekday[ClrWeekday["Monday"] = 1] = "Monday";
-	ClrWeekday[ClrWeekday["Tuesday"] = 2] = "Tuesday";
-	ClrWeekday[ClrWeekday["Wednesday"] = 3] = "Wednesday";
-	ClrWeekday[ClrWeekday["Thursday"] = 4] = "Thursday";
-	ClrWeekday[ClrWeekday["Friday"] = 5] = "Friday";
-	ClrWeekday[ClrWeekday["Saturday"] = 6] = "Saturday";
-})(ClrWeekday || (ClrWeekday = {}));
-var LocaleHelperService = class LocaleHelperService {
-	constructor(locale) {
-		this.locale = locale;
-		this._firstDayOfWeek = ClrWeekday.Sunday;
-		this.initializeLocaleData();
-	}
-	get firstDayOfWeek() {
-		return this._firstDayOfWeek;
-	}
-	get localeDays() {
-		return this._localeDays;
-	}
-	get localeDaysNarrow() {
-		return this._localeDays.map((day) => day.narrow);
-	}
-	get localeMonthsAbbreviated() {
-		return this._localeMonthsAbbreviated;
-	}
-	get localeMonthsWide() {
-		return this._localeMonthsWide;
-	}
-	updateFirstDayOfWeek(day) {
-		if (day === null || day < ClrWeekday.Sunday || day > ClrWeekday.Saturday) {
-			this.initializeLocaleFirstDayOfWeek();
-			this.initializeLocaleDays();
-			return;
-		}
-		this._firstDayOfWeek = day;
-		this.initializeLocaleDays();
-	}
-	initializeLocaleData() {
-		this.initializeLocaleFirstDayOfWeek();
-		this.initializeLocaleMonthsAbbreviated();
-		this.initializeLocaleMonthsWide();
-		this.initializeLocaleDays();
-	}
-	initializeLocaleDays() {
-		const tempArr = [];
-		const tempWideArr = getLocaleDayNames(this.locale, FormStyle.Standalone, TranslationWidth.Wide).slice();
-		const tempNarrowArr = getLocaleDayNames(this.locale, FormStyle.Standalone, TranslationWidth.Narrow).slice();
-		for (let i = 0; i < 7; i++) tempArr.push({
-			day: tempWideArr[i],
-			narrow: tempNarrowArr[i]
-		});
-		if (this.firstDayOfWeek > ClrWeekday.Sunday) {
-			const prevDays = tempArr.splice(0, this.firstDayOfWeek);
-			tempArr.push(...prevDays);
-		}
-		this._localeDays = tempArr;
-	}
-	initializeLocaleMonthsAbbreviated() {
-		this._localeMonthsAbbreviated = getLocaleMonthNames(this.locale, FormStyle.Standalone, TranslationWidth.Abbreviated).slice();
-	}
-	initializeLocaleMonthsWide() {
-		this._localeMonthsWide = getLocaleMonthNames(this.locale, FormStyle.Standalone, TranslationWidth.Wide).slice();
-	}
-	initializeLocaleFirstDayOfWeek() {
-		this._firstDayOfWeek = getLocaleFirstDayOfWeek(this.locale);
-	}
-	static {
-		this.ɵfac = i0.ɵɵngDeclareFactory({
-			minVersion: "12.0.0",
-			version: "22.3.0",
-			ngImport: i0,
-			type: LocaleHelperService,
-			deps: [{ token: LOCALE_ID }],
-			target: i0.ɵɵFactoryTarget.Injectable
-		});
-	}
-	static {
-		this.ɵprov = i0.ɵɵngDeclareInjectable({
-			minVersion: "12.0.0",
-			version: "22.3.0",
-			ngImport: i0,
-			type: LocaleHelperService
-		});
-	}
-};
-i0.ɵɵngDeclareClassMetadata({
-	minVersion: "12.0.0",
-	version: "22.3.0",
-	ngImport: i0,
-	type: LocaleHelperService,
-	decorators: [{ type: Injectable }],
-	ctorParameters: () => [{
-		type: void 0,
-		decorators: [{
-			type: Inject,
-			args: [LOCALE_ID]
-		}]
-	}]
-});
 var DateIOService = class DateIOService {
 	constructor(localeHelperService) {
 		this.disabledDates = {
@@ -372,7 +371,7 @@ var DateIOService = class DateIOService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DateIOService,
 			deps: [{ token: LocaleHelperService }],
@@ -382,7 +381,7 @@ var DateIOService = class DateIOService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DateIOService
 		});
@@ -390,7 +389,7 @@ var DateIOService = class DateIOService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DateIOService,
 	decorators: [{ type: Injectable }],
@@ -549,7 +548,7 @@ var DateNavigationService = class DateNavigationService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DateNavigationService,
 			deps: [],
@@ -559,7 +558,7 @@ var DateNavigationService = class DateNavigationService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DateNavigationService
 		});
@@ -567,7 +566,7 @@ var DateNavigationService = class DateNavigationService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DateNavigationService,
 	decorators: [{ type: Injectable }]
@@ -591,7 +590,7 @@ var DatepickerEnabledService = class DatepickerEnabledService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatepickerEnabledService,
 			deps: [{ token: DOCUMENT }],
@@ -601,7 +600,7 @@ var DatepickerEnabledService = class DatepickerEnabledService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatepickerEnabledService
 		});
@@ -609,7 +608,7 @@ var DatepickerEnabledService = class DatepickerEnabledService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DatepickerEnabledService,
 	decorators: [{ type: Injectable }],
@@ -647,7 +646,7 @@ var ViewManagerService = class ViewManagerService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ViewManagerService,
 			deps: [],
@@ -657,7 +656,7 @@ var ViewManagerService = class ViewManagerService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ViewManagerService
 		});
@@ -665,7 +664,7 @@ var ViewManagerService = class ViewManagerService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ViewManagerService,
 	decorators: [{ type: Injectable }]
@@ -687,17 +686,17 @@ var DatepickerFocusService = class DatepickerFocusService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatepickerFocusService,
-			deps: [{ token: i0.Injector }, { token: PLATFORM_ID }],
+			deps: [{ token: Injector }, { token: PLATFORM_ID }],
 			target: i0.ɵɵFactoryTarget.Injectable
 		});
 	}
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: DatepickerFocusService
 		});
@@ -705,11 +704,11 @@ var DatepickerFocusService = class DatepickerFocusService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: DatepickerFocusService,
 	decorators: [{ type: Injectable }],
-	ctorParameters: () => [{ type: i0.Injector }, {
+	ctorParameters: () => [{ type: Injector }, {
 		type: void 0,
 		decorators: [{
 			type: Inject,
@@ -813,16 +812,16 @@ var ClrMonthpicker = class ClrMonthpicker {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrMonthpicker,
 			deps: [
 				{ token: LocaleHelperService },
 				{ token: DateNavigationService },
 				{ token: DatepickerFocusService },
-				{ token: i0.ElementRef },
+				{ token: ElementRef },
 				{ token: ViewManagerService },
-				{ token: i5$1.ClrCommonStringsService }
+				{ token: ClrCommonStringsService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -830,7 +829,7 @@ var ClrMonthpicker = class ClrMonthpicker {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrMonthpicker,
 			isStandalone: false,
 			selector: "clr-monthpicker",
@@ -902,7 +901,7 @@ var ClrMonthpicker = class ClrMonthpicker {
 			isInline: true,
 			dependencies: [{
 				kind: "component",
-				type: i6$2.ClrIcon,
+				type: i1$1.ClrIcon,
 				selector: "clr-icon, cds-icon",
 				inputs: [
 					"shape",
@@ -922,7 +921,7 @@ var ClrMonthpicker = class ClrMonthpicker {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrMonthpicker,
 	decorators: [{
@@ -1000,9 +999,9 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: LocaleHelperService },
 		{ type: DateNavigationService },
 		{ type: DatepickerFocusService },
-		{ type: i0.ElementRef },
+		{ type: ElementRef },
 		{ type: ViewManagerService },
-		{ type: i5$1.ClrCommonStringsService }
+		{ type: ClrCommonStringsService }
 	],
 	propDecorators: { onKeyDown: [{
 		type: HostListener,
@@ -1138,15 +1137,15 @@ var ClrYearpicker = class ClrYearpicker {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrYearpicker,
 			deps: [
 				{ token: DateNavigationService },
 				{ token: ViewManagerService },
 				{ token: DatepickerFocusService },
-				{ token: i0.ElementRef },
-				{ token: i5$1.ClrCommonStringsService }
+				{ token: ElementRef },
+				{ token: ClrCommonStringsService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -1154,7 +1153,7 @@ var ClrYearpicker = class ClrYearpicker {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrYearpicker,
 			isStandalone: false,
 			selector: "clr-yearpicker",
@@ -1225,7 +1224,7 @@ var ClrYearpicker = class ClrYearpicker {
 			isInline: true,
 			dependencies: [{
 				kind: "component",
-				type: i6$2.ClrIcon,
+				type: i1$1.ClrIcon,
 				selector: "clr-icon, cds-icon",
 				inputs: [
 					"shape",
@@ -1245,7 +1244,7 @@ var ClrYearpicker = class ClrYearpicker {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrYearpicker,
 	decorators: [{
@@ -1322,8 +1321,8 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: DateNavigationService },
 		{ type: ViewManagerService },
 		{ type: DatepickerFocusService },
-		{ type: i0.ElementRef },
-		{ type: i5$1.ClrCommonStringsService }
+		{ type: ElementRef },
+		{ type: ClrCommonStringsService }
 	],
 	propDecorators: { onKeyDown: [{
 		type: HostListener,
@@ -1490,17 +1489,17 @@ var ClrDay = class ClrDay {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDay,
-			deps: [{ token: DateNavigationService }, { token: i5$1.ClrCommonStringsService }],
+			deps: [{ token: DateNavigationService }, { token: ClrCommonStringsService }],
 			target: i0.ɵɵFactoryTarget.Component
 		});
 	}
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDay,
 			isStandalone: false,
 			selector: "clr-day",
@@ -1539,7 +1538,7 @@ var ClrDay = class ClrDay {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDay,
 	decorators: [{
@@ -1572,7 +1571,7 @@ i0.ɵɵngDeclareClassMetadata({
 			changeDetection: ChangeDetectionStrategy.Eager
 		}]
 	}],
-	ctorParameters: () => [{ type: DateNavigationService }, { type: i5$1.ClrCommonStringsService }],
+	ctorParameters: () => [{ type: DateNavigationService }, { type: ClrCommonStringsService }],
 	propDecorators: {
 		onSelectDay: [{
 			type: Output,
@@ -1697,7 +1696,7 @@ var ClrCalendar = class ClrCalendar {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCalendar,
 			deps: [
@@ -1705,9 +1704,9 @@ var ClrCalendar = class ClrCalendar {
 				{ token: DateNavigationService },
 				{ token: DatepickerFocusService },
 				{ token: DateIOService },
-				{ token: i0.ElementRef },
+				{ token: ElementRef },
 				{ token: DateFormControlService },
-				{ token: i6$1.ClrPopoverService }
+				{ token: ClrPopoverService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -1715,7 +1714,7 @@ var ClrCalendar = class ClrCalendar {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrCalendar,
 			isStandalone: false,
 			selector: "clr-calendar",
@@ -1735,7 +1734,7 @@ var ClrCalendar = class ClrCalendar {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrCalendar,
 	decorators: [{
@@ -1752,9 +1751,9 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: DateNavigationService },
 		{ type: DatepickerFocusService },
 		{ type: DateIOService },
-		{ type: i0.ElementRef },
+		{ type: ElementRef },
 		{ type: DateFormControlService },
-		{ type: i6$1.ClrPopoverService }
+		{ type: ClrPopoverService }
 	],
 	propDecorators: { onKeyDown: [{
 		type: HostListener,
@@ -1798,14 +1797,14 @@ var ClrDaypicker = class ClrDaypicker {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDaypicker,
 			deps: [
 				{ token: ViewManagerService },
 				{ token: DateNavigationService },
 				{ token: LocaleHelperService },
-				{ token: i5$1.ClrCommonStringsService }
+				{ token: ClrCommonStringsService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -1813,7 +1812,7 @@ var ClrDaypicker = class ClrDaypicker {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDaypicker,
 			isStandalone: false,
 			selector: "clr-daypicker",
@@ -1825,7 +1824,7 @@ var ClrDaypicker = class ClrDaypicker {
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<div class=\"clr-sr-only\">{{commonStrings.keys.modalContentStart}}</div>\n<div class=\"calendar-header\">\n  <div class=\"calendar-pickers\">\n    <button\n      class=\"calendar-btn monthpicker-trigger\"\n      type=\"button\"\n      (click)=\"changeToMonthView()\"\n      [attr.aria-label]=\"monthAttrString\"\n      [attr.title]=\"monthAttrString\"\n    >\n      {{calendarMonth}}\n    </button>\n    <button\n      class=\"calendar-btn yearpicker-trigger\"\n      type=\"button\"\n      (click)=\"changeToYearView()\"\n      [attr.aria-label]=\"yearAttrString\"\n      [attr.title]=\"yearAttrString\"\n    >\n      {{calendarYear}}\n    </button>\n  </div>\n  <div class=\"calendar-switchers\">\n    <button\n      class=\"calendar-btn switcher\"\n      type=\"button\"\n      (click)=\"previousMonth()\"\n      [attr.aria-label]=\"commonStrings.keys.datepickerPreviousMonth\"\n    >\n      <cds-icon shape=\"angle\" direction=\"left\" [attr.title]=\"commonStrings.keys.datepickerPreviousMonth\"></cds-icon>\n    </button>\n    <button\n      class=\"calendar-btn switcher\"\n      type=\"button\"\n      (click)=\"currentMonth()\"\n      [attr.aria-label]=\"commonStrings.keys.datepickerCurrentMonth\"\n    >\n      <cds-icon shape=\"event\" [attr.title]=\"commonStrings.keys.datepickerCurrentMonth\"></cds-icon>\n    </button>\n    <button\n      class=\"calendar-btn switcher\"\n      type=\"button\"\n      (click)=\"nextMonth()\"\n      [attr.aria-label]=\"commonStrings.keys.datepickerNextMonth\"\n    >\n      <cds-icon shape=\"angle\" direction=\"right\" [attr.title]=\"commonStrings.keys.datepickerNextMonth\"></cds-icon>\n    </button>\n  </div>\n</div>\n<clr-calendar></clr-calendar>\n<div class=\"clr-sr-only\">{{commonStrings.keys.modalContentEnd}}</div>\n",
 			dependencies: [{
 				kind: "component",
-				type: i6$2.ClrIcon,
+				type: i1$1.ClrIcon,
 				selector: "clr-icon, cds-icon",
 				inputs: [
 					"shape",
@@ -1849,7 +1848,7 @@ var ClrDaypicker = class ClrDaypicker {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDaypicker,
 	decorators: [{
@@ -1869,7 +1868,7 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: ViewManagerService },
 		{ type: DateNavigationService },
 		{ type: LocaleHelperService },
-		{ type: i5$1.ClrCommonStringsService }
+		{ type: ClrCommonStringsService }
 	]
 });
 var ClrDatepickerActions = class ClrDatepickerActions {
@@ -1899,12 +1898,12 @@ var ClrDatepickerActions = class ClrDatepickerActions {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatepickerActions,
 			deps: [
-				{ token: i5$1.ClrCommonStringsService },
-				{ token: i6$1.ClrPopoverService },
+				{ token: ClrCommonStringsService },
+				{ token: ClrPopoverService },
 				{ token: DateNavigationService },
 				{ token: DateFormControlService }
 			],
@@ -1914,7 +1913,7 @@ var ClrDatepickerActions = class ClrDatepickerActions {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatepickerActions,
 			isStandalone: false,
 			selector: "clr-datepicker-actions",
@@ -1931,7 +1930,7 @@ var ClrDatepickerActions = class ClrDatepickerActions {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatepickerActions,
 	decorators: [{
@@ -1948,8 +1947,8 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i5$1.ClrCommonStringsService },
-		{ type: i6$1.ClrPopoverService },
+		{ type: ClrCommonStringsService },
+		{ type: ClrPopoverService },
 		{ type: DateNavigationService },
 		{ type: DateFormControlService }
 	]
@@ -1990,11 +1989,11 @@ var ClrDatepickerViewManager = class ClrDatepickerViewManager {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatepickerViewManager,
 			deps: [
-				{ token: i5$1.ClrCommonStringsService },
+				{ token: ClrCommonStringsService },
 				{ token: ViewManagerService },
 				{ token: DateNavigationService },
 				{ token: DateIOService }
@@ -2005,7 +2004,7 @@ var ClrDatepickerViewManager = class ClrDatepickerViewManager {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDatepickerViewManager,
 			isStandalone: false,
 			selector: "clr-datepicker-view-manager",
@@ -2025,7 +2024,7 @@ var ClrDatepickerViewManager = class ClrDatepickerViewManager {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i5.NgTemplateOutlet,
+					type: i1.NgTemplateOutlet,
 					selector: "[ngTemplateOutlet]",
 					inputs: [
 						"ngTemplateOutletContext",
@@ -2035,7 +2034,7 @@ var ClrDatepickerViewManager = class ClrDatepickerViewManager {
 				},
 				{
 					kind: "component",
-					type: i6.ClrVerticalNav,
+					type: i2$1.ClrVerticalNav,
 					selector: "clr-vertical-nav",
 					inputs: [
 						"clrVerticalNavToggleLabel",
@@ -2046,7 +2045,7 @@ var ClrDatepickerViewManager = class ClrDatepickerViewManager {
 				},
 				{
 					kind: "component",
-					type: i6.ClrVerticalNavLink,
+					type: i2$1.ClrVerticalNavLink,
 					selector: "[clrVerticalNavLink]"
 				},
 				{
@@ -2076,7 +2075,7 @@ var ClrDatepickerViewManager = class ClrDatepickerViewManager {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatepickerViewManager,
 	decorators: [{
@@ -2098,7 +2097,7 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i5$1.ClrCommonStringsService },
+		{ type: ClrCommonStringsService },
 		{ type: ViewManagerService },
 		{ type: DateNavigationService },
 		{ type: DateIOService }
@@ -2214,26 +2213,26 @@ var ClrDateContainer = class ClrDateContainer extends ClrAbstractContainer {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDateContainer,
 			deps: [
-				{ token: i0.Renderer2 },
-				{ token: i0.ElementRef },
-				{ token: i6$1.ClrPopoverService },
+				{ token: Renderer2 },
+				{ token: ElementRef },
+				{ token: ClrPopoverService },
 				{ token: DateNavigationService },
 				{ token: DatepickerEnabledService },
 				{ token: DateFormControlService },
 				{ token: DateIOService },
-				{ token: i5$1.ClrCommonStringsService },
-				{ token: i7.FormsFocusService },
+				{ token: ClrCommonStringsService },
+				{ token: FormsFocusService },
 				{ token: ViewManagerService },
-				{ token: i7.ControlClassService },
+				{ token: ControlClassService },
 				{
-					token: i7.LayoutService,
+					token: LayoutService,
 					optional: true
 				},
-				{ token: i7.NgControlService },
+				{ token: NgControlService },
 				{ token: LocaleHelperService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
@@ -2242,7 +2241,7 @@ var ClrDateContainer = class ClrDateContainer extends ClrAbstractContainer {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDateContainer,
 			isStandalone: false,
 			selector: "clr-date-container, clr-date-range-container",
@@ -2279,7 +2278,7 @@ var ClrDateContainer = class ClrDateContainer extends ClrAbstractContainer {
 				descendants: true
 			}],
 			usesInheritance: true,
-			hostDirectives: [{ directive: i6$1.ClrPopoverHostDirective }],
+			hostDirectives: [{ directive: ClrPopoverHostDirective }],
 			ngImport: i0,
 			template: `
     <ng-content select="label"></ng-content>
@@ -2335,29 +2334,29 @@ var ClrDateContainer = class ClrDateContainer extends ClrAbstractContainer {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i5.NgClass,
+					type: i1.NgClass,
 					selector: "[ngClass]",
 					inputs: ["class", "ngClass"]
 				},
 				{
 					kind: "directive",
-					type: i5$1.CdkTrapFocusModule_CdkTrapFocus,
+					type: i2.CdkTrapFocusModule_CdkTrapFocus,
 					selector: "[cdkTrapFocus]"
 				},
 				{
 					kind: "directive",
-					type: i6$1.ClrPopoverOrigin,
+					type: i3.ClrPopoverOrigin,
 					selector: "[clrPopoverOrigin]"
 				},
 				{
 					kind: "directive",
-					type: i6$1.ClrPopoverOpenCloseButton,
+					type: i3.ClrPopoverOpenCloseButton,
 					selector: "[clrPopoverOpenCloseButton]",
 					outputs: ["clrPopoverOpenCloseChange"]
 				},
 				{
 					kind: "directive",
-					type: i6$1.ClrPopoverContent,
+					type: i3.ClrPopoverContent,
 					selector: "[clrPopoverContent]",
 					inputs: [
 						"clrPopoverContent",
@@ -2371,7 +2370,7 @@ var ClrDateContainer = class ClrDateContainer extends ClrAbstractContainer {
 				},
 				{
 					kind: "component",
-					type: i6$2.ClrIcon,
+					type: i1$1.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -2387,7 +2386,7 @@ var ClrDateContainer = class ClrDateContainer extends ClrAbstractContainer {
 				},
 				{
 					kind: "directive",
-					type: i7.ClrControlLabel,
+					type: i5.ClrControlLabel,
 					selector: "label",
 					inputs: ["id", "for"]
 				},
@@ -2403,7 +2402,7 @@ var ClrDateContainer = class ClrDateContainer extends ClrAbstractContainer {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDateContainer,
 	decorators: [{
@@ -2484,22 +2483,22 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i0.Renderer2 },
-		{ type: i0.ElementRef },
-		{ type: i6$1.ClrPopoverService },
+		{ type: Renderer2 },
+		{ type: ElementRef },
+		{ type: ClrPopoverService },
 		{ type: DateNavigationService },
 		{ type: DatepickerEnabledService },
 		{ type: DateFormControlService },
 		{ type: DateIOService },
-		{ type: i5$1.ClrCommonStringsService },
-		{ type: i7.FormsFocusService },
+		{ type: ClrCommonStringsService },
+		{ type: FormsFocusService },
 		{ type: ViewManagerService },
-		{ type: i7.ControlClassService },
+		{ type: ControlClassService },
 		{
-			type: i7.LayoutService,
+			type: LayoutService,
 			decorators: [{ type: Optional }]
 		},
-		{ type: i7.NgControlService },
+		{ type: NgControlService },
 		{ type: LocaleHelperService }
 	],
 	propDecorators: {
@@ -2674,16 +2673,16 @@ var ClrDateInputBase = class ClrDateInputBase extends WrappedFormControl {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDateInputBase,
 			deps: [
-				{ token: i0.ViewContainerRef },
-				{ token: i0.Injector },
-				{ token: i0.ElementRef },
-				{ token: i0.Renderer2 },
+				{ token: ViewContainerRef },
+				{ token: Injector },
+				{ token: ElementRef },
+				{ token: Renderer2 },
 				{
-					token: i1.NgControl,
+					token: NgControl,
 					optional: true,
 					self: true
 				},
@@ -2709,7 +2708,7 @@ var ClrDateInputBase = class ClrDateInputBase extends WrappedFormControl {
 				},
 				{ token: PLATFORM_ID },
 				{
-					token: i7.FormsFocusService,
+					token: FormsFocusService,
 					optional: true
 				},
 				{ token: DatepickerFocusService }
@@ -2720,7 +2719,7 @@ var ClrDateInputBase = class ClrDateInputBase extends WrappedFormControl {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDateInputBase,
 			isStandalone: true,
 			inputs: {
@@ -2745,17 +2744,17 @@ var ClrDateInputBase = class ClrDateInputBase extends WrappedFormControl {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDateInputBase,
 	decorators: [{ type: Directive }],
 	ctorParameters: () => [
-		{ type: i0.ViewContainerRef },
-		{ type: i0.Injector },
-		{ type: i0.ElementRef },
-		{ type: i0.Renderer2 },
+		{ type: ViewContainerRef },
+		{ type: Injector },
+		{ type: ElementRef },
+		{ type: Renderer2 },
 		{
-			type: i1.NgControl,
+			type: NgControl,
 			decorators: [{ type: Self }, { type: Optional }]
 		},
 		{
@@ -2789,7 +2788,7 @@ i0.ɵɵngDeclareClassMetadata({
 			}]
 		},
 		{
-			type: i7.FormsFocusService,
+			type: FormsFocusService,
 			decorators: [{ type: Optional }]
 		},
 		{ type: DatepickerFocusService }
@@ -2844,7 +2843,7 @@ var ClrDateInput = class ClrDateInput extends ClrDateInputBase {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDateInput,
 			deps: null,
@@ -2854,7 +2853,7 @@ var ClrDateInput = class ClrDateInput extends ClrDateInputBase {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDateInput,
 			isStandalone: false,
 			selector: "[clrDate]",
@@ -2876,7 +2875,7 @@ var ClrDateInput = class ClrDateInput extends ClrDateInputBase {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDateInput,
 	decorators: [{
@@ -2929,7 +2928,7 @@ var ClrStartDateInput = class ClrStartDateInput extends ClrDateInputBase {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrStartDateInput,
 			deps: null,
@@ -2939,7 +2938,7 @@ var ClrStartDateInput = class ClrStartDateInput extends ClrDateInputBase {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrStartDateInput,
 			isStandalone: false,
 			selector: "[clrStartDate]",
@@ -2962,7 +2961,7 @@ var ClrStartDateInput = class ClrStartDateInput extends ClrDateInputBase {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrStartDateInput,
 	decorators: [{
@@ -3022,7 +3021,7 @@ var ClrEndDateInput = class ClrEndDateInput extends ClrDateInputBase {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrEndDateInput,
 			deps: null,
@@ -3032,7 +3031,7 @@ var ClrEndDateInput = class ClrEndDateInput extends ClrDateInputBase {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrEndDateInput,
 			isStandalone: false,
 			selector: "[clrEndDate]",
@@ -3054,7 +3053,7 @@ var ClrEndDateInput = class ClrEndDateInput extends ClrDateInputBase {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrEndDateInput,
 	decorators: [{
@@ -3111,7 +3110,7 @@ var ClrDateInputValidator = class ClrDateInputValidator {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDateInputValidator,
 			deps: [{
@@ -3124,7 +3123,7 @@ var ClrDateInputValidator = class ClrDateInputValidator {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrDateInputValidator,
 			isStandalone: false,
 			selector: "[clrDate], [clrStartDate], [clrEndDate]",
@@ -3139,7 +3138,7 @@ var ClrDateInputValidator = class ClrDateInputValidator {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDateInputValidator,
 	decorators: [{
@@ -3178,7 +3177,7 @@ var ClrStartDateInputValidator = class ClrStartDateInputValidator {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrStartDateInputValidator,
 			deps: [{
@@ -3194,7 +3193,7 @@ var ClrStartDateInputValidator = class ClrStartDateInputValidator {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrStartDateInputValidator,
 			isStandalone: false,
 			selector: "[clrStartDate]",
@@ -3209,7 +3208,7 @@ var ClrStartDateInputValidator = class ClrStartDateInputValidator {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrStartDateInputValidator,
 	decorators: [{
@@ -3251,7 +3250,7 @@ var ClrEndDateInputValidator = class ClrEndDateInputValidator {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrEndDateInputValidator,
 			deps: [{
@@ -3267,7 +3266,7 @@ var ClrEndDateInputValidator = class ClrEndDateInputValidator {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrEndDateInputValidator,
 			isStandalone: false,
 			selector: "[clrEndDate]",
@@ -3282,7 +3281,7 @@ var ClrEndDateInputValidator = class ClrEndDateInputValidator {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrEndDateInputValidator,
 	decorators: [{
@@ -3328,7 +3327,7 @@ var ClrDatepickerModule = class ClrDatepickerModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatepickerModule,
 			deps: [],
@@ -3338,7 +3337,7 @@ var ClrDatepickerModule = class ClrDatepickerModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatepickerModule,
 			declarations: [
@@ -3388,7 +3387,7 @@ var ClrDatepickerModule = class ClrDatepickerModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDatepickerModule,
 			imports: [
@@ -3406,7 +3405,7 @@ var ClrDatepickerModule = class ClrDatepickerModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDatepickerModule,
 	decorators: [{

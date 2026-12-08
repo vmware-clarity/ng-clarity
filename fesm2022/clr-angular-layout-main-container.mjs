@@ -1,7 +1,6 @@
 import * as i0 from "@angular/core";
-import { Directive, NgModule } from "@angular/core";
-import * as i1 from "@clr/angular/layout/nav";
-import { ResponsiveNavCodes } from "@clr/angular/layout/nav";
+import { Directive, ElementRef, NgModule } from "@angular/core";
+import { ResponsiveNavCodes, ResponsiveNavigationService } from "@clr/angular/layout/nav";
 import { CommonModule } from "@angular/common";
 import { ClrIcon } from "@clr/angular/icon";
 var ClrMainContainer = class ClrMainContainer {
@@ -37,17 +36,17 @@ var ClrMainContainer = class ClrMainContainer {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrMainContainer,
-			deps: [{ token: i0.ElementRef }, { token: i1.ResponsiveNavigationService }],
+			deps: [{ token: ElementRef }, { token: ResponsiveNavigationService }],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
 	}
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrMainContainer,
 			isStandalone: false,
 			selector: "clr-main-container",
@@ -58,7 +57,7 @@ var ClrMainContainer = class ClrMainContainer {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrMainContainer,
 	decorators: [{
@@ -69,14 +68,14 @@ i0.ɵɵngDeclareClassMetadata({
 			standalone: false
 		}]
 	}],
-	ctorParameters: () => [{ type: i0.ElementRef }, { type: i1.ResponsiveNavigationService }]
+	ctorParameters: () => [{ type: ElementRef }, { type: ResponsiveNavigationService }]
 });
 const CLR_LAYOUT_DIRECTIVES = [ClrMainContainer];
 var ClrMainContainerModule = class ClrMainContainerModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrMainContainerModule,
 			deps: [],
@@ -86,7 +85,7 @@ var ClrMainContainerModule = class ClrMainContainerModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrMainContainerModule,
 			declarations: [ClrMainContainer],
@@ -97,7 +96,7 @@ var ClrMainContainerModule = class ClrMainContainerModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrMainContainerModule,
 			imports: [CommonModule, ClrIcon]
@@ -106,7 +105,7 @@ var ClrMainContainerModule = class ClrMainContainerModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrMainContainerModule,
 	decorators: [{

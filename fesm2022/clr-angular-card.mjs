@@ -1,10 +1,9 @@
 import * as i0 from "@angular/core";
 import { ChangeDetectionStrategy, Component, Directive, EventEmitter, Input, NgModule, Optional, Output, booleanAttribute, signal } from "@angular/core";
-import * as i2 from "@clr/angular/utils";
-import { uniqueIdFactory } from "@clr/angular/utils";
-import * as i1 from "@angular/common";
+import { ClrCommonStringsService, uniqueIdFactory } from "@clr/angular/utils";
+import * as i1$1 from "@angular/common";
 import { CommonModule } from "@angular/common";
-import * as i3 from "@clr/angular/icon";
+import * as i1 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, angleIcon } from "@clr/angular/icon";
 var ClrCard = class ClrCard {
 	constructor() {
@@ -35,7 +34,7 @@ var ClrCard = class ClrCard {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCard,
 			deps: [],
@@ -45,7 +44,7 @@ var ClrCard = class ClrCard {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrCard,
 			isStandalone: false,
 			selector: "clr-card",
@@ -77,7 +76,7 @@ var ClrCard = class ClrCard {
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<ng-content select=\"clr-card-header\"></ng-content>\n<ng-template #bodyContent>\n  <ng-content></ng-content>\n</ng-template>\n<ng-template #footerContent>\n  <ng-content select=\"clr-card-footer\"></ng-content>\n</ng-template>\n@if (collapsible) {\n<div\n  role=\"region\"\n  class=\"card-collapsible-content\"\n  [id]=\"contentId\"\n  [attr.aria-hidden]=\"!expanded\"\n  [attr.inert]=\"!expanded ? '' : null\"\n  [attr.aria-labelledby]=\"headerContentId\"\n>\n  <div class=\"card-collapsible-inner\">\n    <ng-container *ngTemplateOutlet=\"bodyContent\"></ng-container>\n    @if (footerCollapsible) {\n    <ng-container *ngTemplateOutlet=\"footerContent\"></ng-container>\n    }\n  </div>\n</div>\n@if (!footerCollapsible) {\n<ng-container *ngTemplateOutlet=\"footerContent\"></ng-container>\n} } @else {\n<ng-container *ngTemplateOutlet=\"bodyContent\"></ng-container>\n<ng-container *ngTemplateOutlet=\"footerContent\"></ng-container>\n}\n",
 			dependencies: [{
 				kind: "directive",
-				type: i1.NgTemplateOutlet,
+				type: i1$1.NgTemplateOutlet,
 				selector: "[ngTemplateOutlet]",
 				inputs: [
 					"ngTemplateOutletContext",
@@ -91,7 +90,7 @@ var ClrCard = class ClrCard {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrCard,
 	decorators: [{
@@ -145,20 +144,20 @@ var ClrCardHeader = class ClrCardHeader {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCardHeader,
 			deps: [{
 				token: ClrCard,
 				optional: true
-			}, { token: i2.ClrCommonStringsService }],
+			}, { token: ClrCommonStringsService }],
 			target: i0.ɵɵFactoryTarget.Component
 		});
 	}
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrCardHeader,
 			isStandalone: false,
 			selector: "clr-card-header",
@@ -171,7 +170,7 @@ var ClrCardHeader = class ClrCardHeader {
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n@if (card?.collapsible) {\n<button\n  type=\"button\"\n  class=\"card-header-toggle\"\n  (click)=\"card.toggle()\"\n  [attr.aria-controls]=\"card.contentId\"\n  [attr.aria-expanded]=\"card.expanded\"\n  [attr.aria-label]=\"card.expanded ? commonStrings.keys.collapseCardAriaLabel : commonStrings.keys.expandCardAriaLabel\"\n  [attr.aria-describedby]=\"card.headerContentId\"\n>\n  <cds-icon shape=\"angle\" direction=\"right\" class=\"card-header-icon\"></cds-icon>\n</button>\n}\n<div\n  class=\"clr-card-header-content\"\n  [attr.id]=\"card?.headerContentId\"\n  [attr.role]=\"explicitHeadingLevel ? 'heading' : null\"\n  [attr.aria-level]=\"explicitHeadingLevel ? explicitHeadingLevel : null\"\n>\n  <ng-content></ng-content>\n</div>\n",
 			dependencies: [{
 				kind: "component",
-				type: i3.ClrIcon,
+				type: i1.ClrIcon,
 				selector: "clr-icon, cds-icon",
 				inputs: [
 					"shape",
@@ -191,7 +190,7 @@ var ClrCardHeader = class ClrCardHeader {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrCardHeader,
 	decorators: [{
@@ -210,7 +209,7 @@ i0.ɵɵngDeclareClassMetadata({
 	ctorParameters: () => [{
 		type: ClrCard,
 		decorators: [{ type: Optional }]
-	}, { type: i2.ClrCommonStringsService }],
+	}, { type: ClrCommonStringsService }],
 	propDecorators: { explicitHeadingLevel: [{
 		type: Input,
 		args: ["clrHeadingLevel"]
@@ -220,7 +219,7 @@ var ClrCardBody = class ClrCardBody {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCardBody,
 			deps: [],
@@ -230,7 +229,7 @@ var ClrCardBody = class ClrCardBody {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrCardBody,
 			isStandalone: false,
 			selector: "clr-card-body",
@@ -247,7 +246,7 @@ var ClrCardBody = class ClrCardBody {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrCardBody,
 	decorators: [{
@@ -268,7 +267,7 @@ var ClrCardBodyTitle = class ClrCardBodyTitle {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCardBodyTitle,
 			deps: [],
@@ -278,7 +277,7 @@ var ClrCardBodyTitle = class ClrCardBodyTitle {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrCardBodyTitle,
 			isStandalone: false,
 			selector: "clr-card-body-title",
@@ -298,7 +297,7 @@ var ClrCardBodyTitle = class ClrCardBodyTitle {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrCardBodyTitle,
 	decorators: [{
@@ -325,7 +324,7 @@ var ClrCardBodyText = class ClrCardBodyText {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCardBodyText,
 			deps: [],
@@ -335,7 +334,7 @@ var ClrCardBodyText = class ClrCardBodyText {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrCardBodyText,
 			isStandalone: false,
 			selector: "clr-card-body-text",
@@ -352,7 +351,7 @@ var ClrCardBodyText = class ClrCardBodyText {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrCardBodyText,
 	decorators: [{
@@ -373,7 +372,7 @@ var ClrCardFooter = class ClrCardFooter {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCardFooter,
 			deps: [],
@@ -383,7 +382,7 @@ var ClrCardFooter = class ClrCardFooter {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrCardFooter,
 			isStandalone: false,
 			selector: "clr-card-footer",
@@ -400,7 +399,7 @@ var ClrCardFooter = class ClrCardFooter {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrCardFooter,
 	decorators: [{
@@ -421,7 +420,7 @@ var ClrCardImage = class ClrCardImage {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCardImage,
 			deps: [],
@@ -431,7 +430,7 @@ var ClrCardImage = class ClrCardImage {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrCardImage,
 			isStandalone: false,
 			selector: "clr-card-image",
@@ -448,7 +447,7 @@ var ClrCardImage = class ClrCardImage {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrCardImage,
 	decorators: [{
@@ -469,7 +468,7 @@ var ClrCardDivider = class ClrCardDivider {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCardDivider,
 			deps: [],
@@ -479,7 +478,7 @@ var ClrCardDivider = class ClrCardDivider {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrCardDivider,
 			isStandalone: false,
 			selector: "clr-card-divider",
@@ -496,7 +495,7 @@ var ClrCardDivider = class ClrCardDivider {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrCardDivider,
 	decorators: [{
@@ -520,7 +519,7 @@ var ClrCardMediaBlock = class ClrCardMediaBlock {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCardMediaBlock,
 			deps: [],
@@ -530,7 +529,7 @@ var ClrCardMediaBlock = class ClrCardMediaBlock {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "16.1.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrCardMediaBlock,
 			isStandalone: false,
 			selector: "clr-card-media-block",
@@ -553,7 +552,7 @@ var ClrCardMediaBlock = class ClrCardMediaBlock {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrCardMediaBlock,
 	decorators: [{
@@ -582,7 +581,7 @@ var ClrCardMediaDescription = class ClrCardMediaDescription {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCardMediaDescription,
 			deps: [],
@@ -592,7 +591,7 @@ var ClrCardMediaDescription = class ClrCardMediaDescription {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrCardMediaDescription,
 			isStandalone: false,
 			selector: "clr-card-media-description",
@@ -609,7 +608,7 @@ var ClrCardMediaDescription = class ClrCardMediaDescription {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrCardMediaDescription,
 	decorators: [{
@@ -630,7 +629,7 @@ var ClrCardMediaImage = class ClrCardMediaImage {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCardMediaImage,
 			deps: [],
@@ -640,7 +639,7 @@ var ClrCardMediaImage = class ClrCardMediaImage {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrCardMediaImage,
 			isStandalone: false,
 			selector: "img[clrCardMediaImage]",
@@ -651,7 +650,7 @@ var ClrCardMediaImage = class ClrCardMediaImage {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrCardMediaImage,
 	decorators: [{
@@ -667,7 +666,7 @@ var ClrCardMediaTitle = class ClrCardMediaTitle {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCardMediaTitle,
 			deps: [],
@@ -677,7 +676,7 @@ var ClrCardMediaTitle = class ClrCardMediaTitle {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrCardMediaTitle,
 			isStandalone: false,
 			selector: "[clrCardMediaTitle]",
@@ -688,7 +687,7 @@ var ClrCardMediaTitle = class ClrCardMediaTitle {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrCardMediaTitle,
 	decorators: [{
@@ -704,7 +703,7 @@ var ClrCardMediaText = class ClrCardMediaText {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCardMediaText,
 			deps: [],
@@ -714,7 +713,7 @@ var ClrCardMediaText = class ClrCardMediaText {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrCardMediaText,
 			isStandalone: false,
 			selector: "[clrCardMediaText]",
@@ -725,7 +724,7 @@ var ClrCardMediaText = class ClrCardMediaText {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrCardMediaText,
 	decorators: [{
@@ -759,7 +758,7 @@ var ClrCardModule = class ClrCardModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCardModule,
 			deps: [],
@@ -769,7 +768,7 @@ var ClrCardModule = class ClrCardModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCardModule,
 			declarations: [
@@ -808,7 +807,7 @@ var ClrCardModule = class ClrCardModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCardModule,
 			imports: [CommonModule, ClrIcon]
@@ -817,7 +816,7 @@ var ClrCardModule = class ClrCardModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrCardModule,
 	decorators: [{

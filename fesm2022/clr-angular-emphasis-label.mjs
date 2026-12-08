@@ -1,5 +1,5 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, HostListener, Input } from "@angular/core";
+import { ChangeDetectionStrategy, Component, ElementRef, HostListener, Input } from "@angular/core";
 import { ClrBadge } from "@clr/angular/emphasis/badge";
 import { Type } from "@clr/angular/emphasis/common";
 var ClrLabelColors;
@@ -47,17 +47,17 @@ var ClrLabel = class ClrLabel {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrLabel,
-			deps: [{ token: i0.ElementRef }],
+			deps: [{ token: ElementRef }],
 			target: i0.ɵɵFactoryTarget.Component
 		});
 	}
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrLabel,
 			isStandalone: true,
 			selector: "clr-label",
@@ -108,7 +108,7 @@ var ClrLabel = class ClrLabel {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrLabel,
 	decorators: [{
@@ -138,7 +138,7 @@ i0.ɵɵngDeclareClassMetadata({
 			changeDetection: ChangeDetectionStrategy.Eager
 		}]
 	}],
-	ctorParameters: () => [{ type: i0.ElementRef }],
+	ctorParameters: () => [{ type: ElementRef }],
 	propDecorators: {
 		color: [{
 			type: Input,

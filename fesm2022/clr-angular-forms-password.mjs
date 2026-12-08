@@ -1,16 +1,14 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, Directive, HostListener, Inject, InjectionToken, Input, NgModule, Optional, Self } from "@angular/core";
-import * as i1$1 from "@clr/angular/forms/common";
-import { ClrAbstractContainer, ClrCommonFormsModule, ControlClassService, ControlIdService, FormsFocusService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
-import * as i5 from "rxjs";
+import { ChangeDetectionStrategy, Component, Directive, ElementRef, HostListener, Inject, InjectionToken, Injector, Input, NgModule, Optional, Renderer2, Self, ViewContainerRef } from "@angular/core";
+import { FormsModule, NgControl } from "@angular/forms";
+import * as i3 from "@clr/angular/forms/common";
+import { ClrAbstractContainer, ClrCommonFormsModule, ControlClassService, ControlIdService, FormsFocusService, LayoutService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
 import { BehaviorSubject } from "rxjs";
-import * as i2 from "@clr/angular/utils";
-import * as i3 from "@angular/common";
+import { ClrCommonStringsService } from "@clr/angular/utils";
+import * as i1 from "@angular/common";
 import { CommonModule } from "@angular/common";
-import * as i4 from "@clr/angular/icon";
+import * as i2 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, errorStandardIcon, eyeHideIcon, eyeIcon, successStandardIcon } from "@clr/angular/icon";
-import * as i1 from "@angular/forms";
-import { FormsModule } from "@angular/forms";
 const TOGGLE_SERVICE = new InjectionToken("TOGGLE_SERVICE");
 function ToggleServiceFactory() {
 	return new BehaviorSubject(false);
@@ -52,19 +50,19 @@ var ClrPasswordContainer = class ClrPasswordContainer extends ClrAbstractContain
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrPasswordContainer,
 			deps: [
 				{
-					token: i1$1.LayoutService,
+					token: LayoutService,
 					optional: true
 				},
-				{ token: i1$1.ControlClassService },
-				{ token: i1$1.NgControlService },
-				{ token: i1$1.FormsFocusService },
+				{ token: ControlClassService },
+				{ token: NgControlService },
+				{ token: FormsFocusService },
 				{ token: TOGGLE_SERVICE },
-				{ token: i2.ClrCommonStringsService }
+				{ token: ClrCommonStringsService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -72,7 +70,7 @@ var ClrPasswordContainer = class ClrPasswordContainer extends ClrAbstractContain
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrPasswordContainer,
 			isStandalone: false,
 			selector: "clr-password-container",
@@ -130,13 +128,13 @@ var ClrPasswordContainer = class ClrPasswordContainer extends ClrAbstractContain
 			dependencies: [
 				{
 					kind: "directive",
-					type: i3.NgClass,
+					type: i1.NgClass,
 					selector: "[ngClass]",
 					inputs: ["class", "ngClass"]
 				},
 				{
 					kind: "component",
-					type: i4.ClrIcon,
+					type: i2.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -152,7 +150,7 @@ var ClrPasswordContainer = class ClrPasswordContainer extends ClrAbstractContain
 				},
 				{
 					kind: "directive",
-					type: i1$1.ClrControlLabel,
+					type: i3.ClrControlLabel,
 					selector: "label",
 					inputs: ["id", "for"]
 				}
@@ -163,7 +161,7 @@ var ClrPasswordContainer = class ClrPasswordContainer extends ClrAbstractContain
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrPasswordContainer,
 	decorators: [{
@@ -223,20 +221,20 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{
-			type: i1$1.LayoutService,
+			type: LayoutService,
 			decorators: [{ type: Optional }]
 		},
-		{ type: i1$1.ControlClassService },
-		{ type: i1$1.NgControlService },
-		{ type: i1$1.FormsFocusService },
+		{ type: ControlClassService },
+		{ type: NgControlService },
+		{ type: FormsFocusService },
 		{
-			type: i5.BehaviorSubject,
+			type: BehaviorSubject,
 			decorators: [{
 				type: Inject,
 				args: [TOGGLE_SERVICE]
 			}]
 		},
-		{ type: i2.ClrCommonStringsService }
+		{ type: ClrCommonStringsService }
 	],
 	propDecorators: { clrToggle: [{
 		type: Input,
@@ -263,21 +261,21 @@ var ClrPassword = class ClrPassword extends WrappedFormControl {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrPassword,
 			deps: [
-				{ token: i0.ViewContainerRef },
-				{ token: i0.Injector },
+				{ token: ViewContainerRef },
+				{ token: Injector },
 				{
-					token: i1.NgControl,
+					token: NgControl,
 					optional: true,
 					self: true
 				},
-				{ token: i0.Renderer2 },
-				{ token: i0.ElementRef },
+				{ token: Renderer2 },
+				{ token: ElementRef },
 				{
-					token: i1$1.FormsFocusService,
+					token: FormsFocusService,
 					optional: true
 				},
 				{
@@ -291,7 +289,7 @@ var ClrPassword = class ClrPassword extends WrappedFormControl {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrPassword,
 			isStandalone: false,
 			selector: "[clrPassword]",
@@ -306,7 +304,7 @@ var ClrPassword = class ClrPassword extends WrappedFormControl {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrPassword,
 	decorators: [{
@@ -318,20 +316,20 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i0.ViewContainerRef },
-		{ type: i0.Injector },
+		{ type: ViewContainerRef },
+		{ type: Injector },
 		{
-			type: i1.NgControl,
+			type: NgControl,
 			decorators: [{ type: Self }, { type: Optional }]
 		},
-		{ type: i0.Renderer2 },
-		{ type: i0.ElementRef },
+		{ type: Renderer2 },
+		{ type: ElementRef },
 		{
-			type: i1$1.FormsFocusService,
+			type: FormsFocusService,
 			decorators: [{ type: Optional }]
 		},
 		{
-			type: i5.BehaviorSubject,
+			type: BehaviorSubject,
 			decorators: [{ type: Optional }, {
 				type: Inject,
 				args: [TOGGLE_SERVICE]
@@ -350,7 +348,7 @@ var ClrPasswordModule = class ClrPasswordModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrPasswordModule,
 			deps: [],
@@ -360,7 +358,7 @@ var ClrPasswordModule = class ClrPasswordModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrPasswordModule,
 			declarations: [ClrPassword, ClrPasswordContainer],
@@ -380,7 +378,7 @@ var ClrPasswordModule = class ClrPasswordModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrPasswordModule,
 			imports: [
@@ -395,7 +393,7 @@ var ClrPasswordModule = class ClrPasswordModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrPasswordModule,
 	decorators: [{

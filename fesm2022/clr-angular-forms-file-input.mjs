@@ -1,15 +1,13 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, ContentChild, Directive, HostListener, InjectionToken, Injector, Input, NgModule, Optional, Self, TemplateRef, ViewChild, forwardRef, inject } from "@angular/core";
+import { ChangeDetectionStrategy, Component, ContentChild, Directive, ElementRef, HostListener, InjectionToken, Injector, Input, NgModule, Optional, Renderer2, Self, TemplateRef, ViewChild, ViewContainerRef, forwardRef, inject } from "@angular/core";
+import { NG_VALIDATORS, NG_VALUE_ACCESSOR, NgControl } from "@angular/forms";
 import * as i3 from "@clr/angular/forms/common";
 import { ClrAbstractContainer, ClrCommonFormsModule, ControlClassService, ControlIdService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
-import * as i2 from "@clr/angular/utils";
 import { ClrCommonStringsService } from "@clr/angular/utils";
-import * as i1$2 from "@clr/angular/icon";
+import * as i1$1 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, errorStandardIcon, folderOpenIcon, successStandardIcon } from "@clr/angular/icon";
-import * as i1$1 from "@angular/common";
+import * as i1 from "@angular/common";
 import { CommonModule } from "@angular/common";
-import * as i1 from "@angular/forms";
-import { NG_VALIDATORS, NG_VALUE_ACCESSOR } from "@angular/forms";
 function buildFileList(files) {
 	const dataTransfer = new DataTransfer();
 	for (const file of files) dataTransfer.items.add(file);
@@ -34,7 +32,7 @@ var ClrFileInfo = class ClrFileInfo {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrFileInfo,
 			deps: [],
@@ -44,7 +42,7 @@ var ClrFileInfo = class ClrFileInfo {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrFileInfo,
 			isStandalone: false,
 			selector: "clr-file-info",
@@ -62,7 +60,7 @@ var ClrFileInfo = class ClrFileInfo {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrFileInfo,
 	decorators: [{
@@ -87,7 +85,7 @@ var ClrFileSuccess = class ClrFileSuccess {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrFileSuccess,
 			deps: [],
@@ -97,7 +95,7 @@ var ClrFileSuccess = class ClrFileSuccess {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrFileSuccess,
 			isStandalone: false,
 			selector: "clr-file-success",
@@ -118,7 +116,7 @@ var ClrFileSuccess = class ClrFileSuccess {
 			isInline: true,
 			dependencies: [{
 				kind: "component",
-				type: i1$2.ClrIcon,
+				type: i1$1.ClrIcon,
 				selector: "clr-icon, cds-icon",
 				inputs: [
 					"shape",
@@ -138,7 +136,7 @@ var ClrFileSuccess = class ClrFileSuccess {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrFileSuccess,
 	decorators: [{
@@ -167,7 +165,7 @@ var ClrFileError = class ClrFileError {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrFileError,
 			deps: [],
@@ -177,7 +175,7 @@ var ClrFileError = class ClrFileError {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrFileError,
 			isStandalone: false,
 			selector: "clr-file-error",
@@ -195,7 +193,7 @@ var ClrFileError = class ClrFileError {
 			isInline: true,
 			dependencies: [{
 				kind: "component",
-				type: i1$2.ClrIcon,
+				type: i1$1.ClrIcon,
 				selector: "clr-icon, cds-icon",
 				inputs: [
 					"shape",
@@ -215,7 +213,7 @@ var ClrFileError = class ClrFileError {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrFileError,
 	decorators: [{
@@ -247,7 +245,7 @@ var ClrFileMessagesTemplate = class ClrFileMessagesTemplate {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrFileMessagesTemplate,
 			deps: [],
@@ -257,7 +255,7 @@ var ClrFileMessagesTemplate = class ClrFileMessagesTemplate {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrFileMessagesTemplate,
 			isStandalone: false,
 			selector: "ng-template[clr-file-messages]",
@@ -267,7 +265,7 @@ var ClrFileMessagesTemplate = class ClrFileMessagesTemplate {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrFileMessagesTemplate,
 	decorators: [{
@@ -339,7 +337,7 @@ var ClrFileList = class ClrFileList {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrFileList,
 			deps: [],
@@ -349,7 +347,7 @@ var ClrFileList = class ClrFileList {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrFileList,
 			isStandalone: false,
 			selector: "clr-file-list",
@@ -402,13 +400,13 @@ var ClrFileList = class ClrFileList {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i1$1.NgClass,
+					type: i1.NgClass,
 					selector: "[ngClass]",
 					inputs: ["class", "ngClass"]
 				},
 				{
 					kind: "directive",
-					type: i1$1.NgTemplateOutlet,
+					type: i1.NgTemplateOutlet,
 					selector: "[ngTemplateOutlet]",
 					inputs: [
 						"ngTemplateOutletContext",
@@ -418,7 +416,7 @@ var ClrFileList = class ClrFileList {
 				},
 				{
 					kind: "component",
-					type: i1$2.ClrIcon,
+					type: i1$1.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -439,7 +437,7 @@ var ClrFileList = class ClrFileList {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrFileList,
 	decorators: [{
@@ -543,7 +541,7 @@ var ClrFileInputContainer = class ClrFileInputContainer extends ClrAbstractConta
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrFileInputContainer,
 			deps: null,
@@ -553,7 +551,7 @@ var ClrFileInputContainer = class ClrFileInputContainer extends ClrAbstractConta
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrFileInputContainer,
 			isStandalone: false,
 			selector: "clr-file-input-container",
@@ -674,13 +672,13 @@ var ClrFileInputContainer = class ClrFileInputContainer extends ClrAbstractConta
 			dependencies: [
 				{
 					kind: "directive",
-					type: i1$1.NgClass,
+					type: i1.NgClass,
 					selector: "[ngClass]",
 					inputs: ["class", "ngClass"]
 				},
 				{
 					kind: "component",
-					type: i1$2.ClrIcon,
+					type: i1$1.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -707,7 +705,7 @@ var ClrFileInputContainer = class ClrFileInputContainer extends ClrAbstractConta
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrFileInputContainer,
 	decorators: [{
@@ -856,20 +854,20 @@ var ClrFileInput = class ClrFileInput extends WrappedFormControl {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrFileInput,
 			deps: [
-				{ token: i0.Injector },
-				{ token: i0.Renderer2 },
-				{ token: i0.ViewContainerRef },
-				{ token: i0.ElementRef },
+				{ token: Injector },
+				{ token: Renderer2 },
+				{ token: ViewContainerRef },
+				{ token: ElementRef },
 				{
-					token: i1.NgControl,
+					token: NgControl,
 					optional: true,
 					self: true
 				},
-				{ token: i2.ClrCommonStringsService }
+				{ token: ClrCommonStringsService }
 			],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
@@ -877,7 +875,7 @@ var ClrFileInput = class ClrFileInput extends WrappedFormControl {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrFileInput,
 			isStandalone: false,
 			selector: "input[type=\"file\"][clrFileInput]",
@@ -896,7 +894,7 @@ var ClrFileInput = class ClrFileInput extends WrappedFormControl {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrFileInput,
 	decorators: [{
@@ -912,15 +910,15 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i0.Injector },
-		{ type: i0.Renderer2 },
-		{ type: i0.ViewContainerRef },
-		{ type: i0.ElementRef },
+		{ type: Injector },
+		{ type: Renderer2 },
+		{ type: ViewContainerRef },
+		{ type: ElementRef },
 		{
-			type: i1.NgControl,
+			type: NgControl,
 			decorators: [{ type: Self }, { type: Optional }]
 		},
-		{ type: i2.ClrCommonStringsService }
+		{ type: ClrCommonStringsService }
 	],
 	propDecorators: { handleChange: [{
 		type: HostListener,
@@ -994,17 +992,17 @@ var ClrFileInputValidator = class ClrFileInputValidator {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrFileInputValidator,
-			deps: [{ token: i0.ElementRef }],
+			deps: [{ token: ElementRef }],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
 	}
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrFileInputValidator,
 			isStandalone: false,
 			selector: "input[type=\"file\"][clrFileInput]",
@@ -1023,7 +1021,7 @@ var ClrFileInputValidator = class ClrFileInputValidator {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrFileInputValidator,
 	decorators: [{
@@ -1038,7 +1036,7 @@ i0.ɵɵngDeclareClassMetadata({
 			standalone: false
 		}]
 	}],
-	ctorParameters: () => [{ type: i0.ElementRef }],
+	ctorParameters: () => [{ type: ElementRef }],
 	propDecorators: {
 		minFileSize: [{
 			type: Input,
@@ -1077,17 +1075,17 @@ var ClrFileInputValueAccessor = class ClrFileInputValueAccessor {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrFileInputValueAccessor,
-			deps: [{ token: i0.ElementRef }],
+			deps: [{ token: ElementRef }],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
 	}
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrFileInputValueAccessor,
 			isStandalone: false,
 			selector: "input[type=\"file\"][clrFileInput]",
@@ -1103,7 +1101,7 @@ var ClrFileInputValueAccessor = class ClrFileInputValueAccessor {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrFileInputValueAccessor,
 	decorators: [{
@@ -1118,7 +1116,7 @@ i0.ɵɵngDeclareClassMetadata({
 			standalone: false
 		}]
 	}],
-	ctorParameters: () => [{ type: i0.ElementRef }],
+	ctorParameters: () => [{ type: ElementRef }],
 	propDecorators: { handleChange: [{
 		type: HostListener,
 		args: ["change"]
@@ -1131,7 +1129,7 @@ var ClrFileInputModule = class ClrFileInputModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrFileInputModule,
 			deps: [],
@@ -1141,7 +1139,7 @@ var ClrFileInputModule = class ClrFileInputModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrFileInputModule,
 			declarations: [
@@ -1177,7 +1175,7 @@ var ClrFileInputModule = class ClrFileInputModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrFileInputModule,
 			imports: [
@@ -1191,7 +1189,7 @@ var ClrFileInputModule = class ClrFileInputModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrFileInputModule,
 	decorators: [{

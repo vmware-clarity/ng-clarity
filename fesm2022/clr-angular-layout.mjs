@@ -14,7 +14,7 @@ var ClrLayoutModule = class ClrLayoutModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrLayoutModule,
 			deps: [],
@@ -24,7 +24,7 @@ var ClrLayoutModule = class ClrLayoutModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrLayoutModule,
 			exports: [
@@ -39,7 +39,7 @@ var ClrLayoutModule = class ClrLayoutModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrLayoutModule,
 			imports: [
@@ -54,7 +54,7 @@ var ClrLayoutModule = class ClrLayoutModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrLayoutModule,
 	decorators: [{

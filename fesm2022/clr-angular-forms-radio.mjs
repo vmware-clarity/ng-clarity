@@ -1,10 +1,10 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, ContentChild, ContentChildren, Directive, Input, NgModule, Optional, Self } from "@angular/core";
+import { ChangeDetectionStrategy, Component, ContentChild, ContentChildren, Directive, ElementRef, Injector, Input, NgModule, Optional, Renderer2, Self, ViewContainerRef } from "@angular/core";
+import { NgControl } from "@angular/forms";
 import * as i1$1 from "@clr/angular/forms/common";
-import { ClrAbstractContainer, ClrCommonFormsModule, ClrControlLabel, ContainerIdService, ControlClassService, ControlIdService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
-import * as i1 from "@angular/forms";
+import { ClrAbstractContainer, ClrCommonFormsModule, ClrControlLabel, ContainerIdService, ControlClassService, ControlIdService, LayoutService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
 import { ClrHostWrappingModule, uniqueIdFactory } from "@clr/angular/utils";
-import * as i2 from "@angular/common";
+import * as i1 from "@angular/common";
 import { CommonModule } from "@angular/common";
 import { ClarityIcons, ClrIcon, errorStandardIcon, successStandardIcon } from "@clr/angular/icon";
 var ClrRadioWrapper = class ClrRadioWrapper {
@@ -14,7 +14,7 @@ var ClrRadioWrapper = class ClrRadioWrapper {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrRadioWrapper,
 			deps: [],
@@ -24,7 +24,7 @@ var ClrRadioWrapper = class ClrRadioWrapper {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrRadioWrapper,
 			isStandalone: false,
 			selector: "clr-radio-wrapper",
@@ -58,7 +58,7 @@ var ClrRadioWrapper = class ClrRadioWrapper {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrRadioWrapper,
 	decorators: [{
@@ -90,19 +90,19 @@ var ClrRadio = class ClrRadio extends WrappedFormControl {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrRadio,
 			deps: [
-				{ token: i0.ViewContainerRef },
-				{ token: i0.Injector },
+				{ token: ViewContainerRef },
+				{ token: Injector },
 				{
-					token: i1.NgControl,
+					token: NgControl,
 					optional: true,
 					self: true
 				},
-				{ token: i0.Renderer2 },
-				{ token: i0.ElementRef }
+				{ token: Renderer2 },
+				{ token: ElementRef }
 			],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
@@ -110,7 +110,7 @@ var ClrRadio = class ClrRadio extends WrappedFormControl {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrRadio,
 			isStandalone: false,
 			selector: "[clrRadio]",
@@ -121,7 +121,7 @@ var ClrRadio = class ClrRadio extends WrappedFormControl {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrRadio,
 	decorators: [{
@@ -132,14 +132,14 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i0.ViewContainerRef },
-		{ type: i0.Injector },
+		{ type: ViewContainerRef },
+		{ type: Injector },
 		{
-			type: i1.NgControl,
+			type: NgControl,
 			decorators: [{ type: Self }, { type: Optional }]
 		},
-		{ type: i0.Renderer2 },
-		{ type: i0.ElementRef }
+		{ type: Renderer2 },
+		{ type: ElementRef }
 	]
 });
 var ClrRadioContainer = class ClrRadioContainer extends ClrAbstractContainer {
@@ -174,16 +174,16 @@ var ClrRadioContainer = class ClrRadioContainer extends ClrAbstractContainer {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrRadioContainer,
 			deps: [
 				{
-					token: i1$1.LayoutService,
+					token: LayoutService,
 					optional: true
 				},
-				{ token: i1$1.ControlClassService },
-				{ token: i1$1.NgControlService }
+				{ token: ControlClassService },
+				{ token: NgControlService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -191,7 +191,7 @@ var ClrRadioContainer = class ClrRadioContainer extends ClrAbstractContainer {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrRadioContainer,
 			isStandalone: false,
 			selector: "clr-radio-container",
@@ -238,7 +238,7 @@ var ClrRadioContainer = class ClrRadioContainer extends ClrAbstractContainer {
 			isInline: true,
 			dependencies: [{
 				kind: "directive",
-				type: i2.NgClass,
+				type: i1.NgClass,
 				selector: "[ngClass]",
 				inputs: ["class", "ngClass"]
 			}, {
@@ -253,7 +253,7 @@ var ClrRadioContainer = class ClrRadioContainer extends ClrAbstractContainer {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrRadioContainer,
 	decorators: [{
@@ -298,11 +298,11 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{
-			type: i1$1.LayoutService,
+			type: LayoutService,
 			decorators: [{ type: Optional }]
 		},
-		{ type: i1$1.ControlClassService },
-		{ type: i1$1.NgControlService }
+		{ type: ControlClassService },
+		{ type: NgControlService }
 	],
 	propDecorators: {
 		radios: [{
@@ -319,7 +319,7 @@ var ClrRadioModule = class ClrRadioModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrRadioModule,
 			deps: [],
@@ -329,7 +329,7 @@ var ClrRadioModule = class ClrRadioModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrRadioModule,
 			declarations: [
@@ -354,7 +354,7 @@ var ClrRadioModule = class ClrRadioModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrRadioModule,
 			imports: [
@@ -369,7 +369,7 @@ var ClrRadioModule = class ClrRadioModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrRadioModule,
 	decorators: [{

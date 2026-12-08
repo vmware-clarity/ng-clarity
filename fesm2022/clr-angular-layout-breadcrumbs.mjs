@@ -1,18 +1,17 @@
 import * as i0 from "@angular/core";
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, NgModule, Output } from "@angular/core";
-import * as i1 from "@clr/angular/utils";
-import { ClrHostWrappingModule } from "@clr/angular/utils";
-import * as i2 from "@clr/angular/icon";
+import { ClrCommonStringsService, ClrHostWrappingModule } from "@clr/angular/utils";
+import * as i1 from "@clr/angular/icon";
 import { ClrIcon } from "@clr/angular/icon";
-import * as i3 from "@angular/router";
+import * as i2 from "@angular/router";
 import { RouterModule } from "@angular/router";
-import * as i5 from "@angular/common";
+import * as i4 from "@angular/common";
 import { CommonModule } from "@angular/common";
 var ClrBreadcrumbItem = class ClrBreadcrumbItem {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrBreadcrumbItem,
 			deps: [],
@@ -22,7 +21,7 @@ var ClrBreadcrumbItem = class ClrBreadcrumbItem {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrBreadcrumbItem,
 			isStandalone: false,
 			selector: "clr-breadcrumb-item",
@@ -39,7 +38,7 @@ var ClrBreadcrumbItem = class ClrBreadcrumbItem {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrBreadcrumbItem,
 	decorators: [{
@@ -75,17 +74,17 @@ var ClrBreadcrumbs = class ClrBreadcrumbs {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrBreadcrumbs,
-			deps: [{ token: i1.ClrCommonStringsService }],
+			deps: [{ token: ClrCommonStringsService }],
 			target: i0.ɵɵFactoryTarget.Component
 		});
 	}
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrBreadcrumbs,
 			isStandalone: false,
 			selector: "clr-breadcrumbs",
@@ -104,7 +103,7 @@ var ClrBreadcrumbs = class ClrBreadcrumbs {
 			dependencies: [
 				{
 					kind: "component",
-					type: i2.ClrIcon,
+					type: i1.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -120,7 +119,7 @@ var ClrBreadcrumbs = class ClrBreadcrumbs {
 				},
 				{
 					kind: "directive",
-					type: i3.RouterLink,
+					type: i2.RouterLink,
 					selector: "[routerLink]",
 					inputs: [
 						"target",
@@ -145,7 +144,7 @@ var ClrBreadcrumbs = class ClrBreadcrumbs {
 				},
 				{
 					kind: "pipe",
-					type: i5.SlicePipe,
+					type: i4.SlicePipe,
 					name: "slice"
 				}
 			],
@@ -155,7 +154,7 @@ var ClrBreadcrumbs = class ClrBreadcrumbs {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrBreadcrumbs,
 	decorators: [{
@@ -173,7 +172,7 @@ i0.ɵɵngDeclareClassMetadata({
 			styles: [":where(:root,:host),:where(:root,:host) [clr-density]{--clr-breadcrumb-item-space: var(--clr-base-gap-s)}.clr-breadcrumb-menu{display:flex;flex-wrap:wrap;align-items:center}.clr-breadcrumb-menu .clr-breadcrumb-item{display:flex;align-items:center;height:var(--clr-base-row-height-s);color:var(--cds-alias-typography-color-400);font-size:var(--clr-base-typography-font-size-inline);font-weight:var(--cds-alias-typography-secondary-font-weight);line-height:var(--clr-base-typography-line-height-16);letter-spacing:calc(-.1 * 1rem / var(--cds-global-base))}.clr-breadcrumb-menu .clr-breadcrumb-item a{text-decoration:none;text-align:center}.clr-breadcrumb-menu .clr-breadcrumb-item a:visited{color:var(--clr-link-color)}.clr-breadcrumb-menu .clr-breadcrumb-item a:visited:hover{color:var(--clr-link-hover-color)}.clr-breadcrumb-menu .clr-breadcrumb-item a:visited:active{color:var(--clr-link-active-color)}.clr-breadcrumb-menu .clr-breadcrumb-item:not(:last-child):after{content:\"/\";margin:0 var(--clr-breadcrumb-item-space)}.clr-breadcrumb-menu .clr-breadcrumb-expand{height:var(--clr-base-icon-size-l);width:var(--clr-base-icon-size-l);min-height:var(--clr-base-icon-size-l);min-width:var(--clr-base-icon-size-l);margin:0;padding:0;gap:0}\n"]
 		}]
 	}],
-	ctorParameters: () => [{ type: i1.ClrCommonStringsService }],
+	ctorParameters: () => [{ type: ClrCommonStringsService }],
 	propDecorators: {
 		items: [{ type: Input }],
 		clrBreadcrumbItemClick: [{ type: Output }]
@@ -183,7 +182,7 @@ var ClrBreadcrumbsModule = class ClrBreadcrumbsModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrBreadcrumbsModule,
 			deps: [],
@@ -193,7 +192,7 @@ var ClrBreadcrumbsModule = class ClrBreadcrumbsModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrBreadcrumbsModule,
 			declarations: [ClrBreadcrumbs, ClrBreadcrumbItem],
@@ -209,7 +208,7 @@ var ClrBreadcrumbsModule = class ClrBreadcrumbsModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrBreadcrumbsModule,
 			imports: [
@@ -223,7 +222,7 @@ var ClrBreadcrumbsModule = class ClrBreadcrumbsModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrBreadcrumbsModule,
 	decorators: [{

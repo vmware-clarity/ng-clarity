@@ -1,14 +1,13 @@
-import * as i4 from "@angular/common";
+import * as i1 from "@angular/common";
 import { CommonModule, isPlatformBrowser } from "@angular/common";
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChild, ContentChildren, Directive, EventEmitter, Inject, Injectable, Input, NgModule, Output, PLATFORM_ID, ViewChild, ViewChildren, inject } from "@angular/core";
-import * as i3 from "@clr/angular/utils";
-import { uniqueIdFactory } from "@clr/angular/utils";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChild, ContentChildren, Directive, ElementRef, EventEmitter, Inject, Injectable, Input, IterableDiffers, NgModule, Output, PLATFORM_ID, TemplateRef, ViewChild, ViewChildren, inject } from "@angular/core";
+import { ClrCommonStringsService, uniqueIdFactory } from "@clr/angular/utils";
 import { filter } from "rxjs/operators";
 import { Subject, debounceTime, startWith, tap } from "rxjs";
-import * as i5 from "@clr/angular/icon";
+import * as i2 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, errorStandardIcon, successStandardIcon } from "@clr/angular/icon";
-import * as i8 from "@clr/angular/modal";
+import * as i3 from "@clr/angular/modal";
 import { ClrModalModule } from "@clr/angular/modal";
 import { ClrAlertModule } from "@clr/angular/emphasis/alert";
 var ClrWizardFooterAlign;
@@ -70,7 +69,7 @@ var ButtonHubService = class ButtonHubService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ButtonHubService,
 			deps: [],
@@ -80,7 +79,7 @@ var ButtonHubService = class ButtonHubService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ButtonHubService
 		});
@@ -88,7 +87,7 @@ var ButtonHubService = class ButtonHubService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ButtonHubService,
 	decorators: [{ type: Injectable }]
@@ -221,7 +220,7 @@ var PageCollectionService = class PageCollectionService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: PageCollectionService,
 			deps: [],
@@ -231,7 +230,7 @@ var PageCollectionService = class PageCollectionService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: PageCollectionService
 		});
@@ -239,7 +238,7 @@ var PageCollectionService = class PageCollectionService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: PageCollectionService,
 	decorators: [{ type: Injectable }]
@@ -446,7 +445,7 @@ var WizardNavigationService = class WizardNavigationService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: WizardNavigationService,
 			deps: [{ token: PageCollectionService }, { token: ButtonHubService }],
@@ -456,7 +455,7 @@ var WizardNavigationService = class WizardNavigationService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: WizardNavigationService
 		});
@@ -464,7 +463,7 @@ var WizardNavigationService = class WizardNavigationService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: WizardNavigationService,
 	decorators: [{ type: Injectable }],
@@ -491,7 +490,7 @@ var HeaderActionService = class HeaderActionService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: HeaderActionService,
 			deps: [{ token: WizardNavigationService }],
@@ -501,7 +500,7 @@ var HeaderActionService = class HeaderActionService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: HeaderActionService
 		});
@@ -509,7 +508,7 @@ var HeaderActionService = class HeaderActionService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: HeaderActionService,
 	decorators: [{ type: Injectable }],
@@ -597,7 +596,7 @@ var ClrWizardButton = class ClrWizardButton {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrWizardButton,
 			deps: [{ token: WizardNavigationService }, { token: ButtonHubService }],
@@ -607,7 +606,7 @@ var ClrWizardButton = class ClrWizardButton {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrWizardButton,
 			isStandalone: false,
 			selector: "clr-wizard-button",
@@ -648,7 +647,7 @@ var ClrWizardButton = class ClrWizardButton {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrWizardButton,
 	decorators: [{
@@ -720,7 +719,7 @@ var ClrWizardHeaderAction = class ClrWizardHeaderAction {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrWizardHeaderAction,
 			deps: [],
@@ -730,7 +729,7 @@ var ClrWizardHeaderAction = class ClrWizardHeaderAction {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrWizardHeaderAction,
 			isStandalone: false,
 			selector: "clr-wizard-header-action",
@@ -761,7 +760,7 @@ var ClrWizardHeaderAction = class ClrWizardHeaderAction {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrWizardHeaderAction,
 	decorators: [{
@@ -811,17 +810,17 @@ var ClrWizardPageButtons = class ClrWizardPageButtons {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrWizardPageButtons,
-			deps: [{ token: i0.TemplateRef }],
+			deps: [{ token: TemplateRef }],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
 	}
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrWizardPageButtons,
 			isStandalone: false,
 			selector: "[clrPageButtons]",
@@ -831,7 +830,7 @@ var ClrWizardPageButtons = class ClrWizardPageButtons {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrWizardPageButtons,
 	decorators: [{
@@ -841,7 +840,7 @@ i0.ɵɵngDeclareClassMetadata({
 			standalone: false
 		}]
 	}],
-	ctorParameters: () => [{ type: i0.TemplateRef }]
+	ctorParameters: () => [{ type: TemplateRef }]
 });
 var ClrWizardPageHeaderActions = class ClrWizardPageHeaderActions {
 	constructor(pageHeaderActionsTemplateRef) {
@@ -850,17 +849,17 @@ var ClrWizardPageHeaderActions = class ClrWizardPageHeaderActions {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrWizardPageHeaderActions,
-			deps: [{ token: i0.TemplateRef }],
+			deps: [{ token: TemplateRef }],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
 	}
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrWizardPageHeaderActions,
 			isStandalone: false,
 			selector: "[clrPageHeaderActions]",
@@ -870,7 +869,7 @@ var ClrWizardPageHeaderActions = class ClrWizardPageHeaderActions {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrWizardPageHeaderActions,
 	decorators: [{
@@ -880,7 +879,7 @@ i0.ɵɵngDeclareClassMetadata({
 			standalone: false
 		}]
 	}],
-	ctorParameters: () => [{ type: i0.TemplateRef }]
+	ctorParameters: () => [{ type: TemplateRef }]
 });
 var ClrWizardPageNavTitle = class ClrWizardPageNavTitle {
 	constructor(pageNavTitleTemplateRef) {
@@ -889,17 +888,17 @@ var ClrWizardPageNavTitle = class ClrWizardPageNavTitle {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrWizardPageNavTitle,
-			deps: [{ token: i0.TemplateRef }],
+			deps: [{ token: TemplateRef }],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
 	}
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrWizardPageNavTitle,
 			isStandalone: false,
 			selector: "[clrPageNavTitle]",
@@ -909,7 +908,7 @@ var ClrWizardPageNavTitle = class ClrWizardPageNavTitle {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrWizardPageNavTitle,
 	decorators: [{
@@ -919,7 +918,7 @@ i0.ɵɵngDeclareClassMetadata({
 			standalone: false
 		}]
 	}],
-	ctorParameters: () => [{ type: i0.TemplateRef }]
+	ctorParameters: () => [{ type: TemplateRef }]
 });
 var ClrWizardPageTitle = class ClrWizardPageTitle {
 	constructor(pageTitleTemplateRef) {
@@ -928,17 +927,17 @@ var ClrWizardPageTitle = class ClrWizardPageTitle {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrWizardPageTitle,
-			deps: [{ token: i0.TemplateRef }],
+			deps: [{ token: TemplateRef }],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
 	}
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrWizardPageTitle,
 			isStandalone: false,
 			selector: "[clrPageTitle]",
@@ -949,7 +948,7 @@ var ClrWizardPageTitle = class ClrWizardPageTitle {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrWizardPageTitle,
 	decorators: [{
@@ -959,7 +958,7 @@ i0.ɵɵngDeclareClassMetadata({
 			standalone: false
 		}]
 	}],
-	ctorParameters: () => [{ type: i0.TemplateRef }],
+	ctorParameters: () => [{ type: TemplateRef }],
 	propDecorators: { headingLevel: [{
 		type: Input,
 		args: ["clrHeadingLevel"]
@@ -1100,7 +1099,7 @@ var ClrWizardPage = class ClrWizardPage {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrWizardPage,
 			deps: [
@@ -1114,7 +1113,7 @@ var ClrWizardPage = class ClrWizardPage {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrWizardPage,
 			isStandalone: false,
 			selector: "clr-wizard-page",
@@ -1184,7 +1183,7 @@ var ClrWizardPage = class ClrWizardPage {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrWizardPage,
 	decorators: [{
@@ -1316,7 +1315,7 @@ var ClrWizardTitle = class ClrWizardTitle {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrWizardTitle,
 			deps: [],
@@ -1326,7 +1325,7 @@ var ClrWizardTitle = class ClrWizardTitle {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrWizardTitle,
 			isStandalone: false,
 			selector: "clr-wizard-title",
@@ -1337,7 +1336,7 @@ var ClrWizardTitle = class ClrWizardTitle {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrWizardTitle,
 	decorators: [{
@@ -1459,14 +1458,14 @@ var ClrWizardStepnavItem = class ClrWizardStepnavItem {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrWizardStepnavItem,
 			deps: [
 				{ token: WizardNavigationService },
 				{ token: PageCollectionService },
-				{ token: i3.ClrCommonStringsService },
-				{ token: i0.ElementRef }
+				{ token: ClrCommonStringsService },
+				{ token: ElementRef }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -1474,7 +1473,7 @@ var ClrWizardStepnavItem = class ClrWizardStepnavItem {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrWizardStepnavItem,
 			isStandalone: false,
 			selector: "[clr-wizard-stepnav-item]",
@@ -1527,7 +1526,7 @@ var ClrWizardStepnavItem = class ClrWizardStepnavItem {
 			isInline: true,
 			dependencies: [{
 				kind: "directive",
-				type: i4.NgTemplateOutlet,
+				type: i1.NgTemplateOutlet,
 				selector: "[ngTemplateOutlet]",
 				inputs: [
 					"ngTemplateOutletContext",
@@ -1536,7 +1535,7 @@ var ClrWizardStepnavItem = class ClrWizardStepnavItem {
 				]
 			}, {
 				kind: "component",
-				type: i5.ClrIcon,
+				type: i2.ClrIcon,
 				selector: "clr-icon, cds-icon",
 				inputs: [
 					"shape",
@@ -1556,7 +1555,7 @@ var ClrWizardStepnavItem = class ClrWizardStepnavItem {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrWizardStepnavItem,
 	decorators: [{
@@ -1612,8 +1611,8 @@ i0.ɵɵngDeclareClassMetadata({
 	ctorParameters: () => [
 		{ type: WizardNavigationService },
 		{ type: PageCollectionService },
-		{ type: i3.ClrCommonStringsService },
-		{ type: i0.ElementRef }
+		{ type: ClrCommonStringsService },
+		{ type: ElementRef }
 	],
 	propDecorators: { page: [{
 		type: Input,
@@ -1693,13 +1692,13 @@ var ClrWizardStepnav = class ClrWizardStepnav {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrWizardStepnav,
 			deps: [
 				{ token: PageCollectionService },
 				{ token: WizardNavigationService },
-				{ token: i0.ElementRef }
+				{ token: ElementRef }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -1707,7 +1706,7 @@ var ClrWizardStepnav = class ClrWizardStepnav {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrWizardStepnav,
 			isStandalone: false,
 			selector: "clr-wizard-stepnav",
@@ -1763,13 +1762,13 @@ var ClrWizardStepnav = class ClrWizardStepnav {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i4.NgClass,
+					type: i1.NgClass,
 					selector: "[ngClass]",
 					inputs: ["class", "ngClass"]
 				},
 				{
 					kind: "component",
-					type: i5.ClrIcon,
+					type: i2.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -1796,7 +1795,7 @@ var ClrWizardStepnav = class ClrWizardStepnav {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrWizardStepnav,
 	decorators: [{
@@ -1851,7 +1850,7 @@ i0.ɵɵngDeclareClassMetadata({
 	ctorParameters: () => [
 		{ type: PageCollectionService },
 		{ type: WizardNavigationService },
-		{ type: i0.ElementRef }
+		{ type: ElementRef }
 	],
 	propDecorators: {
 		label: [{ type: Input }],
@@ -2076,18 +2075,18 @@ var ClrWizard = class ClrWizard {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrWizard,
 			deps: [
 				{ token: PLATFORM_ID },
-				{ token: i3.ClrCommonStringsService },
+				{ token: ClrCommonStringsService },
 				{ token: WizardNavigationService },
 				{ token: PageCollectionService },
 				{ token: ButtonHubService },
 				{ token: HeaderActionService },
-				{ token: i0.ElementRef },
-				{ token: i0.IterableDiffers }
+				{ token: ElementRef },
+				{ token: IterableDiffers }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -2095,7 +2094,7 @@ var ClrWizard = class ClrWizard {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrWizard,
 			isStandalone: false,
 			selector: "clr-wizard",
@@ -2184,13 +2183,13 @@ var ClrWizard = class ClrWizard {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i4.NgClass,
+					type: i1.NgClass,
 					selector: "[ngClass]",
 					inputs: ["class", "ngClass"]
 				},
 				{
 					kind: "directive",
-					type: i4.NgTemplateOutlet,
+					type: i1.NgTemplateOutlet,
 					selector: "[ngTemplateOutlet]",
 					inputs: [
 						"ngTemplateOutletContext",
@@ -2200,7 +2199,7 @@ var ClrWizard = class ClrWizard {
 				},
 				{
 					kind: "component",
-					type: i5.ClrIcon,
+					type: i2.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -2216,7 +2215,7 @@ var ClrWizard = class ClrWizard {
 				},
 				{
 					kind: "component",
-					type: i8.ClrModal,
+					type: i3.ClrModal,
 					selector: "clr-modal",
 					inputs: [
 						"clrModalOpen",
@@ -2245,7 +2244,7 @@ var ClrWizard = class ClrWizard {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrWizard,
 	decorators: [{
@@ -2280,13 +2279,13 @@ i0.ɵɵngDeclareClassMetadata({
 				args: [PLATFORM_ID]
 			}]
 		},
-		{ type: i3.ClrCommonStringsService },
+		{ type: ClrCommonStringsService },
 		{ type: WizardNavigationService },
 		{ type: PageCollectionService },
 		{ type: ButtonHubService },
 		{ type: HeaderActionService },
-		{ type: i0.ElementRef },
-		{ type: i0.IterableDiffers }
+		{ type: ElementRef },
+		{ type: IterableDiffers }
 	],
 	propDecorators: {
 		stepnavAriaLabel: [{
@@ -2429,7 +2428,7 @@ var ClrWizardModule = class ClrWizardModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrWizardModule,
 			deps: [],
@@ -2439,7 +2438,7 @@ var ClrWizardModule = class ClrWizardModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrWizardModule,
 			declarations: [
@@ -2479,7 +2478,7 @@ var ClrWizardModule = class ClrWizardModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrWizardModule,
 			imports: [
@@ -2493,7 +2492,7 @@ var ClrWizardModule = class ClrWizardModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrWizardModule,
 	decorators: [{

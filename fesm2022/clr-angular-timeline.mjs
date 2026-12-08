@@ -1,11 +1,11 @@
 import { CommonModule, isPlatformBrowser } from "@angular/common";
 import * as i0 from "@angular/core";
 import { ChangeDetectionStrategy, Component, ContentChild, ElementRef, HostBinding, Inject, Injectable, Input, NgModule, PLATFORM_ID } from "@angular/core";
-import * as i2 from "@clr/angular/icon";
+import * as i1 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, circleIcon, dotCircleIcon, errorStandardIcon, successStandardIcon } from "@clr/angular/icon";
-import * as i3 from "@clr/angular/progress/spinner";
+import * as i2 from "@clr/angular/progress/spinner";
 import { ClrSpinnerModule } from "@clr/angular/progress/spinner";
-import * as i1 from "@clr/angular/utils";
+import { ClrCommonStringsService } from "@clr/angular/utils";
 var ClrTimelineLayout;
 (function(ClrTimelineLayout) {
 	ClrTimelineLayout["HORIZONTAL"] = "horizontal";
@@ -61,17 +61,17 @@ var TimelineIconAttributeService = class TimelineIconAttributeService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: TimelineIconAttributeService,
-			deps: [{ token: i1.ClrCommonStringsService }],
+			deps: [{ token: ClrCommonStringsService }],
 			target: i0.ɵɵFactoryTarget.Injectable
 		});
 	}
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: TimelineIconAttributeService
 		});
@@ -79,11 +79,11 @@ var TimelineIconAttributeService = class TimelineIconAttributeService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: TimelineIconAttributeService,
 	decorators: [{ type: Injectable }],
-	ctorParameters: () => [{ type: i1.ClrCommonStringsService }]
+	ctorParameters: () => [{ type: ClrCommonStringsService }]
 });
 var ClrTimeline = class ClrTimeline {
 	constructor() {
@@ -95,7 +95,7 @@ var ClrTimeline = class ClrTimeline {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTimeline,
 			deps: [],
@@ -105,7 +105,7 @@ var ClrTimeline = class ClrTimeline {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrTimeline,
 			isStandalone: false,
 			selector: "clr-timeline",
@@ -125,7 +125,7 @@ var ClrTimeline = class ClrTimeline {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTimeline,
 	decorators: [{
@@ -157,7 +157,7 @@ var ClrTimelineStepTitle = class ClrTimelineStepTitle {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTimelineStepTitle,
 			deps: [],
@@ -167,7 +167,7 @@ var ClrTimelineStepTitle = class ClrTimelineStepTitle {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrTimelineStepTitle,
 			isStandalone: false,
 			selector: "clr-timeline-step-title",
@@ -184,7 +184,7 @@ var ClrTimelineStepTitle = class ClrTimelineStepTitle {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTimelineStepTitle,
 	decorators: [{
@@ -226,7 +226,7 @@ var ClrTimelineStep = class ClrTimelineStep {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTimelineStep,
 			deps: [{ token: TimelineIconAttributeService }, { token: PLATFORM_ID }],
@@ -236,7 +236,7 @@ var ClrTimelineStep = class ClrTimelineStep {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrTimelineStep,
 			isStandalone: false,
 			selector: "clr-timeline-step",
@@ -269,7 +269,7 @@ var ClrTimelineStep = class ClrTimelineStep {
 			isInline: true,
 			dependencies: [{
 				kind: "component",
-				type: i2.ClrIcon,
+				type: i1.ClrIcon,
 				selector: "clr-icon, cds-icon",
 				inputs: [
 					"shape",
@@ -284,7 +284,7 @@ var ClrTimelineStep = class ClrTimelineStep {
 				]
 			}, {
 				kind: "component",
-				type: i3.ClrSpinner,
+				type: i2.ClrSpinner,
 				selector: "clr-spinner",
 				inputs: [
 					"clrInline",
@@ -299,7 +299,7 @@ var ClrTimelineStep = class ClrTimelineStep {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTimelineStep,
 	decorators: [{
@@ -349,7 +349,7 @@ var ClrTimelineStepDescription = class ClrTimelineStepDescription {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTimelineStepDescription,
 			deps: [],
@@ -359,7 +359,7 @@ var ClrTimelineStepDescription = class ClrTimelineStepDescription {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrTimelineStepDescription,
 			isStandalone: false,
 			selector: "clr-timeline-step-description",
@@ -373,7 +373,7 @@ var ClrTimelineStepDescription = class ClrTimelineStepDescription {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTimelineStepDescription,
 	decorators: [{
@@ -391,7 +391,7 @@ var ClrTimelineStepHeader = class ClrTimelineStepHeader {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTimelineStepHeader,
 			deps: [],
@@ -401,7 +401,7 @@ var ClrTimelineStepHeader = class ClrTimelineStepHeader {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrTimelineStepHeader,
 			isStandalone: false,
 			selector: "clr-timeline-step-header",
@@ -415,7 +415,7 @@ var ClrTimelineStepHeader = class ClrTimelineStepHeader {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTimelineStepHeader,
 	decorators: [{
@@ -443,7 +443,7 @@ var ClrTimelineModule = class ClrTimelineModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTimelineModule,
 			deps: [],
@@ -453,7 +453,7 @@ var ClrTimelineModule = class ClrTimelineModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTimelineModule,
 			declarations: [
@@ -482,7 +482,7 @@ var ClrTimelineModule = class ClrTimelineModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTimelineModule,
 			imports: [
@@ -496,7 +496,7 @@ var ClrTimelineModule = class ClrTimelineModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTimelineModule,
 	decorators: [{

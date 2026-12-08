@@ -10,7 +10,7 @@ var ClrDataModule = class ClrDataModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDataModule,
 			deps: [],
@@ -20,7 +20,7 @@ var ClrDataModule = class ClrDataModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDataModule,
 			exports: [
@@ -33,7 +33,7 @@ var ClrDataModule = class ClrDataModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrDataModule,
 			imports: [
@@ -46,7 +46,7 @@ var ClrDataModule = class ClrDataModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrDataModule,
 	decorators: [{

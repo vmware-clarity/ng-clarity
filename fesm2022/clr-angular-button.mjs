@@ -1,14 +1,13 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, DestroyRef, EventEmitter, Injectable, Injector, Input, NgModule, Optional, Output, SkipSelf, ViewChild, afterNextRender, inject } from "@angular/core";
-import * as i6 from "@clr/angular/icon";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, DestroyRef, ElementRef, EventEmitter, Injectable, Injector, Input, NgModule, Optional, Output, Renderer2, SkipSelf, ViewChild, afterNextRender, inject } from "@angular/core";
+import * as i2 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, ellipsisHorizontalIcon } from "@clr/angular/icon";
-import * as i5 from "@angular/common";
+import * as i1 from "@angular/common";
 import { CommonModule } from "@angular/common";
-import * as i2 from "@clr/angular/popover/common";
-import { ClrPopoverHostDirective, ClrPopoverModuleNext, ClrPopoverPosition, ClrPopoverType, DROPDOWN_POSITIONS } from "@clr/angular/popover/common";
-import * as i1 from "@clr/angular/utils";
-import { ClrDestroyService, ClrLoadingState, FOCUS_SERVICE_PROVIDER, Linkers, LoadingListener, noopAnimations, uniqueIdFactory } from "@clr/angular/utils";
-import * as i1$1 from "@angular/router";
+import * as i3 from "@clr/angular/popover/common";
+import { ClrPopoverHostDirective, ClrPopoverModuleNext, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, DROPDOWN_POSITIONS } from "@clr/angular/popover/common";
+import { RouterLinkActive } from "@angular/router";
+import { ClrCommonStringsService, ClrDestroyService, ClrLoadingState, FOCUS_SERVICE_PROVIDER, FocusService, Linkers, LoadingListener, noopAnimations, uniqueIdFactory } from "@clr/angular/utils";
 import { Subject } from "rxjs";
 import { takeUntil } from "rxjs/operators";
 var ButtonInGroupService = class ButtonInGroupService {
@@ -24,7 +23,7 @@ var ButtonInGroupService = class ButtonInGroupService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ButtonInGroupService,
 			deps: [],
@@ -34,7 +33,7 @@ var ButtonInGroupService = class ButtonInGroupService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ButtonInGroupService
 		});
@@ -42,7 +41,7 @@ var ButtonInGroupService = class ButtonInGroupService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ButtonInGroupService,
 	decorators: [{ type: Injectable }]
@@ -120,11 +119,11 @@ var ClrButton = class ClrButton {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrButton,
 			deps: [{
-				token: i1$1.RouterLinkActive,
+				token: RouterLinkActive,
 				optional: true
 			}, {
 				token: ButtonInGroupService,
@@ -137,7 +136,7 @@ var ClrButton = class ClrButton {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrButton,
 			isStandalone: false,
 			selector: "clr-button",
@@ -188,7 +187,7 @@ var ClrButton = class ClrButton {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrButton,
 	decorators: [{
@@ -222,7 +221,7 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [{
-		type: i1$1.RouterLinkActive,
+		type: RouterLinkActive,
 		decorators: [{ type: Optional }]
 	}, {
 		type: ButtonInGroupService,
@@ -342,13 +341,13 @@ var ButtonGroupFocusHandler = class ButtonGroupFocusHandler {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ButtonGroupFocusHandler,
 			deps: [
-				{ token: i1.FocusService },
-				{ token: i2.ClrPopoverService },
-				{ token: i0.Renderer2 }
+				{ token: FocusService },
+				{ token: ClrPopoverService },
+				{ token: Renderer2 }
 			],
 			target: i0.ɵɵFactoryTarget.Injectable
 		});
@@ -356,7 +355,7 @@ var ButtonGroupFocusHandler = class ButtonGroupFocusHandler {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ButtonGroupFocusHandler
 		});
@@ -364,14 +363,14 @@ var ButtonGroupFocusHandler = class ButtonGroupFocusHandler {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ButtonGroupFocusHandler,
 	decorators: [{ type: Injectable }],
 	ctorParameters: () => [
-		{ type: i1.FocusService },
-		{ type: i2.ClrPopoverService },
-		{ type: i0.Renderer2 }
+		{ type: FocusService },
+		{ type: ClrPopoverService },
+		{ type: Renderer2 }
 	]
 });
 const BUTTON_GROUP_FOCUS_HANDLER_PROVIDER = { provide: ButtonGroupFocusHandler };
@@ -458,14 +457,14 @@ var ClrButtonGroup = class ClrButtonGroup {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrButtonGroup,
 			deps: [
 				{ token: ButtonInGroupService },
-				{ token: i2.ClrPopoverService },
-				{ token: i1.ClrCommonStringsService },
-				{ token: i1.ClrDestroyService },
+				{ token: ClrPopoverService },
+				{ token: ClrCommonStringsService },
+				{ token: ClrDestroyService },
 				{ token: ButtonGroupFocusHandler }
 			],
 			target: i0.ɵɵFactoryTarget.Component
@@ -474,7 +473,7 @@ var ClrButtonGroup = class ClrButtonGroup {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrButtonGroup,
 			isStandalone: false,
 			selector: "clr-button-group",
@@ -504,19 +503,19 @@ var ClrButtonGroup = class ClrButtonGroup {
 				predicate: ["menu"],
 				descendants: true
 			}],
-			hostDirectives: [{ directive: i2.ClrPopoverHostDirective }],
+			hostDirectives: [{ directive: ClrPopoverHostDirective }],
 			ngImport: i0,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n@for (inlineButton of inlineButtons; track inlineButton) {\n<ng-template [ngTemplateOutlet]=\"inlineButton.templateRef\"></ng-template>\n} @if (menuButtons.length > 0) {\n<div class=\"btn-group-overflow open\" [ngClass]=\"menuPosition\">\n  <button\n    #menuToggle\n    class=\"btn dropdown-toggle\"\n    clrPopoverOrigin\n    clrPopoverOpenCloseButton\n    (keydown.arrowup)=\"openMenu($event, InitialFocus.LAST_ITEM)\"\n    (keydown.arrowdown)=\"openMenu($event, InitialFocus.FIRST_ITEM)\"\n    [attr.aria-controls]=\"popoverId\"\n    [attr.aria-expanded]=\"open\"\n    [attr.aria-label]=\"clrToggleButtonAriaLabel\"\n  >\n    <cds-icon shape=\"ellipsis-horizontal\" [attr.title]=\"commonStrings.keys.more\"></cds-icon>\n  </button>\n  <div\n    #menu\n    role=\"menu\"\n    class=\"dropdown-menu clr-button-group-menu\"\n    [id]=\"popoverId\"\n    [attr.id]=\"popoverId\"\n    [attr.aria-hidden]=\"!open\"\n    *clrPopoverContent=\"open; at menuPosition; type: popoverType; outsideClickToClose: true; scrollToClose: true\"\n  >\n    @for (menuButton of menuButtons; track menuButton) {\n    <ng-template [ngTemplateOutlet]=\"menuButton.templateRef\"></ng-template>\n    }\n  </div>\n</div>\n}\n",
 			dependencies: [
 				{
 					kind: "directive",
-					type: i5.NgClass,
+					type: i1.NgClass,
 					selector: "[ngClass]",
 					inputs: ["class", "ngClass"]
 				},
 				{
 					kind: "directive",
-					type: i5.NgTemplateOutlet,
+					type: i1.NgTemplateOutlet,
 					selector: "[ngTemplateOutlet]",
 					inputs: [
 						"ngTemplateOutletContext",
@@ -526,7 +525,7 @@ var ClrButtonGroup = class ClrButtonGroup {
 				},
 				{
 					kind: "component",
-					type: i6.ClrIcon,
+					type: i2.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -542,18 +541,18 @@ var ClrButtonGroup = class ClrButtonGroup {
 				},
 				{
 					kind: "directive",
-					type: i2.ClrPopoverOrigin,
+					type: i3.ClrPopoverOrigin,
 					selector: "[clrPopoverOrigin]"
 				},
 				{
 					kind: "directive",
-					type: i2.ClrPopoverOpenCloseButton,
+					type: i3.ClrPopoverOpenCloseButton,
 					selector: "[clrPopoverOpenCloseButton]",
 					outputs: ["clrPopoverOpenCloseChange"]
 				},
 				{
 					kind: "directive",
-					type: i2.ClrPopoverContent,
+					type: i3.ClrPopoverContent,
 					selector: "[clrPopoverContent]",
 					inputs: [
 						"clrPopoverContent",
@@ -572,7 +571,7 @@ var ClrButtonGroup = class ClrButtonGroup {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrButtonGroup,
 	decorators: [{
@@ -594,9 +593,9 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{ type: ButtonInGroupService },
-		{ type: i2.ClrPopoverService },
-		{ type: i1.ClrCommonStringsService },
-		{ type: i1.ClrDestroyService },
+		{ type: ClrPopoverService },
+		{ type: ClrCommonStringsService },
+		{ type: ClrDestroyService },
 		{ type: ButtonGroupFocusHandler }
 	],
 	propDecorators: {
@@ -627,7 +626,7 @@ var ClrButtonGroupModule = class ClrButtonGroupModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrButtonGroupModule,
 			deps: [],
@@ -637,7 +636,7 @@ var ClrButtonGroupModule = class ClrButtonGroupModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrButtonGroupModule,
 			declarations: [ClrButton, ClrButtonGroup],
@@ -652,7 +651,7 @@ var ClrButtonGroupModule = class ClrButtonGroupModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrButtonGroupModule,
 			imports: [
@@ -665,7 +664,7 @@ var ClrButtonGroupModule = class ClrButtonGroupModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrButtonGroupModule,
 	decorators: [{
@@ -743,17 +742,17 @@ var ClrLoadingButton = class ClrLoadingButton {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrLoadingButton,
-			deps: [{ token: i0.ElementRef }, { token: i0.Renderer2 }],
+			deps: [{ token: ElementRef }, { token: Renderer2 }],
 			target: i0.ɵɵFactoryTarget.Component
 		});
 	}
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrLoadingButton,
 			isStandalone: false,
 			selector: "button[clrLoading]",
@@ -800,7 +799,7 @@ var ClrLoadingButton = class ClrLoadingButton {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrLoadingButton,
 	decorators: [{
@@ -838,7 +837,7 @@ i0.ɵɵngDeclareClassMetadata({
 			changeDetection: ChangeDetectionStrategy.Eager
 		}]
 	}],
-	ctorParameters: () => [{ type: i0.ElementRef }, { type: i0.Renderer2 }],
+	ctorParameters: () => [{ type: ElementRef }, { type: Renderer2 }],
 	propDecorators: {
 		disabled: [{
 			type: Input,
@@ -859,7 +858,7 @@ var ClrLoadingButtonModule = class ClrLoadingButtonModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrLoadingButtonModule,
 			deps: [],
@@ -869,7 +868,7 @@ var ClrLoadingButtonModule = class ClrLoadingButtonModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrLoadingButtonModule,
 			declarations: [ClrLoadingButton],
@@ -880,7 +879,7 @@ var ClrLoadingButtonModule = class ClrLoadingButtonModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrLoadingButtonModule,
 			imports: [CommonModule]
@@ -889,7 +888,7 @@ var ClrLoadingButtonModule = class ClrLoadingButtonModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrLoadingButtonModule,
 	decorators: [{
@@ -908,7 +907,7 @@ var ClrButtonModule = class ClrButtonModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrButtonModule,
 			deps: [],
@@ -918,7 +917,7 @@ var ClrButtonModule = class ClrButtonModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrButtonModule,
 			exports: [ClrLoadingButtonModule, ClrButtonGroupModule]
@@ -927,7 +926,7 @@ var ClrButtonModule = class ClrButtonModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrButtonModule,
 			imports: [ClrLoadingButtonModule, ClrButtonGroupModule]
@@ -936,7 +935,7 @@ var ClrButtonModule = class ClrButtonModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrButtonModule,
 	decorators: [{

@@ -38,7 +38,7 @@ var ClarityModule = class ClarityModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClarityModule,
 			deps: [],
@@ -48,7 +48,7 @@ var ClarityModule = class ClarityModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClarityModule,
 			imports: [ClrIcon],
@@ -80,7 +80,7 @@ var ClarityModule = class ClarityModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClarityModule,
 			imports: [
@@ -111,7 +111,7 @@ var ClarityModule = class ClarityModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClarityModule,
 	decorators: [{

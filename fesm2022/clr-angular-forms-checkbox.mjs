@@ -1,12 +1,11 @@
 import * as i0 from "@angular/core";
-import { Attribute, ChangeDetectionStrategy, Component, ContentChild, ContentChildren, Directive, Inject, InjectionToken, Input, NgModule, Optional, Self, forwardRef } from "@angular/core";
+import { Attribute, ChangeDetectionStrategy, Component, ContentChild, ContentChildren, Directive, ElementRef, Inject, InjectionToken, Injector, Input, NgModule, Optional, Renderer2, Self, ViewContainerRef, forwardRef } from "@angular/core";
+import { NgControl } from "@angular/forms";
 import * as i1$1 from "@clr/angular/forms/common";
-import { ClrAbstractContainer, ClrCommonFormsModule, ClrControlLabel, ContainerIdService, ControlClassService, ControlIdService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
-import * as i2$1 from "rxjs";
+import { ClrAbstractContainer, ClrCommonFormsModule, ClrControlLabel, ContainerIdService, ControlClassService, ControlIdService, LayoutService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
 import { BehaviorSubject } from "rxjs";
-import * as i1 from "@angular/forms";
 import { ClrHostWrappingModule, uniqueIdFactory } from "@clr/angular/utils";
-import * as i2 from "@angular/common";
+import * as i1 from "@angular/common";
 import { CommonModule } from "@angular/common";
 import { ClarityIcons, ClrIcon, errorStandardIcon, successStandardIcon } from "@clr/angular/icon";
 const IS_TOGGLE = new InjectionToken("IS_TOGGLE");
@@ -34,7 +33,7 @@ var ClrCheckboxWrapper = class ClrCheckboxWrapper {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCheckboxWrapper,
 			deps: [{ token: IS_TOGGLE }],
@@ -44,7 +43,7 @@ var ClrCheckboxWrapper = class ClrCheckboxWrapper {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrCheckboxWrapper,
 			isStandalone: false,
 			selector: "clr-checkbox-wrapper,clr-toggle-wrapper",
@@ -88,7 +87,7 @@ var ClrCheckboxWrapper = class ClrCheckboxWrapper {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrCheckboxWrapper,
 	decorators: [{
@@ -113,7 +112,7 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [{
-		type: i2$1.BehaviorSubject,
+		type: BehaviorSubject,
 		decorators: [{
 			type: Inject,
 			args: [IS_TOGGLE]
@@ -147,19 +146,19 @@ var ClrCheckbox = class ClrCheckbox extends WrappedFormControl {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCheckbox,
 			deps: [
-				{ token: i0.ViewContainerRef },
-				{ token: i0.Injector },
+				{ token: ViewContainerRef },
+				{ token: Injector },
 				{
-					token: i1.NgControl,
+					token: NgControl,
 					optional: true,
 					self: true
 				},
-				{ token: i0.Renderer2 },
-				{ token: i0.ElementRef },
+				{ token: Renderer2 },
+				{ token: ElementRef },
 				{
 					token: "clrToggle",
 					attribute: true
@@ -171,7 +170,7 @@ var ClrCheckbox = class ClrCheckbox extends WrappedFormControl {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrCheckbox,
 			isStandalone: false,
 			selector: "[clrCheckbox],[clrToggle]",
@@ -183,7 +182,7 @@ var ClrCheckbox = class ClrCheckbox extends WrappedFormControl {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrCheckbox,
 	decorators: [{
@@ -195,14 +194,14 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i0.ViewContainerRef },
-		{ type: i0.Injector },
+		{ type: ViewContainerRef },
+		{ type: Injector },
 		{
-			type: i1.NgControl,
+			type: NgControl,
 			decorators: [{ type: Self }, { type: Optional }]
 		},
-		{ type: i0.Renderer2 },
-		{ type: i0.ElementRef },
+		{ type: Renderer2 },
+		{ type: ElementRef },
 		{
 			type: void 0,
 			decorators: [{
@@ -248,16 +247,16 @@ var ClrCheckboxContainer = class ClrCheckboxContainer extends ClrAbstractContain
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCheckboxContainer,
 			deps: [
 				{
-					token: i1$1.LayoutService,
+					token: LayoutService,
 					optional: true
 				},
-				{ token: i1$1.ControlClassService },
-				{ token: i1$1.NgControlService }
+				{ token: ControlClassService },
+				{ token: NgControlService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -265,7 +264,7 @@ var ClrCheckboxContainer = class ClrCheckboxContainer extends ClrAbstractContain
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrCheckboxContainer,
 			isStandalone: false,
 			selector: "clr-checkbox-container,clr-toggle-container",
@@ -312,7 +311,7 @@ var ClrCheckboxContainer = class ClrCheckboxContainer extends ClrAbstractContain
 			isInline: true,
 			dependencies: [{
 				kind: "directive",
-				type: i2.NgClass,
+				type: i1.NgClass,
 				selector: "[ngClass]",
 				inputs: ["class", "ngClass"]
 			}, {
@@ -327,7 +326,7 @@ var ClrCheckboxContainer = class ClrCheckboxContainer extends ClrAbstractContain
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrCheckboxContainer,
 	decorators: [{
@@ -372,11 +371,11 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{
-			type: i1$1.LayoutService,
+			type: LayoutService,
 			decorators: [{ type: Optional }]
 		},
-		{ type: i1$1.ControlClassService },
-		{ type: i1$1.NgControlService }
+		{ type: ControlClassService },
+		{ type: NgControlService }
 	],
 	propDecorators: {
 		checkboxes: [{
@@ -393,7 +392,7 @@ var ClrCheckboxModule = class ClrCheckboxModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCheckboxModule,
 			deps: [],
@@ -403,7 +402,7 @@ var ClrCheckboxModule = class ClrCheckboxModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCheckboxModule,
 			declarations: [
@@ -428,7 +427,7 @@ var ClrCheckboxModule = class ClrCheckboxModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrCheckboxModule,
 			imports: [
@@ -443,7 +442,7 @@ var ClrCheckboxModule = class ClrCheckboxModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrCheckboxModule,
 	decorators: [{

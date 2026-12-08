@@ -1,12 +1,11 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, Directive, ElementRef, EventEmitter, HostBinding, Inject, Injectable, Input, NgModule, Optional, Output, PLATFORM_ID, SkipSelf, ViewChild, afterNextRender, inject } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, Directive, ElementRef, EventEmitter, HostBinding, Inject, Injectable, Injector, Input, NgModule, NgZone, Optional, Output, PLATFORM_ID, Renderer2, SkipSelf, TemplateRef, ViewChild, afterNextRender, inject } from "@angular/core";
 import { BehaviorSubject, Subject, asapScheduler, fromEvent, isObservable } from "rxjs";
-import * as i3 from "@angular/common";
+import * as i1 from "@angular/common";
 import { CommonModule, isPlatformBrowser } from "@angular/common";
-import * as i2 from "@clr/angular/utils";
-import { ClrLoadingModule, IfExpandService, Keys, LoadingListener, animateHeight, isKeyEitherLetterOrNumber, measureHeight, noopAnimations, preventArrowKeyScroll, uniqueIdFactory } from "@clr/angular/utils";
+import { ClrCommonStringsService, ClrLoadingModule, IfExpandService, Keys, LoadingListener, animateHeight, isKeyEitherLetterOrNumber, measureHeight, noopAnimations, preventArrowKeyScroll, uniqueIdFactory } from "@clr/angular/utils";
 import { debounceTime, filter, skip } from "rxjs/operators";
-import * as i5 from "@clr/angular/icon";
+import * as i2 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, angleIcon } from "@clr/angular/icon";
 var ClrSelectedState;
 (function(ClrSelectedState) {
@@ -24,7 +23,7 @@ var TreeFeaturesService = class TreeFeaturesService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: TreeFeaturesService,
 			deps: [],
@@ -34,7 +33,7 @@ var TreeFeaturesService = class TreeFeaturesService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: TreeFeaturesService
 		});
@@ -42,7 +41,7 @@ var TreeFeaturesService = class TreeFeaturesService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: TreeFeaturesService,
 	decorators: [{ type: Injectable }]
@@ -179,7 +178,7 @@ var TreeFocusManagerService = class TreeFocusManagerService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: TreeFocusManagerService,
 			deps: [],
@@ -189,7 +188,7 @@ var TreeFocusManagerService = class TreeFocusManagerService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: TreeFocusManagerService
 		});
@@ -197,7 +196,7 @@ var TreeFocusManagerService = class TreeFocusManagerService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: TreeFocusManagerService,
 	decorators: [{ type: Injectable }]
@@ -319,17 +318,17 @@ var ClrTreeNodeLink = class ClrTreeNodeLink {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTreeNodeLink,
-			deps: [{ token: i0.ElementRef }],
+			deps: [{ token: ElementRef }],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
 	}
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrTreeNodeLink,
 			isStandalone: false,
 			selector: ".clr-treenode-link",
@@ -340,7 +339,7 @@ var ClrTreeNodeLink = class ClrTreeNodeLink {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTreeNodeLink,
 	decorators: [{
@@ -350,7 +349,7 @@ i0.ɵɵngDeclareClassMetadata({
 			standalone: false
 		}]
 	}],
-	ctorParameters: () => [{ type: i0.ElementRef }],
+	ctorParameters: () => [{ type: ElementRef }],
 	propDecorators: { tabindex: [{
 		type: HostBinding,
 		args: ["attr.tabindex"]
@@ -394,11 +393,11 @@ var RecursiveChildren = class RecursiveChildren {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: RecursiveChildren,
 			deps: [{ token: TreeFeaturesService }, {
-				token: i2.IfExpandService,
+				token: IfExpandService,
 				optional: true
 			}],
 			target: i0.ɵɵFactoryTarget.Component
@@ -407,7 +406,7 @@ var RecursiveChildren = class RecursiveChildren {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: RecursiveChildren,
 			isStandalone: false,
 			selector: "clr-recursive-children",
@@ -429,7 +428,7 @@ var RecursiveChildren = class RecursiveChildren {
 			isInline: true,
 			dependencies: [{
 				kind: "directive",
-				type: i3.NgTemplateOutlet,
+				type: i1.NgTemplateOutlet,
 				selector: "[ngTemplateOutlet]",
 				inputs: [
 					"ngTemplateOutletContext",
@@ -443,7 +442,7 @@ var RecursiveChildren = class RecursiveChildren {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: RecursiveChildren,
 	decorators: [{
@@ -465,7 +464,7 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [{ type: TreeFeaturesService }, {
-		type: i2.IfExpandService,
+		type: IfExpandService,
 		decorators: [{ type: Optional }]
 	}],
 	propDecorators: {
@@ -728,7 +727,7 @@ var ClrTreeNode = class ClrTreeNode {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTreeNode,
 			deps: [
@@ -739,11 +738,11 @@ var ClrTreeNode = class ClrTreeNode {
 					skipSelf: true
 				},
 				{ token: TreeFeaturesService },
-				{ token: i2.IfExpandService },
-				{ token: i2.ClrCommonStringsService },
+				{ token: IfExpandService },
+				{ token: ClrCommonStringsService },
 				{ token: TreeFocusManagerService },
-				{ token: i0.ElementRef },
-				{ token: i0.Injector }
+				{ token: ElementRef },
+				{ token: Injector }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -751,7 +750,7 @@ var ClrTreeNode = class ClrTreeNode {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrTreeNode,
 			isStandalone: false,
 			selector: "clr-tree-node",
@@ -801,7 +800,7 @@ var ClrTreeNode = class ClrTreeNode {
 			dependencies: [
 				{
 					kind: "directive",
-					type: i3.NgTemplateOutlet,
+					type: i1.NgTemplateOutlet,
 					selector: "[ngTemplateOutlet]",
 					inputs: [
 						"ngTemplateOutletContext",
@@ -811,7 +810,7 @@ var ClrTreeNode = class ClrTreeNode {
 				},
 				{
 					kind: "component",
-					type: i5.ClrIcon,
+					type: i2.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -838,7 +837,7 @@ var ClrTreeNode = class ClrTreeNode {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTreeNode,
 	decorators: [{
@@ -875,11 +874,11 @@ i0.ɵɵngDeclareClassMetadata({
 			decorators: [{ type: Optional }, { type: SkipSelf }]
 		},
 		{ type: TreeFeaturesService },
-		{ type: i2.IfExpandService },
-		{ type: i2.ClrCommonStringsService },
+		{ type: IfExpandService },
+		{ type: ClrCommonStringsService },
 		{ type: TreeFocusManagerService },
-		{ type: i0.ElementRef },
-		{ type: i0.Injector }
+		{ type: ElementRef },
+		{ type: Injector }
 	],
 	propDecorators: {
 		expandable: [{
@@ -996,15 +995,15 @@ var ClrTree = class ClrTree {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTree,
 			deps: [
 				{ token: TreeFeaturesService },
 				{ token: TreeFocusManagerService },
-				{ token: i0.Renderer2 },
-				{ token: i0.ElementRef },
-				{ token: i0.NgZone }
+				{ token: Renderer2 },
+				{ token: ElementRef },
+				{ token: NgZone }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -1012,7 +1011,7 @@ var ClrTree = class ClrTree {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrTree,
 			isStandalone: false,
 			selector: "clr-tree",
@@ -1046,7 +1045,7 @@ var ClrTree = class ClrTree {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTree,
 	decorators: [{
@@ -1071,9 +1070,9 @@ i0.ɵɵngDeclareClassMetadata({
 	ctorParameters: () => [
 		{ type: TreeFeaturesService },
 		{ type: TreeFocusManagerService },
-		{ type: i0.Renderer2 },
-		{ type: i0.ElementRef },
-		{ type: i0.NgZone }
+		{ type: Renderer2 },
+		{ type: ElementRef },
+		{ type: NgZone }
 	],
 	propDecorators: {
 		rootNodes: [{
@@ -1169,13 +1168,13 @@ var ClrRecursiveForOf = class ClrRecursiveForOf {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrRecursiveForOf,
 			deps: [
-				{ token: i0.TemplateRef },
+				{ token: TemplateRef },
 				{ token: TreeFeaturesService },
-				{ token: i0.ChangeDetectorRef }
+				{ token: ChangeDetectorRef }
 			],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
@@ -1183,7 +1182,7 @@ var ClrRecursiveForOf = class ClrRecursiveForOf {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrRecursiveForOf,
 			isStandalone: false,
 			selector: "[clrRecursiveFor][clrRecursiveForOf]",
@@ -1198,7 +1197,7 @@ var ClrRecursiveForOf = class ClrRecursiveForOf {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrRecursiveForOf,
 	decorators: [{
@@ -1209,9 +1208,9 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i0.TemplateRef },
+		{ type: TemplateRef },
 		{ type: TreeFeaturesService },
-		{ type: i0.ChangeDetectorRef }
+		{ type: ChangeDetectorRef }
 	],
 	propDecorators: {
 		nodes: [{
@@ -1237,7 +1236,7 @@ var ClrTreeViewModule = class ClrTreeViewModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTreeViewModule,
 			deps: [],
@@ -1247,7 +1246,7 @@ var ClrTreeViewModule = class ClrTreeViewModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTreeViewModule,
 			declarations: [
@@ -1273,7 +1272,7 @@ var ClrTreeViewModule = class ClrTreeViewModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTreeViewModule,
 			imports: [
@@ -1286,7 +1285,7 @@ var ClrTreeViewModule = class ClrTreeViewModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTreeViewModule,
 	decorators: [{

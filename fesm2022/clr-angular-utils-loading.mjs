@@ -30,7 +30,7 @@ var ClrLoading = class ClrLoading {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrLoading,
 			deps: [{
@@ -43,7 +43,7 @@ var ClrLoading = class ClrLoading {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrLoading,
 			isStandalone: false,
 			selector: "[clrLoading]",
@@ -54,7 +54,7 @@ var ClrLoading = class ClrLoading {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrLoading,
 	decorators: [{
@@ -78,7 +78,7 @@ var ClrLoadingModule = class ClrLoadingModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrLoadingModule,
 			deps: [],
@@ -88,7 +88,7 @@ var ClrLoadingModule = class ClrLoadingModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrLoadingModule,
 			declarations: [ClrLoading],
@@ -99,7 +99,7 @@ var ClrLoadingModule = class ClrLoadingModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrLoadingModule,
 			imports: [CommonModule]
@@ -108,7 +108,7 @@ var ClrLoadingModule = class ClrLoadingModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrLoadingModule,
 	decorators: [{

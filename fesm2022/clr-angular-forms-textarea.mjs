@@ -1,17 +1,16 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, Directive, NgModule, Optional, Self } from "@angular/core";
+import { ChangeDetectionStrategy, Component, Directive, ElementRef, Injector, NgModule, Optional, Renderer2, Self, ViewContainerRef } from "@angular/core";
+import { FormsModule, NgControl } from "@angular/forms";
 import * as i2 from "@clr/angular/forms/common";
 import { ClrAbstractContainer, ClrCommonFormsModule, ControlClassService, ControlIdService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
-import * as i1$1 from "@angular/common";
+import * as i1 from "@angular/common";
 import { CommonModule } from "@angular/common";
-import * as i1 from "@angular/forms";
-import { FormsModule } from "@angular/forms";
 import { ClarityIcons, ClrIcon, errorStandardIcon, successStandardIcon } from "@clr/angular/icon";
 var ClrTextareaContainer = class ClrTextareaContainer extends ClrAbstractContainer {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTextareaContainer,
 			deps: null,
@@ -21,7 +20,7 @@ var ClrTextareaContainer = class ClrTextareaContainer extends ClrAbstractContain
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrTextareaContainer,
 			isStandalone: false,
 			selector: "clr-textarea-container",
@@ -60,7 +59,7 @@ var ClrTextareaContainer = class ClrTextareaContainer extends ClrAbstractContain
 			isInline: true,
 			dependencies: [{
 				kind: "directive",
-				type: i1$1.NgClass,
+				type: i1.NgClass,
 				selector: "[ngClass]",
 				inputs: ["class", "ngClass"]
 			}, {
@@ -75,7 +74,7 @@ var ClrTextareaContainer = class ClrTextareaContainer extends ClrAbstractContain
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTextareaContainer,
 	decorators: [{
@@ -125,19 +124,19 @@ var ClrTextarea = class ClrTextarea extends WrappedFormControl {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTextarea,
 			deps: [
-				{ token: i0.ViewContainerRef },
-				{ token: i0.Injector },
+				{ token: ViewContainerRef },
+				{ token: Injector },
 				{
-					token: i1.NgControl,
+					token: NgControl,
 					optional: true,
 					self: true
 				},
-				{ token: i0.Renderer2 },
-				{ token: i0.ElementRef }
+				{ token: Renderer2 },
+				{ token: ElementRef }
 			],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
@@ -145,7 +144,7 @@ var ClrTextarea = class ClrTextarea extends WrappedFormControl {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrTextarea,
 			isStandalone: false,
 			selector: "[clrTextarea]",
@@ -157,7 +156,7 @@ var ClrTextarea = class ClrTextarea extends WrappedFormControl {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTextarea,
 	decorators: [{
@@ -169,14 +168,14 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i0.ViewContainerRef },
-		{ type: i0.Injector },
+		{ type: ViewContainerRef },
+		{ type: Injector },
 		{
-			type: i1.NgControl,
+			type: NgControl,
 			decorators: [{ type: Self }, { type: Optional }]
 		},
-		{ type: i0.Renderer2 },
-		{ type: i0.ElementRef }
+		{ type: Renderer2 },
+		{ type: ElementRef }
 	]
 });
 var ClrTextareaModule = class ClrTextareaModule {
@@ -186,7 +185,7 @@ var ClrTextareaModule = class ClrTextareaModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTextareaModule,
 			deps: [],
@@ -196,7 +195,7 @@ var ClrTextareaModule = class ClrTextareaModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTextareaModule,
 			declarations: [ClrTextarea, ClrTextareaContainer],
@@ -216,7 +215,7 @@ var ClrTextareaModule = class ClrTextareaModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTextareaModule,
 			imports: [
@@ -231,7 +230,7 @@ var ClrTextareaModule = class ClrTextareaModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTextareaModule,
 	decorators: [{

@@ -1,7 +1,6 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, Directive, HostListener, Inject, Injectable, Input, NgModule, Optional } from "@angular/core";
-import * as i1 from "@clr/angular/popover/common";
-import { ClrIfOpen, ClrPopoverContent, ClrPopoverHostDirective, ClrPopoverModuleNext, ClrPopoverPosition, ClrPopoverType, POPOVER_HOST_ORIGIN, TOOLTIP_POSITIONS } from "@clr/angular/popover/common";
+import { ChangeDetectionStrategy, Component, Directive, ElementRef, HostListener, Inject, Injectable, Input, NgModule, Optional, Renderer2 } from "@angular/core";
+import { ClrIfOpen, ClrPopoverContent, ClrPopoverHostDirective, ClrPopoverModuleNext, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, POPOVER_HOST_ORIGIN, TOOLTIP_POSITIONS } from "@clr/angular/popover/common";
 import { Subject } from "rxjs";
 import { uniqueIdFactory } from "@clr/angular/utils";
 import { CommonModule } from "@angular/common";
@@ -19,7 +18,7 @@ var TooltipIdService = class TooltipIdService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: TooltipIdService,
 			deps: [],
@@ -29,7 +28,7 @@ var TooltipIdService = class TooltipIdService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: TooltipIdService
 		});
@@ -37,7 +36,7 @@ var TooltipIdService = class TooltipIdService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: TooltipIdService,
 	decorators: [{ type: Injectable }]
@@ -72,17 +71,17 @@ var TooltipMouseService = class TooltipMouseService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: TooltipMouseService,
-			deps: [{ token: i1.ClrPopoverService }],
+			deps: [{ token: ClrPopoverService }],
 			target: i0.ɵɵFactoryTarget.Injectable
 		});
 	}
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: TooltipMouseService
 		});
@@ -90,17 +89,17 @@ var TooltipMouseService = class TooltipMouseService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: TooltipMouseService,
 	decorators: [{ type: Injectable }],
-	ctorParameters: () => [{ type: i1.ClrPopoverService }]
+	ctorParameters: () => [{ type: ClrPopoverService }]
 });
 var ClrTooltip = class ClrTooltip {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTooltip,
 			deps: [],
@@ -110,13 +109,13 @@ var ClrTooltip = class ClrTooltip {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrTooltip,
 			isStandalone: false,
 			selector: "clr-tooltip",
 			host: { properties: { "class.clr-tooltip-container": "true" } },
 			providers: [TooltipIdService, TooltipMouseService],
-			hostDirectives: [{ directive: i1.ClrPopoverHostDirective }],
+			hostDirectives: [{ directive: ClrPopoverHostDirective }],
 			ngImport: i0,
 			template: `<ng-content></ng-content>`,
 			isInline: true,
@@ -126,7 +125,7 @@ var ClrTooltip = class ClrTooltip {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTooltip,
 	decorators: [{
@@ -168,14 +167,14 @@ var ClrTooltipTrigger = class ClrTooltipTrigger {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTooltipTrigger,
 			deps: [
-				{ token: i1.ClrPopoverService },
+				{ token: ClrPopoverService },
 				{ token: TooltipIdService },
 				{ token: TooltipMouseService },
-				{ token: i0.ElementRef }
+				{ token: ElementRef }
 			],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
@@ -183,7 +182,7 @@ var ClrTooltipTrigger = class ClrTooltipTrigger {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrTooltipTrigger,
 			isStandalone: false,
 			selector: "[clrTooltipTrigger]",
@@ -207,7 +206,7 @@ var ClrTooltipTrigger = class ClrTooltipTrigger {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTooltipTrigger,
 	decorators: [{
@@ -224,10 +223,10 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i1.ClrPopoverService },
+		{ type: ClrPopoverService },
 		{ type: TooltipIdService },
 		{ type: TooltipMouseService },
-		{ type: i0.ElementRef }
+		{ type: ElementRef }
 	],
 	propDecorators: {
 		showTooltip: [{
@@ -314,7 +313,7 @@ var ClrTooltipContent = class ClrTooltipContent {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTooltipContent,
 			deps: [
@@ -323,11 +322,11 @@ var ClrTooltipContent = class ClrTooltipContent {
 					optional: true
 				},
 				{ token: TooltipIdService },
-				{ token: i0.ElementRef },
-				{ token: i0.Renderer2 },
-				{ token: i1.ClrPopoverService },
+				{ token: ElementRef },
+				{ token: Renderer2 },
+				{ token: ClrPopoverService },
 				{ token: TooltipMouseService },
-				{ token: i1.ClrPopoverContent }
+				{ token: ClrPopoverContent }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -335,7 +334,7 @@ var ClrTooltipContent = class ClrTooltipContent {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrTooltipContent,
 			isStandalone: false,
 			selector: "clr-tooltip-content",
@@ -356,7 +355,7 @@ var ClrTooltipContent = class ClrTooltipContent {
 					"id": "id"
 				}
 			},
-			hostDirectives: [{ directive: i1.ClrPopoverContent }],
+			hostDirectives: [{ directive: ClrPopoverContent }],
 			ngImport: i0,
 			template: `<ng-content></ng-content>`,
 			isInline: true,
@@ -366,7 +365,7 @@ var ClrTooltipContent = class ClrTooltipContent {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTooltipContent,
 	decorators: [{
@@ -387,18 +386,18 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{
-			type: i0.ElementRef,
+			type: ElementRef,
 			decorators: [{ type: Optional }, {
 				type: Inject,
 				args: [POPOVER_HOST_ORIGIN]
 			}]
 		},
 		{ type: TooltipIdService },
-		{ type: i0.ElementRef },
-		{ type: i0.Renderer2 },
-		{ type: i1.ClrPopoverService },
+		{ type: ElementRef },
+		{ type: Renderer2 },
+		{ type: ClrPopoverService },
 		{ type: TooltipMouseService },
-		{ type: i1.ClrPopoverContent }
+		{ type: ClrPopoverContent }
 	],
 	propDecorators: {
 		id: [{ type: Input }],
@@ -429,7 +428,7 @@ var ClrTooltipModule = class ClrTooltipModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTooltipModule,
 			deps: [],
@@ -439,7 +438,7 @@ var ClrTooltipModule = class ClrTooltipModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTooltipModule,
 			declarations: [
@@ -464,7 +463,7 @@ var ClrTooltipModule = class ClrTooltipModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrTooltipModule,
 			imports: [
@@ -477,7 +476,7 @@ var ClrTooltipModule = class ClrTooltipModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrTooltipModule,
 	decorators: [{

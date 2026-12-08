@@ -1,13 +1,12 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, ContentChild, Directive, HostListener, NgModule, Optional, Self, forwardRef } from "@angular/core";
-import * as i1 from "@clr/angular/forms/common";
-import { ClrAbstractContainer, ClrCommonFormsModule, ControlClassService, ControlIdService, FormsFocusService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
-import * as i2$1 from "@angular/common";
+import { ChangeDetectionStrategy, Component, ContentChild, Directive, ElementRef, HostListener, Injector, NgModule, Optional, Renderer2, Self, ViewContainerRef, forwardRef } from "@angular/core";
+import { FormsModule, NgControl } from "@angular/forms";
+import * as i3 from "@clr/angular/forms/common";
+import { ClrAbstractContainer, ClrCommonFormsModule, ControlClassService, ControlIdService, FormsFocusService, LayoutService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
+import * as i1 from "@angular/common";
 import { CommonModule } from "@angular/common";
-import * as i3 from "@clr/angular/icon";
+import * as i2 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, errorStandardIcon, minusIcon, plusIcon, successStandardIcon } from "@clr/angular/icon";
-import * as i2 from "@angular/forms";
-import { FormsModule } from "@angular/forms";
 var ClrNumberInputContainer = class ClrNumberInputContainer extends ClrAbstractContainer {
 	constructor(controlClassService, layoutService, ngControlService, focusService) {
 		super(layoutService, controlClassService, ngControlService);
@@ -20,17 +19,17 @@ var ClrNumberInputContainer = class ClrNumberInputContainer extends ClrAbstractC
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrNumberInputContainer,
 			deps: [
-				{ token: i1.ControlClassService },
+				{ token: ControlClassService },
 				{
-					token: i1.LayoutService,
+					token: LayoutService,
 					optional: true
 				},
-				{ token: i1.NgControlService },
-				{ token: i1.FormsFocusService }
+				{ token: NgControlService },
+				{ token: FormsFocusService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -38,7 +37,7 @@ var ClrNumberInputContainer = class ClrNumberInputContainer extends ClrAbstractC
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrNumberInputContainer,
 			isStandalone: false,
 			selector: "clr-number-input-container",
@@ -107,13 +106,13 @@ var ClrNumberInputContainer = class ClrNumberInputContainer extends ClrAbstractC
 			dependencies: [
 				{
 					kind: "directive",
-					type: i2$1.NgClass,
+					type: i1.NgClass,
 					selector: "[ngClass]",
 					inputs: ["class", "ngClass"]
 				},
 				{
 					kind: "component",
-					type: i3.ClrIcon,
+					type: i2.ClrIcon,
 					selector: "clr-icon, cds-icon",
 					inputs: [
 						"shape",
@@ -129,7 +128,7 @@ var ClrNumberInputContainer = class ClrNumberInputContainer extends ClrAbstractC
 				},
 				{
 					kind: "directive",
-					type: i1.ClrControlLabel,
+					type: i3.ClrControlLabel,
 					selector: "label",
 					inputs: ["id", "for"]
 				}
@@ -140,7 +139,7 @@ var ClrNumberInputContainer = class ClrNumberInputContainer extends ClrAbstractC
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrNumberInputContainer,
 	decorators: [{
@@ -205,13 +204,13 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i1.ControlClassService },
+		{ type: ControlClassService },
 		{
-			type: i1.LayoutService,
+			type: LayoutService,
 			decorators: [{ type: Optional }]
 		},
-		{ type: i1.NgControlService },
-		{ type: i1.FormsFocusService }
+		{ type: NgControlService },
+		{ type: FormsFocusService }
 	],
 	propDecorators: { input: [{
 		type: ContentChild,
@@ -267,23 +266,23 @@ var ClrNumberInput = class ClrNumberInput extends WrappedFormControl {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrNumberInput,
 			deps: [
 				{
-					token: i1.FormsFocusService,
+					token: FormsFocusService,
 					optional: true
 				},
-				{ token: i0.ViewContainerRef },
-				{ token: i0.Injector },
+				{ token: ViewContainerRef },
+				{ token: Injector },
 				{
-					token: i2.NgControl,
+					token: NgControl,
 					optional: true,
 					self: true
 				},
-				{ token: i0.Renderer2 },
-				{ token: i0.ElementRef }
+				{ token: Renderer2 },
+				{ token: ElementRef }
 			],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
@@ -291,7 +290,7 @@ var ClrNumberInput = class ClrNumberInput extends WrappedFormControl {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrNumberInput,
 			isStandalone: false,
 			selector: "input[type=\"number\"][clrNumberInput]",
@@ -309,7 +308,7 @@ var ClrNumberInput = class ClrNumberInput extends WrappedFormControl {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrNumberInput,
 	decorators: [{
@@ -325,17 +324,17 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{
-			type: i1.FormsFocusService,
+			type: FormsFocusService,
 			decorators: [{ type: Optional }]
 		},
-		{ type: i0.ViewContainerRef },
-		{ type: i0.Injector },
+		{ type: ViewContainerRef },
+		{ type: Injector },
 		{
-			type: i2.NgControl,
+			type: NgControl,
 			decorators: [{ type: Self }, { type: Optional }]
 		},
-		{ type: i0.Renderer2 },
-		{ type: i0.ElementRef }
+		{ type: Renderer2 },
+		{ type: ElementRef }
 	],
 	propDecorators: { triggerFocus: [{
 		type: HostListener,
@@ -349,7 +348,7 @@ var ClrNumberInputModule = class ClrNumberInputModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrNumberInputModule,
 			deps: [],
@@ -359,7 +358,7 @@ var ClrNumberInputModule = class ClrNumberInputModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrNumberInputModule,
 			declarations: [ClrNumberInput, ClrNumberInputContainer],
@@ -379,7 +378,7 @@ var ClrNumberInputModule = class ClrNumberInputModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrNumberInputModule,
 			imports: [
@@ -394,7 +393,7 @@ var ClrNumberInputModule = class ClrNumberInputModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrNumberInputModule,
 	decorators: [{

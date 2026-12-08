@@ -1,9 +1,8 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Directive, EventEmitter, HostBinding, Inject, Injectable, Injector, Input, NgModule, Optional, Output, ViewChild, afterNextRender, inject } from "@angular/core";
-import * as i1 from "@clr/angular/utils";
-import { ClrConditionalModule, ClrFocusOnViewInitModule, IfExpandService, animateHeight, measureHeight, noopAnimations, uniqueIdFactory } from "@clr/angular/utils";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Directive, ElementRef, EventEmitter, HostBinding, Inject, Injectable, Injector, Input, NgModule, Optional, Output, ViewChild, afterNextRender, inject } from "@angular/core";
+import { ClrCommonStringsService, ClrConditionalModule, ClrFocusOnViewInitModule, IfExpandService, animateHeight, measureHeight, noopAnimations, uniqueIdFactory } from "@clr/angular/utils";
 import { Subject, fromEvent } from "rxjs";
-import * as i5 from "@clr/angular/icon";
+import * as i1 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, angleDoubleIcon, angleIcon } from "@clr/angular/icon";
 import { takeUntil } from "rxjs/operators";
 import { CommonModule } from "@angular/common";
@@ -11,7 +10,7 @@ var ClrVerticalNavGroupChildren = class ClrVerticalNavGroupChildren {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrVerticalNavGroupChildren,
 			deps: [],
@@ -21,7 +20,7 @@ var ClrVerticalNavGroupChildren = class ClrVerticalNavGroupChildren {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrVerticalNavGroupChildren,
 			isStandalone: false,
 			selector: "clr-vertical-nav-group-children",
@@ -34,7 +33,7 @@ var ClrVerticalNavGroupChildren = class ClrVerticalNavGroupChildren {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrVerticalNavGroupChildren,
 	decorators: [{
@@ -46,42 +45,6 @@ i0.ɵɵngDeclareClassMetadata({
 			changeDetection: ChangeDetectionStrategy.Eager
 		}]
 	}]
-});
-var VerticalNavGroupService = class VerticalNavGroupService {
-	constructor() {
-		this._expandChange = new Subject();
-	}
-	get expandChange() {
-		return this._expandChange.asObservable();
-	}
-	expand() {
-		this._expandChange.next(true);
-	}
-	static {
-		this.ɵfac = i0.ɵɵngDeclareFactory({
-			minVersion: "12.0.0",
-			version: "22.3.0",
-			ngImport: i0,
-			type: VerticalNavGroupService,
-			deps: [],
-			target: i0.ɵɵFactoryTarget.Injectable
-		});
-	}
-	static {
-		this.ɵprov = i0.ɵɵngDeclareInjectable({
-			minVersion: "12.0.0",
-			version: "22.3.0",
-			ngImport: i0,
-			type: VerticalNavGroupService
-		});
-	}
-};
-i0.ɵɵngDeclareClassMetadata({
-	minVersion: "12.0.0",
-	version: "22.3.0",
-	ngImport: i0,
-	type: VerticalNavGroupService,
-	decorators: [{ type: Injectable }]
 });
 var VerticalNavGroupRegistrationService = class VerticalNavGroupRegistrationService {
 	constructor() {
@@ -96,7 +59,7 @@ var VerticalNavGroupRegistrationService = class VerticalNavGroupRegistrationServ
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: VerticalNavGroupRegistrationService,
 			deps: [],
@@ -106,7 +69,7 @@ var VerticalNavGroupRegistrationService = class VerticalNavGroupRegistrationServ
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: VerticalNavGroupRegistrationService
 		});
@@ -114,9 +77,45 @@ var VerticalNavGroupRegistrationService = class VerticalNavGroupRegistrationServ
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: VerticalNavGroupRegistrationService,
+	decorators: [{ type: Injectable }]
+});
+var VerticalNavGroupService = class VerticalNavGroupService {
+	constructor() {
+		this._expandChange = new Subject();
+	}
+	get expandChange() {
+		return this._expandChange.asObservable();
+	}
+	expand() {
+		this._expandChange.next(true);
+	}
+	static {
+		this.ɵfac = i0.ɵɵngDeclareFactory({
+			minVersion: "12.0.0",
+			version: "22.3.2",
+			ngImport: i0,
+			type: VerticalNavGroupService,
+			deps: [],
+			target: i0.ɵɵFactoryTarget.Injectable
+		});
+	}
+	static {
+		this.ɵprov = i0.ɵɵngDeclareInjectable({
+			minVersion: "12.0.0",
+			version: "22.3.2",
+			ngImport: i0,
+			type: VerticalNavGroupService
+		});
+	}
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.3.2",
+	ngImport: i0,
+	type: VerticalNavGroupService,
 	decorators: [{ type: Injectable }]
 });
 var VerticalNavService = class VerticalNavService {
@@ -157,7 +156,7 @@ var VerticalNavService = class VerticalNavService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: VerticalNavService,
 			deps: [],
@@ -167,7 +166,7 @@ var VerticalNavService = class VerticalNavService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: VerticalNavService
 		});
@@ -175,7 +174,7 @@ var VerticalNavService = class VerticalNavService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: VerticalNavService,
 	decorators: [{ type: Injectable }]
@@ -284,15 +283,15 @@ var ClrVerticalNavGroup = class ClrVerticalNavGroup {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrVerticalNavGroup,
 			deps: [
-				{ token: i1.IfExpandService },
+				{ token: IfExpandService },
 				{ token: VerticalNavGroupRegistrationService },
 				{ token: VerticalNavGroupService },
 				{ token: VerticalNavService },
-				{ token: i1.ClrCommonStringsService }
+				{ token: ClrCommonStringsService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -300,7 +299,7 @@ var ClrVerticalNavGroup = class ClrVerticalNavGroup {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrVerticalNavGroup,
 			isStandalone: false,
 			selector: "clr-vertical-nav-group",
@@ -322,7 +321,7 @@ var ClrVerticalNavGroup = class ClrVerticalNavGroup {
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<div class=\"nav-group-content\">\n  <ng-content select=\"[clrVerticalNavLink]\"></ng-content>\n  <button class=\"nav-group-trigger\" type=\"button\" [attr.aria-expanded]=\"expanded\" (click)=\"toggleExpand()\">\n    <ng-content select=\"[clrVerticalNavIcon]\"></ng-content>\n    <div class=\"nav-group-text\">\n      <ng-content></ng-content>\n    </div>\n    <cds-icon shape=\"angle\" class=\"nav-group-trigger-icon\" [direction]=\"expanded ? 'down' : 'right'\"></cds-icon>\n  </button>\n</div>\n<div\n  #children\n  class=\"nav-group-children\"\n  [class.is-expanded]=\"expanded\"\n  (animate.enter)=\"animatesChildren = !noopAnimations\"\n>\n  <ng-content select=\"[clrIfExpanded], clr-vertical-nav-group-children\"></ng-content>\n</div>\n",
 			dependencies: [{
 				kind: "component",
-				type: i5.ClrIcon,
+				type: i1.ClrIcon,
 				selector: "clr-icon, cds-icon",
 				inputs: [
 					"shape",
@@ -342,7 +341,7 @@ var ClrVerticalNavGroup = class ClrVerticalNavGroup {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrVerticalNavGroup,
 	decorators: [{
@@ -357,11 +356,11 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i1.IfExpandService },
+		{ type: IfExpandService },
 		{ type: VerticalNavGroupRegistrationService },
 		{ type: VerticalNavGroupService },
 		{ type: VerticalNavService },
-		{ type: i1.ClrCommonStringsService }
+		{ type: ClrCommonStringsService }
 	],
 	propDecorators: {
 		expandedChange: [{
@@ -398,7 +397,7 @@ var VerticalNavIconService = class VerticalNavIconService {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: VerticalNavIconService,
 			deps: [],
@@ -408,7 +407,7 @@ var VerticalNavIconService = class VerticalNavIconService {
 	static {
 		this.ɵprov = i0.ɵɵngDeclareInjectable({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: VerticalNavIconService
 		});
@@ -416,7 +415,7 @@ var VerticalNavIconService = class VerticalNavIconService {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: VerticalNavIconService,
 	decorators: [{ type: Injectable }]
@@ -464,14 +463,14 @@ var ClrVerticalNav = class ClrVerticalNav {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrVerticalNav,
 			deps: [
 				{ token: VerticalNavService },
 				{ token: VerticalNavIconService },
 				{ token: VerticalNavGroupRegistrationService },
-				{ token: i1.ClrCommonStringsService }
+				{ token: ClrCommonStringsService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -479,7 +478,7 @@ var ClrVerticalNav = class ClrVerticalNav {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "17.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrVerticalNav,
 			isStandalone: false,
 			selector: "clr-vertical-nav",
@@ -506,7 +505,7 @@ var ClrVerticalNav = class ClrVerticalNav {
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n@if (collapsible) {\n<button\n  type=\"button\"\n  class=\"nav-trigger\"\n  [class.on-collapse]=\"collapsed\"\n  [attr.aria-controls]=\"contentId\"\n  [attr.aria-expanded]=\"ariaExpanded\"\n  [attr.aria-label]=\"toggleLabel || commonStrings.keys.verticalNavToggle\"\n  (click)=\"toggleByButton()\"\n>\n  <cds-icon shape=\"angle-double\" class=\"nav-trigger-icon\" [direction]=\"(collapsed) ? 'right' : 'left'\"></cds-icon>\n</button>\n}\n<div [id]=\"contentId\" class=\"nav-content\">\n  <ng-content></ng-content>\n  @if (collapsible && collapsed) {\n  <button\n    type=\"button\"\n    (click)=\"collapsed = false\"\n    class=\"nav-btn\"\n    aria-hidden=\"true\"\n    tabindex=\"-1\"\n    [attr.aria-controls]=\"contentId\"\n    [attr.aria-label]=\"toggleLabel || commonStrings.keys.verticalNavToggle\"\n  ></button>\n  }\n</div>\n",
 			dependencies: [{
 				kind: "component",
-				type: i5.ClrIcon,
+				type: i1.ClrIcon,
 				selector: "clr-icon, cds-icon",
 				inputs: [
 					"shape",
@@ -526,7 +525,7 @@ var ClrVerticalNav = class ClrVerticalNav {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrVerticalNav,
 	decorators: [{
@@ -553,7 +552,7 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: VerticalNavService },
 		{ type: VerticalNavIconService },
 		{ type: VerticalNavGroupRegistrationService },
-		{ type: i1.ClrCommonStringsService }
+		{ type: ClrCommonStringsService }
 	],
 	propDecorators: {
 		toggleLabel: [{
@@ -588,12 +587,12 @@ var ClrVerticalNavLink = class ClrVerticalNavLink {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrVerticalNavLink,
 			deps: [
-				{ token: i0.ElementRef },
-				{ token: i0.ChangeDetectorRef },
+				{ token: ElementRef },
+				{ token: ChangeDetectorRef },
 				{
 					token: VerticalNavGroupService,
 					optional: true
@@ -605,7 +604,7 @@ var ClrVerticalNavLink = class ClrVerticalNavLink {
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrVerticalNavLink,
 			isStandalone: false,
 			selector: "[clrVerticalNavLink]",
@@ -624,7 +623,7 @@ var ClrVerticalNavLink = class ClrVerticalNavLink {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrVerticalNavLink,
 	decorators: [{
@@ -643,8 +642,8 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: i0.ElementRef },
-		{ type: i0.ChangeDetectorRef },
+		{ type: ElementRef },
+		{ type: ChangeDetectorRef },
 		{
 			type: VerticalNavGroupService,
 			decorators: [{ type: Optional }, {
@@ -665,7 +664,7 @@ var ClrVerticalNavIcon = class ClrVerticalNavIcon {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrVerticalNavIcon,
 			deps: [{ token: VerticalNavIconService }],
@@ -675,7 +674,7 @@ var ClrVerticalNavIcon = class ClrVerticalNavIcon {
 	static {
 		this.ɵdir = i0.ɵɵngDeclareDirective({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			type: ClrVerticalNavIcon,
 			isStandalone: false,
 			selector: "[clrVerticalNavIcon]",
@@ -686,7 +685,7 @@ var ClrVerticalNavIcon = class ClrVerticalNavIcon {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrVerticalNavIcon,
 	decorators: [{
@@ -713,7 +712,7 @@ var ClrVerticalNavModule = class ClrVerticalNavModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrVerticalNavModule,
 			deps: [],
@@ -723,7 +722,7 @@ var ClrVerticalNavModule = class ClrVerticalNavModule {
 	static {
 		this.ɵmod = i0.ɵɵngDeclareNgModule({
 			minVersion: "14.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrVerticalNavModule,
 			declarations: [
@@ -754,7 +753,7 @@ var ClrVerticalNavModule = class ClrVerticalNavModule {
 	static {
 		this.ɵinj = i0.ɵɵngDeclareInjector({
 			minVersion: "12.0.0",
-			version: "22.3.0",
+			version: "22.3.2",
 			ngImport: i0,
 			type: ClrVerticalNavModule,
 			imports: [
@@ -770,7 +769,7 @@ var ClrVerticalNavModule = class ClrVerticalNavModule {
 };
 i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
-	version: "22.3.0",
+	version: "22.3.2",
 	ngImport: i0,
 	type: ClrVerticalNavModule,
 	decorators: [{
