@@ -50,7 +50,7 @@ import { ClrDropdown, ClrDropdownModule } from '@clr/angular/popover/dropdown';
   `,
 })
 export class DropdownContextMenuDemo {
-  @ViewChild('contextDropdown', { static: true }) dropdown: ClrDropdown;
+  @ViewChild('contextDropdown', { static: true }) dropdown!: ClrDropdown;
 
   onContextMenu(event: MouseEvent) {
     event.preventDefault();

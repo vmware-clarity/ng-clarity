@@ -18,7 +18,7 @@ import { ClarityIcons, ClrIcon, ellipsisVerticalIcon } from '@clr/angular/icon';
   templateUrl: 'button-menu.html',
 })
 export class ButtonMenuDemoComponent {
-  @ViewChild('demoMenu') demoMenu: MenuComponent;
+  @ViewChild('demoMenu') demoMenu!: MenuComponent;
 
   constructor() {
     ClarityIcons.addIcons(ellipsisVerticalIcon);

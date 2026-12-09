@@ -41,6 +41,6 @@ import { NgControlService } from './providers/ng-control.service';
   },
   providers: [NgControlService, ControlIdService, ControlClassService],
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrControlContainer extends ClrAbstractContainer {}

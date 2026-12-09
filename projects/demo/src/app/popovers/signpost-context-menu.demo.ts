@@ -30,7 +30,7 @@ import { ClrSignpost, ClrSignpostModule } from '@clr/angular/popover/signpost';
   `,
 })
 export class SignpostContextMenuDemo {
-  @ViewChild('signpost', { static: true }) signpost: ClrSignpost;
+  @ViewChild('signpost', { static: true }) signpost!: ClrSignpost;
 
   lastPoint: { x: number; y: number } | null = null;
 
