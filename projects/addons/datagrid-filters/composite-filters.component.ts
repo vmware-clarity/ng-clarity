@@ -385,7 +385,7 @@ export class CompositeFiltersComponent implements OnInit, OnChanges {
     }
   }
 
-  onFilterCriteriaChange(propertyFilter: PropertyFilter) {
+  onFilterCriteriaChange(propertyFilter: PropertyFilter | undefined) {
     if (propertyFilter) {
       if (propertyFilter.criteria.length > 0) {
         // One filter per field: replace the field's filter, or add it when the field has none yet.
@@ -526,8 +526,10 @@ export class CompositeFiltersComponent implements OnInit, OnChanges {
     }
   }
 
-  protected filterFor(property: FilterablePropertyDefinition): PropertyFilter | undefined {
-    return this.propertyFilters.find(filter => filter.criteria[0]?.filterableProperty.property === property.property);
+  protected filterFor(property: FilterablePropertyDefinition): PropertyFilter {
+    return this.propertyFilters.find(
+      filter => filter.criteria[0]?.filterableProperty.property === property.property
+    ) as PropertyFilter;
   }
 
   protected clearFilter(property: FilterablePropertyDefinition): void {
