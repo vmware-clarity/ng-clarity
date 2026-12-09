@@ -786,6 +786,9 @@ i0.ɵɵngDeclareClassMetadata({
 	}
 });
 var MockDatagridCellContainerComponent = class MockDatagridCellContainerComponent {
+	constructor() {
+		this.componentRef = null;
+	}
 	ngOnInit() {
 		if (this.column.columnRenderer) {
 			this.componentRef = this.container.createComponent(this.column.columnRenderer);
@@ -2178,7 +2181,7 @@ var TabsHelper = class {
 		return this.component.tabsService.activeTab;
 	}
 	getActiveTabIndex() {
-		return this.component.tabLinkDirectives.findIndex((tabLink) => tabLink.tabLinkId === this.component.tabsService.activeTab.tabLink.tabLinkId);
+		return this.component.tabLinkDirectives.findIndex((tabLink) => tabLink.tabLinkId === this.getActiveTab().tabLink.tabLinkId);
 	}
 	getActiveTabContentElement() {
 		const evr = this.getActiveTab().tabContent["viewRef"];

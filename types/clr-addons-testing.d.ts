@@ -853,7 +853,7 @@ export declare class MockStepModel implements StepModel {
   mockPropertyValue: string;
   isActivated: boolean;
   isValidated: boolean;
-  readyToComplete: boolean;
+  readyToComplete?: boolean;
   validationState: StepValidationState;
   constructor(mockPropertyValue: string);
 }
