@@ -55,7 +55,8 @@ released.
 
 | Version | Status             | Released           | Support Ends                   |
 | ------- | ------------------ | ------------------ | ------------------------------ |
-| v18     | Actively Supported | April 14, 2026     | 6 months after v19 is released |
+| v19     | Actively Supported | December 18, 2026  | 6 months after v20 is released |
+| v18     | Actively Supported | April 14, 2026     | June 18, 2027                  |
 | v17     | Out of support     | February 15, 2024  | April 14, 2026                 |
 | v16     | Out of support     | September 28, 2023 | August 15, 2024                |
 | v15     | Out of support     | February 21, 2023  | March 28, 2024                 |
@@ -69,20 +70,20 @@ released.
 
 ## Clarity Design System and Angular Compatibility
 
-| Clarity Version | Angular Version | Status             |
-| --------------- | --------------- | ------------------ |
-| v19             | v22             | Actively supported |
-| v18             | v21 - v22\*     | Actively supported |
-| v17             | v15 - v19\*     | Out of support     |
-| v16             | v15 - v17\*     | Out of support     |
-| v15             | v15 - v16       | Out of support     |
-| v13             | v13 - v16       | Out of support     |
-| v12             | v12             | Out of support     |
-| v5              | v11             | Out of support     |
-| v4              | v10             | Out of support     |
-| v3              | v9              | Out of support     |
-| v2              | v8              | Out of support     |
-| v1              | v7              | Out of support     |
+| Clarity Version | Angular Version | Status             | Built with TS |
+| --------------- | --------------- | ------------------ | ------------- |
+| v19             | v22             | Actively supported | v6.0          |
+| v18             | v21 - v22\*     | Actively supported | v5.9          |
+| v17             | v15 - v19\*     | Out of support     | v4.8          |
+| v16             | v15 - v17\*     | Out of support     | v4.8          |
+| v15             | v15 - v16       | Out of support     | v4.8          |
+| v13             | v13 - v16       | Out of support     | v4.4          |
+| v12             | v12             | Out of support     | v4.2          |
+| v5              | v11             | Out of support     | -             |
+| v4              | v10             | Out of support     | -             |
+| v3              | v9              | Out of support     | -             |
+| v2              | v8              | Out of support     | -             |
+| v1              | v7              | Out of support     | -             |
 
 - Angular 17 is supported as of v16.4.0.
 - Angular 18 is supported as of v17.3.0.
