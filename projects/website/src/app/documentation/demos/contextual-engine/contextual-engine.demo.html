@@ -11,6 +11,14 @@
       it. One call returns the route, and the controls and content on the page with their labels and state.
     </p>
 
+    <figure id="architecture" class="clr-mt-24px">
+      <img
+        src="/assets/images/contextual-engine-architecture.svg"
+        alt="Your application's components and DOM feed Clarity's context providers and DOM extractors. Clarity's context help engine passes the context through the chat adapter to the AI chat component, and sends actions to action handlers and DOM writers that update the page."
+        style="width: 100%; height: auto"
+      />
+    </figure>
+
     <h2 id="when-to-use" class="clr-mt-48px" cds-text="title">When to use it</h2>
     <ul class="list" cds-text="body" cds-layout="m-t:md m-l:lg">
       <li>An assistant answers questions about the current page, such as "why can't I save this form?".</li>
@@ -41,7 +49,8 @@
       </li>
       <li>
         Your own components can add state the DOM does not show, such as a picker's options while it is closed. See
-        <a routerLink="/documentation/contextual-engine/code" fragment="element-context">Publish a component's state</a
+        <a routerLink="/documentation/contextual-engine/code" fragment="context-provider"
+          >Provide a component's context</a
         >.
       </li>
       <li>
