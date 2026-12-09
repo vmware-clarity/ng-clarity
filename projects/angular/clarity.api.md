@@ -1401,6 +1401,7 @@ export class ClrBreadcrumbs {
 
 // @public (undocumented)
 export class ClrBreadcrumbsModule {
+    constructor();
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrBreadcrumbsModule, never>;
     // (undocumented)
