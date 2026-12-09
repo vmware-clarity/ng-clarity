@@ -78,10 +78,14 @@ removed.
 TypeScript files, it:
 
 - renames `ClrPopoverModuleNext` to `ClrPopoverCommonModule`,
+- moves named imports and re-exports from the `@clr/angular` root to the entry points that own the symbols, for
+  example `import { ClrModalModule } from '@clr/angular'` becomes
+  `import { ClrModalModule } from '@clr/angular/modal'`. `ClarityModule` stays on the root,
+- adds a TODO comment above `import * as ... from '@clr/angular'`, which it can't split,
 - adds a TODO comment above the `@clr/angular` import in files that use `ClarityModule`.
 
-The migration does not change root imports. TypeScript does not report them as deprecated. To find them, add this
-rule to your ESLint config:
+TypeScript does not report root imports as deprecated. To find any that are left, add this rule to your ESLint
+config:
 
 ```js
 'no-restricted-imports': [

@@ -16,7 +16,7 @@
       "factory": "./migration-v19/index#migrate"
     },
     "migrate-v19": {
-      "description": "Applies automated @clr/angular v18→v19 source migrations (ClrPopoverModuleNext rename, ClarityModule TODO). Run with: ng generate @clr/angular:migrate-v19",
+      "description": "Applies automated @clr/angular v18→v19 source migrations (ClrPopoverModuleNext rename, root imports to entry points, ClarityModule TODO). Run with: ng generate @clr/angular:migrate-v19",
       "factory": "./migration-v19/index#migrate"
     }
   }
