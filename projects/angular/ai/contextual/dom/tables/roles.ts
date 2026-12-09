@@ -97,7 +97,7 @@ export const ARIA_ROLES: ReadonlySet<string> = new Set([
   'treeitem',
 ]);
 
-/** Implicit ARIA role per HTML element, per HTML-AAM. Attribute-dependent ones are in `resolveRole`. */
+/** Implicit ARIA role per HTML element, for a subset of HTML-AAM. Attribute-dependent ones are in `resolveRole`. */
 export const IMPLICIT_ROLES_BY_TAG: Readonly<Record<string, string>> = {
   article: 'article',
   aside: 'complementary',
@@ -169,7 +169,7 @@ export const SUGGESTING_INPUT_TYPES: ReadonlySet<string> = new Set(['text', 'sea
 
 export const ROLELESS_INPUT_TYPES: ReadonlySet<string> = new Set(['hidden', 'color']);
 
-/** Roles named from their own text (ARIA "name from contents"). */
+/** Roles this library names from their own text: ARIA's "name from contents" roles and a few more, such as `alert`. */
 export const NAME_FROM_CONTENTS: ReadonlySet<string> = new Set([
   'alert',
   'button',
@@ -227,7 +227,7 @@ export const TEXT_ENTRY_ROLES: ReadonlySet<string> = new Set(['textbox', 'search
 
 export const PRESENTATIONAL_ROLES: ReadonlySet<string> = new Set(['presentation', 'none']);
 
-/** Roles holding a value the user sets; also the `forms` category, with `form`. */
+/** Roles holding a value the user sets. */
 export const WRITABLE_ROLES: ReadonlySet<string> = new Set([
   'textbox',
   'searchbox',

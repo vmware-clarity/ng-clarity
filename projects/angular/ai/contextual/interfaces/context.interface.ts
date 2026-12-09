@@ -7,15 +7,18 @@
 
 /** Compact, serializable description of one piece of UI at the moment of the snapshot. */
 export interface ClrComponentContext {
-  /** ARIA role, e.g. `'dialog'` or `'grid'`; `'generic'` without one, `'text'` for prose, or an annotation's type. */
+  /**
+   * ARIA role, e.g. `'dialog'` or `'grid'`; `'generic'` without one, `'text'` for prose, `'frame'` for an iframe, or an
+   * annotation's type.
+   */
   type: string;
   /** Tag name when it adds to the role, e.g. the `clr-modal` rendering a dialog. */
   element?: string;
-  /** Human-readable label: a title, heading or accessible name. */
+  /** Human-readable label: a title, heading or accessible name, cut to 100 characters. */
   label?: string;
   /** Current state that is relevant right now, e.g. `{ open: true }` or `{ checked: true }`. */
   state?: Record<string, unknown>;
-  /** Nested contexts; controls here are as invocable as top-level ones. */
+  /** Nested contexts. */
   children?: ClrComponentContext[];
 }
 
@@ -37,8 +40,8 @@ export interface ClrContextSnapshotOptions {
    */
   excludeTypes?: string[];
   /**
-   * How many levels of the snapshot tree below `root` to describe: `1` describes only the top-level nodes, `2` their
-   * children too. Default: no limit.
+   * How many levels of the snapshot tree to describe: `1` describes only the top-level nodes, `2` their children too.
+   * Default: no limit.
    */
   depth?: number;
   /**
@@ -53,25 +56,31 @@ export interface ClrContextSnapshotOptions {
 export interface ClrRouteContext {
   /** The current router URL, e.g. `/users/42?tab=details`. */
   url: string;
-  /** The configured route path pattern, e.g. `users/:id`. */
+  /**
+   * The configured route path pattern, e.g. `users/:id`; `''` at the root, `*` for each segment a custom matcher
+   * matched. Always set.
+   */
   path?: string;
-  /** Route parameters of the active route chain. */
+  /** Route parameters of the active route chain; a child route's value wins over a parent's of the same name. */
   params?: Record<string, string>;
 }
 
 /** A snapshot of the page context, always computed on demand from the live application. */
 export interface ClrPageContext {
-  /** Version of the snapshot format; it changes when a field changes meaning. */
+  /** Version of the snapshot format; any change to the format comes as a new version. */
   schemaVersion: string;
   /** The document title. */
   title: string;
-  /** The current URL (browser location, or router URL when available). */
+  /** The browser location; on the server, the router URL. */
   url?: string;
   /** Route information, present when the application uses the Angular router. */
   route?: ClrRouteContext;
   /** Everything rendered with a role, name or text, as a tree. */
   components: ClrComponentContext[];
-  /** `true` when the page was too large or too deeply nested to read in full; narrow `root` to read the part that matters. */
+  /**
+   * `true` when the page has more elements than one snapshot reads (25,000); narrow `root` to read the part that
+   * matters.
+   */
   truncated?: boolean;
   /** ISO timestamp of the moment the snapshot was taken. */
   collectedAt: string;

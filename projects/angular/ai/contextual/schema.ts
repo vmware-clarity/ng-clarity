@@ -6,16 +6,14 @@
  */
 
 /**
- * Version of the {@link ClrPageContext} format; it changes only when a field changes meaning or is removed.
- * New top-level fields are added without changing it.
+ * Version of the {@link ClrPageContext} format. A released version's schema never changes: any change to the
+ * schema comes as a new version.
  */
 export const CLR_PAGE_CONTEXT_SCHEMA_VERSION = '1';
 
 /**
- * JSON Schema (2020-12) of {@link ClrPageContext} at `schemaVersion` `'1'`, for consumers that validate
- * snapshots outside TypeScript. Every object accepts fields a later release adds, so a consumer on an older
- * release keeps validating newer snapshots; ignore the fields you do not know. Component `state` is
- * application-specific and left open.
+ * JSON Schema (2020-12) of {@link ClrPageContext} at the current `schemaVersion`, for consumers that validate
+ * snapshots outside TypeScript. Component `state` is application-specific and left open.
  */
 export const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>> = {
   $schema: 'https://json-schema.org/draft/2020-12/schema',

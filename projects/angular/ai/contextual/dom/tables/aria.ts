@@ -28,7 +28,7 @@ interface EnumAttribute {
   other: string | null;
 }
 
-/** Only values ARIA defines are reported, so page markup cannot grow the snapshot. */
+/** Values ARIA does not define are read as ARIA says: as `other` (`'true'`), or as absent when `other` is `null`. */
 export const ENUM_ATTRIBUTES: readonly EnumAttribute[] = [
   { attribute: 'aria-sort', key: 'sort', values: ['ascending', 'descending', 'other'], other: null },
   {
@@ -83,8 +83,5 @@ export const VALUELESS_INPUT_TYPES: ReadonlySet<string> = new Set(['button', 'su
 /** State keys holding what the user entered or chose; withheld together. */
 export const VALUE_STATE_KEYS: readonly string[] = ['value', 'selected', 'checked', 'pressed'];
 
-/**
- * State keys listing what a collection shows; inside a redacted region they go with the values.
- * Addresses count too: a path can carry the account number or token the region withholds.
- */
+/** Address keys, dropped in a redacted region: a path can carry the account number or token the region withholds. */
 export const CONTENT_STATE_KEYS: readonly string[] = ['href', 'url'];

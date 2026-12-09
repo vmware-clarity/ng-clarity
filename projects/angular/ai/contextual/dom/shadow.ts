@@ -8,7 +8,7 @@
 /** Where ids resolve and labels are found: the element's shadow root, or its document. */
 export type IdScope = Document | ShadowRoot;
 
-/** Hosts described by their own role and name, whose shadow roots are neither walked nor watched. */
+/** Hosts described by their own role and name, whose shadow roots are not walked. */
 const LEAF_HOST_SELECTOR = 'clr-icon, cds-icon';
 
 /**

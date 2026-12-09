@@ -29,12 +29,9 @@
 </p>
 <p class="clr-mt-16px" cds-text="body">
   Sets what every snapshot reads. Add it to the application's root providers, next to
-  <code cds-text="code">provideRouter()</code>. Without it, snapshots read the whole page with the defaults. The
-  configuration is read once, when
-  <a routerLink="/documentation/contextual-engine/api" fragment="ClrContextService"
-    ><code cds-text="code">ClrContextService</code></a
-  >
-  is created; a snapshot can still narrow it with its own scope.
+  <code cds-text="code">provideRouter()</code>. Without it, snapshots read the whole page with the defaults. A
+  snapshot's own scope replaces <code cds-text="code">root</code>, <code cds-text="code">depth</code> and
+  <code cds-text="code">annotatedOnly</code> and adds to the exclusions.
 </p>
 
 <h2 id="services" cds-text="title" class="clr-mt-48px">Services</h2>
@@ -87,7 +84,7 @@
         <a routerLink="/documentation/contextual-engine/api" fragment="ClrContext"
           ><code cds-text="code">[clrContext]</code></a
         >, sharing its slot, so use one or the other on an element. <code cds-text="code">read</code> is called on every
-        snapshot and merged over what the DOM says about the element. Returns the teardown.
+        snapshot and merged over what the DOM says about the element; its values win. Returns the teardown.
       </td>
     </tr>
   </tbody>
@@ -205,8 +202,7 @@
   What a snapshot reads. Set them for every snapshot with
   <code cds-text="code">provideClrContext(scope)</code>, and pass them to
   <code cds-text="code">snapshot(scope)</code> to change them for that call. A call's value replaces the application's,
-  except exclusion lists, which add up, so a call can only leave out more. A call value of the wrong type is ignored, so
-  the application's value stays. Every property is optional.
+  except exclusion lists, which add up. Every property is optional.
 </p>
 <table class="table">
   <thead>
@@ -264,9 +260,8 @@
       <td class="left"><code cds-text="code">number</code></td>
       <td class="left clr-hidden-xs-down">every level</td>
       <td class="left">
-        How many levels below <code cds-text="code">root</code> to describe: <code cds-text="code">1</code> gives the
-        top-level nodes only, <code cds-text="code">2</code> their children too. A call's value replaces the
-        application's.
+        How many levels of the snapshot tree to describe: <code cds-text="code">1</code> gives the top-level nodes only,
+        <code cds-text="code">2</code> their children too. A call's value replaces the application's.
       </td>
     </tr>
     <tr>
@@ -299,8 +294,9 @@
   <code cds-text="code">schemaVersion</code>.
 </p>
 <p class="clr-mt-16px" cds-text="body">
-  What <code cds-text="code">snapshot()</code> returns always passes that check: annotation state is reduced to plain
-  JSON, and a label or type that is not a string is left out. A released schema version never changes; a change to the
+  What <code cds-text="code">snapshot()</code> returns always passes that check: annotation fields of the wrong type are
+  left out, and so are state values other than strings, numbers, booleans, <code cds-text="code">null</code>, arrays and
+  plain objects (a <code cds-text="code">Date</code> too). A released schema version never changes; a change to the
   format comes as a new version and a new file.
 </p>
 
@@ -318,7 +314,7 @@
     <tr>
       <td class="left"><b cds-text="medium">schemaVersion</b></td>
       <td class="left clr-hidden-xs-down"><code cds-text="code">string</code></td>
-      <td class="left">The snapshot format's version. New fields can appear without it changing.</td>
+      <td class="left">The snapshot format's version. Any change to the format comes as a new version.</td>
     </tr>
     <tr>
       <td class="left"><b cds-text="medium">title</b></td>
@@ -354,7 +350,7 @@
       <td class="left"><b cds-text="medium">truncated</b></td>
       <td class="left clr-hidden-xs-down"><code cds-text="code">boolean</code></td>
       <td class="left">
-        Optional. <code cds-text="code">true</code> when the page was too large or too deeply nested to read in full;
+        Optional. <code cds-text="code">true</code> when the page has more elements than one snapshot reads (25,000);
         narrow <code cds-text="code">root</code> to read the part that matters.
       </td>
     </tr>
@@ -386,14 +382,17 @@
       <td class="left"><b cds-text="medium">path</b></td>
       <td class="left clr-hidden-xs-down"><code cds-text="code">string</code></td>
       <td class="left">
-        Optional. The configured route pattern, such as <code cds-text="code">users/:id</code>. A custom matcher's
-        segments are <code cds-text="code">*</code>.
+        Optional, but always set. The configured route pattern, such as <code cds-text="code">users/:id</code>, or
+        <code cds-text="code">''</code> at the root. A custom matcher's segments are <code cds-text="code">*</code>.
       </td>
     </tr>
     <tr>
       <td class="left"><b cds-text="medium">params</b></td>
       <td class="left clr-hidden-xs-down"><code cds-text="code">Record&lt;string, string&gt;</code></td>
-      <td class="left">Optional. The route parameters of the active route chain.</td>
+      <td class="left">
+        Optional. The route parameters of the active route chain; a child route's value wins over a parent's of the same
+        name.
+      </td>
     </tr>
   </tbody>
 </table>
@@ -417,7 +416,8 @@
       <td class="left">
         The ARIA role, such as <code cds-text="code">grid</code>, <code cds-text="code">dialog</code> or
         <code cds-text="code">combobox</code>; <code cds-text="code">generic</code> for an element without one,
-        <code cds-text="code">text</code> for prose.
+        <code cds-text="code">text</code> for prose, <code cds-text="code">frame</code> for an iframe, or an
+        annotation's type.
       </td>
     </tr>
     <tr>
@@ -431,7 +431,7 @@
     <tr>
       <td class="left"><b cds-text="medium">label</b></td>
       <td class="left clr-hidden-xs-down"><code cds-text="code">string</code></td>
-      <td class="left">Optional. Its accessible name, or the annotation's label.</td>
+      <td class="left">Optional. Its accessible name, or the annotation's label, cut to 100 characters.</td>
     </tr>
     <tr>
       <td class="left"><b cds-text="medium">state</b></td>

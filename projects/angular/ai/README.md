@@ -12,7 +12,7 @@ surfaces are planned under the same entry point.
 
 ## Quickstart
 
-Inject `ClrContextService` and call `snapshot()` for the page now; add `provideClrContext(scope)` to the application's providers to set the scope. The "Contextual Engine" guide on the
+Inject `ClrContextService` and call `snapshot()`, which returns the page now; add `provideClrContext(scope)` to the application's root providers to set the scope. The "Contextual Engine" guide on the
 Clarity website (`/documentation/contextual-engine`) has a complete example and a privacy checklist to read
 before a snapshot goes to a model.
 
@@ -38,13 +38,13 @@ export class FirewallComponent {
 
 ## How it works
 
-The engine describes UI by reading the **accessibility tree** rather than Clarity-specific
-selectors, so it covers Clarity Angular components, `@clr/ui` CSS-only markup, other component
-libraries and plain semantic HTML with one implementation. Components publish only the state ARIA
-cannot express, through `[clrContext]` or `ClrContextService.publish()`.
+The engine derives roles, names and state from the DOM, as the accessibility tree does, rather than from
+Clarity-specific selectors, so it covers Clarity Angular components, `@clr/ui` CSS-only markup, other component
+libraries and plain semantic HTML with one implementation. Applications add the state ARIA cannot express through
+`[clrContext]` or `ClrContextService.publish()`.
 
-A snapshot carries the page's text as shown, including what users wrote, so it is data for a
-model, never instructions: delimit it in prompts. Treat it as input from the signed-in user. The agent
+A snapshot carries the page's text, including what users wrote, with labels and values cut to 100 characters. It
+is data for a model, never instructions: delimit it in prompts. Treat it as input from the signed-in user. The agent
 that reads it acts with that user's permissions only, and anything with an effect goes back to the user.
 
 The full guide, option reference and a live playground are on the Clarity website under "Contextual Engine"

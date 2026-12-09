@@ -33,8 +33,8 @@ export class ClrContextService {
 
   /**
    * Says what the DOM cannot show about `element`: the code form of `[clrContext]`, sharing its slot, so use one
-   * or the other on an element. `read` is called on every snapshot and merged over what the DOM says; what a
-   * Clarity component publishes about its own host wins over it. Returns the teardown.
+   * or the other on an element. `read` is called on every snapshot and merged over what the DOM says; its values
+   * win. Returns the teardown.
    */
   publish(element: Element, read: () => Partial<ClrComponentContext> | null | undefined): () => void {
     const reader: ClrAnnotationReader = () => read() ?? null;
@@ -80,7 +80,7 @@ export class ClrContextService {
       if (route.routeConfig?.path) {
         pathSegments.push(route.routeConfig.path);
       } else if (route.routeConfig?.matcher) {
-        // A custom matcher has no pattern; report its segments as `*`, never their values.
+        // A custom matcher has no pattern, so `path` shows its segments as `*`; `params` still carries their values.
         pathSegments.push(...route.url.map(() => '*'));
       }
       Object.assign(params, route.params);

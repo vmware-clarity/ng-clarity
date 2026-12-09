@@ -19,7 +19,8 @@ import { SECTIONING_CONTENT_SELECTOR, SECTIONING_SELECTOR } from './tables/selec
 
 /**
  * The element's explicit or implicit ARIA role, or `null`. As for AT, the first recognised token of `role` counts,
- * in any case; markup with none falls back to the implicit role, so it cannot invent types.
+ * in any case; any `doc-` or `graphics-` token counts. Markup with none, or an editing host whose role is not a text
+ * entry role, falls back to the implicit role.
  */
 export function resolveRole(element: Element): string | null {
   const explicit = element.getAttribute('role')?.toLowerCase().split(/\s+/).find(isAriaRole);

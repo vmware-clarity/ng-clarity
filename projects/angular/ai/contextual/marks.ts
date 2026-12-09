@@ -27,7 +27,7 @@ export const CLR_CONTEXT_IGNORE_ATTRIBUTE = 'data-clr-context-ignore';
 export const CLR_CONTEXT_EDITING_HOST_SELECTOR = '[contenteditable]:not([contenteditable="false" i])';
 
 /**
- * Whether the element is hidden from page-context tooling: hidden, inert or marked `ignore`.
+ * Whether the element is hidden from page-context tooling: `hidden`, `aria-hidden="true"`, `inert` or marked `ignore`.
  * @internal
  */
 export function isContextHidden(element: Element): boolean {

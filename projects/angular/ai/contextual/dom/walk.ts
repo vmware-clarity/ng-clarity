@@ -57,11 +57,11 @@ interface Walk {
   readonly focused: Element | null;
 }
 
-/** The result of a walk, and whether it ran out of budget before it ran out of page. */
+/** The result of a walk, and whether it stopped at the element cap before it ran out of page. */
 export interface ClrContextTreeResult {
   /** What was described, as a tree. */
   components: ClrComponentContext[];
-  /** Whether a budget ran out before the page did. */
+  /** Whether the element cap stopped the walk before the page did. */
   truncated: boolean;
 }
 
@@ -618,7 +618,7 @@ function describeLooseText(text: string, looseText: LooseText | undefined): ClrC
   return [{ type: 'text', label }];
 }
 
-/** Redaction is re-applied after merging the annotation, so an annotation cannot reinstate a withheld value. */
+/** Redaction is applied after merging the annotation; an annotation is not merged where values are withheld. */
 function finish(
   node: ClrComponentContext,
   element: Element,

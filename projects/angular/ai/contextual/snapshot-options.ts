@@ -24,7 +24,7 @@ export type ResolvedSnapshotOptions = Required<ClrContextSnapshotOptions>;
 
 /**
  * One call's options over the application's: a call's root, depth and annotatedOnly replace the application's,
- * and its exclusion lists add to them, so a call can only leave out more.
+ * and its exclusion lists add to them.
  */
 export function withCallOptions(
   application: ClrContextSnapshotOptions | undefined,

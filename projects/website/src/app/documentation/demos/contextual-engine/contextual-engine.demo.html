@@ -24,9 +24,9 @@
     <h2 id="how-it-works" class="clr-mt-48px" cds-text="title">How it works</h2>
     <ul class="list" cds-text="body" cds-layout="m-t:md m-l:lg">
       <li>
-        It reads the accessibility tree: roles, accessible names and ARIA state. That works the same for Clarity
-        components, <code cds-text="code">&#64;clr/ui</code> markup, other libraries and plain HTML. A datagrid is
-        reported as a <code cds-text="code">grid</code>, a modal as a <code cds-text="code">dialog</code>.
+        It derives roles, accessible names and ARIA state from the DOM, as the accessibility tree does. That works the
+        same for Clarity components, <code cds-text="code">&#64;clr/ui</code> markup, other libraries and plain HTML. A
+        datagrid is reported as a <code cds-text="code">grid</code>, a modal as a <code cds-text="code">dialog</code>.
       </li>
       <li>
         Roles follow HTML-AAM and names follow Accessible Name Computation 1.2, as a screen reader gets them. State keys
@@ -40,7 +40,7 @@
         <code cds-text="code">aria-label</code> to keep it as one node.
       </li>
       <li>
-        A component can add state the DOM does not show, such as a combobox's options while it is closed. See
+        Your own components can add state the DOM does not show, such as a picker's options while it is closed. See
         <a routerLink="/documentation/contextual-engine/code" fragment="element-context">Publish a component's state</a
         >.
       </li>
@@ -60,14 +60,18 @@
         count and selection, plus the form controls in its cells.
       </li>
       <li>
-        Text past 100 characters, and elements past the first 25,000. A cut snapshot has
+        Text past 100 characters, which is cut with an ellipsis. Elements past the first 25,000; then the snapshot has
         <code cds-text="code">truncated: true</code>.
       </li>
       <li>
         What is not rendered, such as rows a virtual scroller has not drawn, or a chart drawn on a
         <code cds-text="code">canvas</code>. Add those with an annotation.
       </li>
-      <li>Closed shadow roots and cross-origin frames. Open shadow roots and same-origin frames are read.</li>
+      <li>
+        Closed shadow roots and the content of cross-origin frames, which are reported as a
+        <code cds-text="code">frame</code> node with <code cds-text="code">crossOrigin: true</code>. Open shadow roots
+        and same-origin frames are read.
+      </li>
       <li>
         Hidden text that <code cds-text="code">aria-labelledby</code> or
         <code cds-text="code">aria-describedby</code> points at. No user sees it, so it could carry instructions meant
@@ -150,7 +154,8 @@
       and the page shows text that other people wrote. Let the agent that reads it act with that user's permissions
       only, checked by your backend, and send anything with an effect back to the user to accept. If an agent has more
       access than the user, keep page text away from it: let a model without tools read the snapshot and answer its
-      questions. The engine drops Unicode tag characters and direction overrides, which a model reads but no one sees.
+      questions. The engine drops Unicode tag characters and direction overrides, which a model reads but no one sees,
+      from labels and string values; the page title, URL and route keep them.
     </p>
 
     <h3 data-toc-item id="ignoring" class="clr-mt-32px" cds-text="section">Step 3: Leave the assistant out</h3>
@@ -190,7 +195,7 @@
       only the first element it matches.
     </p>
     <p class="clr-mt-16px" cds-text="body">
-      One call can ask for less again. Its exclusions add to the configured ones, and its other options replace them:
+      One call can change the scope. Its exclusions add to the configured ones, and its other options replace them:
     </p>
     <div class="clr-mt-16px">
       <app-code-snippet [code]="optionsExample" language="typescript"></app-code-snippet>

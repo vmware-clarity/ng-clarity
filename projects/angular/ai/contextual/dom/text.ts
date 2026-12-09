@@ -142,7 +142,7 @@ function textFor(
       continue;
     }
     const child = node as Element;
-    // A shadow root's `<style>` is text in the DOM, never on screen.
+    // Skipped tags, unreadable regions, choice lists and withheld descendants add nothing to the name.
     if (
       SKIPPED_TAGS.has(child.tagName.toLowerCase()) ||
       isUnreadable(child) ||
@@ -209,8 +209,8 @@ function textOfReferences(scope: IdScope, ids: string[], withheld: string, skip:
     ids
       .filter(id => !skip.includes(id))
       .map(id => scope.getElementById(id))
-      // Page content can point `aria-describedby` at anything, so hidden or unreadable targets are
-      // skipped (ARIA would include them, which would smuggle in text nobody sees).
+      // Page content can point `aria-labelledby` or `aria-describedby` at anything, so hidden or unreadable targets
+      // are skipped (ARIA would include them, which would smuggle in text nobody sees).
       .filter(
         (referenced): referenced is HTMLElement =>
           !!referenced &&

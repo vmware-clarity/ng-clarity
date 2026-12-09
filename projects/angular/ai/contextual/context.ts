@@ -10,7 +10,11 @@ import { Directive, ElementRef, HostAttributeToken, inject, input, isDevMode, On
 import { ClrComponentContext } from './interfaces/context.interface';
 import { ClrContextService } from './providers/contextual-engine.service';
 
-/** What `[clrContext]` takes: the annotation, or a function that returns it when a snapshot is taken. */
+/**
+ * What `[clrContext]` takes: the annotation, or a function that returns it when a snapshot is taken. Its label and
+ * state strings are cut to 100 characters; state values other than strings, numbers, booleans, `null`, arrays and
+ * plain objects, such as a `Date`, are left out; a function that throws counts as no annotation.
+ */
 export type ClrContextAnnotation =
   Partial<ClrComponentContext> | (() => Partial<ClrComponentContext> | null | undefined);
 

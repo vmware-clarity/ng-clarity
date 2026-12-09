@@ -8,7 +8,10 @@
 import { truncate } from './dom/text';
 import { MAX_TEXT_LENGTH } from './snapshot-options';
 
-/** Reduces a value to its JSON-serializable subset, with strings cut to {@link MAX_TEXT_LENGTH}. */
+/**
+ * Keeps strings (cut to {@link MAX_TEXT_LENGTH}), numbers, booleans, `null`, arrays and plain objects; anything else,
+ * such as a function, `undefined` or a `Date`, becomes `undefined` and is left out of arrays and objects.
+ */
 export function jsonSafe(value: unknown): unknown {
   if (typeof value === 'string') {
     return truncate(value, MAX_TEXT_LENGTH);

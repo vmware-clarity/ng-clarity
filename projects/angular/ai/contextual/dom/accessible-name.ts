@@ -14,7 +14,7 @@ import { isHiddenFromContext, isRedactedWithin } from './visibility';
 import { MAX_TEXT_LENGTH } from '../snapshot-options';
 
 /**
- * The element's accessible name, budgeted: a pragmatic subset of the ARIA name computation.
+ * The element's accessible name, cut to {@link MAX_TEXT_LENGTH}: a pragmatic subset of the ARIA name computation.
  * Only roles named from contents use their own text, so a region does not take the page's prose.
  */
 export function accessibleName(element: Element, role: string | null, withheld = ''): string {

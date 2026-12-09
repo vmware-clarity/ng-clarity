@@ -9,7 +9,7 @@ function withRole(...roles: string[]): string[] {
   return roles.map(role => `[role="${role}"]`);
 }
 
-/** What a user acts on; its text is not part of the surrounding name. */
+/** What a user acts on: left out of a message's name, and read by its text, not its own label, inside another name. */
 export const ACTION_SELECTOR = [
   'a[href]',
   'button',
@@ -45,7 +45,7 @@ export const CONTROL_SELECTOR = [
 /** Anything the walk would describe as a node of its own. */
 export const DESCRIBABLE_SELECTOR = `[role], ${CONTROL_SELECTOR}, img, svg, iframe, [aria-label], [aria-labelledby]`;
 
-/** Only a page-level `<header>`/`<footer>` is a landmark, per HTML-AAM. */
+/** Elements inside which a `<header>` or `<footer>` is not a page landmark, per HTML-AAM. */
 export const SECTIONING_SELECTOR = 'article, aside, main, nav, section';
 
 /** HTML sectioning content, which scopes an `aside`; `main` is not part of it. */

@@ -13,7 +13,7 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
   {
     name: 'CLR_PAGE_CONTEXT_SCHEMA',
     file: 'projects/angular/ai/contextual/schema.ts',
-    doc: "JSON Schema (2020-12) of {@link ClrPageContext } at `schemaVersion` `'1'`, for consumers that validate\nsnapshots outside TypeScript. Every object accepts fields a later release adds, so a consumer on an older\nrelease keeps validating newer snapshots; ignore the fields you do not know. Component `state` is\napplication-specific and left open.",
+    doc: 'JSON Schema (2020-12) of {@link ClrPageContext } at the current `schemaVersion`, for consumers that validate\nsnapshots outside TypeScript. Component `state` is application-specific and left open.',
     tags: [],
     kind: 'const',
     signature: 'const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>>',
@@ -30,7 +30,7 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
       {
         name: 'type',
         signature: 'type: string',
-        doc: "ARIA role, e.g. `'dialog'` or `'grid'`; `'generic'` without one, `'text'` for prose, or an annotation's type.",
+        doc: "ARIA role, e.g. `'dialog'` or `'grid'`; `'generic'` without one, `'text'` for prose, `'frame'` for an iframe, or an\nannotation's type.",
         tags: [],
       },
       {
@@ -42,7 +42,7 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
       {
         name: 'label',
         signature: 'label?: string',
-        doc: 'Human-readable label: a title, heading or accessible name.',
+        doc: 'Human-readable label: a title, heading or accessible name, cut to 100 characters.',
         tags: [],
       },
       {
@@ -54,7 +54,7 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
       {
         name: 'children',
         signature: 'children?: ClrComponentContext[]',
-        doc: 'Nested contexts; controls here are as invocable as top-level ones.',
+        doc: 'Nested contexts.',
         tags: [],
       },
     ],
@@ -81,7 +81,7 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
   {
     name: 'ClrContextAnnotation',
     file: 'projects/angular/ai/contextual/context.ts',
-    doc: 'What `[clrContext]` takes: the annotation, or a function that returns it when a snapshot is taken.',
+    doc: 'What `[clrContext]` takes: the annotation, or a function that returns it when a snapshot is taken. Its label and\nstate strings are cut to 100 characters; state values other than strings, numbers, booleans, `null`, arrays and\nplain objects, such as a `Date`, are left out; a function that throws counts as no annotation.',
     tags: [],
     kind: 'type',
     signature:
@@ -135,7 +135,7 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
       {
         name: 'publish',
         signature: 'publish(element: Element, read: () => Partial<ClrComponentContext> | null | undefined): () => void',
-        doc: 'Says what the DOM cannot show about `element`: the code form of `[clrContext]`, sharing its slot, so use one\nor the other on an element. `read` is called on every snapshot and merged over what the DOM says; what a\nClarity component publishes about its own host wins over it. Returns the teardown.',
+        doc: 'Says what the DOM cannot show about `element`: the code form of `[clrContext]`, sharing its slot, so use one\nor the other on an element. `read` is called on every snapshot and merged over what the DOM says; its values\nwin. Returns the teardown.',
         tags: [],
       },
       {
@@ -176,7 +176,7 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
       {
         name: 'depth',
         signature: 'depth?: number',
-        doc: 'How many levels of the snapshot tree below `root` to describe: `1` describes only the top-level nodes, `2` their\nchildren too. Default: no limit.',
+        doc: 'How many levels of the snapshot tree to describe: `1` describes only the top-level nodes, `2` their children too.\nDefault: no limit.',
         tags: [],
       },
       {
@@ -199,7 +199,7 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
       {
         name: 'schemaVersion',
         signature: 'schemaVersion: string',
-        doc: 'Version of the snapshot format; it changes when a field changes meaning.',
+        doc: 'Version of the snapshot format; any change to the format comes as a new version.',
         tags: [],
       },
       {
@@ -211,7 +211,7 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
       {
         name: 'url',
         signature: 'url?: string',
-        doc: 'The current URL (browser location, or router URL when available).',
+        doc: 'The browser location; on the server, the router URL.',
         tags: [],
       },
       {
@@ -229,7 +229,7 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
       {
         name: 'truncated',
         signature: 'truncated?: boolean',
-        doc: '`true` when the page was too large or too deeply nested to read in full; narrow `root` to read the part that matters.',
+        doc: '`true` when the page has more elements than one snapshot reads (25,000); narrow `root` to read the part that\nmatters.',
         tags: [],
       },
       {
@@ -258,13 +258,13 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
       {
         name: 'path',
         signature: 'path?: string',
-        doc: 'The configured route path pattern, e.g. `users/:id`.',
+        doc: "The configured route path pattern, e.g. `users/:id`; `''` at the root, `*` for each segment a custom matcher\nmatched. Always set.",
         tags: [],
       },
       {
         name: 'params',
         signature: 'params?: Record<string, string>',
-        doc: 'Route parameters of the active route chain.',
+        doc: "Route parameters of the active route chain; a child route's value wins over a parent's of the same name.",
         tags: [],
       },
     ],
@@ -273,7 +273,7 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
   {
     name: 'provideClrContext',
     file: 'projects/angular/ai/contextual/providers/provide-context.ts',
-    doc: "Sets what every snapshot reads. Add it to the application's providers, next to `provideRouter()`;\nwithout it, snapshots read the whole page with the defaults. The configuration is fixed once the context service\nis created; a snapshot can still narrow it with its own `scope`.",
+    doc: "Sets what every snapshot reads. Add it to the application's root providers, next to `provideRouter()`;\nwithout it, snapshots read the whole page with the defaults. A snapshot's own `scope` replaces `root`, `depth` and\n`annotatedOnly` and adds to the exclusions.",
     tags: [],
     kind: 'function',
     signature: 'export function provideClrContext(scope: ClrContextSnapshotOptions): EnvironmentProviders',
