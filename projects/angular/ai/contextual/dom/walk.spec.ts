@@ -1100,7 +1100,7 @@ describe('collectContextTreeWithin, markup it did not expect', () => {
 
     const result = walkPage(container, budgets());
     let levels = 0;
-    for (let node = result.components[0]; node; node = node.children?.[0]) {
+    for (let node: ClrComponentContext | undefined = result.components[0]; node; node = node.children?.[0]) {
       levels++;
     }
     expect(levels).toBe(1001);
