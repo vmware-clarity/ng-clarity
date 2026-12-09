@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ContentChild, Directive, OnDestroy, Optional } from '@angular/core';
+import { computed, contentChild, Directive, OnDestroy, Optional } from '@angular/core';
 import { NgControl } from '@angular/forms';
 import { Subscription } from 'rxjs';
 
@@ -20,29 +20,64 @@ import { NgControlService } from './providers/ng-control.service';
 
 @Directive()
 export abstract class ClrAbstractContainer implements OnDestroy {
-  @ContentChild(ClrControlLabel, { static: false }) label!: ClrControlLabel;
-  @ContentChild(ClrControlSuccess) controlSuccessComponent!: ClrControlSuccess;
-  @ContentChild(ClrControlError) controlErrorComponent!: ClrControlError;
-  @ContentChild(ClrControlHelper) controlHelperComponent!: ClrControlHelper;
-
-  controls: NgControl[] = [];
-
   protected subscriptions: Subscription[] = [];
+
+  private readonly labelQuery = contentChild(ClrControlLabel);
+  private readonly successQuery = contentChild(ClrControlSuccess);
+  private readonly errorQuery = contentChild(ClrControlError);
+  private readonly helperQuery = contentChild(ClrControlHelper);
+
+  private readonly touched = computed(() => this.controls.some(control => control.touched));
+
+  private readonly state = computed(() => {
+    const statuses = this.controls.map(control => control.status);
+
+    // These status values are mutually exclusive, so a control
+    // cannot be both valid AND invalid or invalid AND disabled.
+    // if else order is important!
+    if (statuses.includes(CONTROL_STATE.INVALID)) {
+      return CONTROL_STATE.INVALID;
+    } else if (statuses.includes(CONTROL_STATE.VALID)) {
+      return CONTROL_STATE.VALID;
+    } else {
+      return null;
+    }
+  });
 
   constructor(
     @Optional() protected layoutService: LayoutService,
     protected controlClassService: ControlClassService,
     protected ngControlService: NgControlService
   ) {
-    this.subscriptions.push(
-      ngControlService.controlsChanges.subscribe(controls => {
-        this.controls = controls;
-      })
-    );
-
     ngControlService.container = this;
   }
 
+  /**
+   * Templates and computeds that read it follow each control's status and touched state.
+   */
+  get controls(): NgControl[] {
+    return this.ngControlService.controls;
+  }
+
+  get label(): ClrControlLabel {
+    return this.labelQuery() as ClrControlLabel;
+  }
+
+  get controlSuccessComponent(): ClrControlSuccess {
+    return this.successQuery() as ClrControlSuccess;
+  }
+
+  get controlErrorComponent(): ClrControlError {
+    return this.errorQuery() as ClrControlError;
+  }
+
+  get controlHelperComponent(): ClrControlHelper {
+    return this.helperQuery() as ClrControlHelper;
+  }
+
+  /**
+   * The first control. Templates that read it follow its status and touched state.
+   */
   get control() {
     return this.controls[0];
   }
@@ -87,11 +122,11 @@ export abstract class ClrAbstractContainer implements OnDestroy {
   }
 
   get showValid(): boolean {
-    return this.touched && this.state === CONTROL_STATE.VALID && this.successMessagePresent;
+    return this.touched() && this.state() === CONTROL_STATE.VALID && this.successMessagePresent;
   }
 
   get showInvalid(): boolean {
-    return this.touched && this.state === CONTROL_STATE.INVALID && this.errorMessagePresent;
+    return this.touched() && this.state() === CONTROL_STATE.INVALID && this.errorMessagePresent;
   }
 
   protected get successMessagePresent(): boolean {
@@ -100,27 +135,6 @@ export abstract class ClrAbstractContainer implements OnDestroy {
 
   protected get errorMessagePresent(): boolean {
     return !!this.controlErrorComponent;
-  }
-
-  private get touched() {
-    return !!this.controls?.some(control => control.touched);
-  }
-
-  private get state() {
-    const controlStatuses = this.controls.map((control: NgControl) => {
-      return control.status;
-    });
-
-    // These status values are mutually exclusive, so a control
-    // cannot be both valid AND invalid or invalid AND disabled.
-    // if else order is important!
-    if (controlStatuses.includes(CONTROL_STATE.INVALID)) {
-      return CONTROL_STATE.INVALID;
-    } else if (controlStatuses.includes(CONTROL_STATE.VALID)) {
-      return CONTROL_STATE.VALID;
-    } else {
-      return null;
-    }
   }
 
   ngOnDestroy() {
@@ -134,7 +148,7 @@ export abstract class ClrAbstractContainer implements OnDestroy {
      *   - container is valid and success component is implemented - use success class
      *   - Pass form control state and return string of classes to be applied to the container.
      */
-    const currentState = this.touched ? this.state : null;
+    const currentState = this.touched() ? this.state() : null;
 
     return this.controlClassService.controlClass(currentState, this.addGrid());
   }

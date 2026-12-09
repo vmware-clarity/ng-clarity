@@ -22,7 +22,6 @@ import { EnvironmentInjector } from '@angular/core';
 import { EventEmitter } from '@angular/core';
 import { FlexibleConnectedPositionStrategyOrigin } from '@angular/cdk/overlay';
 import * as i0 from '@angular/core';
-import * as i1_2 from '@angular/platform-browser/animations';
 import { InjectionToken } from '@angular/core';
 import { IterableDiffers } from '@angular/core';
 import { ListRange } from '@angular/cdk/collections';
@@ -339,8 +338,6 @@ export class MockAppfxDatagridComponent {
     // (undocumented)
     layoutModel: any;
     // (undocumented)
-    listItemsCount: number;
-    // (undocumented)
     loading: boolean;
     // (undocumented)
     noItemsFoundPlaceholder: string;
@@ -353,6 +350,10 @@ export class MockAppfxDatagridComponent {
     // (undocumented)
     preSelectFirstItem: boolean;
     // (undocumented)
+    propertyFilters: any[];
+    // (undocumented)
+    propertyFiltersChange: EventEmitter<any[]>;
+    // (undocumented)
     refreshGridData: EventEmitter<any>;
     // (undocumented)
     refreshVirtualGridData: EventEmitter<any>;
@@ -364,6 +365,8 @@ export class MockAppfxDatagridComponent {
     rowSelectionMode: boolean;
     // (undocumented)
     rowsExpandedByDefault: boolean;
+    // (undocumented)
+    searchTerm: string;
     // (undocumented)
     searchTermChange: EventEmitter<string>;
     // (undocumented)
@@ -468,8 +471,12 @@ export class MockAppfxDatagridComponent {
             "alias": "filterMode";
             "required": false;
         };
-        "listItemsCount": {
-            "alias": "listItemsCount";
+        "propertyFilters": {
+            "alias": "propertyFilters";
+            "required": false;
+        };
+        "searchTerm": {
+            "alias": "searchTerm";
             "required": false;
         };
         "trackByGridItemProperty": {
@@ -521,6 +528,7 @@ export class MockAppfxDatagridComponent {
         "gridItemsChange": "gridItemsChange";
         "selectionChange": "selectionChange";
         "searchTermChange": "searchTermChange";
+        "propertyFiltersChange": "propertyFiltersChange";
         "refreshGridData": "refreshGridData";
         "refreshVirtualGridData": "refreshVirtualGridData";
         "actionClick": "actionClick";
@@ -915,12 +923,26 @@ export class MockDatagridFiltersComponent {
     //
     // (undocumented)
     filterMode: FilterMode;
+    // (undocumented)
+    predefinedFilters: FilterablePropertyDefinition[];
     // Warning: (ae-forgotten-export) The symbol "PropertyFilter" needs to be exported by the entry point clr-addons-testing.d.ts
     //
+    // (undocumented)
+    presetFilters: PropertyFilter[];
+    // (undocumented)
+    propertyFilters: PropertyFilter[];
     // (undocumented)
     propertyFiltersChange: EventEmitter<PropertyFilter[]>;
     // (undocumented)
     searchTermChange: EventEmitter<string>;
+    // Warning: (ae-forgotten-export) The symbol "EnumPropertyDefinition" needs to be exported by the entry point clr-addons-testing.d.ts
+    //
+    // (undocumented)
+    semiPredefinedFilters: EnumPropertyDefinition[];
+    // Warning: (ae-forgotten-export) The symbol "ToggleFilter" needs to be exported by the entry point clr-addons-testing.d.ts
+    //
+    // (undocumented)
+    toggleFilters: ToggleFilter[];
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<MockDatagridFiltersComponent, "appfx-datagrid-filters", never, {
         "filterMode": {
@@ -929,6 +951,26 @@ export class MockDatagridFiltersComponent {
         };
         "filterableProperties": {
             "alias": "filterableProperties";
+            "required": false;
+        };
+        "predefinedFilters": {
+            "alias": "predefinedFilters";
+            "required": false;
+        };
+        "semiPredefinedFilters": {
+            "alias": "semiPredefinedFilters";
+            "required": false;
+        };
+        "toggleFilters": {
+            "alias": "toggleFilters";
+            "required": false;
+        };
+        "presetFilters": {
+            "alias": "presetFilters";
+            "required": false;
+        };
+        "propertyFilters": {
+            "alias": "propertyFilters";
             "required": false;
         };
     }, {
@@ -1193,14 +1235,14 @@ export class MockWorkflowConfigurationService {
     set debug(newValue: boolean);
 }
 
-// @public (undocumented)
+// @public
 export class MockWorkflowTestModule {
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<MockWorkflowTestModule, never>;
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<MockWorkflowTestModule>;
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<MockWorkflowTestModule, [typeof InvalidMockComponent, typeof MockStepComponent], [typeof i1_2.NoopAnimationsModule], never>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<MockWorkflowTestModule, [typeof InvalidMockComponent, typeof MockStepComponent], never, never>;
 }
 
 // @public (undocumented)

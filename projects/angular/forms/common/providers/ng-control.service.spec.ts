@@ -5,7 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { FormControl, NgControl } from '@angular/forms';
+import { computed } from '@angular/core';
+import { FormControl, FormControlDirective, NgControl, Validators } from '@angular/forms';
 
 import { NgControlService } from './ng-control.service';
 
@@ -26,6 +27,57 @@ describe('Forms common utilities', () => {
       service.addControl(testControl as unknown as NgControl);
       expect(cb).toHaveBeenCalledWith(testControl);
       sub.unsubscribe();
+    });
+
+    describe('controls signal', () => {
+      function ngControlFor(control: FormControl): NgControl {
+        const directive = new FormControlDirective([], [], [], null, null);
+        directive.form = control;
+        return directive;
+      }
+
+      it('notifies readers when a status or touched state changes', () => {
+        const control = new FormControl('', Validators.required);
+        service.addControl(ngControlFor(control));
+        const controls = computed(() => service.controls);
+        const added = controls();
+
+        control.setValue('filled');
+        const valid = controls();
+        expect(valid).not.toBe(added);
+
+        control.markAsTouched();
+        expect(controls()).not.toBe(valid);
+      });
+
+      it('follows the new control after emitControlsChange and ignores the previous one', () => {
+        const ngControl = ngControlFor(new FormControl('old'));
+        service.addControl(ngControl);
+        const previous = ngControl.control;
+
+        (ngControl as FormControlDirective).form = new FormControl('new');
+        service.emitControlsChange(service.controls);
+        const controls = computed(() => service.controls);
+        const before = controls();
+
+        previous.disable();
+        expect(controls()).toBe(before);
+
+        ngControl.control.disable();
+        expect(controls()).not.toBe(before);
+      });
+
+      it('stops following controls when destroyed', () => {
+        const control = new FormControl('value');
+        service.addControl(ngControlFor(control));
+        const controls = computed(() => service.controls);
+        const before = controls();
+
+        service.ngOnDestroy();
+        control.disable();
+
+        expect(controls()).toBe(before);
+      });
     });
   });
 });

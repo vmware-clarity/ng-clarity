@@ -28,7 +28,7 @@ const meta = {
   ],
   component: ClrHeader,
   argTypes: {
-    ...hideControls('closeOpenNav', 'initializeNavTriggers', 'openNav', 'resetNavTriggers', 'toggleNav'),
+    ...hideControls('closeOpenNav', 'initializeNavTriggers', 'openNav', 'resetNavTriggers'),
   },
   args: {},
   render: () => ({

@@ -133,8 +133,9 @@ function fullSpec(
       expect(layoutService.layout).toEqual(ClrFormLayout.HORIZONTAL);
     });
 
-    it('injects the container subscribes', () => {
-      expect(container['subscriptions'][0]).toBeTruthy();
+    it('reads the controls from NgControlService', () => {
+      expect(container.controls).toEqual(container['ngControlService'].controls);
+      expect(container.controls.length).toBeGreaterThan(0);
     });
 
     it('projects the label as first child', () => {
