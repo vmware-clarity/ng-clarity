@@ -115,14 +115,6 @@ export const appConfig: ApplicationConfig = {
 };
 `;
 
-const OPTIONS_EXAMPLE = `
-const page = this.context.snapshot({
-  root: 'main', // describe only what is inside <main>
-  excludeTypes: ['button', 'link'], // no buttons or links
-  depth: 2, // the top-level nodes and their children, nothing deeper
-});
-`;
-
 const DIRECTIVE_EXAMPLE = `
 import { Component, input } from '@angular/core';
 import { ClrContext } from '@clr/angular/ai';
@@ -142,20 +134,95 @@ export class FirewallRulesComponent {
 }
 `;
 
-const ELEMENT_CONTEXT_EXAMPLE = `
-import { Component, DestroyRef, ElementRef, inject } from '@angular/core';
-import { ClrContextService } from '@clr/angular/ai';
+const PROVIDERS_EXAMPLE = `
+import { ApplicationConfig } from '@angular/core';
+import { ClrChatAdapter, provideClrContext } from '@clr/angular/ai';
 
-@Component({ selector: 'app-tag-picker', template: '...' })
-export class TagPickerComponent {
-  tags: string[] = [];
-  selected: string[] = [];
+import { MyChatAdapter } from './my-chat-adapter';
 
-  constructor() {
-    const unpublish = inject(ClrContextService).publish(inject(ElementRef).nativeElement, () => ({
-      state: { options: this.tags, value: this.selected },
-    }));
-    inject(DestroyRef).onDestroy(unpublish);
+export const appConfig: ApplicationConfig = {
+  providers: [
+    // The context engine: reads the page for the assistant.
+    provideClrContext({ excludeTypes: ['banner', 'navigation', 'contentinfo'] }),
+    // Your chat: the trigger opens it through this adapter.
+    { provide: ClrChatAdapter, useClass: MyChatAdapter },
+  ],
+};
+`;
+
+const CHAT_ADAPTER_EXAMPLE = `
+import { Injectable } from '@angular/core';
+import { ClrChatAdapter, ClrChatRequest, ClrPageContext, ClrSuggestedAction } from '@clr/angular/ai';
+import { Observable } from 'rxjs';
+
+@Injectable()
+export class MyChatAdapter implements ClrChatAdapter {
+  // Opens your chat with the trigger's prompt, its metadata and the context it read.
+  openChat(request: ClrChatRequest): void {}
+
+  // Sends a message to your backend with the page context and streams the answer back.
+  sendMessage$(message: string, context: ClrPageContext): Observable<string> {}
+
+  // Runs an action the assistant suggested.
+  onAction(action: ClrSuggestedAction): void {}
+}
+`;
+
+const TRIGGER_EXAMPLE = `
+<clr-alert clrAlertType="danger">
+  <clr-alert-item>
+    <span class="alert-text">CPU usage on esx-01 is above 90%.</span>
+    <clr-ai-trigger [config]="alarmTrigger"></clr-ai-trigger>
+  </clr-alert-item>
+</clr-alert>
+
+<clr-modal [(clrModalOpen)]="open">
+  <h3 class="modal-title">
+    Edit cluster
+    <clr-ai-trigger [config]="{ prompt: 'Help me fill in this form' }"></clr-ai-trigger>
+  </h3>
+  <div class="modal-body">...</div>
+</clr-modal>
+`;
+
+const TRIGGER_CONFIG_EXAMPLE = `
+import { ClrAiTriggerConfig } from '@clr/angular/ai';
+
+export class VmAlarmComponent {
+  readonly alarmTrigger: ClrAiTriggerConfig = {
+    prompt: 'Help me with this vCenter alarm',
+    // Sent to your chat with the request, never written to the page.
+    metadata: { alarmId: 'alarm-42', severity: 'critical' },
+    // The same ClrContextSnapshotOptions as snapshot().
+    // Without root, the trigger reads the component it sits in.
+    scope: { root: 'main', excludeTypes: ['banner', 'navigation'] },
+  };
+}
+`;
+
+const CONTEXT_PROVIDER_EXAMPLE = `
+import { Component, input } from '@angular/core';
+import { ClrComponentContext, ClrContextProvider, ClrContextProviderDirective } from '@clr/angular/ai';
+
+@Component({
+  selector: 'app-vm-alarm',
+  template: '...',
+  hostDirectives: [ClrContextProviderDirective],
+  providers: [{ provide: ClrContextProvider, useExisting: VmAlarmComponent }],
+})
+export class VmAlarmComponent implements ClrContextProvider {
+  readonly alarm = input.required<VmAlarm>();
+
+  // Called each time the engine reads the page. Takes the same fields as [clrContext].
+  getContext(): Partial<ClrComponentContext> {
+    return {
+      label: 'vCenter alarm',
+      state: {
+        alarmId: this.alarm().id,
+        severity: this.alarm().severity,
+        acknowledged: this.alarm().acknowledged,
+      },
+    };
   }
 }
 `;
@@ -184,9 +251,12 @@ export class ContextualEngineDemo extends ClarityDocComponent {
   ignoreExample = IGNORE_EXAMPLE;
   redactExample = REDACT_EXAMPLE;
   provideExample = PROVIDE_EXAMPLE;
-  optionsExample = OPTIONS_EXAMPLE;
   directiveExample = DIRECTIVE_EXAMPLE;
-  elementContextExample = ELEMENT_CONTEXT_EXAMPLE;
+  providersExample = PROVIDERS_EXAMPLE;
+  chatAdapterExample = CHAT_ADAPTER_EXAMPLE;
+  triggerExample = TRIGGER_EXAMPLE;
+  triggerConfigExample = TRIGGER_CONFIG_EXAMPLE;
+  contextProviderExample = CONTEXT_PROVIDER_EXAMPLE;
 
   constructor() {
     super('contextual-engine');
