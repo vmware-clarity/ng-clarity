@@ -31,7 +31,7 @@ describe('Forms common utilities', () => {
 
     describe('controls signal', () => {
       function ngControlFor(control: FormControl): NgControl {
-        const directive = new FormControlDirective([], [], [], null, null);
+        const directive = new FormControlDirective([], [], [], null, undefined);
         directive.form = control;
         return directive;
       }
@@ -60,10 +60,10 @@ describe('Forms common utilities', () => {
         const controls = computed(() => service.controls);
         const before = controls();
 
-        previous.disable();
+        previous!.disable();
         expect(controls()).toBe(before);
 
-        ngControl.control.disable();
+        ngControl.control!.disable();
         expect(controls()).not.toBe(before);
       });
 

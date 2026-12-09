@@ -31,7 +31,7 @@ import { NgControlService } from './providers/ng-control.service';
 })
 class OnPushLateLabelTest {
   readonly show = signal(true);
-  @ViewChild(ClrControlLabel) label: ClrControlLabel;
+  @ViewChild(ClrControlLabel) label!: ClrControlLabel;
 }
 
 @Component({
