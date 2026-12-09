@@ -21,6 +21,8 @@
     max-height: forms-variables.$clr-forms-input-wrapper-height;
     padding-right: density.$clr-base-horizontal-offset-xs;
 
+    @include forms-mixins.focus-ring-around-field();
+
     &.clr-focus {
       width: auto;
     }
@@ -61,6 +63,11 @@
 
       padding: 0 density.$clr-base-horizontal-offset-s;
       cursor: pointer;
+
+      // The action sits inside the field, so its focus ring hugs it instead of crossing the underline.
+      &:focus-visible {
+        @include mixins.include-outline-style-form-fields(0);
+      }
 
       cds-icon,
       clr-icon {
