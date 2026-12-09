@@ -106,7 +106,7 @@ export declare class ClrFileInputContainer extends ClrAbstractContainer {
   private readonly commonStrings;
   protected get accept(): string;
   protected get multiple(): boolean;
-  protected get disabled(): boolean;
+  protected get disabled(): boolean | null;
   protected get browseButtonText(): string;
   protected get browseButtonDescribedBy(): string;
   protected get successMessagePresent(): boolean;

@@ -1806,7 +1806,7 @@ var ClrOptionItems = class ClrOptionItems {
 		this.iterableProxy.ngForTrackBy = value;
 	}
 	set field(field) {
-		this._filterField = field;
+		this._filterField = field ?? "";
 		this.optionService.displayField = field;
 	}
 	get hasResults() {

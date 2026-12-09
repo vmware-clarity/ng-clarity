@@ -74,18 +74,18 @@ export declare class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
   set shape(value: string | undefined);
   get size(): string | undefined;
   set size(value: string);
-  get direction(): string;
-  set direction(value: string);
-  get flip(): Orientations;
-  set flip(value: Orientations);
+  get direction(): string | undefined;
+  set direction(value: string | undefined);
+  get flip(): Orientations | undefined;
+  set flip(value: Orientations | undefined);
   get solid(): boolean;
   set solid(value: boolean);
-  get status(): string;
-  set status(value: string);
+  get status(): string | null | undefined;
+  set status(value: string | null | undefined);
   get inverse(): boolean;
   set inverse(value: boolean);
-  get badge(): string | boolean;
-  set badge(value: string | boolean);
+  get badge(): string | boolean | undefined;
+  set badge(value: string | boolean | undefined);
   /**
    * Given a pixel value, offsets any surrounding whitespace within the icon's svg,
    * growing it outward by that amount on every side so the visible glyph fills its box.

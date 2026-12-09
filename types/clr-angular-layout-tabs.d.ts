@@ -92,7 +92,7 @@ declare class TabsService {
   tabContentViewContainer: ViewContainerRef;
   private _children;
   get children(): ClrTab[];
-  get activeTab(): ClrTab;
+  get activeTab(): ClrTab | undefined;
   get overflowTabs(): ClrTab[];
   register(tab: ClrTab): void;
   unregister(tab: ClrTab): void;

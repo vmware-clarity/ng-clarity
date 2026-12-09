@@ -55,7 +55,7 @@ export declare class ClrStackBlock implements OnInit {
   ngOnInit(): void;
   addChild(): void;
   toggleExpand(event?: Event): void;
-  getStackChildrenId(): string;
+  getStackChildrenId(): string | null;
   protected preventDefaultIfNotInputEvent(event: Event): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrStackBlock, [{
     optional: true;

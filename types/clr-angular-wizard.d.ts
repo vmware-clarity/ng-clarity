@@ -189,7 +189,7 @@ declare class PageCollectionService {
    *
    * @memberof PageCollectionService
    */
-  getPreviousPage(page: ClrWizardPage): ClrWizardPage;
+  getPreviousPage(page: ClrWizardPage): ClrWizardPage | null;
   /**
    * Accepts a wizard page object as a parameter and returns a Boolean that says if
    * the page you sent it is complete.
@@ -204,7 +204,7 @@ declare class PageCollectionService {
    *
    * @memberof PageCollectionService
    */
-  getNextPage(page: ClrWizardPage): ClrWizardPage;
+  getNextPage(page: ClrWizardPage): ClrWizardPage | null;
   /**
    * Takes a wizard page object as a parameter and generates a step item id from the
    * page ID. Returns the generated step item ID as a string.

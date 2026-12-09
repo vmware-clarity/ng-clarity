@@ -288,7 +288,7 @@ declare class RecursiveChildren<T> {
   private contexts;
   constructor(featuresService: TreeFeaturesService<T>, expandService: IfExpandService);
   ngAfterContentInit(): void;
-  shouldRender(): boolean;
+  shouldRender(): boolean | undefined;
   getContext(node: TreeNodeModel<T>): ClrRecursiveForOfContext<T>;
   ngOnDestroy(): void;
   private setAriaRoles;

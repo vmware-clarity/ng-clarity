@@ -492,11 +492,11 @@ export declare abstract class ClrDateInputBase extends WrappedFormControl<ClrDat
   }, {}, never, never, true, never>;
 }
 export declare class ClrDateInput extends ClrDateInputBase {
-  dateChange: EventEmitter<Date>;
+  dateChange: EventEmitter<Date | null>;
   set date(date: Date | string);
   set min(dateString: string);
   set max(dateString: string);
-  protected get userSelectedDayChange(): import("rxjs").Observable<DayModel>;
+  protected get userSelectedDayChange(): import("rxjs").Observable<DayModel | null | undefined>;
   protected updateDayModel(dayModel: DayModel | null): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrDateInput, never>;
   static ɵdir: i0.ɵɵDirectiveDeclaration<ClrDateInput, "[clrDate]", never, {
@@ -517,11 +517,11 @@ export declare class ClrDateInput extends ClrDateInputBase {
   }, never, never, false, never>;
 }
 export declare class ClrStartDateInput extends ClrDateInputBase {
-  dateChange: EventEmitter<Date>;
+  dateChange: EventEmitter<Date | null>;
   inputWidth: number;
   set date(date: Date | string);
   get inputSize(): number;
-  protected get userSelectedDayChange(): import("rxjs").Observable<DayModel>;
+  protected get userSelectedDayChange(): import("rxjs").Observable<DayModel | null | undefined>;
   ngOnInit(): void;
   protected updateDayModel(dayModel: DayModel | null): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrStartDateInput, never>;
@@ -539,11 +539,11 @@ export declare class ClrStartDateInput extends ClrDateInputBase {
   }, never, never, false, never>;
 }
 export declare class ClrEndDateInput extends ClrDateInputBase {
-  dateChange: EventEmitter<Date>;
+  dateChange: EventEmitter<Date | null>;
   inputWidth: number;
   set date(date: Date | string);
   get inputSize(): number;
-  protected get userSelectedDayChange(): import("rxjs").Observable<DayModel>;
+  protected get userSelectedDayChange(): import("rxjs").Observable<DayModel | null | undefined>;
   ngOnInit(): void;
   protected updateDayModel(dayModel: DayModel | null): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrEndDateInput, never>;

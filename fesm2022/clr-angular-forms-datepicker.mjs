@@ -326,6 +326,7 @@ var DateIOService = class DateIOService {
 		};
 		this.minDateChange = new Subject();
 		this.maxDateChange = new Subject();
+		this.dateRangeOptions = [];
 		this.localeDateFormat = new ClrLocaleDateFormat(localeHelperService.locale);
 	}
 	get placeholderText() {

@@ -37,7 +37,7 @@ export declare class ClrCheckbox extends WrappedFormControl<ClrCheckboxWrapper> 
   private control;
   protected toggle: string;
   constructor(vcr: ViewContainerRef, injector: Injector, control: NgControl, renderer: Renderer2, el: ElementRef<HTMLInputElement>, toggle: string);
-  get controlDisabled(): boolean;
+  get controlDisabled(): boolean | null;
   ngOnInit(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrCheckbox, [null, null, {
     optional: true;

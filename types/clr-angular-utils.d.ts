@@ -779,7 +779,7 @@ export declare class FocusService {
   private _current;
   private _unlistenFuncsMap;
   constructor(renderer: Renderer2);
-  get current(): FocusableItem;
+  get current(): FocusableItem | undefined;
   reset(first: FocusableItem): void;
   registerContainer(el: HTMLElement): void;
   moveTo(item: FocusableItem): void;

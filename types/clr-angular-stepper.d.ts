@@ -25,7 +25,7 @@ declare class StepperModel extends CollapsiblePanelGroupModel {
   private initialPanel;
   get panels(): StepperPanelModel[];
   get allPanelsCompleted(): boolean;
-  get shouldOpenFirstPanel(): boolean;
+  get shouldOpenFirstPanel(): boolean | 0;
   addPanel(id: string, open?: boolean): void;
   updatePanelOrder(ids: string[]): void;
   togglePanel(panelId: string): void;
@@ -36,8 +36,8 @@ declare class StepperModel extends CollapsiblePanelGroupModel {
   setPanelInvalid(panelId: string): void;
   setPanelsWithErrors(ids: string[]): void;
   resetPanels(): void;
-  getNextPanel(currentPanelId: string): StepperPanelModel;
-  getPreviousPanel(currentPanelId: string): StepperPanelModel;
+  getNextPanel(currentPanelId: string): StepperPanelModel | undefined;
+  getPreviousPanel(currentPanelId: string): StepperPanelModel | undefined;
   private resetAllFuturePanels;
   private resetPanel;
   private openFirstPanel;

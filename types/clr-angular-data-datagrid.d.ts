@@ -112,13 +112,13 @@ declare class ColumnActionsService {
    */
   readonly menuPresent: import("@angular/core").WritableSignal<boolean>;
   /** The filter rendered for this column, if it has one. */
-  readonly filter: import("@angular/core").WritableSignal<ColumnFilterHandle>;
+  readonly filter: import("@angular/core").WritableSignal<ColumnFilterHandle | null>;
   static ɵfac: i0.ɵɵFactoryDeclaration<ColumnActionsService, never>;
   static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
 declare class ColumnsService {
   columns: BehaviorSubject<ColumnState>[];
-  columnsStateChange: BehaviorSubject<ColumnState>;
+  columnsStateChange: BehaviorSubject<ColumnState | null>;
   private _cache;
   get columnStates(): ColumnState[];
   get hasHideableColumns(): boolean;
@@ -1065,7 +1065,7 @@ declare class ExpandableRowsCount {
   private tree?;
   private readonly expandableCount;
   private readonly _hasExpandableRow;
-  constructor(detailService: DetailService, tree?: DatagridTreeService);
+  constructor(detailService: DetailService, tree?: DatagridTreeService | undefined);
   /**
    * false means no rows with action
    * check if details are on, and disable rows entirely; a tree has no expandable rows
@@ -1141,7 +1141,7 @@ export declare class ClrDatagridRow<T = any> implements OnChanges, DoCheck, Afte
   _scrollableCells: ViewContainerRef;
   _calculatedCells: ViewContainerRef;
   _fixedCellTemplate: TemplateRef<any>;
-  protected readonly tree: DatagridTreeService<T>;
+  protected readonly tree: DatagridTreeService<T> | null;
   private _item;
   private _selected;
   private _detailOpenLabel;
@@ -1222,7 +1222,7 @@ export declare class ClrDatagridRow<T = any> implements OnChanges, DoCheck, Afte
   /**
    * @deprecated related to clrDgRowSelection, which is deprecated
    */
-  protected selectRow(selected: boolean, $event: MouseEvent): void;
+  protected selectRow(selected: boolean | undefined, $event: MouseEvent): void;
   private destroyFixedCellViews;
   /**
    * Projects the cells into the display containers. Cells of pinned columns go into their static
@@ -1481,7 +1481,7 @@ interface CellCoordinates {
 }
 declare class KeyNavigationGridController implements OnDestroy {
   private zone;
-  nextCellCoordsEmitter: EventEmitter<CellCoordinates>;
+  nextCellCoordsEmitter: EventEmitter<CellCoordinates | null>;
   skipItemFocus: boolean;
   preventScrollOnFocus: boolean;
   config: KeyNavigationGridConfig;
@@ -1612,7 +1612,7 @@ export declare class ClrDatagrid<T = any> implements AfterContentInit, AfterView
   /**
    * Array of all selected items
    */
-  set selected(value: T[] | undefined);
+  set selected(value: T[] | null | undefined);
   set clrDgPreserveSelection(state: boolean);
   /**
    * @deprecated since 2.0, remove in 3.0

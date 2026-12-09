@@ -83,7 +83,7 @@ declare class OptionSelectionService<T> {
   get selectionChanged(): Observable<ComboboxModel<T>>;
   get multiselectable(): boolean;
   get identityFn(): ClrComboboxIdentityFunction<T>;
-  set identityFn(value: ClrComboboxIdentityFunction<T>);
+  set identityFn(value: ClrComboboxIdentityFunction<T> | undefined);
   get selectAllRequested(): Observable<void>;
   requestSelectAll(): void;
   editableResolver: ClrComboboxResolverFunction<T> | undefined;
@@ -208,7 +208,7 @@ export declare class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContai
   get editable(): boolean;
   set editable(value: boolean);
   set editableResolver(value: ClrComboboxResolverFunction<T> | undefined);
-  set identityFn(value: ClrComboboxIdentityFunction<T>);
+  set identityFn(value: ClrComboboxIdentityFunction<T> | undefined);
   get multiSelect(): boolean | string;
   set multiSelect(value: boolean | string);
   get id(): string;
@@ -242,7 +242,7 @@ export declare class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContai
   writeValue(value: T | T[]): void;
   registerOnTouched(onTouched: any): void;
   registerOnChange(onChange: any): void;
-  getActiveDescendant(): string;
+  getActiveDescendant(): string | null;
   setDisabledState(): void;
   onWrapperClick(event: MouseEvent): void;
   toggleSelectionExpand(): void;
@@ -385,8 +385,8 @@ export declare class ClrOptionItems<T> implements DoCheck, OnDestroy {
   constructor(template: TemplateRef<NgForOfContext<T>>, differs: IterableDiffers, optionService: OptionSelectionService<T>, vcr: ViewContainerRef);
   set rawItems(items: T[]);
   set trackBy(value: TrackByFunction<T>);
-  set field(field: string);
-  get hasResults(): number;
+  set field(field: string | undefined);
+  get hasResults(): number | undefined;
   ngDoCheck(): void;
   ngOnDestroy(): void;
   private updateItems;
