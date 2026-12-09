@@ -4,13 +4,9 @@
     "url": "https://next.clarity.design"
   },
   {
-    "version": "19",
+    "version": "18",
     "url": "https://clarity.design",
     "latest": true
-  },
-  {
-    "version": "18",
-    "url": "https://v18.clarity.design"
   },
   {
     "version": "17",
