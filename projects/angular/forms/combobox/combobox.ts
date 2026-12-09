@@ -36,7 +36,7 @@ import {
   ViewChildren,
   ViewContainerRef,
 } from '@angular/core';
-import { ControlValueAccessor, NgControl } from '@angular/forms';
+import { AbstractControl, ControlValueAccessor, NgControl } from '@angular/forms';
 import { WrappedFormControl } from '@clr/angular/forms/common';
 import {
   ClrPopoverHostDirective,
@@ -64,13 +64,7 @@ import { ComboboxContainerService } from './providers/combobox-container.service
 import { COMBOBOX_FOCUS_HANDLER_PROVIDER, ComboboxFocusHandler } from './providers/combobox-focus-handler.service';
 import { OptionSelectionService } from './providers/option-selection.service';
 
-interface ComboboxControlState {
-  disabled: boolean;
-  invalid: boolean;
-  touched: boolean;
-}
-
-const NO_COMBOBOX_CONTROL_STATE: ComboboxControlState = {
+const NO_COMBOBOX_CONTROL_STATE: Pick<AbstractControl, 'disabled' | 'invalid' | 'touched'> = {
   disabled: false,
   invalid: false,
   touched: false,
@@ -336,7 +330,7 @@ export class ClrCombobox<T>
   /**
    * The state of this element's own control, with or without a container.
    */
-  protected get controlState(): Signal<ComboboxControlState> {
+  protected get controlState(): Signal<Pick<AbstractControl, 'disabled' | 'invalid' | 'touched'>> {
     return this._controlState.asReadonly();
   }
 

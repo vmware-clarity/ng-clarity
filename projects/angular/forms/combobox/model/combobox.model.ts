@@ -13,22 +13,22 @@ export type ClrComboboxResolverFunction<T> = (input: string) => T;
 
 export abstract class ComboboxModel<T, M = T | T[] | null | undefined> {
   displayField?: string;
-  private readonly value = signal<M>(undefined);
-  private readonly identity = signal<ClrComboboxIdentityFunction<T>>(item => item);
+  private readonly _model = signal<M>(undefined);
+  private readonly _identityFn = signal<ClrComboboxIdentityFunction<T>>(item => item);
 
   get model(): M {
-    return this.value();
+    return this._model();
   }
   set model(model: M) {
-    this.value.set(model);
+    this._model.set(model);
   }
 
   // A signal, so views that compare items render again when the function changes.
   get identityFn(): ClrComboboxIdentityFunction<T> {
-    return this.identity();
+    return this._identityFn();
   }
   set identityFn(identityFn: ClrComboboxIdentityFunction<T>) {
-    this.identity.set(identityFn);
+    this._identityFn.set(identityFn);
   }
 
   abstract containsItem(item: T): boolean;

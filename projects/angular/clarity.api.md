@@ -1909,8 +1909,7 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     protected containerWidth: number | null;
     // (undocumented)
     control: NgControl;
-    // Warning: (ae-forgotten-export) The symbol "ComboboxControlState" needs to be exported by the entry point clr-angular.d.ts
-    protected get controlState(): Signal<ComboboxControlState>;
+    protected get controlState(): Signal<Pick<AbstractControl, 'disabled' | 'invalid' | 'touched'>>;
     // (undocumented)
     get displayField(): string | undefined;
     // (undocumented)

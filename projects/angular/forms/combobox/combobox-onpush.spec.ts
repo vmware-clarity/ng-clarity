@@ -120,7 +120,7 @@ class OptionItemsHost {
 
 /**
  * OnPush hosts whose form state changes in a timer, as in a zoneless app. Nothing marks the host for check, so only
- * the combobox's own subscription to its control can render the change.
+ * the combobox's own control state can render the change, with or without a container.
  */
 @Component({
   template: `
@@ -139,6 +139,24 @@ class OptionItemsHost {
   standalone: false,
 })
 class FormControlHost {
+  readonly fruits = FRUITS;
+  readonly control = signal(new FormControl<string>(null, Validators.required));
+}
+
+@Component({
+  template: `
+    <clr-combobox [formControl]="control()">
+      <clr-options>
+        @for (item of fruits; track item) {
+          <clr-option [clrValue]="item">{{ item }}</clr-option>
+        }
+      </clr-options>
+    </clr-combobox>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
+})
+class BareFormControlHost {
   readonly fruits = FRUITS;
   readonly control = signal(new FormControl<string>(null, Validators.required));
 }
@@ -547,68 +565,94 @@ describe('Combobox under OnPush', () => {
       expect(banana().classList).toContain('active');
     });
   });
-  describe('in an OnPush host whose form control changes in a timer', () => {
-    let fixture: ComponentFixture<FormControlHost>;
-    let t: ReturnType<typeof setup<FormControlHost>>;
-    const trigger = () => t.host.querySelector<HTMLButtonElement>('.clr-combobox-trigger');
+  for (const [where, host] of [
+    ['inside a container', FormControlHost],
+    ['without a container', BareFormControlHost],
+  ] as const) {
+    describe(`in an OnPush host whose form control changes in a timer, ${where}`, () => {
+      let fixture: ComponentFixture<FormControlHost | BareFormControlHost>;
+      let t: ReturnType<typeof setup<FormControlHost | BareFormControlHost>>;
+      const trigger = () => t.host.querySelector<HTMLButtonElement>('.clr-combobox-trigger');
 
-    beforeEach(async () => {
-      t = setup(FormControlHost);
-      fixture = t.fixture;
-      await fixture.whenStable();
+      beforeEach(async () => {
+        t = setup<FormControlHost | BareFormControlHost>(host);
+        fixture = t.fixture;
+        await fixture.whenStable();
+      });
+
+      afterEach(() => fixture.destroy());
+
+      it('follows disable() and enable()', async () => {
+        await inTimer(() => fixture.componentInstance.control().disable());
+        await fixture.whenStable();
+        await delay();
+        expect(t.input.disabled).toBe(true);
+        expect(trigger().disabled).toBe(true);
+        expect(t.host.classList).toContain('clr-combobox-disabled');
+
+        await inTimer(() => fixture.componentInstance.control().enable());
+        await fixture.whenStable();
+        await delay();
+        expect(t.input.disabled).toBe(false);
+        expect(trigger().disabled).toBe(false);
+        expect(t.host.classList).not.toContain('clr-combobox-disabled');
+      });
+
+      it('shows the error state after markAsTouched()', async () => {
+        const wrapper = t.host.querySelector('.clr-combobox-wrapper');
+
+        await inTimer(() => fixture.componentInstance.control().markAsTouched());
+        await fixture.whenStable();
+        expect(wrapper.classList).toContain('invalid');
+        expect(t.input.getAttribute('aria-invalid')).toBe('true');
+
+        await inTimer(() => fixture.componentInstance.control().setValue('Apple'));
+        await fixture.whenStable();
+        expect(wrapper.classList).not.toContain('invalid');
+        expect(t.input.getAttribute('aria-invalid')).toBeNull();
+      });
+
+      it('follows a form control that replaces the bound one', async () => {
+        const previous = fixture.componentInstance.control();
+        fixture.componentInstance.control.set(new FormControl<string>({ value: null, disabled: true }));
+        await fixture.whenStable();
+        await delay();
+        expect(t.input.disabled).toBe(true);
+        expect(t.host.classList).toContain('clr-combobox-disabled');
+
+        await inTimer(() => previous.markAsTouched());
+        await fixture.whenStable();
+        expect(t.host.querySelector('.clr-combobox-wrapper').classList).not.toContain('invalid');
+
+        await inTimer(() => fixture.componentInstance.control().enable());
+        await fixture.whenStable();
+        await delay();
+        expect(t.input.disabled).toBe(false);
+        expect(t.host.classList).not.toContain('clr-combobox-disabled');
+      });
+
+      it('follows changes made with emitEvent: false', async () => {
+        await inTimer(() => fixture.componentInstance.control().disable({ emitEvent: false }));
+        await fixture.whenStable();
+        await delay();
+        expect(t.input.disabled).toBe(true);
+        expect(t.host.classList).toContain('clr-combobox-disabled');
+
+        await inTimer(() => fixture.componentInstance.control().enable({ emitEvent: false }));
+        await fixture.whenStable();
+        await delay();
+        expect(t.input.disabled).toBe(false);
+
+        await inTimer(() => fixture.componentInstance.control().setValue('Apple'));
+        await fixture.whenStable();
+        expect(t.input.getAttribute('aria-invalid')).toBeNull();
+
+        await inTimer(() => fixture.componentInstance.control().setErrors({ taken: true }, { emitEvent: false }));
+        await fixture.whenStable();
+        expect(t.input.getAttribute('aria-invalid')).toBe('true');
+      });
     });
-
-    afterEach(() => fixture.destroy());
-
-    it('follows disable() and enable()', async () => {
-      await inTimer(() => fixture.componentInstance.control().disable());
-      await fixture.whenStable();
-      await delay();
-      expect(t.input.disabled).toBe(true);
-      expect(trigger().disabled).toBe(true);
-      expect(t.host.classList).toContain('clr-combobox-disabled');
-
-      await inTimer(() => fixture.componentInstance.control().enable());
-      await fixture.whenStable();
-      await delay();
-      expect(t.input.disabled).toBe(false);
-      expect(trigger().disabled).toBe(false);
-      expect(t.host.classList).not.toContain('clr-combobox-disabled');
-    });
-
-    it('shows the error state after markAsTouched()', async () => {
-      const wrapper = t.host.querySelector('.clr-combobox-wrapper');
-
-      await inTimer(() => fixture.componentInstance.control().markAsTouched());
-      await fixture.whenStable();
-      expect(wrapper.classList).toContain('invalid');
-      expect(t.input.getAttribute('aria-invalid')).toBe('true');
-
-      await inTimer(() => fixture.componentInstance.control().setValue('Apple'));
-      await fixture.whenStable();
-      expect(wrapper.classList).not.toContain('invalid');
-      expect(t.input.getAttribute('aria-invalid')).toBeNull();
-    });
-
-    it('follows a form control that replaces the bound one', async () => {
-      const previous = fixture.componentInstance.control();
-      fixture.componentInstance.control.set(new FormControl<string>({ value: null, disabled: true }));
-      await fixture.whenStable();
-      await delay();
-      expect(t.input.disabled).toBe(true);
-      expect(t.host.classList).toContain('clr-combobox-disabled');
-
-      await inTimer(() => previous.markAsTouched());
-      await fixture.whenStable();
-      expect(t.host.querySelector('.clr-combobox-wrapper').classList).not.toContain('invalid');
-
-      await inTimer(() => fixture.componentInstance.control().enable());
-      await fixture.whenStable();
-      await delay();
-      expect(t.input.disabled).toBe(false);
-      expect(t.host.classList).not.toContain('clr-combobox-disabled');
-    });
-  });
+  }
 
   describe('in an OnPush host with formControlName', () => {
     let fixture: ComponentFixture<FormGroupHost>;
