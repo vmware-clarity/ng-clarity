@@ -134,7 +134,7 @@ export declare class MenuComponent extends NestedMenu implements Menu, OnInit, O
   currentZoomLevel?: ZoomLevel;
   ZoomLevel: typeof ZoomLevel;
   private subscriptions;
-  constructor(cdr: ChangeDetectorRef, zoomLevelService?: ZoomLevelService);
+  constructor(cdr: ChangeDetectorRef, zoomLevelService?: ZoomLevelService | undefined);
   ngOnInit(): void;
   ngOnDestroy(): void;
   show(e: Event, x: number, y: number, trigger?: HTMLElement): void;

@@ -35,8 +35,8 @@ declare enum KnownOids {
  */
 declare class TranslatableValue {
   readonly key: string;
-  readonly args?: InterpolationParams;
-  constructor(key: string, args?: InterpolationParams);
+  readonly args?: InterpolationParams | undefined;
+  constructor(key: string, args?: InterpolationParams | undefined);
   /**
    * Translate the stored translation key and interpolation arguments.
    */
@@ -105,8 +105,8 @@ declare class Line {
 declare class CertificateField {
   readonly name: TranslatableValue | string;
   readonly children: CertificateField[];
-  readonly lines?: Line[];
-  constructor(name: TranslatableValue | string, children?: CertificateField[], lines?: Line[]);
+  readonly lines?: Line[] | undefined;
+  constructor(name: TranslatableValue | string, children?: CertificateField[], lines?: Line[] | undefined);
   /**
    * Translates the filed name.
    */
@@ -354,15 +354,15 @@ declare class CertificateViewerDetailsComponent implements OnChanges {
   certificateChain?: CertificateChain;
   topHeadingLevel: TopHeadingLevel;
   headingTemplate: TemplateRef<unknown>;
-  selectedCertificate?: Certificate$1;
-  selectedCertificateField?: CertificateField;
+  selectedCertificate?: Certificate$1 | null;
+  selectedCertificateField?: CertificateField | null;
   ngOnChanges(changes: SimpleChanges): void;
-  selectCertificate(certificate?: Certificate$1): void;
-  selectCertificateField(certificateField?: CertificateField): void;
-  isSelected(certificate?: Certificate$1): boolean;
-  isSelectedField(certificateField?: CertificateField): boolean;
-  getNextCertificate: (certificate?: Certificate$1) => Certificate$1[];
-  getFieldsChildren: (certificateField?: CertificateField) => CertificateField[];
+  selectCertificate(certificate?: Certificate$1 | null): void;
+  selectCertificateField(certificateField?: CertificateField | null): void;
+  isSelected(certificate?: Certificate$1 | null): boolean;
+  isSelectedField(certificateField?: CertificateField | null): boolean;
+  getNextCertificate: (certificate?: Certificate$1 | null) => Certificate$1[];
+  getFieldsChildren: (certificateField?: CertificateField | null) => CertificateField[];
   static ɵfac: i0.ɵɵFactoryDeclaration<CertificateViewerDetailsComponent, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<CertificateViewerDetailsComponent, "appfx-certificate-viewer-details", never, {
     "certificateChain": {
@@ -416,7 +416,7 @@ declare class CertificateViewerTranslateFieldPipe implements PipeTransform {
   private readonly appfxTranslateService;
   private readonly dateTimeService;
   constructor(appfxTranslateService: AppfxTranslateService, dateTimeService: DateTimeService);
-  transform(field: CertificateField | undefined, prop: 'name' | 'value'): string;
+  transform(field: CertificateField | null | undefined, prop: 'name' | 'value'): string;
   static ɵfac: i0.ɵɵFactoryDeclaration<CertificateViewerTranslateFieldPipe, never>;
   static ɵpipe: i0.ɵɵPipeDeclaration<CertificateViewerTranslateFieldPipe, "translateField", false>;
 }

@@ -411,12 +411,12 @@ export declare class MockDatagridPreserveSelectionDirective {
   }, {}, never, never, false, never>;
 }
 export declare class GridHelper {
-  indexedEntry?: number;
+  indexedEntry?: number | undefined;
   isExpandable: boolean;
   private gridElement;
   private component;
   private componentDebugElement;
-  constructor(contextDebugElement: DebugElement, indexedEntry?: number);
+  constructor(contextDebugElement: DebugElement, indexedEntry?: number | undefined);
   /**
    * validate grid component that is undefined. If it is defined, its data items collection must be empty
    * @param gridParentDebugElement

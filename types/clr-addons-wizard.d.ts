@@ -57,7 +57,7 @@ export declare class WizardComponent implements OnInit, OnDestroy, AfterViewInit
    * is rendered in the wizard footer before the action buttons.
    * The wizard injects the current step, all steps, and the {@link WorkflowModel} whenever the active step changes.
    */
-  footer: WizardFooterConfig$1;
+  footer?: WizardFooterConfig$1;
   /**
    * Clarity Wizard size - 'md', 'lg', 'xl' and 'full-screen'.
    * Default is 'lg'.
@@ -98,7 +98,7 @@ export declare class WizardComponent implements OnInit, OnDestroy, AfterViewInit
   private retrySubscription?;
   private errorActivatingStep;
   private summaryStep?;
-  constructor(cdr: ChangeDetectorRef, modelMgr: WorkflowModelManager, relevanceService: RelevanceService, configService: WorkflowConfigurationService, workflowStrings: WorkflowStrings, zoomLevelService?: ZoomLevelService,
+  constructor(cdr: ChangeDetectorRef, modelMgr: WorkflowModelManager, relevanceService: RelevanceService, configService: WorkflowConfigurationService, workflowStrings: WorkflowStrings, zoomLevelService?: ZoomLevelService | undefined,
   /**
    * openModalComponent = undefined - Wizard is used without ModalService
    * openModalComponent = true  - opened using ModalService.openModalComponent API

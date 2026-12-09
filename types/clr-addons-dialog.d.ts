@@ -161,7 +161,7 @@ export declare class DialogComponent implements OnInit, OnDestroy {
    * openModalComponent = true  - opened using ModalService.openModalComponent API
    * openModalComponent = false - opened using ModalService.openModal API
    */
-  openModalComponent?: boolean, zoomLevelService?: ZoomLevelService);
+  openModalComponent?: boolean, zoomLevelService?: ZoomLevelService | undefined);
   /**
    * The sub title of the dialog.
    */

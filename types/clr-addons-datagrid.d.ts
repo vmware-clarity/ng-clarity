@@ -267,7 +267,7 @@ declare class DatagridColumnsOrderService {
    * Emits the column which should be marked as grabbed. If the column is null all columns are
    * marked as not grabbed
    */
-  readonly grabbedColumn: BehaviorSubject<ColumnDefinition<any>>;
+  readonly grabbedColumn: BehaviorSubject<ColumnDefinition<any> | null>;
   /**
    * Emits when the column should be moved as result of left or right arrow key press.
    */
@@ -951,7 +951,7 @@ export declare class DatagridComponent<T> implements OnInit, OnDestroy, AfterVie
    * Defines the selectable page size options displayed in the grid footer.
    * Users can choose from these options to control the number of items shown per page.
    */
-  pageSizeOptions: number[];
+  pageSizeOptions?: number[];
   /**
    * The totalItems should be provided when the grid is server driven datagrid
    * (serverDrivenDatagrid = true), otherwise the totalItems is calculated
@@ -1258,7 +1258,7 @@ export declare class DatagridComponent<T> implements OnInit, OnDestroy, AfterVie
    * Array of grid items {@link gridItems} which to be selected.
    */
   get selectedItems(): T[];
-  set selectedItems(items: T[]);
+  set selectedItems(items: T[] | null | undefined);
   /**
    * Enables or disables selection/deselection of rows when a row is clicked.
    * If `SelectionType` is set to `NONE`, row selection is automatically disabled, regardless of this setting.
@@ -1829,7 +1829,7 @@ declare class DatagridColumnToggleComponent implements OnDestroy {
   positions: ConnectionPositionPair[];
   openState: boolean;
   overlay: CdkConnectedOverlay;
-  protected readonly viewId: import("@angular/core").WritableSignal<string>;
+  protected readonly viewId: import("@angular/core").WritableSignal<string | undefined>;
   constructor(dgStrings: DatagridStrings);
   get hasOnlyOneVisibleColumn(): boolean;
   ngOnDestroy(): void;

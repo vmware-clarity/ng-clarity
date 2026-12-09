@@ -2030,7 +2030,7 @@ var DatagridComponent = class DatagridComponent {
 		this.clrDatagrid.collapseAllTreeRows();
 	}
 	scrollToIndex(index, behavior) {
-		if (this.virtualScrolling) this.clrDatagrid.virtualScroll.scrollToIndex(index, behavior);
+		if (this.virtualScrolling) this.clrDatagrid.virtualScroll?.scrollToIndex(index, behavior);
 	}
 	ngOnChanges(changes) {
 		if (changes["gridItems"] && changes["gridItems"].currentValue) {

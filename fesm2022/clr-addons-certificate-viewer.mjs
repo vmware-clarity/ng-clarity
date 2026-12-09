@@ -1835,7 +1835,7 @@ var CertificateViewerDetailsComponent = class CertificateViewerDetailsComponent 
 	constructor() {
 		this.topHeadingLevel = 5;
 		this.getNextCertificate = (certificate) => {
-			const next = this.certificateChain?.nextCertificateInChain(certificate);
+			const next = this.certificateChain?.nextCertificateInChain(certificate ?? void 0);
 			return next ? [next] : [];
 		};
 		this.getFieldsChildren = (certificateField) => {

@@ -293,7 +293,7 @@ declare class PropertyViewCategoryComponent {
   onSectionExpandedStateChange(sectionId: string, expandedUserState: boolean): void;
   getSectionTrackingId(index: number, data: PropertyViewSectionModel): string;
   getSectionComponentId(section: PropertyViewSectionModel): string;
-  getSectionComponentAriaLabelId(section: PropertyViewSectionModel): string;
+  getSectionComponentAriaLabelId(section: PropertyViewSectionModel): string | undefined;
   getCategoryListItemsAreaLabel(): string | null;
   static ɵfac: i0.ɵɵFactoryDeclaration<PropertyViewCategoryComponent, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<PropertyViewCategoryComponent, "appfx-property-view-category", never, {
@@ -326,7 +326,7 @@ declare class PropertyViewPropertyComponent implements OnInit, OnChanges, OnDest
   propertyValueComponentModelContent: PropertyViewPropertyValueComponentModel<unknown>[];
   is4xZoomed: boolean;
   private zoomLevelSubscription;
-  constructor(propertyViewConfigProvider: PropertyViewConfigProvider, zoomLevelService?: ZoomLevelService);
+  constructor(propertyViewConfigProvider: PropertyViewConfigProvider, zoomLevelService?: ZoomLevelService | undefined);
   ngOnChanges(changes: SimpleChanges): void;
   handleLinkClick(link: PropertyViewLinkModel): void;
   getValueTrackingId(index: number): number;

@@ -132,7 +132,7 @@ export declare class TabsComponent implements OnInit, OnChanges, AfterViewInit, 
   private errorActivatingStep;
   private retrySubscription?;
   private stepsValidationMap;
-  constructor(modelMgr: WorkflowModelManager, relevanceService: RelevanceService, cdr: ChangeDetectorRef, workflowStrings: WorkflowStrings, configService: WorkflowConfigurationService, zoomLevelService?: ZoomLevelService);
+  constructor(modelMgr: WorkflowModelManager, relevanceService: RelevanceService, cdr: ChangeDetectorRef, workflowStrings: WorkflowStrings, configService: WorkflowConfigurationService, zoomLevelService?: ZoomLevelService | undefined);
   get tabs(): Step[];
   set tabs(steps: Step[]);
   /**

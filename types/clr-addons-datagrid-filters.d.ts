@@ -614,7 +614,7 @@ export declare class CompositeFiltersComponent implements OnInit, OnChanges {
   ngOnInit(): void;
   /** The field in Add filter changed. The editor for it is chosen by `appfx-filter-editor`. */
   onPropertyChange(): void;
-  onFilterCriteriaChange(propertyFilter: PropertyFilter): void;
+  onFilterCriteriaChange(propertyFilter: PropertyFilter | undefined): void;
   /**
    * Returns a list properties for which there is an active filter
    */
@@ -642,7 +642,7 @@ export declare class CompositeFiltersComponent implements OnInit, OnChanges {
   }[];
   protected isOptionSelected(property: EnumPropertyDefinition, key: string): boolean;
   protected toggleOption(property: EnumPropertyDefinition, key: string): void;
-  protected filterFor(property: FilterablePropertyDefinition): PropertyFilter | undefined;
+  protected filterFor(property: FilterablePropertyDefinition): PropertyFilter;
   protected clearFilter(property: FilterablePropertyDefinition): void;
   private isSemiPredefined;
   private isPredefined;
