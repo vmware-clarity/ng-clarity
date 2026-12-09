@@ -59,8 +59,8 @@ describe('CLR_PAGE_CONTEXT_SCHEMA', () => {
     expect(validate(snapshot), JSON.stringify(validate.errors)).toBe(true);
   }
 
-  it('describes a page with shadow content', async () => {
-    const snapshot = await engineWith().snapshot();
+  it('describes a page with shadow content', () => {
+    const snapshot = engineWith().snapshot();
 
     expect(JSON.stringify(snapshot.components)).toContain('Pin');
     expectValid(snapshot);
@@ -70,25 +70,25 @@ describe('CLR_PAGE_CONTEXT_SCHEMA', () => {
     const engine = engineWith();
 
     await TestBed.inject(Router).navigateByUrl('/hosts?tag=a&tag=b&page=2');
-    const snapshot = await engine.snapshot();
+    const snapshot = engine.snapshot();
 
     expect(snapshot.route?.path).toBe('hosts');
     expectValid(snapshot);
   });
 
-  it('accepts top-level fields a later release adds', async () => {
-    expectValid({ ...(await engineWith().snapshot()), addedLater: true });
+  it('accepts top-level fields a later release adds', () => {
+    expectValid({ ...engineWith().snapshot(), addedLater: true });
   });
 
-  it('accepts fields a later release adds at any level, so an older consumer keeps validating', async () => {
-    const snapshot = await engineWith().snapshot();
+  it('accepts fields a later release adds at any level, so an older consumer keeps validating', () => {
+    const snapshot = engineWith().snapshot();
 
     expectValid({ ...snapshot, route: { ...snapshot.route, url: '/', addedLater: true } });
     expectValid({ ...snapshot, components: [{ type: 'button', addedLater: true }] });
   });
 
-  it('rejects a missing title and a different schema version', async () => {
-    const { title, ...withoutTitle } = await engineWith().snapshot();
+  it('rejects a missing title and a different schema version', () => {
+    const { title, ...withoutTitle } = engineWith().snapshot();
 
     expect(validate(withoutTitle)).toBe(false);
     expect(validate({ ...withoutTitle, title, schemaVersion: '2' })).toBe(false);
@@ -135,7 +135,7 @@ describe('CLR_PAGE_CONTEXT_SCHEMA and the TypeScript types', () => {
 describe('ClrContextService, sending what the schema accepts', () => {
   const validate = new Ajv().compile(CLR_PAGE_CONTEXT_SCHEMA);
 
-  it('sends a valid snapshot whatever components and annotations publish', async () => {
+  it('sends a valid snapshot whatever components and annotations publish', () => {
     const host = document.createElement('div');
     host.setAttribute('role', 'group');
     host.setAttribute('aria-label', 'Hostile');
@@ -168,7 +168,7 @@ describe('ClrContextService, sending what the schema accepts', () => {
       })
     );
 
-    const snapshot = await engine.snapshot();
+    const snapshot = engine.snapshot();
 
     expect(validate(snapshot), JSON.stringify(validate.errors)).toBe(true);
     expect(({} as Record<string, unknown>)['polluted']).toBeUndefined();

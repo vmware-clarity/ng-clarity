@@ -6,11 +6,8 @@
  */
 
 import { ariaState } from './aria-state';
-import { ResolvedSnapshotOptions, resolveSnapshotOptions } from '../snapshot-options';
 
 describe('ariaState', () => {
-  const budgets = (): ResolvedSnapshotOptions => resolveSnapshotOptions();
-
   let container: HTMLElement;
 
   beforeEach(() => {
@@ -23,13 +20,13 @@ describe('ariaState', () => {
   function stateOf(html: string): Record<string, unknown> {
     container.innerHTML = html;
     const element = container.firstElementChild as HTMLElement;
-    return ariaState(element, budgets());
+    return ariaState(element, false);
   }
 
   function stateOfSelected(html: string, selector: string): Record<string, unknown> {
     container.innerHTML = html;
     const element = container.querySelector(selector) as HTMLElement;
-    return ariaState(element, budgets());
+    return ariaState(element, false);
   }
 
   it('reports aria-expanded as a boolean in both states', () => {
@@ -122,13 +119,13 @@ describe('ariaState', () => {
   it('reports what an invalid field’s aria-errormessage says as its error, apart from its description', () => {
     container.innerHTML =
       '<input aria-invalid="true" aria-errormessage="e" aria-describedby="h e" /><span id="h">Hint</span><span id="e">Too long</span>';
-    const state = ariaState(container.firstElementChild as HTMLElement, budgets());
+    const state = ariaState(container.firstElementChild as HTMLElement, false);
     expect(state.error).toBe('Too long');
     expect(state.description).toBe('Hint');
 
     container.innerHTML =
       '<input aria-errormessage="e" aria-describedby="h" /><span id="h">Hint</span><span id="e">Too long</span>';
-    expect('error' in ariaState(container.firstElementChild as HTMLElement, budgets())).toBe(false);
+    expect('error' in ariaState(container.firstElementChild as HTMLElement, false)).toBe(false);
   });
 
   it('reports format constraints so an agent cannot propose an invalid value', () => {
@@ -202,17 +199,9 @@ describe('ariaState', () => {
       expect(state.redacted).toBe(true);
     });
 
-    it('withholds a value the application marked as sensitive', () => {
-      const state = stateOf('<input data-clr-context-redact value="tok_live_abc123" />');
-
-      expect(state.value).toBeUndefined();
-      expect(state.redacted).toBe(true);
-    });
-
     it('withholds a value inside a region the application marked as sensitive', () => {
-      container.innerHTML = '<div data-clr-context-redact><input id="t" value="tok_live_abc123" /></div>';
-      const input = container.querySelector('#t') as HTMLElement;
-      const state = ariaState(input, budgets());
+      container.innerHTML = '<input value="tok_live_abc123" />';
+      const state = ariaState(container.firstElementChild as HTMLElement, true);
 
       expect(state.value).toBeUndefined();
       expect(state.redacted).toBe(true);
@@ -236,8 +225,6 @@ describe('ariaState', () => {
 });
 
 describe('ariaState, native values as an agent should read them', () => {
-  const budgets = (): ResolvedSnapshotOptions => resolveSnapshotOptions();
-
   let container: HTMLElement;
 
   beforeEach(() => {
@@ -249,7 +236,7 @@ describe('ariaState, native values as an agent should read them', () => {
 
   function stateOf(html: string): Record<string, unknown> {
     container.innerHTML = html;
-    return ariaState(container.firstElementChild as HTMLElement, budgets());
+    return ariaState(container.firstElementChild as HTMLElement, false);
   }
 
   it('reports a native checkbox as checked, the same way an ARIA one reads', () => {
@@ -283,13 +270,6 @@ describe('ariaState, native values as an agent should read them', () => {
 
   it('prefers the value as displayed over the number behind it', () => {
     expect(stateOf('<div role="slider" aria-valuenow="3" aria-valuetext="Large"></div>').value).toBe('Large');
-  });
-
-  it('trusts the caller about a sensitive region, without searching the ancestry again', () => {
-    container.innerHTML = '<input value="4111" />';
-    const state = ariaState(container.firstElementChild as HTMLElement, budgets(), true);
-    expect(state.redacted).toBe(true);
-    expect('value' in state).toBe(false);
   });
 
   it('withholds every part of a payment card the autocomplete attribute names', () => {

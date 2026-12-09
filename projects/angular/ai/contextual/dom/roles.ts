@@ -7,17 +7,11 @@
 
 import { isContentEditable } from './aria-state';
 import { closestAcrossShadow, parentAcrossShadow } from './shadow';
-import { ownEntry } from '../lookup';
 import {
   ARIA_ROLES,
-  CONTENT_LEAF_ROLES,
   IMPLICIT_ROLES_BY_TAG,
   INPUT_ROLES_BY_TYPE,
-  LEAF_ROLES,
-  NAME_FROM_CONTENTS,
-  PRESENTATIONAL_ROLES,
   ROLELESS_INPUT_TYPES,
-  ROW_HEADER_SCOPES,
   SUGGESTING_INPUT_TYPES,
   TEXT_ENTRY_ROLES,
 } from './tables/roles';
@@ -38,22 +32,6 @@ export function resolveRole(element: Element): string | null {
 
 function isAriaRole(token: string): boolean {
   return ARIA_ROLES.has(token) || /^(doc|graphics)-[a-z]{1,24}$/.test(token);
-}
-
-export function isLeafRole(role: string): boolean {
-  return LEAF_ROLES.has(role);
-}
-
-export function isNameFromContents(role: string): boolean {
-  return NAME_FROM_CONTENTS.has(role);
-}
-
-export function mayContainControls(role: string): boolean {
-  return CONTENT_LEAF_ROLES.has(role);
-}
-
-export function isPresentationalRole(role: string): boolean {
-  return PRESENTATIONAL_ROLES.has(role);
 }
 
 /** Selector for every element that may resolve to one of `roles`, or `''` for none. */
@@ -130,7 +108,7 @@ function implicitRole(element: Element): string | null {
         : null;
     case 'th': {
       const scope = element.getAttribute('scope')?.toLowerCase() ?? '';
-      return ROW_HEADER_SCOPES.includes(scope) ? 'rowheader' : 'columnheader';
+      return scope === 'row' || scope === 'rowgroup' ? 'rowheader' : 'columnheader';
     }
     case 'header':
       return closestAncestor(element, SECTIONING_SELECTOR) ? 'sectionheader' : 'banner';
@@ -142,7 +120,7 @@ function implicitRole(element: Element): string | null {
 }
 
 function inputRole(input: HTMLInputElement): string | null {
-  const type = (input.getAttribute('type') || 'text').toLowerCase();
+  const type = input.type;
   if (ROLELESS_INPUT_TYPES.has(type)) {
     return null;
   }
@@ -166,4 +144,9 @@ function hasNameAttribute(element: Element): boolean {
 function closestAncestor(element: Element, selector: string): Element | null {
   const parent = parentAcrossShadow(element);
   return parent ? closestAcrossShadow(parent, selector) : null;
+}
+
+/** Own entry only: an `<input type="constructor">` or a `<constructor>` tag must not find `Object.prototype.constructor`. */
+function ownEntry<T>(table: Readonly<Record<string, T>>, key: string): T | undefined {
+  return Object.hasOwn(table, key) ? table[key] : undefined;
 }

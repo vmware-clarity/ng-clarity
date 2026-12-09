@@ -56,10 +56,10 @@ function isShown(element: Element, judgeOpacity: boolean): boolean {
   // `display: contents` has no box but hides nothing; it shows exactly when its parent does.
   for (let current: Element | null = element; current; current = current.parentElement) {
     // Not `contentVisibilityAuto`: what `content-visibility: auto` skips is off screen, not absent.
-    if (checkVisibility(current, true, judgeOpacity)) {
+    if (current.checkVisibility({ visibilityProperty: true, opacityProperty: judgeOpacity })) {
       return true;
     }
-    if (current.ownerDocument.defaultView?.getComputedStyle(current).display !== 'contents') {
+    if (getComputedStyle(current).display !== 'contents') {
       return false;
     }
   }
@@ -68,11 +68,4 @@ function isShown(element: Element, judgeOpacity: boolean): boolean {
 
 function reachesControl(element: Element): boolean {
   return element.matches(CONTROL_SELECTOR) || hasRendered(element, CONTROL_SELECTOR);
-}
-
-/** `Element.checkVisibility`, judging `visibility` and `opacity` when asked. */
-export function checkVisibility(element: Element, judgeVisibility: boolean, judgeOpacity = judgeVisibility): boolean {
-  return judgeVisibility
-    ? element.checkVisibility({ visibilityProperty: true, opacityProperty: judgeOpacity })
-    : element.checkVisibility();
 }

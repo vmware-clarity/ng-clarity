@@ -7,12 +7,12 @@
 
 import { Directive, ElementRef, HostAttributeToken, inject, input, isDevMode, OnDestroy, OnInit } from '@angular/core';
 
-import { ClrPublishedContext } from './interfaces/context.interface';
+import { ClrComponentContext } from './interfaces/context.interface';
 import { ClrContextService } from './providers/contextual-engine.service';
 
 /** What `[clrContext]` takes: the annotation, or a function that returns it when a snapshot is taken. */
 export type ClrContextAnnotation =
-  Partial<ClrPublishedContext> | (() => Partial<ClrPublishedContext> | null | undefined);
+  Partial<ClrComponentContext> | (() => Partial<ClrComponentContext> | null | undefined);
 
 /**
  * Annotates the element it sits on with context for AI agents, such as what a section is for. It takes a
@@ -32,7 +32,7 @@ export class ClrContext implements OnInit, OnDestroy {
   /** `{ label, type, state }` for the element, or a function returning it. Read each time a snapshot is taken. */
   readonly clrContext = input.required<ClrContextAnnotation>();
 
-  private readonly host: ElementRef<Node> | null = inject(ElementRef, { optional: true });
+  private readonly host: ElementRef<Node> = inject(ElementRef);
   private readonly context = inject(ClrContextService);
   private readonly staticText = inject(new HostAttributeToken('clrContext'), { optional: true });
   private unannotate: (() => void) | null = null;
@@ -57,7 +57,7 @@ export class ClrContext implements OnInit, OnDestroy {
     this.unannotate?.();
   }
 
-  private annotation(): Partial<ClrPublishedContext> | null {
+  private annotation(): Partial<ClrComponentContext> | null {
     const bound = this.clrContext();
     const context = typeof bound === 'function' ? bound() : bound;
     return context && typeof context === 'object' ? context : null;
@@ -65,10 +65,10 @@ export class ClrContext implements OnInit, OnDestroy {
 
   /** On an `<ng-container>`, the element it sits in. */
   private anchor(): Element | null {
-    const node = this.host?.nativeElement;
-    if (node?.nodeType === Node.ELEMENT_NODE) {
+    const node = this.host.nativeElement;
+    if (node.nodeType === Node.ELEMENT_NODE) {
       return node as Element;
     }
-    return node?.parentElement ?? null;
+    return node.parentElement;
   }
 }

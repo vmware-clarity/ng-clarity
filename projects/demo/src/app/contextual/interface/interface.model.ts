@@ -46,7 +46,7 @@ export const INTERFACE_AREAS: InterfaceArea[] = [
     id: 'read',
     title: 'Read the page',
     summary: 'The entry point: provide the configuration once, then take a snapshot whenever an agent needs one.',
-    names: ['provideClrContext', 'ClrContextConfig', 'ClrContextService', 'ClrContextSnapshotOptions'],
+    names: ['provideClrContext', 'ClrContextService', 'ClrContextSnapshotOptions'],
   },
   {
     id: 'snapshot',
@@ -59,15 +59,6 @@ export const INTERFACE_AREAS: InterfaceArea[] = [
     title: 'Annotate',
     summary:
       'Add meaning the DOM cannot show, from a template or from code, hide UI from agents, or withhold what users type.',
-    names: [
-      'ClrContext',
-      'ClrContextAnnotation',
-      'ClrPublishedContext',
-      'ClrContextIgnore',
-      'ClrContextRedact',
-      'ClrContextModule',
-      'CLR_CONTEXT_IGNORE_ATTRIBUTE',
-      'CLR_CONTEXT_REDACT_ATTRIBUTE',
-    ],
+    names: ['ClrContext', 'ClrContextAnnotation', 'ClrContextIgnore', 'ClrContextRedact'],
   },
 ];

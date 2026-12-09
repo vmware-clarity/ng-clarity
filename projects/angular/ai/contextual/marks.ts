@@ -20,9 +20,6 @@ export const CLR_CONTEXT_REDACT_ATTRIBUTE = 'data-clr-context-redact';
  */
 export const CLR_CONTEXT_IGNORE_ATTRIBUTE = 'data-clr-context-ignore';
 
-/** What page-context tooling treats as not on the page; shared so the engine and components agree. */
-const CLR_CONTEXT_HIDDEN_SELECTOR = `[hidden], [aria-hidden="true"], [inert], [${CLR_CONTEXT_IGNORE_ATTRIBUTE}]`;
-
 /**
  * An editing host; what it holds is user input, never text to read into a name.
  * @internal
@@ -34,7 +31,7 @@ export const CLR_CONTEXT_EDITING_HOST_SELECTOR = '[contenteditable]:not([content
  * @internal
  */
 export function isContextHidden(element: Element): boolean {
-  return element.matches(CLR_CONTEXT_HIDDEN_SELECTOR);
+  return element.matches(`[hidden], [aria-hidden="true"], [inert], [${CLR_CONTEXT_IGNORE_ATTRIBUTE}]`);
 }
 
 /**

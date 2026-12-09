@@ -9,24 +9,22 @@ import { EnvironmentProviders, InjectionToken, makeEnvironmentProviders } from '
 
 import { ClrContextSnapshotOptions } from '../interfaces/context.interface';
 
-/** How the application wants its context read, given once with `provideClrContext()`. */
-export interface ClrContextConfig {
-  /** What every snapshot reads. Default: the whole page. */
-  scope?: ClrContextSnapshotOptions;
-}
-
 /**
- * The configuration `provideClrContext()` gives; read once, when the context service is created.
+ * What every snapshot reads, as `provideClrContext()` gives it; read once, when the context service is created.
+ * Default: the whole page.
  *
  * @internal
  */
-export const CLR_CONTEXT_CONFIG = new InjectionToken<ClrContextConfig>('CLR_CONTEXT_CONFIG');
+export const CLR_CONTEXT_SCOPE = new InjectionToken<ClrContextSnapshotOptions>('CLR_CONTEXT_SCOPE', {
+  providedIn: 'root',
+  factory: () => ({}),
+});
 
 /**
- * Sets how the application's context is read. Add it to the application's providers, next to `provideRouter()`;
+ * Sets what every snapshot reads. Add it to the application's providers, next to `provideRouter()`;
  * without it, snapshots read the whole page with the defaults. The configuration is fixed once the context service
  * is created; a snapshot can still narrow it with its own `scope`.
  */
-export function provideClrContext(config: ClrContextConfig = {}): EnvironmentProviders {
-  return makeEnvironmentProviders([{ provide: CLR_CONTEXT_CONFIG, useValue: config }]);
+export function provideClrContext(scope: ClrContextSnapshotOptions): EnvironmentProviders {
+  return makeEnvironmentProviders([{ provide: CLR_CONTEXT_SCOPE, useValue: scope }]);
 }

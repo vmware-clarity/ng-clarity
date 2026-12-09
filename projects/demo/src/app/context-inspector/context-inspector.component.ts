@@ -35,8 +35,8 @@ export class ContextInspectorComponent {
     }
   }
 
-  async refresh(): Promise<void> {
-    this.render(await this.context.snapshot());
+  refresh(): void {
+    this.render(this.context.snapshot());
   }
 
   private render(snapshot: ClrPageContext): void {

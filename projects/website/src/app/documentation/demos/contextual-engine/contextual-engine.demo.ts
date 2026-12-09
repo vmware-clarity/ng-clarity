@@ -29,8 +29,8 @@ export class AssistantComponent {
   private readonly context = inject(ClrContextService);
   private readonly assistant = inject(AssistantApi); // your own service that calls your backend
 
-  async ask(question: string) {
-    const page = await this.context.snapshot();
+  ask(question: string) {
+    const page = this.context.snapshot();
     return this.assistant.ask(question, page);
   }
 }
@@ -72,7 +72,7 @@ const SNAPSHOT_SHAPE_EXAMPLE = `
 
 const PROMPT_EXAMPLE = `
 // In the browser
-const page = await context.snapshot();
+const page = context.snapshot();
 await fetch('/api/assistant', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
@@ -110,15 +110,13 @@ import { provideClrContext } from '@clr/angular/ai';
 export const appConfig: ApplicationConfig = {
   providers: [
     // Every snapshot starts from this scope: no header, navigation, footer or prose.
-    provideClrContext({
-      scope: { excludeTypes: ['banner', 'navigation', 'contentinfo', 'paragraph', 'text'] },
-    }),
+    provideClrContext({ excludeTypes: ['banner', 'navigation', 'contentinfo', 'paragraph', 'text'] }),
   ],
 };
 `;
 
 const OPTIONS_EXAMPLE = `
-const page = await this.context.snapshot({
+const page = this.context.snapshot({
   root: 'main', // describe only what is inside <main>
   excludeTypes: ['button', 'link'], // no buttons or links
   depth: 2, // the top-level nodes and their children, nothing deeper

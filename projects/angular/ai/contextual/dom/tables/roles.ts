@@ -169,10 +169,7 @@ export const SUGGESTING_INPUT_TYPES: ReadonlySet<string> = new Set(['text', 'sea
 
 export const ROLELESS_INPUT_TYPES: ReadonlySet<string> = new Set(['hidden', 'color']);
 
-/** `<th scope>` values that make it a row header rather than a column header. */
-export const ROW_HEADER_SCOPES: readonly string[] = ['row', 'rowgroup'];
-
-/** Roles named from their own text (ARIA "name from contents"); a superset of {@link LEAF_ROLES}. */
+/** Roles named from their own text (ARIA "name from contents"). */
 export const NAME_FROM_CONTENTS: ReadonlySet<string> = new Set([
   'alert',
   'button',
@@ -200,14 +197,13 @@ export const NAME_FROM_CONTENTS: ReadonlySet<string> = new Set([
   'treeitem',
 ]);
 
-/** Roles of a single control or message, where descending would only repeat the label. */
-export const LEAF_ROLES: ReadonlySet<string> = new Set([
-  'alert',
+/**
+ * Roles of a single control, where descending would only repeat the label. Messages, headings and other
+ * leaves that may still nest a separate control, such as a heading with a button, are walked into.
+ */
+export const TERMINAL_ROLES: ReadonlySet<string> = new Set([
   'button',
-  'caption',
   'checkbox',
-  'definition',
-  'heading',
   'img',
   'link',
   'menuitem',
@@ -221,25 +217,9 @@ export const LEAF_ROLES: ReadonlySet<string> = new Set([
   'separator',
   'slider',
   'spinbutton',
-  'status',
   'switch',
   'tab',
-  'term',
   'textbox',
-  'tooltip',
-  'treeitem',
-]);
-
-/** Leaf roles that may still nest a separate control, such as a heading with a button. */
-export const CONTENT_LEAF_ROLES: ReadonlySet<string> = new Set([
-  'heading',
-  'status',
-  'alert',
-  'term',
-  'caption',
-  'definition',
-  'tooltip',
-  'treeitem',
 ]);
 
 /** An editing host with any other role would have what the user typed read as prose. */

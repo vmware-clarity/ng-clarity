@@ -37,7 +37,7 @@ function useContainer(): void {
   afterEach(() => container.remove());
 }
 
-/** Resolved options with internal ones (`excludeTypes`, `includeText`...) set directly, to test the walk itself. */
+/** Resolved options set directly, to test the walk itself. */
 function budgets(overrides: Partial<ResolvedSnapshotOptions> = {}): ResolvedSnapshotOptions {
   return { ...resolveSnapshotOptions(), ...overrides };
 }
@@ -683,7 +683,7 @@ describe('collectContextTreeWithin, text and frames', () => {
     });
 
     it('can be turned off', () => {
-      expect(collect('<p>Prose</p><button>Go</button>', { includeText: false })).toEqual([
+      expect(collect('<p>Prose</p><button>Go</button>', { excludeTypes: ['text'] })).toEqual([
         { type: 'button', label: 'Go' },
       ]);
     });
@@ -815,7 +815,7 @@ describe('collectContextTreeWithin, text and frames', () => {
 
     it('can leave frames out entirely', async () => {
       await frameWith('<button>Run</button>');
-      expect(walkPage(container, budgets({ includeFrames: false })).components).toEqual([]);
+      expect(walkPage(container, budgets({ excludeTypes: ['frame'] })).components).toEqual([]);
     });
   });
 });
@@ -1273,7 +1273,9 @@ describe('collectContextTreeWithin, names, text and state an agent would otherwi
        <nav aria-label="Crumbs"><a href="/a">A</a> / <a href="/b">B</a></nav>`
     );
     expect(nodes.map(node => types(node.children))).toEqual([[], [], ['link', 'link']]);
-    expect(collect('<div role="dialog" aria-label="D">Text</div>', { includeText: false })[0].children).toBeUndefined();
+    expect(
+      collect('<div role="dialog" aria-label="D">Text</div>', { excludeTypes: ['text'] })[0].children
+    ).toBeUndefined();
     expect(
       collect('<div data-clr-context-redact><div role="region" aria-label="R">Secret</div></div>')[0].children
     ).toBeUndefined();
@@ -1595,5 +1597,31 @@ describe('collectContextTree, annotations', () => {
     annotated('#card', { label: 'Card', state: { card: '4111' } });
 
     expect(JSON.stringify(walkPage(container, budgets()).components)).not.toContain('4111');
+  });
+});
+
+describe('collectContextTreeWithin, labels', () => {
+  useContainer();
+
+  function labels(): (string | undefined)[] {
+    return walkPage(container, budgets()).components.map(node => node.label);
+  }
+
+  it('names every control by all its labels, associated or wrapping', () => {
+    container.innerHTML =
+      '<label for="a">First</label><label for="a">Second</label><input id="a" />' +
+      '<label>Wrapped <input /></label><input id="none" />';
+
+    expect(labels()).toEqual(['First Second', 'Wrapped', undefined]);
+  });
+
+  it('reads labels and styles afresh on the next walk', () => {
+    container.innerHTML = '<input id="late" /><button>Save <span>draft</span></button>';
+    expect(labels()).toEqual([undefined, 'Save draft']);
+
+    container.insertAdjacentHTML('afterbegin', '<label for="late">Late</label>');
+    (container.querySelector('span') as HTMLElement).style.display = 'none';
+
+    expect(labels()).toEqual(['Late', 'Save']);
   });
 });

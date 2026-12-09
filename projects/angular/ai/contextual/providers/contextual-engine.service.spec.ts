@@ -11,8 +11,8 @@ import { provideRouter, Router } from '@angular/router';
 import { onTestFinished } from 'vitest';
 
 import { ClrContextService } from './contextual-engine.service';
-import { ClrContextConfig, provideClrContext } from './provide-context';
-import { ClrContextSnapshotOptions, ClrPageContext, ClrPublishedContext } from '../interfaces/context.interface';
+import { provideClrContext } from './provide-context';
+import { ClrComponentContext, ClrContextSnapshotOptions, ClrPageContext } from '../interfaces/context.interface';
 import { CLR_CONTEXT_IGNORE_ATTRIBUTE, CLR_CONTEXT_REDACT_ATTRIBUTE } from '../marks';
 
 @Component({ template: '', changeDetection: ChangeDetectionStrategy.Eager })
@@ -27,8 +27,8 @@ describe('ClrContextService', () => {
       engine = TestBed.inject(ClrContextService);
     });
 
-    it('snapshots the document and reports no route for an unconfigured router', async () => {
-      const snapshot = await engine.snapshot();
+    it('snapshots the document and reports no route for an unconfigured router', () => {
+      const snapshot = engine.snapshot();
 
       expect(snapshot.title).toBe(document.title);
       expect(snapshot.url).toBe(document.location.href);
@@ -36,7 +36,7 @@ describe('ClrContextService', () => {
       expect(new Date(snapshot.collectedAt).getTime()).not.toBeNaN();
     });
 
-    it('merges what a component publishes on its host into the node of its host, until it unpublishes', async () => {
+    it('merges what a component publishes on its host into the node of its host, until it unpublishes', () => {
       const host = document.createElement('app-cluster-picker');
       host.setAttribute('role', 'radiogroup');
       host.setAttribute('aria-label', 'Cluster');
@@ -44,12 +44,12 @@ describe('ClrContextService', () => {
       onTestFinished(() => host.remove());
       const unpublish = engine.publish(host, () => ({ state: { help: 'Where new hosts go' } }));
 
-      expect((await engine.snapshot()).components).toContainEqual(
+      expect(engine.snapshot().components).toContainEqual(
         expect.objectContaining({ type: 'radiogroup', label: 'Cluster', state: { help: 'Where new hosts go' } })
       );
 
       unpublish();
-      expect((await engine.snapshot()).components.find(node => node.label === 'Cluster')?.state).toBeUndefined();
+      expect(engine.snapshot().components.find(node => node.label === 'Cluster')?.state).toBeUndefined();
     });
   });
 
@@ -68,7 +68,7 @@ describe('ClrContextService', () => {
       const engine = TestBed.inject(ClrContextService);
 
       await TestBed.inject(Router).navigateByUrl('/items/42?tab=general');
-      const route = (await engine.snapshot()).route;
+      const route = engine.snapshot().route;
 
       expect(route?.url).toBe('/items/42?tab=general');
       expect(route?.path).toBe('items/:id');
@@ -90,8 +90,8 @@ describe('ClrContextService, configured once for the application', () => {
 
   afterEach(() => widgets.remove());
 
-  function engineWith(config: ClrContextConfig): ClrContextService {
-    TestBed.configureTestingModule({ providers: [provideClrContext(config)] });
+  function engineWith(scope: ClrContextSnapshotOptions): ClrContextService {
+    TestBed.configureTestingModule({ providers: [provideClrContext(scope)] });
     return TestBed.inject(ClrContextService);
   }
 
@@ -99,37 +99,35 @@ describe('ClrContextService, configured once for the application', () => {
     return snapshot.components.map(node => node.type);
   }
 
-  it('applies the scope configured for the whole application', async () => {
-    const engine = engineWith({ scope: { excludeTypes: ['navigation', 'paragraph', 'text'] } });
-    const snapshot = await engine.snapshot({ root: 'main, nav' });
+  it('applies the scope configured for the whole application', () => {
+    const engine = engineWith({ excludeTypes: ['navigation', 'paragraph', 'text'] });
+    const snapshot = engine.snapshot({ root: 'main, nav' });
     expect(types(snapshot)).toEqual(['main']);
     expect(snapshot.components[0].children?.map(node => node.type)).toEqual(['button']);
   });
 
-  it('lets a call override the application’s depth', async () => {
-    const engine = engineWith({ scope: { root: 'main', depth: 1 } });
-    expect((await engine.snapshot()).components[0].children).toBeUndefined();
-    expect((await engine.snapshot({ depth: 2 })).components[0].children?.length).toBe(2);
+  it('lets a call override the application’s depth', () => {
+    const engine = engineWith({ root: 'main', depth: 1 });
+    expect(engine.snapshot().components[0].children).toBeUndefined();
+    expect(engine.snapshot({ depth: 2 }).components[0].children?.length).toBe(2);
   });
 
-  it('adds a call’s exclusions to the application’s rather than replacing them', async () => {
-    const engine = engineWith({
-      scope: { excludeTypes: ['paragraph', 'text'], root: 'main, nav', excludeSelectors: ['nav'] },
-    });
-    expect(types(await engine.snapshot({ excludeTypes: [], excludeSelectors: [] }))).toEqual(['main']);
-    expect((await engine.snapshot({ excludeTypes: ['button'] })).components[0].children).toBeUndefined();
+  it('adds a call’s exclusions to the application’s rather than replacing them', () => {
+    const engine = engineWith({ excludeTypes: ['paragraph', 'text'], root: 'main, nav', excludeSelectors: ['nav'] });
+    expect(types(engine.snapshot({ excludeTypes: [], excludeSelectors: [] }))).toEqual(['main']);
+    expect(engine.snapshot({ excludeTypes: ['button'] }).components[0].children).toBeUndefined();
   });
 
-  it('leaves out prose by its types', async () => {
-    const engine = engineWith({ scope: { root: 'main', excludeTypes: ['paragraph', 'text'] } });
-    const snapshot = await engine.snapshot();
+  it('leaves out prose by its types', () => {
+    const engine = engineWith({ root: 'main', excludeTypes: ['paragraph', 'text'] });
+    const snapshot = engine.snapshot();
     expect(types(snapshot)).toEqual(['main']);
     expect(snapshot.components[0].children?.map(node => node.type)).toEqual(['button']);
   });
 
-  it('reads with the defaults when the application provides no configuration', async () => {
+  it('reads with the defaults when the application provides no configuration', () => {
     TestBed.configureTestingModule({});
-    const snapshot = await TestBed.inject(ClrContextService).snapshot();
+    const snapshot = TestBed.inject(ClrContextService).snapshot();
 
     expect(types(snapshot)).toEqual(['navigation', 'main', 'dialog']);
   });
@@ -151,17 +149,17 @@ describe('ClrContextService, the active route', () => {
 
     await TestBed.inject(Router).navigateByUrl('/docs/contextual-engine/code');
 
-    expect((await engine.snapshot()).route?.path).toBe('docs/*/*');
+    expect(engine.snapshot().route?.path).toBe('docs/*/*');
   });
 });
 
 /** Annotations for the next service {@link configuredService} creates, as `[clrContext]` would publish them. */
-const pending: [Element, () => Partial<ClrPublishedContext> | null][] = [];
+const pending: [Element, () => Partial<ClrComponentContext> | null][] = [];
 afterEach(() => pending.splice(0));
 
-/** The service, created with `config` in the application's providers, with the {@link pending} annotations. */
-function configuredService(config: ClrContextConfig): ClrContextService {
-  TestBed.configureTestingModule({ providers: [provideClrContext(config)] });
+/** The service, created with `scope` in the application's providers, with the {@link pending} annotations. */
+function configuredService(scope: ClrContextSnapshotOptions): ClrContextService {
+  TestBed.configureTestingModule({ providers: [provideClrContext(scope)] });
   const service = TestBed.inject(ClrContextService);
   for (const [element, read] of pending) {
     service.publish(element, read);
@@ -174,7 +172,7 @@ describe('ClrContextService, versions and annotations', () => {
   let page: HTMLElement;
 
   /** What `[clrContext]` on the element would say. */
-  function annotateWith(element: Element, context: () => Partial<ClrPublishedContext> | null): void {
+  function annotateWith(element: Element, context: () => Partial<ClrComponentContext> | null): void {
     pending.push([element, context]);
   }
 
@@ -188,73 +186,71 @@ describe('ClrContextService, versions and annotations', () => {
     page.remove();
   });
 
-  it('versions every snapshot', async () => {
+  it('versions every snapshot', () => {
     TestBed.configureTestingModule({});
-    const snapshot = await TestBed.inject(ClrContextService).snapshot(quiet);
+    const snapshot = TestBed.inject(ClrContextService).snapshot(quiet);
 
     expect(snapshot.schemaVersion).toBe('1');
   });
 
-  it('reports the annotation on the root element on its own node', async () => {
+  it('reports the annotation on the root element on its own node', () => {
     annotateWith(page, () => ({
       label: 'Host list',
       state: { purpose: 'Lists hosts', load: () => 'not serializable' },
     }));
-    const snapshot = await configuredService({ scope: { root: '.test-page' } }).snapshot(quiet);
+    const snapshot = configuredService({ root: '.test-page' }).snapshot(quiet);
 
     expect(snapshot.components[0]).toEqual(
       expect.objectContaining({ label: 'Host list', state: { purpose: 'Lists hosts' } })
     );
   });
 
-  it('reports an annotation on its node whether root selects it or its parent', async () => {
+  it('reports an annotation on its node whether root selects it or its parent', () => {
     page.innerHTML = '<section class="rules"><button>Add rule</button></section>';
     annotateWith(page.querySelector('.rules')!, () => ({ label: 'Firewall rules' }));
     const engine = configuredService({});
 
     for (const root of ['.test-page', '.rules']) {
-      const labels = JSON.stringify((await engine.snapshot({ root })).components);
+      const labels = JSON.stringify(engine.snapshot({ root }).components);
       expect(labels, root).toContain('Firewall rules');
     }
   });
 
-  it('leaves out an annotation in an ignored, redacted or excluded region', async () => {
+  it('leaves out an annotation in an ignored, redacted or excluded region', () => {
     annotateWith(page, () => ({ state: { accountSecret: 's3cr3t' } }));
-    const engine = configuredService({ scope: { root: '.test-page' } });
+    const engine = configuredService({ root: '.test-page' });
     for (const attribute of [CLR_CONTEXT_IGNORE_ATTRIBUTE, CLR_CONTEXT_REDACT_ATTRIBUTE]) {
       document.body.setAttribute(attribute, '');
       try {
-        expect(JSON.stringify(await engine.snapshot(quiet)), attribute).not.toContain('s3cr3t');
+        expect(JSON.stringify(engine.snapshot(quiet)), attribute).not.toContain('s3cr3t');
       } finally {
         document.body.removeAttribute(attribute);
       }
     }
-    expect(JSON.stringify(await engine.snapshot({ ...quiet, excludeSelectors: ['.test-page'] }))).not.toContain(
-      's3cr3t'
-    );
+    expect(JSON.stringify(engine.snapshot({ ...quiet, excludeSelectors: ['.test-page'] }))).not.toContain('s3cr3t');
   });
 
-  it('gives each snapshot its own copy of the annotation, so a consumer cannot change the next one', async () => {
+  it('gives each snapshot its own copy of the annotation, so a consumer cannot change the next one', () => {
     const settings: Record<string, unknown> = { allowed: true };
     annotateWith(page, () => ({ label: 'Settings', state: { settings } }));
-    const engine = configuredService({ scope: { root: '.test-page' } });
+    const engine = configuredService({ root: '.test-page' });
     const settingsOf = (snapshot: ClrPageContext) =>
       snapshot.components[0].state?.['settings'] as Record<string, unknown>;
 
-    const snapshot = await engine.snapshot(quiet);
+    const snapshot = engine.snapshot(quiet);
     settingsOf(snapshot)['allowed'] = false;
 
     expect(() => JSON.stringify(snapshot)).not.toThrow();
     expect(settings['allowed']).toBe(true);
-    expect(settingsOf(await engine.snapshot(quiet))['allowed']).toBe(true);
+    expect(settingsOf(engine.snapshot(quiet))['allowed']).toBe(true);
   });
 
-  it('survives an annotation callback that throws', async () => {
+  it('survives an annotation callback that throws', () => {
     annotateWith(page, () => {
       throw new Error('broken');
     });
 
-    const snapshot = await configuredService({ scope: { root: '.test-page' } }).snapshot(quiet);
+    const snapshot = configuredService({ root: '.test-page' }).snapshot(quiet);
 
     expect(JSON.stringify(snapshot.components)).not.toContain('broken');
   });
@@ -281,8 +277,8 @@ describe('ClrContextService, reading only annotated elements', () => {
 
   afterEach(() => page.remove());
 
-  it('describes only the annotated elements, each once with its content, in page order', async () => {
-    const snapshot = await configuredService({ scope: { annotatedOnly: true } }).snapshot();
+  it('describes only the annotated elements, each once with its content, in page order', () => {
+    const snapshot = configuredService({ annotatedOnly: true }).snapshot();
     const json = JSON.stringify(snapshot.components);
 
     expect(snapshot.components.map(node => node.label)).toEqual(['Firewall rules', 'Filters']);
@@ -292,22 +288,22 @@ describe('ClrContextService, reading only annotated elements', () => {
     expect(json).not.toContain('Hidden');
   });
 
-  it('describes only the annotated elements inside root', async () => {
-    const snapshot = await configuredService({}).snapshot({ annotatedOnly: true, root: '.panel' });
+  it('describes only the annotated elements inside root', () => {
+    const snapshot = configuredService({}).snapshot({ annotatedOnly: true, root: '.panel' });
 
     expect(snapshot.components.map(node => node.label)).toEqual(['Filters']);
   });
 
-  it('describes nothing when no annotated element is on the page', async () => {
+  it('describes nothing when no annotated element is on the page', () => {
     pending.splice(0);
 
-    const snapshot = await configuredService({ scope: { annotatedOnly: true } }).snapshot();
+    const snapshot = configuredService({ annotatedOnly: true }).snapshot();
 
     expect(snapshot.components).toEqual([]);
   });
 
-  it('lets a call read the whole page again', async () => {
-    const snapshot = await configuredService({ scope: { annotatedOnly: true } }).snapshot({ annotatedOnly: false });
+  it('lets a call read the whole page again', () => {
+    const snapshot = configuredService({ annotatedOnly: true }).snapshot({ annotatedOnly: false });
 
     expect(JSON.stringify(snapshot.components)).toContain('Outside');
   });
@@ -327,8 +323,8 @@ describe('ClrContextService, slotted content', () => {
 
   afterEach(() => page.remove());
 
-  it('withholds what a redacted wrapper in a shadow root shows', async () => {
-    const snapshot = await TestBed.inject(ClrContextService).snapshot();
+  it('withholds what a redacted wrapper in a shadow root shows', () => {
+    const snapshot = TestBed.inject(ClrContextService).snapshot();
     const text = JSON.stringify(snapshot.components);
 
     expect(text).toContain('Pay');

@@ -9,54 +9,45 @@
  * State keys are the ARIA or HTML attribute names without `aria-`, so a model can map them back without a table.
  * Flags are reported only when on: `aria-disabled="false"` says nothing.
  */
-export const FLAG_ATTRIBUTES: Readonly<Record<string, string>> = {
-  'aria-disabled': 'disabled',
-  'aria-readonly': 'readonly',
-  'aria-required': 'required',
-  'aria-modal': 'modal',
-  'aria-multiselectable': 'multiselectable',
-  'aria-busy': 'busy',
-};
+export const FLAG_ATTRIBUTES: readonly string[] = [
+  'disabled',
+  'readonly',
+  'required',
+  'modal',
+  'multiselectable',
+  'busy',
+];
 
 /** `false` is as meaningful as `true` here: a collapsed panel is real information. */
-export const TRISTATE_ATTRIBUTES: Readonly<Record<string, string>> = {
-  'aria-expanded': 'expanded',
-  'aria-selected': 'selected',
-  'aria-checked': 'checked',
-  'aria-pressed': 'pressed',
-};
+export const TRISTATE_ATTRIBUTES: readonly string[] = ['expanded', 'selected', 'checked', 'pressed'];
 
 interface EnumAttribute {
   attribute: string;
   key: string;
-  empty: string;
   values: string[];
   other: string | null;
 }
 
 /** Only values ARIA defines are reported, so page markup cannot grow the snapshot. */
 export const ENUM_ATTRIBUTES: readonly EnumAttribute[] = [
-  { attribute: 'aria-sort', key: 'sort', empty: 'none', values: ['ascending', 'descending', 'other'], other: null },
+  { attribute: 'aria-sort', key: 'sort', values: ['ascending', 'descending', 'other'], other: null },
   {
     attribute: 'aria-current',
     key: 'current',
-    empty: 'false',
     values: ['page', 'step', 'location', 'date', 'time', 'true'],
     other: 'true',
   },
-  { attribute: 'aria-live', key: 'live', empty: 'off', values: ['polite', 'assertive'], other: null },
+  { attribute: 'aria-live', key: 'live', values: ['polite', 'assertive'], other: null },
   {
     attribute: 'aria-haspopup',
     key: 'haspopup',
-    empty: 'false',
     values: ['true', 'menu', 'listbox', 'tree', 'grid', 'dialog'],
     other: 'true',
   },
-  { attribute: 'aria-invalid', key: 'invalid', empty: 'false', values: ['grammar', 'spelling'], other: 'true' },
+  { attribute: 'aria-invalid', key: 'invalid', values: ['grammar', 'spelling'], other: 'true' },
   {
     attribute: 'aria-orientation',
     key: 'orientation',
-    empty: 'undefined',
     values: ['horizontal', 'vertical'],
     other: null,
   },
@@ -87,15 +78,7 @@ export const REDACTED_AUTOCOMPLETE_TOKENS: ReadonlySet<string> = new Set([
   'cc-type',
 ]);
 
-export const VALUELESS_INPUT_TYPES: ReadonlySet<string> = new Set([
-  'button',
-  'submit',
-  'reset',
-  'image',
-  'checkbox',
-  'radio',
-  'hidden',
-]);
+export const VALUELESS_INPUT_TYPES: ReadonlySet<string> = new Set(['button', 'submit', 'reset', 'image', 'hidden']);
 
 /** State keys holding what the user entered or chose; withheld together. */
 export const VALUE_STATE_KEYS: readonly string[] = ['value', 'selected', 'checked', 'pressed'];

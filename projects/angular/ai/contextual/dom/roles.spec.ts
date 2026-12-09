@@ -5,14 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import {
-  isLeafRole,
-  isNameFromContents,
-  isPresentationalRole,
-  mayContainControls,
-  resolveRole,
-  roleCandidateSelector,
-} from './roles';
+import { resolveRole, roleCandidateSelector } from './roles';
+import { NAME_FROM_CONTENTS, PRESENTATIONAL_ROLES, TERMINAL_ROLES } from './tables/roles';
 
 describe('resolveRole', () => {
   function roleOf(html: string): string | null {
@@ -77,79 +71,61 @@ describe('resolveRole', () => {
   });
 });
 
-describe('isLeafRole', () => {
-  it('treats roles whose name comes from their contents as leaves', () => {
-    expect(isLeafRole('button')).toBe(true);
-    expect(isLeafRole('heading')).toBe(true);
+describe('TERMINAL_ROLES', () => {
+  it('ends the walk at a single control, where nothing inside has independent semantics', () => {
+    expect(TERMINAL_ROLES.has('button')).toBe(true);
+    expect(TERMINAL_ROLES.has('link')).toBe(true);
+    expect(TERMINAL_ROLES.has('checkbox')).toBe(true);
   });
 
-  it('does not treat container roles as leaves', () => {
-    expect(isLeafRole('dialog')).toBe(false);
-    expect(isLeafRole('region')).toBe(false);
+  it('walks into containers', () => {
+    expect(TERMINAL_ROLES.has('dialog')).toBe(false);
+    expect(TERMINAL_ROLES.has('region')).toBe(false);
+  });
+
+  it('walks into a row, which names itself from its cells', () => {
+    expect(NAME_FROM_CONTENTS.has('row')).toBe(true);
+    expect(TERMINAL_ROLES.has('row')).toBe(false);
+  });
+
+  it('walks into a heading, an alert or a status, which may hold a separate control', () => {
+    expect(TERMINAL_ROLES.has('heading')).toBe(false);
+    expect(TERMINAL_ROLES.has('alert')).toBe(false);
+    expect(TERMINAL_ROLES.has('status')).toBe(false);
   });
 });
 
-describe('isPresentationalRole', () => {
+describe('PRESENTATIONAL_ROLES', () => {
   it('recognises both spellings of the presentational role', () => {
-    expect(isPresentationalRole('presentation')).toBe(true);
-    expect(isPresentationalRole('none')).toBe(true);
+    expect(PRESENTATIONAL_ROLES.has('presentation')).toBe(true);
+    expect(PRESENTATIONAL_ROLES.has('none')).toBe(true);
   });
 
   it('does not treat a real role as presentational', () => {
-    expect(isPresentationalRole('grid')).toBe(false);
+    expect(PRESENTATIONAL_ROLES.has('grid')).toBe(false);
   });
 });
 
-describe('isNameFromContents', () => {
+describe('NAME_FROM_CONTENTS', () => {
   it('lets a single control take its name from its own text', () => {
-    expect(isNameFromContents('button')).toBe(true);
+    expect(NAME_FROM_CONTENTS.has('button')).toBe(true);
   });
 
   it('lets a table cell and a list item take their name from their text', () => {
-    expect(isNameFromContents('columnheader')).toBe(true);
-    expect(isNameFromContents('cell')).toBe(true);
-    expect(isNameFromContents('listitem')).toBe(true);
+    expect(NAME_FROM_CONTENTS.has('columnheader')).toBe(true);
+    expect(NAME_FROM_CONTENTS.has('cell')).toBe(true);
+    expect(NAME_FROM_CONTENTS.has('listitem')).toBe(true);
   });
 
   it('lets an alert take its message as its name', () => {
-    expect(isNameFromContents('alert')).toBe(true);
-    expect(isNameFromContents('status')).toBe(true);
+    expect(NAME_FROM_CONTENTS.has('alert')).toBe(true);
+    expect(NAME_FROM_CONTENTS.has('status')).toBe(true);
   });
 
   it('does not let a container take its name from its subtree', () => {
-    expect(isNameFromContents('region')).toBe(false);
-    expect(isNameFromContents('form')).toBe(false);
-    expect(isNameFromContents('grid')).toBe(false);
-  });
-});
-
-describe('isLeafRole and isNameFromContents are different questions', () => {
-  it('treats a row as naming itself from contents without making it a leaf', () => {
-    // A row names itself from its cells, but a grid still needs its rows walked.
-    expect(isNameFromContents('row')).toBe(true);
-    expect(isLeafRole('row')).toBe(false);
-  });
-
-  it('terminates the walk at an alert, whose content is its message', () => {
-    expect(isLeafRole('alert')).toBe(true);
-  });
-});
-
-describe('mayContainControls', () => {
-  it('lets a heading contain a genuinely separate control, such as a button', () => {
-    // A button inside a heading is a separate control, not part of the heading's label.
-    expect(mayContainControls('heading')).toBe(true);
-  });
-
-  it('lets an alert or a status contain its own dismiss or undo action', () => {
-    expect(mayContainControls('alert')).toBe(true);
-    expect(mayContainControls('status')).toBe(true);
-  });
-
-  it('does not apply to a widget leaf, where nothing inside has independent semantics', () => {
-    expect(mayContainControls('button')).toBe(false);
-    expect(mayContainControls('link')).toBe(false);
-    expect(mayContainControls('checkbox')).toBe(false);
+    expect(NAME_FROM_CONTENTS.has('region')).toBe(false);
+    expect(NAME_FROM_CONTENTS.has('form')).toBe(false);
+    expect(NAME_FROM_CONTENTS.has('grid')).toBe(false);
   });
 });
 

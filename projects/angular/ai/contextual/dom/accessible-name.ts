@@ -6,43 +6,41 @@
  */
 
 import { CLR_CONTEXT_EDITING_HOST_SELECTOR, CLR_CONTEXT_REDACT_ATTRIBUTE } from '../marks';
-import { readScope } from './read-scope';
-import { isNameFromContents } from './roles';
-import { idScope } from './shadow';
-import { MESSAGE_ROLES } from './tables/roles';
+import { MESSAGE_ROLES, NAME_FROM_CONTENTS } from './tables/roles';
 import { ACTION_SELECTOR } from './tables/selectors';
 import { LABELABLE_TAGS } from './tables/tags';
 import { accessibleText, isUnrendered, referencedText, truncate } from './text';
 import { isHiddenFromContext, isRedactedWithin } from './visibility';
+import { MAX_TEXT_LENGTH } from '../snapshot-options';
 
 /**
  * The element's accessible name, budgeted: a pragmatic subset of the ARIA name computation.
  * Only roles named from contents use their own text, so a region does not take the page's prose.
  */
-export function accessibleName(element: Element, role: string | null, maxTextLength: number, withheld = ''): string {
+export function accessibleName(element: Element, role: string | null, withheld = ''): string {
   const referenced = referencedText(element, 'aria-labelledby', withheld);
   if (referenced) {
-    return truncate(referenced, maxTextLength);
+    return truncate(referenced, MAX_TEXT_LENGTH);
   }
 
   const label = element.getAttribute('aria-label');
   if (label?.trim()) {
-    return truncate(label, maxTextLength);
+    return truncate(label, MAX_TEXT_LENGTH);
   }
 
   const native = nativeName(element, withheld);
   if (native?.trim()) {
-    return truncate(native, maxTextLength);
+    return truncate(native, MAX_TEXT_LENGTH);
   }
 
   // Content names before `title`, as in HTML-AAM; the walk then reports a differing title as a description.
-  if (role && isNameFromContents(role)) {
+  if (role && NAME_FROM_CONTENTS.has(role)) {
     const unread = MESSAGE_ROLES.has(role)
       ? withheld
         ? `${withheld}, ${ACTION_SELECTOR}`
         : ACTION_SELECTOR
       : withheld;
-    const text = truncate(accessibleText(element, undefined, unread), maxTextLength);
+    const text = truncate(accessibleText(element, undefined, unread), MAX_TEXT_LENGTH);
     if (text) {
       return text;
     }
@@ -50,7 +48,7 @@ export function accessibleName(element: Element, role: string | null, maxTextLen
 
   const title = element.getAttribute('title');
   if (title?.trim()) {
-    return truncate(title, maxTextLength);
+    return truncate(title, MAX_TEXT_LENGTH);
   }
 
   if (inputType(element) === 'image') {
@@ -59,7 +57,7 @@ export function accessibleName(element: Element, role: string | null, maxTextLen
 
   const placeholder = element.getAttribute('aria-placeholder') || element.getAttribute('placeholder');
   if (placeholder?.trim()) {
-    return truncate(placeholder, maxTextLength);
+    return truncate(placeholder, MAX_TEXT_LENGTH);
   }
 
   return '';
@@ -102,7 +100,7 @@ function inputCaption(element: Element): string | null {
     case 'button':
       return value;
     case 'image':
-      return element.getAttribute('alt')?.trim() ? element.getAttribute('alt') : value;
+      return element.getAttribute('alt')?.trim() || value;
     default:
       return null;
   }
@@ -127,34 +125,9 @@ function readableNameSource(source: Element, named: Element, withheld: string): 
 
 /** Every label of the control, joined in document order, as HTML-AAM names it. */
 function labelText(control: Element, withheld: string): string | null {
-  const texts = labelsOf(control)
+  const texts = Array.from((control as HTMLInputElement).labels ?? [])
     .filter(label => readableNameSource(label, control, withheld))
     .map(label => accessibleText(label, control, withheld))
     .filter(text => !!text);
   return texts.length ? texts.join(' ') : null;
-}
-
-/** `labels` searches the document on every read, which makes a walk quadratic; the walk maps labels once. */
-function labelsOf(control: Element): Element[] {
-  if (!('labels' in control) || !(control as HTMLInputElement).labels) {
-    const label = control.closest('label');
-    return label ? [label] : [];
-  }
-  const scope = readScope();
-  if (!scope) {
-    return Array.from((control as HTMLInputElement).labels ?? []);
-  }
-  const root = idScope(control);
-  let labels = scope.labels.get(root);
-  if (!labels) {
-    labels = new Map();
-    for (const label of Array.from(root.querySelectorAll('label'))) {
-      const labelled = label.control;
-      if (labelled) {
-        labels.set(labelled, [...(labels.get(labelled) ?? []), label]);
-      }
-    }
-    scope.labels.set(root, labels);
-  }
-  return labels.get(control) ?? [];
 }

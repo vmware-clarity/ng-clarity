@@ -61,9 +61,9 @@ export class ContextPlaygroundComponent implements OnInit {
     return options;
   }
 
-  async run(): Promise<void> {
+  run(): void {
     const options = this.currentOptions();
-    const snapshot = await this.contextEngine.snapshot(options);
+    const snapshot = this.contextEngine.snapshot(options);
     this.optionsJson = JSON.stringify(options, null, 2);
     this.snapshot = snapshot;
     this.bytes = JSON.stringify(snapshot).length;

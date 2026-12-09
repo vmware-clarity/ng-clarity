@@ -8,22 +8,22 @@
 import { isDevMode } from '@angular/core';
 
 import { truncate } from './text';
-import { ClrComponentContext, ClrPublishedContext } from '../interfaces/context.interface';
+import { ClrComponentContext } from '../interfaces/context.interface';
 import { defineOwn, jsonSafe } from '../json-safe';
-import type { ResolvedSnapshotOptions } from '../snapshot-options';
+import { MAX_TEXT_LENGTH } from '../snapshot-options';
 
 /** Reads what `[clrContext]` or `publish()` says about an element, when a snapshot is taken. */
-export type ClrAnnotationReader = () => Partial<ClrPublishedContext> | null;
+export type ClrAnnotationReader = () => Partial<ClrComponentContext> | null;
 
 /** The annotations of a page, by element; `ClrContextService` keeps them. */
 export type ClrAnnotations = ReadonlyMap<Element, ClrAnnotationReader>;
 
 /** What the reader says, or `null` when it returns nothing or throws. */
-export function readAnnotation(read: ClrAnnotationReader | undefined): Partial<ClrPublishedContext> | null {
+export function readAnnotation(read: ClrAnnotationReader | undefined): Partial<ClrComponentContext> | null {
   if (!read) {
     return null;
   }
-  let context: Partial<ClrPublishedContext> | null | undefined;
+  let context: Partial<ClrComponentContext> | null | undefined;
   try {
     context = read();
   } catch {
@@ -36,15 +36,14 @@ export function readAnnotation(read: ClrAnnotationReader | undefined): Partial<C
 export function mergeElementContext(
   base: ClrComponentContext,
   element: Element,
-  options: ResolvedSnapshotOptions,
-  annotation: Partial<ClrPublishedContext> | null
+  annotation: Partial<ClrComponentContext> | null
 ): ClrComponentContext {
   if (!annotation) {
     return base;
   }
   let own: Partial<ClrComponentContext>;
   try {
-    own = publishedParts(annotation, options);
+    own = publishedParts(annotation);
   } catch (error) {
     if (isDevMode()) {
       console.warn(
@@ -70,13 +69,8 @@ export function mergeElementContext(
   return merged;
 }
 
-/** A node as application code published it, reduced to the JSON a snapshot carries. */
-function publishedNode(value: unknown, options: ResolvedSnapshotOptions): ClrComponentContext {
-  const { state, ...parts } = publishedParts(value, options);
-  return (state && Object.keys(state).length ? { ...parts, state } : parts) as ClrComponentContext;
-}
-
-function publishedParts(value: unknown, options: ResolvedSnapshotOptions): Partial<ClrComponentContext> {
+/** A node as application code published it, reduced to the JSON a snapshot carries; the walk prunes what is empty. */
+function publishedParts(value: unknown): Partial<ClrComponentContext> {
   if (!value || typeof value !== 'object') {
     return {};
   }
@@ -90,19 +84,19 @@ function publishedParts(value: unknown, options: ResolvedSnapshotOptions): Parti
     parts.element = source['element'];
   }
   if (typeof source['label'] === 'string') {
-    parts.label = truncate(source['label'], options.maxTextLength);
+    parts.label = truncate(source['label'], MAX_TEXT_LENGTH);
   }
   const state = source['state'];
   if (state && typeof state === 'object' && !Array.isArray(state)) {
     for (const [key, entry] of Object.entries(state)) {
-      const safe = jsonSafe(entry, true, options);
+      const safe = jsonSafe(entry);
       if (safe !== undefined) {
         defineOwn(ownState, key, safe);
       }
     }
   }
   if (Array.isArray(source['children'])) {
-    parts.children = source['children'].map(child => publishedNode(child, options));
+    parts.children = source['children'].map(child => publishedParts(child) as ClrComponentContext);
   }
   return parts;
 }

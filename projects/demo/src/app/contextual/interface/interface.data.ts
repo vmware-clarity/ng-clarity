@@ -11,24 +11,6 @@ import { InterfaceExport } from './interface.model';
 
 export const INTERFACE_EXPORTS: InterfaceExport[] = [
   {
-    name: 'CLR_CONTEXT_IGNORE_ATTRIBUTE',
-    file: 'projects/angular/ai/contextual/marks.ts',
-    doc: 'Elements carrying this attribute, and everything inside them, are invisible to the engine.\nIn a template, prefer the `clrContextIgnore` directive, which sets it.',
-    tags: [],
-    kind: 'const',
-    signature: 'const CLR_CONTEXT_IGNORE_ATTRIBUTE: "data-clr-context-ignore" = \'data-clr-context-ignore\'',
-    packages: ['@clr/angular/ai'],
-  },
-  {
-    name: 'CLR_CONTEXT_REDACT_ATTRIBUTE',
-    file: 'projects/angular/ai/contextual/marks.ts',
-    doc: 'Marks an element whose value, and everything inside it, never appears in a snapshot.\nThe element is still described, so an agent knows the value is withheld rather than absent.\nIn a template, prefer the `clrContextRedact` directive, which sets it.',
-    tags: [],
-    kind: 'const',
-    signature: 'const CLR_CONTEXT_REDACT_ATTRIBUTE: "data-clr-context-redact" = \'data-clr-context-redact\'',
-    packages: ['@clr/angular/ai'],
-  },
-  {
     name: 'CLR_PAGE_CONTEXT_SCHEMA',
     file: 'projects/angular/ai/contextual/schema.ts',
     doc: "JSON Schema (2020-12) of {@link ClrPageContext } at `schemaVersion` `'1'`, for consumers that validate\nsnapshots outside TypeScript. Every object accepts fields a later release adds, so a consumer on an older\nrelease keeps validating newer snapshots; ignore the fields you do not know. Component `state` is\napplication-specific and left open.",
@@ -48,7 +30,7 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
       {
         name: 'type',
         signature: 'type: string',
-        doc: "ARIA role, e.g. `'dialog'` or `'grid'`; `'generic'` for an element without one, `'text'` for prose.",
+        doc: "ARIA role, e.g. `'dialog'` or `'grid'`; `'generic'` without one, `'text'` for prose, or an annotation's type.",
         tags: [],
       },
       {
@@ -103,24 +85,7 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
     tags: [],
     kind: 'type',
     signature:
-      'export type ClrContextAnnotation = Partial<ClrPublishedContext> | (() => Partial<ClrPublishedContext> | null | undefined);',
-    packages: ['@clr/angular/ai'],
-  },
-  {
-    name: 'ClrContextConfig',
-    file: 'projects/angular/ai/contextual/providers/provide-context.ts',
-    doc: 'How the application wants its context read, given once with `provideClrContext()`.',
-    tags: [],
-    kind: 'interface',
-    signature: 'export interface ClrContextConfig',
-    members: [
-      {
-        name: 'scope',
-        signature: 'scope?: ClrContextSnapshotOptions',
-        doc: 'What every snapshot reads. Default: the whole page.',
-        tags: [],
-      },
-    ],
+      'export type ClrContextAnnotation = Partial<ClrComponentContext> | (() => Partial<ClrComponentContext> | null | undefined);',
     packages: ['@clr/angular/ai'],
   },
   {
@@ -139,16 +104,6 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
         tags: [],
       },
     ],
-    packages: ['@clr/angular/ai'],
-  },
-  {
-    name: 'ClrContextModule',
-    file: 'projects/angular/ai/contextual/contextual.module.ts',
-    doc: 'Makes the standalone `clrContext`, `clrContextIgnore` and `clrContextRedact` directives available to NgModule applications.',
-    tags: [],
-    kind: 'module',
-    signature: 'export class ClrContextModule',
-    members: [],
     packages: ['@clr/angular/ai'],
   },
   {
@@ -179,13 +134,13 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
     members: [
       {
         name: 'publish',
-        signature: 'publish(element: Element, read: () => Partial<ClrPublishedContext> | null | undefined): () => void',
+        signature: 'publish(element: Element, read: () => Partial<ClrComponentContext> | null | undefined): () => void',
         doc: 'Says what the DOM cannot show about `element`: the code form of `[clrContext]`, sharing its slot, so use one\nor the other on an element. `read` is called on every snapshot and merged over what the DOM says; what a\nClarity component publishes about its own host wins over it. Returns the teardown.',
         tags: [],
       },
       {
         name: 'snapshot',
-        signature: 'snapshot(scope?: ClrContextSnapshotOptions): Promise<ClrPageContext>',
+        signature: 'snapshot(scope?: ClrContextSnapshotOptions): ClrPageContext',
         doc: 'A fresh snapshot of the page, with `scope` applied over the configured one.',
         tags: [],
       },
@@ -287,47 +242,6 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
     packages: ['@clr/angular/ai'],
   },
   {
-    name: 'ClrPublishedContext',
-    file: 'projects/angular/ai/contextual/interfaces/context.interface.ts',
-    doc: 'Context that application code publishes: a node as {@link ClrComponentContext} describes it, without a `ref`.',
-    tags: [],
-    kind: 'interface',
-    signature: 'export interface ClrPublishedContext',
-    members: [
-      {
-        name: 'type',
-        signature: 'type: string',
-        doc: "ARIA role, e.g. `'region'`, or a name of your own for what it is.",
-        tags: [],
-      },
-      {
-        name: 'element',
-        signature: 'element?: string',
-        doc: 'Tag name when it adds to the role.',
-        tags: [],
-      },
-      {
-        name: 'label',
-        signature: 'label?: string',
-        doc: 'Human-readable label: a title, heading or accessible name.',
-        tags: [],
-      },
-      {
-        name: 'state',
-        signature: 'state?: Record<string, unknown>',
-        doc: 'Current state that is relevant right now, e.g. `{ open: true }`.',
-        tags: [],
-      },
-      {
-        name: 'children',
-        signature: 'children?: ClrPublishedContext[]',
-        doc: 'Nested contexts.',
-        tags: [],
-      },
-    ],
-    packages: ['@clr/angular/ai'],
-  },
-  {
     name: 'ClrRouteContext',
     file: 'projects/angular/ai/contextual/interfaces/context.interface.ts',
     doc: 'The active route, when the application uses the Angular router.',
@@ -359,10 +273,10 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
   {
     name: 'provideClrContext',
     file: 'projects/angular/ai/contextual/providers/provide-context.ts',
-    doc: "Sets how the application's context is read. Add it to the application's providers, next to `provideRouter()`;\nwithout it, snapshots read the whole page with the defaults. The configuration is fixed once the context service\nis created; a snapshot can still narrow it with its own `scope`.",
+    doc: "Sets what every snapshot reads. Add it to the application's providers, next to `provideRouter()`;\nwithout it, snapshots read the whole page with the defaults. The configuration is fixed once the context service\nis created; a snapshot can still narrow it with its own `scope`.",
     tags: [],
     kind: 'function',
-    signature: 'export function provideClrContext(config: ClrContextConfig = {}): EnvironmentProviders',
+    signature: 'export function provideClrContext(scope: ClrContextSnapshotOptions): EnvironmentProviders',
     packages: ['@clr/angular/ai'],
   },
 ];

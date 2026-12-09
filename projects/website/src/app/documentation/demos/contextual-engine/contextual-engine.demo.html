@@ -158,9 +158,8 @@
       The assistant's panel is on the page too. Mark it with <code cds-text="code">clrContextIgnore</code>, so the
       snapshot does not describe the conversation back to the model. Both
       <code cds-text="code">clrContextIgnore</code> and <code cds-text="code">clrContextRedact</code> are directives:
-      import <code cds-text="code">ClrContextIgnore</code> and <code cds-text="code">ClrContextRedact</code>, or
-      <code cds-text="code">ClrContextModule</code>. They set the
-      <code cds-text="code">data-clr-context-ignore</code> and
+      import <code cds-text="code">ClrContextIgnore</code> and <code cds-text="code">ClrContextRedact</code>. They set
+      the <code cds-text="code">data-clr-context-ignore</code> and
       <code cds-text="code">data-clr-context-redact</code> attributes, which markup outside Angular templates can carry
       itself.
     </p>
@@ -222,8 +221,7 @@
     <p class="clr-mt-16px" cds-text="body">
       A function is called on each snapshot, so its state is never stale. Keep it small, since it goes into every
       snapshot. The directive needs a binding: static text such as <code cds-text="code">clrContext="..."</code> would
-      be readable by every script on the page, so it is a type error. With NgModules, import
-      <code cds-text="code">ClrContextModule</code> instead of <code cds-text="code">ClrContext</code>.
+      be readable by every script on the page, so it is a type error.
     </p>
 
     <h4 class="clr-mt-24px" cds-text="subsection">Read only what you annotate</h4>

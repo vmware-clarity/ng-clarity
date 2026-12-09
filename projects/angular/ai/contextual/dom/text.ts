@@ -14,7 +14,7 @@ import { SKIPPED_TAGS } from './tables/tags';
 import { isHiddenFromContext, isUnreadable, isVisible } from './visibility';
 
 /** Embeddings and overrides (closed by U+202C) and isolates (closed by U+2069). */
-const OPENING_DIRECTION_MARKS = new Set(['\u202a', '\u202b', '\u202d', '\u202e', '\u2066', '\u2067', '\u2068']);
+const OPENING_DIRECTION_MARKS = new Set(['\u202a', '\u202b', '\u2066', '\u2067', '\u2068']);
 
 /**
  * Unicode tag characters, which a model reads but a person never sees, and direction overrides, which make text
@@ -66,20 +66,12 @@ function withoutOpenDirections(text: string): string {
 
 /** Whether an element is visually hidden but available to a screen reader (any library's sr-only idiom). */
 export function isVisuallyHidden(element: Element): boolean {
-  const style = computedStyle(element);
-  return !!style && isClipped(element, style);
+  return isClipped(element, getComputedStyle(element));
 }
 
-function computedStyle(element: Element): CSSStyleDeclaration | null {
-  return element.ownerDocument.defaultView?.getComputedStyle(element) ?? null;
-}
-
-function isExcludedFromName(element: Element, style: CSSStyleDeclaration | null, includeClipped: boolean): boolean {
+function isExcludedFromName(element: Element, style: CSSStyleDeclaration, includeClipped: boolean): boolean {
   if (isContextHidden(element)) {
     return true;
-  }
-  if (!style) {
-    return false;
   }
   if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') {
     return true;
@@ -112,8 +104,19 @@ export function accessibleText(
   withheld = '',
   withholds?: (child: Element) => boolean
 ): string {
-  const visible = textFor(element, exclude, false, withheld, withholds);
-  return visible.trim() ? visible : textFor(element, exclude, true, withheld, withholds);
+  return textWithin(element, exclude, withheld, withholds, true);
+}
+
+/** With `followReferences: false`, inside referenced text, `aria-labelledby` is not followed again. */
+function textWithin(
+  element: Element,
+  exclude: Element | undefined,
+  withheld: string,
+  withholds: ((child: Element) => boolean) | undefined,
+  followReferences: boolean
+): string {
+  const visible = textFor(element, exclude, false, withheld, withholds, followReferences);
+  return visible.trim() ? visible : textFor(element, exclude, true, withheld, withholds, followReferences);
 }
 
 /** Embedded choice lists name by their chosen value, which is user input, so they add nothing to a name. */
@@ -125,12 +128,13 @@ function textFor(
   includeClipped: boolean,
   withheld: string,
   withholds: ((child: Element) => boolean) | undefined,
+  followReferences: boolean,
   embedding = true
 ): string {
   let text = '';
   for (const node of renderedChildNodes(element)) {
     if (node.nodeType === Node.TEXT_NODE) {
-      text += node.textContent ?? '';
+      text += (node as Text).data;
       continue;
     }
     // A node in a frame is an instance of that window's Element, so `instanceof` would fail.
@@ -149,19 +153,19 @@ function textFor(
       continue;
     }
     // Judged before reading, so a hidden subtree is never walked.
-    const style = computedStyle(child);
+    const style = getComputedStyle(child);
     if (isExcludedFromName(child, style, includeClipped)) {
       continue;
     }
     const embeds = embedding && !child.matches(ACTION_SELECTOR);
     const inner =
-      (embeds ? embeddedName(child, withheld) : null) ??
-      textFor(child, exclude, includeClipped, withheld, withholds, embeds);
+      (embeds ? embeddedName(child, withheld, followReferences) : null) ??
+      textFor(child, exclude, includeClipped, withheld, withholds, followReferences, embeds);
     if (!inner.trim()) {
       continue;
     }
     // Block-level content reads as separate words.
-    text += style && !style.display.startsWith('inline') && style.display !== 'contents' ? ` ${inner} ` : inner;
+    text += !style.display.startsWith('inline') && style.display !== 'contents' ? ` ${inner} ` : inner;
   }
   return text;
 }
@@ -170,8 +174,8 @@ function textFor(
  * The name a descendant gives itself (`aria-label`, an image's `alt`), or `null` to read its content.
  * `aria-labelledby` is not followed recursively, as in the ARIA name computation.
  */
-function embeddedName(element: Element, withheld: string): string | null {
-  const referenced = followingReference ? '' : referencedText(element, 'aria-labelledby', withheld);
+function embeddedName(element: Element, withheld: string, followReferences: boolean): string | null {
+  const referenced = followReferences ? referencedText(element, 'aria-labelledby', withheld) : '';
   if (referenced) {
     return referenced;
   }
@@ -187,8 +191,6 @@ function embeddedName(element: Element, withheld: string): string | null {
   return (nativeImage && element.getAttribute('alt')?.trim()) || element.getAttribute('title')?.trim() || '';
 }
 
-let followingReference = false;
-
 export function referencedText(
   element: Element,
   attribute: string,
@@ -199,13 +201,7 @@ export function referencedText(
   if (!ids.length) {
     return '';
   }
-  const following = followingReference;
-  followingReference = true;
-  try {
-    return textOfReferences(idScope(element), ids, withheld, skip);
-  } finally {
-    followingReference = following;
-  }
+  return textOfReferences(idScope(element), ids, withheld, skip);
 }
 
 function textOfReferences(scope: IdScope, ids: string[], withheld: string, skip: readonly string[]): string {
@@ -222,7 +218,7 @@ function textOfReferences(scope: IdScope, ids: string[], withheld: string, skip:
           !isHiddenFromContext(referenced, withheld) &&
           !isUnrendered(referenced)
       )
-      .map(referenced => accessibleText(referenced, undefined, withheld).trim())
+      .map(referenced => textWithin(referenced, undefined, withheld, undefined, false).trim())
       .filter(text => text)
       .join(' ')
   );

@@ -7,7 +7,7 @@
 
 /** Compact, serializable description of one piece of UI at the moment of the snapshot. */
 export interface ClrComponentContext {
-  /** ARIA role, e.g. `'dialog'` or `'grid'`; `'generic'` for an element without one, `'text'` for prose. */
+  /** ARIA role, e.g. `'dialog'` or `'grid'`; `'generic'` without one, `'text'` for prose, or an annotation's type. */
   type: string;
   /** Tag name when it adds to the role, e.g. the `clr-modal` rendering a dialog. */
   element?: string;
@@ -17,20 +17,6 @@ export interface ClrComponentContext {
   state?: Record<string, unknown>;
   /** Nested contexts; controls here are as invocable as top-level ones. */
   children?: ClrComponentContext[];
-}
-
-/** Context that application code publishes: a node as {@link ClrComponentContext} describes it, without a `ref`. */
-export interface ClrPublishedContext {
-  /** ARIA role, e.g. `'region'`, or a name of your own for what it is. */
-  type: string;
-  /** Tag name when it adds to the role. */
-  element?: string;
-  /** Human-readable label: a title, heading or accessible name. */
-  label?: string;
-  /** Current state that is relevant right now, e.g. `{ open: true }`. */
-  state?: Record<string, unknown>;
-  /** Nested contexts. */
-  children?: ClrPublishedContext[];
 }
 
 /** What a snapshot describes. */

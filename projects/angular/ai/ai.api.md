@@ -12,12 +12,6 @@ import { OnDestroy } from '@angular/core';
 import { OnInit } from '@angular/core';
 
 // @public
-export const CLR_CONTEXT_IGNORE_ATTRIBUTE = "data-clr-context-ignore";
-
-// @public
-export const CLR_CONTEXT_REDACT_ATTRIBUTE = "data-clr-context-redact";
-
-// @public
 export const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>>;
 
 // @public
@@ -49,12 +43,7 @@ export class ClrContext implements OnInit, OnDestroy {
 }
 
 // @public
-export type ClrContextAnnotation = Partial<ClrPublishedContext> | (() => Partial<ClrPublishedContext> | null | undefined);
-
-// @public
-export interface ClrContextConfig {
-    scope?: ClrContextSnapshotOptions;
-}
+export type ClrContextAnnotation = Partial<ClrComponentContext> | (() => Partial<ClrComponentContext> | null | undefined);
 
 // @public
 export class ClrContextIgnore {
@@ -69,16 +58,6 @@ export class ClrContextIgnore {
     }, {}, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrContextIgnore, never>;
-}
-
-// @public
-export class ClrContextModule {
-    // (undocumented)
-    static ɵfac: i0.ɵɵFactoryDeclaration<ClrContextModule, never>;
-    // (undocumented)
-    static ɵinj: i0.ɵɵInjectorDeclaration<ClrContextModule>;
-    // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrContextModule, never, [typeof ClrContext, typeof ClrContextIgnore, typeof ClrContextRedact], [typeof ClrContext, typeof ClrContextIgnore, typeof ClrContextRedact]>;
 }
 
 // @public
@@ -98,8 +77,8 @@ export class ClrContextRedact {
 
 // @public
 export class ClrContextService {
-    publish(element: Element, read: () => Partial<ClrPublishedContext> | null | undefined): () => void;
-    snapshot(scope?: ClrContextSnapshotOptions): Promise<ClrPageContext>;
+    publish(element: Element, read: () => Partial<ClrComponentContext> | null | undefined): () => void;
+    snapshot(scope?: ClrContextSnapshotOptions): ClrPageContext;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrContextService, never>;
     // (undocumented)
@@ -127,15 +106,6 @@ export interface ClrPageContext {
 }
 
 // @public
-export interface ClrPublishedContext {
-    children?: ClrPublishedContext[];
-    element?: string;
-    label?: string;
-    state?: Record<string, unknown>;
-    type: string;
-}
-
-// @public
 export interface ClrRouteContext {
     params?: Record<string, string>;
     path?: string;
@@ -143,7 +113,7 @@ export interface ClrRouteContext {
 }
 
 // @public
-export function provideClrContext(config?: ClrContextConfig): EnvironmentProviders;
+export function provideClrContext(scope: ClrContextSnapshotOptions): EnvironmentProviders;
 
 // (No @packageDocumentation comment for this package)
 

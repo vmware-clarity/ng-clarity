@@ -53,8 +53,8 @@ export class ContextLivePanelComponent implements OnInit {
     this.refreshNow();
   }
 
-  async refreshNow(): Promise<void> {
-    this.render(await this.context.snapshot(this.options()));
+  refreshNow(): void {
+    this.render(this.context.snapshot(this.options()));
   }
 
   private render(snapshot: ClrPageContext): void {

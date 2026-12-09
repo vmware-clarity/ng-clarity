@@ -25,10 +25,10 @@
 
 <h3 id="provideClrContext" cds-text="section" class="clr-mt-32px"><code cds-text="code">provideClrContext</code></h3>
 <p class="clr-mt-16px" cds-text="body">
-  <code cds-text="code">provideClrContext(config: ClrContextConfig = &#123;&#125;): EnvironmentProviders</code>
+  <code cds-text="code">provideClrContext(scope: ClrContextSnapshotOptions): EnvironmentProviders</code>
 </p>
 <p class="clr-mt-16px" cds-text="body">
-  Sets how the application's context is read. Add it to the application's root providers, next to
+  Sets what every snapshot reads. Add it to the application's root providers, next to
   <code cds-text="code">provideRouter()</code>. Without it, snapshots read the whole page with the defaults. The
   configuration is read once, when
   <a routerLink="/documentation/contextual-engine/api" fragment="ClrContextService"
@@ -36,37 +36,6 @@
   >
   is created; a snapshot can still narrow it with its own scope.
 </p>
-
-<h3 id="ClrContextConfig" cds-text="section" class="clr-mt-32px"><code cds-text="code">ClrContextConfig</code></h3>
-<p class="clr-mt-16px" cds-text="body">
-  What
-  <a routerLink="/documentation/contextual-engine/api" fragment="provideClrContext"
-    ><code cds-text="code">provideClrContext</code></a
-  >
-  takes. Every property is optional.
-</p>
-<table class="table">
-  <thead>
-    <tr>
-      <th class="left">Property</th>
-      <th class="left">Type</th>
-      <th class="left clr-hidden-xs-down">Default</th>
-      <th class="left">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td class="left"><b cds-text="medium">scope</b></td>
-      <td class="left">
-        <a routerLink="/documentation/contextual-engine/api" fragment="ClrContextSnapshotOptions"
-          ><code cds-text="code">ClrContextSnapshotOptions</code></a
-        >
-      </td>
-      <td class="left clr-hidden-xs-down">the whole page</td>
-      <td class="left">What every snapshot reads.</td>
-    </tr>
-  </tbody>
-</table>
 
 <h2 id="services" cds-text="title" class="clr-mt-48px">Services</h2>
 
@@ -94,10 +63,9 @@
         >
       </td>
       <td class="left">
-        <code cds-text="code">Promise&lt;</code
-        ><a routerLink="/documentation/contextual-engine/api" fragment="ClrPageContext"
+        <a routerLink="/documentation/contextual-engine/api" fragment="ClrPageContext"
           ><code cds-text="code">ClrPageContext</code></a
-        ><code cds-text="code">&gt;</code>
+        >
       </td>
       <td class="left">
         Describes the page as it is now, with <code cds-text="code">scope</code> applied over the configured one.
@@ -108,8 +76,8 @@
         <b cds-text="medium"
           >publish(element: Element, read: () =&gt; Partial&lt;<a
             routerLink="/documentation/contextual-engine/api"
-            fragment="ClrPublishedContext"
-            ><code cds-text="code">ClrPublishedContext</code></a
+            fragment="ClrComponentContext"
+            ><code cds-text="code">ClrComponentContext</code></a
           >&gt; | null)</b
         >
       </td>
@@ -134,11 +102,7 @@
   <code cds-text="code">[clrContext]="rules"</code>: static text would be readable in the DOM, so it is a type error and
   throws in dev mode. Nothing it says is written to the element. It is reported on that element's node in
   <code cds-text="code">components</code>, merged over what the DOM says. Standalone: import
-  <code cds-text="code">ClrContext</code>, or
-  <a routerLink="/documentation/contextual-engine/api" fragment="ClrContextModule"
-    ><code cds-text="code">ClrContextModule</code></a
-  >
-  in an NgModule.
+  <code cds-text="code">ClrContext</code>.
 </p>
 <table class="table">
   <thead>
@@ -166,7 +130,7 @@
 </h3>
 <p class="clr-mt-16px" cds-text="body">
   <code cds-text="code"
-    >type ClrContextAnnotation = Partial&lt;ClrPublishedContext&gt; | (() =&gt; Partial&lt;ClrPublishedContext&gt; |
+    >type ClrContextAnnotation = Partial&lt;ClrComponentContext&gt; | (() =&gt; Partial&lt;ClrComponentContext&gt; |
     null | undefined)</code
   >
 </p>
@@ -176,8 +140,8 @@
     ><code cds-text="code">[clrContext]</code></a
   >
   takes: a
-  <a routerLink="/documentation/contextual-engine/api" fragment="ClrPublishedContext"
-    ><code cds-text="code">ClrPublishedContext</code></a
+  <a routerLink="/documentation/contextual-engine/api" fragment="ClrComponentContext"
+    ><code cds-text="code">ClrComponentContext</code></a
   >, every property optional, or a function returning it. <code cds-text="code">label</code> says what this part of the
   page is about and becomes the node's label. <code cds-text="code">type</code> is what kind of UI it is (by default the
   element's role, or <code cds-text="code">'generic'</code>). <code cds-text="code">state</code> is application state
@@ -189,10 +153,7 @@
   The field, or every field inside the element, is still described (its label and type), but its value and the text it
   shows are never read. Bind <code cds-text="code">false</code> to lift it, such as
   <code cds-text="code">[clrContextRedact]="row.private"</code>. It sets the
-  <a routerLink="/documentation/contextual-engine/api" fragment="CLR_CONTEXT_REDACT_ATTRIBUTE"
-    ><code cds-text="code">CLR_CONTEXT_REDACT_ATTRIBUTE</code></a
-  >
-  attribute, <code cds-text="code">data-clr-context-redact</code>, which also works in plain markup.
+  <code cds-text="code">data-clr-context-redact</code> attribute, which also works in plain markup.
 </p>
 <p class="clr-mt-16px" cds-text="body">
   Password and file inputs, and inputs with <code cds-text="code">autocomplete</code> set to
@@ -205,26 +166,7 @@
 <p class="clr-mt-16px" cds-text="body">
   The element and everything inside it is invisible to the engine. Put it on the chat panel itself, so the assistant
   does not describe its own conversation. Bind <code cds-text="code">false</code> to lift it. It sets the
-  <a routerLink="/documentation/contextual-engine/api" fragment="CLR_CONTEXT_IGNORE_ATTRIBUTE"
-    ><code cds-text="code">CLR_CONTEXT_IGNORE_ATTRIBUTE</code></a
-  >
-  attribute, <code cds-text="code">data-clr-context-ignore</code>.
-</p>
-
-<h3 id="ClrContextModule" cds-text="section" class="clr-mt-32px"><code cds-text="code">ClrContextModule</code></h3>
-<p class="clr-mt-16px" cds-text="body">
-  Makes the standalone
-  <a routerLink="/documentation/contextual-engine/api" fragment="ClrContext"
-    ><code cds-text="code">[clrContext]</code></a
-  >,
-  <a routerLink="/documentation/contextual-engine/api" fragment="ClrContextIgnore"
-    ><code cds-text="code">clrContextIgnore</code></a
-  >
-  and
-  <a routerLink="/documentation/contextual-engine/api" fragment="ClrContextRedact"
-    ><code cds-text="code">clrContextRedact</code></a
-  >
-  directives available to NgModule applications.
+  <code cds-text="code">data-clr-context-ignore</code> attribute.
 </p>
 
 <h2 id="constants" cds-text="title" class="clr-mt-48px">Constants</h2>
@@ -237,32 +179,6 @@
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <td class="left">
-        <b cds-text="medium"><span id="CLR_CONTEXT_REDACT_ATTRIBUTE">CLR_CONTEXT_REDACT_ATTRIBUTE</span></b>
-      </td>
-      <td class="left clr-hidden-xs-down"><code cds-text="code">'data-clr-context-redact'</code></td>
-      <td class="left">
-        The attribute
-        <a routerLink="/documentation/contextual-engine/api" fragment="ClrContextRedact"
-          ><code cds-text="code">clrContextRedact</code></a
-        >
-        sets.
-      </td>
-    </tr>
-    <tr>
-      <td class="left">
-        <b cds-text="medium"><span id="CLR_CONTEXT_IGNORE_ATTRIBUTE">CLR_CONTEXT_IGNORE_ATTRIBUTE</span></b>
-      </td>
-      <td class="left clr-hidden-xs-down"><code cds-text="code">'data-clr-context-ignore'</code></td>
-      <td class="left">
-        The attribute
-        <a routerLink="/documentation/contextual-engine/api" fragment="ClrContextIgnore"
-          ><code cds-text="code">clrContextIgnore</code></a
-        >
-        sets.
-      </td>
-    </tr>
     <tr>
       <td class="left">
         <b cds-text="medium"><span id="CLR_PAGE_CONTEXT_SCHEMA">CLR_PAGE_CONTEXT_SCHEMA</span></b>
@@ -287,7 +203,7 @@
 </h3>
 <p class="clr-mt-16px" cds-text="body">
   What a snapshot reads. Set them for every snapshot with
-  <code cds-text="code">provideClrContext(&#123; scope &#125;)</code>, and pass them to
+  <code cds-text="code">provideClrContext(scope)</code>, and pass them to
   <code cds-text="code">snapshot(scope)</code> to change them for that call. A call's value replaces the application's,
   except exclusion lists, which add up, so a call can only leave out more. A call value of the wrong type is ignored, so
   the application's value stays. Every property is optional.
@@ -534,68 +450,6 @@
         ><code cds-text="code">[]</code>
       </td>
       <td class="left">Optional. What it contains. A dialog's buttons are among its children.</td>
-    </tr>
-  </tbody>
-</table>
-
-<h3 id="ClrPublishedContext" cds-text="section" class="clr-mt-32px">
-  <code cds-text="code">ClrPublishedContext</code>
-</h3>
-<p class="clr-mt-16px" cds-text="body">
-  What
-  <a routerLink="/documentation/contextual-engine/api" fragment="ClrContext"
-    ><code cds-text="code">[clrContext]</code></a
-  >
-  and
-  <a routerLink="/documentation/contextual-engine/api" fragment="ClrContextService"
-    ><code cds-text="code">publish()</code></a
-  >
-  give: a node as
-  <a routerLink="/documentation/contextual-engine/api" fragment="ClrComponentContext"
-    ><code cds-text="code">ClrComponentContext</code></a
-  >
-  describes it, whose children are published contexts too. Anything else on the object is dropped.
-</p>
-<table class="table">
-  <thead>
-    <tr>
-      <th class="left">Property</th>
-      <th class="left clr-hidden-xs-down">Type</th>
-      <th class="left">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td class="left"><b cds-text="medium">type</b></td>
-      <td class="left clr-hidden-xs-down"><code cds-text="code">string</code></td>
-      <td class="left">
-        An ARIA role, such as <code cds-text="code">'region'</code>, or a name of your own for what it is. Replaces the
-        element's role.
-      </td>
-    </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">element</b></td>
-      <td class="left clr-hidden-xs-down"><code cds-text="code">string</code></td>
-      <td class="left">Optional. A tag name, when it adds to the role.</td>
-    </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">label</b></td>
-      <td class="left clr-hidden-xs-down"><code cds-text="code">string</code></td>
-      <td class="left">Optional. What this part of the page is about.</td>
-    </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">state</b></td>
-      <td class="left clr-hidden-xs-down"><code cds-text="code">Record&lt;string, unknown&gt;</code></td>
-      <td class="left">Optional. Current state worth knowing, reduced to plain JSON.</td>
-    </tr>
-    <tr>
-      <td class="left"><b cds-text="medium">children</b></td>
-      <td class="left clr-hidden-xs-down">
-        <a routerLink="/documentation/contextual-engine/api" fragment="ClrPublishedContext"
-          ><code cds-text="code">ClrPublishedContext</code></a
-        ><code cds-text="code">[]</code>
-      </td>
-      <td class="left">Optional. Nested contexts, replacing what the DOM shows inside the element.</td>
     </tr>
   </tbody>
 </table>

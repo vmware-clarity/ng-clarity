@@ -32,8 +32,3 @@ export function mapTree(
   }
   return result;
 }
-
-/** `nodes` without those of an `excluded` type, which go with their children. For trees that are not walked: annotated children. */
-export function withoutTypes(nodes: ClrComponentContext[], excluded: ReadonlySet<string>): ClrComponentContext[] {
-  return mapTree(nodes, node => (excluded.has(node.type) ? null : node));
-}

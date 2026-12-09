@@ -20,10 +20,10 @@ describe('accessibleName', () => {
     container.remove();
   });
 
-  function nameOf(html: string, selector: string, maxTextLength = 100): string {
+  function nameOf(html: string, selector: string): string {
     container.innerHTML = html;
     const element = container.querySelector(selector) as HTMLElement;
-    return accessibleName(element, resolveRole(element), maxTextLength);
+    return accessibleName(element, resolveRole(element));
   }
 
   it('takes a descendant’s own name into a name from contents, where its text would say nothing', () => {
@@ -105,7 +105,7 @@ describe('accessibleName', () => {
   });
 
   it('truncates a name to the budget', () => {
-    expect(nameOf('<button id="b">abcdefghij</button>', '#b', 5)).toBe('abcd…');
+    expect(nameOf(`<button id="b">${'a'.repeat(120)}</button>`, '#b')).toBe(`${'a'.repeat(99)}…`);
   });
 
   it('has no name when nothing supplies one', () => {
@@ -136,7 +136,7 @@ describe('accessibleName, sources the first version missed', () => {
   function nameOf(html: string, selector: string): string {
     container.innerHTML = html;
     const element = container.querySelector(selector) as HTMLElement;
-    return accessibleName(element, resolveRole(element), 100);
+    return accessibleName(element, resolveRole(element));
   }
 
   it('falls back to a placeholder, which is often all a search box has', () => {

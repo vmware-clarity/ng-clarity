@@ -12,13 +12,10 @@ describe('snapshot options', () => {
     it('describes the whole page with prose and frames, at any depth, by default', () => {
       const resolved = resolveSnapshotOptions();
       expect(resolved.root).toBe('');
-      expect(resolved.includeText).toBe(true);
-      expect(resolved.includeFrames).toBe(true);
       expect(resolved.depth).toBe(Infinity);
       expect(resolved.excludeSelectors).toEqual([]);
       expect(resolved.excludeTypes).toEqual([]);
       expect(resolved.annotatedOnly).toBe(false);
-      expect(resolved.maxTextLength).toBe(100);
       expect(resolveSnapshotOptions({})).toEqual(resolved);
     });
 
@@ -30,14 +27,6 @@ describe('snapshot options', () => {
 
     it('keeps the default for an option given as undefined', () => {
       expect(resolveSnapshotOptions({ root: undefined, depth: undefined })).toEqual(resolveSnapshotOptions());
-    });
-  });
-
-  describe('types', () => {
-    it('leave out prose and frames by their types', () => {
-      const resolved = resolveSnapshotOptions({ excludeTypes: ['text', 'frame'] });
-      expect(resolved.includeText).toBe(false);
-      expect(resolved.includeFrames).toBe(false);
     });
   });
 
@@ -58,7 +47,7 @@ describe('snapshot options', () => {
 
     it('adds a call’s exclusions to the application’s, so an empty list removes none', () => {
       const application = { excludeSelectors: ['nav'], excludeTypes: ['navigation'] };
-      expect(withCallOptions(application, { excludeSelectors: ['aside', 'nav'], excludeTypes: [] })).toEqual({
+      expect(withCallOptions(application, { excludeSelectors: ['aside'], excludeTypes: [] })).toEqual({
         excludeSelectors: ['nav', 'aside'],
         excludeTypes: ['navigation'],
       });

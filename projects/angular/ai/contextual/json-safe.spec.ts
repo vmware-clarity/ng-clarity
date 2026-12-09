@@ -26,16 +26,13 @@ describe('jsonSafe', () => {
     });
   });
 
-  it('keeps empty arrays and objects only when asked', () => {
-    expect(jsonSafe({ list: [], map: {}, n: 0 })).toEqual({ n: 0 });
-    expect(jsonSafe({ list: [], map: {}, n: 0 }, true)).toEqual({ list: [], map: {}, n: 0 });
+  it('keeps empty arrays and objects', () => {
+    expect(jsonSafe({ list: [], map: {}, n: 0 })).toEqual({ list: [], map: {}, n: 0 });
   });
 
   it('cuts strings to the limit, and keeps whole lists', () => {
-    const limits = { maxTextLength: 5 };
-
-    expect(jsonSafe({ text: 'abcdefgh', list: [1, 2, 3, 4] }, false, limits)).toEqual({
-      text: 'abcd…',
+    expect(jsonSafe({ text: 'a'.repeat(120), list: [1, 2, 3, 4] })).toEqual({
+      text: `${'a'.repeat(99)}…`,
       list: [1, 2, 3, 4],
     });
   });

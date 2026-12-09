@@ -43,7 +43,7 @@ export const CONTROL_SELECTOR = [
 ].join(', ');
 
 /** Anything the walk would describe as a node of its own. */
-export const DESCRIBABLE_SELECTOR = `[role], ${CONTROL_SELECTOR}, img, svg, iframe, frame, [aria-label], [aria-labelledby]`;
+export const DESCRIBABLE_SELECTOR = `[role], ${CONTROL_SELECTOR}, img, svg, iframe, [aria-label], [aria-labelledby]`;
 
 /** Only a page-level `<header>`/`<footer>` is a landmark, per HTML-AAM. */
 export const SECTIONING_SELECTOR = 'article, aside, main, nav, section';

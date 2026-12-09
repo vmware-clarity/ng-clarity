@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { checkVisibility, isVisible } from './visibility';
+import { isVisible } from './visibility';
 
 describe('visibility', () => {
   let container: HTMLElement;
@@ -44,13 +44,7 @@ describe('visibility', () => {
     }
   });
 
-  it('only judges display when asked to render rather than to be seen', () => {
-    const target = element('<span id="target" style="visibility: hidden">x</span>');
-    expect(checkVisibility(target, false)).toBe(true);
-    expect(checkVisibility(target, true)).toBe(false);
-  });
-
   it('treats an element that is not in the document as not visible', () => {
-    expect(checkVisibility(document.createElement('span'), true)).toBe(false);
+    expect(isVisible(document.createElement('span'))).toBe(false);
   });
 });

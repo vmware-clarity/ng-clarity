@@ -5,8 +5,6 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { readScope } from './read-scope';
-
 /** Where ids resolve and labels are found: the element's shadow root, or its document. */
 export type IdScope = Document | ShadowRoot;
 
@@ -54,25 +52,22 @@ export function containsAcrossShadow(ancestor: Element, node: Element): boolean 
 
 /** Whether `root.querySelector(selector)` would find something, looking inside open shadow roots and slots too. */
 export function hasRendered(root: ParentNode, selector: string): boolean {
-  return !!root.querySelector(selector) || (!rendersLightDomOnly(root) && queryRendered(root, selector).length > 0);
-}
-
-/** No open shadow root below `root` and no slot in it that projects, so plain queries see all it renders. */
-function rendersLightDomOnly(root: ParentNode): boolean {
-  const inShadowTree = root.nodeType === Node.ELEMENT_NODE ? !!shadowRootOf(root as Element) : 'host' in root;
-  return !inShadowTree && !openShadowRoots(root).length;
+  return !!root.querySelector(selector) || queryRendered(root, selector).length > 0;
 }
 
 /**
- * `root.querySelectorAll(selector)`, also inside the open shadow roots under `root` and what their slots show,
- * in the order they render.
+ * `root.querySelectorAll(selector)`, also inside the open shadow roots under `root` and what their slots show.
+ * Unordered; {@link inRenderedOrder} sorts it.
  */
 export function queryRendered(root: ParentNode, selector: string): Element[] {
-  if (rendersLightDomOnly(root)) {
+  const shadowRoots = openShadowRoots(root);
+  const inShadowTree = root.nodeType === Node.ELEMENT_NODE ? !!shadowRootOf(root as Element) : 'host' in root;
+  // No open shadow root below `root` and no slot in it that projects, so a plain query sees all it renders.
+  if (!inShadowTree && !shadowRoots.length) {
     return Array.from(root.querySelectorAll(selector));
   }
   const found = new Set<Element>();
-  for (const scope of [root, ...openShadowRoots(root)]) {
+  for (const scope of [root, ...shadowRoots]) {
     scope.querySelectorAll(selector).forEach(element => {
       if (!isReplacedFallback(element)) {
         found.add(element);
@@ -87,13 +82,15 @@ export function queryRendered(root: ParentNode, selector: string): Element[] {
       }
     }
   }
-  return inRenderedOrder(Array.from(found));
+  return Array.from(found);
 }
 
 /** Sorts elements as they render: a shadow root's content where its host is, slotted elements where their slot is. */
-function inRenderedOrder(elements: Element[]): Element[] {
-  const paths = new Map(elements.map(element => [element, renderedPath(element)]));
-  return elements.sort((a, b) => compareRendered(paths.get(a) ?? [], paths.get(b) ?? []));
+export function inRenderedOrder(elements: Element[]): Element[] {
+  return elements
+    .map(element => ({ element, path: renderedPath(element) }))
+    .sort((a, b) => compareRendered(a.path, b.path))
+    .map(({ element }) => element);
 }
 
 function renderedPath(element: Element): Element[] {
@@ -116,7 +113,7 @@ function compareRendered(a: Element[], b: Element[]): number {
   const [first, second] = [a[shared], b[shared]];
   // Only a host's shadow root content and its unassigned light DOM have the host as their shared parent.
   if (first.getRootNode() !== second.getRootNode()) {
-    return first.getRootNode() === a[shared - 1]?.shadowRoot ? -1 : 1;
+    return first.getRootNode() === a[shared - 1].shadowRoot ? -1 : 1;
   }
   return first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
 }
@@ -125,24 +122,8 @@ export function idScope(element: Element): IdScope {
   return shadowRootOf(element) ?? element.ownerDocument;
 }
 
-/** Every open shadow root under `root` (its own included) that the walk reads, nested ones too; cached for the walk. */
-export function openShadowRoots(root: ParentNode): ShadowRoot[] {
-  const cache = readScope()?.shadowRoots;
-  const cached = cache?.get(root);
-  if (cached) {
-    return cached;
-  }
-  // The nearest scanned ancestor tells when there is nothing below it, which spares a scan per level.
-  for (let ancestor = root.parentNode; cache && ancestor; ancestor = ancestor.parentNode) {
-    const scanned = cache.get(ancestor);
-    if (scanned?.length === 0) {
-      cache.set(root, scanned);
-      return scanned;
-    }
-    if (scanned) {
-      break;
-    }
-  }
+/** Every open shadow root under `root` (its own included) that the walk reads, nested ones too. */
+function openShadowRoots(root: ParentNode): ShadowRoot[] {
   const own = root.nodeType === Node.ELEMENT_NODE ? walkedShadowRoot(root as Element) : null;
   const roots: ShadowRoot[] = own ? [own, ...openShadowRoots(own)] : [];
   for (const element of Array.from(root.querySelectorAll('*'))) {
@@ -151,12 +132,11 @@ export function openShadowRoots(root: ParentNode): ShadowRoot[] {
       roots.push(shadowRoot, ...openShadowRoots(shadowRoot));
     }
   }
-  cache?.set(root, roots);
   return roots;
 }
 
 /** The element's open shadow root, unless the element is described as a leaf. */
-export function walkedShadowRoot(element: Element): ShadowRoot | null {
+function walkedShadowRoot(element: Element): ShadowRoot | null {
   return element.shadowRoot && !element.matches(LEAF_HOST_SELECTOR) ? element.shadowRoot : null;
 }
 

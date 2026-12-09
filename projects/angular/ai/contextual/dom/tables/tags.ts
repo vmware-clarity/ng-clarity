@@ -16,16 +16,7 @@ export const SKIPPED_TAGS: ReadonlySet<string> = new Set([
 ]);
 
 /** Elements whose text names something else and is never reported as text. */
-export const NAMING_TAGS: ReadonlySet<string> = new Set([
-  'label',
-  'legend',
-  'caption',
-  'figcaption',
-  'option',
-  'optgroup',
-  'datalist',
-  'title',
-]);
+export const NAMING_TAGS: ReadonlySet<string> = new Set(['label', 'legend', 'figcaption', 'datalist', 'title']);
 
 /** Inline elements whose text runs on with the text around them. */
 export const PHRASING_TAGS: ReadonlySet<string> = new Set([

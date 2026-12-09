@@ -12,15 +12,14 @@ surfaces are planned under the same entry point.
 
 ## Quickstart
 
-Inject `ClrContextService` and call `snapshot()` for the page now; add `provideClrContext()` to the application's providers to set the scope. The "Contextual Engine" guide on the
+Inject `ClrContextService` and call `snapshot()` for the page now; add `provideClrContext(scope)` to the application's providers to set the scope. The "Contextual Engine" guide on the
 Clarity website (`/documentation/contextual-engine`) has a complete example and a privacy checklist to read
 before a snapshot goes to a model.
 
 ### Annotating the application
 
 The `[clrContext]` directive adds what only the application knows, such as what a section is for, to
-the node of the element it sits on. It takes a property binding only, so nothing it says is written to the DOM. It is standalone: a standalone component imports `ClrContext` directly, and an NgModule application can
-keep importing `ClrContextModule`.
+the node of the element it sits on. It takes a property binding only, so nothing it says is written to the DOM. It is standalone: a component imports `ClrContext` directly, and an NgModule adds it to its `imports`.
 
 ```ts
 import { Component } from '@angular/core';

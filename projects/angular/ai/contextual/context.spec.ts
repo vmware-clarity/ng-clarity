@@ -9,22 +9,22 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ClrContext } from './context';
-import { ClrContextModule } from './contextual.module';
 import { ClrComponentContext, ClrContextSnapshotOptions, ClrPageContext } from './interfaces/context.interface';
+import { ClrContextIgnore, ClrContextRedact } from './marks';
 import { ClrContextService } from './providers/contextual-engine.service';
 
 function nodes(components: ClrComponentContext[]): ClrComponentContext[] {
   return components.flatMap(node => [node, ...nodes(node.children ?? [])]);
 }
 
-/** The node labelled `label` in a snapshot read now, without waiting for asynchronous providers. */
+/** The node labelled `label` in a snapshot read now. */
 function nodeLabelled(label: string, options?: ClrContextSnapshotOptions) {
-  const snapshot: ClrPageContext = TestBed.inject(ClrContextService)['read'](options);
+  const snapshot: ClrPageContext = TestBed.inject(ClrContextService).snapshot(options);
   return nodes(snapshot.components).find(node => node.label === label);
 }
 
 function labels(options?: ClrContextSnapshotOptions): string[] {
-  const snapshot: ClrPageContext = TestBed.inject(ClrContextService)['read'](options);
+  const snapshot: ClrPageContext = TestBed.inject(ClrContextService).snapshot(options);
   return nodes(snapshot.components).map(node => node.label ?? '');
 }
 
@@ -50,7 +50,10 @@ describe('ClrContext directive', () => {
   let fixture: ComponentFixture<TestComponent>;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ imports: [ClrContextModule], declarations: [TestComponent] });
+    TestBed.configureTestingModule({
+      imports: [ClrContext, ClrContextIgnore, ClrContextRedact],
+      declarations: [TestComponent],
+    });
     fixture = TestBed.createComponent(TestComponent);
     fixture.detectChanges();
   });
@@ -89,7 +92,10 @@ describe('ClrContext directive, reading its state', () => {
   let fixture: ComponentFixture<TestComponent>;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ imports: [ClrContextModule], declarations: [TestComponent] });
+    TestBed.configureTestingModule({
+      imports: [ClrContext, ClrContextIgnore, ClrContextRedact],
+      declarations: [TestComponent],
+    });
     fixture = TestBed.createComponent(TestComponent);
     fixture.detectChanges();
   });
@@ -144,7 +150,10 @@ describe('ClrContext directive, following the element it annotates', () => {
   let engine: ClrContextService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ imports: [ClrContextModule], declarations: [RegionsComponent] });
+    TestBed.configureTestingModule({
+      imports: [ClrContext, ClrContextIgnore, ClrContextRedact],
+      declarations: [RegionsComponent],
+    });
     fixture = TestBed.createComponent(RegionsComponent);
     fixture.detectChanges();
     engine = TestBed.inject(ClrContextService);
@@ -152,18 +161,18 @@ describe('ClrContext directive, following the element it annotates', () => {
 
   afterEach(() => fixture.destroy());
 
-  it('withholds the state of an annotation inside a redacted region', async () => {
-    const snapshot = await engine.snapshot();
+  it('withholds the state of an annotation inside a redacted region', () => {
+    const snapshot = engine.snapshot();
 
     expect(nodeLabelled('Visible')?.state).toEqual({ step: 1 });
     expect(JSON.stringify(snapshot)).not.toContain('4111');
   });
 
-  it('describes the element an annotation on an <ng-container> sits in', async () => {
-    const plain = nodes((await engine.snapshot()).components).find(node => node.state?.['open'] === true);
+  it('describes the element an annotation on an <ng-container> sits in', () => {
+    const plain = nodes(engine.snapshot().components).find(node => node.state?.['open'] === true);
 
     expect(plain?.label).toBe('Inside a container');
-    expect(JSON.stringify(await engine.snapshot())).not.toContain('5500');
+    expect(JSON.stringify(engine.snapshot())).not.toContain('5500');
   });
 
   it('leaves out an annotation inside an ignored region', () => {
@@ -185,7 +194,7 @@ describe('ClrContext directive, following the element it annotates', () => {
 class StandaloneHostComponent {}
 
 describe('ClrContext directive, imported by a standalone component', () => {
-  it('annotates the template without ClrContextModule', () => {
+  it('annotates the template', () => {
     TestBed.configureTestingModule({ imports: [StandaloneHostComponent] });
     const fixture = TestBed.createComponent(StandaloneHostComponent);
     fixture.detectChanges();

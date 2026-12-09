@@ -6,18 +6,12 @@
  */
 
 import { truncate } from './dom/text';
+import { MAX_TEXT_LENGTH } from './snapshot-options';
 
-/** The text length applied while reducing a value. */
-export interface JsonSafeLimits {
-  maxTextLength: number;
-}
-
-/**
- * Reduces a value to its JSON-serializable subset, with strings cut to `limits` when given. Empty arrays and objects are dropped unless `keepEmpty` is set.
- */
-export function jsonSafe(value: unknown, keepEmpty = false, limits?: JsonSafeLimits): unknown {
+/** Reduces a value to its JSON-serializable subset, with strings cut to {@link MAX_TEXT_LENGTH}. */
+export function jsonSafe(value: unknown): unknown {
   if (typeof value === 'string') {
-    return limits ? truncate(value, limits.maxTextLength) : value;
+    return truncate(value, MAX_TEXT_LENGTH);
   }
   if (value === null || typeof value === 'number' || typeof value === 'boolean') {
     return value;
@@ -26,20 +20,19 @@ export function jsonSafe(value: unknown, keepEmpty = false, limits?: JsonSafeLim
     return undefined;
   }
   if (Array.isArray(value)) {
-    const items = value.map(item => jsonSafe(item, keepEmpty, limits)).filter(item => item !== undefined);
-    return items.length || keepEmpty ? items : undefined;
+    return value.map(jsonSafe).filter(item => item !== undefined);
   }
   if (!isPlainObject(value)) {
     return undefined;
   }
   const result: Record<string, unknown> = {};
   for (const [key, entry] of Object.entries(value)) {
-    const serializable = jsonSafe(entry, keepEmpty, limits);
+    const serializable = jsonSafe(entry);
     if (serializable !== undefined) {
       defineOwn(result, key, serializable);
     }
   }
-  return Object.keys(result).length || keepEmpty ? result : undefined;
+  return result;
 }
 
 /** An object literal, `Object.create(null)` or one from another window (a frame); not a class instance. */
