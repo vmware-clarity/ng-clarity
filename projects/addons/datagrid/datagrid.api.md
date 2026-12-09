@@ -112,6 +112,7 @@ export interface ActionDefinition<T = string> {
     label: T;
     // (undocumented)
     tooltip?: T;
+    tooltipWhenDisabled?: T;
 }
 
 // @public (undocumented)

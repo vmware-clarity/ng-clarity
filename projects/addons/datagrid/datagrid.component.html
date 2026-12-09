@@ -498,7 +498,7 @@
     <!-- Custom footer actions -->
     @if (gridFooterModel?.footerActions) {
       @for (action of gridFooterModel.footerActions; track action) {
-        @let disabledTooltip = !action.enabled && action.tooltip;
+        @let disabledTooltip = !action.enabled && action.tooltipWhenDisabled;
         <div class="footer-actions column-switch-wrapper">
           <ng-template #footerAction>
             @if (action.children) {
@@ -509,6 +509,7 @@
                   [disabled]="!action.enabled"
                   [attr.aria-label]="action.ariaLabel"
                   [attr.aria-hidden]="disabledTooltip ? true : null"
+                  [attr.title]="action.enabled ? action.tooltip : null"
                 >
                   {{ action.label }}
                   <cds-icon shape="angle" direction="up"></cds-icon>
@@ -519,6 +520,7 @@
                       type="button"
                       [disabled]="!childAction.enabled"
                       [attr.aria-label]="childAction.ariaLabel"
+                      [attr.title]="childAction.enabled ? childAction.tooltip : null"
                       clrDropdownItem
                       (click)="onActionClick(childAction)"
                     >
@@ -533,6 +535,7 @@
                 class="column-toggle-action btn btn-sm"
                 [attr.aria-label]="action.ariaLabel"
                 [attr.aria-hidden]="disabledTooltip ? true : null"
+                [attr.title]="action.enabled ? action.tooltip : null"
                 [disabled]="!action.enabled"
                 (click)="onActionClick(action)"
               >
