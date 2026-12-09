@@ -553,7 +553,8 @@ export class ClrVerticalNav implements OnDestroy {
     // (undocumented)
     toggleByButton(): void;
     // (undocumented)
-    toggleLabel?: string;
+    get toggleLabel(): string | undefined;
+    set toggleLabel(value: string | undefined);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrVerticalNav, "clr-vertical-nav", never, {
         "toggleLabel": {
@@ -643,7 +644,8 @@ export class ClrVerticalNavIcon implements OnDestroy {
 
 // @public (undocumented)
 export class ClrVerticalNavLink implements OnDestroy {
-    constructor(host: ElementRef<HTMLElement>, ref: ChangeDetectorRef, navGroupService: VerticalNavGroupService | null);
+    constructor(host: ElementRef<HTMLElement>,
+    ref: ChangeDetectorRef, navGroupService: VerticalNavGroupService | null);
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
