@@ -70,7 +70,7 @@ describe('Vertical Nav', () => {
 
           expect(navText[1].textContent).toMatch(/Icon Text/);
 
-          const icon = compiled.querySelector('cds-icon');
+          const icon = compiled.querySelector('clr-icon');
 
           expect(icon).not.toBeNull();
 
@@ -104,7 +104,7 @@ describe('Vertical Nav', () => {
   template: `
     <a href="#" clrVerticalNavLink id="link1">Text</a>
     <a href="#" clrVerticalNavLink id="link2">
-      <cds-icon shape="home" clrVerticalNavIcon></cds-icon>
+      <clr-icon shape="home" clrVerticalNavIcon></clr-icon>
       Icon Text
     </a>
   `,

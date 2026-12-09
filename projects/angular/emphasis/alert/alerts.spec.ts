@@ -224,7 +224,7 @@ describe('Alert Tests', () => {
         myAlert.alertType = 'warning';
         renderFixture(fixture);
 
-        const icon: Element = fixture.nativeElement.querySelector('cds-icon[role="img"]');
+        const icon: Element = fixture.nativeElement.querySelector('clr-icon[role="img"]');
         expect(icon.getAttribute('aria-label')).toEqual('Warning');
       });
     });

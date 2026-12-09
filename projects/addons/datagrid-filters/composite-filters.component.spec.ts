@@ -907,7 +907,7 @@ describe('CompositeFiltersComponent', () => {
       renderFixture(testContext.fixture);
       expect(testContext.component.propertyFiltersChange.emit).toHaveBeenCalledWith([toggle]);
       expect(toggles()[0].getAttribute('aria-pressed')).toBe('true');
-      expect(toggles()[0].querySelector('cds-icon[shape="check"]')).toBeTruthy();
+      expect(toggles()[0].querySelector('clr-icon[shape="check"]')).toBeTruthy();
       expect(toggles()[0].closest('clr-label')!.classList).toContain('label-info');
 
       toggles()[0].click();
@@ -1199,7 +1199,7 @@ describe('CompositeFiltersComponent', () => {
       expect(filter.operator).toBe(LogicalOperator.Or);
       expect(filter.criteria.map(predicate => predicate.value)).toEqual(keys.slice(0, 2));
       expect(options()[0].getAttribute('aria-pressed')).toBe('true');
-      expect(options()[0].querySelector('cds-icon[shape="check"]')).toBeTruthy();
+      expect(options()[0].querySelector('clr-icon[shape="check"]')).toBeTruthy();
       expect(options()[0].closest('clr-label')!.classList).toContain('label-info');
       // Semi-predefined filters are not user-added pills.
       expect(testContext.fixture.nativeElement.querySelector('[data-test-id="hide-filters"]')).toBeNull();

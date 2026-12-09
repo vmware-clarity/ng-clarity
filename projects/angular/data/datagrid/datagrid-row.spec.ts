@@ -446,7 +446,7 @@ describe('Datagrid', () => {
         });
 
         it('displays a clickable caret when the row is expandable', () => {
-          expect(context.clarityElement.querySelector('button cds-icon[shape^=angle]')).not.toBeNull();
+          expect(context.clarityElement.querySelector('button clr-icon[shape^=angle]')).not.toBeNull();
         });
 
         it('displays a spinner instead of the caret when the details are loading', () => {
@@ -723,20 +723,20 @@ describe('Datagrid', () => {
           const button = context.clarityElement.querySelector('button.datagrid-detail-caret-button');
           const detailBody = document.querySelector('div.clr-dg-detail-body-wrapper') as HTMLElement;
 
-          expect(button.querySelector('cds-icon[shape^=angle-double][direction^=left]')).not.toBeNull();
+          expect(button.querySelector('clr-icon[shape^=angle-double][direction^=left]')).not.toBeNull();
           expect(detailBody.innerText).toBe('' + context.testComponent.preState.id);
           expect(context.clarityElement.querySelector('clr-dg-detail')).not.toBeNull();
         });
         it('open and close the details', async () => {
           const button = context.clarityElement.querySelector('button.datagrid-detail-caret-button');
-          expect(button.querySelector('cds-icon[shape^=angle-double][direction^=right]')).not.toBeNull();
+          expect(button.querySelector('clr-icon[shape^=angle-double][direction^=right]')).not.toBeNull();
 
           button.click();
           await delay();
           context.detectChanges();
 
           const detailBody = document.querySelector('div.clr-dg-detail-body-wrapper') as HTMLElement;
-          expect(button.querySelector('cds-icon[shape^=angle-double][direction^=left]')).not.toBeNull();
+          expect(button.querySelector('clr-icon[shape^=angle-double][direction^=left]')).not.toBeNull();
           expect(detailBody.innerText).toBe('' + context.testComponent.items[0].id);
           expect(context.clarityElement.querySelector('clr-dg-detail')).not.toBeNull();
 
@@ -744,7 +744,7 @@ describe('Datagrid', () => {
           await delay();
           context.detectChanges();
 
-          expect(button.querySelector('cds-icon[shape^=angle-double][direction^=right]')).not.toBeNull();
+          expect(button.querySelector('clr-icon[shape^=angle-double][direction^=right]')).not.toBeNull();
           expect(context.clarityElement.querySelector('clr-dg-detail')).toBeNull();
         });
         it('try open the disabled details', async () => {
@@ -754,7 +754,7 @@ describe('Datagrid', () => {
 
           const button = context.clarityElement.querySelector('button.datagrid-detail-caret-button[disabled]');
           expect(button).not.toBeNull();
-          expect(button.querySelector('cds-icon[shape^=angle-double][direction^=right]')).not.toBeNull();
+          expect(button.querySelector('clr-icon[shape^=angle-double][direction^=right]')).not.toBeNull();
           expect(context.clarityElement.querySelector('clr-dg-detail')).toBeNull();
 
           button.click();
@@ -762,7 +762,7 @@ describe('Datagrid', () => {
           context.detectChanges();
 
           expect(button).not.toBeNull();
-          expect(button.querySelector('cds-icon[shape^=angle-double][direction^=right]')).not.toBeNull();
+          expect(button.querySelector('clr-icon[shape^=angle-double][direction^=right]')).not.toBeNull();
           expect(context.clarityElement.querySelector('clr-dg-detail')).toBeNull();
         });
         it('check if detail button is hidden', async () => {

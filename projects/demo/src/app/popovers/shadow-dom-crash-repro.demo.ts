@@ -97,10 +97,10 @@ import { Subscription } from 'rxjs';
     -->
     <div class="repro-status" [class.repro-status-success]="dropdownOpened || signpostOpened">
       @if (dropdownOpened) {
-        <cds-icon shape="check-circle"></cds-icon>
+        <clr-icon shape="check-circle"></clr-icon>
         <span>Dropdown became visible.</span>
       } @else if (signpostOpened) {
-        <cds-icon shape="check-circle"></cds-icon>
+        <clr-icon shape="check-circle"></clr-icon>
         <span>Signpost became visible.</span>
       }
     </div>

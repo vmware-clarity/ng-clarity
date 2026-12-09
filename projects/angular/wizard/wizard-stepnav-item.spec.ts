@@ -493,7 +493,7 @@ describe('New Wizard Tests', () => {
           ).toBe(false);
         });
 
-        it('should have a cds-icon when page has an error', () => {
+        it('should have a clr-icon when page has an error', () => {
           expect(
             myStepnavItem.classList.contains('error'),
             'stepnav item does not have .error class when page has no error'
@@ -502,12 +502,12 @@ describe('New Wizard Tests', () => {
           fakeOutPage.hasError = true;
           renderFixture(fixture);
 
-          const iconElement = myStepnavItem.querySelector('cds-icon[shape="error-standard"]');
+          const iconElement = myStepnavItem.querySelector('clr-icon[shape="error-standard"]');
           expect(iconElement).not.toBeNull();
           expect(iconElement.getAttribute('aria-label')).toBe('Error');
         });
 
-        it('should have a cds-icon when page has is complete', () => {
+        it('should have a clr-icon when page has is complete', () => {
           expect(
             myStepnavItem.classList.contains('error'),
             'stepnav item does not have .error class when page has no error'
@@ -516,7 +516,7 @@ describe('New Wizard Tests', () => {
           fakeOutPage.hasError = false;
           renderFixture(fixture);
 
-          const iconElement = myStepnavItem.querySelector('cds-icon[shape="success-standard"]');
+          const iconElement = myStepnavItem.querySelector('clr-icon[shape="success-standard"]');
           expect(iconElement).not.toBeNull();
           expect(iconElement.getAttribute('aria-label')).toBe('Completed');
         });

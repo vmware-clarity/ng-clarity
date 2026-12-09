@@ -254,7 +254,7 @@ describe('EnumFilterComponent', () => {
       await vi.advanceTimersByTimeAsync(250);
       expect(component.filteredOptions.length).toBe(1);
 
-      const clearSearch: HTMLElement = fixture.nativeElement.querySelector('cds-icon[clrInputSuffix]');
+      const clearSearch: HTMLElement = fixture.nativeElement.querySelector('clr-icon[clrInputSuffix]');
       clearSearch.click();
       await vi.advanceTimersByTimeAsync(250); // Value change logic triggers again
 

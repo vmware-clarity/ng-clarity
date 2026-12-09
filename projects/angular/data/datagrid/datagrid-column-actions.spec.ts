@@ -900,7 +900,7 @@ describe('Datagrid', () => {
 
           openMenu();
 
-          const filterIcon = itemLabelled(commonStrings.keys.filterColumn)?.querySelector('cds-icon');
+          const filterIcon = itemLabelled(commonStrings.keys.filterColumn)?.querySelector('clr-icon');
           expect(filterIcon.getAttribute('shape')).toContain('filter-grid-circle');
         });
       });
