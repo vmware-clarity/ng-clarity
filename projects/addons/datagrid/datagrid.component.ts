@@ -930,8 +930,9 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
    * Scrolls to a specified index when virtual scrolling is enabled.
    */
   scrollToIndex(index: number, behavior?: ScrollBehavior): void {
-    if (this.virtualScrolling) {
-      this.clrDatagrid.virtualScroll?.scrollToIndex(index, behavior);
+    const virtualScroll = this.clrDatagrid.virtualScroll;
+    if (this.virtualScrolling && virtualScroll) {
+      virtualScroll.scrollToIndex(index, behavior);
     }
   }
 
