@@ -38,6 +38,7 @@ import { QueryList } from '@angular/core';
 import { Renderer2 } from '@angular/core';
 import { RouterLinkActive } from '@angular/router';
 import { SafeHtml } from '@angular/platform-browser';
+import { Signal } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
 import { Subscription } from 'rxjs';
@@ -158,12 +159,13 @@ export class ClrHeader implements OnDestroy {
     // (undocumented)
     get isNavLevel2OnPage(): boolean;
     set isNavLevel2OnPage(value: boolean);
-    // (undocumented)
+    // @deprecated (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
     openNav(navLevel: number): void;
     // (undocumented)
-    openNavLevel: number | null;
+    get openNavLevel(): number | null;
+    set openNavLevel(value: number | null);
     // (undocumented)
     resetNavTriggers(): void;
     // (undocumented)
@@ -249,7 +251,8 @@ export class ClrNavLevel implements OnInit {
     // (undocumented)
     close(): void;
     // (undocumented)
-    closeButtonAriaLabel: string;
+    get closeButtonAriaLabel(): string;
+    set closeButtonAriaLabel(value: string);
     // (undocumented)
     protected hideCloseButton(): void;
     // (undocumented)
@@ -711,6 +714,7 @@ export class ResponsiveNavigationService {
     isNavRegistered(navLevel: number): boolean;
     // (undocumented)
     get navControl(): Observable<ResponsiveNavControlMessage>;
+    get openNavLevel(): Signal<number | null>;
     // (undocumented)
     get registeredNavs(): Observable<number[]>;
     // (undocumented)

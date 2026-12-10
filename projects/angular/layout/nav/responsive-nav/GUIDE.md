@@ -62,7 +62,8 @@ The three combinations the documentation shows:
 
 - `[clr-nav-level]` accepts only the numbers `1` and `2`; use the binding `[clr-nav-level]="1"`, not the attribute `clr-nav-level="1"`. Any other value logs an error and gets no toggle, but the element is still hidden below the large breakpoint, so users can't reach it on small screens.
 - Do not hand-build hamburger or overflow toggles; let `clr-header` + `[clr-nav-level]` create them.
-- Localize the close button with `closeAriaLabel` on the `[clr-nav-level]` element.
+- The close button of a `[clr-nav-level]` element reads the `responsiveNavToggleClose` (level 1) or `responsiveNavOverflowClose` (level 2) common string and follows `ClrCommonStringsService.localize()`. Set `closeAriaLabel` only to override it.
+- Read which level is open from `ResponsiveNavigationService.openNavLevel()`, a read-only signal (`null` when none is). Open and close navs with `clr-header`'s `openNav(level)` and `closeOpenNav()`, or with `ResponsiveNavigationService.closeAllNavs()`, so the header triggers, the nav levels and `clr-main-container` stay in sync. A nav level that is destroyed while open closes itself.
 - Use the same level on only one element per level; two elements claiming level 1 is not a supported layout.
 - A vertical nav goes inside `div.content-container`, next to `content-area` — guide `clr-vertical-nav`.
 
