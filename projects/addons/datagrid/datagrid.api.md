@@ -484,7 +484,7 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
     get pageSize(): number;
     set pageSize(value: number);
     pageSizeChange: EventEmitter<number>;
-    pageSizeOptions?: number[];
+    pageSizeOptions: number[];
     preSelectFirstItem: boolean;
     preserveExistingSelectionOnFilter: boolean;
     get propertyFilters(): PropertyFilter[];
