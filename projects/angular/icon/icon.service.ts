@@ -81,14 +81,20 @@ export class ClarityIcons {
    * @description
    * Use `addIcons` instead of `addAliases`
    *
-   * This method is a backwords compatibility function to the old API
+   * This method is a backwards compatibility function to the old API
    *
    * The team will revisit this method for possible deprecation.
    */
   static addAliases(...aliases: IconAlias[]) {
+    /*
+     * 1. filter([name]) => Check if the icon to be aliased exists
+     * 2. flatMap([name, aliasNames]) => Map to [aliasName, iconTemplate]. `as const` keeps the pair a tuple, so step 3 gets `alias` as a string.
+     * 3. filter([alias, shape]) => Skip aliases that already point to this shape
+     */
     const newAliases = aliases
-      .filter(([name]) => ClarityIcons.getIconShape(name)) // Check if the icon to be aliased exists
-      .flatMap(([name, aliasNames]) => aliasNames.map(alias => [alias, ClarityIcons.getIconShape(name)])); // Map to [aliasName, iconTemplate]
+      .filter(([name]) => ClarityIcons.getIconShape(name))
+      .flatMap(([name, aliasNames]) => aliasNames.map(alias => [alias, ClarityIcons.getIconShape(name)] as const))
+      .filter(([alias, shape]) => ClarityIcons.getIconShape(alias) !== shape);
 
     if (!newAliases.length) {
       return;

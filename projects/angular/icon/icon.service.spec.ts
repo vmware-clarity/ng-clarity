@@ -159,6 +159,19 @@ describe('ClarityIcons service: ', () => {
       subscription.unsubscribe();
     });
 
+    it('does not emit when addAliases re-adds an identical alias', () => {
+      ClarityIcons.addIcons(['same-alias-test', 'ohai']);
+      ClarityIcons.addAliases(['same-alias-test', ['same-alias-test-alias']]);
+      const emissions: void[] = [];
+      const subscription = ClarityIcons.updates.subscribe(value => emissions.push(value));
+
+      ClarityIcons.addAliases(['same-alias-test', ['same-alias-test-alias']]);
+
+      expect(emissions.length).toBe(0);
+      expect(ClarityIcons.getIconShape('same-alias-test-alias')).toBe('ohai');
+      subscription.unsubscribe();
+    });
+
     it('returns the same updates observable on every access', () => {
       expect(ClarityIcons.updates).toBe(ClarityIcons.updates);
     });
