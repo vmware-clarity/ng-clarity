@@ -105,7 +105,7 @@ export class GridFooterTestHelper {
 
 // @public (undocumented)
 export class GridHelper {
-    constructor(contextDebugElement: DebugElement, indexedEntry?: number);
+    constructor(contextDebugElement: DebugElement, indexedEntry?: number | undefined);
     static assertEmpty(gridParentDebugElement: DebugElement): void;
     // (undocumented)
     assertHeaderLabels(includeLabelList: Array<string>, excludeLabelList?: Array<string>): void;
@@ -152,7 +152,7 @@ export class GridHelper {
     // (undocumented)
     getTestId(): string | undefined;
     // (undocumented)
-    indexedEntry?: number;
+    indexedEntry?: number | undefined;
     // (undocumented)
     isActionBarButtonDisabled(label: string): boolean;
     // (undocumented)
@@ -338,8 +338,6 @@ export class MockAppfxDatagridComponent {
     // (undocumented)
     layoutModel: any;
     // (undocumented)
-    listItemsCount: number;
-    // (undocumented)
     loading: boolean;
     // (undocumented)
     noItemsFoundPlaceholder: string;
@@ -479,10 +477,6 @@ export class MockAppfxDatagridComponent {
         };
         "searchTerm": {
             "alias": "searchTerm";
-            "required": false;
-        };
-        "listItemsCount": {
-            "alias": "listItemsCount";
             "required": false;
         };
         "trackByGridItemProperty": {
@@ -1177,7 +1171,7 @@ export class MockStepModel implements StepModel {
     // (undocumented)
     mockPropertyValue: string;
     // (undocumented)
-    readyToComplete: boolean;
+    readyToComplete?: boolean;
     // Warning: (ae-forgotten-export) The symbol "StepValidationState" needs to be exported by the entry point clr-addons-testing.d.ts
     //
     // (undocumented)

@@ -405,6 +405,7 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
     // (undocumented)
     protected get enableToolBar(): boolean;
     expandAllTreeRows(): void;
+    protected get exportAllItemsCount(): number;
     exportDataEvent: EventEmitter<ExportStatus>;
     // Warning: (ae-forgotten-export) The symbol "FilterablePropertyDefinition" needs to be exported by the entry point clr-addons-datagrid.d.ts
     filterableProperties: FilterablePropertyDefinition[];
@@ -432,8 +433,6 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
     isRowLocked: (rowItem: T) => boolean;
     get layoutModel(): GridLayoutModel;
     set layoutModel(config: GridLayoutModel);
-    // @deprecated
-    listItemsCount: number;
     loading: boolean;
     loadingMoreItems: boolean;
     // (undocumented)
@@ -485,7 +484,7 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
     get pageSize(): number;
     set pageSize(value: number);
     pageSizeChange: EventEmitter<number>;
-    pageSizeOptions: number[];
+    pageSizeOptions?: number[];
     preSelectFirstItem: boolean;
     preserveExistingSelectionOnFilter: boolean;
     get propertyFilters(): PropertyFilter[];
@@ -512,7 +511,7 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
     searchTerm: string;
     searchTermChange: EventEmitter<string>;
     get selectedItems(): T[];
-    set selectedItems(items: T[]);
+    set selectedItems(items: T[] | null | undefined);
     selectedItemsChange: EventEmitter<T[]>;
     // (undocumented)
     protected get selectedItemsCount(): number;
@@ -576,10 +575,6 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
         };
         "serverDrivenDatagrid": {
             "alias": "serverDrivenDatagrid";
-            "required": false;
-        };
-        "listItemsCount": {
-            "alias": "listItemsCount";
             "required": false;
         };
         "rowDetailContent": {

@@ -73,7 +73,6 @@ import { OptionSelectionService } from './providers/option-selection.service';
   ],
   hostDirectives: [ClrPopoverHostDirective],
   host: {
-    '[class.aria-required]': 'true',
     '[class.clr-combobox]': 'true',
     '[class.clr-combobox-disabled]': 'control?.disabled',
   },
@@ -174,7 +173,7 @@ export class ClrCombobox<T>
   }
 
   @Input('clrComboboxIdentityFn')
-  set identityFn(value: ClrComboboxIdentityFunction<T>) {
+  set identityFn(value: ClrComboboxIdentityFunction<T> | undefined) {
     this.optionSelectionService.identityFn = value;
   }
 

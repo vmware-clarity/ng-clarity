@@ -78,7 +78,7 @@ class MockStep2WayBindingModel implements StepModel {
 class MockStepWithGetterSetter implements StepModel {
   loading = false;
 
-  #prop1: string;
+  #prop1!: string;
 
   @In()
   @Out()
@@ -96,6 +96,12 @@ class MockStepWithOutToComputedVar implements StepModel {
   @Out() cp1 = 'value';
 }
 
+class MockStepWithObservableOut implements StepModel {
+  loading = false;
+
+  @Out() var1: unknown = of('value');
+}
+
 class MockStepModelWithoutInputProperties implements StepModel {
   loading = false;
 
@@ -105,9 +111,9 @@ class MockStepModelWithoutInputProperties implements StepModel {
 class MockStepModelWithNestedObjectOutput implements StepModel {
   loading = false;
 
-  @Out() var1: string;
+  @Out() var1!: string;
 
-  @Out() nt: NestedType;
+  @Out() nt!: NestedType;
 
   @Out() nestedVar = Var.of<NestedType>();
 }
@@ -115,9 +121,9 @@ class MockStepModelWithNestedObjectOutput implements StepModel {
 class MockStepModelWithNestedObjectInput implements StepModel {
   loading = false;
 
-  @In() var1: string;
+  @In() var1!: string;
 
-  @In() nt: NestedType;
+  @In() nt!: NestedType;
 
   @In() nestedVar = Var.of<NestedType>();
 }
@@ -127,7 +133,7 @@ class StepModelWithOptionalInputs implements StepModel {
 
   @In() var1 = '';
 
-  @In({ optional: true }) var2: string;
+  @In({ optional: true }) var2!: string;
 }
 
 class EmptyStepModel implements StepModel {
@@ -144,7 +150,7 @@ class StepModelForExternalMappings implements StepModel {
 
 class WorkflowModel {
   v1 = Var.of(10);
-  c1: Var<number>;
+  c1!: Var<number>;
 
   var1 = Var.of('var1');
   var2 = Var.of<string>();
@@ -161,7 +167,7 @@ class WorkflowModel {
     return throwError(() => new Error('cp3'));
   });
 
-  nt: NestedType;
+  nt!: NestedType;
   nestedVar = Var.of<NestedType>();
   nestedVar1 = Var.from(this.nestedVar).pluck('var1');
 
@@ -565,6 +571,37 @@ describe('appfx-workflow-model-manager.service.spec', () => {
       });
     });
 
+    describe('WHEN a step model has an Observable output property', () => {
+      const expectedError =
+        'Step observable step has property var1: Observable. ' +
+        'Observable properties in Step models are not supported. Use Var.from() instead.';
+      let observableStep: StepInternal;
+
+      beforeEach(() => {
+        observableStep = {
+          title: 'observable step',
+          model: new MockStepWithObservableOut(),
+          componentClass: MockComponent,
+        };
+      });
+
+      it('THEN binding the step model listeners throws an error', () => {
+        testContext.mgr.model = testContext.wizardModel = new WorkflowModel();
+        expect(() => (testContext.mgr.steps = [observableStep])).toThrowError(expectedError);
+      });
+
+      it('THEN ejectPropertiesFromCurrentStep throws an error', () => {
+        const stepModel = new MockStepWithObservableOut();
+        stepModel.var1 = 'value';
+        observableStep.model = stepModel;
+        testContext.mgr.model = testContext.wizardModel = new WorkflowModel();
+        testContext.mgr.steps = [observableStep];
+
+        stepModel.var1 = of('changed');
+        expect(() => testContext.mgr.ejectPropertiesFromCurrentStep(observableStep)).toThrowError(expectedError);
+      });
+    });
+
     it('wizard model should get updated with initial value of step model var', () => {
       testContext.mgr.model = testContext.wizardModel = new WorkflowModel();
       expect(testContext.wizardModel.var3.value).toBeUndefined();
@@ -697,8 +734,8 @@ describe('appfx-workflow-model-manager.service.spec', () => {
         it('WHEN input property does not exist in wizard model', () => {
           class StepModelWithOptionalInput implements StepModel {
             loading = false;
-            @In({ optional: true }) notExisting: string;
-            @In() var1: string;
+            @In({ optional: true }) notExisting!: string;
+            @In() var1!: string;
           }
 
           const model = new StepModelWithOptionalInput();
@@ -716,9 +753,9 @@ describe('appfx-workflow-model-manager.service.spec', () => {
         it('WHEN input property maps to SimpleVar that is unset', () => {
           class StepModelWithOptionalInput implements StepModel {
             loading = false;
-            @In() var1: string;
+            @In() var1!: string;
             // Maps to WorkflowModel.var2 that is unset SimpleVar.
-            @In({ optional: true }) var2: string;
+            @In({ optional: true }) var2!: string;
           }
 
           const model = new StepModelWithOptionalInput();
@@ -737,9 +774,9 @@ describe('appfx-workflow-model-manager.service.spec', () => {
         it('WHEN input property maps to ComputedVar with missing dependencies', () => {
           class StepModelWithOptionalInput implements StepModel {
             loading = false;
-            @In() var1: string;
+            @In() var1!: string;
             // Maps to WorkflowModel.cp2 that is a ComputedVar, whose dependencies are not satisfied.
-            @In({ optional: true }) cp2: string;
+            @In({ optional: true }) cp2!: string;
           }
 
           const model = new StepModelWithOptionalInput();

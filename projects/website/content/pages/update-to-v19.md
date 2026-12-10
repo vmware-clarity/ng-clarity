@@ -74,6 +74,12 @@ Some fields became accessors: `IfExpandService.expandable`, `hasExpandTemplate`,
 
 When upgrading through v18, remove any `*WillyWonka` / `*OompaLoompa` imports left by the v18 rename schematic.
 
+## Removed component deprecations
+
+- `ClrHeader.toggleNav(navLevel)` has been removed. Use `openNav(navLevel)` to open a navigation level,
+  and `ResponsiveNavigationService` to close it (for example `closeAllNavs()`).
+- `clr-combobox` no longer adds the `aria-required` class on its host. It had no styles.
+
 ## Datagrid Filters (Addons)
 
 Three `DatagridFiltersStrings` keys from `@clr/addons/datagrid-filters` have been removed, because the filter bar no

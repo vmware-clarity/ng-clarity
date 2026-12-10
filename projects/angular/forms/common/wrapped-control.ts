@@ -53,6 +53,8 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, OnDestroy {
   private _containerInjector!: Injector;
   private differs: KeyValueDiffers | null = null;
   private differ: KeyValueDiffer<any, any> | undefined;
+  private lastStatus: string | null = null;
+  private lastTouched: boolean | null = null;
 
   // I lost way too much time trying to make this work without injecting the ViewContainerRef and the Injector,
   // I'm giving up. So we have to inject these two manually for now.
@@ -150,12 +152,15 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, OnDestroy {
 
     if (this.ngControlService && this.ngControl) {
       this.ngControlService.addControl(this.ngControl);
+      this.lastStatus = this.ngControl.status;
+      this.lastTouched = this.ngControl.touched;
     }
   }
 
   ngDoCheck() {
     if (this.ngControl) {
       this.triggerDoCheck(this.differ, this.ngControl);
+      this.followSilentChanges(this.ngControl);
     }
   }
 
@@ -211,6 +216,15 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, OnDestroy {
           }
         });
       }
+    }
+  }
+
+  // Changes made with `emitEvent: false` fire no control event, so compare once per check.
+  private followSilentChanges(ngControl: NgControl) {
+    if (ngControl.status !== this.lastStatus || ngControl.touched !== this.lastTouched) {
+      this.lastStatus = ngControl.status;
+      this.lastTouched = ngControl.touched;
+      this.ngControlService?.emitControlsChange(this.ngControlService.controls);
     }
   }
 

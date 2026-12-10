@@ -227,7 +227,7 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
    * Defines the selectable page size options displayed in the grid footer.
    * Users can choose from these options to control the number of items shown per page.
    */
-  @Input() pageSizeOptions!: number[];
+  @Input() pageSizeOptions?: number[];
 
   /**
    * The totalItems should be provided when the grid is server driven datagrid
@@ -249,17 +249,6 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
    * Defaults to `false`.
    */
   @Input() serverDrivenDatagrid = false;
-
-  /**
-   * All grid items count when no filter is added.
-   * Used for Export functionality when showExport is true.
-   * Should be provided only when the grid is server driven datagrid
-   * (serverDrivenDatagrid = true), otherwise the listItemsCount is calculated
-   * internally and shouldn't be set.
-   *
-   * @deprecated To be removed with VSUIP-4776
-   */
-  @Input() listItemsCount = 0;
 
   /**
    * Template for the content displayed when a row expands. Enables expandable row functionality.
@@ -726,7 +715,7 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
   get selectedItems(): T[] {
     return this.#selectedItems;
   }
-  set selectedItems(items: T[]) {
+  set selectedItems(items: T[] | null | undefined) {
     this.#selectedItems = Array.isArray(items) ? items.filter((item: T) => item !== undefined) : [];
 
     this.cdr.detectChanges();
@@ -827,6 +816,14 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
 
   protected get deselectAllDisabled(): boolean {
     return this.selectedItemsCount === 0;
+  }
+
+  /**
+   * All grid items count used by the export. Taken from `footerModel.clientSideExportConfig.allItemsCount`
+   * when provided (required for server-driven grids), otherwise from the length of `gridItems`.
+   */
+  protected get exportAllItemsCount(): number {
+    return this.gridFooterModel.clientSideExportConfig?.allItemsCount || this.gridItems?.length || 0;
   }
 
   protected get filteredItemsCount(): number {
@@ -934,7 +931,7 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
    */
   scrollToIndex(index: number, behavior?: ScrollBehavior): void {
     if (this.virtualScrolling) {
-      this.clrDatagrid.virtualScroll.scrollToIndex(index, behavior);
+      this.clrDatagrid.virtualScroll?.scrollToIndex(index, behavior);
     }
   }
 
@@ -945,7 +942,6 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
 
       if (!this.serverDrivenDatagrid) {
         this.totalItems = this.gridItems.length;
-        this.listItemsCount = this.gridItems.length;
       } else if (!changes['gridItems'].isFirstChange() && this.selectionType === SelectionType.Multi) {
         this.notifyOnChanges();
       }
