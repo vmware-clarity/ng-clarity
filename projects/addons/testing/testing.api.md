@@ -22,7 +22,6 @@ import { EnvironmentInjector } from '@angular/core';
 import { EventEmitter } from '@angular/core';
 import { FlexibleConnectedPositionStrategyOrigin } from '@angular/cdk/overlay';
 import * as i0 from '@angular/core';
-import * as i1_2 from '@angular/platform-browser/animations';
 import { InjectionToken } from '@angular/core';
 import { IterableDiffers } from '@angular/core';
 import { ListRange } from '@angular/cdk/collections';
@@ -106,7 +105,7 @@ export class GridFooterTestHelper {
 
 // @public (undocumented)
 export class GridHelper {
-    constructor(contextDebugElement: DebugElement, indexedEntry?: number);
+    constructor(contextDebugElement: DebugElement, indexedEntry?: number | undefined);
     static assertEmpty(gridParentDebugElement: DebugElement): void;
     // (undocumented)
     assertHeaderLabels(includeLabelList: Array<string>, excludeLabelList?: Array<string>): void;
@@ -153,7 +152,7 @@ export class GridHelper {
     // (undocumented)
     getTestId(): string | undefined;
     // (undocumented)
-    indexedEntry?: number;
+    indexedEntry?: number | undefined;
     // (undocumented)
     isActionBarButtonDisabled(label: string): boolean;
     // (undocumented)
@@ -339,8 +338,6 @@ export class MockAppfxDatagridComponent {
     // (undocumented)
     layoutModel: any;
     // (undocumented)
-    listItemsCount: number;
-    // (undocumented)
     loading: boolean;
     // (undocumented)
     noItemsFoundPlaceholder: string;
@@ -480,10 +477,6 @@ export class MockAppfxDatagridComponent {
         };
         "searchTerm": {
             "alias": "searchTerm";
-            "required": false;
-        };
-        "listItemsCount": {
-            "alias": "listItemsCount";
             "required": false;
         };
         "trackByGridItemProperty": {
@@ -1178,7 +1171,7 @@ export class MockStepModel implements StepModel {
     // (undocumented)
     mockPropertyValue: string;
     // (undocumented)
-    readyToComplete: boolean;
+    readyToComplete?: boolean;
     // Warning: (ae-forgotten-export) The symbol "StepValidationState" needs to be exported by the entry point clr-addons-testing.d.ts
     //
     // (undocumented)
@@ -1242,14 +1235,14 @@ export class MockWorkflowConfigurationService {
     set debug(newValue: boolean);
 }
 
-// @public (undocumented)
+// @public
 export class MockWorkflowTestModule {
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<MockWorkflowTestModule, never>;
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<MockWorkflowTestModule>;
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<MockWorkflowTestModule, [typeof InvalidMockComponent, typeof MockStepComponent], [typeof i1_2.NoopAnimationsModule], never>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<MockWorkflowTestModule, [typeof InvalidMockComponent, typeof MockStepComponent], never, never>;
 }
 
 // @public (undocumented)

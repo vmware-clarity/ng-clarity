@@ -941,20 +941,18 @@ export abstract class ClrAbstractContainer implements OnDestroy {
     constructor(layoutService: LayoutService, controlClassService: ControlClassService, ngControlService: NgControlService);
     // (undocumented)
     addGrid(): boolean;
-    // (undocumented)
     get control(): NgControl;
     // (undocumented)
     controlClass(): string;
     // (undocumented)
     protected controlClassService: ControlClassService;
     // (undocumented)
-    controlErrorComponent: ClrControlError;
+    get controlErrorComponent(): ClrControlError;
     // (undocumented)
-    controlHelperComponent: ClrControlHelper;
+    get controlHelperComponent(): ClrControlHelper;
+    get controls(): NgControl[];
     // (undocumented)
-    controls: NgControl[];
-    // (undocumented)
-    controlSuccessComponent: ClrControlSuccess;
+    get controlSuccessComponent(): ClrControlSuccess;
     // (undocumented)
     protected get errorMessagePresent(): boolean;
     get helpers(): {
@@ -964,7 +962,7 @@ export abstract class ClrAbstractContainer implements OnDestroy {
         showValid: boolean;
     };
     // (undocumented)
-    label: ClrControlLabel;
+    get label(): ClrControlLabel;
     // (undocumented)
     protected layoutService: LayoutService;
     // (undocumented)
@@ -981,7 +979,7 @@ export abstract class ClrAbstractContainer implements OnDestroy {
     // (undocumented)
     protected get successMessagePresent(): boolean;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<ClrAbstractContainer, never, never, {}, {}, ["label", "controlSuccessComponent", "controlErrorComponent", "controlHelperComponent"], never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<ClrAbstractContainer, never, never, {}, {}, ["labelQuery", "successQuery", "errorQuery", "helperQuery"], never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrAbstractContainer, [{
         optional: true;
@@ -1294,100 +1292,6 @@ export class ClrAlertText {
     static ɵdir: i0.ɵɵDirectiveDeclaration<ClrAlertText, ".alert-text", never, {}, {}, never, never, false, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrAlertText, never>;
-}
-
-// @public @deprecated (undocumented)
-export interface ClrAnimationAnimateMetadata {
-    // (undocumented)
-    styles: ClrAnimationStyleMetadata | null;
-    // (undocumented)
-    timings: string | number;
-    // (undocumented)
-    type: 4;
-}
-
-// @public @deprecated (undocumented)
-export type ClrAnimationMetadata = ClrAnimationStyleMetadata | ClrAnimationAnimateMetadata | ClrAnimationStateMetadata | ClrAnimationTransitionMetadata | ClrAnimationReferenceMetadata | ClrAnimationTriggerMetadata;
-
-// @public @deprecated (undocumented)
-export interface ClrAnimationOptions {
-    // (undocumented)
-    delay?: number | string;
-    // (undocumented)
-    params?: {
-        [name: string]: any;
-    };
-}
-
-// @public @deprecated (undocumented)
-export interface ClrAnimationReferenceMetadata {
-    // (undocumented)
-    animation: ClrAnimationMetadata | ClrAnimationMetadata[];
-    // (undocumented)
-    options: ClrAnimationOptions | null;
-    // (undocumented)
-    type: 8;
-}
-
-// @public @deprecated (undocumented)
-export interface ClrAnimationStateMetadata {
-    // (undocumented)
-    name: string;
-    // (undocumented)
-    options?: {
-        params: {
-            [name: string]: any;
-        };
-    };
-    // (undocumented)
-    styles: ClrAnimationStyleMetadata;
-    // (undocumented)
-    type: 0;
-}
-
-// @public @deprecated (undocumented)
-export interface ClrAnimationStyleMetadata {
-    // (undocumented)
-    offset: number | null;
-    // (undocumented)
-    styles: ClrAnimationStyles;
-    // (undocumented)
-    type: 6;
-}
-
-// @public @deprecated
-export type ClrAnimationStyles = '*' | {
-    [key: string]: string | number;
-} | Array<{
-    [key: string]: string | number;
-} | '*'>;
-
-// @public @deprecated (undocumented)
-export interface ClrAnimationTransitionMetadata {
-    // (undocumented)
-    animation: ClrAnimationMetadata | ClrAnimationMetadata[];
-    // (undocumented)
-    expr: string;
-    // (undocumented)
-    options: ClrAnimationOptions | null;
-    // (undocumented)
-    type: 1;
-}
-
-// @public @deprecated (undocumented)
-export interface ClrAnimationTriggerMetadata {
-    // (undocumented)
-    definitions: ClrAnimationMetadata[];
-    // (undocumented)
-    name: string;
-    // (undocumented)
-    options: {
-        params?: {
-            [name: string]: any;
-        };
-    } | null;
-    // (undocumented)
-    type: 7;
 }
 
 // @public (undocumented)
@@ -1890,7 +1794,7 @@ export class ClrCardModule {
 export class ClrCheckbox extends WrappedFormControl<ClrCheckboxWrapper> {
     constructor(vcr: ViewContainerRef, injector: Injector, control: NgControl, renderer: Renderer2, el: ElementRef<HTMLInputElement>, toggle: string);
     // (undocumented)
-    get controlDisabled(): boolean;
+    get controlDisabled(): boolean | null;
     // (undocumented)
     ngOnInit(): void;
     // (undocumented)
@@ -2018,14 +1922,14 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     // (undocumented)
     focusFirstActive(): void;
     // (undocumented)
-    getActiveDescendant(): string;
+    getActiveDescendant(): string | null;
     // (undocumented)
     getSelectionAriaLabel(): string;
     // (undocumented)
     get id(): string;
     set id(id: string);
     // (undocumented)
-    set identityFn(value: ClrComboboxIdentityFunction<T>);
+    set identityFn(value: ClrComboboxIdentityFunction<T> | undefined);
     // (undocumented)
     protected index: number;
     // (undocumented)
@@ -2466,9 +2370,11 @@ export class ClrControlLabel implements OnInit, OnDestroy {
     // (undocumented)
     disableGrid(): void;
     // (undocumented)
-    forAttr?: string;
+    get forAttr(): string | undefined;
+    set forAttr(id: string | undefined);
     // (undocumented)
-    idAttr?: string;
+    get idAttr(): string | undefined;
+    set idAttr(id: string | undefined);
     // (undocumented)
     idInput?: string;
     // (undocumented)
@@ -2630,7 +2536,7 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
     selectAllDisabled: boolean;
     // (undocumented)
     selectAllId: string;
-    set selected(value: T[] | undefined);
+    set selected(value: T[] | null | undefined);
     // (undocumented)
     selectedChanged: EventEmitter<T[]>;
     // (undocumented)
@@ -3555,7 +3461,7 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
     // (undocumented)
     SELECTION_TYPE: typeof SelectionType;
     // @deprecated (undocumented)
-    protected selectRow(selected: boolean, $event: MouseEvent): void;
+    protected selectRow(selected: boolean | undefined, $event: MouseEvent): void;
     // (undocumented)
     skeletonLoading: boolean;
     // (undocumented)
@@ -3565,7 +3471,7 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
     // (undocumented)
     toggleExpand(event: MouseEvent): void;
     // (undocumented)
-    protected readonly tree: DatagridTreeService<T>;
+    protected readonly tree: DatagridTreeService<T> | null;
     // Warning: (ae-forgotten-export) The symbol "DatagridTreeRowCells" needs to be exported by the entry point clr-angular.d.ts
     get _tree(): DatagridTreeRowCells<T> | null;
     treeExpandable: boolean;
@@ -4158,7 +4064,7 @@ export class ClrDateInput extends ClrDateInputBase {
     // (undocumented)
     set date(date: Date | string);
     // (undocumented)
-    dateChange: EventEmitter<Date>;
+    dateChange: EventEmitter<Date | null>;
     // (undocumented)
     set max(dateString: string);
     // (undocumented)
@@ -4166,7 +4072,7 @@ export class ClrDateInput extends ClrDateInputBase {
     // (undocumented)
     protected updateDayModel(dayModel: DayModel | null): void;
     // (undocumented)
-    protected get userSelectedDayChange(): Observable<DayModel>;
+    protected get userSelectedDayChange(): Observable<DayModel | null | undefined>;
     // (undocumented)
     static ɵdir: i0.ɵɵDirectiveDeclaration<ClrDateInput, "[clrDate]", never, {
         "date": {
@@ -4542,7 +4448,7 @@ export class ClrEndDateInput extends ClrDateInputBase {
     // (undocumented)
     set date(date: Date | string);
     // (undocumented)
-    dateChange: EventEmitter<Date>;
+    dateChange: EventEmitter<Date | null>;
     // (undocumented)
     get inputSize(): number;
     // (undocumented)
@@ -4552,7 +4458,7 @@ export class ClrEndDateInput extends ClrDateInputBase {
     // (undocumented)
     protected updateDayModel(dayModel: DayModel | null): void;
     // (undocumented)
-    protected get userSelectedDayChange(): Observable<DayModel>;
+    protected get userSelectedDayChange(): Observable<DayModel | null | undefined>;
     // (undocumented)
     static ɵdir: i0.ɵɵDirectiveDeclaration<ClrEndDateInput, "[clrEndDate]", never, {
         "inputWidth": {
@@ -4587,22 +4493,7 @@ export class ClrEndDateInputValidator implements Validator {
 
 // @public (undocumented)
 export class ClrExpandableAnimation extends BaseExpandableAnimation implements OnChanges {
-    // @deprecated (undocumented)
-    animationDone(_event: {
-        fromState: string;
-    }): void;
-    // @deprecated (undocumented)
-    animationStart(_event: {
-        fromState: string;
-    }): void;
     clrExpandTrigger: boolean;
-    // @deprecated (undocumented)
-    get expandAnimation(): {
-        value: boolean;
-        params: {
-            startHeight: number;
-        };
-    };
     // (undocumented)
     ngOnChanges(changes: SimpleChanges): void;
     // (undocumented)
@@ -4617,13 +4508,10 @@ export class ClrExpandableAnimation extends BaseExpandableAnimation implements O
 }
 
 // @public (undocumented)
-export class ClrExpandableAnimationDirective extends BaseExpandableAnimation implements OnChanges, OnDestroy {
-    constructor(element: ElementRef<HTMLElement>, domAdapter: DomAdapter, renderer: Renderer2, _builder?: unknown);
+export class ClrExpandableAnimationDirective extends BaseExpandableAnimation implements OnChanges {
     expanded: boolean;
     // (undocumented)
     ngOnChanges(changes: SimpleChanges): void;
-    // @deprecated (undocumented)
-    ngOnDestroy(): void;
     // (undocumented)
     playAnimation(): void;
     // (undocumented)
@@ -4634,9 +4522,7 @@ export class ClrExpandableAnimationDirective extends BaseExpandableAnimation imp
         };
     }, {}, never, never, false, never>;
     // (undocumented)
-    static ɵfac: i0.ɵɵFactoryDeclaration<ClrExpandableAnimationDirective, [null, null, null, {
-        optional: true;
-    }]>;
+    static ɵfac: i0.ɵɵFactoryDeclaration<ClrExpandableAnimationDirective, never>;
 }
 
 // @public (undocumented)
@@ -4706,7 +4592,7 @@ export class ClrFileInputContainer extends ClrAbstractContainer {
     // (undocumented)
     customButtonLabel?: string;
     // (undocumented)
-    protected get disabled(): boolean;
+    protected get disabled(): boolean | null;
     // (undocumented)
     protected get errorMessagePresent(): boolean;
     // (undocumented)
@@ -4986,9 +4872,7 @@ export class ClrHeader implements OnDestroy {
     // (undocumented)
     get responsiveOverflowCommonString(): string;
     // (undocumented)
-    role: string;
-    // @deprecated (undocumented)
-    toggleNav(navLevel: number): void;
+    role: string | undefined;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrHeader, "clr-header", never, {
         "role": {
@@ -5014,16 +4898,16 @@ export class ClrHostWrappingModule {
 export class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
     constructor(el: ElementRef<HTMLElement>, cdr: ChangeDetectorRef);
     // (undocumented)
-    get badge(): string | boolean;
-    set badge(value: string | boolean);
+    get badge(): string | boolean | undefined;
+    set badge(value: string | boolean | undefined);
     // (undocumented)
-    get direction(): string;
-    set direction(value: string);
+    get direction(): string | undefined;
+    set direction(value: string | undefined);
     // (undocumented)
     el: ElementRef<HTMLElement>;
     // (undocumented)
-    get flip(): Orientations;
-    set flip(value: Orientations);
+    get flip(): Orientations | undefined;
+    set flip(value: Orientations | undefined);
     // (undocumented)
     iconSVG: string;
     get innerOffset(): number | undefined;
@@ -5055,8 +4939,8 @@ export class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
     get solid(): boolean;
     set solid(value: boolean);
     // (undocumented)
-    get status(): string;
-    set status(value: string);
+    get status(): string | null | undefined;
+    set status(value: string | null | undefined);
     // (undocumented)
     updateIcon(): void;
     // (undocumented)
@@ -5994,9 +5878,9 @@ export class ClrOptionGroup<T> {
 export class ClrOptionItems<T> implements DoCheck, OnDestroy {
     constructor(template: TemplateRef<NgForOfContext<T>>, differs: IterableDiffers, optionService: OptionSelectionService<T>, vcr: ViewContainerRef);
     // (undocumented)
-    set field(field: string);
+    set field(field: string | undefined);
     // (undocumented)
-    get hasResults(): number;
+    get hasResults(): number | undefined;
     // (undocumented)
     ngDoCheck(): void;
     // (undocumented)
@@ -6465,10 +6349,6 @@ export class ClrProgressBar {
     // (undocumented)
     set clrFade(value: boolean | string);
     // (undocumented)
-    set clrFlash(value: boolean | string);
-    // @deprecated (undocumented)
-    set clrFlashDanger(value: boolean | string);
-    // (undocumented)
     set clrLabeled(value: boolean | string);
     // (undocumented)
     set clrLoop(value: boolean | string);
@@ -6486,10 +6366,6 @@ export class ClrProgressBar {
     externalId: string | null;
     // (undocumented)
     get fadeClass(): boolean;
-    // (undocumented)
-    get flashClass(): boolean;
-    // (undocumented)
-    get flashDangerClass(): boolean;
     // (undocumented)
     get id(): string | undefined;
     set id(value: string);
@@ -6543,14 +6419,6 @@ export class ClrProgressBar {
         };
         "clrLoop": {
             "alias": "clrLoop";
-            "required": false;
-        };
-        "clrFlash": {
-            "alias": "clrFlash";
-            "required": false;
-        };
-        "clrFlashDanger": {
-            "alias": "clrFlashDanger";
             "required": false;
         };
     }, {}, never, never, false, never>;
@@ -7126,7 +6994,7 @@ export class ClrStackBlock implements OnInit {
     // (undocumented)
     get getChangedValue(): boolean;
     // (undocumented)
-    getStackChildrenId(): string;
+    getStackChildrenId(): string | null;
     // (undocumented)
     get labelledById(): any;
     // (undocumented)
@@ -7261,7 +7129,7 @@ export class ClrStartDateInput extends ClrDateInputBase {
     // (undocumented)
     set date(date: Date | string);
     // (undocumented)
-    dateChange: EventEmitter<Date>;
+    dateChange: EventEmitter<Date | null>;
     // (undocumented)
     get inputSize(): number;
     // (undocumented)
@@ -7271,7 +7139,7 @@ export class ClrStartDateInput extends ClrDateInputBase {
     // (undocumented)
     protected updateDayModel(dayModel: DayModel | null): void;
     // (undocumented)
-    protected get userSelectedDayChange(): Observable<DayModel>;
+    protected get userSelectedDayChange(): Observable<DayModel | null | undefined>;
     // (undocumented)
     static ɵdir: i0.ɵɵDirectiveDeclaration<ClrStartDateInput, "[clrStartDate]", never, {
         "inputWidth": {
@@ -7866,7 +7734,7 @@ export class ClrTooltipContent implements OnInit {
     el: ElementRef;
     // (undocumented)
     get id(): string;
-    set id(value: string);
+    set id(value: string | null | undefined);
     // (undocumented)
     ngOnInit(): void;
     // (undocumented)
@@ -8859,9 +8727,6 @@ export const coinBagIcon: IconShapeTuple;
 // @public (undocumented)
 export const coinBagIconName = "coin-bag";
 
-// @public @deprecated (undocumented)
-export function collapse(): ClrAnimationMetadata[];
-
 // @public (undocumented)
 export const collapseCardIcon: IconShapeTuple;
 
@@ -8874,8 +8739,6 @@ export abstract class CollapsiblePanel implements OnInit {
     protected animatesCollapse: boolean;
     // (undocumented)
     protected cdr: ChangeDetectorRef;
-    // (undocumented)
-    collapsePanelOnAnimationDone(panel: CollapsiblePanelModel): void;
     protected contentCollapsing: boolean;
     // (undocumented)
     abstract get disabled(): boolean;
@@ -8912,12 +8775,6 @@ export abstract class CollapsiblePanel implements OnInit {
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<CollapsiblePanel, never>;
 }
-
-// @public @deprecated (undocumented)
-export const collapsiblePanelAnimation: ClrAnimationTriggerMetadata[];
-
-// @public @deprecated (undocumented)
-export const collapsiblePanelExpandAnimation: ClrAnimationTriggerMetadata[];
 
 // @public (undocumented)
 export class CollapsiblePanelGroupModel {
@@ -9508,12 +9365,6 @@ export class DeclarativeTreeNodeModel<T> extends TreeNodeModel<T> {
 // @public (undocumented)
 export const DEFAULT_BUTTON_TYPES: any;
 
-// @public @deprecated (undocumented)
-export const defaultAnimationTiming = "0.2s ease-in-out";
-
-// @public @deprecated (undocumented)
-export const defaultExpandAnimation: ClrAnimationReferenceMetadata;
-
 // @public (undocumented)
 export const deployIcon: IconShapeTuple;
 
@@ -9821,12 +9672,6 @@ export const factoryIcon: IconShapeTuple;
 // @public (undocumented)
 export const factoryIconName = "factory";
 
-// @public @deprecated (undocumented)
-export function fade(opacity?: number): ClrAnimationMetadata[];
-
-// @public @deprecated (undocumented)
-export function fadeSlide(direction: string): ClrAnimationMetadata[];
-
 // @public (undocumented)
 export const fastForwardIcon: IconShapeTuple;
 
@@ -10002,7 +9847,7 @@ export class FocusService {
     // (undocumented)
     activateCurrent(): boolean;
     // (undocumented)
-    get current(): FocusableItem;
+    get current(): FocusableItem | undefined;
     // (undocumented)
     detachListeners(el: HTMLElement): void;
     // (undocumented)
@@ -10532,7 +10377,8 @@ export class LayoutService {
     // (undocumented)
     labelSizeIsValid(labelSize: number): boolean;
     // (undocumented)
-    layout: ClrFormLayout | string;
+    get layout(): ClrFormLayout | string;
+    set layout(layout: ClrFormLayout | string);
     // (undocumented)
     get layoutClass(): string;
     // (undocumented)
@@ -10845,7 +10691,7 @@ export const newIcon: IconShapeTuple;
 export const newIconName = "new";
 
 // @public (undocumented)
-export class NgControlService {
+export class NgControlService implements OnDestroy {
     // (undocumented)
     addControl(control: NgControl): void;
     // (undocumented)
@@ -10858,6 +10704,8 @@ export class NgControlService {
     emitControlsChange(controls: NgControl[]): void;
     // (undocumented)
     get hasMultipleControls(): boolean;
+    // (undocumented)
+    ngOnDestroy(): void;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<NgControlService, never>;
     // (undocumented)
@@ -10972,12 +10820,6 @@ export const paintRollerIcon: IconShapeTuple;
 
 // @public (undocumented)
 export const paintRollerIconName = "paint-roller";
-
-// @public @deprecated (undocumented)
-export const panelCollapseTransition: ClrAnimationTransitionMetadata;
-
-// @public @deprecated (undocumented)
-export const panelExpandTransition: ClrAnimationTransitionMetadata;
 
 // @public (undocumented)
 export const paperclipIcon: IconShapeTuple;
@@ -11494,12 +11336,6 @@ export const shuffleIconName = "shuffle";
 
 // @public (undocumented)
 export const SIGNPOST_POSITIONS: ClrPopoverPosition[];
-
-// @public @deprecated (undocumented)
-export const skipInitialRenderTrigger: ClrAnimationTriggerMetadata;
-
-// @public @deprecated (undocumented)
-export function slide(direction: string): ClrAnimationMetadata[];
 
 // @public (undocumented)
 export const sliderIcon: IconShapeTuple;

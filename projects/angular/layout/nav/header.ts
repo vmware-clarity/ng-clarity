@@ -44,7 +44,7 @@ import { ResponsiveNavCodes } from './responsive-nav-codes';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrHeader implements OnDestroy {
-  @Input() @HostBinding('attr.role') role = 'banner';
+  @Input() @HostBinding('attr.role') role: string | undefined = 'banner';
 
   openNavLevel: number | null = null;
   responsiveNavCodes = ResponsiveNavCodes;
@@ -119,20 +119,6 @@ export class ClrHeader implements OnDestroy {
   // closes the nav that is open
   closeOpenNav() {
     this.responsiveNavService.closeAllNavs();
-  }
-
-  /**
-   * @deprecated Will be removed in with @clr/angular v15.0.0
-   *
-   * Use `openNav(navLevel)` instead to open the navigation and ResponsiveNavService to close it.
-   */
-  toggleNav(navLevel: number) {
-    if (this.openNavLevel === navLevel) {
-      this.responsiveNavService.sendControlMessage(ResponsiveNavCodes.NAV_CLOSE, navLevel);
-      return;
-    }
-
-    this.openNav(navLevel);
   }
 
   openNav(navLevel: number) {

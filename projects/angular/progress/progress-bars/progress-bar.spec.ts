@@ -35,17 +35,7 @@ class TestComponent {}
 class TestDisplayValueComponent {}
 
 @Component({
-  template: `
-    <clr-progress-bar
-      clrLabeled
-      clrFade
-      clrLoop
-      clrColor="danger"
-      clrFlash
-      clrFlashDanger
-      class="random"
-    ></clr-progress-bar>
-  `,
+  template: ` <clr-progress-bar clrLabeled clrFade clrLoop clrColor="danger" class="random"></clr-progress-bar> `,
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
@@ -73,7 +63,7 @@ describe('ClrProgressBar component', () => {
       it('expect to project content', () => {
         clrProgressBar = fixture.debugElement.query(By.directive(ClrProgressBar)).nativeElement;
 
-        expect(clrProgressBar.querySelector('progress').getAttribute('id')).toBe('randomId');
+        expect(clrProgressBar.querySelector('progress')!.getAttribute('id')).toBe('randomId');
         expect(clrProgressBar.getAttribute('class')).toBe('progress');
       });
     });
@@ -97,7 +87,7 @@ describe('ClrProgressBar component', () => {
       fixture.componentInstance.maxValue = 105;
 
       renderFixture(fixture);
-      expect(clrProgressBar.querySelector('span').innerText).toBe('100%');
+      expect(clrProgressBar.querySelector('span')!.innerText).toBe('100%');
     });
 
     describe('Style & Animations', () => {
@@ -107,13 +97,13 @@ describe('ClrProgressBar component', () => {
         clrProgressBar = fixture.debugElement.query(By.directive(ClrProgressBar)).nativeElement;
       });
 
-      it('should add classes based on attributes "labeled fade loop danger flash flash-danger"', () => {
+      it('should add classes based on attributes "labeled fade loop danger"', () => {
         const klasses = clrProgressBar
-          .getAttribute('class')
+          .getAttribute('class')!
           .split(' ')
           .sort((a, b) => (a > b ? 1 : -1))
           .join(' ');
-        expect(klasses).toContain('danger flash flash-danger labeled loop progress progress-fade random');
+        expect(klasses).toContain('danger labeled loop progress progress-fade random');
       });
 
       it('should be able to add custom class if needed', () => {
@@ -121,7 +111,7 @@ describe('ClrProgressBar component', () => {
       });
 
       it('if no "id" attribute is set - auto add one', () => {
-        expect(clrProgressBar.querySelector('progress').getAttribute('id')).not.toBe(null);
+        expect(clrProgressBar.querySelector('progress')!.getAttribute('id')).not.toBe(null);
       });
     });
   });
