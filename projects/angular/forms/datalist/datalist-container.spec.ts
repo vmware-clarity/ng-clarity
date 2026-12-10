@@ -113,8 +113,8 @@ describe('ClrDatalist', () => {
     eachContainerHost('clr-datalist-container', containerTestHosts(hostOptions), context => {
       it('shows the focus state while the input has focus', async () => {
         const { containerEl, settle } = context();
-        const input = containerEl.querySelector('input');
-        const group = containerEl.querySelector('.clr-input-group');
+        const input = containerEl.querySelector('input')!;
+        const group = containerEl.querySelector('.clr-input-group')!;
 
         input.dispatchEvent(new Event('focus'));
         await settle();

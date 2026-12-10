@@ -161,7 +161,7 @@ export function ContainerChangeDetectionSpec(options: ContainerTestHostOptions):
   describe('change detection', () => {
     eachContainerHost(options.container, containerTestHosts(options), context => {
       function controlContainer() {
-        return context().containerEl.querySelector('.clr-control-container');
+        return context().containerEl.querySelector('.clr-control-container') as HTMLElement;
       }
 
       /** Text of the labels that are direct children of the container: the consumer's label or the grid placeholder. */

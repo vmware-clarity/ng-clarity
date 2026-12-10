@@ -140,15 +140,15 @@ describe('ClrPassword', () => {
   describe('ClrPasswordContainer change detection', () => {
     eachContainerHost('clr-password-container', containerTestHosts(hostOptions), context => {
       function input() {
-        return context().containerEl.querySelector('input');
+        return context().containerEl.querySelector('input')!;
       }
       function toggleButton() {
-        return context().containerEl.querySelector('button');
+        return context().containerEl.querySelector('button')!;
       }
 
       it('shows the focus state while the input has focus', async () => {
         const { containerEl, settle } = context();
-        const group = containerEl.querySelector('.clr-input-group');
+        const group = containerEl.querySelector('.clr-input-group')!;
 
         input().dispatchEvent(new Event('focus'));
         await settle();
@@ -167,7 +167,7 @@ describe('ClrPassword', () => {
         container.focus = true;
         await settle();
         expect(container.focus).toBe(true);
-        expect(containerEl.querySelector('.clr-input-group').classList).toContain('clr-focus');
+        expect(containerEl.querySelector('.clr-input-group')!.classList).toContain('clr-focus');
       });
 
       it('disables the toggle button when consumer code disables the control', async () => {

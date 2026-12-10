@@ -200,7 +200,7 @@ describe('Select component', () => {
         await fixture.whenStable();
 
         const wrappers = Array.from<HTMLElement>(fixture.nativeElement.querySelectorAll('select')).map(
-          select => select.parentElement.className
+          select => select.parentElement!.className
         );
         expect(wrappers).toEqual(['clr-multiselect-wrapper', 'clr-multiselect-wrapper']);
         fixture.destroy();

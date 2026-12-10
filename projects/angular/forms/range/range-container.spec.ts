@@ -182,10 +182,10 @@ describe('Radio component', () => {
       containerTestHosts({ ...hostOptions, containerAttributes: '[clrRangeHasProgress]="true"' }),
       context => {
         function input() {
-          return context().containerEl.querySelector('input');
+          return context().containerEl.querySelector('input')!;
         }
         function fillWidth() {
-          return parseFloat(context().containerEl.querySelector<HTMLElement>('.fill-input').style.width);
+          return parseFloat(context().containerEl.querySelector<HTMLElement>('.fill-input')!.style.width);
         }
 
         it('follows a value set from consumer code', async () => {

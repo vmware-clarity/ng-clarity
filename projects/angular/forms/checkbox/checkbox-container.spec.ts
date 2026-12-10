@@ -296,15 +296,15 @@ describe('Checkbox component', () => {
     eachContainerHost(hostOptions.container, containerTestHosts(hostOptions), context => {
       it('renders the wrapper and groups the control under the container label', () => {
         const { containerEl } = context();
-        const label = containerEl.querySelector(':scope > label');
+        const label = containerEl.querySelector(':scope > label')!;
 
-        expect(containerEl.querySelector('clr-checkbox-wrapper').classList).toContain('clr-checkbox-wrapper');
+        expect(containerEl.querySelector('clr-checkbox-wrapper')!.classList).toContain('clr-checkbox-wrapper');
         expect(containerEl.getAttribute('aria-labelledby')).toBe(label.id);
       });
 
       it('marks the wrapper disabled when consumer code disables the control', async () => {
         const { host, containerEl, settle } = context();
-        const wrapper = containerEl.querySelector('clr-checkbox-wrapper');
+        const wrapper = containerEl.querySelector('clr-checkbox-wrapper')!;
 
         host.control.disable();
         await settle();
@@ -319,7 +319,7 @@ describe('Checkbox component', () => {
         const { fixture, containerEl, settle } = context();
         const container = fixture.debugElement.query(By.directive(ClrCheckboxContainer))
           .componentInstance as ClrCheckboxContainer;
-        const controlContainer = containerEl.querySelector('.clr-control-container');
+        const controlContainer = containerEl.querySelector('.clr-control-container')!;
 
         container.clrInline = true;
         await settle();

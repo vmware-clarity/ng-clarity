@@ -82,7 +82,7 @@ export const TOGGLE_SERVICE_PROVIDER = { provide: TOGGLE_SERVICE, useFactory: To
 export class ClrPasswordContainer extends ClrAbstractContainer implements AfterContentChecked {
   show = false;
 
-  protected readonly labelText = signal<string | null>(null);
+  protected readonly labelText = signal('');
 
   private readonly _focus = signal(false);
   private readonly _toggle = signal(true);
@@ -120,7 +120,7 @@ export class ClrPasswordContainer extends ClrAbstractContainer implements AfterC
 
   // Runs in the consumer's check after its text bindings, so a changed label text reaches this OnPush view.
   ngAfterContentChecked() {
-    this.labelText.set(this.label?.labelText ?? null);
+    this.labelText.set(this.label?.labelText ?? '');
   }
 
   toggle() {

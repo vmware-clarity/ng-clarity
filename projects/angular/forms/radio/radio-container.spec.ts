@@ -211,9 +211,9 @@ describe('Radio component', () => {
     eachContainerHost(hostOptions.container, containerTestHosts(hostOptions), context => {
       it('renders the wrapper and groups the control under the container label', () => {
         const { containerEl } = context();
-        const label = containerEl.querySelector(':scope > label');
+        const label = containerEl.querySelector(':scope > label')!;
 
-        expect(containerEl.querySelector('clr-radio-wrapper').classList).toContain('clr-radio-wrapper');
+        expect(containerEl.querySelector('clr-radio-wrapper')!.classList).toContain('clr-radio-wrapper');
         expect(containerEl.getAttribute('aria-labelledby')).toBe(label.id);
       });
 
@@ -221,7 +221,7 @@ describe('Radio component', () => {
         const { fixture, containerEl, settle } = context();
         const container = fixture.debugElement.query(By.directive(ClrRadioContainer))
           .componentInstance as ClrRadioContainer;
-        const controlContainer = containerEl.querySelector('.clr-control-container');
+        const controlContainer = containerEl.querySelector('.clr-control-container')!;
 
         container.clrInline = true;
         await settle();

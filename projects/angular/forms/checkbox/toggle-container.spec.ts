@@ -147,15 +147,15 @@ describe('Checkbox component', () => {
     eachContainerHost(hostOptions.container, containerTestHosts(hostOptions), context => {
       it('renders the wrapper and groups the control under the container label', () => {
         const { containerEl } = context();
-        const label = containerEl.querySelector(':scope > label');
+        const label = containerEl.querySelector(':scope > label')!;
 
-        expect(containerEl.querySelector('clr-toggle-wrapper').classList).toContain('clr-toggle-wrapper');
+        expect(containerEl.querySelector('clr-toggle-wrapper')!.classList).toContain('clr-toggle-wrapper');
         expect(containerEl.getAttribute('aria-labelledby')).toBe(label.id);
       });
 
       it('marks the wrapper disabled when consumer code disables the control', async () => {
         const { host, containerEl, settle } = context();
-        const wrapper = containerEl.querySelector('clr-toggle-wrapper');
+        const wrapper = containerEl.querySelector('clr-toggle-wrapper')!;
 
         host.control.disable();
         await settle();
