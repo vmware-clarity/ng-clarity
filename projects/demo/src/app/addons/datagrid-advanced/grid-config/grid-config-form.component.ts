@@ -28,6 +28,8 @@ export interface GridConfigDemoOptions {
   disabled: boolean;
   loading: boolean;
   enableExport?: boolean;
+  /** Makes every export fail, to show the error notifier given to provideAppfxDatagrid(). */
+  simulateExportFailure?: boolean;
   showFilter?: boolean;
 }
 
@@ -39,7 +41,7 @@ export interface GridConfigDemoOptions {
   templateUrl: 'grid-config-form.component.html',
 })
 export class GridConfigFormComponent {
-  @Input() protected options: GridConfigDemoOptions;
+  @Input() protected options!: GridConfigDemoOptions;
 
   @Output() protected optionsChange = new EventEmitter<GridConfigDemoOptions>();
 
