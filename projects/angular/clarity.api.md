@@ -4871,7 +4871,7 @@ export class ClrHeader implements OnDestroy {
     // (undocumented)
     get responsiveOverflowCommonString(): string;
     // (undocumented)
-    role: string | undefined;
+    role: string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrHeader, "clr-header", never, {
         "role": {
@@ -7733,7 +7733,7 @@ export class ClrTooltipContent implements OnInit {
     el: ElementRef;
     // (undocumented)
     get id(): string;
-    set id(value: string | null | undefined);
+    set id(value: string);
     // (undocumented)
     ngOnInit(): void;
     // (undocumented)

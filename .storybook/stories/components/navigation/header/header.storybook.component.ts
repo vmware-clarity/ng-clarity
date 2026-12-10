@@ -55,5 +55,5 @@ import { ClrIcon, ClrMainContainerModule, ClrNavigationModule } from '@clr/angul
 })
 export class HeaderStorybookComponent {
   /** ARIA role for the header element (e.g. 'banner'). */
-  @Input() role?: string;
+  @Input() role = 'banner';
 }
