@@ -64,7 +64,9 @@ import { ClrRange } from './range';
 })
 export class ClrRangeContainer extends ClrAbstractContainer implements AfterContentChecked {
   private readonly progress = signal(false);
-  private readonly bounds = signal<RangeBounds | null>(null, { equal: sameBounds });
+  private readonly bounds = signal<{ min: number; max: number } | null>(null, {
+    equal: (a, b) => a?.min === b?.min && a?.max === b?.max,
+  });
   private readonly trackWidth = signal(0);
   private readonly value = signal<number | undefined>(undefined);
   private readonly input = contentChild(
@@ -117,25 +119,16 @@ export class ClrRangeContainer extends ClrAbstractContainer implements AfterCont
 
   getRangeProgressFillWidth(): string {
     const bounds = this.bounds();
-    return bounds ? rangeFillWidth(bounds, this.trackWidth(), this.value()) : '';
+    return bounds ? this.fillWidth(bounds.min, bounds.max, this.trackWidth(), this.value()) : '';
   }
-}
 
-interface RangeBounds {
-  min: number;
-  max: number;
-}
-
-function sameBounds(a: RangeBounds | null, b: RangeBounds | null) {
-  return a?.min === b?.min && a?.max === b?.max;
-}
-
-/** Width in pixels of the progress fill for a range input. Without a value the thumb sits in the middle. */
-function rangeFillWidth({ min, max }: RangeBounds, width: number, value: number | undefined): string {
-  if (min === 0 && max === 0) {
-    max = 100;
+  /** Width in pixels of the progress fill. Without a value the thumb sits in the middle. */
+  private fillWidth(min: number, max: number, width: number, value: number | undefined): string {
+    if (min === 0 && max === 0) {
+      max = 100;
+    }
+    const current = value !== undefined ? value : (min + max) / 2;
+    const percent = ((current - min) * 100) / (max - min);
+    return (percent * width) / 100 + 'px';
   }
-  const current = value !== undefined ? value : (min + max) / 2;
-  const percent = ((current - min) * 100) / (max - min);
-  return (percent * width) / 100 + 'px';
 }
