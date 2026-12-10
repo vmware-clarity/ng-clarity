@@ -2,7 +2,7 @@
  * Generated bundle index. Do not edit.
  */
 import * as i0 from "@angular/core";
-import { AfterViewInit, ChangeDetectorRef, ElementRef, EventEmitter, InjectionToken, ModuleWithProviders, OnChanges, OnDestroy, OnInit, PipeTransform, QueryList, Renderer2, SimpleChanges, TemplateRef, TrackByFunction, Type, ViewContainerRef } from "@angular/core";
+import { AfterViewInit, ChangeDetectorRef, ElementRef, EnvironmentProviders, EventEmitter, InjectionToken, OnChanges, OnDestroy, OnInit, PipeTransform, QueryList, Renderer2, SimpleChanges, TemplateRef, TrackByFunction, Type, ViewContainerRef } from "@angular/core";
 import * as i13 from "@clr/addons/a11y";
 import { ElementResizeService, ZoomLevel, ZoomLevelService } from "@clr/addons/a11y";
 import { BehaviorSubject, Observable, Subject } from "rxjs";
@@ -489,19 +489,11 @@ export declare class CsvHelperService {
 /**
  * User-visible strings used in the 'datagrid' library.
  *
- * Strings are in English only. If you need to provide localized strings:
- * - extend this class
- * - override all fields with localized values
- * - provide instance in the module, where you use the library
+ * Strings are in English only. To localize them, extend this class, override the fields
+ * and pass the subclass to `provideAppfxDatagrid()`:
  *
- * ```
- * @NgModule({
- *    ...
- *    providers: [
- *       { provide: DatagridStrings, useClass: LocalizedDatagridStrings },
- *    ]
- * })
- * export class AppModule {}
+ * ```ts
+ * providers: [provideAppfxDatagrid({ strings: LocalizedDatagridStrings })]
  * ```
  */
 export declare class DatagridStrings {
@@ -2027,11 +2019,27 @@ declare class DatagridColumnsOrderModule {
 }
 export declare class AppfxDatagridModule {
   constructor();
-  static forRoot(errorNotifiableService: Type<ErrorNotifiable>): ModuleWithProviders<AppfxDatagridModule>;
   static ɵfac: i0.ɵɵFactoryDeclaration<AppfxDatagridModule, never>;
   static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxDatagridModule, [typeof DatagridComponent, typeof DatagridActionBarComponent, typeof DatagridFilterComponent, typeof DatagridPageDirective, typeof DatagridPersistSettingsDirective, typeof DatagridPreserveSelectionDirective, typeof DatagridContentNoWrapDirective, typeof DatagridCellContainerComponent, typeof DatagridColumnToggleComponent, typeof DatagridFilterContainerComponent, typeof ExportDatagridComponent, typeof IsRowSelectablePipe], [typeof i13.AppfxA11yModule, typeof i14.AppfxDatagridFiltersModule, typeof i15.A11yModule, typeof i6.DragDropModule, typeof i17.OverlayModule, typeof i18.ClrCheckboxModule, typeof i4.ClrDatagridModule, typeof i20.ClrDropdownModule, typeof i21.ClrIcon, typeof i18.ClrInputModule, typeof i22.ClrLoadingModule, typeof i5.CommonModule, typeof DatagridColumnsOrderModule, typeof i25.FormsModule], [typeof DatagridComponent, typeof DatagridActionBarComponent, typeof DatagridFilterComponent, typeof DatagridPageDirective, typeof DatagridPersistSettingsDirective, typeof DatagridPreserveSelectionDirective, typeof DatagridContentNoWrapDirective]>;
   static ɵinj: i0.ɵɵInjectorDeclaration<AppfxDatagridModule>;
 }
+/** App-level options of `appfx-datagrid`, for `provideAppfxDatagrid()`. */
+export interface AppfxDatagridOptions {
+  /** Shows the errors the datagrid can't recover from. */
+  errorNotifiable?: Type<ErrorNotifiable>;
+  /** Replaces the default strings, for example with a subclass of `DatagridStrings` that translates them. */
+  strings?: Type<DatagridStrings>;
+}
+/**
+ * Sets up `appfx-datagrid` for the application. Add it to the application providers:
+ *
+ * ```ts
+ * bootstrapApplication(App, {
+ *   providers: [provideAppfxDatagrid({ errorNotifiable: MyErrorNotifier, strings: MyDatagridStrings })],
+ * });
+ * ```
+ */
+export declare function provideAppfxDatagrid(options?: AppfxDatagridOptions): EnvironmentProviders;
 /**
  * Feature states populated on application level during app initialization.
  * This is needed, because datagrid module does not have direct access to feature-state-service.

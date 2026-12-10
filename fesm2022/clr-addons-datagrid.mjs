@@ -1,5 +1,5 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Directive, ElementRef, EventEmitter, Host, HostBinding, HostListener, Inject, Injectable, InjectionToken, Input, NgModule, Optional, Output, Pipe, Renderer2, SkipSelf, ViewChild, ViewChildren, ViewContainerRef, forwardRef, isDevMode, signal } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Directive, ElementRef, EventEmitter, Host, HostBinding, HostListener, Inject, Injectable, InjectionToken, Input, NgModule, Optional, Output, Pipe, Renderer2, ViewChild, ViewChildren, ViewContainerRef, forwardRef, isDevMode, makeEnvironmentProviders, signal } from "@angular/core";
 import * as i1 from "@clr/addons/a11y";
 import { AppfxA11yModule, ElementResizeService, ZoomLevel, ZoomLevelService } from "@clr/addons/a11y";
 import { BehaviorSubject, Subject, Subscription, asyncScheduler, combineLatest, interval, map } from "rxjs";
@@ -564,7 +564,8 @@ var DatagridStrings = class DatagridStrings {
 			minVersion: "12.0.0",
 			version: "22.3.2",
 			ngImport: i0,
-			type: DatagridStrings
+			type: DatagridStrings,
+			providedIn: "root"
 		});
 	}
 };
@@ -573,7 +574,10 @@ i0.ɵɵngDeclareClassMetadata({
 	version: "22.3.2",
 	ngImport: i0,
 	type: DatagridStrings,
-	decorators: [{ type: Injectable }]
+	decorators: [{
+		type: Injectable,
+		args: [{ providedIn: "root" }]
+	}]
 });
 const appfxDatagridErrorNotifiableToken = new InjectionToken("notifier service that presents errors whenever an unrecoverable event occurs within grid");
 var ExportProviderService = class ExportProviderService {
@@ -3510,9 +3514,6 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}]
 });
-function datagridStringsServiceFactory(existing) {
-	return existing || new DatagridStrings();
-}
 const exportedComponents = [
 	DatagridComponent,
 	DatagridActionBarComponent,
@@ -3527,15 +3528,6 @@ const exportedDirectives = [
 var AppfxDatagridModule = class AppfxDatagridModule {
 	constructor() {
 		ClarityIcons.addIcons(angleDoubleIcon, angleIcon, banIcon, dragHandleIcon, plusIcon);
-	}
-	static forRoot(errorNotifiableService) {
-		return {
-			ngModule: AppfxDatagridModule,
-			providers: [{
-				provide: appfxDatagridErrorNotifiableToken,
-				useClass: errorNotifiableService
-			}]
-		};
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -3600,19 +3592,7 @@ var AppfxDatagridModule = class AppfxDatagridModule {
 			version: "22.3.2",
 			ngImport: i0,
 			type: AppfxDatagridModule,
-			providers: [
-				CsvHelperService,
-				ExportProviderService,
-				{
-					provide: DatagridStrings,
-					useFactory: datagridStringsServiceFactory,
-					deps: [[
-						new Optional(),
-						new SkipSelf(),
-						DatagridStrings
-					]]
-				}
-			],
+			providers: [CsvHelperService, ExportProviderService],
 			imports: [
 				AppfxA11yModule,
 				AppfxDatagridFiltersModule,
@@ -3666,23 +3646,23 @@ i0.ɵɵngDeclareClassMetadata({
 				FormsModule
 			],
 			exports: [...exportedComponents, ...exportedDirectives],
-			providers: [
-				CsvHelperService,
-				ExportProviderService,
-				{
-					provide: DatagridStrings,
-					useFactory: datagridStringsServiceFactory,
-					deps: [[
-						new Optional(),
-						new SkipSelf(),
-						DatagridStrings
-					]]
-				}
-			]
+			providers: [CsvHelperService, ExportProviderService]
 		}]
 	}],
 	ctorParameters: () => []
 });
+function provideAppfxDatagrid(options = {}) {
+	const providers = [];
+	if (options.errorNotifiable) providers.push({
+		provide: appfxDatagridErrorNotifiableToken,
+		useClass: options.errorNotifiable
+	});
+	if (options.strings) providers.push({
+		provide: DatagridStrings,
+		useClass: options.strings
+	});
+	return makeEnvironmentProviders(providers);
+}
 var DatagridFeatureStates = class DatagridFeatureStates {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -3719,6 +3699,6 @@ var CaseInsensitiveContainsStringFilter = class {
 		return currentItem === search || currentItem.toLowerCase().indexOf(search) >= 0;
 	}
 };
-export { ActionBarLayout, AppfxDatagridModule, CaseInsensitiveContainsStringFilter, CsvHelperService, DatagridActionBarComponent, DatagridComponent, DatagridContentNoWrapDirective, DatagridFeatureStates, DatagridFilterComponent, DatagridPageDirective, DatagridPersistSettingsDirective, DatagridPreserveSelectionDirective, DatagridStrings, ExportProviderService, ExportType, FieldComparator, ListComparator, SimpleNumericComparator, appfxDatagridErrorNotifiableToken, appfxDatagridPersistSettingsToken, appfxDatagridUserPreferencesToken, appfxPreselectableComponentToken };
+export { ActionBarLayout, AppfxDatagridModule, CaseInsensitiveContainsStringFilter, CsvHelperService, DatagridActionBarComponent, DatagridComponent, DatagridContentNoWrapDirective, DatagridFeatureStates, DatagridFilterComponent, DatagridPageDirective, DatagridPersistSettingsDirective, DatagridPreserveSelectionDirective, DatagridStrings, ExportProviderService, ExportType, FieldComparator, ListComparator, SimpleNumericComparator, appfxDatagridErrorNotifiableToken, appfxDatagridPersistSettingsToken, appfxDatagridUserPreferencesToken, appfxPreselectableComponentToken, provideAppfxDatagrid };
 
 //# sourceMappingURL=clr-addons-datagrid.mjs.map
