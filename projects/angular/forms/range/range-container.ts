@@ -7,10 +7,10 @@
 
 import {
   AfterContentChecked,
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
   contentChild,
-  effect,
   ElementRef,
   forwardRef,
   Input,
@@ -86,9 +86,10 @@ export class ClrRangeContainer extends ClrAbstractContainer implements AfterCont
     super(layoutService, controlClassService, ngControlService);
 
     // The width follows layout, for example a tab or a modal that shows the range, so it is observed.
-    effect(onCleanup => {
+    // It runs after rendering only, so never on the server.
+    afterRenderEffect(onCleanup => {
       const input = this.input()?.nativeElement;
-      if (!this.progress() || !input || typeof ResizeObserver === 'undefined') {
+      if (!this.progress() || !input) {
         return;
       }
       const observer = new ResizeObserver(() => this.trackWidth.set(input.offsetWidth));

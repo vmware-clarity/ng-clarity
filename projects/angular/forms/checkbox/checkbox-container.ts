@@ -87,12 +87,19 @@ export class ClrCheckboxContainer extends ClrAbstractContainer implements AfterC
     return this.inline();
   }
   set clrInline(value: boolean | string) {
-    this.inline.set(typeof value === 'string' ? value !== 'false' : !!value);
+    if (typeof value === 'string') {
+      this.inline.set(value === 'false' ? false : true);
+    } else {
+      this.inline.set(!!value);
+    }
   }
 
   protected get allCheckboxesDisabled() {
-    const controls = this.controls;
-    return controls.length > 0 && controls.every(control => control.disabled);
+    if (!this.controls.length) {
+      return false;
+    }
+
+    return this.controls.every(control => control.disabled);
   }
 
   ngAfterContentInit() {

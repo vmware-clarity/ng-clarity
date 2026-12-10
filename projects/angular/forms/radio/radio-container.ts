@@ -87,7 +87,11 @@ export class ClrRadioContainer extends ClrAbstractContainer implements AfterCont
     return this.inline();
   }
   set clrInline(value: boolean | string) {
-    this.inline.set(typeof value === 'string' ? value !== 'false' : !!value);
+    if (typeof value === 'string') {
+      this.inline.set(value === 'false' ? false : true);
+    } else {
+      this.inline.set(!!value);
+    }
   }
 
   ngAfterContentInit() {

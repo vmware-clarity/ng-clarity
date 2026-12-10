@@ -64,7 +64,7 @@ export class ClrDatalistContainer extends ClrAbstractContainer {
   ) {
     super(layoutService, controlClassService, ngControlService);
 
-    focusService.focusChange.pipe(takeUntilDestroyed()).subscribe(state => this._focus.set(state));
+    focusService.focusChange.pipe(takeUntilDestroyed()).subscribe(state => (this.focus = state));
   }
 
   get focus() {
