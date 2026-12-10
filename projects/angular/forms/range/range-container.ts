@@ -15,7 +15,6 @@ import {
   forwardRef,
   Input,
   Optional,
-  Renderer2,
   signal,
 } from '@angular/core';
 import {
@@ -77,13 +76,7 @@ export class ClrRangeContainer extends ClrAbstractContainer implements AfterCont
   constructor(
     @Optional() layoutService: LayoutService,
     controlClassService: ControlClassService,
-    ngControlService: NgControlService,
-    /** @deprecated No longer used. Kept so subclasses calling `super()` with five arguments still compile. */
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    renderer?: Renderer2,
-    /** @deprecated No longer used. Kept so subclasses calling `super()` with five arguments still compile. */
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    idService?: ControlIdService
+    ngControlService: NgControlService
   ) {
     super(layoutService, controlClassService, ngControlService);
 

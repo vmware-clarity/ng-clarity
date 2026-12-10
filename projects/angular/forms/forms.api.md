@@ -1876,9 +1876,7 @@ export class ClrRange extends WrappedFormControl<ClrRangeContainer> {
 
 // @public (undocumented)
 export class ClrRangeContainer extends ClrAbstractContainer implements AfterContentChecked {
-    constructor(layoutService: LayoutService, controlClassService: ControlClassService, ngControlService: NgControlService,
-    renderer?: Renderer2,
-    idService?: ControlIdService);
+    constructor(layoutService: LayoutService, controlClassService: ControlClassService, ngControlService: NgControlService);
     // (undocumented)
     getRangeProgressFillWidth(): string;
     // (undocumented)
@@ -1896,7 +1894,7 @@ export class ClrRangeContainer extends ClrAbstractContainer implements AfterCont
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrRangeContainer, [{
         optional: true;
-    }, null, null, null, null]>;
+    }, null, null]>;
 }
 
 // @public (undocumented)
