@@ -170,6 +170,35 @@
       ></app-code-snippet>
     </div>
 
+    <h3 data-toc-item id="app-setup" cds-text="section" class="clr-mt-32px">App Set-up</h3>
+    <p cds-text="body" class="clr-mt-16px">
+      Importing <code cds-text="code">AppfxDatagridModule</code> is enough to use the datagrid. To also configure it for
+      the whole application, add <code cds-text="code">provideAppfxDatagrid()</code> to the application providers. It
+      works in standalone and NgModule applications, and every option is optional:
+    </p>
+    <ul class="list" cds-text="body" cds-layout="m-t:md m-l:lg">
+      <li>
+        <strong cds-text="medium">errorNotifiable:</strong> a service implementing
+        <code cds-text="code">ErrorNotifiable</code>, which shows the errors the datagrid can't recover from.
+      </li>
+      <li>
+        <strong cds-text="medium">strings:</strong> a subclass of <code cds-text="code">DatagridStrings</code> that
+        replaces the default strings, for example to translate them.
+      </li>
+    </ul>
+    <p cds-text="body" class="clr-mt-16px">
+      To set it up for a single lazy-loaded route, add <code cds-text="code">provideAppfxDatagrid()</code> to the
+      providers of that route instead.
+    </p>
+    <div class="clr-mt-24px">
+      <app-code-snippet
+        name="app-setup"
+        [code]="appSetupExample"
+        language="typescript"
+        [copy]="true"
+      ></app-code-snippet>
+    </div>
+
     <!-- Client Side -->
     <div class="demo-section">
       <h3 data-toc-item id="client-side" cds-text="section" class="clr-mt-32px">Client Side</h3>

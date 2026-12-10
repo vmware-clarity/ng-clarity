@@ -9,7 +9,7 @@ import { A11yModule as CdkA11yModule } from '@angular/cdk/a11y';
 import { DragDropModule as CdkDragDropModule } from '@angular/cdk/drag-drop';
 import { OverlayModule as CdkOverlayModule } from '@angular/cdk/overlay';
 import { CommonModule } from '@angular/common';
-import { ModuleWithProviders, NgModule, Optional, SkipSelf, Type } from '@angular/core';
+import { NgModule, Type } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AppfxA11yModule } from '@clr/addons/a11y';
 import { AppfxDatagridFiltersModule } from '@clr/addons/datagrid-filters';
@@ -41,14 +41,8 @@ import { DatagridCellContainerComponent } from './datagrid-cell-container.compon
 import { DatagridComponent } from './datagrid.component';
 import { DatagridFilterContainerComponent } from './filters/datagrid-filter-container.component';
 import { DatagridFilterComponent } from './filters/datagrid-filter.component';
-import { DatagridStrings } from './i18n/datagrid-strings.service';
-import { appfxDatagridErrorNotifiableToken, ErrorNotifiable } from './interfaces/tokens';
 import { IsRowSelectablePipe } from './pipes/is-row-selectable.pipe';
 import { DatagridPreserveSelectionDirective } from './preserve-selection/datagrid-preserve-selection.directive';
-
-export function datagridStringsServiceFactory(existing: DatagridStrings): DatagridStrings {
-  return existing || new DatagridStrings();
-}
 
 const exportedComponents: Array<Type<any>> = [DatagridComponent, DatagridActionBarComponent, DatagridFilterComponent];
 
@@ -87,26 +81,10 @@ const exportedDirectives: Array<Type<any>> = [
     FormsModule,
   ],
   exports: [...exportedComponents, ...exportedDirectives],
-  providers: [
-    CsvHelperService,
-    ExportProviderService,
-    {
-      // This pattern allows the importer of this module to specify its own DatagridStrings.
-      provide: DatagridStrings,
-      useFactory: datagridStringsServiceFactory,
-      deps: [[new Optional(), new SkipSelf(), DatagridStrings]],
-    },
-  ],
+  providers: [CsvHelperService, ExportProviderService],
 })
 export class AppfxDatagridModule {
   constructor() {
     ClarityIcons.addIcons(angleDoubleIcon, angleIcon, banIcon, dragHandleIcon, plusIcon);
-  }
-
-  static forRoot(errorNotifiableService: Type<ErrorNotifiable>): ModuleWithProviders<AppfxDatagridModule> {
-    return {
-      ngModule: AppfxDatagridModule,
-      providers: [{ provide: appfxDatagridErrorNotifiableToken, useClass: errorNotifiableService }],
-    };
   }
 }

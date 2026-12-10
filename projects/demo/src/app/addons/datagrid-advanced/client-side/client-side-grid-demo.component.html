@@ -37,7 +37,11 @@
       disabled: options.disabled,
     }"
     [footerModel]="{
-      clientSideExportConfig: options.enableExport ? exportConfig : undefined,
+      clientSideExportConfig: options.enableExport
+        ? options.simulateExportFailure
+          ? failingExportConfig
+          : exportConfig
+        : undefined,
       footerActions,
       showFooter: options.showFooter,
       hideColumnToggle: !options.showColumnToggle,
