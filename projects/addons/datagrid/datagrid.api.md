@@ -511,7 +511,7 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
     searchTerm: string;
     searchTermChange: EventEmitter<string>;
     get selectedItems(): T[];
-    set selectedItems(items: T[] | null | undefined);
+    set selectedItems(items: T[]);
     selectedItemsChange: EventEmitter<T[]>;
     // (undocumented)
     protected get selectedItemsCount(): number;

@@ -715,7 +715,7 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
   get selectedItems(): T[] {
     return this.#selectedItems;
   }
-  set selectedItems(items: T[] | null | undefined) {
+  set selectedItems(items: T[]) {
     this.#selectedItems = Array.isArray(items) ? items.filter((item: T) => item !== undefined) : [];
 
     this.cdr.detectChanges();

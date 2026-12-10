@@ -41,8 +41,7 @@ const SINGLE_BUTTONS: SelectionButton[] = [
   { label: 'Clear selection', cssClass: 'btn-warning' },
 ];
 
-const NULL_BUTTONS: SelectionButton[] = [
-  { label: 'Set to null', cssClass: 'btn-primary' },
+const UNDEFINED_BUTTONS: SelectionButton[] = [
   { label: 'Set to undefined', cssClass: 'btn-primary' },
   { label: 'Set to []', cssClass: 'btn-primary' },
 ];
@@ -60,7 +59,7 @@ export class DatagridSelectionSandboxDemo implements OnInit {
   @ViewChild(DatagridComponent) appfxDatagrid!: DatagridComponent<User>;
 
   users: User[];
-  selected: User[] | null | undefined = [];
+  selected: User[] | undefined = [];
   emitCount = 0;
   log: string[] = [];
   datagridVisible = true;
@@ -71,7 +70,7 @@ export class DatagridSelectionSandboxDemo implements OnInit {
     twoWayBinding: new FormControl(true),
     showManualButtons: new FormControl(false),
     noSelectedBinding: new FormControl(false),
-    initWithNull: new FormControl(false),
+    initWithUndefined: new FormControl(false),
   });
 
   userColumns: ColumnDefinition<User>[] = [
@@ -92,12 +91,12 @@ export class DatagridSelectionSandboxDemo implements OnInit {
   }
 
   get activeButtons(): SelectionButton[] {
-    const { noSelectedBinding, initWithNull, showManualButtons, selectionType } = this.configForm.value;
+    const { noSelectedBinding, initWithUndefined, showManualButtons, selectionType } = this.configForm.value;
     if (noSelectedBinding) {
       return [];
     }
-    if (initWithNull) {
-      return NULL_BUTTONS;
+    if (initWithUndefined) {
+      return UNDEFINED_BUTTONS;
     }
     if (!showManualButtons) {
       return [];
@@ -107,8 +106,8 @@ export class DatagridSelectionSandboxDemo implements OnInit {
 
   ngOnInit() {
     this.configForm.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(value => {
-      if (value.initWithNull) {
-        this.selected = null;
+      if (value.initWithUndefined) {
+        this.selected = undefined;
         this.emitCount = 0;
         this.log = [];
         this.recreateDatagrid();
@@ -136,7 +135,7 @@ export class DatagridSelectionSandboxDemo implements OnInit {
   }
 
   reset() {
-    this.selected = this.configForm.value.initWithNull ? null : [];
+    this.selected = this.configForm.value.initWithUndefined ? undefined : [];
     this.emitCount = 0;
     this.log = [];
   }
@@ -164,9 +163,6 @@ export class DatagridSelectionSandboxDemo implements OnInit {
       case 'Select last':
         this.selected = [this.users[this.users.length - 1]];
         break;
-      case 'Set to null':
-        this.selected = null;
-        break;
       case 'Set to undefined':
         this.selected = undefined;
         break;
@@ -192,9 +188,6 @@ export class DatagridSelectionSandboxDemo implements OnInit {
   }
 
   boundValueType(): string {
-    if (this.selected === null) {
-      return 'null';
-    }
     if (this.selected === undefined) {
       return 'undefined';
     }
