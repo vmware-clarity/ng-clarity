@@ -86,15 +86,12 @@ export class ClarityIcons {
    * The team will revisit this method for possible deprecation.
    */
   static addAliases(...aliases: IconAlias[]) {
-    /*
-     * 1. filter([name]) => Check if the icon to be aliased exists
-     * 2. flatMap([name, aliasNames]) => Map to [aliasName, iconTemplate]. `as const` keeps the pair a tuple, so step 3 gets `alias` as a string.
-     * 3. filter([alias, shape]) => Skip aliases that already point to this shape
-     */
     const newAliases = aliases
-      .filter(([name]) => ClarityIcons.getIconShape(name))
-      .flatMap(([name, aliasNames]) => aliasNames.map(alias => [alias, ClarityIcons.getIconShape(name)] as const))
-      .filter(([alias, shape]) => ClarityIcons.getIconShape(alias) !== shape);
+      .flatMap(([name, aliasNames]): IconShapeTuple[] => {
+        const shape = ClarityIcons.getIconShape(name);
+        return shape ? aliasNames.map(alias => [alias, shape]) : [];
+      })
+      .filter(([alias, shape]) => ClarityIcons.getIconShape(alias) !== shape); // Skip aliases that already point to the same shape
 
     if (!newAliases.length) {
       return;
