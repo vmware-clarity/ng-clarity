@@ -8,15 +8,9 @@
 import { renderIcon } from './icon.renderer.js';
 import { ClarityIcons } from './icon.service.js';
 import { IconAlias, IconShapeTuple } from './interfaces/icon.interfaces.js';
-import { GlobalStateService } from './services/global.service.js';
 import { testIcons } from './utils/test-icons.js';
 
 describe('ClarityIcons service: ', () => {
-  // Before each test, reset the icon registry in the global state
-  beforeEach(() => {
-    GlobalStateService.setValue('iconRegistry', {});
-  });
-
   describe('addIcons: ', () => {
     it('should add icons to the registry using legacy call signature', () => {
       ClarityIcons.addIcons(['test01', 'testing']);
@@ -113,6 +107,95 @@ describe('ClarityIcons service: ', () => {
       expect(ClarityIcons.getIconShape('whut')).toEqual(theUnknownIcon);
       expect(ClarityIcons.getIconShape('huh')).toEqual(theUnknownIcon);
       expect(ClarityIcons.getIconShape('ItsAMystery')).toEqual(theUnknownIcon);
+    });
+  });
+
+  describe('registry state: ', () => {
+    it('does not create a window.CDS global', () => {
+      ClarityIcons.addIcons(['no-global-test', 'ohai']);
+      expect((window as any).CDS).toBeUndefined();
+    });
+
+    it('adds aliases for user-defined icon shapes', () => {
+      const [, outlineShape] = testIcons.justOutline;
+      ClarityIcons.addIcons(['custom-shape', outlineShape]);
+      ClarityIcons.addAliases(['custom-shape', ['custom-alias']]);
+      expect(ClarityIcons.getIconShape('custom-alias')).toEqual(renderIcon(outlineShape));
+    });
+
+    // The registry is static and tests run in random order, so these two tests use different names.
+    it('does not treat Object.prototype members as registered shapes', () => {
+      expect(ClarityIcons.getIconShape('constructor')).toBeUndefined();
+      expect(ClarityIcons.getIconShape('hasOwnProperty')).toBeUndefined();
+    });
+
+    it('registers shapes named like Object.prototype members', () => {
+      ClarityIcons.addIcons(['toString', 'prototype-name-test']);
+      expect(ClarityIcons.getIconShape('toString')).toBe('prototype-name-test');
+    });
+
+    it('does not emit when addIcons adds nothing new', () => {
+      ClarityIcons.addIcons(['no-op-test', 'ohai']);
+      const emissions: void[] = [];
+      const subscription = ClarityIcons.updates.subscribe(value => emissions.push(value));
+
+      ClarityIcons.addIcons(['no-op-test', 'something else']);
+      ClarityIcons.addIcons();
+
+      expect(emissions.length).toBe(0);
+      expect(ClarityIcons.getIconShape('no-op-test')).toBe('ohai');
+      subscription.unsubscribe();
+    });
+
+    it('does not emit when addAliases adds nothing new', () => {
+      const emissions: void[] = [];
+      const subscription = ClarityIcons.updates.subscribe(value => emissions.push(value));
+
+      ClarityIcons.addAliases(['no-op-missing-icon', ['no-op-alias']]);
+      ClarityIcons.addAliases();
+
+      expect(emissions.length).toBe(0);
+      expect(ClarityIcons.getIconShape('no-op-alias')).toBeUndefined();
+      subscription.unsubscribe();
+    });
+
+    it('does not emit when addAliases re-adds an identical alias', () => {
+      ClarityIcons.addIcons(['same-alias-test', 'ohai']);
+      ClarityIcons.addAliases(['same-alias-test', ['same-alias-test-alias']]);
+      const emissions: void[] = [];
+      const subscription = ClarityIcons.updates.subscribe(value => emissions.push(value));
+
+      ClarityIcons.addAliases(['same-alias-test', ['same-alias-test-alias']]);
+
+      expect(emissions.length).toBe(0);
+      expect(ClarityIcons.getIconShape('same-alias-test-alias')).toBe('ohai');
+      subscription.unsubscribe();
+    });
+
+    it('returns the same updates observable on every access', () => {
+      expect(ClarityIcons.updates).toBe(ClarityIcons.updates);
+    });
+
+    it('emits without a value after icons or aliases are added', () => {
+      const values: unknown[] = [];
+      const shapesAtEmission: unknown[][] = [];
+      const subscription = ClarityIcons.updates.subscribe(value => {
+        values.push(value);
+        shapesAtEmission.push([
+          ClarityIcons.getIconShape('updates-test'),
+          ClarityIcons.getIconShape('updates-test-alias'),
+        ]);
+      });
+
+      ClarityIcons.addIcons(['updates-test', 'ohai']);
+      ClarityIcons.addAliases(['updates-test', ['updates-test-alias']]);
+
+      expect(values).toEqual([undefined, undefined]);
+      expect(shapesAtEmission).toEqual([
+        ['ohai', undefined],
+        ['ohai', 'ohai'],
+      ]);
+      subscription.unsubscribe();
     });
   });
 });
