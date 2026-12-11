@@ -273,8 +273,9 @@ export class StepperComponent implements OnDestroy, AfterViewInit, AfterContentI
   }
 
   cancelPageValidation(): void {
-    if (typeof this.#activePage()?.step?.modelInstance?.cancelableValidation?.cancelValidation === 'function') {
-      this.#activePage()?.step?.modelInstance?.cancelableValidation.cancelValidation();
+    const cancelableValidation = this.#activePage()?.step?.modelInstance?.cancelableValidation;
+    if (typeof cancelableValidation?.cancelValidation === 'function') {
+      cancelableValidation.cancelValidation();
     }
   }
 

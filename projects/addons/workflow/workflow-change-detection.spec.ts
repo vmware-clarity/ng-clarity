@@ -35,7 +35,7 @@ class ConsumerModel implements StepModel {
   template: `<p class="consumer-text">{{ text }}</p>`,
 })
 class ConsumerStep implements StepModelHolder, OnStepActivate {
-  model: ConsumerModel;
+  model!: ConsumerModel;
   text = 'initial';
 
   activate(): void {

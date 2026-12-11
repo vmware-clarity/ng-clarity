@@ -322,8 +322,9 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
   }
 
   cancelPageValidation(): void {
-    if (typeof this.#activeStep()?.modelInstance?.cancelableValidation?.cancelValidation === 'function') {
-      this.#activeStep()?.modelInstance?.cancelableValidation.cancelValidation();
+    const cancelableValidation = this.#activeStep()?.modelInstance?.cancelableValidation;
+    if (typeof cancelableValidation?.cancelValidation === 'function') {
+      cancelableValidation.cancelValidation();
     }
   }
 
@@ -599,10 +600,10 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
     };
   }
 
-  private visiblePageIndex(step: StepInternal): number {
+  private visiblePageIndex(step: StepInternal | undefined): number {
     return this.#pages()
       .filter(page => !page.isSkipped)
-      .indexOf(step);
+      .indexOf(step as StepInternal);
   }
 
   /**
