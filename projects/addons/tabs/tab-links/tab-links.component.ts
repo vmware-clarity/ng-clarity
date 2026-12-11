@@ -5,16 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import {
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  EventEmitter,
-  HostBinding,
-  Input,
-  Output,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, HostBinding, Input, Output, signal } from '@angular/core';
 import { ZoomLevel } from '@clr/addons/a11y';
 import { WorkflowStrings } from '@clr/addons/workflow/strings';
 
@@ -33,11 +24,7 @@ export class TabLinksComponent {
   readonly #opened = signal(false);
   readonly #title = signal<string | undefined>(undefined);
 
-  constructor(
-    public workflowStrings: WorkflowStrings,
-    /** @deprecated Unused, kept so that subclasses calling `super(workflowStrings, cdr)` compile. */
-    _cdr?: ChangeDetectorRef
-  ) {}
+  constructor(public workflowStrings: WorkflowStrings) {}
 
   @Input()
   @HostBinding('class.opened')

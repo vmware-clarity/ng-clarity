@@ -14,10 +14,8 @@ import {
   EventEmitter,
   HostBinding,
   Input,
-  linkedSignal,
   OnChanges,
   OnDestroy,
-  OnInit,
   Optional,
   Output,
   QueryList,
@@ -25,10 +23,9 @@ import {
   signal,
   SimpleChanges,
   ViewChildren,
-  WritableSignal,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ZoomLevel, zoomLevelOf, ZoomLevelService } from '@clr/addons/a11y';
+import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
 import {
   InjectPropertiesResult,
   ModelChange,
@@ -70,7 +67,7 @@ import { debounceTime, filter, map, shareReplay, switchMap, take, tap } from 'rx
   styleUrls: ['tabs.component.scss', 'tabs.a11y.scss'],
   providers: [RelevanceService, WorkflowModelManager],
 })
-export class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterContentInit, OnDestroy {
+export class TabsComponent implements OnChanges, AfterViewInit, AfterContentInit, OnDestroy {
   /** Disable the content of the tabs. */
   @Input() disableTabsContent = false;
 
@@ -116,8 +113,6 @@ export class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterCon
   // Not equal to itself, so that setting the same array again re-renders the steps whose fields changed in place.
   readonly #steps = signal<StepInternal[] | undefined>(undefined, { equal: () => false });
   readonly #activeTabStep = signal<Step>(<Step>{});
-  // An assigned level holds until the next zoom change.
-  readonly #zoomLevel: WritableSignal<ZoomLevel>;
   readonly #errorIconVisibleList = signal<boolean[]>([]);
   readonly #errorActivatingStep = signal(false);
   readonly #validating = signal(false);
@@ -128,11 +123,9 @@ export class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterCon
     private cdr: ChangeDetectorRef,
     public workflowStrings: WorkflowStrings,
     public configService: WorkflowConfigurationService,
-    @Optional() private zoomLevelService?: ZoomLevelService
+    @Optional() private readonly zoomLevelService?: ZoomLevelService
   ) {
     this.managerLoading = toSignal(modelMgr.loading$.pipe(debounceTime(10)), { initialValue: false });
-    const zoomLevel = zoomLevelOf(zoomLevelService);
-    this.#zoomLevel = linkedSignal(() => zoomLevel() ?? ZoomLevel.none);
     this.subscriptions.add(relevanceService.onStepRelevanceChange$().subscribe(() => this.#steps.set(this.#steps())));
     this.subscriptions.add(
       modelMgr.onModelChange$.subscribe((changes: ModelChange[]) => {
@@ -222,11 +215,7 @@ export class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterCon
   }
 
   get currentZoomLevel(): ZoomLevel {
-    return this.#zoomLevel();
-  }
-
-  set currentZoomLevel(zoomLevel: ZoomLevel) {
-    this.#zoomLevel.set(zoomLevel);
+    return this.zoomLevelService?.level() ?? ZoomLevel.none;
   }
 
   get showTabContent(): boolean {
@@ -254,11 +243,6 @@ export class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterCon
   @HostBinding('class.loading')
   protected get busy(): boolean {
     return this.loading || this.#validating() || this.managerLoading();
-  }
-
-  /** The tabs no longer need initialization. Kept so that `super.ngOnInit()` calls in subclasses compile. */
-  ngOnInit(): void {
-    // Intentionally empty.
   }
 
   ngOnChanges(changes: SimpleChanges): void {

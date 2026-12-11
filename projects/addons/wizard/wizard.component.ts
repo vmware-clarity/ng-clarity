@@ -15,7 +15,6 @@ import {
   EventEmitter,
   Inject,
   Input,
-  linkedSignal,
   OnDestroy,
   OnInit,
   Optional,
@@ -24,10 +23,9 @@ import {
   signal,
   ViewChild,
   ViewChildren,
-  WritableSignal,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ZoomLevel, zoomLevelOf, ZoomLevelService } from '@clr/addons/a11y';
+import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
 import { PropertyViewBuilder } from '@clr/addons/property-view';
 import {
   CloseHandler,
@@ -143,8 +141,6 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
   readonly #activeStep = signal<StepInternal | undefined>(undefined);
   readonly #activePage = signal<StepContainer | undefined>(undefined);
   readonly #activeStepIndex = signal(1);
-  // An assigned level holds until the next zoom change.
-  readonly #zoomLevel: WritableSignal<ZoomLevel | undefined>;
   readonly #footerComponentInputs = signal<Record<string, unknown>>({});
   readonly #errorActivatingStep = signal(false);
   readonly #busy = signal(false);
@@ -157,7 +153,7 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
     private relevanceService: RelevanceService,
     public configService: WorkflowConfigurationService,
     public workflowStrings: WorkflowStrings,
-    @Optional() private zoomLevelService?: ZoomLevelService,
+    @Optional() private readonly zoomLevelService?: ZoomLevelService,
     /**
      * openModalComponent = undefined - Wizard is used without ModalService
      * openModalComponent = true  - opened using ModalService.openModalComponent API
@@ -171,7 +167,6 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
     }
 
     this.managerLoading = toSignal(modelMgr.loading$, { initialValue: false });
-    this.#zoomLevel = linkedSignal(zoomLevelOf(zoomLevelService));
     this.subscriptions.add(relevanceService.onStepRelevanceChange$().subscribe(() => this.#pages.set(this.#pages())));
 
     ClarityIcons.addIcons(dotCircleIcon);
@@ -220,11 +215,7 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
   }
 
   get currentZoomLevel(): ZoomLevel | undefined {
-    return this.#zoomLevel();
-  }
-
-  set currentZoomLevel(zoomLevel: ZoomLevel | undefined) {
-    this.#zoomLevel.set(zoomLevel);
+    return this.zoomLevelService?.level();
   }
 
   get pagesInternal(): StepInternal[] {
