@@ -113,6 +113,25 @@ Some fields became accessors: `IfExpandService.expandable`, `hasExpandTemplate`,
 
 When upgrading through v18, remove any `*WillyWonka` / `*OompaLoompa` imports left by the v18 rename schematic.
 
+## Icons
+
+The icon registry no longer lives on the `window.CDS` global. It belongs to `ClarityIcons` in `@clr/angular`, and
+importing the icons no longer touches `window` or `document`, so they can be imported during server-side rendering.
+
+This affects:
+
+- **Apps that also load `@cds/core`.** In v18 both libraries shared `window.CDS`, so an icon registered with one also
+  rendered in the other. Now each has its own registry. Register the shapes that Clarity Angular icons use with
+  `ClarityIcons.addIcons(...)`, and the shapes that `@cds/core` components use with `@cds/core`.
+- **Pages with more than one copy of `@clr/angular`**, such as Module Federation remotes that do not share it as a
+  singleton, or Angular Elements widgets. Each copy now has its own registry, so icons registered by the shell show as
+  `unknown` in another copy. Share `@clr/angular` as a singleton, or register the icons in each copy.
+- **Code that used `window.CDS` directly**, such as reading `window.CDS._state.iconRegistry`, calling
+  `window.CDS.getDetails()` or `window.CDS.logDetails()`, listening to the `CDS_STATE_UPDATE` event, or resetting
+  `window.CDS` between tests. Use `ClarityIcons.registry` or `ClarityIcons.getIconShape(name)` to read shapes, and
+  subscribe to `ClarityIcons.updates` instead of `CDS_STATE_UPDATE`. It emits no value after icons or aliases are added.
+  The registry cannot be reset. In tests, register the shapes a test needs instead of clearing the registry.
+
 ## Removed component deprecations
 
 - `ClrHeader.toggleNav(navLevel)` has been removed. Use `openNav(navLevel)` to open a navigation level,
@@ -183,6 +202,23 @@ the radio buttons (or, when the field fixes the operator, a `span`).
 `AppfxDatagridFiltersModule` no longer registers the `filter-grid` icon (`filterGridIcon`), because the filter bar no
 longer uses it. Apps that show it with `<clr-icon shape="filter-grid">` need to register it themselves, unless they also
 import `ClrDatagridModule`, which registers it.
+
+## Datagrid set-up (Addons)
+
+`AppfxDatagridModule.forRoot()` has been removed. Set up `appfx-datagrid` with `provideAppfxDatagrid()` from
+`@clr/addons/datagrid` in the application providers instead, and keep importing `AppfxDatagridModule` where the
+datagrid is used:
+
+```ts
+// Before
+imports: [AppfxDatagridModule.forRoot(MyErrorNotifier)];
+
+// After
+providers: [provideAppfxDatagrid({ errorNotifiable: MyErrorNotifier })];
+```
+
+`provideAppfxDatagrid()` also takes `strings`, a subclass of `DatagridStrings` that replaces the default strings.
+Providing `DatagridStrings` yourself still works.
 
 ## Removed animation helpers
 

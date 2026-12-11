@@ -89,6 +89,7 @@ export class ClientSideDatagridDemoComponent {
     pageSize: 10,
     pageSizeOptions: [5, 10, 25, 50, 100],
     enableExport: true,
+    simulateExportFailure: false,
     showFooter: true,
     showColumnToggle: true,
     enableRowSelection: true,
@@ -131,11 +132,25 @@ export class ClientSideDatagridDemoComponent {
   ];
 
   protected exportConfig: ClientSideExportConfig;
+  /** An export that always fails, so the error notifier given to provideAppfxDatagrid() shows the error. */
+  protected failingExportConfig: ClientSideExportConfig;
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
 
   constructor(private inventory: Inventory) {
     this.reset();
     this.exportConfig = this.getExportProperties();
+    this.failingExportConfig = {
+      ...this.exportConfig,
+      // Every export reads the column names for the CSV header, so this fails whatever is exported.
+      columnDefinitions: [
+        {
+          field: 'name',
+          get displayName(): string {
+            throw new Error('Simulated export failure');
+          },
+        },
+      ],
+    };
   }
 
   onActionClick(action: ActionDefinition): void {

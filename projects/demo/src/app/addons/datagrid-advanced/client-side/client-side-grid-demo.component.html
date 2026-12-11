@@ -37,14 +37,18 @@
       disabled: options.disabled,
     }"
     [footerModel]="{
-      clientSideExportConfig: options.enableExport ? exportConfig : undefined,
+      clientSideExportConfig: options.enableExport
+        ? options.simulateExportFailure
+          ? failingExportConfig
+          : exportConfig
+        : undefined,
       showFooter: options.showFooter,
       hideColumnToggle: !options.showColumnToggle,
     }"
     [loading]="options.loading"
     [selectionType]="options.selectionType"
     [pageSize]="options.pageSize ?? 0"
-    [pageSizeOptions]="options.pageSizeOptions"
+    [pageSizeOptions]="options.pageSizeOptions ?? []"
     [rowSelectionMode]="options.enableRowSelection"
     (selectedItemsChange)="onSelectedItemsChange($event)"
     (searchTermChange)="onSearchTermChange($event)"

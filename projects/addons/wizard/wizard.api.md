@@ -122,7 +122,7 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
     //
     // (undocumented)
     currentZoomLevel?: ZoomLevel;
-    footer?: WizardFooterConfig;
+    footer: WizardFooterConfig;
     // (undocumented)
     footerComponentInputs?: Record<string, unknown>;
     // (undocumented)

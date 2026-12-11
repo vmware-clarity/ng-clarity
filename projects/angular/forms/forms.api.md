@@ -328,7 +328,7 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     get id(): string;
     set id(id: string);
     // (undocumented)
-    set identityFn(value: ClrComboboxIdentityFunction<T> | undefined);
+    set identityFn(value: ClrComboboxIdentityFunction<T>);
     // (undocumented)
     protected index: number;
     // (undocumented)
@@ -1609,7 +1609,7 @@ export class ClrOptionGroup<T> {
 export class ClrOptionItems<T> implements DoCheck, OnDestroy {
     constructor(template: TemplateRef<NgForOfContext<T>>, differs: IterableDiffers, optionService: OptionSelectionService<T>, vcr: ViewContainerRef);
     // (undocumented)
-    set field(field: string | undefined);
+    set field(field: string);
     // (undocumented)
     get hasResults(): number | undefined;
     // (undocumented)

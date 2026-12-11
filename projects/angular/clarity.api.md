@@ -779,6 +779,7 @@ export class ClarityIcons {
     static getIconNameFromShape(iconShape: IconShapeTuple): string;
     static getIconShape(name: string): IconRegistrySources[string] | undefined;
     static get registry(): Readonly<IconRegistry>;
+    static readonly updates: Observable<void>;
 }
 
 // @public @deprecated (undocumented)
@@ -1929,7 +1930,7 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     get id(): string;
     set id(id: string);
     // (undocumented)
-    set identityFn(value: ClrComboboxIdentityFunction<T> | undefined);
+    set identityFn(value: ClrComboboxIdentityFunction<T>);
     // (undocumented)
     protected index: number;
     // (undocumented)
@@ -2536,7 +2537,7 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
     selectAllDisabled: boolean;
     // (undocumented)
     selectAllId: string;
-    set selected(value: T[] | null | undefined);
+    set selected(value: T[] | undefined);
     // (undocumented)
     selectedChanged: EventEmitter<T[]>;
     // (undocumented)
@@ -4872,7 +4873,7 @@ export class ClrHeader implements OnDestroy {
     // (undocumented)
     get responsiveOverflowCommonString(): string;
     // (undocumented)
-    role: string | undefined;
+    role: string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrHeader, "clr-header", never, {
         "role": {
@@ -5878,7 +5879,7 @@ export class ClrOptionGroup<T> {
 export class ClrOptionItems<T> implements DoCheck, OnDestroy {
     constructor(template: TemplateRef<NgForOfContext<T>>, differs: IterableDiffers, optionService: OptionSelectionService<T>, vcr: ViewContainerRef);
     // (undocumented)
-    set field(field: string | undefined);
+    set field(field: string);
     // (undocumented)
     get hasResults(): number | undefined;
     // (undocumented)
@@ -7734,7 +7735,7 @@ export class ClrTooltipContent implements OnInit {
     el: ElementRef;
     // (undocumented)
     get id(): string;
-    set id(value: string | null | undefined);
+    set id(value: string);
     // (undocumented)
     ngOnInit(): void;
     // (undocumented)

@@ -57,5 +57,5 @@ import { ClrNavigationModule } from '@clr/angular/layout/nav';
 })
 export class HeaderStorybookComponent {
   /** ARIA role for the header element (e.g. 'banner'). */
-  @Input() role?: string;
+  @Input() role = 'banner';
 }
