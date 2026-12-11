@@ -34,6 +34,10 @@ jobs:
         with:
           repository: ${{ github.repository }}
           ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
       - name: Create Temp Directory for Diff Artifacts
         run: mkdir -p ${{runner.temp}}/artifacts/
       - name: Download Changes
@@ -49,11 +53,10 @@ jobs:
           # apply changes
           git apply ${{runner.temp}}/artifacts/visual-snapshot-changes-*.diff/visual-snapshot-changes-*.diff
 
-          # delete every screenshot that no story used. This runs here and not in a script, because the
-          # checkout is the PR head, which may come from a fork: nothing from it may run with this job's token.
-          cd tests/snapshots
-          comm -23 <(find . -name '*.png' -printf '%P\n' | sort) <(sort used-screenshot-paths-*.txt) | xargs -r -d '\n' rm --
-          rm used-screenshot-paths-*.txt
+          # run the cleanup script from the default branch, not from the PR head (which may be a fork)
+          git fetch --depth=1 origin ${{ github.event.repository.default_branch }}
+          git show FETCH_HEAD:scripts/delete-unused-screenshots.ts > ${{runner.temp}}/delete-unused-screenshots.ts
+          node ${{runner.temp}}/delete-unused-screenshots.ts
       - name: Check for Changes
         id: diff
         run: |
