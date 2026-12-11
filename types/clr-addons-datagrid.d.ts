@@ -22,8 +22,9 @@ import * as i18 from "@clr/angular/forms";
 import * as i20 from "@clr/angular/popover/dropdown";
 import * as i21 from "@clr/angular/icon";
 import * as i22 from "@clr/angular/utils/loading";
+import * as i23 from "@clr/angular/popover/tooltip";
 import * as i5 from "@angular/common";
-import * as i25 from "@angular/forms";
+import * as i26 from "@angular/forms";
 /**
  * Expose most common datagrid actionbar layout styles.
  */
@@ -41,6 +42,8 @@ export interface ActionDefinition<T = string> {
   ariaLabel?: string;
   enabled: boolean;
   tooltip?: T;
+  /** Tooltip shown on hover or keyboard focus when a footer action button is disabled. */
+  tooltipWhenDisabled?: T;
   /**
    * Name of a registered Clarity icon shape to lead the action with.
    * @note Applicable only for column actions, where the built-in items all carry an icon and a
@@ -887,6 +890,9 @@ export interface GridFooterModel {
    * When a footer action is clicked, the {@link #onActionClick} callback is invoked,
    * passing the specific {@link ActionDefinition} and the current datagrid
    * selection (single or multiple items) as context.
+   *
+   * Set `tooltip` for the title of an enabled action. Use `tooltipWhenDisabled` to explain why
+   * a footer action is unavailable. The disabled tooltip opens on hover or keyboard focus.
    *
    * Note on Styling:
    * Unlike ActionBar actions, footer actions ignore the 'class' property and
@@ -2020,7 +2026,7 @@ declare class DatagridColumnsOrderModule {
 export declare class AppfxDatagridModule {
   constructor();
   static ɵfac: i0.ɵɵFactoryDeclaration<AppfxDatagridModule, never>;
-  static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxDatagridModule, [typeof DatagridComponent, typeof DatagridActionBarComponent, typeof DatagridFilterComponent, typeof DatagridPageDirective, typeof DatagridPersistSettingsDirective, typeof DatagridPreserveSelectionDirective, typeof DatagridContentNoWrapDirective, typeof DatagridCellContainerComponent, typeof DatagridColumnToggleComponent, typeof DatagridFilterContainerComponent, typeof ExportDatagridComponent, typeof IsRowSelectablePipe], [typeof i13.AppfxA11yModule, typeof i14.AppfxDatagridFiltersModule, typeof i15.A11yModule, typeof i6.DragDropModule, typeof i17.OverlayModule, typeof i18.ClrCheckboxModule, typeof i4.ClrDatagridModule, typeof i20.ClrDropdownModule, typeof i21.ClrIcon, typeof i18.ClrInputModule, typeof i22.ClrLoadingModule, typeof i5.CommonModule, typeof DatagridColumnsOrderModule, typeof i25.FormsModule], [typeof DatagridComponent, typeof DatagridActionBarComponent, typeof DatagridFilterComponent, typeof DatagridPageDirective, typeof DatagridPersistSettingsDirective, typeof DatagridPreserveSelectionDirective, typeof DatagridContentNoWrapDirective]>;
+  static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxDatagridModule, [typeof DatagridComponent, typeof DatagridActionBarComponent, typeof DatagridFilterComponent, typeof DatagridPageDirective, typeof DatagridPersistSettingsDirective, typeof DatagridPreserveSelectionDirective, typeof DatagridContentNoWrapDirective, typeof DatagridCellContainerComponent, typeof DatagridColumnToggleComponent, typeof DatagridFilterContainerComponent, typeof ExportDatagridComponent, typeof IsRowSelectablePipe], [typeof i13.AppfxA11yModule, typeof i14.AppfxDatagridFiltersModule, typeof i15.A11yModule, typeof i6.DragDropModule, typeof i17.OverlayModule, typeof i18.ClrCheckboxModule, typeof i4.ClrDatagridModule, typeof i20.ClrDropdownModule, typeof i21.ClrIcon, typeof i18.ClrInputModule, typeof i22.ClrLoadingModule, typeof i23.ClrTooltipModule, typeof i5.CommonModule, typeof DatagridColumnsOrderModule, typeof i26.FormsModule], [typeof DatagridComponent, typeof DatagridActionBarComponent, typeof DatagridFilterComponent, typeof DatagridPageDirective, typeof DatagridPersistSettingsDirective, typeof DatagridPreserveSelectionDirective, typeof DatagridContentNoWrapDirective]>;
   static ɵinj: i0.ɵɵInjectorDeclaration<AppfxDatagridModule>;
 }
 /** App-level options of `appfx-datagrid`, for `provideAppfxDatagrid()`. */
