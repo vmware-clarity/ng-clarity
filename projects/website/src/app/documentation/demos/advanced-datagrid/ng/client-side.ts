@@ -7,6 +7,7 @@
 
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
 import {
+  ActionDefinition,
   AppfxDatagridModule,
   ClientSideExportConfig,
   ColumnDefinition,
@@ -44,6 +45,15 @@ export class ClientSideDatagridDemoComponent {
     disabled: false,
     loading: false,
   };
+
+  protected readonly footerActions: ActionDefinition[] = [
+    {
+      id: 'export-pdf',
+      label: 'Export to PDF',
+      enabled: false,
+      tooltipWhenDisabled: 'PDF export is unavailable in this demo.',
+    },
+  ];
 
   protected readonly columns: ColumnDefinition<VmItem>[] = [
     {

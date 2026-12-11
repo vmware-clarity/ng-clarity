@@ -235,6 +235,12 @@
         <code cds-text="code">GridLayoutModel</code> and <code cds-text="code">GridFooterModel</code> interfaces to
         customize the grid's appearance.
       </p>
+      <p class="clr-mt-16px" cds-text="body">
+        Use <code cds-text="code">footerModel.footerActions</code> to add buttons to the footer. Set
+        <code cds-text="code">tooltip</code> for the native title of an enabled button and
+        <code cds-text="code">tooltipWhenDisabled</code> to explain why a disabled button is unavailable. In the
+        example, hover over or tab to <strong>Export to PDF</strong> to see its disabled tooltip.
+      </p>
       <clr-accordion cds-layout="m-t:md">
         <clr-accordion-panel>
           <clr-accordion-title>Example</clr-accordion-title>
@@ -1374,6 +1380,12 @@
           <td>Configuration for client-side export.</td>
           <td>No</td>
         </tr>
+        <tr>
+          <td><code cds-text="code">footerActions</code></td>
+          <td><code cds-text="code">ActionDefinition[]</code></td>
+          <td>Custom buttons displayed in the footer.</td>
+          <td>No</td>
+        </tr>
       </tbody>
     </table>
 
@@ -1546,7 +1558,13 @@
         <tr>
           <td><code cds-text="code">tooltip</code></td>
           <td><code cds-text="code">T</code></td>
-          <td>Tooltip text.</td>
+          <td>Tooltip text. For footer actions, sets the native title of the enabled button.</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td><code cds-text="code">tooltipWhenDisabled</code></td>
+          <td><code cds-text="code">T</code></td>
+          <td>Tooltip shown on hover or keyboard focus when a footer action button is disabled.</td>
           <td>No</td>
         </tr>
         <tr>
