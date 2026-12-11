@@ -28,6 +28,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { ElementRef } from '@angular/core';
 import { EmbeddedViewRef } from '@angular/core';
 import { EnvironmentInjector } from '@angular/core';
+import { EnvironmentProviders } from '@angular/core';
 import { EventEmitter } from '@angular/core';
 import { FactoryProvider } from '@angular/core';
 import { FlexibleConnectedPositionStrategyOrigin } from '@angular/cdk/overlay';
@@ -46,7 +47,6 @@ import { InjectionToken } from '@angular/core';
 import { Injector } from '@angular/core';
 import { IterableDiffers } from '@angular/core';
 import { ListRange } from '@angular/cdk/collections';
-import { ModuleWithProviders } from '@angular/core';
 import { NgControl } from '@angular/forms';
 import { NgForOfContext } from '@angular/common';
 import { NgModelGroup } from '@angular/forms';
@@ -122,8 +122,6 @@ export const appfxDatagridErrorNotifiableToken: InjectionToken<ErrorNotifiable>;
 export class AppfxDatagridModule {
     constructor();
     // (undocumented)
-    static forRoot(errorNotifiableService: Type<ErrorNotifiable>): ModuleWithProviders<AppfxDatagridModule>;
-    // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<AppfxDatagridModule, never>;
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<AppfxDatagridModule>;
@@ -143,6 +141,12 @@ export class AppfxDatagridModule {
     //
     // (undocumented)
     static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxDatagridModule, [typeof DatagridComponent, typeof DatagridActionBarComponent, typeof DatagridFilterComponent, typeof DatagridPageDirective, typeof DatagridPersistSettingsDirective, typeof DatagridPreserveSelectionDirective, typeof DatagridContentNoWrapDirective, typeof DatagridCellContainerComponent, typeof DatagridColumnToggleComponent, typeof DatagridFilterContainerComponent, typeof ExportDatagridComponent, typeof IsRowSelectablePipe], [typeof i13.AppfxA11yModule, typeof i14.AppfxDatagridFiltersModule, typeof i15.A11yModule, typeof i6_2.DragDropModule, typeof i17_2.OverlayModule, typeof i18.ClrCheckboxModule, typeof i4_2.ClrDatagridModule, typeof i20.ClrDropdownModule, typeof i21.ClrIcon, typeof i18.ClrInputModule, typeof i22.ClrLoadingModule, typeof i5_2.CommonModule, typeof DatagridColumnsOrderModule, typeof i25.FormsModule], [typeof DatagridComponent, typeof DatagridActionBarComponent, typeof DatagridFilterComponent, typeof DatagridPageDirective, typeof DatagridPersistSettingsDirective, typeof DatagridPreserveSelectionDirective, typeof DatagridContentNoWrapDirective]>;
+}
+
+// @public
+export interface AppfxDatagridOptions {
+    errorNotifiable?: Type<ErrorNotifiable>;
+    strings?: Type<DatagridStrings>;
 }
 
 // @public (undocumented)
@@ -481,7 +485,7 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
     get pageSize(): number;
     set pageSize(value: number);
     pageSizeChange: EventEmitter<number>;
-    pageSizeOptions: number[];
+    pageSizeOptions?: number[];
     preSelectFirstItem: boolean;
     preserveExistingSelectionOnFilter: boolean;
     get propertyFilters(): PropertyFilter[];
@@ -508,7 +512,7 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
     searchTerm: string;
     searchTermChange: EventEmitter<string>;
     get selectedItems(): T[];
-    set selectedItems(items: T[]);
+    set selectedItems(items: T[] | null | undefined);
     selectedItemsChange: EventEmitter<T[]>;
     // (undocumented)
     protected get selectedItemsCount(): number;
@@ -1060,6 +1064,9 @@ export interface PreselectableComponent {
     // (undocumented)
     trackByGridItemProperty: string;
 }
+
+// @public
+export function provideAppfxDatagrid(options?: AppfxDatagridOptions): EnvironmentProviders;
 
 // @public (undocumented)
 export class SimpleNumericComparator<T> implements ClrDatagridComparatorInterface<T> {

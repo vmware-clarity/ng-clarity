@@ -148,7 +148,7 @@ export class CompositeFiltersComponent implements OnInit, OnChanges {
     get filterableProperties(): FilterablePropertyDefinition[];
     set filterableProperties(value: FilterablePropertyDefinition[]);
     // (undocumented)
-    protected filterFor(property: FilterablePropertyDefinition): PropertyFilter | undefined;
+    protected filterFor(property: FilterablePropertyDefinition): PropertyFilter;
     // (undocumented)
     filterStrings: DatagridFiltersStrings;
     // (undocumented)
@@ -173,7 +173,7 @@ export class CompositeFiltersComponent implements OnInit, OnChanges {
     // (undocumented)
     ngOnInit(): void;
     // (undocumented)
-    onFilterCriteriaChange(propertyFilter: PropertyFilter): void;
+    onFilterCriteriaChange(propertyFilter: PropertyFilter | undefined): void;
     onPropertyChange(): void;
     // (undocumented)
     protected readonly popoverId: string;
