@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, input, signal, Type } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, PLATFORM_ID, signal, Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -22,6 +22,18 @@ import {
   containerTestHosts,
   eachContainerHost,
 } from '../tests/onpush-container';
+
+@Component({
+  template: `
+    <clr-range-container [clrRangeHasProgress]="true">
+      <label>Server</label>
+      <input type="range" clrRange [value]="50" />
+    </clr-range-container>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
+})
+class ProgressTest {}
 
 @Component({
   template: `
@@ -161,6 +173,23 @@ describe('Radio component', () => {
       () => new ClrRangeContainer(layout, new ControlClassService(layout), new NgControlService())
     );
     expect(container.getRangeProgressFillWidth()).toBe('');
+  });
+
+  it('does not observe the track on the server', async () => {
+    const observer = vi.fn();
+    vi.stubGlobal('ResizeObserver', observer);
+    try {
+      TestBed.configureTestingModule({
+        imports: [ClrRangeModule],
+        declarations: [ProgressTest],
+        providers: [{ provide: PLATFORM_ID, useValue: 'server' }],
+      });
+      const fixture = TestBed.createComponent(ProgressTest);
+      await fixture.whenStable();
+      expect(observer).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   ContainerChangeDetectionSpec(hostOptions);

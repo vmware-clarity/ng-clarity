@@ -5,16 +5,19 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { isPlatformBrowser } from '@angular/common';
 import {
   AfterContentChecked,
-  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
   contentChild,
+  effect,
   ElementRef,
   forwardRef,
+  inject,
   Input,
   Optional,
+  PLATFORM_ID,
   signal,
 } from '@angular/core';
 import {
@@ -72,6 +75,7 @@ export class ClrRangeContainer extends ClrAbstractContainer implements AfterCont
     forwardRef(() => ClrRange),
     { read: ElementRef<HTMLInputElement> }
   );
+  private readonly inBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   constructor(
     @Optional() layoutService: LayoutService,
@@ -81,10 +85,9 @@ export class ClrRangeContainer extends ClrAbstractContainer implements AfterCont
     super(layoutService, controlClassService, ngControlService);
 
     // The width follows layout, for example a tab or a modal that shows the range, so it is observed.
-    // It runs after rendering only, so never on the server.
-    afterRenderEffect(onCleanup => {
+    effect(onCleanup => {
       const input = this.input()?.nativeElement;
-      if (!this.progress() || !input) {
+      if (!this.inBrowser || !this.progress() || !input) {
         return;
       }
       const observer = new ResizeObserver(() => this.trackWidth.set(input.offsetWidth));
