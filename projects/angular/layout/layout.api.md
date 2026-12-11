@@ -173,7 +173,7 @@ export class ClrHeader implements OnDestroy {
     // (undocumented)
     get responsiveOverflowCommonString(): string;
     // (undocumented)
-    role: string;
+    role: string | undefined;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrHeader, "clr-header", never, {
         "role": {

@@ -40,7 +40,6 @@ import { PipeTransform } from '@angular/core';
 import { QueryList } from '@angular/core';
 import { Renderer2 } from '@angular/core';
 import { SafeHtml } from '@angular/platform-browser';
-import { Signal } from '@angular/core';
 import { SimpleChange } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
@@ -101,11 +100,10 @@ export class SummaryModel implements StepModel {
 export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterContentInit {
     // Warning: (ae-forgotten-export) The symbol "RelevanceService" needs to be exported by the entry point clr-addons-wizard.d.ts
     // Warning: (ae-forgotten-export) The symbol "ZoomLevelService" needs to be exported by the entry point clr-addons-wizard.d.ts
-    constructor(cdr: ChangeDetectorRef, modelMgr: WorkflowModelManager, relevanceService: RelevanceService, configService: WorkflowConfigurationService, workflowStrings: WorkflowStrings, zoomLevelService?: ZoomLevelService,
+    constructor(cdr: ChangeDetectorRef, modelMgr: WorkflowModelManager, relevanceService: RelevanceService, configService: WorkflowConfigurationService, workflowStrings: WorkflowStrings, zoomLevelService?: ZoomLevelService | undefined,
     openModalComponent?: boolean);
     // (undocumented)
-    get activeStepIndex(): number;
-    set activeStepIndex(index: number);
+    activeStepIndex: number;
     // (undocumented)
     cancelPageValidation(): void;
     // (undocumented)
@@ -120,20 +118,21 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
     //
     // (undocumented)
     configService: WorkflowConfigurationService;
+    // Warning: (ae-forgotten-export) The symbol "ZoomLevel" needs to be exported by the entry point clr-addons-wizard.d.ts
+    //
     // (undocumented)
-    get currentZoomLevel(): ZoomLevel | undefined;
-    set currentZoomLevel(zoomLevel: ZoomLevel | undefined);
-    footer: WizardFooterConfig;
-    get footerComponentInputs(): Record<string, unknown>;
-    set footerComponentInputs(inputs: Record<string, unknown>);
+    currentZoomLevel?: ZoomLevel;
+    footer?: WizardFooterConfig;
+    // (undocumented)
+    footerComponentInputs?: Record<string, unknown>;
     // (undocumented)
     get isLoading(): boolean;
     // (undocumented)
     get isNextButtonDisabled(): boolean;
     // (undocumented)
     get isSignPostOpen(): boolean;
-    get loading(): boolean;
-    set loading(loading: boolean);
+    // (undocumented)
+    loading: boolean;
     // Warning: (ae-forgotten-export) The symbol "WorkflowModelManager" needs to be exported by the entry point clr-addons-wizard.d.ts
     //
     // (undocumented)
@@ -185,14 +184,16 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
     //
     // (undocumented)
     workflowStrings: WorkflowStrings;
-    // Warning: (ae-forgotten-export) The symbol "ZoomLevel" needs to be exported by the entry point clr-addons-wizard.d.ts
-    //
     // (undocumented)
     ZoomLevel: typeof ZoomLevel;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<WizardComponent, "appfx-wizard", never, {
         "title": {
             "alias": "title";
+            "required": false;
+        };
+        "loading": {
+            "alias": "loading";
             "required": false;
         };
         "closeHandler": {
@@ -205,10 +206,6 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
         };
         "size": {
             "alias": "size";
-            "required": false;
-        };
-        "loading": {
-            "alias": "loading";
             "required": false;
         };
         "pages": {
