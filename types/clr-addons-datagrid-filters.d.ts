@@ -642,7 +642,7 @@ export declare class CompositeFiltersComponent implements OnInit, OnChanges {
   }[];
   protected isOptionSelected(property: EnumPropertyDefinition, key: string): boolean;
   protected toggleOption(property: EnumPropertyDefinition, key: string): void;
-  protected filterFor(property: FilterablePropertyDefinition): PropertyFilter;
+  protected filterFor(property: FilterablePropertyDefinition): PropertyFilter | undefined;
   protected clearFilter(property: FilterablePropertyDefinition): void;
   private isSemiPredefined;
   private isPredefined;
@@ -1232,7 +1232,7 @@ declare class GeneralFilterComponent implements OnInit, OnChanges {
 }
 declare class ManageFilterComponent implements OnInit, OnChanges {
   filterStrings: DatagridFiltersStrings;
-  propertyFilter: PropertyFilter;
+  propertyFilter: PropertyFilter | undefined;
   filterProperty: FilterablePropertyDefinition;
   predefined: boolean;
   filterRemoved: EventEmitter<void>;

@@ -943,7 +943,7 @@ export declare class DatagridComponent<T> implements OnInit, OnDestroy, AfterVie
    * Defines the selectable page size options displayed in the grid footer.
    * Users can choose from these options to control the number of items shown per page.
    */
-  pageSizeOptions?: number[];
+  pageSizeOptions: number[];
   /**
    * The totalItems should be provided when the grid is server driven datagrid
    * (serverDrivenDatagrid = true), otherwise the totalItems is calculated
@@ -1250,7 +1250,7 @@ export declare class DatagridComponent<T> implements OnInit, OnDestroy, AfterVie
    * Array of grid items {@link gridItems} which to be selected.
    */
   get selectedItems(): T[];
-  set selectedItems(items: T[] | null | undefined);
+  set selectedItems(items: T[]);
   /**
    * Enables or disables selection/deselection of rows when a row is clicked.
    * If `SelectionType` is set to `NONE`, row selection is automatically disabled, regardless of this setting.

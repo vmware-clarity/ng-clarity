@@ -2790,7 +2790,8 @@ var ManageFilterComponent = class ManageFilterComponent {
 		return this.managedProperty.displayName + ": " + this.pillCondition;
 	}
 	get pillCondition() {
-		return this.active ? this.displayFilterValue(0, true) : "";
+		const filter = this.propertyFilter;
+		return filter?.criteria.length ? this.displayFilterValue(filter, 0, true) : "";
 	}
 	ngOnChanges() {
 		this.ngOnInit();
@@ -2822,41 +2823,42 @@ var ManageFilterComponent = class ManageFilterComponent {
 	}
 	updateDisplayValues() {
 		const editHint = ", " + this.filterStrings.editFilterText;
-		if (!this.active) {
+		const filter = this.propertyFilter;
+		if (!filter?.criteria.length) {
 			this.primaryConditionDisplayText = "";
 			this.secondaryConditionDisplayText = "";
 			this.tooltipText = this.managedProperty.displayName;
 			this.editFilterAriaLabel = this.pillText + editHint;
 			return;
 		}
-		this.primaryConditionDisplayText = this.displayFilterValue(0);
+		this.primaryConditionDisplayText = this.displayFilterValue(filter, 0);
 		this.secondaryConditionDisplayText = "";
 		let otherConditions = "";
-		if (this.propertyFilter.criteria.length > 1 && !this.isDateTimeProperty(this.managedProperty)) {
-			this.secondaryConditionDisplayText = this.displayFilterValue(1);
-			const conjoiner = " " + this.filterStrings.getConjoinerDisplayName(this.propertyFilter.operator) + " ";
-			otherConditions = conjoiner + this.propertyFilter.criteria.slice(1).map((_, index) => this.displayFilterValue(index + 1)).join(conjoiner);
+		if (filter.criteria.length > 1 && !this.isDateTimeProperty(this.managedProperty)) {
+			this.secondaryConditionDisplayText = this.displayFilterValue(filter, 1);
+			const conjoiner = " " + this.filterStrings.getConjoinerDisplayName(filter.operator) + " ";
+			otherConditions = conjoiner + filter.criteria.slice(1).map((_, index) => this.displayFilterValue(filter, index + 1)).join(conjoiner);
 		}
 		this.tooltipText = this.managedProperty.displayName + " " + this.primaryConditionDisplayText + otherConditions;
 		this.editFilterAriaLabel = this.pillText + otherConditions + editHint;
 	}
-	displayFilterValue(index, compact = false) {
-		if (this.isDateTimeProperty(this.managedProperty)) return this.displayDateTimeFilter(compact);
-		if (this.propertyFilter.criteria[index].operator === ComparisonOperator.IsEmpty) return this.operatorDisplayName(this.propertyFilter.criteria[index].operator);
-		const property = this.propertyFilter.criteria[index].filterableProperty;
-		let value = this.propertyFilter.criteria[index].value;
-		if (this.isEnumProperty(property)) value = property.values.get(this.propertyFilter.criteria[index].value) ?? value;
+	displayFilterValue(filter, index, compact = false) {
+		if (this.isDateTimeProperty(this.managedProperty)) return this.displayDateTimeFilter(filter, compact);
+		if (filter.criteria[index].operator === ComparisonOperator.IsEmpty) return this.operatorDisplayName(filter.criteria[index].operator);
+		const property = filter.criteria[index].filterableProperty;
+		let value = filter.criteria[index].value;
+		if (this.isEnumProperty(property)) value = property.values.get(filter.criteria[index].value) ?? value;
 		else if (this.isNumericUnitFilterProperty(property)) {
-			const state = this.propertyFilter.editorState;
+			const state = filter.editorState;
 			value = (state?.values?.[index] ?? value) + " " + this.filterStrings.getUnitDisplayName(state?.units?.[index] ?? property.unit);
 		}
-		return this.operatorDisplayName(this.propertyFilter.criteria[index].operator) + (compact ? " " : ": ") + value;
+		return this.operatorDisplayName(filter.criteria[index].operator) + (compact ? " " : ": ") + value;
 	}
-	displayDateTimeFilter(compact = false) {
+	displayDateTimeFilter(filter, compact = false) {
 		const separator = compact ? " " : ": ";
-		const state = dateTimeEditorState(this.propertyFilter);
+		const state = dateTimeEditorState(filter);
 		if (!state || state.operator === void 0) {
-			const predicate = this.propertyFilter.criteria[0];
+			const predicate = filter.criteria[0];
 			return this.operatorDisplayName(predicate.operator) + separator + this.formatDateTimeValue(predicate.value);
 		}
 		const operator = state.operator;
