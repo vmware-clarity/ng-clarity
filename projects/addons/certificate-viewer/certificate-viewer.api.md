@@ -112,7 +112,8 @@ export class CertificateViewerComponent implements OnChanges {
     parseError?: string;
     pemEncodedCertificatesChain: string[];
     // Warning: (ae-forgotten-export) The symbol "TopHeadingLevel" needs to be exported by the entry point clr-addons-certificate-viewer.d.ts
-    topHeadingLevel: TopHeadingLevel;
+    get topHeadingLevel(): TopHeadingLevel;
+    set topHeadingLevel(topHeadingLevel: TopHeadingLevel);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<CertificateViewerComponent, "appfx-certificate-viewer", never, {
         "pemEncodedCertificatesChain": {

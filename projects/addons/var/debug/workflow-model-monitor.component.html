@@ -10,7 +10,7 @@
     <clr-signpost-content #signpostContent clrPosition="left-bottom">
       <h4 class="title">Workflow Model</h4>
 
-      <div *ngFor="let prop of debugModel" class="clr-row clr-flex-nowrap">
+      <div *ngFor="let prop of debugModel; trackBy: trackByName" class="clr-row clr-flex-nowrap">
         <div class="clr-col-7">
           <h6
             class="prop-name text-truncate"
