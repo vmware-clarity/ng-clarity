@@ -23,6 +23,7 @@ describe('RequiredFieldLegendComponent in an OnPush host', () => {
   let translateService: AppfxTranslateService;
 
   beforeEach(async () => {
+    TestBed.configureTestingModule({ imports: [AppfxA11yModule] });
     fixture = TestBed.createComponent(OnPushHost);
     fixture.autoDetectChanges();
     await fixture.whenStable();
@@ -31,8 +32,10 @@ describe('RequiredFieldLegendComponent in an OnPush host', () => {
 
   afterEach(() => {
     // The locale is shared by every translate service instance.
-    translateService.locale = AppfxLocale.En;
-    fixture.destroy();
+    if (translateService) {
+      translateService.locale = AppfxLocale.En;
+    }
+    fixture?.destroy();
   });
 
   it('renders the legend in the current locale', () => {
