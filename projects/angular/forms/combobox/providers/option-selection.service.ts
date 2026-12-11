@@ -68,7 +68,7 @@ export class OptionSelectionService<T> {
     return this._identityFn;
   }
 
-  set identityFn(value: ClrComboboxIdentityFunction<T> | undefined) {
+  set identityFn(value: ClrComboboxIdentityFunction<T>) {
     this._identityFn = value || ((item: T) => item);
     if (this.selectionModel) {
       this.selectionModel.identityFn = this._identityFn;
