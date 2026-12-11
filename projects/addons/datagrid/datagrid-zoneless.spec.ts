@@ -34,8 +34,8 @@ interface Vm {
   standalone: false,
 })
 class NameRenderer implements ColumnRenderer<Vm>, OnInit {
-  item: Vm;
-  column: ColumnDefinition<Vm>;
+  item!: Vm;
+  column!: ColumnDefinition<Vm>;
   text = '';
 
   ngOnInit(): void {
@@ -56,8 +56,8 @@ class NameRenderer implements ColumnRenderer<Vm>, OnInit {
   standalone: false,
 })
 class ItemRenderer implements ColumnRenderer<Vm> {
-  item: Vm;
-  column: ColumnDefinition<Vm>;
+  item!: Vm;
+  column!: ColumnDefinition<Vm>;
 }
 
 /**
