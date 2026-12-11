@@ -68,11 +68,10 @@ export class AppfxMultiPageDialogModule {
 export type DefaultButton = 'submit' | 'close';
 
 // @public
-export class DialogComponent implements OnInit, OnDestroy {
+export class DialogComponent {
     // Warning: (ae-forgotten-export) The symbol "ZoomLevelService" needs to be exported by the entry point clr-addons-dialog.d.ts
-    constructor(
-    _cdr: ChangeDetectorRef, workflowStrings: WorkflowStrings, configService: WorkflowConfigurationService,
-    openModalComponent?: boolean, zoomLevelService?: ZoomLevelService);
+    constructor(workflowStrings: WorkflowStrings, configService: WorkflowConfigurationService,
+    openModalComponent?: boolean, zoomLevelService?: ZoomLevelService | undefined);
     cancelButtonLabel: string;
     // Warning: (ae-forgotten-export) The symbol "CloseHandler" needs to be exported by the entry point clr-addons-dialog.d.ts
     closeHandler: CloseHandler;
@@ -86,7 +85,6 @@ export class DialogComponent implements OnInit, OnDestroy {
     readonly configService: WorkflowConfigurationService;
     // (undocumented)
     get currentZoomLevel(): ZoomLevel;
-    set currentZoomLevel(zoomLevel: ZoomLevel);
     defaultButton: DefaultButton;
     disableTabsContent: boolean;
     // (undocumented)
@@ -105,10 +103,6 @@ export class DialogComponent implements OnInit, OnDestroy {
     loading: boolean;
     // Warning: (ae-forgotten-export) The symbol "WorkflowModel" needs to be exported by the entry point clr-addons-dialog.d.ts
     model: WorkflowModel;
-    // @deprecated (undocumented)
-    ngOnDestroy(): void;
-    // @deprecated (undocumented)
-    ngOnInit(): void;
     okButtonLabel: string;
     // (undocumented)
     onCancelButtonClick(): void;
@@ -220,7 +214,7 @@ export class DialogComponent implements OnInit, OnDestroy {
         "openedChange": "openedChange";
     }, never, ["appfx-dialog-header"], false, never>;
     // (undocumented)
-    static ɵfac: i0.ɵɵFactoryDeclaration<DialogComponent, [null, null, null, {
+    static ɵfac: i0.ɵɵFactoryDeclaration<DialogComponent, [null, null, {
         optional: true;
     }, {
         optional: true;

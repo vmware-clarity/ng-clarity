@@ -10,7 +10,6 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, signal, ViewChil
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
 import { ZoomLevelServiceMock } from '@clr/addons/testing';
-import { of } from 'rxjs';
 
 import { AppfxMenuModule } from './appfx-menu.module';
 import { MenuComponent } from './menu.component';
@@ -39,9 +38,9 @@ class OnPushHost {
   readonly more = signal('More');
   readonly nested = signal('Nested');
 
-  @ViewChild(MenuComponent) menu: MenuComponent;
-  @ViewChild(MenuHeaderComponent) headerItem: MenuHeaderComponent;
-  @ViewChild(MenuActionComponent) actionItem: MenuActionComponent;
+  @ViewChild(MenuComponent) menu!: MenuComponent;
+  @ViewChild(MenuHeaderComponent) headerItem!: MenuHeaderComponent;
+  @ViewChild(MenuActionComponent) actionItem!: MenuActionComponent;
 }
 
 describe('MenuComponent in an OnPush host', () => {
@@ -190,7 +189,7 @@ class OnPushItemSetHost {
   readonly showSeparator = signal(false);
   readonly showNested = signal(false);
 
-  @ViewChild(MenuComponent) menu: MenuComponent;
+  @ViewChild(MenuComponent) menu!: MenuComponent;
 }
 
 describe('MenuComponent item set changes in an OnPush host', () => {
@@ -262,22 +261,5 @@ describe('MenuComponent API compatibility', () => {
     expect(() => new MenuComponent(cdr, new ZoomLevelServiceMock() as unknown as ZoomLevelService)).not.toThrow();
     expect(() => new MenuActionComponent()).not.toThrow();
     expect(() => new MenuHeaderComponent()).not.toThrow();
-  });
-
-  it('follows `onChange` of a ZoomLevelService test double without `level`', () => {
-    const menu = new MenuComponent(cdr, { onChange: of(ZoomLevel.x4) } as unknown as ZoomLevelService);
-
-    expect(menu.currentZoomLevel).toBe(ZoomLevel.x4);
-  });
-
-  it('keeps a `currentZoomLevel` set from code until the next zoom change', () => {
-    const zoomLevelService = new ZoomLevelServiceMock();
-    const menu = new MenuComponent(cdr, zoomLevelService as unknown as ZoomLevelService);
-
-    menu.currentZoomLevel = ZoomLevel.x4;
-    expect(menu.currentZoomLevel).toBe(ZoomLevel.x4);
-
-    zoomLevelService.resizeSubject.next(ZoomLevel.x2);
-    expect(menu.currentZoomLevel).toBe(ZoomLevel.x2);
   });
 });

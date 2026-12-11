@@ -10,15 +10,11 @@ import {
   Component,
   HostBinding,
   Input,
-  linkedSignal,
   OnChanges,
-  OnDestroy,
-  OnInit,
   Optional,
   SimpleChanges,
-  WritableSignal,
 } from '@angular/core';
-import { ZoomLevel, zoomLevelOf, ZoomLevelService } from '@clr/addons/a11y';
+import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
 
 import { PropertyViewConfigProvider } from '../property-view-config-provider';
 import {
@@ -37,7 +33,7 @@ import {
   // Stays Eager: see PropertyViewComponent.
   changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class PropertyViewPropertyComponent implements OnInit, OnChanges, OnDestroy {
+export class PropertyViewPropertyComponent implements OnChanges {
   readonly PropertyViewModelType = PropertyViewModelType;
 
   @Input() data!: PropertyViewPropertyModel;
@@ -46,24 +42,14 @@ export class PropertyViewPropertyComponent implements OnInit, OnChanges, OnDestr
 
   propertyValueComponentModelContent!: PropertyViewPropertyValueComponentModel<unknown>[];
 
-  private readonly zoomed4x: WritableSignal<boolean>;
-
   constructor(
     public propertyViewConfigProvider: PropertyViewConfigProvider,
-    @Optional() zoomLevelService?: ZoomLevelService
-  ) {
-    const zoomLevel = zoomLevelOf(zoomLevelService);
-    this.zoomed4x = linkedSignal(() => zoomLevel() === ZoomLevel.x4);
-  }
+    @Optional() private readonly zoomLevelService?: ZoomLevelService
+  ) {}
 
   @HostBinding('class.zoom4x')
   get is4xZoomed(): boolean {
-    return this.zoomed4x();
-  }
-
-  /** @deprecated The value follows `ZoomLevelService`. A value set here lasts until the next zoom change. */
-  set is4xZoomed(value: boolean) {
-    this.zoomed4x.set(value);
+    return this.zoomLevelService?.level() === ZoomLevel.x4;
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -84,15 +70,5 @@ export class PropertyViewPropertyComponent implements OnInit, OnChanges, OnDestr
 
   getValueTrackingId(index: number) {
     return index;
-  }
-
-  /** @deprecated The component no longer needs initialization. Kept so that `super.ngOnInit()` calls compile. */
-  ngOnInit(): void {
-    // Intentionally empty.
-  }
-
-  /** @deprecated The component holds no subscription anymore. Kept so that `super.ngOnDestroy()` calls compile. */
-  ngOnDestroy(): void {
-    // Intentionally empty.
   }
 }

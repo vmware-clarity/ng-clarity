@@ -100,7 +100,7 @@ export class MenuActionComponent extends MenuItem {
 // @public (undocumented)
 export class MenuComponent extends NestedMenu implements Menu, OnInit, OnDestroy, AfterContentInit {
     // Warning: (ae-forgotten-export) The symbol "ZoomLevelService" needs to be exported by the entry point clr-addons-menu.d.ts
-    constructor(cdr: ChangeDetectorRef, zoomLevelService?: ZoomLevelService, parentMenu?: MenuComponent);
+    constructor(cdr: ChangeDetectorRef, zoomLevelService?: ZoomLevelService | undefined, parentMenu?: MenuComponent | undefined);
     // Warning: (ae-forgotten-export) The symbol "ClrPopoverPoint" needs to be exported by the entry point clr-addons-menu.d.ts
     //
     // (undocumented)
@@ -111,7 +111,6 @@ export class MenuComponent extends NestedMenu implements Menu, OnInit, OnDestroy
     closed: EventEmitter<void>;
     // (undocumented)
     get currentZoomLevel(): ZoomLevel | undefined;
-    set currentZoomLevel(zoomLevel: ZoomLevel | undefined);
     // (undocumented)
     documentContextMenu(event: Event): void;
     // Warning: (ae-forgotten-export) The symbol "ClrDropdown" needs to be exported by the entry point clr-addons-menu.d.ts
