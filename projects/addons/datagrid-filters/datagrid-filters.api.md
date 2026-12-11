@@ -174,7 +174,7 @@ export class CompositeFiltersComponent implements OnInit, OnChanges {
     // (undocumented)
     ngOnInit(): void;
     // (undocumented)
-    onFilterCriteriaChange(propertyFilter: PropertyFilter): void;
+    onFilterCriteriaChange(propertyFilter: PropertyFilter | undefined): void;
     onPropertyChange(): void;
     // (undocumented)
     protected readonly popoverId: string;

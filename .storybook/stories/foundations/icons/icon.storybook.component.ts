@@ -7,32 +7,43 @@
 
 import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
 import {
+  chartCollectionAliases,
+  chartCollectionIcons,
   ClarityIcons,
   ClrIcon,
-  loadChartIconSet,
-  loadCommerceIconSet,
-  loadCoreIconSet,
-  loadEssentialIconSet,
-  loadMediaIconSet,
-  loadMiniIconSet,
-  loadSocialIconSet,
-  loadTechnologyIconSet,
-  loadTextEditIconSet,
-  loadTravelIconSet,
+  commerceCollectionAliases,
+  commerceCollectionIcons,
+  coreCollectionAliases,
+  coreCollectionIcons,
+  essentialCollectionAliases,
+  essentialCollectionIcons,
+  IconAlias,
+  IconShapeTuple,
+  mediaCollectionAliases,
+  mediaCollectionIcons,
+  miniCollectionAliases,
+  miniCollectionIcons,
+  socialCollectionAliases,
+  socialCollectionIcons,
+  technologyCollectionAliases,
+  technologyCollectionIcons,
+  textEditCollectionAliases,
+  textEditCollectionIcons,
+  travelCollectionAliases,
+  travelCollectionIcons,
 } from '@clr/angular';
-import { GlobalStateService } from '@clr/angular/icon/services/global.service';
 
-const ICON_COLLECTIONS: { name: string; load: () => void }[] = [
-  { name: 'core', load: loadCoreIconSet },
-  { name: 'essential', load: loadEssentialIconSet },
-  { name: 'chart', load: loadChartIconSet },
-  { name: 'commerce', load: loadCommerceIconSet },
-  { name: 'media', load: loadMediaIconSet },
-  { name: 'mini', load: loadMiniIconSet },
-  { name: 'social', load: loadSocialIconSet },
-  { name: 'technology', load: loadTechnologyIconSet },
-  { name: 'text-edit', load: loadTextEditIconSet },
-  { name: 'travel', load: loadTravelIconSet },
+const ICON_COLLECTIONS: { name: string; icons: IconShapeTuple[]; aliases: IconAlias[] }[] = [
+  { name: 'core', icons: coreCollectionIcons, aliases: coreCollectionAliases },
+  { name: 'essential', icons: essentialCollectionIcons, aliases: essentialCollectionAliases },
+  { name: 'chart', icons: chartCollectionIcons, aliases: chartCollectionAliases },
+  { name: 'commerce', icons: commerceCollectionIcons, aliases: commerceCollectionAliases },
+  { name: 'media', icons: mediaCollectionIcons, aliases: mediaCollectionAliases },
+  { name: 'mini', icons: miniCollectionIcons, aliases: miniCollectionAliases },
+  { name: 'social', icons: socialCollectionIcons, aliases: socialCollectionAliases },
+  { name: 'technology', icons: technologyCollectionIcons, aliases: technologyCollectionAliases },
+  { name: 'text-edit', icons: textEditCollectionIcons, aliases: textEditCollectionAliases },
+  { name: 'travel', icons: travelCollectionIcons, aliases: travelCollectionAliases },
 ];
 
 @Component({
@@ -81,12 +92,17 @@ export class IconCollectionStorybookComponent implements OnInit {
   icons: string[] = [];
 
   ngOnInit() {
-    // Resets icon registry to default
-    GlobalStateService.resetCDSGlobal();
     const collection = ICON_COLLECTIONS.find(c => c.name === this.collectionName);
-    collection?.load();
-    this.icons = Object.keys(ClarityIcons.registry)
-      .filter(name => name !== 'unknown')
-      .sort();
+    if (!collection) {
+      return;
+    }
+
+    ClarityIcons.addIcons(...collection.icons);
+    ClarityIcons.addAliases(...collection.aliases);
+
+    this.icons = [
+      ...collection.icons.map(([name]) => name),
+      ...collection.aliases.flatMap(([, aliasNames]) => aliasNames),
+    ].sort();
   }
 }

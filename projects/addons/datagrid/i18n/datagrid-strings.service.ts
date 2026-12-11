@@ -10,22 +10,14 @@ import { Injectable } from '@angular/core';
 /**
  * User-visible strings used in the 'datagrid' library.
  *
- * Strings are in English only. If you need to provide localized strings:
- * - extend this class
- * - override all fields with localized values
- * - provide instance in the module, where you use the library
+ * Strings are in English only. To localize them, extend this class, override the fields
+ * and pass the subclass to `provideAppfxDatagrid()`:
  *
- * ```
- * @NgModule({
- *    ...
- *    providers: [
- *       { provide: DatagridStrings, useClass: LocalizedDatagridStrings },
- *    ]
- * })
- * export class AppModule {}
+ * ```ts
+ * providers: [provideAppfxDatagrid({ strings: LocalizedDatagridStrings })]
  * ```
  */
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class DatagridStrings {
   /**
    * Text displayed inside the grid when the grid is empty.

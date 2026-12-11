@@ -29,8 +29,8 @@ const imageFile = (name: string) => new File(['image'], name, { type: 'image/png
   standalone: false,
 })
 class BasicHost {
-  readonly control = new FormControl<FileList>(null);
-  readonly buttonLabel = signal<string>(undefined);
+  readonly control = new FormControl<FileList | null>(null);
+  readonly buttonLabel = signal<string | undefined>(undefined);
 }
 
 @Component({
@@ -113,8 +113,8 @@ class ShadowFormHost {}
   standalone: false,
 })
 class FileListHost {
-  readonly control = new FormControl<FileList>(null);
-  readonly maxFileSize = signal<number>(undefined);
+  readonly control = new FormControl<FileList | null>(null);
+  readonly maxFileSize = signal<number | undefined>(undefined);
   readonly showList = signal(true);
   readonly showMessages = signal(true);
 }
@@ -183,7 +183,7 @@ describe('ClrFileInput API compatibility (zoneless, OnPush host)', () => {
     await fixture.whenStable();
 
     expect(directive.files.length).toBe(0);
-    expect(directive.selection.fileCount).toBe(0);
+    expect(directive.selection?.fileCount).toBe(0);
     expect(browseButton.textContent.trim()).toBe('Browse');
   });
 
@@ -192,14 +192,14 @@ describe('ClrFileInput API compatibility (zoneless, OnPush host)', () => {
     await fixture.whenStable();
 
     const root: ShadowRoot = fixture.nativeElement.shadowRoot;
-    const input: HTMLInputElement = root.querySelector('input[clrFileInput]');
-    const browseButton: HTMLButtonElement = root.querySelector('.clr-file-input-browse-button');
+    const input = root.querySelector<HTMLInputElement>('input[clrFileInput]')!;
+    const browseButton = root.querySelector<HTMLButtonElement>('.clr-file-input-browse-button')!;
 
     selectFiles(input, [textFile('a.txt')]);
     await fixture.whenStable();
     expect(browseButton.textContent.trim()).toBe('a.txt');
 
-    root.querySelector('form').reset();
+    root.querySelector('form')!.reset();
     await Promise.resolve();
     await fixture.whenStable();
 
@@ -225,7 +225,7 @@ describe('ClrFileInput API compatibility (zoneless, OnPush host)', () => {
     await Promise.resolve();
     await fixture.whenStable();
 
-    expect(input.files.length).toBe(1);
+    expect(input.files?.length).toBe(1);
     expect(directive.files.map(file => file.name)).toEqual(['a.txt']);
     expect(browseButton.textContent.trim()).toBe('custom.txt');
   });
@@ -318,7 +318,7 @@ describe('ClrFileInputContainer (zoneless, OnPush host)', () => {
     return query<HTMLInputElement>(fixture, '.clr-file-input-wrapper > input.clr-file-input:not([clrFileInput])');
   }
 
-  function fileNames(control: FormControl<FileList>) {
+  function fileNames(control: FormControl<FileList | null>) {
     return Array.from(control.value ?? []).map(file => file.name);
   }
 
@@ -432,7 +432,7 @@ describe('ClrFileInputContainer (zoneless, OnPush host)', () => {
 
     function listedFiles() {
       return Array.from<HTMLElement>(fixture.nativeElement.querySelectorAll('.clr-file-list-item')).map(item => {
-        const name = item.querySelector('.clr-file-label').textContent.trim();
+        const name = item.querySelector('.clr-file-label')!.textContent.trim();
         const state = item.classList.contains('clr-success') ? 'success' : 'error';
         const messages = Array.from(item.querySelectorAll<HTMLElement>('clr-file-success, clr-file-error'))
           .filter(message => message.style.display !== 'none')

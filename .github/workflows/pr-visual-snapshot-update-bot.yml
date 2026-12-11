@@ -14,30 +14,36 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: haya14busa/action-workflow_run-status@v1
+      - name: Download PR Number
+        uses: actions/download-artifact@v4
+        with:
+          name: pr-number
+          path: ${{runner.temp}}
+          run-id: ${{github.event.workflow_run.id}}
+          github-token: ${{ github.token }}
+      # workflow_run.pull_requests is empty for pull requests from forks, so PR Build passes the number on.
+      # A fork runs its own PR Build and can upload anything: accept digits only.
       - name: Get PR Event
         id: get-pr-event
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const prs = context.payload.workflow_run.pull_requests;
-            if (prs.length > 0) {
-              core.setOutput('pullRequestNumber', prs[0].number);
-              core.setOutput('sourceHeadBranch', prs[0].head.ref);
-            } else {
-              core.setFailed('No PR found');
-            }
+        run: |
+          number=$(cat ${{runner.temp}}/pr-number)
+          [[ $number =~ ^[0-9]+$ ]]
+          echo "pullRequestNumber=$number" >> "$GITHUB_OUTPUT"
+      # The PR head may come from a fork: check out only the snapshots, and run nothing from it.
       - name: Checkout
         uses: actions/checkout@v4
         with:
           repository: ${{ github.repository }}
           ref: ${{ github.event.workflow_run.head_sha }}
+          allow-unsafe-pr-checkout: true
+          sparse-checkout: |
+            /tests/snapshots/
+            /.nvmrc
+          sparse-checkout-cone-mode: false
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version-file: '.nvmrc'
-          cache: 'npm'
-      - name: Install Dependencies
-        run: npm ci --ignore-scripts
       - name: Create Temp Directory for Diff Artifacts
         run: mkdir -p ${{runner.temp}}/artifacts/
       - name: Download Changes
@@ -51,13 +57,12 @@ jobs:
         id: apply-changes
         run: |
           # apply changes
-          git apply ${{runner.temp}}/artifacts/visual-snapshot-changes-*.diff/visual-snapshot-changes-*.diff
+          git apply --include='tests/snapshots/*' ${{runner.temp}}/artifacts/visual-snapshot-changes-*.diff/visual-snapshot-changes-*.diff
 
-          # We force the cleanup script to revert to the version in HEAD (the trusted base).
-          git checkout HEAD -- scripts/delete-unused-screenshots.ts
-
-          # delete unused screenshots
-          node --experimental-strip-types ./scripts/delete-unused-screenshots.ts
+          # run the cleanup script from the default branch, not from the PR head (which may be a fork)
+          git fetch --depth=1 origin ${{ github.event.repository.default_branch }}
+          git show FETCH_HEAD:scripts/delete-unused-screenshots.ts > ${{runner.temp}}/delete-unused-screenshots.ts
+          node ${{runner.temp}}/delete-unused-screenshots.ts
       - name: Check for Changes
         id: diff
         run: |
@@ -73,7 +78,7 @@ jobs:
         if: ${{steps.diff.outputs.status == 'dirty'}}
         id: push-changes
         env:
-          HEAD_BRANCH: ${{ steps.get-pr-event.outputs.sourceHeadBranch }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
           PR_NUMBER: ${{ steps.get-pr-event.outputs.pullRequestNumber }}
         run: |
           repositoryUrl=${{github.server_url}}/${{github.repository}}.git
@@ -104,7 +109,7 @@ jobs:
             If these changes are intended and correct, please cherry-pick the above commit to this PR.
 
             ```
-            git checkout ${{steps.get-pr-event.outputs.sourceHeadBranch}}
+            git checkout ${{github.event.workflow_run.head_branch}}
             git fetch ${{github.server_url}}/${{github.repository}}.git ${{steps.push-changes.outputs.commit-sha}}
             git cherry-pick ${{steps.push-changes.outputs.commit-sha}}
             git push

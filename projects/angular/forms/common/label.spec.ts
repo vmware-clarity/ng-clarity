@@ -31,7 +31,7 @@ import { NgControlService } from './providers/ng-control.service';
 })
 class OnPushLateLabelTest {
   readonly show = signal(true);
-  @ViewChild(ClrControlLabel) label: ClrControlLabel;
+  @ViewChild(ClrControlLabel) label!: ClrControlLabel;
 }
 
 @Component({
@@ -57,7 +57,7 @@ class ExplicitForTest {
   standalone: false,
 })
 class ContainerizedTest {
-  @ViewChild(ClrControlLabel, { static: true }) label: ClrControlLabel;
+  @ViewChild(ClrControlLabel, { static: true }) label!: ClrControlLabel;
 }
 
 @Component({
@@ -88,7 +88,7 @@ class ExistingGridTest {}
   standalone: false,
 })
 class SignpostTest {
-  @ViewChild(ClrSignpostTrigger) signpostTrigger: ClrSignpostTrigger;
+  @ViewChild(ClrSignpostTrigger) signpostTrigger!: ClrSignpostTrigger;
 }
 
 @Component({

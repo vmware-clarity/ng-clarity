@@ -141,8 +141,9 @@ export class ClrFileInputContainer extends ClrAbstractContainer implements After
     onCleanup(() => observer.disconnect());
   });
 
+  // Typed as on `next`, where the query field was declared with `!`.
   get fileInput(): ClrFileInput {
-    return this.fileInputQuery();
+    return this.fileInputQuery() as ClrFileInput;
   }
 
   protected get accept() {
