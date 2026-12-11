@@ -1,0 +1,85 @@
+<!--
+  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.
+  ~ The term "Broadcom" refers to Broadcom Inc. and/or its subsidiaries.
+  ~ This software is released under MIT license.
+  ~ The full license information can be found in LICENSE in the root directory of this project.
+  -->
+
+<div class="clr-row">
+  <div class="clr-col-lg-5 clr-col-12">
+    <form clrForm clrLayout="vertical" class="playground-controls">
+      <clr-number-input-container>
+        <label>depth</label>
+        <input
+          clrNumberInput
+          type="number"
+          name="depth"
+          min="1"
+          placeholder="all levels"
+          [(ngModel)]="depth"
+          (ngModelChange)="run()"
+        />
+        <clr-control-helper
+          ><code class="clr-code">1</code> describes the top-level nodes only, <code class="clr-code">2</code> their
+          children too. Empty describes every level.</clr-control-helper
+        >
+      </clr-number-input-container>
+
+      <clr-input-container>
+        <label>root</label>
+        <input clrInput name="root" placeholder="the whole page" [(ngModel)]="root" (ngModelChange)="run()" />
+        <clr-control-helper
+          >A CSS selector such as <code class="clr-code">main</code>, resolved like
+          <code class="clr-code">querySelector</code>: the first match is described. Empty describes the whole
+          page.</clr-control-helper
+        >
+      </clr-input-container>
+
+      <clr-input-container>
+        <label>excludeTypes</label>
+        <input
+          clrInput
+          name="excludeTypes"
+          placeholder="navigation, banner, paragraph, text"
+          [(ngModel)]="excludeTypes"
+          (ngModelChange)="run()"
+        />
+        <clr-control-helper
+          >Comma-separated node types, as the snapshot names them in <code class="clr-code">type</code>, left out with
+          their subtree. <code class="clr-code">text</code> is loose prose, <code class="clr-code">frame</code> an
+          embedded frame.</clr-control-helper
+        >
+      </clr-input-container>
+
+      <clr-input-container>
+        <label>excludeSelectors</label>
+        <input
+          clrInput
+          name="excludeSelectors"
+          placeholder="clr-header, .sidenav"
+          [(ngModel)]="excludeSelectors"
+          (ngModelChange)="run()"
+        />
+        <clr-control-helper>Comma-separated CSS selectors, left out with their subtree.</clr-control-helper>
+      </clr-input-container>
+
+      <button type="button" class="btn btn-sm btn-primary clr-mt-16px" (click)="run()">Snapshot this page again</button>
+    </form>
+
+    <details class="clr-mt-16px">
+      <summary>Options as passed to <code class="clr-code">snapshot()</code></summary>
+      <pre class="playground-json" tabindex="0" role="region" aria-label="Options JSON">{{ optionsJson }}</pre>
+    </details>
+  </div>
+
+  <div class="clr-col-lg-7 clr-col-12">
+    <div class="playground-summary">
+      <span class="label label-info">{{ bytes }} bytes</span>
+      <span class="label">{{ nodes }} nodes</span>
+      @if (truncated) {
+        <span class="label label-warning">truncated</span>
+      }
+    </div>
+    <clr-snapshot-view class="playground-snapshot" [snapshot]="snapshot"></clr-snapshot-view>
+  </div>
+</div>

@@ -14,11 +14,12 @@ Follow these rules whenever you add or change Clarity UI.
   stylesheet). Clarity's component styles come from `@clr/ui`.
 - Import what `@clr/angular` exports. Most components ship in NgModules: import the module, not the
   component class (`imports: [ClrDatagridModule]`). These are standalone and imported directly:
-  `ClrIcon`, `ClrBadge`, `ClrLabel`, `ClrIfExpanded`, `ClrIfActive`, `ClrIfOpen`.
+  `ClrIcon`, `ClrBadge`, `ClrLabel`, `ClrIfExpanded`, `ClrIfActive`, `ClrIfOpen`, and the `@clr/angular/ai`
+  directives `ClrContext`, `ClrContextRedact` and `ClrContextIgnore`.
 - No animations provider is needed: Clarity animates with CSS and the Web Animations API, not
-  `@angular/animations`. `provideNoopAnimations()` turns Clarity's animations off.
-- App components may be standalone, OnPush, and use Signals. Clarity bindings stay as template
-  inputs and outputs (`[clrDgLoading]`, `(clrDgRefresh)`), not signal inputs.
+  `@angular/animations`.
+- App components may be standalone, OnPush, and use Signals. Bind Clarity inputs and outputs in templates
+  (`[clrDgLoading]`, `(clrDgRefresh)`).
 - Icons: `<clr-icon shape="...">`; register the shapes you use. Icon-only buttons need `aria-label`.
 - Use Clarity design tokens (CSS custom properties) for color, spacing, and typography. Never
   hard-code hex colors ([tokens guidance](https://guidance.clarity.design/109)). Use only token
@@ -27,13 +28,16 @@ Follow these rules whenever you add or change Clarity UI.
 - Component styles: `@clr/ui/STYLES.md` (`node_modules/@clr/ui/STYLES.md`) has one section per component
   (`# Button`, `# Layout`, ...) listing its CSS classes and its `--clr-*` CSS custom properties. Read the
   component's section before styling or theming it.
-- Themes: light is the default, set `cds-theme` or `cds-theme="light"` on `<body>`. Set `cds-theme="dark"` for dark; never style colors per
+- Themes: always set `cds-theme` on `<body>`: empty or `"light"` for light, `"dark"` for dark. Never style colors per
   theme yourself (tokens follow the attribute).
 - Name your own components with your app's prefix (`app-`). Never use `clr-`, `cds-` or `appfx-`
   for your own selectors, classes or tokens.
 - Native `<button>` defaults to `type="submit"`. Set `type="button"` unless it submits a form.
 - Use `@for (...; track ...)` and `@if`, not `*ngFor` / `*ngIf`.
 - Never invent `clr*` inputs. If unsure, read the matching guide below before writing code.
+- When page context goes to an AI model (`@clr/angular/ai`), mark private regions with `clrContextRedact` and
+  UI the agent must not read, such as your chat panel, with `clrContextIgnore` first (outside Angular templates,
+  the `data-clr-context-redact` and `data-clr-context-ignore` attributes they set).
 
 ## Component guides — read before using the component
 
@@ -51,6 +55,7 @@ Each guide is `references/<guide>.md`, next to this file. Design rules: https://
 | `clr-card`              | Cards (`clr-card` parts, media, collapsible, clickable cards)                                                                            |
 | `clr-collapsible-panel` | Custom collapsible panel groups (`CollapsiblePanel` base, service, models)                                                               |
 | `clr-combobox`          | Filterable single/multi-select (`clr-combobox`, `clrMulti`, `*clrOptionItems`), async options                                            |
+| `clr-contextual-engine` | Page context for AI agents (`@clr/angular/ai`): snapshots, `clrContext`, redaction                                                       |
 | `clr-datagrid`          | Data tables: `clr-datagrid`, client/server-driven, selection, row details, custom filters, virtual scroll (`ClrVirtualScroll`)           |
 | `clr-datepicker`        | Date and date range pickers (`clrDate`, `clrStartDate`/`clrEndDate`)                                                                     |
 | `clr-dropdown`          | Action menus (`clr-dropdown`, `clrDropdownTrigger`, `clrDropdownItem`), nested and context menus                                         |

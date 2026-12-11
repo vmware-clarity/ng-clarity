@@ -1,4 +1,4 @@
-<!-- appfx:start — managed by Clarity; edits inside this block are overwritten -->
+<!-- appfx:start -->
 
 ## AppFX (`@clr/addons`)
 

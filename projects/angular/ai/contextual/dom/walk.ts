@@ -1,0 +1,742 @@
+/*
+ * Copyright (c) 2016-2026 Broadcom. All Rights Reserved.
+ * The term "Broadcom" refers to Broadcom Inc. and/or its subsidiaries.
+ * This software is released under MIT license.
+ * The full license information can be found in LICENSE in the root directory of this project.
+ */
+
+import { getAriaReferenceIds } from '@angular/cdk/a11y';
+
+import { accessibleName } from './accessible-name';
+import { ariaEnumValue, ariaState, isRedacted, redactNode } from './aria-state';
+import { ClrAnnotations, mergeElementContext, readAnnotation } from './element-context';
+import { resolveRole, roleCandidateSelector } from './roles';
+import {
+  closestAcrossShadow,
+  containsAcrossShadow,
+  hasRendered,
+  idScope,
+  IdScope,
+  inRenderedOrder,
+  parentAcrossShadow,
+  queryRendered,
+  renderedChildNodes,
+} from './shadow';
+import { CLR_CONTEXT_IGNORE_ATTRIBUTE, CLR_CONTEXT_REDACT_ATTRIBUTE } from '../marks';
+import { MAX_TEXT_LENGTH, ResolvedSnapshotOptions } from '../snapshot-options';
+import { mapTree } from '../tree';
+import { NAME_FROM_CONTENTS, PRESENTATIONAL_ROLES, TERMINAL_ROLES, WRITABLE_ROLES } from './tables/roles';
+import { CONTROL_SELECTOR, DESCRIBABLE_SELECTOR } from './tables/selectors';
+import { NAMING_TAGS, PHRASING_TAGS, SKIPPED_TAGS } from './tables/tags';
+import { accessibleText, isVisuallyHidden, truncate } from './text';
+import { hidesFromContext, isHiddenFromContext, isVisible } from './visibility';
+import { ClrComponentContext } from '../interfaces/context.interface';
+
+const EMPTY_CONTAINER_ROLES = new Set(['group', 'region', 'generic']);
+
+/** Caps the elements one walk reads, so a page of empty wrappers is not read end to end. */
+const MAX_ELEMENTS_VISITED = 25_000;
+
+interface Walk {
+  readonly options: ResolvedSnapshotOptions;
+  readonly annotations: ClrAnnotations;
+  readonly excludeTypes: ReadonlySet<string>;
+  readonly excludeRoleCandidates: string;
+  readonly excludeSelector: string;
+  /** Ids that `aria-describedby` and `aria-labelledby` point at, per document or shadow root. */
+  referencedIds: Map<IdScope, ReferencedIds>;
+  truncated: boolean;
+  redactedDepth: number;
+  /** Inside a node whose label already carries the text below it. */
+  textDepth: number;
+  /** Levels of described nodes above the one being described. */
+  depth: number;
+  /** Elements read so far. */
+  visited: number;
+  /** Where assistive technology puts focus: the active descendant, else the focused element. */
+  readonly focused: Element | null;
+}
+
+/** The result of a walk, and whether it stopped at the element cap before it ran out of page. */
+export interface ClrContextTreeResult {
+  /** What was described, as a tree. */
+  components: ClrComponentContext[];
+  /** Whether the element cap stopped the walk before the page did. */
+  truncated: boolean;
+}
+
+export function collectContextTreeWithin(
+  root: ParentNode,
+  options: ResolvedSnapshotOptions,
+  annotations: ClrAnnotations
+): ClrContextTreeResult {
+  const excludeTypes = new Set(options.excludeTypes);
+  const walk: Walk = {
+    options,
+    annotations,
+    excludeTypes,
+    excludeRoleCandidates: roleCandidateSelector(excludeTypes),
+    excludeSelector: options.excludeSelectors.join(', '),
+    referencedIds: new Map(),
+    truncated: false,
+    redactedDepth: 0,
+    textDepth: 0,
+    depth: 0,
+    visited: 0,
+    focused: focusedElement(root),
+  };
+  const view = viewScope(root, walk);
+  const roots = options.annotatedOnly ? annotatedScope(root, view, walk) : view;
+  const components = run(describeScope(root, roots, walk));
+  return { components, truncated: walk.truncated };
+}
+
+/** The focused element through open shadow roots, or the element its `aria-activedescendant` names. */
+function focusedElement(root: ParentNode): Element | null {
+  const document = root.nodeType === Node.DOCUMENT_NODE ? (root as Document) : (root as Element).ownerDocument;
+  let focused = document.activeElement;
+  while (focused?.shadowRoot?.activeElement) {
+    focused = focused.shadowRoot.activeElement;
+  }
+  const activeId = focused?.getAttribute('aria-activedescendant')?.trim();
+  const scope = focused?.getRootNode() as Document | ShadowRoot | undefined;
+  return (activeId && scope?.getElementById(activeId)) || focused;
+}
+
+/** Whether the walk would leave this element out, judged from the element and its ancestry. */
+function isHiddenFromEngine(element: Element, excludeSelector = ''): boolean {
+  return isHiddenFromContext(element, excludeSelector) || !isVisible(element);
+}
+
+/**
+ * The element `root` selects, like `querySelector` but skipping what the walk would leave out, or `null` for the
+ * whole page. A selector that matches nothing readable selects nothing: it must not widen the snapshot to the whole
+ * page. An invalid selector throws the browser's SyntaxError.
+ */
+function viewScope(root: ParentNode, { options, excludeSelector, excludeTypes }: Walk): Element[] | null {
+  if (!options.root) {
+    return null;
+  }
+  const element = inRenderedOrder(queryRendered(root, options.root)).find(
+    // What keeps a region from the engine holds however the walk is pointed at it.
+    candidate => !isHiddenFromEngine(candidate, excludeSelector) && !hasExcludedRole(candidate, excludeTypes)
+  );
+  return element ? [element] : [];
+}
+
+/**
+ * With `annotatedOnly`: the annotated elements inside the view, outermost only, in page order, skipping what the
+ * walk would leave out. An annotated element inside another one is described within it.
+ */
+function annotatedScope(
+  root: ParentNode,
+  view: Element[] | null,
+  { annotations, excludeSelector, excludeTypes }: Walk
+): Element[] {
+  const scopes: ParentNode[] = view ?? [root];
+  const candidates = Array.from(annotations.keys()).filter(
+    element =>
+      readAnnotation(annotations.get(element)) !== null &&
+      scopes.some(scope => isWithin(scope, element)) &&
+      !isHiddenFromEngine(element, excludeSelector) &&
+      !hasExcludedRole(element, excludeTypes)
+  );
+  return candidates
+    .filter(element => !candidates.some(other => other !== element && containsAcrossShadow(other, element)))
+    .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_PRECEDING ? 1 : -1));
+}
+
+function isWithin(scope: ParentNode, element: Element): boolean {
+  return scope.nodeType === Node.DOCUMENT_NODE
+    ? element.ownerDocument === scope
+    : containsAcrossShadow(scope as Element, element);
+}
+
+function hasExcludedRole(element: Element, excludedRoles: ReadonlySet<string>): boolean {
+  if (!excludedRoles.size) {
+    return false;
+  }
+  for (let current: Element | null = element; current; current = parentAcrossShadow(current)) {
+    const role = resolveRole(current);
+    if (role && excludedRoles.has(role)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** Checks each root's ancestry for redaction, which a walk starting at the root cannot see. */
+function* describeScope(root: ParentNode, roots: Element[] | null, walk: Walk): Step {
+  if (!roots) {
+    return yield* withinRedactedAncestry(root, walk, describeChildren(root, walk, null));
+  }
+  const nodes: ClrComponentContext[] = [];
+  for (const element of roots) {
+    nodes.push(...(yield* withinRedactedAncestry(element, walk, describeElement(element, walk, null))));
+  }
+  return nodes;
+}
+
+function withinRedactedAncestry<T>(node: ParentNode, walk: Walk, step: Step<T>): Step<T> {
+  // A walk started at a shadow root continues past it to its host's ancestry.
+  const ancestor =
+    node.nodeType === Node.ELEMENT_NODE ? parentAcrossShadow(node as Element) : ((node as ShadowRoot).host ?? null);
+  const redacted = !!ancestor && !!closestAcrossShadow(ancestor, `[${CLR_CONTEXT_REDACT_ATTRIBUTE}]`);
+  return within(walk, redacted ? ['redactedDepth'] : [], step);
+}
+
+/**
+ * One element's part of the walk. It yields the steps it waits on to `run`, which keeps them on a stack of its own,
+ * so a page nested thousands of levels deep never reaches the call stack.
+ */
+type Step<T = ClrComponentContext[]> = Generator<Step<unknown>, T, unknown>;
+
+/** Waits for a nested step. Steps reach each other only through this, never with a direct `yield*`. */
+function* descend<T>(step: Step<T>): Step<T> {
+  return (yield step) as T;
+}
+
+function run<T>(step: Step<T>): T {
+  const stack: Step<unknown>[] = [step];
+  let value: unknown;
+  let error: { thrown: unknown } | null = null;
+  while (stack.length) {
+    const top = stack[stack.length - 1];
+    let next: IteratorResult<Step<unknown>, unknown>;
+    try {
+      next = error ? top.throw(error.thrown) : top.next(value);
+      error = null;
+    } catch (thrown) {
+      stack.pop();
+      error = { thrown };
+      continue;
+    }
+    if (next.done === true) {
+      stack.pop();
+      value = next.value;
+    } else {
+      stack.push(next.value);
+      value = undefined;
+    }
+  }
+  if (error) {
+    throw error.thrown;
+  }
+  return value as T;
+}
+
+type DepthCounter = 'depth' | 'redactedDepth' | 'textDepth';
+
+function* within<T>(walk: Walk, counters: readonly DepthCounter[], step: Step<T>): Step<T> {
+  for (const counter of counters) {
+    walk[counter]++;
+  }
+  try {
+    return yield* descend(step);
+  } finally {
+    for (const counter of counters) {
+      walk[counter]--;
+    }
+  }
+}
+
+interface ReferencedIds {
+  describedBy: Set<string>;
+  labels: Set<string>;
+}
+
+/**
+ * `aria-describedby` targets are reported as their control's description, not again on their own;
+ * `aria-labelledby` targets are still described, but not as free-standing text.
+ */
+function collectReferencedIds(root: ParentNode, walk: Walk): ReferencedIds {
+  const ids: ReferencedIds = { describedBy: new Set(), labels: new Set() };
+  const collect = (attribute: string, into: Set<string>, reports: (element: Element) => boolean) => {
+    for (const element of Array.from(root.querySelectorAll(`[${attribute}]`))) {
+      if (isHiddenFromEngine(element, walk.excludeSelector) || !reports(element)) {
+        continue;
+      }
+      for (const id of getAriaReferenceIds(element, attribute)) {
+        into.add(id);
+      }
+    }
+  };
+  const describes = (element: Element) => !!resolveRole(element) || isCustomElementTag(element);
+  collect('aria-describedby', ids.describedBy, describes);
+  collect(
+    'aria-errormessage',
+    ids.describedBy,
+    element => describes(element) && ariaEnumValue(element, 'aria-invalid') !== null
+  );
+  collect('aria-labelledby', ids.labels, () => true);
+  return ids;
+}
+
+/** Ids are scoped to a document or shadow root, so each gets its own sets, collected when first reached. */
+function referencedIds(element: Element, walk: Walk): ReferencedIds {
+  const scope = idScope(element);
+  let ids = walk.referencedIds.get(scope);
+  if (!ids) {
+    ids = collectReferencedIds(scope, walk);
+    walk.referencedIds.set(scope, ids);
+  }
+  return ids;
+}
+
+function isDescription(element: Element, walk: Walk): boolean {
+  return !!element.id && referencedIds(element, walk).describedBy.has(element.id);
+}
+
+function isLabel(element: Element, walk: Walk): boolean {
+  return !!element.id && referencedIds(element, walk).labels.has(element.id);
+}
+
+function isCustomElementTag(element: Element): boolean {
+  return element.tagName.includes('-');
+}
+
+/**
+ * `owner` is the nearest role-less custom element above; it becomes the `element` of the
+ * next role-bearing node, so `<div role="grid">` reports itself as rendered by `clr-datagrid`.
+ */
+function* describeElement(element: Element, walk: Walk, owner: Element | null): Step {
+  // Past the cap nothing is read, not even visibility, which would cost a style read per element.
+  if (walk.visited >= MAX_ELEMENTS_VISITED) {
+    walk.truncated = true;
+    return [];
+  }
+  if (shouldSkipSubtree(element, walk)) {
+    return [];
+  }
+  walk.visited++;
+  const counters: DepthCounter[] = [];
+  if (element.hasAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE)) {
+    counters.push('redactedDepth');
+  }
+  if (isDescription(element, walk)) {
+    counters.push('textDepth');
+  }
+  return yield* within(walk, counters, describeVisible(element, walk, owner));
+}
+
+function* describeVisible(element: Element, walk: Walk, owner: Element | null): Step {
+  const role = resolveRole(element);
+  if (role && walk.excludeTypes.has(role)) {
+    return [];
+  }
+
+  const tagName = element.tagName.toLowerCase();
+  if (tagName === 'iframe') {
+    return yield* descend(describeFrame(element as HTMLIFrameElement, walk));
+  }
+
+  if (role && PRESENTATIONAL_ROLES.has(role)) {
+    return yield* descend(describeChildren(element, walk, owner));
+  }
+  const isCustomElement = isCustomElementTag(element);
+  // In a redacted region only an author-given name is used: a name from content is that content.
+  const redacted = walk.redactedDepth > 0;
+  const label = accessibleName(element, redacted ? null : role, walk.excludeSelector);
+
+  // An annotation on a custom element merges onto what it renders, so it never turns the content into a name.
+  if (!role && !label && isCustomElement) {
+    const parts = yield* descend(describeAnonymousCustomElement(element, tagName, walk));
+    if (parts) {
+      return parts;
+    }
+  } else if ((!role || role === 'paragraph') && !label && !annotationOf(element, walk)) {
+    return yield* descend(
+      isTextBlock(element, walk)
+        ? describeTextBlock(element, walk, owner, role === 'paragraph' ? role : 'text')
+        : describeChildren(element, walk, owner)
+    );
+  }
+
+  const fallbackLabel =
+    !role && !label && isCustomElement && !redacted
+      ? truncate(
+          accessibleText(element, undefined, walk.excludeSelector, child => isExcludedRole(child, walk)),
+          MAX_TEXT_LENGTH
+        )
+      : label;
+
+  const node: ClrComponentContext = { type: role ?? 'generic' };
+  const attribution = isCustomElement ? tagName : owner?.tagName.toLowerCase();
+  if (attribution) {
+    node.element = attribution;
+  }
+  if (fallbackLabel) {
+    node.label = fallbackLabel;
+  }
+  const state = ariaState(element, redacted, walk.excludeSelector);
+  const title = element.getAttribute('title')?.trim();
+  if (title && !redacted && !state['description'] && title !== label) {
+    state['description'] = truncate(title, MAX_TEXT_LENGTH);
+  }
+  if (element === walk.focused) {
+    state['focused'] = true;
+  }
+  if (Object.keys(state).length) {
+    node.state = state;
+  }
+
+  // Leaf widgets are not descended into.
+  const terminal = !!role && TERMINAL_ROLES.has(role);
+  if (!terminal) {
+    const counters: DepthCounter[] = [];
+    if (role && NAME_FROM_CONTENTS.has(role)) {
+      counters.push('textDepth');
+    }
+    const looseText = (role && WRITABLE_ROLES.has(role)) || (!role && !label) ? undefined : { label };
+    const children = yield* within(walk, counters, describeNested(element, walk, null, looseText));
+    if (children.length) {
+      node.children = children;
+    }
+  }
+
+  const described = finish(node, element, walk);
+  if (!described) {
+    return [];
+  }
+
+  return [described];
+}
+
+/**
+ * Returns the single rendered part attributed to this element, a wrapper node for several parts,
+ * or `null` when the element is described as a node of its own.
+ */
+function* describeAnonymousCustomElement(
+  element: Element,
+  tagName: string,
+  walk: Walk
+): Step<ClrComponentContext[] | null> {
+  const rendered = yield* descend(describeChildren(element, walk, element));
+  const annotated = !rendered.length || !holdsExcludedRole(element, walk, true);
+  if (rendered.length === 1) {
+    const only = rendered[0];
+    if (only.type === 'text' && !only.children && !only.state) {
+      return listOf(finish({ type: 'generic', element: tagName, label: only.label }, element, walk, { annotated }));
+    }
+    return listOf(finish(only, element, walk, { annotated }));
+  }
+  if (rendered.length > 1) {
+    return listOf(finish({ type: 'generic', element: tagName, children: rendered }, element, walk, { annotated }));
+  }
+  if (holdsExcludedRole(element, walk)) {
+    return [];
+  }
+  if (!annotationOf(element, walk) && !accessibleText(element, undefined, walk.excludeSelector).trim()) {
+    return [];
+  }
+  return null;
+}
+
+function isTextBlock(element: Element, walk: Walk): boolean {
+  if (walk.excludeTypes.has('text') || walk.textDepth > 0 || walk.redactedDepth > 0) {
+    return false;
+  }
+  if (NAMING_TAGS.has(element.tagName.toLowerCase()) || isLabel(element, walk)) {
+    return false;
+  }
+  const hasOwnText = renderedChildNodes(element).some(
+    node => node.nodeType === Node.TEXT_NODE && !!node.textContent?.trim()
+  );
+  return hasOwnText && !isVisuallyHidden(element);
+}
+
+function* describeTextBlock(element: Element, walk: Walk, owner: Element | null, type: 'text' | 'paragraph'): Step {
+  const node: ClrComponentContext = { type };
+  if (owner) {
+    node.element = owner.tagName.toLowerCase();
+  }
+  const label = truncate(
+    accessibleText(element, undefined, walk.excludeSelector, child => isExcludedRole(child, walk)),
+    MAX_TEXT_LENGTH
+  );
+  if (label) {
+    node.label = label;
+  }
+  const live = liveSetting(element);
+  if (live) {
+    node.state = { live };
+  }
+  const children = yield* within(walk, ['textDepth'], describeNested(element, walk, owner));
+  if (children.length) {
+    node.children = children;
+  }
+  return listOf(finish(node, element, walk));
+}
+
+function liveSetting(element: Element): string | null {
+  const region = closestAcrossShadow(element, '[aria-live]');
+  return region && (region === element || !resolveRole(region)) ? ariaEnumValue(region, 'aria-live') : null;
+}
+
+/**
+ * A same-origin frame is walked in place; a cross-origin one is reported
+ * as an empty frame so an agent knows there is UI it cannot see.
+ */
+function* describeFrame(frame: HTMLIFrameElement, walk: Walk): Step {
+  if (walk.excludeTypes.has('frame')) {
+    return [];
+  }
+
+  const node: ClrComponentContext = { type: 'frame', element: frame.tagName.toLowerCase() };
+  const state: Record<string, unknown> = {};
+  const contents = frame.contentDocument;
+  const roots = contents ? [contents.documentElement, contents.body].filter(root => !!root) : [];
+  const ignored = roots.some(root => hidesFromContext(root, walk.excludeSelector));
+  const redacted = walk.redactedDepth > 0 || roots.some(root => root.hasAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE));
+  // The document title may be a record's name, so it is kept apart as `title` and withheld when redacted.
+  const label = accessibleName(frame, null, walk.excludeSelector);
+  if (label) {
+    node.label = label;
+  }
+  const title = redacted || ignored ? '' : (contents?.title ?? '');
+  if (!label && title.trim()) {
+    state.title = truncate(title, MAX_TEXT_LENGTH);
+  }
+
+  const location = contents ? contents.location.href : (frame.getAttribute('src') ?? '');
+  if (location && !location.startsWith('about:')) {
+    // Without the query string and fragment, which may carry tokens.
+    state.url = truncate(location.split(/[?#]/)[0], MAX_TEXT_LENGTH);
+  }
+
+  if (contents === null) {
+    state.crossOrigin = true;
+  } else if (!contents.body) {
+    state.loading = true;
+  } else if (isStillNavigating(frame, contents)) {
+    state.loading = true;
+  } else if (ignored) {
+    // An ignored document is reported as a frame, without its title or content.
+  } else if (contents.body.isContentEditable) {
+    // A rich-text editor document is one text field, and its content is a value.
+    node.type = 'textbox';
+    if (redacted) {
+      state.redacted = true;
+    } else {
+      state.value = truncate(accessibleText(contents.body, undefined, walk.excludeSelector), MAX_TEXT_LENGTH);
+    }
+  } else {
+    const redactedRoot = redacted && walk.redactedDepth === 0;
+    const children = yield* within(
+      walk,
+      redactedRoot ? ['redactedDepth'] : [],
+      describeNested(contents.body, walk, null)
+    );
+    if (children.length) {
+      node.children = children;
+    }
+  }
+
+  if (Object.keys(state).length) {
+    node.state = state;
+  }
+  return listOf(finish(node, frame, walk));
+}
+
+/** The initial blank document has a body too, so the body alone does not tell. */
+function isStillNavigating(frame: HTMLIFrameElement, contents: Document): boolean {
+  const src = frame.getAttribute('src');
+  return (
+    contents.location.href === 'about:blank' && !!src && !src.startsWith('about:') && !frame.hasAttribute('srcdoc')
+  );
+}
+
+function* describeNested(parent: ParentNode, walk: Walk, owner: Element | null, looseText?: LooseText): Step {
+  // The parent is at level `depth + 1`, so its children would be one level past that.
+  if (walk.depth + 1 >= walk.options.depth) {
+    return [];
+  }
+  return yield* within(walk, ['depth'], describeChildren(parent, walk, owner, looseText));
+}
+
+interface LooseText {
+  label: string;
+}
+
+function* describeChildren(parent: ParentNode, walk: Walk, owner: Element | null, looseText?: LooseText): Step {
+  const nodes: ClrComponentContext[] = [];
+  const withText = !!looseText && !walk.excludeTypes.has('text') && walk.textDepth === 0 && walk.redactedDepth === 0;
+  // An open shadow root renders in place of the light DOM, which shows only through its slots.
+  const children = renderedChildNodes(parent).filter(node => withText || node.nodeType === Node.ELEMENT_NODE);
+  let text = '';
+  for (const child of children) {
+    if (child.nodeType === Node.TEXT_NODE) {
+      text += child.textContent ?? '';
+      continue;
+    }
+    if (child.nodeType !== Node.ELEMENT_NODE) {
+      continue;
+    }
+    if (withText && isPhrasing(child as Element, walk)) {
+      text += phrasingText(child as Element, walk);
+      continue;
+    }
+    nodes.push(...describeLooseText(text, looseText));
+    text = '';
+    nodes.push(...(yield* descend(describeElement(child as Element, walk, owner))));
+  }
+  nodes.push(...describeLooseText(text, looseText));
+  return nodes;
+}
+
+function isPhrasing(element: Element, walk: Walk): boolean {
+  return (
+    PHRASING_TAGS.has(element.tagName.toLowerCase()) &&
+    !resolveRole(element) &&
+    !element.hasAttribute('title') &&
+    !element.hasAttribute('aria-live') &&
+    !element.hasAttribute(CLR_CONTEXT_REDACT_ATTRIBUTE) &&
+    !walk.annotations.has(element) &&
+    !isLabel(element, walk) &&
+    !element.matches(DESCRIBABLE_SELECTOR) &&
+    !hasRendered(element, DESCRIBABLE_SELECTOR)
+  );
+}
+
+function phrasingText(element: Element, walk: Walk): string {
+  if (shouldSkipSubtree(element, walk) || isVisuallyHidden(element)) {
+    return '';
+  }
+  return accessibleText(element, undefined, walk.excludeSelector, child => isExcludedRole(child, walk));
+}
+
+const MEANINGFUL_TEXT = /[\p{L}\p{N}]/u;
+
+function describeLooseText(text: string, looseText: LooseText | undefined): ClrComponentContext[] {
+  if (!looseText || !MEANINGFUL_TEXT.test(text)) {
+    return [];
+  }
+  const label = truncate(text, MAX_TEXT_LENGTH);
+  if (label === looseText.label) {
+    return [];
+  }
+  return [{ type: 'text', label }];
+}
+
+/** Redaction is applied after merging the annotation; an annotation is not merged where values are withheld. */
+function finish(
+  node: ClrComponentContext,
+  element: Element,
+  walk: Walk,
+  { annotated = true }: { annotated?: boolean } = {}
+): ClrComponentContext | null {
+  const redacted = isRedacted(element, walk.redactedDepth > 0);
+  // An annotation is not merged inside a redacted region: it would carry the application's state straight out.
+  let described = redacted || !annotated ? node : mergeElementContext(node, element, annotationOf(element, walk));
+  if (walk.excludeTypes.has(described.type)) {
+    return null;
+  }
+  // Annotated children are not walked, so excluded categories are dropped from them here.
+  if (described.children && described.children !== node.children) {
+    const children = mapTree(described.children, child => (walk.excludeTypes.has(child.type) ? null : child));
+    described = { ...described, children };
+  }
+  const unpruned = described !== node;
+
+  if (redacted || described.state?.['redacted'] === true) {
+    described = redactNode(described);
+  }
+
+  const pruned = pruneEmpty(described, unpruned);
+  if (isEmptyContainer(pruned)) {
+    return null;
+  }
+  return pruned;
+}
+
+/** A container with no name, state or children tells an agent nothing, unlike a widget, whose role alone is news. */
+function isEmptyContainer(node: ClrComponentContext): boolean {
+  return EMPTY_CONTAINER_ROLES.has(node.type) && !node.label && !node.state && !node.children;
+}
+
+/** What the application's `[clrContext]` or `publish()` says about the element. */
+function annotationOf(element: Element, walk: Walk): Partial<ClrComponentContext> | null {
+  return readAnnotation(walk.annotations.get(element));
+}
+
+/** Whether a label read from content leaves the element out: only its resolved role counts, not any `role`. */
+function isExcludedRole(element: Element, walk: Walk): boolean {
+  const role = walk.excludeTypes.size ? resolveRole(element) : null;
+  return !!role && walk.excludeTypes.has(role);
+}
+
+function listOf(node: ClrComponentContext | null): ClrComponentContext[] {
+  return node ? [node] : [];
+}
+
+/**
+ * Whether the element holds an excluded role the walk would otherwise show; with `renderedOnly`,
+ * only one its own template renders (the grid in `clr-datagrid`).
+ */
+function holdsExcludedRole(element: Element, walk: Walk, renderedOnly = false): boolean {
+  if (!walk.excludeRoleCandidates) {
+    return false;
+  }
+  return queryRendered(element, walk.excludeRoleCandidates).some(descendant => {
+    const role = resolveRole(descendant);
+    return (
+      !!role &&
+      walk.excludeTypes.has(role) &&
+      !isLeftOutAnyway(descendant, walk.excludeSelector) &&
+      (!renderedOnly || isRenderedBy(descendant, element))
+    );
+  });
+}
+
+/** No custom element between them: a datagrid renders its grid, not the input in one of its cells. */
+function isRenderedBy(descendant: Element, element: Element): boolean {
+  let owner: Element | null = parentAcrossShadow(descendant);
+  while (owner && owner !== element && !isCustomElementTag(owner)) {
+    owner = parentAcrossShadow(owner);
+  }
+  return owner === element;
+}
+
+function isLeftOutAnyway(element: Element, excludeSelector: string): boolean {
+  return (
+    !!closestAcrossShadow(element, `[${CLR_CONTEXT_IGNORE_ATTRIBUTE}]`) ||
+    (!!excludeSelector && !!closestAcrossShadow(element, excludeSelector))
+  );
+}
+
+function shouldSkipSubtree(element: Element, walk: Walk): boolean {
+  if (SKIPPED_TAGS.has(element.tagName.toLowerCase())) {
+    return true;
+  }
+  if (hidesFromContext(element, walk.excludeSelector)) {
+    return true;
+  }
+  // Only role-less text without controls folds into a description; page content can point
+  // `aria-describedby` at any id.
+  if (isDescription(element, walk) && !hasRendered(element, CONTROL_SELECTOR) && !resolveRole(element)) {
+    return true;
+  }
+  return !isVisible(element);
+}
+
+/** Without empty fields; with `deep`, its descendants too, since nothing pruned annotated children as they were read. */
+function pruneEmpty(context: ClrComponentContext, deep: boolean): ClrComponentContext {
+  return deep ? mapTree([context], prunedNode)[0] : prunedNode(context);
+}
+
+function prunedNode(context: ClrComponentContext): ClrComponentContext {
+  const pruned: ClrComponentContext = { type: context.type };
+  if (context.element) {
+    pruned.element = context.element;
+  }
+  if (context.label) {
+    pruned.label = context.label;
+  }
+  if (context.state && Object.keys(context.state).length) {
+    pruned.state = context.state;
+  }
+  if (context.children?.length) {
+    pruned.children = context.children;
+  }
+  return pruned;
+}
