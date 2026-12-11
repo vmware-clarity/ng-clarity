@@ -505,8 +505,7 @@ The flow, end to end:
    and file name — never from its `title`, so retitling a story does not orphan its baselines, and two
    stories can never quietly share a snapshot path (the spec throws if they would).
 2. Each matrix job uploads its changes as a binary diff artifact.
-3. `PR Visual Snapshot Update Bot` applies all of those diffs, then runs
-   `scripts/delete-unused-screenshots.ts`, which deletes every PNG not listed in the
+3. `PR Visual Snapshot Update Bot` applies all of those diffs, then deletes every PNG not listed in the
    `used-screenshot-paths-*.txt` files the spec wrote. Renaming or removing a story therefore prunes its
    orphaned baselines automatically.
 4. If anything changed, the bot commits it, pushes it to `visual-snapshot-update/pr-<N>`, comments the commit

@@ -19,25 +19,27 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const prs = context.payload.workflow_run.pull_requests;
-            if (prs.length > 0) {
-              core.setOutput('pullRequestNumber', prs[0].number);
-              core.setOutput('sourceHeadBranch', prs[0].head.ref);
-            } else {
-              core.setFailed('No PR found');
+            const run = context.payload.workflow_run;
+            // workflow_run.pull_requests is empty for pull requests from forks, so look the PR up by its head.
+            const { data: [pr] } = await github.rest.pulls.list({
+              ...context.repo,
+              state: 'open',
+              head: `${run.head_repository.owner.login}:${run.head_branch}`,
+            });
+
+            if (!pr) {
+              core.setFailed(`No PR found for ${run.head_repository.full_name}:${run.head_branch} (${run.head_sha})`);
+              return;
             }
+
+            core.info(`Found PR #${pr.number}`);
+            core.setOutput('pullRequestNumber', pr.number);
+            core.setOutput('sourceHeadBranch', pr.head.ref);
       - name: Checkout
         uses: actions/checkout@v4
         with:
           repository: ${{ github.repository }}
           ref: ${{ github.event.workflow_run.head_sha }}
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: '.nvmrc'
-          cache: 'npm'
-      - name: Install Dependencies
-        run: npm ci --ignore-scripts
       - name: Create Temp Directory for Diff Artifacts
         run: mkdir -p ${{runner.temp}}/artifacts/
       - name: Download Changes
@@ -53,11 +55,11 @@ jobs:
           # apply changes
           git apply ${{runner.temp}}/artifacts/visual-snapshot-changes-*.diff/visual-snapshot-changes-*.diff
 
-          # We force the cleanup script to revert to the version in HEAD (the trusted base).
-          git checkout HEAD -- scripts/delete-unused-screenshots.ts
-
-          # delete unused screenshots
-          node --experimental-strip-types ./scripts/delete-unused-screenshots.ts
+          # delete every screenshot that no story used. This runs here and not in a script, because the
+          # checkout is the PR head, which may come from a fork: nothing from it may run with this job's token.
+          cd tests/snapshots
+          comm -23 <(find . -name '*.png' -printf '%P\n' | sort) <(sort used-screenshot-paths-*.txt) | xargs -r -d '\n' rm --
+          rm used-screenshot-paths-*.txt
       - name: Check for Changes
         id: diff
         run: |
