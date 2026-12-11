@@ -147,7 +147,7 @@ export class CompositeFiltersComponent implements OnInit, OnChanges {
     get filterableProperties(): FilterablePropertyDefinition[];
     set filterableProperties(value: FilterablePropertyDefinition[]);
     // (undocumented)
-    protected filterFor(property: FilterablePropertyDefinition): PropertyFilter;
+    protected filterFor(property: FilterablePropertyDefinition): PropertyFilter | undefined;
     // (undocumented)
     filterStrings: DatagridFiltersStrings;
     // (undocumented)
