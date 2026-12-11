@@ -98,6 +98,8 @@ This affects:
 - `ClrHeader.toggleNav(navLevel)` has been removed. Use `openNav(navLevel)` to open a navigation level,
   and `ResponsiveNavigationService` to close it (for example `closeAllNavs()`).
 - `clr-combobox` no longer adds the `aria-required` class on its host. It had no styles.
+- `ClrRangeContainer` no longer takes the `renderer` and `idService` constructor parameters.
+  Subclasses pass the first three parameters to `super()`.
 
 ## Datagrid Filters (Addons)
 

@@ -5,7 +5,21 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, Input, Optional, Renderer2 } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import {
+  AfterContentChecked,
+  ChangeDetectionStrategy,
+  Component,
+  contentChild,
+  effect,
+  ElementRef,
+  forwardRef,
+  inject,
+  Input,
+  Optional,
+  PLATFORM_ID,
+  signal,
+} from '@angular/core';
 import {
   ClrAbstractContainer,
   ControlClassService,
@@ -13,6 +27,8 @@ import {
   LayoutService,
   NgControlService,
 } from '@clr/angular/forms/common';
+
+import { ClrRange } from './range';
 
 @Component({
   selector: 'clr-range-container',
@@ -46,62 +62,69 @@ import {
   },
   providers: [NgControlService, ControlIdService, ControlClassService],
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ClrRangeContainer extends ClrAbstractContainer {
-  private _hasProgress = false;
-  private lastRangeProgressFillWidth = '';
+export class ClrRangeContainer extends ClrAbstractContainer implements AfterContentChecked {
+  private readonly progress = signal(false);
+  private readonly bounds = signal<{ min: number; max: number } | null>(null, {
+    equal: (a, b) => a?.min === b?.min && a?.max === b?.max,
+  });
+  private readonly trackWidth = signal(0);
+  private readonly value = signal<number | undefined>(undefined);
+  private readonly input = contentChild(
+    forwardRef(() => ClrRange),
+    { read: ElementRef<HTMLInputElement> }
+  );
+  private readonly inBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   constructor(
     @Optional() layoutService: LayoutService,
     controlClassService: ControlClassService,
-    ngControlService: NgControlService,
-    private renderer: Renderer2,
-    private idService: ControlIdService
+    ngControlService: NgControlService
   ) {
     super(layoutService, controlClassService, ngControlService);
+
+    // The width follows layout, for example a tab or a modal that shows the range, so it is observed.
+    effect(onCleanup => {
+      const input = this.input()?.nativeElement;
+      if (!this.inBrowser || !this.progress() || !input) {
+        return;
+      }
+      const observer = new ResizeObserver(() => this.trackWidth.set(input.offsetWidth));
+      observer.observe(input);
+      onCleanup(() => observer.disconnect());
+    });
   }
 
   @Input('clrRangeHasProgress')
   get hasProgress() {
-    return this._hasProgress;
+    return this.progress();
   }
   set hasProgress(val: boolean) {
-    const valBool = !!val;
-    if (valBool !== this._hasProgress) {
-      this._hasProgress = valBool;
+    this.progress.set(!!val);
+  }
+
+  // Consumer bindings set min, max and the value before this hook runs, so they are read in the consumer's check.
+  ngAfterContentChecked() {
+    const input = this.input()?.nativeElement;
+    if (input) {
+      this.bounds.set({ min: +input.min, max: +input.max });
     }
+    this.value.set(this.control?.value);
   }
 
   getRangeProgressFillWidth(): string {
-    const input = this.selectRangeElement();
-
-    if (!input) {
-      return this.lastRangeProgressFillWidth;
-    }
-
-    const inputWidth = input.offsetWidth;
-    const inputMinValue = +input.min;
-    let inputMaxValue = +input.max;
-
-    if (inputMinValue === 0 && inputMaxValue === 0) {
-      inputMaxValue = 100;
-    }
-
-    const inputMiddle = (inputMinValue + inputMaxValue) / 2;
-    const inputValue = !!this.control && this.control.value !== undefined ? this.control.value : inputMiddle;
-    const valueAsPercent = ((inputValue - inputMinValue) * 100) / (inputMaxValue - inputMinValue);
-
-    this.lastRangeProgressFillWidth = (valueAsPercent * inputWidth) / 100 + 'px';
-
-    return this.lastRangeProgressFillWidth;
+    const bounds = this.bounds();
+    return bounds ? this.fillWidth(bounds.min, bounds.max, this.trackWidth(), this.value()) : '';
   }
 
-  private selectRangeElement() {
-    try {
-      return this.renderer.selectRootElement('[clrRange]#' + this.idService.id);
-    } catch {
-      return undefined;
+  /** Width in pixels of the progress fill. Without a value the thumb sits in the middle. */
+  private fillWidth(min: number, max: number, width: number, value: number | undefined): string {
+    if (min === 0 && max === 0) {
+      max = 100;
     }
+    const current = value !== undefined ? value : (min + max) / 2;
+    const percent = ((current - min) * 100) / (max - min);
+    return (percent * width) / 100 + 'px';
   }
 }
