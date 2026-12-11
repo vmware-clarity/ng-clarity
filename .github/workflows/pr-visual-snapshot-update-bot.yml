@@ -29,11 +29,17 @@ jobs:
           number=$(cat ${{runner.temp}}/pr-number)
           [[ $number =~ ^[0-9]+$ ]]
           echo "pullRequestNumber=$number" >> "$GITHUB_OUTPUT"
+      # The PR head may come from a fork: check out only the snapshots, and run nothing from it.
       - name: Checkout
         uses: actions/checkout@v4
         with:
           repository: ${{ github.repository }}
           ref: ${{ github.event.workflow_run.head_sha }}
+          allow-unsafe-pr-checkout: true
+          sparse-checkout: |
+            /tests/snapshots/
+            /.nvmrc
+          sparse-checkout-cone-mode: false
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -51,7 +57,7 @@ jobs:
         id: apply-changes
         run: |
           # apply changes
-          git apply ${{runner.temp}}/artifacts/visual-snapshot-changes-*.diff/visual-snapshot-changes-*.diff
+          git apply --include='tests/snapshots/*' ${{runner.temp}}/artifacts/visual-snapshot-changes-*.diff/visual-snapshot-changes-*.diff
 
           # run the cleanup script from the default branch, not from the PR head (which may be a fork)
           git fetch --depth=1 origin ${{ github.event.repository.default_branch }}
