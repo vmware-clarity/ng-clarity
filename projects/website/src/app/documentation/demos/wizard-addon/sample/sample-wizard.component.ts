@@ -51,11 +51,9 @@ export class SampleWizardComponent implements OnInit {
   pages!: Step[];
   wizardModel!: SampleWorkflowModel;
 
-  private readonly workflowService = inject(SampleWorkflowService);
+  protected readonly customFooter: WizardFooterConfig = { componentClass: CustomFooterComponent };
 
-  get footer(): WizardFooterConfig | undefined {
-    return this.useCustomFooter ? { componentClass: CustomFooterComponent } : undefined;
-  }
+  private readonly workflowService = inject(SampleWorkflowService);
 
   ngOnInit(): void {
     this.wizardModel = this.workflowService.initModel(this.vcMoRef);

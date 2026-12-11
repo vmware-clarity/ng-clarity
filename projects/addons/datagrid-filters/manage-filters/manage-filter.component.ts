@@ -48,7 +48,7 @@ import { dateTimeEditorState, parseLocalDateTime } from '../model/date-time-edit
 })
 export class ManageFilterComponent implements OnInit, OnChanges {
   // The filter to be managed
-  @Input() propertyFilter!: PropertyFilter;
+  @Input() propertyFilter: PropertyFilter | undefined;
   @Input() filterProperty!: FilterablePropertyDefinition;
   @Input() predefined = false;
 
@@ -123,7 +123,8 @@ export class ManageFilterComponent implements OnInit, OnChanges {
 
   /** The CONDITION VALUE part of an active pill, e.g. "Contains linux". Empty for an inactive pill. */
   get pillCondition(): string {
-    return this.active ? this.displayFilterValue(0, true) : '';
+    const filter = this.propertyFilter;
+    return filter?.criteria.length ? this.displayFilterValue(filter, 0, true) : '';
   }
 
   ngOnChanges(): void {
@@ -168,24 +169,25 @@ export class ManageFilterComponent implements OnInit, OnChanges {
 
   private updateDisplayValues(): void {
     const editHint = ', ' + this.filterStrings.editFilterText;
-    if (!this.active) {
+    const filter = this.propertyFilter;
+    if (!filter?.criteria.length) {
       this.primaryConditionDisplayText = '';
       this.secondaryConditionDisplayText = '';
       this.tooltipText = this.managedProperty.displayName;
       this.editFilterAriaLabel = this.pillText + editHint;
       return;
     }
-    this.primaryConditionDisplayText = this.displayFilterValue(0);
+    this.primaryConditionDisplayText = this.displayFilterValue(filter, 0);
     this.secondaryConditionDisplayText = '';
     let otherConditions = '';
-    if (this.propertyFilter.criteria.length > 1 && !this.isDateTimeProperty(this.managedProperty)) {
-      this.secondaryConditionDisplayText = this.displayFilterValue(1);
-      const conjoiner = ' ' + this.filterStrings.getConjoinerDisplayName(this.propertyFilter.operator) + ' ';
+    if (filter.criteria.length > 1 && !this.isDateTimeProperty(this.managedProperty)) {
+      this.secondaryConditionDisplayText = this.displayFilterValue(filter, 1);
+      const conjoiner = ' ' + this.filterStrings.getConjoinerDisplayName(filter.operator) + ' ';
       otherConditions =
         conjoiner +
-        this.propertyFilter.criteria
+        filter.criteria
           .slice(1)
-          .map((_, index) => this.displayFilterValue(index + 1))
+          .map((_, index) => this.displayFilterValue(filter, index + 1))
           .join(conjoiner);
     }
     this.tooltipText = this.managedProperty.displayName + ' ' + this.primaryConditionDisplayText + otherConditions;
@@ -195,40 +197,40 @@ export class ManageFilterComponent implements OnInit, OnChanges {
   /**
    * @param compact Pill format without the colon after the operator: "Contains linux" instead of "Contains: linux".
    */
-  private displayFilterValue(index: number, compact = false): string {
+  private displayFilterValue(filter: PropertyFilter, index: number, compact = false): string {
     if (this.isDateTimeProperty(this.managedProperty)) {
-      return this.displayDateTimeFilter(compact);
+      return this.displayDateTimeFilter(filter, compact);
     }
-    if (this.propertyFilter.criteria[index].operator === ComparisonOperator.IsEmpty) {
-      return this.operatorDisplayName(this.propertyFilter.criteria[index].operator);
+    if (filter.criteria[index].operator === ComparisonOperator.IsEmpty) {
+      return this.operatorDisplayName(filter.criteria[index].operator);
     }
-    const property = this.propertyFilter.criteria[index].filterableProperty;
-    let value = this.propertyFilter.criteria[index].value;
+    const property = filter.criteria[index].filterableProperty;
+    let value = filter.criteria[index].value;
     if (this.isEnumProperty(property)) {
       const enumProperty: EnumPropertyDefinition = property as EnumPropertyDefinition;
-      value = enumProperty.values.get(this.propertyFilter.criteria[index].value) ?? value;
+      value = enumProperty.values.get(filter.criteria[index].value) ?? value;
     } else if (this.isNumericUnitFilterProperty(property)) {
-      const state = this.propertyFilter.editorState;
+      const state = filter.editorState;
       value =
         (state?.values?.[index] ?? value) +
         ' ' +
         this.filterStrings.getUnitDisplayName(state?.units?.[index] ?? property.unit);
     }
-    return this.operatorDisplayName(this.propertyFilter.criteria[index].operator) + (compact ? ' ' : ': ') + value;
+    return this.operatorDisplayName(filter.criteria[index].operator) + (compact ? ' ' : ': ') + value;
   }
 
   /**
    * Date-time pill text, built from this filter only (its editor state, or what its criteria express),
    * never from the shared field definition. Dates use the locale's medium date format.
    */
-  private displayDateTimeFilter(compact = false): string {
+  private displayDateTimeFilter(filter: PropertyFilter, compact = false): string {
     const separator = compact ? ' ' : ': ';
-    const state = dateTimeEditorState(this.propertyFilter);
+    const state = dateTimeEditorState(filter);
 
     // dateTimeEditorState always sets the operator; the check only narrows the type.
     if (!state || state.operator === undefined) {
       // Criteria with no date-time meaning (e.g. a custom preset): show them as they are.
-      const predicate = this.propertyFilter.criteria[0];
+      const predicate = filter.criteria[0];
       return this.operatorDisplayName(predicate.operator) + separator + this.formatDateTimeValue(predicate.value);
     }
     const operator = state.operator;

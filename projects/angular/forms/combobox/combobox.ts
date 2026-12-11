@@ -173,7 +173,7 @@ export class ClrCombobox<T>
   }
 
   @Input('clrComboboxIdentityFn')
-  set identityFn(value: ClrComboboxIdentityFunction<T> | undefined) {
+  set identityFn(value: ClrComboboxIdentityFunction<T>) {
     this.optionSelectionService.identityFn = value;
   }
 

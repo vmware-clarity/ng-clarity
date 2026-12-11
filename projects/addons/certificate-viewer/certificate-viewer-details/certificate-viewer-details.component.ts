@@ -36,8 +36,8 @@ export class CertificateViewerDetailsComponent implements OnChanges {
   @Input() topHeadingLevel: TopHeadingLevel = 5;
   @Input() headingTemplate!: TemplateRef<unknown>;
 
-  selectedCertificate?: Certificate | null;
-  selectedCertificateField?: CertificateField | null;
+  selectedCertificate?: Certificate;
+  selectedCertificateField?: CertificateField;
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes.certificateChain) {
@@ -46,31 +46,31 @@ export class CertificateViewerDetailsComponent implements OnChanges {
     }
   }
 
-  selectCertificate(certificate?: Certificate | null) {
+  selectCertificate(certificate?: Certificate) {
     if (this.selectedCertificate !== certificate) {
       this.selectedCertificateField = undefined;
     }
     this.selectedCertificate = certificate;
   }
 
-  selectCertificateField(certificateField?: CertificateField | null) {
+  selectCertificateField(certificateField?: CertificateField) {
     this.selectedCertificateField = certificateField;
   }
 
-  isSelected(certificate?: Certificate | null): boolean {
+  isSelected(certificate?: Certificate): boolean {
     return certificate === this.selectedCertificate;
   }
 
-  isSelectedField(certificateField?: CertificateField | null): boolean {
+  isSelectedField(certificateField?: CertificateField): boolean {
     return certificateField === this.selectedCertificateField;
   }
 
-  getNextCertificate = (certificate?: Certificate | null): Certificate[] => {
-    const next = this.certificateChain?.nextCertificateInChain(certificate ?? undefined);
+  getNextCertificate = (certificate?: Certificate): Certificate[] => {
+    const next = this.certificateChain?.nextCertificateInChain(certificate);
     return next ? [next] : [];
   };
 
-  getFieldsChildren = (certificateField?: CertificateField | null): CertificateField[] => {
+  getFieldsChildren = (certificateField?: CertificateField): CertificateField[] => {
     return certificateField?.children ?? [];
   };
 }

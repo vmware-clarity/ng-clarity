@@ -66,11 +66,13 @@
   </clr-toggle-container>
 
   <clr-toggle-container>
-    <label>Initialize with null</label>
+    <label>Initialize with undefined</label>
     <clr-toggle-wrapper>
-      <input type="checkbox" clrToggle formControlName="initWithNull" />
+      <input type="checkbox" clrToggle formControlName="initWithUndefined" />
     </clr-toggle-wrapper>
-    <clr-control-helper>Destroys and recreates the datagrid with clrDgSelected initialized to null</clr-control-helper>
+    <clr-control-helper
+      >Destroys and recreates the datagrid with clrDgSelected initialized to undefined</clr-control-helper
+    >
   </clr-toggle-container>
 </form>
 
@@ -87,7 +89,7 @@
       }
       <strong>Datagrid internal:</strong> <code>{{ datagridSelection() | json }}</code>
       <br />
-      @if (configForm.value.initWithNull) {
+      @if (configForm.value.initWithUndefined) {
       <strong>Bound value type:</strong> {{ boundValueType() }}
       <br />
       } @for (button of activeButtons; track button.label) {
@@ -153,7 +155,7 @@
     [columns]="userColumns"
     [gridItems]="users"
     [selectionType]="configForm.controls.selectionType.value"
-    [selectedItems]="selected"
+    [selectedItems]="selected ?? []"
     (selectedItemsChange)="onChange($event)"
   ></appfx-datagrid>
   } } } @else {
