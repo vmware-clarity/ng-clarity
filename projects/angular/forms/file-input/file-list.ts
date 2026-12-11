@@ -86,7 +86,7 @@ export class ClrFileList {
   }
 
   protected get files() {
-    const files = this.fileInputContainer.fileInput?.files() ?? [];
+    const files = this.fileInputContainer.fileInput?.files ?? [];
 
     return [...files].sort((a, b) => a.name.localeCompare(b.name));
   }
@@ -102,12 +102,11 @@ export class ClrFileList {
       return;
     }
 
-    const fileInput = this.fileInputContainer.fileInput;
-    // Read from the input, because code may have set its files without a `change` event.
-    const currentFiles = Array.from(fileInput.elementRef.nativeElement.files ?? []);
-    const newFiles = currentFiles.filter(file => file !== fileToRemove);
+    const fileInputElement = this.fileInputContainer.fileInput.elementRef.nativeElement;
+    const files = Array.from(fileInputElement.files ?? []);
+    const newFiles = files.filter(file => file !== fileToRemove);
 
-    selectFiles(fileInput.elementRef.nativeElement, newFiles);
+    selectFiles(fileInputElement, newFiles);
     this.fileInputContainer.focusBrowseButton();
   }
 

@@ -6,7 +6,6 @@
  */
 
 import {
-  computed,
   Directive,
   ElementRef,
   HostListener,
@@ -17,7 +16,6 @@ import {
   Optional,
   Renderer2,
   Self,
-  Signal,
   signal,
   ViewContainerRef,
 } from '@angular/core';
@@ -43,9 +41,6 @@ export interface ClrFileInputSelection {
   standalone: false,
 })
 export class ClrFileInput extends WrappedFormControl<ClrFileInputContainer> implements OnInit, OnDestroy {
-  /** The selected files, in the order of the native input. */
-  readonly files: Signal<readonly File[]>;
-
   // Undefined until the first selection change, so that `selection` is undefined until then (as before).
   private readonly selectedFiles = signal<readonly File[] | undefined>(undefined);
 
@@ -63,8 +58,11 @@ export class ClrFileInput extends WrappedFormControl<ClrFileInputContainer> impl
     private readonly commonStrings: ClrCommonStringsService
   ) {
     super(viewContainerRef, ClrFileInputContainer, injector, control, renderer, elementRef);
+  }
 
-    this.files = computed(() => this.selectedFiles() ?? []);
+  /** The selected files, in the order of the native input. */
+  get files(): readonly File[] {
+    return this.selectedFiles() ?? [];
   }
 
   get selection(): ClrFileInputSelection | undefined {
@@ -82,9 +80,14 @@ export class ClrFileInput extends WrappedFormControl<ClrFileInputContainer> impl
     const form = this.elementRef.nativeElement.form;
 
     if (form) {
-      this.removeResetListener = this.renderer.listen(form, 'reset', () => {
-        // The `reset` event fires before the form controls are reset.
-        queueMicrotask(() => this.updateSelection());
+      // Listen on the form, because a `reset` event does not leave a shadow root.
+      this.removeResetListener = this.renderer.listen(form, 'reset', (event: Event) => {
+        // The `reset` event fires before the form controls are reset, and a later listener can still cancel it.
+        queueMicrotask(() => {
+          if (!event.defaultPrevented) {
+            this.updateSelection();
+          }
+        });
       });
     }
   }

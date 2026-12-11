@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, Directive, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Directive, input, signal, ViewEncapsulation } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -46,6 +46,39 @@ class BasicHost {
   standalone: false,
 })
 class NativeFormHost {}
+
+@Component({
+  template: `
+    <form>
+      @if (showInput()) {
+        <clr-file-input-container>
+          <label>File</label>
+          <input type="file" clrFileInput />
+        </clr-file-input-container>
+      }
+    </form>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
+})
+class RemovableInputFormHost {
+  readonly showInput = signal(true);
+}
+
+@Component({
+  template: `
+    <form>
+      <clr-file-input-container>
+        <label>File</label>
+        <input type="file" clrFileInput />
+      </clr-file-input-container>
+    </form>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.ShadowDom,
+  standalone: false,
+})
+class ShadowFormHost {}
 
 @Component({
   template: `
@@ -142,16 +175,81 @@ describe('ClrFileInput API compatibility (zoneless, OnPush host)', () => {
 
     selectFiles(input, [textFile('a.txt')]);
     await fixture.whenStable();
-    expect(directive.files().length).toBe(1);
+    expect(directive.files.length).toBe(1);
     expect(browseButton.textContent.trim()).toBe('a.txt');
 
     fixture.nativeElement.querySelector('form').reset();
     await Promise.resolve();
     await fixture.whenStable();
 
-    expect(directive.files().length).toBe(0);
+    expect(directive.files.length).toBe(0);
     expect(directive.selection.fileCount).toBe(0);
     expect(browseButton.textContent.trim()).toBe('Browse');
+  });
+
+  it('updates files after a native form reset inside a shadow root', async () => {
+    const fixture = setup(ShadowFormHost);
+    await fixture.whenStable();
+
+    const root: ShadowRoot = fixture.nativeElement.shadowRoot;
+    const input: HTMLInputElement = root.querySelector('input[clrFileInput]');
+    const browseButton: HTMLButtonElement = root.querySelector('.clr-file-input-browse-button');
+
+    selectFiles(input, [textFile('a.txt')]);
+    await fixture.whenStable();
+    expect(browseButton.textContent.trim()).toBe('a.txt');
+
+    root.querySelector('form').reset();
+    await Promise.resolve();
+    await fixture.whenStable();
+
+    expect(browseButton.textContent.trim()).toBe('Browse');
+  });
+
+  it('keeps the files and an assigned selection when the reset is cancelled', async () => {
+    const fixture = setup(NativeFormHost);
+    await fixture.whenStable();
+
+    const form: HTMLFormElement = fixture.nativeElement.querySelector('form');
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input[clrFileInput]');
+    const directive = fixture.debugElement.query(By.directive(ClrFileInput)).injector.get(ClrFileInput);
+    const browseButton: HTMLButtonElement = fixture.nativeElement.querySelector('.clr-file-input-browse-button');
+
+    selectFiles(input, [textFile('a.txt')]);
+    await fixture.whenStable();
+    directive.selection = { fileCount: 1, buttonLabel: 'custom.txt', clearFilesButtonLabel: 'Clear custom' };
+
+    // Added after the file input's listener, so it runs later.
+    form.addEventListener('reset', event => event.preventDefault());
+    form.reset();
+    await Promise.resolve();
+    await fixture.whenStable();
+
+    expect(input.files.length).toBe(1);
+    expect(directive.files.map(file => file.name)).toEqual(['a.txt']);
+    expect(browseButton.textContent.trim()).toBe('custom.txt');
+  });
+
+  it('stops listening to form resets when it is destroyed', async () => {
+    const fixture = setup(RemovableInputFormHost);
+    await fixture.whenStable();
+
+    const form: HTMLFormElement = fixture.nativeElement.querySelector('form');
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input[clrFileInput]');
+    const directive = fixture.debugElement.query(By.directive(ClrFileInput)).injector.get(ClrFileInput);
+
+    selectFiles(input, [textFile('a.txt')]);
+    await fixture.whenStable();
+
+    fixture.componentInstance.showInput.set(false);
+    await fixture.whenStable();
+
+    // The removed input still holds its files. Clear them, so that a reset handled after destroy would show.
+    input.value = '';
+    form.reset();
+    await Promise.resolve();
+
+    expect(directive.files.map(file => file.name)).toEqual(['a.txt']);
   });
 
   it('has no selection before the first selection change', async () => {
@@ -161,7 +259,7 @@ describe('ClrFileInput API compatibility (zoneless, OnPush host)', () => {
     const directive = fixture.debugElement.query(By.directive(ClrFileInput)).injector.get(ClrFileInput);
 
     expect(directive.selection).toBeUndefined();
-    expect(directive.files()).toEqual([]);
+    expect(directive.files).toEqual([]);
   });
 
   it('renders a selection assigned from code until the next selection change', async () => {

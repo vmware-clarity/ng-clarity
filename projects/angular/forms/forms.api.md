@@ -1107,7 +1107,7 @@ export class ClrFileInput extends WrappedFormControl<ClrFileInputContainer> impl
     constructor(injector: Injector, renderer: Renderer2, viewContainerRef: ViewContainerRef, elementRef: ElementRef<HTMLInputElement>, control: NgControl, commonStrings: ClrCommonStringsService);
     // (undocumented)
     readonly elementRef: ElementRef<HTMLInputElement>;
-    readonly files: Signal<readonly File[]>;
+    get files(): readonly File[];
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)

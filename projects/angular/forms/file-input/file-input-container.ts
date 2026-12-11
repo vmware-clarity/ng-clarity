@@ -120,9 +120,9 @@ export class ClrFileInputContainer extends ClrAbstractContainer implements After
   private readonly fileErrorComponent = contentChild(ClrFileError);
 
   // Consumers set these attributes on the native input, so they change without notifying the container.
-  private readonly inputAttributes = signal<InputAttributes>(
+  private readonly inputAttributes = signal(
     { accept: '', multiple: false, disabled: false },
-    { equal: sameAttributes }
+    { equal: (a, b) => a.accept === b.accept && a.multiple === b.multiple && a.disabled === b.disabled }
   );
 
   private readonly commonStrings = inject(ClrCommonStringsService);
@@ -154,7 +154,7 @@ export class ClrFileInputContainer extends ClrAbstractContainer implements After
   }
 
   protected get disabled() {
-    return this.control ? !!this.control.disabled : this.inputAttributes().disabled;
+    return this.control ? this.control.disabled : this.inputAttributes().disabled;
   }
 
   protected get browseButtonText() {
@@ -167,11 +167,11 @@ export class ClrFileInputContainer extends ClrAbstractContainer implements After
     return `${this.label?.forAttr} ${this.fileInput.elementRef.nativeElement.getAttribute('aria-describedby')}`;
   }
 
-  protected override get successMessagePresent() {
+  protected override get successMessagePresent(): boolean {
     return super.successMessagePresent || !!this.fileSuccessComponent();
   }
 
-  protected override get errorMessagePresent() {
+  protected override get errorMessagePresent(): boolean {
     return super.errorMessagePresent || !!this.fileErrorComponent();
   }
 
@@ -207,8 +207,7 @@ export class ClrFileInputContainer extends ClrAbstractContainer implements After
     const mergedFiles = [...newFiles];
 
     // add existing files if a new file doesn't have the same name
-    // (read from the input, because code may have set its files without a `change` event)
-    for (const existingFile of Array.from(this.fileInput.elementRef.nativeElement.files ?? [])) {
+    for (const existingFile of this.fileInput.elementRef.nativeElement.files ?? []) {
       if (!mergedFiles.some(file => file.name === existingFile.name)) {
         mergedFiles.push(existingFile);
       }
@@ -225,10 +224,4 @@ export class ClrFileInputContainer extends ClrAbstractContainer implements After
       this.inputAttributes.set({ accept: input.accept, multiple: input.multiple, disabled: input.disabled });
     }
   }
-}
-
-type InputAttributes = Pick<HTMLInputElement, 'accept' | 'multiple' | 'disabled'>;
-
-function sameAttributes(a: InputAttributes, b: InputAttributes) {
-  return a.accept === b.accept && a.multiple === b.multiple && a.disabled === b.disabled;
 }
