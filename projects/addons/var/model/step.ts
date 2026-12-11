@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { signal, Type } from '@angular/core';
+import { Type } from '@angular/core';
 import { PropertyViewModel, PropertyViewSectionBuilder, PropertyViewSectionModel } from '@clr/addons/property-view';
 
 import { ModelChanges } from './step-interfaces';
@@ -126,22 +126,3 @@ export interface StepInternal extends Step {
  * Step model factory method which returns new StepModel object.
  */
 export type StepModelFactory = () => StepModel;
-
-/**
- * Backs the step fields that the workflow components write (`isSkipped`, `initialDescription`) with signals, so the
- * views that read them refresh when they change, OnPush hosts and zoneless apps included.
- */
-export function trackStepState(step: StepInternal): void {
-  for (const name of ['isSkipped', 'initialDescription'] as const) {
-    if (Object.getOwnPropertyDescriptor(step, name)?.get) {
-      continue;
-    }
-    const value = signal<unknown>(step[name]);
-    Object.defineProperty(step, name, {
-      get: () => value(),
-      set: (newValue: unknown) => value.set(newValue),
-      enumerable: true,
-      configurable: true,
-    });
-  }
-}

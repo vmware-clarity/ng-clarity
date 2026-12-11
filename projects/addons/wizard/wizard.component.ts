@@ -138,7 +138,8 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
   private readonly managerLoading: Signal<boolean>;
 
   readonly #loading = signal(false);
-  readonly #pages = signal<StepInternal[]>([]);
+  // Not equal to itself, so that setting the same array again re-renders the steps whose fields changed in place.
+  readonly #pages = signal<StepInternal[]>([], { equal: () => false });
   readonly #activeStep = signal<StepInternal | undefined>(undefined);
   readonly #activePage = signal<StepContainer | undefined>(undefined);
   readonly #activeStepIndex = signal(1);
@@ -171,6 +172,7 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
 
     this.managerLoading = toSignal(modelMgr.loading$, { initialValue: false });
     this.#zoomLevel = linkedSignal(zoomLevelOf(zoomLevelService));
+    this.subscriptions.add(relevanceService.onStepRelevanceChange$().subscribe(() => this.#pages.set(this.#pages())));
 
     ClarityIcons.addIcons(dotCircleIcon);
   }

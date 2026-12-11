@@ -9,7 +9,7 @@ import { Injectable, signal } from '@angular/core';
 import { combineLatest, Observable, of, Subject, Subscription } from 'rxjs';
 import { map, startWith } from 'rxjs/operators';
 
-import { Step, StepInternal, trackStepState } from './step';
+import { Step, StepInternal } from './step';
 import { ComputedVar, SimpleVar } from './var';
 
 @Injectable()
@@ -36,7 +36,6 @@ export class RelevanceService {
    */
   set steps(steps: Step[]) {
     this.#steps = steps || [];
-    this.#steps.forEach(trackStepState);
     this.unbindIsRelevantListeners();
     this.bindIsRelevantListeners();
   }

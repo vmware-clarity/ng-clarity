@@ -113,7 +113,8 @@ export class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterCon
   private readonly managerLoading: Signal<boolean>;
 
   readonly #loading = signal(false);
-  readonly #steps = signal<StepInternal[] | undefined>(undefined);
+  // Not equal to itself, so that setting the same array again re-renders the steps whose fields changed in place.
+  readonly #steps = signal<StepInternal[] | undefined>(undefined, { equal: () => false });
   readonly #activeTabStep = signal<Step>(<Step>{});
   // An assigned level holds until the next zoom change.
   readonly #zoomLevel: WritableSignal<ZoomLevel>;
@@ -132,6 +133,7 @@ export class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterCon
     this.managerLoading = toSignal(modelMgr.loading$.pipe(debounceTime(10)), { initialValue: false });
     const zoomLevel = zoomLevelOf(zoomLevelService);
     this.#zoomLevel = linkedSignal(() => zoomLevel() ?? ZoomLevel.none);
+    this.subscriptions.add(relevanceService.onStepRelevanceChange$().subscribe(() => this.#steps.set(this.#steps())));
     this.subscriptions.add(
       modelMgr.onModelChange$.subscribe((changes: ModelChange[]) => {
         this.onModelChange.emit(changes);

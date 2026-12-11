@@ -110,7 +110,8 @@ export class StepperComponent implements OnDestroy, AfterViewInit, AfterContentI
   private readonly managerLoading: Signal<boolean>;
 
   readonly #loading = signal(false);
-  readonly #steps = signal<StepInternal[]>([]);
+  // Not equal to itself, so that setting the same array again re-renders the steps whose fields changed in place.
+  readonly #steps = signal<StepInternal[]>([], { equal: () => false });
   readonly #activeStep = signal<Step | undefined>(undefined);
   readonly #activePage = signal<StepContainer | undefined>(undefined);
   readonly #errorActivatingStep = signal(false);
@@ -135,6 +136,7 @@ export class StepperComponent implements OnDestroy, AfterViewInit, AfterContentI
       })
     );
     this.managerLoading = toSignal(modelMgr.loading$, { initialValue: false });
+    this.subscriptions.add(relevanceService.onStepRelevanceChange$().subscribe(() => this.#steps.set(this.#steps())));
     this.subscriptions.add(
       stateService.onStepActivated$.subscribe((stepState: StepState) => {
         // When navigated back to a previous step and user clicks next without doing any changes
