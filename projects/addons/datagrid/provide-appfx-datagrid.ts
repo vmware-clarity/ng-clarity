@@ -1,0 +1,41 @@
+/*
+ * Copyright (c) 2016-2026 Broadcom. All Rights Reserved.
+ * The term "Broadcom" refers to Broadcom Inc. and/or its subsidiaries.
+ * This software is released under MIT license.
+ * The full license information can be found in LICENSE in the root directory of this project.
+ */
+
+import { EnvironmentProviders, makeEnvironmentProviders, Provider, Type } from '@angular/core';
+
+import { DatagridStrings } from './i18n/datagrid-strings.service';
+import { appfxDatagridErrorNotifiableToken, ErrorNotifiable } from './interfaces/tokens';
+
+/** App-level options of `appfx-datagrid`, for `provideAppfxDatagrid()`. */
+export interface AppfxDatagridOptions {
+  /** Shows the errors the datagrid can't recover from. */
+  errorNotifiable?: Type<ErrorNotifiable>;
+  /** Replaces the default strings, for example with a subclass of `DatagridStrings` that translates them. */
+  strings?: Type<DatagridStrings>;
+}
+
+/**
+ * Sets up `appfx-datagrid` for the application. Add it to the application providers:
+ *
+ * ```ts
+ * bootstrapApplication(App, {
+ *   providers: [provideAppfxDatagrid({ errorNotifiable: MyErrorNotifier, strings: MyDatagridStrings })],
+ * });
+ * ```
+ */
+export function provideAppfxDatagrid(options: AppfxDatagridOptions = {}): EnvironmentProviders {
+  const providers: Provider[] = [];
+
+  if (options.errorNotifiable) {
+    providers.push({ provide: appfxDatagridErrorNotifiableToken, useClass: options.errorNotifiable });
+  }
+  if (options.strings) {
+    providers.push({ provide: DatagridStrings, useClass: options.strings });
+  }
+
+  return makeEnvironmentProviders(providers);
+}

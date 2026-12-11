@@ -64,10 +64,16 @@
   <clr-toggle-container clrInline cds-layout="m-t:xs">
     <label>Footer model</label>
     @if (options.enableExport !== undefined) {
-      <clr-checkbox-wrapper>
+      <clr-toggle-wrapper>
         <input type="checkbox" clrToggle [(ngModel)]="options.enableExport" name="showExport" />
         <label>Enable export</label>
-      </clr-checkbox-wrapper>
+      </clr-toggle-wrapper>
+    }
+    @if (options.enableExport && options.simulateExportFailure !== undefined) {
+      <clr-toggle-wrapper>
+        <input type="checkbox" clrToggle [(ngModel)]="options.simulateExportFailure" name="simulateExportFailure" />
+        <label>Simulate export failure</label>
+      </clr-toggle-wrapper>
     }
 
     <clr-toggle-wrapper>
@@ -75,10 +81,10 @@
       <label>Show column toggle</label>
     </clr-toggle-wrapper>
 
-    <clr-checkbox-wrapper>
+    <clr-toggle-wrapper>
       <input type="checkbox" clrToggle [(ngModel)]="options.showFooter" name="showFooter" />
       <label>Show footer</label>
-    </clr-checkbox-wrapper>
+    </clr-toggle-wrapper>
   </clr-toggle-container>
 
   <clr-toggle-container clrInline cds-layout="m-t:xs">
