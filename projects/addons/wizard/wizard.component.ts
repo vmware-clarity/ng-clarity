@@ -25,7 +25,7 @@ import {
   ViewChildren,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
+import { ZoomLevel, zoomLevelOf, ZoomLevelService } from '@clr/addons/a11y';
 import { PropertyViewBuilder } from '@clr/addons/property-view';
 import {
   CloseHandler,
@@ -134,6 +134,7 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
   private retrySubscription?: Subscription;
   private summaryStep?: StepInternal;
   private readonly managerLoading: Signal<boolean>;
+  private readonly zoomLevel: Signal<ZoomLevel | undefined>;
 
   readonly #loading = signal(false);
   // Not equal to itself, so that setting the same array again re-renders the steps whose fields changed in place.
@@ -153,7 +154,7 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
     private relevanceService: RelevanceService,
     public configService: WorkflowConfigurationService,
     public workflowStrings: WorkflowStrings,
-    @Optional() private readonly zoomLevelService?: ZoomLevelService,
+    @Optional() zoomLevelService?: ZoomLevelService,
     /**
      * openModalComponent = undefined - Wizard is used without ModalService
      * openModalComponent = true  - opened using ModalService.openModalComponent API
@@ -167,6 +168,7 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
     }
 
     this.managerLoading = toSignal(modelMgr.loading$, { initialValue: false });
+    this.zoomLevel = zoomLevelOf(zoomLevelService);
     this.subscriptions.add(relevanceService.onStepRelevanceChange$().subscribe(() => this.#pages.set(this.#pages())));
 
     ClarityIcons.addIcons(dotCircleIcon);
@@ -215,7 +217,7 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
   }
 
   get currentZoomLevel(): ZoomLevel | undefined {
-    return this.zoomLevelService?.level();
+    return this.zoomLevel();
   }
 
   get pagesInternal(): StepInternal[] {

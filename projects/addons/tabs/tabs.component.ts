@@ -25,7 +25,7 @@ import {
   ViewChildren,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
+import { ZoomLevel, zoomLevelOf, ZoomLevelService } from '@clr/addons/a11y';
 import {
   InjectPropertiesResult,
   ModelChange,
@@ -108,6 +108,7 @@ export class TabsComponent implements OnChanges, AfterViewInit, AfterContentInit
   private retrySubscription?: Subscription;
   private stepsValidationMap = new Map<Step, Observable<boolean>>();
   private readonly managerLoading: Signal<boolean>;
+  private readonly zoomLevel: Signal<ZoomLevel | undefined>;
 
   readonly #loading = signal(false);
   // Not equal to itself, so that setting the same array again re-renders the steps whose fields changed in place.
@@ -123,9 +124,10 @@ export class TabsComponent implements OnChanges, AfterViewInit, AfterContentInit
     private cdr: ChangeDetectorRef,
     public workflowStrings: WorkflowStrings,
     public configService: WorkflowConfigurationService,
-    @Optional() private readonly zoomLevelService?: ZoomLevelService
+    @Optional() zoomLevelService?: ZoomLevelService
   ) {
     this.managerLoading = toSignal(modelMgr.loading$.pipe(debounceTime(10)), { initialValue: false });
+    this.zoomLevel = zoomLevelOf(zoomLevelService);
     this.subscriptions.add(relevanceService.onStepRelevanceChange$().subscribe(() => this.#steps.set(this.#steps())));
     this.subscriptions.add(
       modelMgr.onModelChange$.subscribe((changes: ModelChange[]) => {
@@ -215,7 +217,7 @@ export class TabsComponent implements OnChanges, AfterViewInit, AfterContentInit
   }
 
   get currentZoomLevel(): ZoomLevel {
-    return this.zoomLevelService?.level() ?? ZoomLevel.none;
+    return this.zoomLevel() ?? ZoomLevel.none;
   }
 
   get showTabContent(): boolean {

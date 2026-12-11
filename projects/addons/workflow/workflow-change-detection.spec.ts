@@ -20,7 +20,7 @@ import {
   WorkflowModelManager,
 } from '@clr/addons/var';
 import { delay, renderFixture } from '@clr/angular/utils/testing';
-import { Observable, Subject } from 'rxjs';
+import { BehaviorSubject, Observable, Subject } from 'rxjs';
 
 import { AppfxWorkflowsModule } from './appfx-workflows.module';
 
@@ -284,6 +284,31 @@ describe('workflow change detection', () => {
         expect(fixture.nativeElement.querySelector(zoomed[name])).toBeNull();
 
         zoomLevelService.resizeSubject.next(ZoomLevel.x2);
+        await fixture.whenStable();
+
+        expect(fixture.nativeElement.querySelector(zoomed[name])).not.toBeNull();
+      });
+
+      it(`updates appfx-${name} from a ZoomLevelService double without level`, async () => {
+        @Component({
+          selector: 'zoom-host',
+          changeDetection: ChangeDetectionStrategy.OnPush,
+          imports: [AppfxWorkflowsModule],
+          template: zoomTemplate[name],
+        })
+        class ZoomHost {
+          readonly state = inject(WorkflowState);
+        }
+        const onChange = new BehaviorSubject(ZoomLevel.none);
+        TestBed.configureTestingModule({
+          imports: [AppfxWorkflowsModule],
+          providers: [{ provide: WorkflowState, useValue: new WorkflowState() }],
+        });
+        TestBed.overrideProvider(ZoomLevelService, { useValue: { onChange } });
+        const fixture = TestBed.createComponent(ZoomHost);
+        await fixture.whenStable();
+
+        onChange.next(ZoomLevel.x2);
         await fixture.whenStable();
 
         expect(fixture.nativeElement.querySelector(zoomed[name])).not.toBeNull();
