@@ -164,9 +164,9 @@ Providing `DatagridStrings` yourself still works.
 
 ## Zoom level and OnPush (Addons)
 
-`ZoomLevelService` from `@clr/addons/a11y` has a new `level` signal. Components that render the zoom level read it, so
-a test double for `ZoomLevelService` must provide `level` as well as `onChange`. `ZoomLevelServiceMock` from
-`@clr/addons/testing` provides both.
+`ZoomLevelService` from `@clr/addons/a11y` has a new `level` signal. Components that render the zoom level read it,
+and fall back to `onChange` for a test double that has no `level`. `ZoomLevelServiceMock` from `@clr/addons/testing`
+provides both.
 
 The following members have been removed:
 
