@@ -5,6 +5,7 @@ import * as i0 from "@angular/core";
 import { AfterViewInit, ChangeDetectorRef, ElementRef, OnDestroy, OnInit, PipeTransform, Type } from "@angular/core";
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
 import * as i2 from "@angular/common";
+import { Observable } from "rxjs";
 export declare class IconHtmlPipe implements PipeTransform {
   private sanitizer;
   constructor(sanitizer: DomSanitizer);
@@ -149,11 +150,16 @@ export declare class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
  *
  * @privateRemarks
  *
- * The icon registry is private to the module. There is no way to access it directly
- * outside of the module.
+ * The icon registry is private to the class. There is no way to access it directly
+ * outside the class.
  *
  */
 export declare class ClarityIcons {
+  /**
+   * Emits every time icons or aliases are added. Read the new shapes with `getIconShape` or `registry`.
+   */
+  static readonly updates: Observable<void>;
+  private static _registry;
   /**
    * Returns a readonly reference of the icon registry.
    */
@@ -171,12 +177,13 @@ export declare class ClarityIcons {
    * @description
    * Use `addIcons` instead of `addAliases`
    *
-   * This method is a backwords compatibility function to the old API
+   * This method is a backwards compatibility function to the old API
    *
    * The team will revisit this method for possible deprecation.
    */
   static addAliases(...aliases: IconAlias[]): void;
   static getIconNameFromShape(iconShape: IconShapeTuple): string;
+  private static setRegistry;
 }
 export declare function renderIcon(shapeOrStringIcon: IconShapeCollection | string): string | IconShapeCollection;
 export declare const unknownIconName = "unknown";

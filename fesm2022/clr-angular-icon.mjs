@@ -159,72 +159,6 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}]
 });
-const stateUpdates = new Subject();
-stateUpdates.listener = document.addEventListener("CDS_STATE_UPDATE", (e) => stateUpdates.next(e.detail));
-var GlobalStateService = class GlobalStateService {
-	static {
-		this.stateUpdates = stateUpdates.asObservable();
-	}
-	static get state() {
-		this.setupCDSGlobal();
-		return window.CDS._state;
-	}
-	static getValue(key) {
-		return GlobalStateService.state[key];
-	}
-	static setValue(key, val) {
-		GlobalStateService.state[key] = val;
-	}
-	static log() {
-		console.log(JSON.stringify(GlobalStateService.state, null, 2));
-	}
-	static setupCDSGlobal() {
-		if (window != null) {
-			this.initializeCDSGlobal();
-			this.intializeCDSStateProxy();
-		}
-	}
-	static initializeCDSGlobal() {
-		window.CDS = window.CDS || {
-			_isStateProxied: false,
-			_state: { iconRegistry: {} },
-			getDetails: this.getDetails,
-			logDetails: this.logDetails
-		};
-	}
-	static resetCDSGlobal() {
-		window.CDS = {
-			_isStateProxied: false,
-			_state: { iconRegistry: {} },
-			getDetails: this.getDetails,
-			logDetails: this.logDetails
-		};
-	}
-	static intializeCDSStateProxy() {
-		if (!window.CDS._isStateProxied) {
-			window.CDS._isStateProxied = true;
-			window.CDS._state = new Proxy(window.CDS._state, { set: (target, key, value) => {
-				const detail = {
-					key,
-					prev: window.CDS._state[key],
-					current: value
-				};
-				target[key] = value;
-				document.dispatchEvent(new CustomEvent("CDS_STATE_UPDATE", { detail }));
-				return true;
-			} });
-		}
-	}
-	static getDetails() {
-		return { state: {
-			...window.CDS._state,
-			iconRegistry: Object.keys(window.CDS._state.iconRegistry)
-		} };
-	}
-	static logDetails() {
-		console.log(JSON.stringify(this.getDetails(), null, 2));
-	}
-};
 /* @__NO_SIDE_EFFECTS__ */
 function renderIcon(shapeOrStringIcon) {
 	return shapeOrStringIcon;
@@ -232,35 +166,51 @@ function renderIcon(shapeOrStringIcon) {
 const icon$423 = { outline: "<circle class=\"cds-internal-dot-3\" cx=\"31.1\" cy=\"18\" r=\"2.9\"/><circle class=\"cds-internal-dot-2\" cx=\"18\" cy=\"18\" r=\"2.9\"/><circle class=\"cds-internal-dot-1\" cx=\"4.9\" cy=\"18\" r=\"2.9\"/>" };
 const unknownIconName = "unknown";
 const unknownIcon = [unknownIconName, /* @__PURE__ */ renderIcon(icon$423)];
+const registryUpdates = new Subject();
 var ClarityIcons = class ClarityIcons {
+	static {
+		this.updates = registryUpdates.asObservable();
+	}
+	static {
+		this._registry = {};
+	}
 	static get registry() {
 		return {
 			unknown: unknownIcon[1],
-			...GlobalStateService.state.iconRegistry
+			...ClarityIcons._registry
 		};
 	}
 	static getIconShape(name) {
-		const iconRegistry = GlobalStateService.state.iconRegistry;
-		if (name in iconRegistry) return iconRegistry[name];
+		const iconRegistry = ClarityIcons._registry;
+		if (Object.hasOwn(iconRegistry, name)) return iconRegistry[name];
 		return name === "unknown" ? unknownIcon[1] : void 0;
 	}
 	static addIcons(...shapes) {
-		const currentRegistry = GlobalStateService.state.iconRegistry;
-		GlobalStateService.setValue("iconRegistry", {
+		const currentRegistry = ClarityIcons._registry;
+		const newShapes = shapes.filter(([name]) => !Object.hasOwn(currentRegistry, name));
+		if (!newShapes.length) return;
+		ClarityIcons.setRegistry({
 			...currentRegistry,
-			...Object.fromEntries(shapes.filter(([name]) => !currentRegistry[name]))
+			...Object.fromEntries(newShapes)
 		});
 	}
 	static addAliases(...aliases) {
-		const currentGlobalRegistry = GlobalStateService.state.iconRegistry;
-		const newAliases = aliases.filter(([name]) => ClarityIcons.getIconShape(name)).map(([name, aliasNames]) => aliasNames.map((alias) => [alias, ClarityIcons.getIconShape(name)]));
-		GlobalStateService.setValue("iconRegistry", {
-			...currentGlobalRegistry,
-			...Object.fromEntries(newAliases.flat())
+		const newAliases = aliases.flatMap(([name, aliasNames]) => {
+			const shape = ClarityIcons.getIconShape(name);
+			return shape ? aliasNames.map((alias) => [alias, shape]) : [];
+		}).filter(([alias, shape]) => ClarityIcons.getIconShape(alias) !== shape);
+		if (!newAliases.length) return;
+		ClarityIcons.setRegistry({
+			...ClarityIcons._registry,
+			...Object.fromEntries(newAliases)
 		});
 	}
 	static getIconNameFromShape(iconShape) {
 		return iconShape[0];
+	}
+	static setRegistry(registry) {
+		ClarityIcons._registry = registry;
+		registryUpdates.next();
 	}
 };
 var SizeUpdateStrategies;
@@ -464,8 +414,8 @@ var ClrIcon = class ClrIcon {
 	}
 	ngOnInit() {
 		this.updateIcon();
-		this.subscription = GlobalStateService.stateUpdates.subscribe((update) => {
-			if (update.key === "iconRegistry" && ClarityIcons.getIconShape(this.shape) && this._priorShape !== this.shape) {
+		this.subscription = ClarityIcons.updates.subscribe(() => {
+			if (ClarityIcons.getIconShape(this.shape) && this._priorShape !== this.shape) {
 				this._priorShape = this.shape;
 				this.updateIcon();
 			}

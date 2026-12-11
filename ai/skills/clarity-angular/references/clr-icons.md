@@ -59,6 +59,18 @@ ClarityIcons.addAliases(['home', ['dashboard']], ['cog', ['preferences']]);
 
 Shape names must be unique. Collections already register built-in aliases (e.g. `cog` as `settings`).
 
+Register shapes once at startup. The registry belongs to this copy of `@clr/angular`, so it is not shared with `@cds/core` or with other bundled copies on the page. There is no `window.CDS` global, so register every shape your app uses through Clarity.
+
+### Reacting to registrations
+
+`<clr-icon>` re-renders by itself when its shape is registered later. Your own code that reads shapes can subscribe to `ClarityIcons.updates`. It emits no value after each `addIcons` or `addAliases` call, so read the shape at that point:
+
+```ts
+ClarityIcons.updates.pipe(takeUntilDestroyed()).subscribe(() => {
+  this.logo = ClarityIcons.getIconShape('my-logo');
+});
+```
+
 ## Accessibility
 
 ```html
