@@ -51,7 +51,7 @@ export declare class ResponsiveNavCodes {
 export declare class ClrHeader implements OnDestroy {
   private responsiveNavService;
   commonStrings: ClrCommonStringsService;
-  role: string | undefined;
+  role: string;
   openNavLevel: number | null;
   responsiveNavCodes: typeof ResponsiveNavCodes;
   private _subscription;

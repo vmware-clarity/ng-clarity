@@ -62,7 +62,7 @@ export declare class ClrTooltipContent implements OnInit {
   private _size;
   constructor(parentHost: ElementRef<HTMLElement>, tooltipIdService: TooltipIdService, el: ElementRef, renderer: Renderer2, popoverService: ClrPopoverService, tooltipMouseService: TooltipMouseService, popoverContent: ClrPopoverContent);
   get id(): string;
-  set id(value: string | null | undefined);
+  set id(value: string);
   get position(): string | ClrPopoverPosition;
   set position(value: string | ClrPopoverPosition);
   get size(): string;

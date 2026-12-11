@@ -1612,7 +1612,7 @@ export declare class ClrDatagrid<T = any> implements AfterContentInit, AfterView
   /**
    * Array of all selected items
    */
-  set selected(value: T[] | null | undefined);
+  set selected(value: T[] | undefined);
   set clrDgPreserveSelection(state: boolean);
   /**
    * @deprecated since 2.0, remove in 3.0
