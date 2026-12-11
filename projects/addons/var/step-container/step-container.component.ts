@@ -131,7 +131,7 @@ export class StepContainerComponent implements OnInit, OnDestroy {
   private loadErrorComponent(error: ActivationError): void {
     this.componentContainer.clear();
     const cr = this.componentContainer.createComponent(ErrorComponent);
-    cr.setInput('error', error);
+    cr.instance.error = error;
     this.pageComponent = cr.instance;
     this.retrySubscription = cr.instance.onRetry.pipe(take(1)).subscribe(() => this.onRetry.emit(this.step));
   }
