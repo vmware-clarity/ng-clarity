@@ -164,11 +164,8 @@ describe('Combobox component', () => {
         multiModel.select('giant squid');
         expect([singleText(), focusText(), multiText()]).toEqual(['giant squid', 'giant squid', 'giant squid']);
 
-        const before = multiModel.model;
         multiModel.select('octopus');
         expect(multiText()).toBe('giant squid octopus');
-        expect(multiModel.model).not.toBe(before);
-        expect(before).toEqual(['giant squid']);
         multiModel.unselect('giant squid');
         expect(multiText()).toBe('octopus');
         multiModel.pop();

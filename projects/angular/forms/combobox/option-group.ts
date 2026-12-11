@@ -29,7 +29,7 @@ export class ClrOptionGroup<T> {
 
   protected labelId = uniqueIdFactory();
 
-  private readonly _label = signal<string>(undefined);
+  private readonly _label = signal('');
 
   @Input('clrOptionGroupLabel')
   get label(): string {

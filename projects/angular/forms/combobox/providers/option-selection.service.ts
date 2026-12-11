@@ -21,7 +21,7 @@ export class OptionSelectionService<T> {
   private readonly _loading = signal(false);
   private readonly _editable = signal(false);
   private readonly _showSelectAll = signal(false);
-  private readonly _selectionModel = signal<ComboboxModel<T>>(undefined);
+  private readonly _selectionModel = signal<ComboboxModel<T> | undefined>(undefined);
   private readonly _currentInput = signal('');
   private readonly _displayField = signal<string | undefined>(undefined);
   private _inputChanged = new BehaviorSubject('');
@@ -53,8 +53,9 @@ export class OptionSelectionService<T> {
     this._showSelectAll.set(value);
   }
 
-  get selectionModel() {
-    return this._selectionModel();
+  // Set by the combobox in its constructor, before anything reads it.
+  get selectionModel(): ComboboxModel<T> {
+    return this._selectionModel() as ComboboxModel<T>;
   }
   set selectionModel(model: ComboboxModel<T>) {
     this._selectionModel.set(model);

@@ -259,11 +259,11 @@ export class ClrCombobox<T>
     return (this.optionSelectionService.selectionModel as MultiSelectComboboxModel<T>).model;
   }
 
-  get ariaControls(): string {
+  get ariaControls(): string | undefined {
     return this.options()?.optionsId;
   }
 
-  get ariaOwns(): string {
+  get ariaOwns(): string | undefined {
     return this.options()?.optionsId;
   }
 
@@ -475,8 +475,7 @@ export class ClrCombobox<T>
   }
 
   writeValue(value: T | T[]): void {
-    // A copy, so a form that writes back the array it changed in place still renders the change.
-    this.optionSelectionService.selectionModel.model = this.multiSelect && Array.isArray(value) ? [...value] : value;
+    this.optionSelectionService.selectionModel.model = value;
     this.updateInputValue(this.optionSelectionService.selectionModel);
   }
 

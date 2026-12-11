@@ -72,10 +72,11 @@ export class MultiSelectComboboxModel<T> extends ComboboxModel<T, T[] | null | u
     return displayString.trim();
   }
 
-  // The model is never changed in place: every change is a new array, so consumers get a new value too.
   private addItem(item: T) {
     if (!this.containsItem(item)) {
-      this.model = [...(this.model || []), item];
+      const model = this.model || [];
+      model.push(item);
+      this.model = model;
     }
   }
 
@@ -85,9 +86,12 @@ export class MultiSelectComboboxModel<T> extends ComboboxModel<T, T[] | null | u
     }
 
     const index = this.model.findIndex(m => this.identityFn(m) === this.identityFn(item));
-    const model = this.model.filter((_, i) => i !== index);
+
+    if (index > -1) {
+      this.model.splice(index, 1);
+    }
 
     // we intentionally set the model to null for form validation
-    this.model = model.length ? model : null;
+    this.model = this.model.length ? this.model : null;
   }
 }

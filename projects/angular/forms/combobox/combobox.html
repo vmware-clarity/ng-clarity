@@ -43,7 +43,7 @@ width of the component, after being wrapped to a new line -->
             clrKeyFocusItem
             type="button"
             class="clr-combobox-remove-btn"
-            [disabled]="controlState().disabled ? true : null"
+            [disabled]="controlState().disabled"
             [attr.aria-label]="commonStrings.keys.comboboxDelete + ' ' + optionSelectionService.selectionModel.toString(displayField, i)"
             (click)="unselect(item)"
           >
@@ -138,7 +138,7 @@ width of the component, after being wrapped to a new line -->
     aria-autocomplete="list"
     autocomplete="off"
     [attr.aria-invalid]="controlState().invalid ? true : null"
-    [disabled]="controlState().disabled ? true : null"
+    [disabled]="controlState().disabled"
     [attr.aria-activedescendant]="getActiveDescendant()"
     [attr.placeholder]="placeholder"
   />

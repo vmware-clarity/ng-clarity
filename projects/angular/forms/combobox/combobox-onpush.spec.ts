@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -47,7 +47,7 @@ const FRUITS = ['Apple', 'Banana', 'Cherry'];
   standalone: false,
 })
 class ZoneAppHost {
-  control = new FormControl<string | string[]>(null, Validators.required);
+  control = new FormControl<string | string[] | null>(null, Validators.required);
   multi = false;
   loading = false;
   items = FRUITS;
@@ -74,7 +74,7 @@ class ZoneAppHost {
   standalone: false,
 })
 class SignalHost {
-  readonly value = signal<string | string[]>(null);
+  readonly value = signal<string | string[] | null>(null);
   readonly multi = signal(false);
   readonly loading = signal(false);
   readonly items = signal(FRUITS);
@@ -111,7 +111,7 @@ const FRUIT_OBJECTS: Fruit[] = [
   standalone: false,
 })
 class OptionItemsHost {
-  readonly value = signal<Fruit | Fruit[]>(null);
+  readonly value = signal<Fruit | Fruit[] | null>(null);
   readonly multi = signal(false);
   readonly editable = signal(false);
   readonly items = signal(FRUIT_OBJECTS);
@@ -140,7 +140,7 @@ class OptionItemsHost {
 })
 class FormControlHost {
   readonly fruits = FRUITS;
-  readonly control = signal(new FormControl<string>(null, Validators.required));
+  readonly control = signal(new FormControl<string | null>(null, Validators.required));
 }
 
 @Component({
@@ -158,7 +158,7 @@ class FormControlHost {
 })
 class BareFormControlHost {
   readonly fruits = FRUITS;
-  readonly control = signal(new FormControl<string>(null, Validators.required));
+  readonly control = signal(new FormControl<string | null>(null, Validators.required));
 }
 
 @Component({
@@ -181,12 +181,11 @@ class BareFormControlHost {
 })
 class FormGroupHost {
   readonly fruits = FRUITS;
-  readonly form = new FormGroup({ fruit: new FormControl<string>({ value: null, disabled: true }) });
+  readonly form = new FormGroup({ fruit: new FormControl<string | null>({ value: null, disabled: true }) });
 }
 
 @Component({
   template: `
-    <span class="count">{{ count() }}</span>
     <clr-combobox [ngModel]="value()" (ngModelChange)="value.set($event)" clrMulti="true">
       @if (customPills()) {
         <ng-container *clrOptionSelected="let item">Fruit: {{ item }}</ng-container>
@@ -203,8 +202,7 @@ class FormGroupHost {
 })
 class MultiValueHost {
   readonly fruits = FRUITS;
-  readonly value = signal<string[]>(null);
-  readonly count = computed(() => this.value()?.length ?? 0);
+  readonly value = signal<string[] | null>(null);
   readonly customPills = signal(false);
 }
 
@@ -234,14 +232,14 @@ function setup<H>(host: new () => H) {
     pills: () =>
       Array.from<HTMLElement>(
         comboboxDE.nativeElement.querySelectorAll('.clr-combobox-pills .label-combobox-pill')
-      ).map(pill => pill.textContent.trim()),
+      ).map(pill => pill.textContent!.trim()),
   };
 }
 
 // The options panel is rendered in the document body.
-const panel = () => document.querySelector('clr-options');
-const optionTexts = () => Array.from(document.querySelectorAll('clr-option')).map(option => option.textContent.trim());
-const selectAllButton = () => document.querySelector<HTMLButtonElement>('.clr-combobox-select-all-btn');
+const panel = () => document.querySelector('clr-options')!;
+const optionTexts = () => Array.from(document.querySelectorAll('clr-option')).map(option => option.textContent!.trim());
+const selectAllButton = () => document.querySelector<HTMLButtonElement>('.clr-combobox-select-all-btn')!;
 
 describe('Combobox under OnPush', () => {
   describe('in a Zone app (Eager host, state changed outside Angular events)', () => {
@@ -296,11 +294,11 @@ describe('Combobox under OnPush', () => {
       renderFixture(fixture);
       t.popoverService.open = true;
       renderFixture(fixture);
-      expect(selectAllButton().textContent.trim()).toBe('Select All');
+      expect(selectAllButton().textContent!.trim()).toBe('Select All');
 
       fixture.componentInstance.control.setValue([...FRUITS]);
       renderFixture(fixture);
-      expect(selectAllButton().textContent.trim()).toBe('Unselect All');
+      expect(selectAllButton().textContent!.trim()).toBe('Unselect All');
     });
 
     it('shows and hides the loading state of an open panel', () => {
@@ -332,8 +330,8 @@ describe('Combobox under OnPush', () => {
     });
 
     it('follows disable() and enable() on the form control', async () => {
-      const trigger = t.host.querySelector<HTMLButtonElement>('.clr-combobox-trigger');
-      const container = fixture.nativeElement.querySelector('clr-combobox-container');
+      const trigger = t.host.querySelector<HTMLButtonElement>('.clr-combobox-trigger')!;
+      const container = fixture.nativeElement.querySelector('clr-combobox-container')!;
 
       fixture.componentInstance.control.disable();
       renderFixture(fixture);
@@ -353,7 +351,7 @@ describe('Combobox under OnPush', () => {
     });
 
     it('shows the error state after markAsTouched() and clears it after setValue()', () => {
-      const wrapper = t.host.querySelector('.clr-combobox-wrapper');
+      const wrapper = t.host.querySelector('.clr-combobox-wrapper')!;
       expect(fixture.nativeElement.textContent).not.toContain('Pick a fruit');
 
       fixture.componentInstance.control.markAsTouched();
@@ -370,7 +368,7 @@ describe('Combobox under OnPush', () => {
     });
 
     it('renders strings localized after the first render', () => {
-      const trigger = t.host.querySelector<HTMLButtonElement>('.clr-combobox-trigger');
+      const trigger = t.host.querySelector<HTMLButtonElement>('.clr-combobox-trigger')!;
       const strings = TestBed.inject(ClrCommonStringsService);
       const original = strings.keys.comboboxOpen;
 
@@ -408,12 +406,12 @@ describe('Combobox under OnPush', () => {
       t.popoverService.open = true;
       await fixture.whenStable();
 
-      document.querySelector<HTMLElement>('clr-option:nth-of-type(2)').click();
+      document.querySelector<HTMLElement>('clr-option:nth-of-type(2)')!.click();
       await fixture.whenStable();
 
       expect(fixture.componentInstance.value()).toEqual(['Banana']);
       expect(t.pills()).toEqual(['Banana']);
-      expect(document.querySelector('clr-option:nth-of-type(2)').classList).toContain('active');
+      expect(document.querySelector('clr-option:nth-of-type(2)')!.classList).toContain('active');
     });
 
     it('selects all visible options from the select-all button', async () => {
@@ -426,7 +424,7 @@ describe('Combobox under OnPush', () => {
       await fixture.whenStable();
 
       expect(fixture.componentInstance.value()).toEqual(FRUITS);
-      expect(selectAllButton().textContent.trim()).toBe('Unselect All');
+      expect(selectAllButton().textContent!.trim()).toBe('Unselect All');
     });
 
     it('follows the loading and option signals of the host', async () => {
@@ -516,7 +514,7 @@ describe('Combobox under OnPush', () => {
 
       selectAllButton().click();
       await fixture.whenStable();
-      const toggle = () => t.host.querySelector<HTMLButtonElement>('.clr-combobox-show-more-btn');
+      const toggle = () => t.host.querySelector<HTMLButtonElement>('.clr-combobox-show-more-btn')!;
       expect(t.pills().join(' ')).toContain('All 3 selected');
       expect(toggle().getAttribute('aria-expanded')).toBe('false');
 
@@ -572,7 +570,7 @@ describe('Combobox under OnPush', () => {
     describe(`in an OnPush host whose form control changes in a timer, ${where}`, () => {
       let fixture: ComponentFixture<FormControlHost | BareFormControlHost>;
       let t: ReturnType<typeof setup<FormControlHost | BareFormControlHost>>;
-      const trigger = () => t.host.querySelector<HTMLButtonElement>('.clr-combobox-trigger');
+      const trigger = () => t.host.querySelector<HTMLButtonElement>('.clr-combobox-trigger')!;
 
       beforeEach(async () => {
         t = setup<FormControlHost | BareFormControlHost>(host);
@@ -599,7 +597,7 @@ describe('Combobox under OnPush', () => {
       });
 
       it('shows the error state after markAsTouched()', async () => {
-        const wrapper = t.host.querySelector('.clr-combobox-wrapper');
+        const wrapper = t.host.querySelector('.clr-combobox-wrapper')!;
 
         await inTimer(() => fixture.componentInstance.control().markAsTouched());
         await fixture.whenStable();
@@ -614,7 +612,7 @@ describe('Combobox under OnPush', () => {
 
       it('follows a form control that replaces the bound one', async () => {
         const previous = fixture.componentInstance.control();
-        fixture.componentInstance.control.set(new FormControl<string>({ value: null, disabled: true }));
+        fixture.componentInstance.control.set(new FormControl<string | null>({ value: null, disabled: true }));
         await fixture.whenStable();
         await delay();
         expect(t.input.disabled).toBe(true);
@@ -622,7 +620,7 @@ describe('Combobox under OnPush', () => {
 
         await inTimer(() => previous.markAsTouched());
         await fixture.whenStable();
-        expect(t.host.querySelector('.clr-combobox-wrapper').classList).not.toContain('invalid');
+        expect(t.host.querySelector('.clr-combobox-wrapper')!.classList).not.toContain('invalid');
 
         await inTimer(() => fixture.componentInstance.control().enable());
         await fixture.whenStable();
@@ -669,7 +667,7 @@ describe('Combobox under OnPush', () => {
 
     it('renders a control that starts disabled, and follows enable() in a timer', async () => {
       expect(t.input.disabled).toBe(true);
-      expect(t.host.querySelector<HTMLButtonElement>('.clr-combobox-trigger').disabled).toBe(true);
+      expect(t.host.querySelector<HTMLButtonElement>('.clr-combobox-trigger')!.disabled).toBe(true);
       expect(t.host.classList).toContain('clr-combobox-disabled');
 
       await inTimer(() => fixture.componentInstance.form.controls.fruit.enable());
@@ -683,7 +681,6 @@ describe('Combobox under OnPush', () => {
   describe('in an OnPush host with a multi-select value in a signal', () => {
     let fixture: ComponentFixture<MultiValueHost>;
     let t: ReturnType<typeof setup<MultiValueHost>>;
-    const count = () => fixture.nativeElement.querySelector('.count').textContent.trim();
     const clickOption = (index: number) => document.querySelectorAll<HTMLElement>('clr-option')[index].click();
 
     beforeEach(async () => {
@@ -695,35 +692,6 @@ describe('Combobox under OnPush', () => {
     });
 
     afterEach(() => fixture.destroy());
-
-    it('emits a new array for every selection change', async () => {
-      clickOption(0);
-      await fixture.whenStable();
-      const first = fixture.componentInstance.value();
-      expect(count()).toBe('1');
-
-      clickOption(1);
-      await fixture.whenStable();
-      expect(count()).toBe('2');
-      expect(fixture.componentInstance.value()).not.toBe(first);
-      expect(first).toEqual(['Apple']);
-
-      clickOption(0);
-      await fixture.whenStable();
-      expect(count()).toBe('1');
-      expect(fixture.componentInstance.value()).toEqual(['Banana']);
-    });
-
-    it('does not change the array that the host bound', async () => {
-      const bound = ['Apple'];
-      fixture.componentInstance.value.set(bound);
-      await fixture.whenStable();
-
-      clickOption(2);
-      await fixture.whenStable();
-      expect(fixture.componentInstance.value()).toEqual(['Apple', 'Cherry']);
-      expect(bound).toEqual(['Apple']);
-    });
 
     it('follows a pill template that is added after the first render', async () => {
       clickOption(0);

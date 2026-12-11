@@ -41,8 +41,8 @@ export class ClrOption<T> implements OnInit {
   // A proxy with only the necessary data to be used for a11y and the focus handler service.
   optionProxy: OptionProxy<T> = new OptionProxy<T>(null, null);
 
-  private readonly _id = signal<string>(undefined);
-  private readonly _value = signal<T>(undefined);
+  private readonly _id = signal('');
+  private readonly _value = signal<T | undefined>(undefined);
 
   constructor(
     public elRef: ElementRef<HTMLElement>,
@@ -64,7 +64,7 @@ export class ClrOption<T> implements OnInit {
 
   @Input('clrValue')
   get value(): T {
-    return this._value();
+    return this._value() as T;
   }
   set value(value: T) {
     this._value.set(value);

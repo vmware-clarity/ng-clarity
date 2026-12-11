@@ -13,11 +13,12 @@ export type ClrComboboxResolverFunction<T> = (input: string) => T;
 
 export abstract class ComboboxModel<T, M = T | T[] | null | undefined> {
   displayField?: string;
-  private readonly _model = signal<M>(undefined);
+  // Every write notifies, because the multi-select model changes its array in place.
+  private readonly _model = signal<M | undefined>(undefined, { equal: () => false });
   private readonly _identityFn = signal<ClrComboboxIdentityFunction<T>>(item => item);
 
   get model(): M {
-    return this._model();
+    return this._model() as M;
   }
   set model(model: M) {
     this._model.set(model);
