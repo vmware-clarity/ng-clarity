@@ -9,13 +9,17 @@ import {
   AfterViewInit,
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   EventEmitter,
+  inject,
   Input,
   OnInit,
   Output,
+  signal,
   ViewChild,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ClrDatagridFilterInterface, ClrDatagridStringFilterInterface } from '@clr/angular/data/datagrid';
 import { ClrPopoverService } from '@clr/angular/popover/common';
 import { asyncScheduler, Subject } from 'rxjs';
@@ -41,7 +45,7 @@ import { DatagridStrings } from '../i18n/datagrid-strings.service';
       />
     </clr-input-container>
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DatagridFilterComponent implements ClrDatagridFilterInterface<any>, OnInit, AfterViewInit {
   @Input() filterValue: any;
@@ -50,24 +54,36 @@ export class DatagridFilterComponent implements ClrDatagridFilterInterface<any>,
   @Output() filterValueChange: EventEmitter<any> = new EventEmitter<any>();
   @ViewChild('input') input!: ElementRef;
 
-  value!: string;
   changes = new Subject<any>();
+
+  readonly #destroyRef = inject(DestroyRef);
+  // A signal, so that a value set from code (for example a reset through `@ViewChild`) shows in the OnPush input.
+  readonly #value = signal('');
 
   constructor(
     public dgStrings: DatagridStrings,
     private popoverService: ClrPopoverService
   ) {}
 
+  get value(): string {
+    return this.#value();
+  }
+  set value(value: string) {
+    this.#value.set(value);
+  }
+
   ngOnInit() {
     this.value = this.filterValue || '';
   }
 
   ngAfterViewInit() {
-    this.popoverService.openChange.pipe(observeOn(asyncScheduler)).subscribe(openChange => {
-      if (openChange) {
-        this.input.nativeElement.focus();
-      }
-    });
+    this.popoverService.openChange
+      .pipe(observeOn(asyncScheduler), takeUntilDestroyed(this.#destroyRef))
+      .subscribe(openChange => {
+        if (openChange) {
+          this.input.nativeElement.focus();
+        }
+      });
   }
 
   onKey(event: any) {

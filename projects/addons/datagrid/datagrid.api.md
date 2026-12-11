@@ -67,6 +67,7 @@ import { ReplaySubject } from 'rxjs';
 import { SafeHtml } from '@angular/platform-browser';
 import { ScrollDispatcher } from '@angular/cdk/scrolling';
 import { SelectMultipleControlValueAccessor } from '@angular/forms';
+import { Signal } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
 import { Subscription } from 'rxjs';
@@ -786,7 +787,8 @@ export class DatagridFilterComponent implements ClrDatagridFilterInterface<any>,
     // (undocumented)
     stringFilterType?: ClrDatagridStringFilterInterface<any>;
     // (undocumented)
-    value: string;
+    get value(): string;
+    set value(value: string);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<DatagridFilterComponent, "appfx-datagrid-filter", never, {
         "filterValue": {

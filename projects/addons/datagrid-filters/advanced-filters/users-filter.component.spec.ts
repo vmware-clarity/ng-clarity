@@ -6,7 +6,6 @@
  */
 
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ClrCheckboxModule, ClrInputModule, ClrRadioModule, ClrSelectModule } from '@clr/angular/forms';
@@ -26,7 +25,6 @@ describe('UsersFilterComponent', () => {
   let component: UsersFilterComponent;
   let fixture: ComponentFixture<UsersFilterComponent>;
   let userServiceMock: any;
-  let cdrMock: any;
   let datagridFiltersStrings: DatagridFiltersStrings;
 
   const exampleDomain = 'example.com';
@@ -48,10 +46,6 @@ describe('UsersFilterComponent', () => {
       searchUsers: vi.fn().mockReturnValue(of(mockUsers)),
     };
 
-    cdrMock = {
-      markForCheck: vi.fn().mockName('ChangeDetectorRef.markForCheck'),
-    };
-
     await TestBed.configureTestingModule({
       declarations: [UsersFilterComponent, FilterFormComponent],
       imports: [
@@ -69,7 +63,6 @@ describe('UsersFilterComponent', () => {
         FormBuilder,
         { provide: DatagridFiltersUserService, useValue: userServiceMock },
         DatagridFiltersStrings,
-        { provide: ChangeDetectorRef, useValue: cdrMock },
       ],
     }).compileComponents();
     datagridFiltersStrings = TestBed.inject(DatagridFiltersStrings);
@@ -93,7 +86,7 @@ describe('UsersFilterComponent', () => {
     it('should initialize form and load domains on init', () => {
       expect(component.usersSelectionForm).toBeDefined();
       expect(userServiceMock.getDomains).toHaveBeenCalled();
-      expect(component.domains).toEqual(mockDomains);
+      expect(component.domains()).toEqual(mockDomains);
       // Should select first domain by default if none selected
       expect(component.usersSelectionForm.get('domain')?.value).toEqual(mockDomains[0]);
     });
@@ -116,10 +109,9 @@ describe('UsersFilterComponent', () => {
       await vi.advanceTimersByTimeAsync(1);
       await fixture.whenStable();
 
-      // Add a new user to the selection
-      component.optionsFormArray.at(2)?.setValue(true);
-      component.onOptionChange(2);
-      renderFixture(fixture);
+      // Add a new user to the selection (the first checkbox is "select all")
+      fixture.nativeElement.querySelectorAll('.enum-options input[type=checkbox]')[3].click();
+      await fixture.whenStable();
 
       const spy = vi.spyOn(component.filterCriteriaChange, 'emit').mockImplementation(() => undefined);
       component.onApplyButtonClick();
@@ -192,7 +184,7 @@ describe('UsersFilterComponent', () => {
       await fixture.whenStable();
 
       expect(component.usersSelectionForm.get('userOperator')?.value).toBe(ComparisonOperator.DoesNotEqual);
-      expect(component.selectedValues.has('dave@example.com')).toBe(true);
+      expect(component.selectedValues().has('dave@example.com')).toBe(true);
     });
   });
 
@@ -208,8 +200,8 @@ describe('UsersFilterComponent', () => {
       await vi.advanceTimersByTimeAsync(200); // Wait for debounce
 
       expect(userServiceMock.searchUsers).toHaveBeenCalledWith(searchTerm, exampleDomain);
-      expect(component.allFetchedUsers).toEqual(['alice', 'bob', 'charlie']);
-      expect(component.visibleUsers.length).toBe(4); // incldue al
+      expect(component.allFetchedUsers()).toEqual(['alice', 'bob', 'charlie']);
+      expect(component.visibleUsers().length).toBe(4); // incldue al
     });
 
     it('should handle search errors gracefully by returning search term as fallback', async () => {
@@ -219,10 +211,10 @@ describe('UsersFilterComponent', () => {
       component.usersSelectionForm.get('searchTerm')?.setValue(searchTerm);
       await vi.advanceTimersByTimeAsync(200);
 
-      expect(component.errorSearchingUsers).toBe(datagridFiltersStrings.errorSearchingUsers);
+      expect(component.errorSearchingUsers()).toBe(datagridFiltersStrings.errorSearchingUsers);
       // The catchError logic returns of([searchTerm]) if searchTerm exists
-      expect(component.allFetchedUsers).toEqual([searchTerm]);
-      expect(component.visibleUsers).toContain(searchTerm);
+      expect(component.allFetchedUsers()).toEqual([searchTerm]);
+      expect(component.visibleUsers()).toContain(searchTerm);
     });
 
     it('should clear search term when clearSearch is called', () => {
@@ -256,12 +248,12 @@ describe('UsersFilterComponent', () => {
       checkboxCtrl.setValue(true);
       component.onOptionChange(index);
 
-      expect(component.selectedValues.has('alice')).toBe(true);
+      expect(component.selectedValues().has('alice')).toBe(true);
     });
 
     it('should remove user from selectedValues when unchecked', () => {
       // First select
-      component.selectedValues.add('alice');
+      component.selectedValues.set(new Set(['alice']));
       component.usersSelectionForm.get('searchTerm')?.setValue('');
 
       const index = 0;
@@ -271,7 +263,7 @@ describe('UsersFilterComponent', () => {
       checkboxCtrl.setValue(false);
       component.onOptionChange(index);
 
-      expect(component.selectedValues.has('alice')).toBe(false);
+      expect(component.selectedValues().has('alice')).toBe(false);
     });
 
     it('should handle Select All toggling', () => {
@@ -279,14 +271,14 @@ describe('UsersFilterComponent', () => {
       component.usersSelectionForm.get('selectAll')?.setValue(true);
       component.onSelectAllChange();
 
-      expect(component.selectedValues.size).toBe(3); // alice, bob, charlie
+      expect(component.selectedValues().size).toBe(3); // alice, bob, charlie
       expect(component.optionsFormArray.controls.every(c => c.value === true)).toBe(true);
 
       // Deselect All
       component.usersSelectionForm.get('selectAll')?.setValue(false);
       component.onSelectAllChange();
 
-      expect(component.selectedValues.size).toBe(0);
+      expect(component.selectedValues().size).toBe(0);
     });
 
     it('should update Select All checkbox state based on individual selections', () => {
@@ -310,23 +302,21 @@ describe('UsersFilterComponent', () => {
     beforeEach(() => {
       // Mock a large list of users
       const largeList = Array.from({ length: 60 }, (x, i) => `user${i}`);
-      component.allFetchedUsers = largeList;
-      // Force page size to 50 (default)
-      (component as any).currentMaxShown = 50;
+      component.allFetchedUsers.set(largeList);
       (component as any).rebuildCheckboxList();
     });
 
     it('should show only pageSize items initially', () => {
-      expect(component.visibleUsers.length).toBe(50);
-      expect(component.hasMoreItems).toBe(true);
+      expect(component.visibleUsers().length).toBe(50);
+      expect(component.hasMoreItems()).toBe(true);
     });
 
     it('should load next page when loadMore is called', () => {
       const event = new Event('click');
       component.loadMore(event);
 
-      expect(component.visibleUsers.length).toBe(60); // 50 + 10 remaining
-      expect(component.hasMoreItems).toBe(false);
+      expect(component.visibleUsers().length).toBe(60); // 50 + 10 remaining
+      expect(component.hasMoreItems()).toBe(false);
     });
 
     it('renders Load more as a plain button, so it never submits the filter form', () => {
@@ -341,7 +331,7 @@ describe('UsersFilterComponent', () => {
 
       loadMore.click();
       expect(submit).not.toHaveBeenCalled();
-      expect(component.visibleUsers.length).toBe(60);
+      expect(component.visibleUsers().length).toBe(60);
     });
 
     it('puts Load more in the scrolling list, right after the users', () => {
@@ -378,7 +368,7 @@ describe('UsersFilterComponent', () => {
       await vi.advanceTimersByTimeAsync(200);
 
       // Expect "frank" to be in visible users
-      expect(component.visibleUsers).toContain(term);
+      expect(component.visibleUsers()).toContain(term);
     });
 
     it('should NOT duplicate search term if it IS in the results', async () => {
@@ -389,7 +379,7 @@ describe('UsersFilterComponent', () => {
       component.usersSelectionForm.get('searchTerm')?.setValue(term);
       await vi.advanceTimersByTimeAsync(200);
 
-      const occurrences = component.visibleUsers.filter(u => u === 'alice').length;
+      const occurrences = component.visibleUsers().filter(u => u === 'alice').length;
       expect(occurrences).toBe(1);
     });
   });
@@ -399,7 +389,7 @@ describe('UsersFilterComponent', () => {
       const spy = vi.spyOn(component.filterCriteriaChange, 'emit').mockImplementation(() => undefined);
 
       // Select user
-      component.selectedValues.add(alice);
+      component.selectedValues.set(new Set([alice]));
       component.usersSelectionForm.get('userOperator')?.setValue(ComparisonOperator.Equals);
 
       component.onApplyButtonClick();
@@ -418,7 +408,7 @@ describe('UsersFilterComponent', () => {
     });
 
     it('should be invalid if no users selected', () => {
-      component.selectedValues.clear();
+      component.selectedValues.set(new Set());
       component.usersSelectionForm.updateValueAndValidity();
       expect(component.usersSelectionForm.valid).toBe(false);
       expect(component.usersSelectionForm.errors?.['required']).toBe(true);
@@ -438,8 +428,8 @@ describe('UsersFilterComponent', () => {
       await vi.advanceTimersByTimeAsync(200);
       await fixture.whenStable();
 
-      expect(component.errorRetrievingDomains).toBe(datagridFiltersStrings.errorLoadingDomains);
-      expect(component.isLoading).toBe(false);
+      expect(component.errorRetrievingDomains()).toBe(datagridFiltersStrings.errorLoadingDomains);
+      expect(component.isLoading()).toBe(false);
     });
   });
 
@@ -462,39 +452,35 @@ describe('UsersFilterComponent', () => {
 
     it('should filter selected values when a search term is present', async () => {
       // 1. Setup Selected Values
-      component.selectedValues.add('Alice'); // Partial Match
-      component.selectedValues.add('Bob'); // No Match
-      component.selectedValues.add('Charlie'); // Exact Match
+      // Alice: partial match, Bob: no match, Charlie: exact match
+      component.selectedValues.set(new Set(['Alice', 'Bob', 'Charlie']));
 
       // 2. Mock Search Results (Backend returns nothing for this test to isolate selectedValues logic)
-      component.allFetchedUsers = [];
+      component.allFetchedUsers.set([]);
 
       // 3. Set Search Term
       component.usersSelectionForm.get('searchTerm')?.setValue('Charlie');
 
       await vi.advanceTimersByTimeAsync(200);
 
-      component.selectedValues.clear();
-      component.selectedValues.add('Alice');
-      component.selectedValues.add('Ali');
-      component.selectedValues.add('Bob');
+      component.selectedValues.set(new Set(['Alice', 'Ali', 'Bob']));
 
       component.usersSelectionForm.get('searchTerm')?.setValue('Ali');
       await vi.advanceTimersByTimeAsync(200);
 
-      expect(component.visibleUsers).toContain('Alice');
-      expect(component.visibleUsers).toContain('Ali');
-      expect(component.visibleUsers).not.toContain('Bob');
+      expect(component.visibleUsers()).toContain('Alice');
+      expect(component.visibleUsers()).toContain('Ali');
+      expect(component.visibleUsers()).not.toContain('Bob');
 
       // Because exact match was found in selected values, it shouldn't be added again as a "custom user"
       // Count occurrences of "Ali"
-      const count = component.visibleUsers.filter(u => u === 'Ali').length;
+      const count = component.visibleUsers().filter(u => u === 'Ali').length;
       expect(count).toBe(1);
     });
 
     it('should handle empty visible users in updateSelectAllState', () => {
       // Setup empty state
-      component.visibleUsers = [];
+      component.visibleUsers.set([]);
 
       // Call the private method (or trigger via onOptionChange/rebuild)
       (component as any).updateSelectAllState();
