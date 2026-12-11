@@ -14,7 +14,6 @@ import {
   ElementRef,
   EventEmitter,
   HostBinding,
-  inject,
   Input,
   OnDestroy,
   Output,
@@ -61,9 +60,10 @@ export class DatagridColumnToggleComponent implements DoCheck, OnDestroy {
 
   protected readonly viewId = signal<string | undefined>(undefined);
 
-  readonly #cdr = inject(ChangeDetectorRef);
-
-  constructor(public dgStrings: DatagridStrings) {}
+  constructor(
+    public dgStrings: DatagridStrings,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   get hasOnlyOneVisibleColumn(): boolean {
     const hideableColumns = this.hideableColumns();
@@ -75,7 +75,7 @@ export class DatagridColumnToggleComponent implements DoCheck, OnDestroy {
     // Apps change `column.hidden` in place, which the checkboxes read. While the overlay is open, keep refreshing
     // it with the grid as the Eager strategy did. Closed, there is nothing to refresh.
     if (this.openState) {
-      this.#cdr.markForCheck();
+      this.cdr.markForCheck();
     }
   }
 
@@ -133,7 +133,7 @@ export class DatagridColumnToggleComponent implements DoCheck, OnDestroy {
     }
 
     columnToToggle.hidden = hide;
-    this.#cdr.markForCheck();
+    this.cdr.markForCheck();
     this.columnsChange.emit([...this.columns]);
     this.columnHiddenStateChange.emit({
       hidden: hide,
