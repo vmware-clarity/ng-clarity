@@ -13,9 +13,10 @@ import {
   Input,
   Optional,
   Output,
+  Signal,
   ViewChild,
 } from '@angular/core';
-import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
+import { ZoomLevel, zoomLevelOf, ZoomLevelService } from '@clr/addons/a11y';
 import { TabsComponent } from '@clr/addons/tabs';
 import {
   CloseHandler,
@@ -149,6 +150,7 @@ export class DialogComponent {
   @ViewChild(WorkflowModelMonitor, { static: false }) private debugPopup?: WorkflowModelMonitor;
 
   private readonly defaultMinHeight = '545px';
+  private readonly zoomLevel: Signal<ZoomLevel | undefined>;
 
   #opened = true;
   #subTitle$!: Observable<string>;
@@ -162,11 +164,12 @@ export class DialogComponent {
      * openModalComponent = false - opened using ModalService.openModal API
      */
     @Inject(modalServiceToken) @Optional() openModalComponent?: boolean,
-    @Optional() private readonly zoomLevelService?: ZoomLevelService
+    @Optional() zoomLevelService?: ZoomLevelService
   ) {
     if (openModalComponent === false) {
       throw new Error('AppFx Dialog must be opened using ModalService.openModalComponent method.');
     }
+    this.zoomLevel = zoomLevelOf(zoomLevelService);
     this.cancelButtonLabel = workflowStrings.defaultCancelButtonLabel ?? '';
     this.okButtonLabel = workflowStrings.defaultOkButtonLabel ?? '';
   }
@@ -198,7 +201,7 @@ export class DialogComponent {
   }
 
   get currentZoomLevel(): ZoomLevel {
-    return this.zoomLevelService?.level() ?? ZoomLevel.none;
+    return this.zoomLevel() ?? ZoomLevel.none;
   }
 
   get subTitle$(): Observable<string> {

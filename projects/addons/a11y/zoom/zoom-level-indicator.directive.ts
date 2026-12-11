@@ -5,17 +5,21 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { Directive, HostBinding, Optional } from '@angular/core';
+import { Directive, HostBinding, Optional, Signal } from '@angular/core';
 
 import { ZoomLevel } from './zoom-level.model';
-import { ZoomLevelService } from './zoom-level.service';
+import { zoomLevelOf, ZoomLevelService } from './zoom-level.service';
 
 @Directive({ selector: '[zoomLevelIndicator]', standalone: false })
 export class ZoomLevelIndicatorDirective {
-  constructor(@Optional() private readonly zoomLevelService?: ZoomLevelService) {}
+  private readonly level: Signal<ZoomLevel | undefined>;
+
+  constructor(@Optional() zoomLevelService?: ZoomLevelService) {
+    this.level = zoomLevelOf(zoomLevelService);
+  }
 
   @HostBinding('class')
   get zoomLevel(): ZoomLevel | undefined {
-    return this.zoomLevelService?.level();
+    return this.level();
   }
 }

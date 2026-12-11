@@ -7,6 +7,7 @@
 
 import { DOCUMENT } from '@angular/common';
 import { Inject, Injectable, OnDestroy, Signal, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { Observable, ReplaySubject } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
 
@@ -83,4 +84,18 @@ export class ZoomLevelService implements OnDestroy {
     this.currentLevel.set(zoomLevel);
     this.resizeSubject.next(zoomLevel as ZoomLevel);
   }
+}
+
+/**
+ * The zoom level of `service` as a signal, for components that render it.
+ *
+ * Returns `service.level`. A test double or replacement that has only `onChange` is followed through `onChange`,
+ * so doubles written before `level` existed keep working.
+ */
+export function zoomLevelOf(service: ZoomLevelService | null | undefined): Signal<ZoomLevel | undefined> {
+  if (!service) {
+    return signal(undefined).asReadonly();
+  }
+  // Only doubles without `level` get here. They live as long as the test, so the subscription is not cleaned up separately.
+  return service.level ?? toSignal(service.onChange, { manualCleanup: true });
 }

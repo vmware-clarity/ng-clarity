@@ -12,9 +12,10 @@ import {
   Input,
   OnChanges,
   Optional,
+  Signal,
   SimpleChanges,
 } from '@angular/core';
-import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
+import { ZoomLevel, zoomLevelOf, ZoomLevelService } from '@clr/addons/a11y';
 
 import { PropertyViewConfigProvider } from '../property-view-config-provider';
 import {
@@ -42,14 +43,18 @@ export class PropertyViewPropertyComponent implements OnChanges {
 
   propertyValueComponentModelContent!: PropertyViewPropertyValueComponentModel<unknown>[];
 
+  private readonly zoomLevel: Signal<ZoomLevel | undefined>;
+
   constructor(
     public propertyViewConfigProvider: PropertyViewConfigProvider,
-    @Optional() private readonly zoomLevelService?: ZoomLevelService
-  ) {}
+    @Optional() zoomLevelService?: ZoomLevelService
+  ) {
+    this.zoomLevel = zoomLevelOf(zoomLevelService);
+  }
 
   @HostBinding('class.zoom4x')
   get is4xZoomed(): boolean {
-    return this.zoomLevelService?.level() === ZoomLevel.x4;
+    return this.zoomLevel() === ZoomLevel.x4;
   }
 
   ngOnChanges(changes: SimpleChanges): void {

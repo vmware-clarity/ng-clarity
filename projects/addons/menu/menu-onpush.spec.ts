@@ -10,6 +10,7 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, signal, ViewChil
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
 import { ZoomLevelServiceMock } from '@clr/addons/testing';
+import { of } from 'rxjs';
 
 import { AppfxMenuModule } from './appfx-menu.module';
 import { MenuComponent } from './menu.component';
@@ -261,5 +262,11 @@ describe('MenuComponent API compatibility', () => {
     expect(() => new MenuComponent(cdr, new ZoomLevelServiceMock() as unknown as ZoomLevelService)).not.toThrow();
     expect(() => new MenuActionComponent()).not.toThrow();
     expect(() => new MenuHeaderComponent()).not.toThrow();
+  });
+
+  it('follows `onChange` of a ZoomLevelService test double without `level`', () => {
+    const menu = new MenuComponent(cdr, { onChange: of(ZoomLevel.x4) } as unknown as ZoomLevelService);
+
+    expect(menu.currentZoomLevel).toBe(ZoomLevel.x4);
   });
 });

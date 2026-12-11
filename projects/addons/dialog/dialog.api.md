@@ -71,7 +71,7 @@ export type DefaultButton = 'submit' | 'close';
 export class DialogComponent {
     // Warning: (ae-forgotten-export) The symbol "ZoomLevelService" needs to be exported by the entry point clr-addons-dialog.d.ts
     constructor(workflowStrings: WorkflowStrings, configService: WorkflowConfigurationService,
-    openModalComponent?: boolean, zoomLevelService?: ZoomLevelService | undefined);
+    openModalComponent?: boolean, zoomLevelService?: ZoomLevelService);
     cancelButtonLabel: string;
     // Warning: (ae-forgotten-export) The symbol "CloseHandler" needs to be exported by the entry point clr-addons-dialog.d.ts
     closeHandler: CloseHandler;
