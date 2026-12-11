@@ -18,7 +18,6 @@ import {
   forwardRef,
   HostListener,
   Input,
-  linkedSignal,
   OnDestroy,
   OnInit,
   Optional,
@@ -26,9 +25,8 @@ import {
   QueryList,
   SkipSelf,
   ViewChild,
-  WritableSignal,
 } from '@angular/core';
-import { ZoomLevel, zoomLevelOf, ZoomLevelService } from '@clr/addons/a11y';
+import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
 import type { ClrPopoverPoint } from '@clr/angular/popover/common';
 import { ClrDropdown } from '@clr/angular/popover/dropdown';
 import { Subscription } from 'rxjs';
@@ -94,7 +92,6 @@ export class MenuComponent extends NestedMenu implements Menu, OnInit, OnDestroy
   ZoomLevel = ZoomLevel;
 
   private subscriptions = new Subscription();
-  private readonly zoomLevel: WritableSignal<ZoomLevel | undefined>;
 
   constructor(
     private cdr: ChangeDetectorRef,
@@ -103,16 +100,10 @@ export class MenuComponent extends NestedMenu implements Menu, OnInit, OnDestroy
     @Optional() @SkipSelf() private parentMenu?: MenuComponent
   ) {
     super();
-    this.zoomLevel = linkedSignal(zoomLevelOf(zoomLevelService));
   }
 
   get currentZoomLevel(): ZoomLevel | undefined {
-    return this.zoomLevel();
-  }
-
-  /** @deprecated The zoom level follows `ZoomLevelService`. A value set here lasts until the next zoom change. */
-  set currentZoomLevel(zoomLevel: ZoomLevel | undefined) {
-    this.zoomLevel.set(zoomLevel);
+    return this.zoomLevelService?.level();
   }
 
   ngOnInit(): void {

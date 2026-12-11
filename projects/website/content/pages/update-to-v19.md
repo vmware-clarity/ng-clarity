@@ -162,6 +162,25 @@ providers: [provideAppfxDatagrid({ errorNotifiable: MyErrorNotifier })];
 `provideAppfxDatagrid()` also takes `strings`, a subclass of `DatagridStrings` that replaces the default strings.
 Providing `DatagridStrings` yourself still works.
 
+## Zoom level and OnPush (Addons)
+
+`ZoomLevelService` from `@clr/addons/a11y` has a new `level` signal. Components that render the zoom level read it, so
+a test double for `ZoomLevelService` must provide `level` as well as `onChange`. `ZoomLevelServiceMock` from
+`@clr/addons/testing` provides both.
+
+The following members have been removed:
+
+- The `ZoomLevelService.onChange` setter. To fake zoom levels in tests, use `ZoomLevelServiceMock`.
+- The setters of `ZoomLevelIndicatorDirective.zoomLevel`, `DialogComponent.currentZoomLevel`,
+  `MenuComponent.currentZoomLevel` and `PropertyViewPropertyComponent.is4xZoomed`. The values follow `ZoomLevelService`.
+- The empty `ngOnInit` and `ngOnDestroy` of `ZoomLevelIndicatorDirective`, `DialogComponent` and
+  `PropertyViewPropertyComponent`. Remove `super.ngOnInit()` and `super.ngOnDestroy()` calls to them.
+- The unused first `ChangeDetectorRef` argument of the `DialogComponent` constructor.
+
+Inputs of the menu, spinner, toggle, error, certificate viewer and card container settings, and `MenuItem.hidden`, are
+now accessors, so values written from code render under OnPush. This is source compatible unless a subclass redeclares
+them as fields.
+
 ## Removed animation helpers
 
 Clarity animates with CSS and the Web Animations API and does not use `@angular/animations`. The

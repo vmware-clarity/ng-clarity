@@ -7,20 +7,15 @@
 
 import {
   ChangeDetectionStrategy,
-  ChangeDetectorRef,
   Component,
   EventEmitter,
   Inject,
   Input,
-  linkedSignal,
-  OnDestroy,
-  OnInit,
   Optional,
   Output,
   ViewChild,
-  WritableSignal,
 } from '@angular/core';
-import { ZoomLevel, zoomLevelOf, ZoomLevelService } from '@clr/addons/a11y';
+import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
 import { TabsComponent } from '@clr/addons/tabs';
 import {
   CloseHandler,
@@ -75,7 +70,7 @@ import { DefaultButton, ModalSize } from './multi-page-dialog.model';
   templateUrl: 'multi-page-dialog.component.html',
   styleUrls: ['multi-page-dialog.component.scss', 'multi-page-dialog.a11y.scss'],
 })
-export class DialogComponent implements OnInit, OnDestroy {
+export class DialogComponent {
   /** The title of the dialog. */
   @Input() title!: string;
 
@@ -154,14 +149,11 @@ export class DialogComponent implements OnInit, OnDestroy {
   @ViewChild(WorkflowModelMonitor, { static: false }) private debugPopup?: WorkflowModelMonitor;
 
   private readonly defaultMinHeight = '545px';
-  private readonly zoomLevel: WritableSignal<ZoomLevel>;
 
   #opened = true;
   #subTitle$!: Observable<string>;
 
   constructor(
-    /** @deprecated Unused, kept so that subclasses calling `super(cdr, ...)` compile. */
-    _cdr: ChangeDetectorRef,
     readonly workflowStrings: WorkflowStrings,
     readonly configService: WorkflowConfigurationService,
     /**
@@ -170,13 +162,11 @@ export class DialogComponent implements OnInit, OnDestroy {
      * openModalComponent = false - opened using ModalService.openModal API
      */
     @Inject(modalServiceToken) @Optional() openModalComponent?: boolean,
-    @Optional() zoomLevelService?: ZoomLevelService
+    @Optional() private readonly zoomLevelService?: ZoomLevelService
   ) {
     if (openModalComponent === false) {
       throw new Error('AppFx Dialog must be opened using ModalService.openModalComponent method.');
     }
-    const zoomLevel = zoomLevelOf(zoomLevelService);
-    this.zoomLevel = linkedSignal(() => zoomLevel() ?? ZoomLevel.none);
     this.cancelButtonLabel = workflowStrings.defaultCancelButtonLabel ?? '';
     this.okButtonLabel = workflowStrings.defaultOkButtonLabel ?? '';
   }
@@ -208,12 +198,7 @@ export class DialogComponent implements OnInit, OnDestroy {
   }
 
   get currentZoomLevel(): ZoomLevel {
-    return this.zoomLevel();
-  }
-
-  /** @deprecated The zoom level follows `ZoomLevelService`. A value set here lasts until the next zoom change. */
-  set currentZoomLevel(zoomLevel: ZoomLevel) {
-    this.zoomLevel.set(zoomLevel);
+    return this.zoomLevelService?.level() ?? ZoomLevel.none;
   }
 
   get subTitle$(): Observable<string> {
@@ -252,16 +237,6 @@ export class DialogComponent implements OnInit, OnDestroy {
 
   get isSignPostOpen(): boolean {
     return !!(this.debugPopup && this.debugPopup.isOpen);
-  }
-
-  /** @deprecated The dialog no longer needs initialization. Kept so that `super.ngOnInit()` calls compile. */
-  ngOnInit(): void {
-    // Intentionally empty.
-  }
-
-  /** @deprecated The dialog holds no subscription anymore. Kept so that `super.ngOnDestroy()` calls compile. */
-  ngOnDestroy(): void {
-    // Intentionally empty.
   }
 
   onOkButtonClick(): void {
