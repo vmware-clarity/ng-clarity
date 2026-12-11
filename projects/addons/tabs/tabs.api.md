@@ -101,8 +101,7 @@ export class IfTabActiveDirective implements OnInit, OnDestroy {
 
 // @public (undocumented)
 export class TabLinksComponent {
-    constructor(workflowStrings: WorkflowStrings,
-    _cdr?: ChangeDetectorRef);
+    constructor(workflowStrings: WorkflowStrings);
     // (undocumented)
     changeOpened(opened: boolean): void;
     // Warning: (ae-forgotten-export) The symbol "ZoomLevel" needs to be exported by the entry point clr-addons-tabs.d.ts
@@ -139,7 +138,7 @@ export class TabLinksComponent {
 }
 
 // @public
-class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterContentInit, OnDestroy {
+class TabsComponent implements OnChanges, AfterViewInit, AfterContentInit, OnDestroy {
     // Warning: (ae-forgotten-export) The symbol "RelevanceService" needs to be exported by the entry point clr-addons-tabs.d.ts
     // Warning: (ae-forgotten-export) The symbol "ZoomLevelService" needs to be exported by the entry point clr-addons-tabs.d.ts
     constructor(modelMgr: WorkflowModelManager, relevanceService: RelevanceService, cdr: ChangeDetectorRef, workflowStrings: WorkflowStrings, configService: WorkflowConfigurationService, zoomLevelService?: ZoomLevelService | undefined);
@@ -157,7 +156,6 @@ class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterContentIni
     configService: WorkflowConfigurationService;
     // (undocumented)
     get currentZoomLevel(): ZoomLevel;
-    set currentZoomLevel(zoomLevel: ZoomLevel);
     disableTabsContent: boolean;
     get errorIconVisibleList(): boolean[];
     set errorIconVisibleList(list: boolean[]);
@@ -187,7 +185,6 @@ class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterContentIni
     ngOnChanges(changes: SimpleChanges): void;
     // (undocumented)
     ngOnDestroy(): void;
-    ngOnInit(): void;
     // Warning: (ae-forgotten-export) The symbol "ModelChange" needs to be exported by the entry point clr-addons-tabs.d.ts
     readonly onModelChange: EventEmitter<ModelChange[]>;
     onStepActiveChange(step: StepInternal, isStepActive: boolean): void;
