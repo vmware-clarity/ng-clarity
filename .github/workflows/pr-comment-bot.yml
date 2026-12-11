@@ -2,6 +2,8 @@ name: PR Comment Bot
 on:
   workflow_run:
     workflows: [PR Build]
+    types:
+      - completed
 jobs:
   pr-comment-bot:
     name: PR Comment Bot
@@ -23,26 +25,21 @@ jobs:
 
             core.setOutput('has_docs', hasDocs);
             core.setOutput('has_website', hasWebsite);
+      - name: Download PR Number
+        uses: actions/download-artifact@v4
+        with:
+          name: pr-number
+          path: ${{runner.temp}}
+          run-id: ${{github.event.workflow_run.id}}
+          github-token: ${{ github.token }}
+      # workflow_run.pull_requests is empty for pull requests from forks, so PR Build passes the number on.
+      # A fork runs its own PR Build and can upload anything: accept digits only.
       - name: Get PR Event
         id: get-pr-event
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const run = context.payload.workflow_run;
-            // workflow_run.pull_requests is empty for pull requests from forks, so look the PR up by its head.
-            const { data: [pr] } = await github.rest.pulls.list({
-              ...context.repo,
-              state: 'open',
-              head: `${run.head_repository.owner.login}:${run.head_branch}`,
-            });
-
-            if (!pr) {
-              core.setFailed(`No PR found for ${run.head_repository.full_name}:${run.head_branch} (${run.head_sha})`);
-              return;
-            }
-
-            core.info(`Found PR #${pr.number}`);
-            core.setOutput('pullRequestNumber', pr.number);
+        run: |
+          number=$(cat ${{runner.temp}}/pr-number)
+          [[ $number =~ ^[0-9]+$ ]]
+          echo "pullRequestNumber=$number" >> "$GITHUB_OUTPUT"
       - name: Find Comment
         id: find-comment
         uses: peter-evans/find-comment@v2
@@ -50,24 +47,6 @@ jobs:
           issue-number: ${{steps.get-pr-event.outputs.pullRequestNumber}}
           comment-author: 'github-actions[bot]'
           body-includes: 🤖 Clarity Release Bot
-      - name: Build Started PR Comment
-        if: ${{github.event.action == 'requested'}}
-        uses: peter-evans/create-or-update-comment@v2
-        with:
-          comment-id: ${{steps.find-comment.outputs.comment-id}}
-          issue-number: ${{steps.get-pr-event.outputs.pullRequestNumber}}
-          body: |
-            👋 @${{github.event.sender.login}},
-
-            * 🙏 The Clarity team thanks you for opening a pull request
-            * ⏳ The build for this PR has started
-            * 🍿 In the meantime, explore it in [StackBlitz](https://stackblitz.com/~/github.com/${{github.repository}}/pull/${{steps.get-pr-event.outputs.pullRequestNumber}})
-            * 📫 I'll update this comment when the build has finished
-
-            Thank you,
-
-            🤖 Clarity Release Bot
-          edit-mode: replace
       - name: Build Succeeded PR Comment
         if: ${{github.event.workflow_run.conclusion == 'success'}}
         uses: peter-evans/create-or-update-comment@v2
