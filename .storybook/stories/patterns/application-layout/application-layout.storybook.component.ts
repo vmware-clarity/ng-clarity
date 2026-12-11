@@ -7,9 +7,14 @@
 
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ClrAccordionModule } from '@clr/angular/accordion';
+import { ClrButtonModule } from '@clr/angular/button';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrDatepickerModule } from '@clr/angular/forms/datepicker';
 import {
   ClarityIcons,
-  ClarityModule,
   ClrIcon,
   loadChartIconSet,
   loadCommerceIconSet,
@@ -21,7 +26,15 @@ import {
   loadTechnologyIconSet,
   loadTextEditIconSet,
   loadTravelIconSet,
-} from '@clr/angular';
+} from '@clr/angular/icon';
+import { ClrBreadcrumbsModule } from '@clr/angular/layout/breadcrumbs';
+import { ClrMainContainerModule } from '@clr/angular/layout/main-container';
+import { ClrNavigationModule } from '@clr/angular/layout/nav';
+import { ClrTabsModule } from '@clr/angular/layout/tabs';
+import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
+import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
+import { ClrIfExpanded } from '@clr/angular/utils/conditional';
 import { type Element, elements } from '@storybook-helpers/elements.data';
 
 import { organization } from './organization';
@@ -32,7 +45,24 @@ import { VerticalNavIconService } from '../../../../projects/angular/layout/vert
   templateUrl: './application-layout.storybook.component.html',
   styleUrls: ['./application-layout.storybook.component.scss'],
   standalone: true,
-  imports: [CommonModule, ClarityModule, ClrIcon],
+  imports: [
+    CommonModule,
+    ClrAccordionModule,
+    ClrAlertModule,
+    ClrBreadcrumbsModule,
+    ClrButtonModule,
+    ClrDatagridModule,
+    ClrDatepickerModule,
+    ClrDropdownModule,
+    ClrIcon,
+    ClrIfExpanded,
+    ClrMainContainerModule,
+    ClrNavigationModule,
+    ClrSpinnerModule,
+    ClrTabsModule,
+    ClrTreeViewModule,
+    ClrVerticalNavModule,
+  ],
   providers: [VerticalNavIconService],
   changeDetection: ChangeDetectionStrategy.Eager,
 })

@@ -8,7 +8,9 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrButtonGroupModule } from '@clr/angular/button';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrLoadingModule } from '@clr/angular/utils/loading';
 
 import { BasicButtonGroupDemo } from './angular/basic-structure/basic-button-group';
 import { ButtonGroupAngularDemo } from './angular/button-group-angular';
@@ -41,7 +43,7 @@ import { ButtonGroupRadiosDemo } from './static/radio/button-group-radios';
 import { ButtonGroupTypes } from './static/types/button-group-types';
 
 @NgModule({
-  imports: [CommonModule, FormsModule, ClarityModule, ROUTING],
+  imports: [CommonModule, FormsModule, ClrButtonGroupModule, ClrCommonFormsModule, ClrLoadingModule, ROUTING],
   declarations: [
     BasicButtonGroupDemo,
     IconButtonGroupDemo,

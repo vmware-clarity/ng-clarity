@@ -5,7 +5,9 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrConditionalModule, ClrLoadingModule, ClrTree, ClrTreeViewModule } from '@clr/angular';
+import { ClrTree, ClrTreeViewModule } from '@clr/angular/data/tree-view';
+import { ClrConditionalModule } from '@clr/angular/utils/conditional';
+import { ClrLoadingModule } from '@clr/angular/utils/loading';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { CommonModules } from '@storybook-helpers/common';

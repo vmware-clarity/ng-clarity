@@ -8,7 +8,8 @@
 import { ChangeDetectionStrategy, Component, Input, TemplateRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AppfxTranslateModule } from '@clr/addons/translate';
-import { ClrSpinnerModule, ClrTabsModule } from '@clr/angular';
+import { ClrTabsModule } from '@clr/angular/layout/tabs';
+import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
 import { renderFixture } from '@clr/angular/utils/testing';
 
 import { CertificateViewerComponent } from './certificate-viewer.component';

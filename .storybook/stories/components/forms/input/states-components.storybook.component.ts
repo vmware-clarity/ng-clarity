@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
-import { ClrFormLayout } from '@clr/angular';
+import { ClrFormLayout } from '@clr/angular/forms/common';
 
 @Component({
   selector: 'forms-input-states-components',

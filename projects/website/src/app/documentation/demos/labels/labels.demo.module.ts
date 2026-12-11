@@ -8,7 +8,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { LabelAngularClickableDemo } from './label-angular-clickable';
 import { LabelAngularColorsDemo } from './label-angular-colors';
@@ -28,7 +27,6 @@ import { StyleDocsComponent } from '../../../shared/style-docs/style-docs.compon
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     RouterModule.forChild([{ path: '', component: LabelsDemo }]),
     DocTabsModule,
     DoDontComponent,

@@ -8,14 +8,9 @@
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
 import { FormsModule, NgModel } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import {
-  ClarityIcons,
-  ClrCheckboxModule,
-  ClrCommonFormsModule,
-  ClrIcon,
-  errorStandardIcon,
-  successStandardIcon,
-} from '@clr/angular';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClarityIcons, ClrIcon, errorStandardIcon, successStandardIcon } from '@clr/angular/icon';
 
 import { DocTabComponent } from '../../../shared/doc-tabs/doc-tab.component';
 import { DocTabsComponent } from '../../../shared/doc-tabs/doc-tabs.component';
@@ -44,7 +39,7 @@ const UiSuccess = require('raw-loader!./ui/success.html');
 const AngularTs = `
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrCheckboxModule } from '@clr/angular';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
 
 @Component({
   selector: 'app-example',
@@ -64,7 +59,7 @@ export class ExampleComponent {
 const IndeterminateTs = `
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrCheckboxModule } from '@clr/angular';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
 
 @Component({
   selector: 'app-example',

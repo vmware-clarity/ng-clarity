@@ -7,19 +7,18 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrPasswordModule } from '@clr/angular/forms/password';
+import { ClrSelectModule } from '@clr/angular/forms/select';
+import { angleIcon, ClarityIcons, ClrIcon, ClrIconModule } from '@clr/angular/icon';
 import {
-  ClrCheckboxModule,
-  ClrCommonFormsModule,
-  ClrDropdownModule,
-  ClrIcon,
-  ClrIconModule,
-  ClrInputModule,
-  ClrPasswordModule,
   ClrPopoverContent,
   ClrPopoverHostDirective,
-  ClrSelectModule,
   ClrStopEscapePropagationDirective,
-} from '@clr/angular';
+} from '@clr/angular/popover/common';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 
 @Component({
   selector: 'clr-login-example-demo',
@@ -47,4 +46,7 @@ export class LoginExampleDemo {
     password: '',
     rememberMe: false,
   };
+  constructor() {
+    ClarityIcons.addIcons(angleIcon);
+  }
 }

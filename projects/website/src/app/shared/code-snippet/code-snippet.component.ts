@@ -7,7 +7,7 @@
 
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { ChangeDetectionStrategy, Component, input, Input, signal } from '@angular/core';
-import { ClarityIcons, ClrIcon, copyIcon } from '@clr/angular';
+import { ClarityIcons, ClrIcon, copyIcon } from '@clr/angular/icon';
 
 import prismjs from './prism';
 

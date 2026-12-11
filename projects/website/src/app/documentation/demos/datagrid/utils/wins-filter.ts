@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrDatagridNumericFilterInterface } from '@clr/angular';
+import { ClrDatagridNumericFilterInterface } from '@clr/angular/data/datagrid';
 
 export class WinsFilter implements ClrDatagridNumericFilterInterface<any> {
   accepts(row: any, low: number, high: number): boolean {

@@ -6,24 +6,24 @@
     npm install @clr/ui @clr/angular
     ```
 
-2.  Import the ClarityModule into your Angular application's module. Your application's main module might look like this:
+2.  Import the Clarity modules and components you use from their entry points, for example `@clr/angular/data/datagrid`.
+    Importing from the `@clr/angular` root and `ClarityModule` are deprecated. Register the icon shapes your templates use
+    with `ClarityIcons.addIcons(...)`. A component might look like this:
 
-    ```
-    import { NgModule } from '@angular/core';
-    import { BrowserModule } from '@angular/platform-browser';
-    import { ClarityModule } from '@clr/angular';
-    import { AppComponent } from './app.component';
+    ```ts
+    import { Component } from '@angular/core';
+    import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+    import { ClarityIcons, ClrIcon, userIcon } from '@clr/angular/icon';
+    import { ClrModalModule } from '@clr/angular/modal';
 
-    @NgModule({
-        imports: [
-            BrowserModule,
-            ClarityModule,
-            ....
-         ],
-         declarations: [ AppComponent ],
-         bootstrap: [ AppComponent ]
+    ClarityIcons.addIcons(userIcon);
+
+    @Component({
+      selector: 'app-root',
+      imports: [ClrDatagridModule, ClrIcon, ClrModalModule],
+      templateUrl: './app.component.html',
     })
-    export class AppModule {    }
+    export class AppComponent {}
     ```
 
 3.  Include the necessary styles in the build. You can do this by either including the compiled/minified css in your angular.json

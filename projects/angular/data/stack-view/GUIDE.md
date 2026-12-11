@@ -20,12 +20,13 @@ From the [stack view design guidance](https://guidance.clarity.design/1029):
 ## Setup
 
 ```ts
-import { ClrSpinnerModule, ClrStackViewModule } from '@clr/angular';
+import { ClrStackViewModule } from '@clr/angular/data/stack-view';
+import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
 
 @Component({ imports: [ClrStackViewModule, ClrSpinnerModule] /* ... */ })
 ```
 
-`ClrStackViewModule` is an NgModule (the components are not standalone). It is also included in `ClarityModule`.
+`ClrStackViewModule` (from `@clr/angular/data/stack-view`) is an NgModule (the components are not standalone). Do not use `ClarityModule` (deprecated).
 
 ## Basic and nested blocks
 

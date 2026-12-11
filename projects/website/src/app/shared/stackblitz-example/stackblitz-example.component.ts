@@ -7,7 +7,8 @@
 
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { ChangeDetectionStrategy, Component, input, Input, signal, viewChild } from '@angular/core';
-import { ClarityIcons, ClrIcon, ClrTabsModule, copyIcon, IconShapeTuple } from '@clr/angular';
+import { ClarityIcons, ClrIcon, copyIcon, IconShapeTuple } from '@clr/angular/icon';
+import { ClrTabsModule } from '@clr/angular/layout/tabs';
 import stackblitz from '@stackblitz/sdk';
 
 import { CondenseComponentClassPipe } from './condense-component-class.pipe';

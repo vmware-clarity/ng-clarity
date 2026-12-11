@@ -8,7 +8,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { CardAlertDemo } from './card-alert';
 import { CardClickableDemo } from './card-clickable';
@@ -32,7 +31,6 @@ import { StyleDocsComponent } from '../../../shared/style-docs/style-docs.compon
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     DocTabsModule,
     RouterModule.forChild([{ path: '', component: CardsDemo }]),
     DoDontComponent,

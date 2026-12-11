@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { AppfxDatagridModule, appfxDatagridPersistSettingsToken, ColumnDefinition } from '@clr/addons/datagrid';
-import { ClrAlertModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
 
 import { Inventory, VmItem } from './inventory/inventory';
 import { DatagridLocalStorageService } from './persistance-datagrid-local-storage.service';

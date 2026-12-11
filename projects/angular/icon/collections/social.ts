@@ -67,7 +67,7 @@ export const socialCollectionAliases: IconAlias[] = [
  * Function that can be called to load the core icon set.
  *
  * ```typescript
- * import { loadSocialIconSet } from '@clr/angular';
+ * import { loadSocialIconSet } from '@clr/angular/icon';
  *
  * loadSocialIconSet();
  * ```

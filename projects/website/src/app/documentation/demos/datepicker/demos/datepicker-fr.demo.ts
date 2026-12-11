@@ -7,12 +7,9 @@
 
 import { ChangeDetectionStrategy, Component, LOCALE_ID } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  ClrCommonFormsModule,
-  ClrDatepickerModule,
-  ClrPopoverHostDirective,
-  ClrStopEscapePropagationDirective,
-} from '@clr/angular';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrDatepickerModule } from '@clr/angular/forms/datepicker';
+import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
 
 @Component({
   selector: 'clr-datepicker-fr-demo',

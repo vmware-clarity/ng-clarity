@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectorRef, Directive, inject, Input, OnInit, TemplateRef, ViewContainerRef } from '@angular/core';
-import { ClrLoading, ClrLoadingState } from '@clr/angular';
+import { ClrLoading, ClrLoadingState } from '@clr/angular/utils/loading';
 
 const LATENCY = 2000;
 

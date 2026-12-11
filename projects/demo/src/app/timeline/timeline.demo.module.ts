@@ -7,7 +7,7 @@
 
 import { CommonModule } from '@angular/common';
 import { NgModule, Type } from '@angular/core';
-import { ClrTimelineModule } from '@clr/angular';
+import { ClrTimelineModule } from '@clr/angular/timeline';
 
 import { TimelineAngularDemo } from './angular/timeline-angular';
 import { TimelineStaticDemo } from './static/timeline-static';

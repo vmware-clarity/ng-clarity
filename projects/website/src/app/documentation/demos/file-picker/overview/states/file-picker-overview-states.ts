@@ -7,7 +7,8 @@
 
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, viewChild } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ClrCommonFormsModule, ClrFileInputModule } from '@clr/angular';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrFileInputModule } from '@clr/angular/forms/file-input';
 
 import { clearFiles, selectFiles } from '../file-picker.helpers';
 

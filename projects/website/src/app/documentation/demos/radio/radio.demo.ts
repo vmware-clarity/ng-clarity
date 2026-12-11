@@ -8,7 +8,10 @@
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
 import { FormsModule, NgModel } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { ClrCommonFormsModule, ClrIcon, ClrIconModule, ClrRadioModule, ClrSelectModule } from '@clr/angular';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrRadioModule } from '@clr/angular/forms/radio';
+import { ClrSelectModule } from '@clr/angular/forms/select';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
 
 import { DocTabComponent } from '../../../shared/doc-tabs/doc-tab.component';
 import { DocTabsComponent } from '../../../shared/doc-tabs/doc-tabs.component';
@@ -35,16 +38,14 @@ const UiSuccess = require('raw-loader!./ui/success.html');
 const AngularTs = `
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrRadioModule } from '@clr/angular/forms/radio';
 
 @Component({
   selector: 'app-example',
   templateUrl: './example.component.html',
   styleUrl: './example.component.scss',
 
-  // Load all components for demo purposes.
-  // Don't do this in a real application. Load just the components you need so that your bundle is smaller.
-  imports: [ClarityModule, FormsModule],
+  imports: [ClrRadioModule, FormsModule],
 })
 export class ExampleComponent {
   options = '';

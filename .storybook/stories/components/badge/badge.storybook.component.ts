@@ -7,7 +7,7 @@
 
 import { NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { ClrBadge } from '@clr/angular';
+import { ClrBadge } from '@clr/angular/emphasis/badge';
 
 @Component({
   selector: 'storybook-badge',

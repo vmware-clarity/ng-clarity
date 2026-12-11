@@ -8,7 +8,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { ClrCommonFormsModule, ClrIcon, ClrIconModule, ClrTextareaModule } from '@clr/angular';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrTextareaModule } from '@clr/angular/forms/textarea';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
 
 import { DocTabComponent } from '../../../shared/doc-tabs/doc-tab.component';
 import { DocTabsComponent } from '../../../shared/doc-tabs/doc-tabs.component';
@@ -29,7 +31,7 @@ const UiHelper = require('raw-loader!./ui/helper.html');
 const code = `
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrTextareaModule } from '@clr/angular';
+import { ClrTextareaModule } from '@clr/angular/forms/textarea';
 
 @Component({
   selector: 'app-example',

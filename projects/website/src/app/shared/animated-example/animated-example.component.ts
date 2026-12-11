@@ -7,7 +7,7 @@
 
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, input, viewChild } from '@angular/core';
-import { ClarityIcons, ClrIcon, eyeHideIcon } from '@clr/angular';
+import { ClarityIcons, ClrIcon, eyeHideIcon } from '@clr/angular/icon';
 
 @Component({
   selector: 'app-animated-example',

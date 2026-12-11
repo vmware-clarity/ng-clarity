@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, EventEmitter } from '@angular/core';
-import { ClrDatagridFilterInterface } from '@clr/angular';
+import { ClrDatagridFilterInterface } from '@clr/angular/data/datagrid';
 
 import { User } from '../inventory/user';
 import { COLORS } from '../inventory/values';

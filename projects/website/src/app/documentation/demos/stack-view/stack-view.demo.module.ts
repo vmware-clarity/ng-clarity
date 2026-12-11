@@ -9,7 +9,6 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { RemoveStackViewHeadingsDirective } from './remove-stack-view-headings.directive';
 import { StackViewAngularBasicDemo } from './stack-view-angular-basic';
@@ -24,7 +23,6 @@ import { StyleDocsComponent } from '../../../shared/style-docs/style-docs.compon
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     FormsModule,
     RouterModule.forChild([{ path: '', component: StackViewDemo }]),
     DocTabsModule,

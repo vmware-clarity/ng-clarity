@@ -6,18 +6,12 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import {
-  ClrIcon,
-  ClrIconModule,
-  ClrIfActive,
-  ClrPopoverHostDirective,
-  ClrSpinnerModule,
-  ClrStopEscapePropagationDirective,
-  ClrTabsModule,
-  ClrTimelineLayout,
-  ClrTimelineModule,
-  ClrTimelineStepState,
-} from '@clr/angular';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrTabsModule } from '@clr/angular/layout/tabs';
+import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
+import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
+import { ClrTimelineLayout, ClrTimelineModule, ClrTimelineStepState } from '@clr/angular/timeline';
+import { ClrIfActive } from '@clr/angular/utils/conditional';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 

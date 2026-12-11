@@ -7,7 +7,9 @@
 
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrDatagridModule, ClrIfExpanded, ClrTreeViewModule } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
+import { ClrIfExpanded } from '@clr/angular/utils/conditional';
 import { Observable } from 'rxjs';
 
 import { GroceryItemsComponent } from './grocery-items.component';
@@ -30,7 +32,9 @@ const EXAMPLE_HTML = `
 const EXAMPLE_TS = `
 import { AsyncPipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { ClrConditionalModule, ClrLoadingModule, ClrTreeViewModule } from '@clr/angular';
+import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
+import { ClrConditionalModule } from '@clr/angular/utils/conditional';
+import { ClrLoadingModule } from '@clr/angular/utils/loading';
 import { Observable } from 'rxjs';
 
 import { GroceryItemsComponent } from './grocery-items.component';

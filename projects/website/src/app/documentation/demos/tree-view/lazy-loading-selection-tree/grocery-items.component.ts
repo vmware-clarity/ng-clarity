@@ -7,7 +7,8 @@
 
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input, OnInit } from '@angular/core';
-import { ClarityModule } from '@clr/angular';
+import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
+import { ClrLoadingModule } from '@clr/angular/utils/loading';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 
@@ -15,7 +16,7 @@ import { Group, Item, ITEMS_SERVICE } from './grocery-models';
 
 @Component({
   selector: 'my-grocery-items',
-  imports: [CommonModule, ClarityModule],
+  imports: [CommonModule, ClrLoadingModule, ClrTreeViewModule],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ng-container [clrLoading]="loading">

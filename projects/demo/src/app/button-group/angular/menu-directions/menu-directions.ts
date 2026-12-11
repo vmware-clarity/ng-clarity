@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { CLR_MENU_POSITIONS } from '@clr/angular';
+import { CLR_MENU_POSITIONS } from '@clr/angular/popover/dropdown';
 
 @Component({
   selector: 'clr-menu-directions-demo',

@@ -8,7 +8,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { ChartsAccessibility } from './accessibility/charts-accessibility';
 import { ChartsDemo } from './charts.demo';
@@ -28,7 +27,6 @@ import { ThemedImageComponent } from '../../../shared/themed-image/themed-image.
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     DocTabsModule,
     DoDontComponent,
     LinkCardsComponent,

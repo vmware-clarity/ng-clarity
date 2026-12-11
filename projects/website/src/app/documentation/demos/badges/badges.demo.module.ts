@@ -8,7 +8,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { BadgeAngularColorsDemo } from './badge-angular-colors';
 import { BadgeAngularStatusDemo } from './badge-angular-status';
@@ -24,7 +23,6 @@ import { ThemedImageComponent } from '../../../shared/themed-image/themed-image.
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     DocTabsModule,
     StyleDocsComponent,
     ThemedImageComponent,

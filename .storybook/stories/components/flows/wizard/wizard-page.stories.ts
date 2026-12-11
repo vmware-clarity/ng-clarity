@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrWizardModule, ClrWizardPage } from '@clr/angular';
+import { ClrWizardModule, ClrWizardPage } from '@clr/angular/wizard';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { action } from 'storybook/actions';
 

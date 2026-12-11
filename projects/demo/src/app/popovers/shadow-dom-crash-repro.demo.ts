@@ -15,7 +15,9 @@ import {
   OnDestroy,
   ViewChild,
 } from '@angular/core';
-import { ClarityModule, ClrDropdown, ClrPopoverService } from '@clr/angular';
+import { ClrPopoverService } from '@clr/angular/popover/common';
+import { ClrDropdown, ClrDropdownModule } from '@clr/angular/popover/dropdown';
+import { ClrSignpostModule } from '@clr/angular/popover/signpost';
 import { Subscription } from 'rxjs';
 
 /**
@@ -49,7 +51,7 @@ import { Subscription } from 'rxjs';
 @Component({
   selector: 'clr-shadow-dom-crash-repro-demo',
   standalone: true,
-  imports: [ClarityModule],
+  imports: [ClrDropdownModule, ClrSignpostModule],
   styleUrls: ['./popovers.demo.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `

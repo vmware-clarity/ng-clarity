@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrProgressBar } from '@clr/angular';
+import { ClrProgressBar } from '@clr/angular/progress/progress-bars';
 import { type Meta, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 

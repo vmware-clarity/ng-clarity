@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, TrackByFunction } from '@angular/core';
-import { ClrDatagridItemsIdentityFunction } from '@clr/angular';
+import { ClrDatagridItemsIdentityFunction } from '@clr/angular/data/datagrid';
 
 import { User } from '../inventory/user';
 import { DatagridKitchenSinkData } from '../kitchen-sink/kitchen-sink-data';

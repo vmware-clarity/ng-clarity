@@ -14,6 +14,6 @@ export * from './popover-host-origin.token';
 export * from './if-open.directive';
 export * from './utils/popover-positions';
 
-export { ClrPopoverModuleNext } from './popover.module';
+export { ClrPopoverCommonModule } from './popover.module';
 export { ClrPopoverCloseButton } from './popover-close-button';
 export { ClrPopoverOpenCloseButton } from './popover-open-close-button';

@@ -20,7 +20,9 @@ From the [tree view design guidance](https://guidance.clarity.design/1037):
 ## Setup
 
 ```ts
-import { ClrConditionalModule, ClrIcon, ClrTreeViewModule } from '@clr/angular';
+import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrConditionalModule } from '@clr/angular/utils/conditional';
 
 @Component({ imports: [ClrTreeViewModule, ClrConditionalModule, ClrIcon] /* ... */ })
 ```

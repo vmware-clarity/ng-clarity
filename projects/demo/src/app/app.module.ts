@@ -9,7 +9,12 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
-import { ClarityModule } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrSelectModule } from '@clr/angular/forms/select';
+import { ClrMainContainerModule } from '@clr/angular/layout/main-container';
+import { ClrNavigationModule } from '@clr/angular/layout/nav';
+import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 
 import { AppComponent } from './app.component';
 import { ROUTING } from './app.routing';
@@ -20,7 +25,19 @@ import { LandingComponent } from './landing.component';
 
 @NgModule({
   declarations: [AppComponent, LandingComponent, AppContentContainerComponent, CdsThemeSelectComponent],
-  imports: [BrowserModule, CommonModule, FormsModule, ReactiveFormsModule, ClarityModule, ROUTING],
+  imports: [
+    BrowserModule,
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    ClrDatagridModule,
+    ClrDropdownModule,
+    ClrMainContainerModule,
+    ClrNavigationModule,
+    ClrSelectModule,
+    ClrVerticalNavModule,
+    ROUTING,
+  ],
   providers: [cdsThemePathLocationStrategyProvider],
   bootstrap: [AppComponent],
 })

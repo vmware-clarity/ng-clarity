@@ -7,7 +7,7 @@
 
 import { AsyncPipe, NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input, OnChanges } from '@angular/core';
-import { ClarityIcons, ClrIcon, ClrIconModule, IconShapeTuple } from '@clr/angular';
+import { ClarityIcons, ClrIcon, ClrIconModule, IconShapeTuple } from '@clr/angular/icon';
 import { BehaviorSubject, debounceTime, distinctUntilChanged, map, Observable } from 'rxjs';
 
 import { IconBadgePipe } from './icon-badge.pipe';

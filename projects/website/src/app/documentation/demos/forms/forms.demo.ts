@@ -6,7 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrAlertModule, ClrIcon, ClrIconModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClarityIcons, ClrIcon, ClrIconModule, infoCircleIcon } from '@clr/angular/icon';
 
 import { AiSkillComponent } from '../../../shared/ai-skill/ai-skill.component';
 import { DoDontComponent } from '../../../shared/do-dont/do-dont.component';
@@ -98,6 +99,7 @@ export class FormsDemo extends ClarityDocComponent {
   ngRequiredInformationLabel = NgRequiredInformationLabel;
 
   constructor() {
+    ClarityIcons.addIcons(infoCircleIcon);
     super('forms');
   }
 }

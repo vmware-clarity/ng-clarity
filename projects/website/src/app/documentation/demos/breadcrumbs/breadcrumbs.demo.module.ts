@@ -8,7 +8,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { BreadcrumbFullRoutingDemo } from './breadcrumbs-full-routing-example';
 import { BreadcrumbHrefDemo } from './breadcrumbs-href-example';
@@ -27,7 +26,6 @@ import { ThemedImageComponent } from '../../../shared/themed-image/themed-image.
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     RouterModule.forChild([
       {
         path: '',

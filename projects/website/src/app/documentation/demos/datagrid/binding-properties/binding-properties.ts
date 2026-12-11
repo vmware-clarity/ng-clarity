@@ -7,16 +7,10 @@
 
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import {
-  ClarityIcons,
-  ClrAlertModule,
-  ClrDatagridModule,
-  ClrIcon,
-  ClrIconModule,
-  ClrPopoverHostDirective,
-  ClrStopEscapePropagationDirective,
-  exclamationTriangleIcon,
-} from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClarityIcons, ClrIcon, ClrIconModule, exclamationTriangleIcon } from '@clr/angular/icon';
+import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
 
 import { StackblitzExampleComponent } from '../../../../shared/stackblitz-example/stackblitz-example.component';
 import { Inventory } from '../inventory/inventory';

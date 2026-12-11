@@ -8,7 +8,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { AppLayoutDemo } from './app-layout.demo';
 import { LayoutAllDemo } from './layout-all';
@@ -22,7 +21,6 @@ import { ThemedImageComponent } from '../../../shared/themed-image/themed-image.
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     DocTabsModule,
     DoDontComponent,
     StyleDocsComponent,

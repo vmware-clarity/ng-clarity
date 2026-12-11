@@ -6,13 +6,15 @@
  */
 
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
-import { ClrLoadingButtonModule, ClrLoadingModule, ClrLoadingState } from '@clr/angular';
+import { ClrLoadingButtonModule } from '@clr/angular/button';
+import { ClrLoadingModule, ClrLoadingState } from '@clr/angular/utils/loading';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
 const MAIN_TS_EXAMPLE = `
 import { Component, ChangeDetectorRef, inject } from '@angular/core';
-import { ClrButtonModule, ClrLoadingModule, ClrLoadingState } from '@clr/angular';
+import { ClrButtonModule } from '@clr/angular/button';
+import { ClrLoadingModule, ClrLoadingState } from '@clr/angular/utils/loading';
 
 @Component({
   selector: 'app-example',

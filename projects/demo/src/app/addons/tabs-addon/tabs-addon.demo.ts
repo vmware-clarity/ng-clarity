@@ -10,7 +10,8 @@ import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AppfxTabsModule } from '@clr/addons/tabs';
 import { Step, TabLayout } from '@clr/addons/var';
-import { ClarityModule } from '@clr/angular';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrRadioModule } from '@clr/angular/forms/radio';
 
 import { SampleWorkflowModel } from '../_utils/sample-workflow/sample-workflow.model';
 import { SampleWorkflowService } from '../_utils/sample-workflow/sample-workflow.service';
@@ -20,7 +21,7 @@ import { SampleWorkflowService } from '../_utils/sample-workflow/sample-workflow
   templateUrl: './tabs-addon.demo.html',
   styleUrls: ['./tabs-addon.demo.scss'],
   standalone: true,
-  imports: [CommonModule, ClarityModule, FormsModule, AppfxTabsModule],
+  imports: [CommonModule, ClrCheckboxModule, ClrRadioModule, FormsModule, AppfxTabsModule],
   providers: [SampleWorkflowService],
   changeDetection: ChangeDetectionStrategy.Eager,
 })

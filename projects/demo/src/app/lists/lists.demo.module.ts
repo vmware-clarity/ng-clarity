@@ -7,7 +7,6 @@
 
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ClarityModule } from '@clr/angular';
 
 import { ListsCompactDemo } from './lists-compact';
 import { ListsInCardsDemo } from './lists-in-cards';
@@ -19,7 +18,7 @@ import { ListsDemo } from './lists.demo';
 import { ROUTING } from './lists.demo.routing';
 
 @NgModule({
-  imports: [CommonModule, ClarityModule, ROUTING],
+  imports: [CommonModule, ROUTING],
   declarations: [
     ListsDemo,
     ListsUlDemo,

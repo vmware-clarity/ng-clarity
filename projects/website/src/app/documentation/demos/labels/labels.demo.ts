@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ClarityIcons, ClrIcon, timesIcon } from '@clr/angular';
+import { ClarityIcons, ClrIcon, timesIcon } from '@clr/angular/icon';
 
 import { LabelAngularClickableDemo } from './label-angular-clickable';
 import { LabelAngularColorsDemo } from './label-angular-colors';

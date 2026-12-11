@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, QueryList, ViewChildren } from '@angular/core';
-import { ClrForm } from '@clr/angular';
+import { ClrForm } from '@clr/angular/forms/common';
 
 @Component({
   templateUrl: './toggles.demo.html',

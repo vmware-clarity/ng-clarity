@@ -9,7 +9,7 @@ import { ChangeDetectionStrategy, Component, ElementRef, ViewChild } from '@angu
 import { spec, TestContext } from '@clr/angular/testing';
 
 import { ClrPopoverCloseButton } from './popover-close-button';
-import { ClrPopoverModuleNext } from './popover.module';
+import { ClrPopoverCommonModule } from './popover.module';
 import { ClrPopoverService } from './providers/popover.service';
 
 @Component({
@@ -42,7 +42,7 @@ describe('ClrPopover', () => {
       describe('TypeScript API', () => {
         let testContext: Context;
 
-        const getContext = spec(ClrPopoverCloseButton, TestHost, ClrPopoverModuleNext, {
+        const getContext = spec(ClrPopoverCloseButton, TestHost, ClrPopoverCommonModule, {
           providers: [ClrPopoverService],
         });
         beforeEach(() => {
@@ -66,7 +66,7 @@ describe('ClrPopover', () => {
       describe('Template API', () => {
         let testContext: Context;
 
-        const getContext = spec(ClrPopoverCloseButton, TestHost, ClrPopoverModuleNext, {
+        const getContext = spec(ClrPopoverCloseButton, TestHost, ClrPopoverCommonModule, {
           providers: [ClrPopoverService],
         });
         beforeEach(() => {

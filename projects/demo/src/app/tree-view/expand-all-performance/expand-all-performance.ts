@@ -15,7 +15,7 @@ import {
   ViewChild,
   ViewChildren,
 } from '@angular/core';
-import { ClrTree, ClrTreeNode } from '@clr/angular';
+import { ClrTree, ClrTreeNode } from '@clr/angular/data/tree-view';
 
 interface PerfNode {
   name: string;

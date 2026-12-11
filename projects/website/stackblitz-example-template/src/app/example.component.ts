@@ -6,6 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+// eslint-disable-next-line no-restricted-imports -- The template must work for any example, so it loads all components.
 import { ClarityModule } from '@clr/angular';
 
 @Component({

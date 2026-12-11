@@ -5,17 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import {
-  bellIcon,
-  calendarIcon,
-  ClrVerticalNav,
-  ClrVerticalNavModule,
-  folderIcon,
-  homeIcon,
-  IconShapeTuple,
-  searchIcon,
-  userIcon,
-} from '@clr/angular';
+import { bellIcon, calendarIcon, folderIcon, homeIcon, IconShapeTuple, searchIcon, userIcon } from '@clr/angular/icon';
+import { ClrVerticalNav, ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { CommonModules } from '@storybook-helpers/common';

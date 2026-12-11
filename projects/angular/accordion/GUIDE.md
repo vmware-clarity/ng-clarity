@@ -20,7 +20,8 @@ From the [accordion guidance](https://guidance.clarity.design/1000):
 ## Setup
 
 ```ts
-import { ClrAccordionModule, ClrIfExpanded } from '@clr/angular';
+import { ClrAccordionModule } from '@clr/angular/accordion';
+import { ClrIfExpanded } from '@clr/angular/utils/conditional';
 
 @Component({ imports: [ClrAccordionModule, ClrIfExpanded] /* ... */ })
 ```

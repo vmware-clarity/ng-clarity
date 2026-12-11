@@ -11,7 +11,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { AppfxMultiPageDialogModule } from '@clr/addons/dialog';
 import { Step, TabLayout } from '@clr/addons/var';
-import { ClarityModule } from '@clr/angular';
+import { ClrSelectModule } from '@clr/angular/forms/select';
 
 import { AiSkillComponent } from '../../../shared/ai-skill/ai-skill.component';
 import { CodeSnippetComponent } from '../../../shared/code-snippet/code-snippet.component';
@@ -31,7 +31,7 @@ const BasicDialogTs = require('!raw-loader!./ng/basic-dialog.ts').default;
   standalone: true,
   imports: [
     CommonModule,
-    ClarityModule,
+    ClrSelectModule,
     FormsModule,
     RouterModule,
     AppfxMultiPageDialogModule,

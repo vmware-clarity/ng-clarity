@@ -10,7 +10,6 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { AppfxTabsModule } from '@clr/addons/tabs';
-import { ClarityModule } from '@clr/angular';
 
 import { AiSkillComponent } from '../../../shared/ai-skill/ai-skill.component';
 import { CodeSnippetComponent } from '../../../shared/code-snippet/code-snippet.component';
@@ -49,7 +48,6 @@ export class MyModule {}
   standalone: true,
   imports: [
     CommonModule,
-    ClarityModule,
     FormsModule,
     RouterModule,
     AppfxTabsModule,

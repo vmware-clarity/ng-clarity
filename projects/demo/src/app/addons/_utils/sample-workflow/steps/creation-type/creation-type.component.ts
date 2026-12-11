@@ -8,14 +8,14 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { StepModelHolder } from '@clr/addons/var';
-import { ClarityModule } from '@clr/angular';
+import { ClrRadioModule } from '@clr/angular/forms/radio';
 
 import { CreationType, CreationTypeModel } from './creation-type.model';
 
 @Component({
   selector: 'clr-demo-creation-type',
   standalone: true,
-  imports: [ClarityModule, FormsModule],
+  imports: [ClrRadioModule, FormsModule],
   templateUrl: 'creation-type.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
 })

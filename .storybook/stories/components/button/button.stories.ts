@@ -6,7 +6,7 @@
  */
 
 // button.stories.ts
-import { ClrButton } from '@clr/angular';
+import { ClrButton } from '@clr/angular/button';
 import { argsToTemplate, type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { BUTTON_STYLES, BUTTON_TYPES } from '@storybook-helpers/button-class.helper';

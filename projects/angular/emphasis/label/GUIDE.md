@@ -22,7 +22,7 @@ From the [label guidance](https://guidance.clarity.design/1015):
 ## Component
 
 ```ts
-import { ClrLabel, ClrLabelColors } from '@clr/angular';
+import { ClrLabel, ClrLabelColors } from '@clr/angular/emphasis/label';
 
 @Component({ imports: [ClrLabel] /* ... */ })
 export class Tags {

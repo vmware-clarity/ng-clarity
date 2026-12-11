@@ -5,7 +5,9 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CLR_MENU_POSITIONS, ClrDateContainer, ClrDatepickerModule, ClrFormsModule } from '@clr/angular';
+import { ClrFormsModule } from '@clr/angular/forms';
+import { ClrDateContainer, ClrDatepickerModule } from '@clr/angular/forms/datepicker';
+import { CLR_MENU_POSITIONS } from '@clr/angular/popover/dropdown';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { CommonModules } from '@storybook-helpers/common';

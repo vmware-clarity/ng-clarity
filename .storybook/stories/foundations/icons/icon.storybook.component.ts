@@ -31,7 +31,7 @@ import {
   textEditCollectionIcons,
   travelCollectionAliases,
   travelCollectionIcons,
-} from '@clr/angular';
+} from '@clr/angular/icon';
 
 const ICON_COLLECTIONS: { name: string; icons: IconShapeTuple[]; aliases: IconAlias[] }[] = [
   { name: 'core', icons: coreCollectionIcons, aliases: coreCollectionAliases },

@@ -7,14 +7,11 @@
 
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import {
-  ClrDatagridModule,
-  ClrIcon,
-  ClrIconModule,
-  ClrIfExpanded,
-  ClrLoadingModule,
-  ClrTreeViewModule,
-} from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIfExpanded } from '@clr/angular/utils/conditional';
+import { ClrLoadingModule } from '@clr/angular/utils/loading';
 import { Observable, timer } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
 
@@ -37,7 +34,10 @@ const EXAMPLE_HTML = `
 const EXAMPLE_TS = `
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { ClrConditionalModule, ClrIcon, ClrLoadingModule, ClrTreeViewModule } from '@clr/angular';
+import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrConditionalModule } from '@clr/angular/utils/conditional';
+import { ClrLoadingModule } from '@clr/angular/utils/loading';
 import { Observable, timer } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
 

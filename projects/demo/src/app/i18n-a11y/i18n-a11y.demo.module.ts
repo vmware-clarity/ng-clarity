@@ -8,7 +8,9 @@
 import { CommonModule, registerLocaleData } from '@angular/common';
 import localeFr from '@angular/common/locales/fr';
 import { LOCALE_ID, NgModule } from '@angular/core';
-import { ClarityModule } from '@clr/angular';
+import { ClrButtonGroupModule } from '@clr/angular/button';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
 
 import { I18nA11yDemo } from './i18n-a11y.demo';
 import { ROUTING } from './i18n-a11y.demo.routing';
@@ -16,7 +18,7 @@ import { ROUTING } from './i18n-a11y.demo.routing';
 registerLocaleData(localeFr);
 
 @NgModule({
-  imports: [CommonModule, ClarityModule, ROUTING],
+  imports: [CommonModule, ClrAlertModule, ClrButtonGroupModule, ClrDatagridModule, ROUTING],
   declarations: [I18nA11yDemo],
   exports: [I18nA11yDemo],
   providers: [{ provide: LOCALE_ID, useValue: 'fr' }],

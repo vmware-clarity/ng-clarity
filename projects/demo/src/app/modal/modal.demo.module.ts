@@ -8,7 +8,11 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrRadioModule } from '@clr/angular/forms/radio';
+import { ClrModalModule } from '@clr/angular/modal';
 import { CdkTrapFocusModule } from '@clr/angular/utils';
 
 import { ModalAngularNotClosableDemo } from './modal-angular-not-closable';
@@ -27,7 +31,17 @@ import { ModalDemo } from './modal.demo';
 import { ROUTING } from './modal.demo.routing';
 
 @NgModule({
-  imports: [CommonModule, CdkTrapFocusModule, ClarityModule, ROUTING, FormsModule],
+  imports: [
+    CommonModule,
+    CdkTrapFocusModule,
+    ClrAlertModule,
+    ClrCheckboxModule,
+    ClrInputModule,
+    ClrModalModule,
+    ClrRadioModule,
+    ROUTING,
+    FormsModule,
+  ],
   declarations: [
     ModalDemo,
     ModalStaticDemo,

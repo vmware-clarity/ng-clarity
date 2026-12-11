@@ -7,14 +7,10 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  ClrAlertModule,
-  ClrCommonFormsModule,
-  ClrDatepickerModule,
-  ClrPopoverHostDirective,
-  ClrStopEscapePropagationDirective,
-  DateRangeOption,
-} from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrDatepickerModule, DateRangeOption } from '@clr/angular/forms/datepicker';
+import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
 
 import { StackblitzExampleComponent } from '../../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -65,7 +61,7 @@ const MIN_MAX_EXAMPLE = `
 const COMMON_EXAMPLE_TS = `
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrFormsModule } from '@clr/angular';
+import { ClrFormsModule } from '@clr/angular/forms';
 
 @Component({
   selector: 'app-example',
@@ -95,7 +91,8 @@ const PREDEFINED_RANGE_OPTIONS = `
 const PREDEFINED_RANGE_OPTIONS_TS = `
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrFormsModule, DateRangeOption } from '@clr/angular';
+import { ClrFormsModule } from '@clr/angular/forms';
+import { DateRangeOption } from '@clr/angular/forms/datepicker';
 
 @Component({
   selector: 'app-example',

@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrDatagrid, ClrDatagridModule, ClrDatagridSortOrder } from '@clr/angular';
+import { ClrDatagrid, ClrDatagridModule, ClrDatagridSortOrder } from '@clr/angular/data/datagrid';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { type Element, elements } from '@storybook-helpers/elements.data';

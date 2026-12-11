@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrSpinnerModule } from '@clr/angular';
+import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -39,7 +39,7 @@ const EXAMPLE2 = `
 
 const CODE1 = `
 import { Component } from '@angular/core';
-import { ClrSpinnerModule } from '@clr/angular';
+import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
 
 @Component({
   selector: 'app-example',
@@ -59,7 +59,7 @@ export class ExampleComponent {
 
 const CODE2 = `
 import { Component } from '@angular/core';
-import { ClrSpinnerModule } from '@clr/angular';
+import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
 
 @Component({
   selector: 'app-example',

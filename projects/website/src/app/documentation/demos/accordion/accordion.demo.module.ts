@@ -9,7 +9,6 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { AccordionDemo } from './accordion.demo';
 import { AngularAccordionDemo } from './angular-accordion.demo';
@@ -25,7 +24,6 @@ import { ThemedImageComponent } from '../../../shared/themed-image/themed-image.
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
-    ClarityModule,
     DocTabsModule,
     StyleDocsComponent,
     RouterModule.forChild([{ path: '', component: AccordionDemo }]),

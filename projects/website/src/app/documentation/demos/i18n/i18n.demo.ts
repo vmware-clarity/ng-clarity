@@ -20,7 +20,7 @@ export const klingonLocale: Partial<ClrCommonStrings> = {
 `;
 
 const LOCALIZE_COMMON_STRINGS_EXAMPLE = `
-import { ClrCommonStringsService } from '@clr/angular';
+import { ClrCommonStringsService } from '@clr/angular/utils';
 import { klingonLocale } from './translations/klingon';
 
 @Component({

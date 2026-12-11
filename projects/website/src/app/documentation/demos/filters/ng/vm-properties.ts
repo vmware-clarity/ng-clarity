@@ -17,7 +17,7 @@ import {
   StringPropertyDefinition,
   Unit,
 } from '@clr/addons/datagrid-filters';
-import { DateRangeOption } from '@clr/angular';
+import { DateRangeOption } from '@clr/angular/forms/datepicker';
 
 export const nameProperty = new StringPropertyDefinition('VM Name', 'name');
 

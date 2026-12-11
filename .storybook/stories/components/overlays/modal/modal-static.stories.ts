@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrModalModule } from '@clr/angular';
+import { ClrModalModule } from '@clr/angular/modal';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { CommonModules } from '@storybook-helpers/common';
 import { withStyles } from '@storybook-helpers/decorators';

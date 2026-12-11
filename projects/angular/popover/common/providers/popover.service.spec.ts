@@ -11,7 +11,7 @@ import { Keys } from '@clr/angular/utils';
 import { Observable } from 'rxjs';
 
 import { ClrPopoverService } from './popover.service';
-import { ClrPopoverModuleNext } from '../popover.module';
+import { ClrPopoverCommonModule } from '../popover.module';
 
 @Component({
   selector: 'test-host',
@@ -37,7 +37,7 @@ describe('ClrPopover', () => {
       describe('API', () => {
         beforeEach(() => {
           TestBed.configureTestingModule({
-            imports: [ClrPopoverModuleNext],
+            imports: [ClrPopoverCommonModule],
             declarations: [TestHost],
           });
           const fixture = TestBed.createComponent(TestHost);

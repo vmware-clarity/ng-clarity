@@ -8,13 +8,13 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrNumberInputModule } from '@clr/angular/forms/number-input';
 
 import { NumberInputDemoComponent } from './number-input.demo.component';
 import { ROUTING } from './number-input.demo.routing';
 
 @NgModule({
   declarations: [NumberInputDemoComponent],
-  imports: [CommonModule, ClarityModule, FormsModule, ReactiveFormsModule, ROUTING],
+  imports: [CommonModule, ClrNumberInputModule, FormsModule, ReactiveFormsModule, ROUTING],
 })
 export class NumberInputDemoModule {}
