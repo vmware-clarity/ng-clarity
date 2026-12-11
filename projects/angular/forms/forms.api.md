@@ -43,6 +43,7 @@ import { Renderer2 } from '@angular/core';
 import { RendererFactory2 } from '@angular/core';
 import { SafeHtml } from '@angular/platform-browser';
 import { SelectMultipleControlValueAccessor } from '@angular/forms';
+import { Signal } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
 import { Subscription } from 'rxjs';
@@ -282,13 +283,14 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     // (undocumented)
     get allSelectedText(): string;
     // (undocumented)
-    get ariaControls(): string;
+    get ariaControls(): string | undefined;
     // (undocumented)
     get ariaDescribedBySelection(): string;
     // (undocumented)
-    get ariaOwns(): string;
+    get ariaOwns(): string | undefined;
     // (undocumented)
-    protected calculatedLimit: number | undefined;
+    protected get calculatedLimit(): number | undefined;
+    protected set calculatedLimit(value: number | undefined);
     // (undocumented)
     calculationPills: QueryList<ElementRef<HTMLElement>>;
     // (undocumented)
@@ -298,7 +300,7 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     // (undocumented)
     clrOpenChange: Observable<boolean>;
     // Warning: (ae-forgotten-export) The symbol "ComboboxModel" needs to be exported by the entry point clr-angular-forms.d.ts
-    clrSelectionChange: Observable<ComboboxModel<T>>;
+    clrSelectionChange: Observable<ComboboxModel<T, T | T[] | null | undefined>>;
     // Warning: (ae-forgotten-export) The symbol "ClrCommonStringsService" needs to be exported by the entry point clr-angular-forms.d.ts
     //
     // (undocumented)
@@ -307,6 +309,7 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     protected containerWidth: number | null;
     // (undocumented)
     control: NgControl;
+    protected get controlState(): Signal<Pick<AbstractControl, 'disabled' | 'invalid' | 'touched'>>;
     // (undocumented)
     get displayField(): string | undefined;
     // (undocumented)
@@ -321,7 +324,7 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     // (undocumented)
     focusFirstActive(): void;
     // (undocumented)
-    getActiveDescendant(): string | null;
+    getActiveDescendant(): string | null | undefined;
     // (undocumented)
     getSelectionAriaLabel(): string;
     // (undocumented)
@@ -334,7 +337,8 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     // (undocumented)
     inputId(): string;
     // (undocumented)
-    protected isTotalSelection: boolean;
+    protected get isTotalSelection(): boolean;
+    protected set isTotalSelection(value: boolean);
     // Warning: (ae-forgotten-export) The symbol "ClrLoadingState" needs to be exported by the entry point clr-angular-forms.d.ts
     //
     // (undocumented)
@@ -351,6 +355,8 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     // (undocumented)
     ngAfterViewInit(): void;
     // (undocumented)
+    ngDoCheck(): void;
+    // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
     onBlur(event: FocusEvent): void;
@@ -365,13 +371,15 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     // (undocumented)
     get openState(): boolean;
     // (undocumented)
-    optionSelected: ClrOptionSelected<T>;
+    get optionSelected(): ClrOptionSelected<T> | undefined;
+    set optionSelected(optionSelected: ClrOptionSelected<T> | undefined);
     // Warning: (ae-forgotten-export) The symbol "OptionSelectionService" needs to be exported by the entry point clr-angular-forms.d.ts
     //
     // (undocumented)
     optionSelectionService: OptionSelectionService<T>;
     // (undocumented)
-    placeholder: string;
+    get placeholder(): string;
+    set placeholder(placeholder: string);
     // Warning: (ae-forgotten-export) The symbol "ClrPopoverPosition" needs to be exported by the entry point clr-angular-forms.d.ts
     //
     // (undocumented)
@@ -390,11 +398,13 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     get searchText(): string;
     set searchText(text: string);
     // (undocumented)
-    protected selectionExpanded: boolean;
+    protected get selectionExpanded(): boolean;
+    protected set selectionExpanded(value: boolean);
     // (undocumented)
     setDisabledState(): void;
     // (undocumented)
-    protected shouldCalculate: boolean;
+    protected get shouldCalculate(): boolean;
+    protected set shouldCalculate(value: boolean);
     // (undocumented)
     get showAllText(): string;
     // (undocumented)
@@ -448,7 +458,7 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
         "clrInputChange": "clrInputChange";
         "clrOpenChange": "clrOpenChange";
         "clrSelectionChange": "clrSelectionChange";
-    }, ["optionSelected", "options"], ["*"], false, [{
+    }, ["options", "optionSelected"], ["*"], false, [{
         directive: typeof i1_2.ClrPopoverHostDirective;
         inputs: {};
         outputs: {};
@@ -1591,7 +1601,8 @@ export class ClrOptionGroup<T> {
     // (undocumented)
     protected clrOptionItems: ClrOptionItems<T>;
     // (undocumented)
-    label: string;
+    get label(): string;
+    set label(label: string);
     // (undocumented)
     protected labelId: string;
     // (undocumented)
@@ -1675,7 +1686,8 @@ export class ClrOptions<T> implements AfterViewInit, LoadingListener, OnDestroy 
     // (undocumented)
     optionSelectionService: OptionSelectionService<T>;
     // (undocumented)
-    optionsId: string;
+    get optionsId(): string;
+    set optionsId(id: string);
     // (undocumented)
     searchText(input: string): string;
     // (undocumented)
@@ -2316,7 +2328,7 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, OnDestroy {
 
 // Warnings were encountered during analysis:
 //
-// dist/clr-angular/types/clr-angular-forms-combobox.d.ts:296:5 - (ae-forgotten-export) The symbol "i1_2" needs to be exported by the entry point clr-angular-forms.d.ts
+// dist/clr-angular/types/clr-angular-forms-combobox.d.ts:324:5 - (ae-forgotten-export) The symbol "i1_2" needs to be exported by the entry point clr-angular-forms.d.ts
 
 // (No @packageDocumentation comment for this package)
 

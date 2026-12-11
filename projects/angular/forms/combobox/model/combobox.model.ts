@@ -5,14 +5,33 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { signal } from '@angular/core';
+
 export type ClrComboboxIdentityFunction<T> = (item: T) => any;
 
 export type ClrComboboxResolverFunction<T> = (input: string) => T;
 
-export abstract class ComboboxModel<T> {
-  model: T | T[] | null | undefined;
+export abstract class ComboboxModel<T, M = T | T[] | null | undefined> {
   displayField?: string;
-  identityFn: ClrComboboxIdentityFunction<T> = (item: T) => item;
+  // Every write notifies, because the multi-select model changes its array in place.
+  private readonly _model = signal<M | undefined>(undefined, { equal: () => false });
+  private readonly _identityFn = signal<ClrComboboxIdentityFunction<T>>(item => item);
+
+  get model(): M {
+    return this._model() as M;
+  }
+  set model(model: M) {
+    this._model.set(model);
+  }
+
+  // A signal, so views that compare items render again when the function changes.
+  get identityFn(): ClrComboboxIdentityFunction<T> {
+    return this._identityFn();
+  }
+  set identityFn(identityFn: ClrComboboxIdentityFunction<T>) {
+    this._identityFn.set(identityFn);
+  }
+
   abstract containsItem(item: T): boolean;
   abstract select(item: T): void;
   abstract unselect(item: T): void;
