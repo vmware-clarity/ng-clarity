@@ -58,6 +58,9 @@ export class NamePage implements StepModelHolder {
 - An `@Out()` property must be a `Var` or a plain value. An `Observable` property throws; use `Var.from()` instead.
 - Page components may implement `OnStepActivate.activate(changes)` and `OnStepValidate.validate(): Observable<boolean>`.
 - Set `model.loading`, `model.validationState` (`StepValidationState`) to show spinners and messages.
+- Assign new message lists (`validationState.errors = [...]`) rather than `push()`, so OnPush and zoneless hosts show them.
+- Steps render inside Eager workflow components, so in a Zone app whose ancestors are all Eager a step's own field changes (`this.text = ...`, `model.loading`, `model.readyToComplete`) render without extra code. Inside an OnPush host or in a zoneless app, call `ChangeDetectorRef.markForCheck()` in the step component after such a change, or keep that state in signals.
+- `loading` shows your own loading state; the wizard never changes it. `isLoading` also covers the wizard's own loading.
 - Derived/async data: `Var.from(model.host).by(host => this.api.datastores(host))`.
 
 ## Wizard

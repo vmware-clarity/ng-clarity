@@ -41,6 +41,7 @@ import { PipeTransform } from '@angular/core';
 import { QueryList } from '@angular/core';
 import { Renderer2 } from '@angular/core';
 import { SafeHtml } from '@angular/platform-browser';
+import { Signal } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
 import { Subscription } from 'rxjs';
@@ -87,7 +88,8 @@ class StepperComponent implements OnDestroy, AfterViewInit, AfterContentInit {
     get isLoading(): boolean;
     // (undocumented)
     isNextButtonDisabled(step: Step): boolean;
-    loading: boolean;
+    get loading(): boolean;
+    set loading(loading: boolean);
     // (undocumented)
     ngAfterContentInit(): void;
     // (undocumented)
@@ -135,10 +137,6 @@ class StepperComponent implements OnDestroy, AfterViewInit, AfterContentInit {
     readonly workflowStrings: WorkflowStrings;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<StepperComponent, "appfx-stepper", never, {
-        "loading": {
-            "alias": "loading";
-            "required": false;
-        };
         "usePrimaryNextButton": {
             "alias": "usePrimaryNextButton";
             "required": false;
@@ -149,6 +147,10 @@ class StepperComponent implements OnDestroy, AfterViewInit, AfterContentInit {
         };
         "showCancelButton": {
             "alias": "showCancelButton";
+            "required": false;
+        };
+        "loading": {
+            "alias": "loading";
             "required": false;
         };
         "steps": {

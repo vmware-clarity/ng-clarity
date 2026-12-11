@@ -181,6 +181,25 @@ providers: [provideAppfxDatagrid({ errorNotifiable: MyErrorNotifier })];
 `provideAppfxDatagrid()` also takes `strings`, a subclass of `DatagridStrings` that replaces the default strings.
 Providing `DatagridStrings` yourself still works.
 
+## Zoom level and OnPush (Addons)
+
+`ZoomLevelService` from `@clr/addons/a11y` has a new `level` signal. Components that render the zoom level read it,
+and fall back to `onChange` for a test double that has no `level`. `ZoomLevelServiceMock` from `@clr/addons/testing`
+provides both.
+
+The following members have been removed:
+
+- The `ZoomLevelService.onChange` setter. To fake zoom levels in tests, use `ZoomLevelServiceMock`.
+- The setters of `ZoomLevelIndicatorDirective.zoomLevel`, `DialogComponent.currentZoomLevel`,
+  `MenuComponent.currentZoomLevel` and `PropertyViewPropertyComponent.is4xZoomed`. The values follow `ZoomLevelService`.
+- The empty `ngOnInit` and `ngOnDestroy` of `ZoomLevelIndicatorDirective`, `DialogComponent` and
+  `PropertyViewPropertyComponent`. Remove `super.ngOnInit()` and `super.ngOnDestroy()` calls to them.
+- The unused first `ChangeDetectorRef` argument of the `DialogComponent` constructor.
+
+Inputs of the menu, spinner, toggle, error, certificate viewer and card container settings, and `MenuItem.hidden`, are
+now accessors, so values written from code render under OnPush. This is source compatible unless a subclass redeclares
+them as fields.
+
 ## Removed animation helpers
 
 Clarity animates with CSS and the Web Animations API and does not use `@angular/animations`. The
@@ -221,3 +240,20 @@ use `@angular/animations` themselves keep it as their own dependency.
 `@clr/addons/testing` no longer imports `NoopAnimationsModule`; it turns Clarity's animations off through the
 `ANIMATION_MODULE_TYPE` token instead. Tests that relied on it to import `NoopAnimationsModule` for their own
 `@angular/animations` animations must import it themselves.
+
+## Workflow loading state (Addons)
+
+The `loading` input of `appfx-wizard`, `appfx-stepper` and `appfx-tabs` now only shows your own loading state. The
+components no longer set it while they load the workflow model, commit or validate a step, or close the wizard. Code
+that read `loading` (for example through `@ViewChild`) to wait for that work reads `isLoading` instead, which covers
+both.
+
+## Workflow component members (Addons)
+
+- `currentZoomLevel` of `WizardComponent` and `TabsComponent` is now read-only. It always follows `ZoomLevelService`.
+- `TabsComponent.ngOnInit` has been removed. Remove `super.ngOnInit()` calls from subclasses.
+- The `TabLinksComponent` constructor no longer takes a `ChangeDetectorRef`. Subclasses call `super(workflowStrings)`.
+- Some fields became accessors: `loading`, `activeStepIndex` and `footerComponentInputs` of `WizardComponent`,
+  `loading`, `activeTabStep` and `errorIconVisibleList` of `TabsComponent`, `loading` of `StepperComponent`,
+  `opened` and `title` of `TabLinksComponent`, and `RelevanceService.loading`. This is source compatible unless a
+  subclass redeclares them as fields.
