@@ -7,14 +7,11 @@
 
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  ClrCheckboxModule,
-  ClrDatagridModule,
-  ClrInputModule,
-  ClrNumberInputModule,
-  ClrSelectModule,
-  SelectionType,
-} from '@clr/angular';
+import { ClrDatagridModule, SelectionType } from '@clr/angular/data/datagrid';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrNumberInputModule } from '@clr/angular/forms/number-input';
+import { ClrSelectModule } from '@clr/angular/forms/select';
 
 export interface GridConfigDemoOptions {
   totalItems: number;
@@ -28,6 +25,8 @@ export interface GridConfigDemoOptions {
   disabled: boolean;
   loading: boolean;
   enableExport?: boolean;
+  /** Makes every export fail, to show the error notifier given to provideAppfxDatagrid(). */
+  simulateExportFailure?: boolean;
   showFilter?: boolean;
 }
 
@@ -39,7 +38,7 @@ export interface GridConfigDemoOptions {
   templateUrl: 'grid-config-form.component.html',
 })
 export class GridConfigFormComponent {
-  @Input() protected options: GridConfigDemoOptions;
+  @Input() protected options!: GridConfigDemoOptions;
 
   @Output() protected optionsChange = new EventEmitter<GridConfigDemoOptions>();
 

@@ -6,7 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrButtonGroupModule, ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular';
+import { ClrButtonGroupModule } from '@clr/angular/button';
+import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 

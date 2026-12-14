@@ -6,7 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrCommonFormsModule, ClrIcon, ClrIconModule } from '@clr/angular';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { angleIcon, ClarityIcons, ClrIcon, ClrIconModule } from '@clr/angular/icon';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -63,4 +64,7 @@ const HTML_EXAMPLE = `
 })
 export class DropdownStaticDefaultDemo {
   example = HTML_EXAMPLE;
+  constructor() {
+    ClarityIcons.addIcons(angleIcon);
+  }
 }

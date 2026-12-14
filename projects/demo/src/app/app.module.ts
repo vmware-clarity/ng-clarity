@@ -9,8 +9,14 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
-import { ClarityModule } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
 import { ClrContextIgnore } from '@clr/angular/experimental/ai';
+import { ClrSelectModule } from '@clr/angular/forms/select';
+import { ClrMainContainerModule } from '@clr/angular/layout/main-container';
+import { ClrNavigationModule } from '@clr/angular/layout/nav';
+import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
+import { ClrSidePanelModule } from '@clr/angular/modal';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 
 import { AppComponent } from './app.component';
 import { ROUTING } from './app.routing';
@@ -34,8 +40,14 @@ import { SnapshotViewComponent } from './snapshot-view/snapshot-view.component';
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
-    ClarityModule,
     ClrContextIgnore,
+    ClrDatagridModule,
+    ClrDropdownModule,
+    ClrMainContainerModule,
+    ClrNavigationModule,
+    ClrSelectModule,
+    ClrSidePanelModule,
+    ClrVerticalNavModule,
     SnapshotViewComponent,
     ROUTING,
   ],

@@ -7,13 +7,13 @@
 
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrTextareaModule } from '@clr/angular/forms/textarea';
 
 import { TextareaDemo } from './textarea.demo';
 import { ROUTING } from './textarea.demo.routing';
 
 @NgModule({
-  imports: [ClarityModule, FormsModule, ROUTING],
+  imports: [ClrTextareaModule, FormsModule, ROUTING],
   declarations: [TextareaDemo],
 })
 export class TextareaDemoModule {}

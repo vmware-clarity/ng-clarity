@@ -18,7 +18,7 @@ import {
   loadTechnologyIconSet,
   loadTextEditIconSet,
   loadTravelIconSet,
-} from '@clr/angular';
+} from '@clr/angular/icon';
 
 import { APP_ROUTES } from './app.routing';
 
