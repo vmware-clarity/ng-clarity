@@ -4311,7 +4311,7 @@ export class ClrDestroyService extends Subject<void> implements OnDestroy {
 
 // @public (undocumented)
 export class ClrDropdown implements OnDestroy {
-    constructor(parent: ClrDropdown, popoverService: ClrPopoverService, focusHandler: DropdownFocusHandler, cdr: ChangeDetectorRef, dropdownService: RootDropdownService);
+    constructor(parent: ClrDropdown, popoverService: ClrPopoverService, focusHandler: DropdownFocusHandler, dropdownService: RootDropdownService);
     // (undocumented)
     focusHandler: DropdownFocusHandler;
     // (undocumented)
@@ -4339,7 +4339,7 @@ export class ClrDropdown implements OnDestroy {
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrDropdown, [{
         optional: true;
         skipSelf: true;
-    }, null, null, null, null]>;
+    }, null, null, null]>;
 }
 
 // @public (undocumented)
@@ -7788,13 +7788,12 @@ export class ClrTooltipModule {
 }
 
 // @public (undocumented)
-export class ClrTooltipTrigger implements OnDestroy {
+export class ClrTooltipTrigger {
     constructor(popoverService: ClrPopoverService, tooltipIdService: TooltipIdService, tooltipMouseService: TooltipMouseService, element: ElementRef);
     get ariaDescribedBy(): string | undefined;
     set ariaDescribedBy(value: string | undefined);
     // (undocumented)
     hideTooltip(): void;
-    ngOnDestroy(): void;
     // (undocumented)
     showTooltip(): void;
     // (undocumented)

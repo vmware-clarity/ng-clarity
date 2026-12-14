@@ -138,6 +138,19 @@ This affects:
   and `ResponsiveNavigationService` to close it (for example `closeAllNavs()`).
 - `clr-combobox` no longer adds the `aria-required` class on its host. It had no styles.
 
+## OnPush dropdown, signpost and tooltip
+
+The `ClrDropdown` constructor no longer takes the unused `ChangeDetectorRef` argument: a subclass passes `parent`,
+`popoverService`, `focusHandler` and `dropdownService` to `super()`. `ClrTooltipTrigger` no longer implements
+`OnDestroy`: remove `super.ngOnDestroy()` calls from subclasses.
+
+These fields became accessors. This is source compatible unless a subclass redeclares one of them as a field:
+
+- `ClrSignpost`: `hideTrigger`, `signpostTriggerAriaLabel` and `useCustomTrigger`
+- `ClrSignpostContent.signpostCloseAriaLabel`
+- `ClrSignpostTrigger`: `ariaControl`, `ariaExpanded` and `isOpen`
+- `ClrTooltipTrigger.ariaDescribedBy`
+
 ## Datagrid Filters (Addons)
 
 Three `DatagridFiltersStrings` keys from `@clr/addons/datagrid-filters` have been removed, because the filter bar no

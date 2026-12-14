@@ -5,15 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import {
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  Input,
-  OnDestroy,
-  Optional,
-  SkipSelf,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnDestroy, Optional, SkipSelf } from '@angular/core';
 import { ClrPopoverHostDirective, ClrPopoverPoint, ClrPopoverService } from '@clr/angular/popover/common';
 import { FOCUS_SERVICE_PROVIDER } from '@clr/angular/utils';
 import { Subscription } from 'rxjs';
@@ -44,8 +36,6 @@ export class ClrDropdown implements OnDestroy {
     public parent: ClrDropdown,
     public popoverService: ClrPopoverService,
     public focusHandler: DropdownFocusHandler,
-    // Not used: the open state is a signal. Kept so that subclasses calling super() keep compiling.
-    cdr: ChangeDetectorRef,
     dropdownService: RootDropdownService
   ) {
     this.subscriptions.push(dropdownService.changes.subscribe(value => (popoverService.open = value)));

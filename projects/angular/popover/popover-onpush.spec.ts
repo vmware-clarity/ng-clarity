@@ -602,7 +602,7 @@ describe('Popover triggers under a Default host', () => {
     expect(trigger.getAttribute('aria-describedby')).toBe('default-tooltip-2');
   });
 
-  it('keeps the trigger members writable and ngOnDestroy callable', async () => {
+  it('keeps the trigger members writable', async () => {
     const signpostTrigger = fixture.debugElement
       .query(By.directive(ClrSignpostTrigger))
       .injector.get(ClrSignpostTrigger);
@@ -616,6 +616,5 @@ describe('Popover triggers under a Default host', () => {
     const tooltipTrigger = fixture.debugElement.query(By.directive(ClrTooltipTrigger)).injector.get(ClrTooltipTrigger);
     tooltipTrigger.ariaDescribedBy = 'custom-description';
     expect(tooltipTrigger.ariaDescribedBy).toBe('custom-description');
-    expect(() => tooltipTrigger.ngOnDestroy()).not.toThrow();
   });
 });
