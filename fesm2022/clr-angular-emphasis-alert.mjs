@@ -5,7 +5,7 @@ import { Subject } from "rxjs";
 import * as i1 from "@angular/common";
 import { CommonModule } from "@angular/common";
 import * as i2$1 from "@clr/angular/icon";
-import { ClarityIcons, ClrIcon, errorStandardIcon, helpIcon, infoStandardIcon, noteIcon, successStandardIcon, warningStandardIcon, windowCloseIcon } from "@clr/angular/icon";
+import { ClarityIcons, ClrIcon, angleIcon, errorStandardIcon, helpIcon, infoStandardIcon, noteIcon, successStandardIcon, timesIcon, warningStandardIcon, windowCloseIcon } from "@clr/angular/icon";
 import * as i2 from "@clr/angular/progress/spinner";
 import { ClrSpinnerModule } from "@clr/angular/progress/spinner";
 import { ClrDropdownModule } from "@clr/angular/popover/dropdown";
@@ -824,7 +824,7 @@ const CLR_ALERT_DIRECTIVES = [
 ];
 var ClrAlertModule = class ClrAlertModule {
 	constructor() {
-		ClarityIcons.addIcons(errorStandardIcon, helpIcon, infoStandardIcon, noteIcon, successStandardIcon, warningStandardIcon, windowCloseIcon);
+		ClarityIcons.addIcons(angleIcon, errorStandardIcon, helpIcon, infoStandardIcon, noteIcon, successStandardIcon, timesIcon, warningStandardIcon, windowCloseIcon);
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({

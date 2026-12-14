@@ -1,6 +1,6 @@
 import * as i0 from "@angular/core";
 import { ChangeDetectionStrategy, Component, Directive, ElementRef, HostListener, Inject, Injectable, Input, NgModule, Optional, Renderer2 } from "@angular/core";
-import { ClrIfOpen, ClrPopoverContent, ClrPopoverHostDirective, ClrPopoverModuleNext, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, POPOVER_HOST_ORIGIN, TOOLTIP_POSITIONS } from "@clr/angular/popover/common";
+import { ClrIfOpen, ClrPopoverCommonModule, ClrPopoverContent, ClrPopoverHostDirective, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, POPOVER_HOST_ORIGIN, TOOLTIP_POSITIONS } from "@clr/angular/popover/common";
 import { Subject } from "rxjs";
 import { uniqueIdFactory } from "@clr/angular/utils";
 import { CommonModule } from "@angular/common";
@@ -449,7 +449,7 @@ var ClrTooltipModule = class ClrTooltipModule {
 			imports: [
 				CommonModule,
 				ClrIcon,
-				ClrPopoverModuleNext
+				ClrPopoverCommonModule
 			],
 			exports: [
 				ClrTooltip,
@@ -469,7 +469,7 @@ var ClrTooltipModule = class ClrTooltipModule {
 			imports: [
 				CommonModule,
 				ClrIcon,
-				ClrPopoverModuleNext
+				ClrPopoverCommonModule
 			]
 		});
 	}
@@ -485,7 +485,7 @@ i0.ɵɵngDeclareClassMetadata({
 			imports: [
 				CommonModule,
 				ClrIcon,
-				ClrPopoverModuleNext
+				ClrPopoverCommonModule
 			],
 			declarations: [CLR_TOOLTIP_DIRECTIVES],
 			exports: [

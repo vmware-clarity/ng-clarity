@@ -9,7 +9,7 @@ import { ClrAbstractContainer, ClrCommonFormsModule, ControlClassService, Contro
 import * as i3 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, angleIcon, errorStandardIcon, successStandardIcon, windowCloseIcon } from "@clr/angular/icon";
 import * as i5 from "@clr/angular/popover/common";
-import { ClrPopoverHostDirective, ClrPopoverModuleNext, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, POPOVER_HOST_ORIGIN } from "@clr/angular/popover/common";
+import { ClrPopoverCommonModule, ClrPopoverHostDirective, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, POPOVER_HOST_ORIGIN } from "@clr/angular/popover/common";
 import * as i1 from "@clr/angular/progress/spinner";
 import { ClrSpinnerModule } from "@clr/angular/progress/spinner";
 import * as i4 from "@clr/angular/utils";
@@ -2016,7 +2016,7 @@ var ClrComboboxModule = class ClrComboboxModule {
 				ClrKeyFocusModule,
 				ClrCommonFormsModule,
 				ClrConditionalModule,
-				ClrPopoverModuleNext,
+				ClrPopoverCommonModule,
 				ClrSpinnerModule
 			],
 			exports: [
@@ -2045,7 +2045,7 @@ var ClrComboboxModule = class ClrComboboxModule {
 				ClrKeyFocusModule,
 				ClrCommonFormsModule,
 				ClrConditionalModule,
-				ClrPopoverModuleNext,
+				ClrPopoverCommonModule,
 				ClrSpinnerModule,
 				ClrCommonFormsModule,
 				ClrConditionalModule
@@ -2068,7 +2068,7 @@ i0.ɵɵngDeclareClassMetadata({
 				ClrKeyFocusModule,
 				ClrCommonFormsModule,
 				ClrConditionalModule,
-				ClrPopoverModuleNext,
+				ClrPopoverCommonModule,
 				ClrSpinnerModule
 			],
 			declarations: [

@@ -10,7 +10,7 @@ import { CdkTrapFocusModule, ClrCommonStringsService, ClrConditionalModule, ClrH
 import { Subject, Subscription, tap } from "rxjs";
 import { filter, startWith } from "rxjs/operators";
 import * as i3 from "@clr/angular/popover/common";
-import { ClrPopoverHostDirective, ClrPopoverModuleNext, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, DROPDOWN_POSITIONS } from "@clr/angular/popover/common";
+import { ClrPopoverCommonModule, ClrPopoverHostDirective, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, DROPDOWN_POSITIONS } from "@clr/angular/popover/common";
 import * as i1$1 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, angleIcon, calendarIcon, errorStandardIcon, eventIcon, successStandardIcon } from "@clr/angular/icon";
 import * as i2$1 from "@clr/angular/layout/vertical-nav";
@@ -3362,12 +3362,13 @@ var ClrDatepickerModule = class ClrDatepickerModule {
 				CdkTrapFocusModule,
 				ClrHostWrappingModule,
 				ClrConditionalModule,
-				ClrPopoverModuleNext,
+				ClrPopoverCommonModule,
 				ClrIcon,
 				ClrCommonFormsModule,
 				ClrVerticalNavModule
 			],
 			exports: [
+				ClrCommonFormsModule,
 				ClrDateInput,
 				ClrDay,
 				ClrDateContainer,
@@ -3396,10 +3397,11 @@ var ClrDatepickerModule = class ClrDatepickerModule {
 				CdkTrapFocusModule,
 				ClrHostWrappingModule,
 				ClrConditionalModule,
-				ClrPopoverModuleNext,
+				ClrPopoverCommonModule,
 				ClrIcon,
 				ClrCommonFormsModule,
-				ClrVerticalNavModule
+				ClrVerticalNavModule,
+				ClrCommonFormsModule
 			]
 		});
 	}
@@ -3417,13 +3419,13 @@ i0.ɵɵngDeclareClassMetadata({
 				CdkTrapFocusModule,
 				ClrHostWrappingModule,
 				ClrConditionalModule,
-				ClrPopoverModuleNext,
+				ClrPopoverCommonModule,
 				ClrIcon,
 				ClrCommonFormsModule,
 				ClrVerticalNavModule
 			],
 			declarations: [CLR_DATEPICKER_DIRECTIVES],
-			exports: [CLR_DATEPICKER_DIRECTIVES]
+			exports: [ClrCommonFormsModule, CLR_DATEPICKER_DIRECTIVES]
 		}]
 	}],
 	ctorParameters: () => []

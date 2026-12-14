@@ -1012,7 +1012,7 @@ export declare const chartCollectionAliases: IconAlias[];
  * Function that can be called to load the core icon set.
  *
  * ```typescript
- * import { loadChartIconSet } from '@clr/angular';
+ * import { loadChartIconSet } from '@clr/angular/icon';
  *
  * loadChartIconSet();
  * ```
@@ -1025,7 +1025,7 @@ export declare const commerceCollectionAliases: IconAlias[];
  * Function that can be called to load the core icon set.
  *
  * ```typescript
- * import { loadCommerceIconSet } from '@clr/angular';
+ * import { loadCommerceIconSet } from '@clr/angular/icon';
  *
  * loadCommerceIconSet();
  * ```
@@ -1038,7 +1038,7 @@ export declare const coreCollectionAliases: IconAlias[];
  * Function that can be called to load the core icon set.
  *
  * ```typescript
- * import { loadCoreIconSet } from '@clr/angular';
+ * import { loadCoreIconSet } from '@clr/angular/icon';
  *
  * loadCoreIconSet();
  * ```
@@ -1051,7 +1051,7 @@ export declare const essentialCollectionAliases: IconAlias[];
  * Function that can be called to load the core icon set.
  *
  * ```typescript
- * import { loadEssentialIconSet } from '@clr/angular';
+ * import { loadEssentialIconSet } from '@clr/angular/icon';
  *
  * loadEssentialIconSet();
  * ```
@@ -1064,7 +1064,7 @@ export declare const mediaCollectionAliases: IconAlias[];
  * Function that can be called to load the core icon set.
  *
  * ```typescript
- * import { loadMediaIconSet } from '@clr/angular';
+ * import { loadMediaIconSet } from '@clr/angular/icon';
  *
  * loadMediaIconSet();
  * ```
@@ -1089,7 +1089,7 @@ export declare const technologyCollectionAliases: IconAlias[];
  * Function that can be called to load the core icon set.
  *
  * ```typescript
- * import { loadTechnologyIconSet } from '@clr/angular';
+ * import { loadTechnologyIconSet } from '@clr/angular/icon';
  *
  * loadTechnologyIconSet();
  * ```
@@ -1102,7 +1102,7 @@ export declare const socialCollectionAliases: IconAlias[];
  * Function that can be called to load the core icon set.
  *
  * ```typescript
- * import { loadSocialIconSet } from '@clr/angular';
+ * import { loadSocialIconSet } from '@clr/angular/icon';
  *
  * loadSocialIconSet();
  * ```
@@ -1115,7 +1115,7 @@ export declare const textEditCollectionAliases: IconAlias[];
  * Function that can be called to load the core icon set.
  *
  * ```typescript
- * import { loadTextEditIconSet } from '@clr/angular';
+ * import { loadTextEditIconSet } from '@clr/angular/icon';
  *
  * loadTextEditIconSet();
  * ```
@@ -1128,7 +1128,7 @@ export declare const travelCollectionAliases: IconAlias[];
  * Function that can be called to load the core icon set.
  *
  * ```typescript
- * import { loadTravelIconSet } from '@clr/angular';
+ * import { loadTravelIconSet } from '@clr/angular/icon';
  *
  * loadTravelIconSet();
  * ```

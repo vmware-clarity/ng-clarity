@@ -5,7 +5,7 @@ import { ClarityIcons, ClrIcon, ellipsisHorizontalIcon } from "@clr/angular/icon
 import * as i1 from "@angular/common";
 import { CommonModule } from "@angular/common";
 import * as i3 from "@clr/angular/popover/common";
-import { ClrPopoverHostDirective, ClrPopoverModuleNext, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, DROPDOWN_POSITIONS } from "@clr/angular/popover/common";
+import { ClrPopoverCommonModule, ClrPopoverHostDirective, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, DROPDOWN_POSITIONS } from "@clr/angular/popover/common";
 import { RouterLinkActive } from "@angular/router";
 import { ClrCommonStringsService, ClrDestroyService, ClrLoadingState, FOCUS_SERVICE_PROVIDER, FocusService, Linkers, LoadingListener, noopAnimations, uniqueIdFactory } from "@clr/angular/utils";
 import { Subject } from "rxjs";
@@ -643,7 +643,7 @@ var ClrButtonGroupModule = class ClrButtonGroupModule {
 			imports: [
 				CommonModule,
 				ClrIcon,
-				ClrPopoverModuleNext
+				ClrPopoverCommonModule
 			],
 			exports: [ClrButton, ClrButtonGroup]
 		});
@@ -657,7 +657,7 @@ var ClrButtonGroupModule = class ClrButtonGroupModule {
 			imports: [
 				CommonModule,
 				ClrIcon,
-				ClrPopoverModuleNext
+				ClrPopoverCommonModule
 			]
 		});
 	}
@@ -673,7 +673,7 @@ i0.ɵɵngDeclareClassMetadata({
 			imports: [
 				CommonModule,
 				ClrIcon,
-				ClrPopoverModuleNext
+				ClrPopoverCommonModule
 			],
 			declarations: [CLR_BUTTON_GROUP_DIRECTIVES],
 			exports: [CLR_BUTTON_GROUP_DIRECTIVES]

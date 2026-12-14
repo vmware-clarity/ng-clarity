@@ -5,6 +5,7 @@ import * as i0 from "@angular/core";
 import { AfterContentInit, ElementRef, Injector, Renderer2, ViewContainerRef } from "@angular/core";
 import { Observable } from "rxjs";
 import { NgControl } from "@angular/forms";
+import * as i7 from "@clr/angular/forms/common";
 import { ClrAbstractContainer, ControlClassService, FormsFocusService, LayoutService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
 import * as i4 from "@angular/common";
 import * as i5 from "@clr/angular/forms/input";
@@ -64,6 +65,6 @@ export declare class ClrDatalistInput extends WrappedFormControl<ClrDatalistCont
 export declare class ClrDatalistModule {
   constructor();
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrDatalistModule, never>;
-  static ɵmod: i0.ɵɵNgModuleDeclaration<ClrDatalistModule, [typeof ClrDatalist, typeof ClrDatalistInput, typeof ClrDatalistContainer], [typeof i4.CommonModule, typeof i5.ClrInputModule, typeof i6.ClrIcon], [typeof ClrDatalist, typeof ClrDatalistInput, typeof ClrDatalistContainer]>;
+  static ɵmod: i0.ɵɵNgModuleDeclaration<ClrDatalistModule, [typeof ClrDatalist, typeof ClrDatalistInput, typeof ClrDatalistContainer], [typeof i4.CommonModule, typeof i5.ClrInputModule, typeof i6.ClrIcon], [typeof i7.ClrCommonFormsModule, typeof ClrDatalist, typeof ClrDatalistInput, typeof ClrDatalistContainer]>;
   static ɵinj: i0.ɵɵInjectorDeclaration<ClrDatalistModule>;
 }

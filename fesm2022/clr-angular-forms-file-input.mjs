@@ -5,7 +5,7 @@ import * as i3 from "@clr/angular/forms/common";
 import { ClrAbstractContainer, ClrCommonFormsModule, ControlClassService, ControlIdService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
 import { ClrCommonStringsService } from "@clr/angular/utils";
 import * as i1$1 from "@clr/angular/icon";
-import { ClarityIcons, ClrIcon, errorStandardIcon, folderOpenIcon, successStandardIcon } from "@clr/angular/icon";
+import { ClarityIcons, ClrIcon, errorStandardIcon, folderOpenIcon, successStandardIcon, timesIcon } from "@clr/angular/icon";
 import * as i1 from "@angular/common";
 import { CommonModule } from "@angular/common";
 function buildFileList(files) {
@@ -1124,7 +1124,7 @@ i0.ɵɵngDeclareClassMetadata({
 });
 var ClrFileInputModule = class ClrFileInputModule {
 	constructor() {
-		ClarityIcons.addIcons(folderOpenIcon, successStandardIcon, errorStandardIcon);
+		ClarityIcons.addIcons(folderOpenIcon, successStandardIcon, errorStandardIcon, timesIcon);
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({

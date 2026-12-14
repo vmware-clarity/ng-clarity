@@ -11,7 +11,7 @@ From the [timeline design guidance](https://guidance.clarity.design/1036):
 ## Setup
 
 ```ts
-import { ClrTimelineLayout, ClrTimelineModule, ClrTimelineStepState } from '@clr/angular';
+import { ClrTimelineLayout, ClrTimelineModule, ClrTimelineStepState } from '@clr/angular/timeline';
 
 @Component({ imports: [ClrTimelineModule] /* ... */ })
 ```

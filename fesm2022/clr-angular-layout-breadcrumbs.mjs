@@ -2,7 +2,7 @@ import * as i0 from "@angular/core";
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, NgModule, Output } from "@angular/core";
 import { ClrCommonStringsService, ClrHostWrappingModule } from "@clr/angular/utils";
 import * as i1 from "@clr/angular/icon";
-import { ClrIcon } from "@clr/angular/icon";
+import { ClarityIcons, ClrIcon, ellipsisHorizontalIcon } from "@clr/angular/icon";
 import * as i2 from "@angular/router";
 import { RouterModule } from "@angular/router";
 import * as i4 from "@angular/common";
@@ -179,6 +179,9 @@ i0.ɵɵngDeclareClassMetadata({
 	}
 });
 var ClrBreadcrumbsModule = class ClrBreadcrumbsModule {
+	constructor() {
+		ClarityIcons.addIcons(ellipsisHorizontalIcon);
+	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
@@ -237,7 +240,8 @@ i0.ɵɵngDeclareClassMetadata({
 				RouterModule
 			]
 		}]
-	}]
+	}],
+	ctorParameters: () => []
 });
 export { ClrBreadcrumbItem, ClrBreadcrumbs, ClrBreadcrumbsModule };
 

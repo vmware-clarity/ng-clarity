@@ -96,7 +96,7 @@ export declare class ClrTooltipContent implements OnInit {
 export declare const CLR_TOOLTIP_DIRECTIVES: Type<any>[];
 export declare class ClrTooltipModule {
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrTooltipModule, never>;
-  static ɵmod: i0.ɵɵNgModuleDeclaration<ClrTooltipModule, [typeof ClrTooltip, typeof ClrTooltipTrigger, typeof ClrTooltipContent], [typeof i4.CommonModule, typeof i5.ClrIcon, typeof i1.ClrPopoverModuleNext], [typeof ClrTooltip, typeof ClrTooltipTrigger, typeof ClrTooltipContent, typeof i1.ClrIfOpen, typeof i5.ClrIcon]>;
+  static ɵmod: i0.ɵɵNgModuleDeclaration<ClrTooltipModule, [typeof ClrTooltip, typeof ClrTooltipTrigger, typeof ClrTooltipContent], [typeof i4.CommonModule, typeof i5.ClrIcon, typeof i1.ClrPopoverCommonModule], [typeof ClrTooltip, typeof ClrTooltipTrigger, typeof ClrTooltipContent, typeof i1.ClrIfOpen, typeof i5.ClrIcon]>;
   static ɵinj: i0.ɵɵInjectorDeclaration<ClrTooltipModule>;
 }
 export {};

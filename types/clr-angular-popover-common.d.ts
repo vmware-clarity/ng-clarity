@@ -357,8 +357,8 @@ export declare class ClrPopoverOpenCloseButton implements OnDestroy {
     "openCloseChange": "clrPopoverOpenCloseChange";
   }, never, never, false, never>;
 }
-export declare class ClrPopoverModuleNext {
-  static ɵfac: i0.ɵɵFactoryDeclaration<ClrPopoverModuleNext, never>;
-  static ɵmod: i0.ɵɵNgModuleDeclaration<ClrPopoverModuleNext, [typeof ClrPopoverOrigin, typeof ClrPopoverCloseButton, typeof ClrPopoverOpenCloseButton], [typeof ClrPopoverContent, typeof ClrIfOpen], [typeof ClrPopoverOrigin, typeof ClrPopoverCloseButton, typeof ClrPopoverOpenCloseButton, typeof ClrPopoverContent, typeof ClrIfOpen]>;
-  static ɵinj: i0.ɵɵInjectorDeclaration<ClrPopoverModuleNext>;
+export declare class ClrPopoverCommonModule {
+  static ɵfac: i0.ɵɵFactoryDeclaration<ClrPopoverCommonModule, never>;
+  static ɵmod: i0.ɵɵNgModuleDeclaration<ClrPopoverCommonModule, [typeof ClrPopoverOrigin, typeof ClrPopoverCloseButton, typeof ClrPopoverOpenCloseButton], [typeof ClrPopoverContent, typeof ClrIfOpen], [typeof ClrPopoverOrigin, typeof ClrPopoverCloseButton, typeof ClrPopoverOpenCloseButton, typeof ClrPopoverContent, typeof ClrIfOpen]>;
+  static ɵinj: i0.ɵɵInjectorDeclaration<ClrPopoverCommonModule>;
 }

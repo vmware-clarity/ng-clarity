@@ -42,6 +42,7 @@ export declare class ClrBreadcrumbItem {
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrBreadcrumbItem, "clr-breadcrumb-item", never, {}, {}, never, ["*"], false, never>;
 }
 export declare class ClrBreadcrumbsModule {
+  constructor();
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrBreadcrumbsModule, never>;
   static ɵmod: i0.ɵɵNgModuleDeclaration<ClrBreadcrumbsModule, [typeof ClrBreadcrumbs, typeof ClrBreadcrumbItem], [typeof i3.CommonModule, typeof i4.ClrIcon, typeof i5.ClrHostWrappingModule, typeof i6.RouterModule], [typeof ClrBreadcrumbs, typeof i4.ClrIcon]>;
   static ɵinj: i0.ɵɵInjectorDeclaration<ClrBreadcrumbsModule>;

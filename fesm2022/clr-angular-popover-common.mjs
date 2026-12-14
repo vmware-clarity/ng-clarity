@@ -1327,13 +1327,13 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}
 });
-var ClrPopoverModuleNext = class ClrPopoverModuleNext {
+var ClrPopoverCommonModule = class ClrPopoverCommonModule {
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
 			version: "22.3.2",
 			ngImport: i0,
-			type: ClrPopoverModuleNext,
+			type: ClrPopoverCommonModule,
 			deps: [],
 			target: i0.ɵɵFactoryTarget.NgModule
 		});
@@ -1343,7 +1343,7 @@ var ClrPopoverModuleNext = class ClrPopoverModuleNext {
 			minVersion: "14.0.0",
 			version: "22.3.2",
 			ngImport: i0,
-			type: ClrPopoverModuleNext,
+			type: ClrPopoverCommonModule,
 			declarations: [
 				ClrPopoverOrigin,
 				ClrPopoverCloseButton,
@@ -1364,7 +1364,7 @@ var ClrPopoverModuleNext = class ClrPopoverModuleNext {
 			minVersion: "12.0.0",
 			version: "22.3.2",
 			ngImport: i0,
-			type: ClrPopoverModuleNext
+			type: ClrPopoverCommonModule
 		});
 	}
 };
@@ -1372,7 +1372,7 @@ i0.ɵɵngDeclareClassMetadata({
 	minVersion: "12.0.0",
 	version: "22.3.2",
 	ngImport: i0,
-	type: ClrPopoverModuleNext,
+	type: ClrPopoverCommonModule,
 	decorators: [{
 		type: NgModule,
 		args: [{
@@ -1392,6 +1392,6 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}]
 });
-export { ClrIfOpen, ClrPopoverCloseButton, ClrPopoverContent, ClrPopoverHostDirective, ClrPopoverModuleNext, ClrPopoverOpenCloseButton, ClrPopoverOrigin, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, ClrStopEscapePropagationDirective, DROPDOWN_POSITIONS, POPOVER_HOST_ORIGIN, SIGNPOST_POSITIONS, TOOLTIP_POSITIONS, getConnectedPositions, getContentPosition, getOriginPosition, getPositionsArray, mapPopoverKeyToPosition };
+export { ClrIfOpen, ClrPopoverCloseButton, ClrPopoverCommonModule, ClrPopoverContent, ClrPopoverHostDirective, ClrPopoverOpenCloseButton, ClrPopoverOrigin, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, ClrStopEscapePropagationDirective, DROPDOWN_POSITIONS, POPOVER_HOST_ORIGIN, SIGNPOST_POSITIONS, TOOLTIP_POSITIONS, getConnectedPositions, getContentPosition, getOriginPosition, getPositionsArray, mapPopoverKeyToPosition };
 
 //# sourceMappingURL=clr-angular-popover-common.mjs.map

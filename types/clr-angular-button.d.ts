@@ -216,7 +216,7 @@ export declare class ClrButtonGroup implements AfterContentInit, AfterViewInit {
 export declare const CLR_BUTTON_GROUP_DIRECTIVES: Type<any>[];
 export declare class ClrButtonGroupModule {
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrButtonGroupModule, never>;
-  static ɵmod: i0.ɵɵNgModuleDeclaration<ClrButtonGroupModule, [typeof ClrButton, typeof ClrButtonGroup], [typeof i2.CommonModule, typeof i4.ClrIcon, typeof i1.ClrPopoverModuleNext], [typeof ClrButton, typeof ClrButtonGroup]>;
+  static ɵmod: i0.ɵɵNgModuleDeclaration<ClrButtonGroupModule, [typeof ClrButton, typeof ClrButtonGroup], [typeof i2.CommonModule, typeof i4.ClrIcon, typeof i1.ClrPopoverCommonModule], [typeof ClrButton, typeof ClrButtonGroup]>;
   static ɵinj: i0.ɵɵInjectorDeclaration<ClrButtonGroupModule>;
 }
 export declare class ClrButtonModule {

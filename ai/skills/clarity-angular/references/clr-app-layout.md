@@ -10,7 +10,7 @@
 
 ```ts
 import { RouterOutlet } from '@angular/router';
-import { ClrMainContainerModule } from '@clr/angular';
+import { ClrMainContainerModule } from '@clr/angular/layout/main-container';
 
 @Component({ imports: [ClrMainContainerModule, RouterOutlet] /* ... */ })
 ```

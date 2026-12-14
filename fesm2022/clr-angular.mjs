@@ -10,7 +10,7 @@ import { ClrIcon, ClrIconModule } from "@clr/angular/icon";
 import { ClrLayoutModule } from "@clr/angular/layout";
 import { ClrModalModule, ClrSidePanelModule } from "@clr/angular/modal";
 import { ClrPopoverModule } from "@clr/angular/popover";
-import { ClrPopoverModuleNext } from "@clr/angular/popover/common";
+import { ClrPopoverCommonModule } from "@clr/angular/popover/common";
 import { ClrProgressBarModule } from "@clr/angular/progress/progress-bars";
 import { ClrSpinnerModule } from "@clr/angular/progress/spinner";
 import { ClrStepperModule } from "@clr/angular/stepper";
@@ -72,7 +72,7 @@ var ClarityModule = class ClarityModule {
 				ClrStepperModule,
 				ClrSpinnerModule,
 				ClrProgressBarModule,
-				ClrPopoverModuleNext,
+				ClrPopoverCommonModule,
 				ClrTimelineModule
 			]
 		});
@@ -103,7 +103,7 @@ var ClarityModule = class ClarityModule {
 				ClrStepperModule,
 				ClrSpinnerModule,
 				ClrProgressBarModule,
-				ClrPopoverModuleNext,
+				ClrPopoverCommonModule,
 				ClrTimelineModule
 			]
 		});
@@ -138,7 +138,7 @@ i0.ɵɵngDeclareClassMetadata({
 				ClrStepperModule,
 				ClrSpinnerModule,
 				ClrProgressBarModule,
-				ClrPopoverModuleNext,
+				ClrPopoverCommonModule,
 				ClrTimelineModule
 			]
 		}]

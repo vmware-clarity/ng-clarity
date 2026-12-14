@@ -5,12 +5,12 @@ import { BASIC_FOCUSABLE_ITEM_PROVIDER, CdkDragModule, CdkTrapFocusModule, ClrCo
 import { BehaviorSubject, ReplaySubject, Subject, animationFrameScheduler, asapScheduler, combineLatest, from, fromEvent, isObservable, merge, of } from "rxjs";
 import { auditTime, buffer, catchError, debounceTime, defaultIfEmpty, delay, distinctUntilChanged, filter, map, mergeMap, share, switchMap, take, takeUntil } from "rxjs/operators";
 import * as i3$2 from "@clr/angular/popover/common";
-import { ClrPopoverContent, ClrPopoverHostDirective, ClrPopoverModuleNext, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, mapPopoverKeyToPosition } from "@clr/angular/popover/common";
+import { ClrPopoverCommonModule, ClrPopoverContent, ClrPopoverHostDirective, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, mapPopoverKeyToPosition } from "@clr/angular/popover/common";
 import { ModalStackService } from "@clr/angular/modal";
 import * as i1 from "@angular/common";
 import { CommonModule, NgForOf, isPlatformBrowser } from "@angular/common";
 import * as i2$3 from "@clr/angular/icon";
-import { ClarityIcons, ClrIcon, angleDoubleIcon, arrowIcon, ellipsisGridCircleIcon, ellipsisVerticalIcon, filterGridCircleIcon, filterGridIcon, pinIcon, stepForward2Icon, timesIcon, twoWayArrowsIcon, unpinIcon, viewColumnsIcon, windowCloseIcon } from "@clr/angular/icon";
+import { ClarityIcons, ClrIcon, angleDoubleIcon, angleIcon, arrowIcon, ellipsisGridCircleIcon, ellipsisVerticalIcon, filterGridCircleIcon, filterGridIcon, pinIcon, stepForward2Icon, timesIcon, twoWayArrowsIcon, unpinIcon, viewColumnsIcon, windowCloseIcon } from "@clr/angular/icon";
 import * as i1$1 from "@clr/angular/forms/common";
 import { ClrControlLabel } from "@clr/angular/forms/common";
 import * as i2$2 from "@clr/angular/forms/number-input";
@@ -10756,7 +10756,7 @@ const CLR_DATAGRID_STANDALONE_DIRECTIVES = [ClrDatagridSingleSelectionValueAcces
 const CLR_DATAGRID_SHARED_DIRECTIVES = [ClrIfExpanded];
 var ClrDatagridModule = class ClrDatagridModule {
 	constructor() {
-		ClarityIcons.addIcons(ellipsisVerticalIcon, ellipsisGridCircleIcon, viewColumnsIcon, windowCloseIcon, arrowIcon, timesIcon, twoWayArrowsIcon, stepForward2Icon, angleDoubleIcon, filterGridCircleIcon, filterGridIcon, pinIcon, unpinIcon);
+		ClarityIcons.addIcons(ellipsisVerticalIcon, ellipsisGridCircleIcon, viewColumnsIcon, windowCloseIcon, arrowIcon, timesIcon, twoWayArrowsIcon, stepForward2Icon, angleDoubleIcon, angleIcon, filterGridCircleIcon, filterGridIcon, pinIcon, unpinIcon);
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -10831,7 +10831,7 @@ var ClrDatagridModule = class ClrDatagridModule {
 				ClrOutsideClickModule,
 				ClrExpandableAnimationModule,
 				ClrSpinnerModule,
-				ClrPopoverModuleNext,
+				ClrPopoverCommonModule,
 				ClrDropdownModule,
 				ClrKeyFocusModule,
 				ClrDatagridSingleSelectionValueAccessor,
@@ -10901,7 +10901,7 @@ var ClrDatagridModule = class ClrDatagridModule {
 				ClrOutsideClickModule,
 				ClrExpandableAnimationModule,
 				ClrSpinnerModule,
-				ClrPopoverModuleNext,
+				ClrPopoverCommonModule,
 				ClrDropdownModule,
 				ClrKeyFocusModule
 			]
@@ -10932,7 +10932,7 @@ i0.ɵɵngDeclareClassMetadata({
 				ClrOutsideClickModule,
 				ClrExpandableAnimationModule,
 				ClrSpinnerModule,
-				ClrPopoverModuleNext,
+				ClrPopoverCommonModule,
 				ClrDropdownModule,
 				ClrKeyFocusModule,
 				CLR_DATAGRID_STANDALONE_DIRECTIVES,

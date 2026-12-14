@@ -6,7 +6,7 @@ import { ClrCommonStringsService, uniqueIdFactory } from "@clr/angular/utils";
 import { filter } from "rxjs/operators";
 import { Subject, debounceTime, startWith, tap } from "rxjs";
 import * as i2 from "@clr/angular/icon";
-import { ClarityIcons, ClrIcon, errorStandardIcon, successStandardIcon } from "@clr/angular/icon";
+import { ClarityIcons, ClrIcon, angleIcon, dotCircleIcon, errorStandardIcon, successStandardIcon } from "@clr/angular/icon";
 import * as i3 from "@clr/angular/modal";
 import { ClrModalModule } from "@clr/angular/modal";
 import { ClrAlertModule } from "@clr/angular/emphasis/alert";
@@ -2423,7 +2423,7 @@ const CLR_WIZARD_DIRECTIVES = [
 ];
 var ClrWizardModule = class ClrWizardModule {
 	constructor() {
-		ClarityIcons.addIcons(errorStandardIcon, successStandardIcon);
+		ClarityIcons.addIcons(angleIcon, dotCircleIcon, errorStandardIcon, successStandardIcon);
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({

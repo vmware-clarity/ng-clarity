@@ -1,6 +1,6 @@
 import * as i0 from "@angular/core";
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChild, DOCUMENT, Directive, ElementRef, HostBinding, HostListener, Inject, Injectable, Input, NgModule, Optional, PLATFORM_ID, ViewChild, inject } from "@angular/core";
-import { ClrIfOpen, ClrPopoverContent, ClrPopoverHostDirective, ClrPopoverModuleNext, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, POPOVER_HOST_ORIGIN, SIGNPOST_POSITIONS } from "@clr/angular/popover/common";
+import { ClrIfOpen, ClrPopoverCommonModule, ClrPopoverContent, ClrPopoverHostDirective, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, POPOVER_HOST_ORIGIN, SIGNPOST_POSITIONS } from "@clr/angular/popover/common";
 import { ClrCommonStringsService, ClrFocusOnViewInitModule, uniqueIdFactory } from "@clr/angular/utils";
 import { Subject } from "rxjs";
 import { CommonModule, isPlatformBrowser } from "@angular/common";
@@ -639,7 +639,7 @@ var ClrSignpostModule = class ClrSignpostModule {
 				CommonModule,
 				ClrIcon,
 				ClrFocusOnViewInitModule,
-				ClrPopoverModuleNext,
+				ClrPopoverCommonModule,
 				ClrIfOpen
 			],
 			exports: [
@@ -661,7 +661,7 @@ var ClrSignpostModule = class ClrSignpostModule {
 				CommonModule,
 				ClrIcon,
 				ClrFocusOnViewInitModule,
-				ClrPopoverModuleNext
+				ClrPopoverCommonModule
 			]
 		});
 	}
@@ -678,7 +678,7 @@ i0.ɵɵngDeclareClassMetadata({
 				CommonModule,
 				ClrIcon,
 				ClrFocusOnViewInitModule,
-				ClrPopoverModuleNext,
+				ClrPopoverCommonModule,
 				ClrIfOpen
 			],
 			declarations: [CLR_SIGNPOST_DIRECTIVES],

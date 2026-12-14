@@ -10,7 +10,7 @@
 ## Setup
 
 ```ts
-import { ClrSidePanelModule } from '@clr/angular'; // re-exports ClrModalModule
+import { ClrSidePanelModule } from '@clr/angular/modal'; // re-exports ClrModalModule
 
 @Component({ imports: [ClrSidePanelModule] /* ... */ })
 export class Hosts {

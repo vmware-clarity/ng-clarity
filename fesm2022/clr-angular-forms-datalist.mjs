@@ -3,11 +3,11 @@ import { ChangeDetectionStrategy, Component, Directive, ElementRef, HostListener
 import { BehaviorSubject } from "rxjs";
 import { NgControl } from "@angular/forms";
 import * as i2 from "@clr/angular/forms/common";
-import { ClrAbstractContainer, ControlClassService, ControlIdService, FormsFocusService, LayoutService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
+import { ClrAbstractContainer, ClrCommonFormsModule, ControlClassService, ControlIdService, FormsFocusService, LayoutService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
 import * as i1 from "@angular/common";
 import { CommonModule } from "@angular/common";
 import * as i3 from "@clr/angular/icon";
-import { ClarityIcons, ClrIcon, errorStandardIcon, successStandardIcon } from "@clr/angular/icon";
+import { ClarityIcons, ClrIcon, angleIcon, errorStandardIcon, successStandardIcon } from "@clr/angular/icon";
 import { ClrInputModule } from "@clr/angular/forms/input";
 let counter = 0;
 var DatalistIdService = class DatalistIdService {
@@ -383,7 +383,7 @@ i0.ɵɵngDeclareClassMetadata({
 });
 var ClrDatalistModule = class ClrDatalistModule {
 	constructor() {
-		ClarityIcons.addIcons(successStandardIcon, errorStandardIcon);
+		ClarityIcons.addIcons(angleIcon, successStandardIcon, errorStandardIcon);
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -412,6 +412,7 @@ var ClrDatalistModule = class ClrDatalistModule {
 				ClrIcon
 			],
 			exports: [
+				ClrCommonFormsModule,
 				ClrDatalist,
 				ClrDatalistInput,
 				ClrDatalistContainer
@@ -427,7 +428,8 @@ var ClrDatalistModule = class ClrDatalistModule {
 			imports: [
 				CommonModule,
 				ClrInputModule,
-				ClrIcon
+				ClrIcon,
+				ClrCommonFormsModule
 			]
 		});
 	}
@@ -451,6 +453,7 @@ i0.ɵɵngDeclareClassMetadata({
 				ClrDatalistContainer
 			],
 			exports: [
+				ClrCommonFormsModule,
 				ClrDatalist,
 				ClrDatalistInput,
 				ClrDatalistContainer
