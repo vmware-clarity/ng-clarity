@@ -8,13 +8,31 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrAccordionModule } from '@clr/angular/accordion';
+import { ClrLoadingButtonModule } from '@clr/angular/button';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrPasswordModule } from '@clr/angular/forms/password';
+import { ClrStepperModule } from '@clr/angular/stepper';
+import { ClrLoadingModule } from '@clr/angular/utils/loading';
 
 import { StepperDemo } from './stepper.demo';
 import { ROUTING } from './stepper.routing';
 
 @NgModule({
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, ClarityModule, ROUTING],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    ClrAccordionModule,
+    ClrDatagridModule,
+    ClrInputModule,
+    ClrLoadingButtonModule,
+    ClrLoadingModule,
+    ClrPasswordModule,
+    ClrStepperModule,
+    ROUTING,
+  ],
   declarations: [StepperDemo],
   exports: [StepperDemo],
 })

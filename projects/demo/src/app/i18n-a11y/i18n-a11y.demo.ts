@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, OnDestroy } from '@angular/core';
-import { ClrCommonStrings, ClrCommonStringsService, commonStringsDefault } from '@clr/angular';
+import { ClrCommonStrings, ClrCommonStringsService, commonStringsDefault } from '@clr/angular/utils';
 
 import { frenchTranslation } from './fr-translation';
 import { USERS } from './users';

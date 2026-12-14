@@ -7,7 +7,7 @@
 
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ClarityModule } from '@clr/angular';
+import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
 
 import { SpinnerComponentDemo } from './spinner-component';
 import { SpinnerSizesDemo } from './spinner-sizes';
@@ -16,7 +16,7 @@ import { SpinnerDemo } from './spinner.demo';
 import { ROUTING } from './spinners.demo.routing';
 
 @NgModule({
-  imports: [CommonModule, ClarityModule, ROUTING],
+  imports: [CommonModule, ClrSpinnerModule, ROUTING],
   declarations: [SpinnerDemo, SpinnerSizesDemo, SpinnerTypesDemo, SpinnerComponentDemo],
   exports: [SpinnerDemo, SpinnerSizesDemo, SpinnerTypesDemo, SpinnerComponentDemo],
 })

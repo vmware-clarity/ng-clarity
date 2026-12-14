@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrModalModule } from '@clr/angular';
+import { ClrModalModule } from '@clr/angular/modal';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -32,7 +32,7 @@ const EXAMPLE = `
 const EXAMPLE_TS = `
 import { CommonModule } from '@angular/common';
 import { Component, ViewChild } from '@angular/core';
-import { ClrModal, ClrModalModule } from '@clr/angular';
+import { ClrModal, ClrModalModule } from '@clr/angular/modal';
 
 @Component({
   selector: 'app-example',

@@ -7,7 +7,9 @@
 
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { ClrIcon, ClrMainContainerModule, ClrNavigationModule } from '@clr/angular';
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrMainContainerModule } from '@clr/angular/layout/main-container';
+import { ClrNavigationModule } from '@clr/angular/layout/nav';
 
 @Component({
   selector: 'storybook-header',

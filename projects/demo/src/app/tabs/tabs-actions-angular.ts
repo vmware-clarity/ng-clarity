@@ -6,6 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ClarityIcons, plusIcon } from '@clr/angular/icon';
 
 @Component({
   selector: 'clr-modal-tabs-actions-angular',
@@ -28,6 +29,10 @@ export class TabsActionsAngularDemo {
       content: 'Content for Management tab.',
     },
   ];
+
+  constructor() {
+    ClarityIcons.addIcons(plusIcon);
+  }
 
   addTab() {
     this.tabs.push({

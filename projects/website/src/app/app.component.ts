@@ -7,7 +7,8 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ClrMainContainerModule, ClrNavigationModule } from '@clr/angular';
+import { ClrMainContainerModule } from '@clr/angular/layout/main-container';
+import { ClrNavigationModule } from '@clr/angular/layout/nav';
 
 import { getFeatureFlags } from './feature-flags';
 import { highlightStaticCode } from './shared/code-snippet/highlight-static-code';

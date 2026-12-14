@@ -11,7 +11,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { AppfxStepperModule } from '@clr/addons/stepper';
 import { Step } from '@clr/addons/var';
-import { ClarityModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
 
 import {
   ProjectNameModel,
@@ -51,7 +51,7 @@ export class MyModule {}
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
-    ClarityModule,
+    ClrAlertModule,
     FormsModule,
     AppfxStepperModule,
     CodeSnippetComponent,

@@ -8,7 +8,10 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 
 import { VerticalNavAccessibilityDemo } from './accessibility/vertical-nav-accessibility';
 import { VerticalNavAllCases } from './all-cases/vertical-all-cases.demo';
@@ -56,7 +59,15 @@ import { Wikipedia1Demo } from './without-expanded-directive/wikipedia';
 import { WithoutExpandedDirectiveDemo } from './without-expanded-directive/without-expanded-directive';
 
 @NgModule({
-  imports: [CommonModule, FormsModule, ClarityModule, ROUTING],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ClrAlertModule,
+    ClrCommonFormsModule,
+    ClrDatagridModule,
+    ClrVerticalNavModule,
+    ROUTING,
+  ],
   declarations: [
     VerticalNavDemo,
     VerticalNavBasicDemo,

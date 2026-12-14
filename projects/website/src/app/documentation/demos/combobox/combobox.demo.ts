@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ClarityIcons, homeIcon, sunIcon, worldIcon } from '@clr/angular';
+import { ClarityIcons, homeIcon, sunIcon, worldIcon } from '@clr/angular/icon';
 
 import { ComboboxAsyncDemo } from './combobox-async.demo';
 import { ComboboxEditableMultiDemo } from './combobox-editable-multi.demo';
