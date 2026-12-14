@@ -213,10 +213,10 @@ class OnPushTabsHost {
   readonly lastInOverflow = signal(false);
   readonly actions = signal(false);
 
-  @ViewChild(ClrTabs) tabs: ClrTabs;
-  @ViewChild(ClrTabsActions) tabsActions: ClrTabsActions;
-  @ViewChildren(ClrTabLink) tabLinks: QueryList<ClrTabLink>;
-  @ViewChildren(ClrTabContent) tabContents: QueryList<ClrTabContent>;
+  @ViewChild(ClrTabs) tabs!: ClrTabs;
+  @ViewChild(ClrTabsActions) tabsActions!: ClrTabsActions;
+  @ViewChildren(ClrTabLink) tabLinks!: QueryList<ClrTabLink>;
+  @ViewChildren(ClrTabContent) tabContents!: QueryList<ClrTabContent>;
 }
 
 describe('ClrTabs (zoneless, OnPush host): overflow, layout and late children', () => {
@@ -231,11 +231,11 @@ describe('ClrTabs (zoneless, OnPush host): overflow, layout and late children', 
   function link(text: string): HTMLElement {
     return Array.from<HTMLElement>(element.querySelectorAll('[clrTabLink]')).find(
       item => item.textContent.trim() === text
-    );
+    )!;
   }
 
   function overflowTrigger(): HTMLElement {
-    return element.querySelector('.tabs-overflow .dropdown-toggle');
+    return element.querySelector('.tabs-overflow .dropdown-toggle')!;
   }
 
   function sections(): HTMLElement[] {
@@ -317,7 +317,7 @@ describe('ClrTabs (zoneless, OnPush host): overflow, layout and late children', 
     host.layout.set('vertical');
     await fixture.whenStable();
 
-    expect(element.querySelector('clr-tabs').classList).toContain('tabs-vertical');
+    expect(element.querySelector('clr-tabs')!.classList).toContain('tabs-vertical');
     expect(overflowTrigger()).toBeNull();
     expect(texts('ul.nav > li.nav-item [clrTabLink]')).toEqual(['First', 'Last']);
     expect(link('Last').classList).toContain('nav-link');
@@ -325,7 +325,7 @@ describe('ClrTabs (zoneless, OnPush host): overflow, layout and late children', 
     host.layout.set('horizontal');
     await fixture.whenStable();
 
-    expect(element.querySelector('clr-tabs').classList).not.toContain('tabs-vertical');
+    expect(element.querySelector('clr-tabs')!.classList).not.toContain('tabs-vertical');
     expect(overflowTrigger()).not.toBeNull();
   });
 
@@ -379,7 +379,7 @@ describe('ClrTabs (zoneless, OnPush host): overflow, layout and late children', 
     host.tabsActions.position = 'left';
     await fixture.whenStable();
 
-    expect(element.querySelector('clr-tabs-actions').getAttribute('position')).toBe('left');
+    expect(element.querySelector('clr-tabs-actions')!.getAttribute('position')).toBe('left');
   });
 
   it('moves the focus into the overflow with the arrow keys and back with escape', async () => {
@@ -447,7 +447,7 @@ describe('ClrTabs (zoneless, OnPush host): overflow, layout and late children', 
     host.actions.set(true);
     await fixture.whenStable();
 
-    const action: HTMLElement = element.querySelector('[clrTabAction]');
+    const action: HTMLElement = element.querySelector('[clrTabAction]')!;
     expect(host.tabs.tabLinkElements).toEqual([link('First'), link('Last'), action]);
 
     link('Last').focus();
@@ -469,7 +469,7 @@ describe('ClrTabs (zoneless, OnPush host): overflow, layout and late children', 
     await fixture.whenStable();
 
     expect(overflowTrigger().getAttribute('title')).toBe('Mehr');
-    expect(overflowTrigger().querySelector('cds-icon').getAttribute('title')).toBe('Mehr');
+    expect(overflowTrigger().querySelector('cds-icon')!.getAttribute('title')).toBe('Mehr');
   });
 
   it('keeps the link and content ARIA references in sync when their ids change', async () => {
@@ -527,7 +527,7 @@ class EagerTabsHost {
   secondText = 'Second content';
   inOverflow = false;
 
-  @ViewChild(EagerContent) content: EagerContent;
+  @ViewChild(EagerContent) content!: EagerContent;
 }
 
 describe('ClrTabs (Eager host with plain fields, refreshed by a full tick)', () => {
@@ -557,8 +557,8 @@ describe('ClrTabs (Eager host with plain fields, refreshed by a full tick)', () 
     fixture.componentInstance.content.status = 'ready';
     renderFixture(fixture);
 
-    expect(element.querySelector('ul.nav [clrTabLink]').textContent.trim()).toBe('Renamed');
-    expect(element.querySelector('.eager-content').textContent).toBe('ready');
+    expect(element.querySelector('ul.nav [clrTabLink]')!.textContent!.trim()).toBe('Renamed');
+    expect(element.querySelector('.eager-content')!.textContent).toBe('ready');
     expect(element.querySelectorAll('section.tab-content')[1].textContent.trim()).toBe('Loaded content');
   });
 
@@ -571,7 +571,7 @@ describe('ClrTabs (Eager host with plain fields, refreshed by a full tick)', () 
     fixture.componentInstance.layout = 'vertical';
     renderFixture(fixture);
 
-    expect(element.querySelector('clr-tabs').classList).toContain('tabs-vertical');
+    expect(element.querySelector('clr-tabs')!.classList).toContain('tabs-vertical');
     expect(element.querySelector('.tabs-overflow')).toBeNull();
   });
 });
