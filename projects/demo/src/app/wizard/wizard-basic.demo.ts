@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
-import { ClrWizard } from '@clr/angular';
+import { ClrWizard } from '@clr/angular/wizard';
 
 const defaultPageNumbers = [1, 2, 3];
 
@@ -21,7 +21,7 @@ const scrollingPageNumbers = [
   standalone: false,
 })
 export class WizardBasicDemo {
-  @ViewChild('wizard') wizard: ClrWizard;
+  @ViewChild('wizard') wizard!: ClrWizard;
   open = false;
   fullScreen = false;
   scrollingSteps = false;

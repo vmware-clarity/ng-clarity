@@ -7,7 +7,7 @@
 
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ClarityModule } from '@clr/angular';
+import { ClrBadge } from '@clr/angular/emphasis/badge';
 
 import { BadgeColorsDemo } from './badge-colors';
 import { BadgeStatusesDemo } from './badge-statuses';
@@ -15,7 +15,7 @@ import { BadgesDemo } from './badges.demo';
 import { ROUTING } from './badges.demo.routing';
 
 @NgModule({
-  imports: [CommonModule, ClarityModule, ROUTING],
+  imports: [CommonModule, ClrBadge, ROUTING],
   declarations: [BadgesDemo, BadgeColorsDemo, BadgeStatusesDemo],
   exports: [BadgesDemo, BadgeColorsDemo, BadgeStatusesDemo],
 })

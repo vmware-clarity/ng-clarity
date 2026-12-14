@@ -9,7 +9,6 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { RangeBasicDemo } from './range-basic.demo';
 import { RangeDemo } from './range.demo';
@@ -23,7 +22,6 @@ import { ThemedImageComponent } from '../../../shared/themed-image/themed-image.
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     FormsModule,
     ReactiveFormsModule,
     RouterModule.forChild([{ path: '', component: RangeDemo }]),

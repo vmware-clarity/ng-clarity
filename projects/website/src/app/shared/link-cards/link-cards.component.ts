@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component, input, Input } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { arrowIcon, ClarityIcons, ClrIcon } from '@clr/angular';
+import { arrowIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
 
 import { ThemedImageComponent } from '../themed-image/themed-image.component';
 

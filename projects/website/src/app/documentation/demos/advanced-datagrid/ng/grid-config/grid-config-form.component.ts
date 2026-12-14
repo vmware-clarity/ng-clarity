@@ -7,14 +7,11 @@
 
 import { ChangeDetectionStrategy, Component, Input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  ClrCheckboxModule,
-  ClrDatagridModule,
-  ClrInputModule,
-  ClrNumberInputModule,
-  ClrSelectModule,
-} from '@clr/angular';
-import { SelectionType, selectionTypeAttribute } from '@clr/angular/data/datagrid';
+import { ClrDatagridModule, SelectionType, selectionTypeAttribute } from '@clr/angular/data/datagrid';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrNumberInputModule } from '@clr/angular/forms/number-input';
+import { ClrSelectModule } from '@clr/angular/forms/select';
 
 export interface GridConfigDemoOptions {
   totalItems: number;
