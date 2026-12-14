@@ -27,7 +27,7 @@ import {
   textEditCollectionIcons,
   travelCollectionAliases,
   travelCollectionIcons,
-} from '@clr/angular';
+} from '@clr/angular/icon';
 
 export interface Icon {
   name: string;

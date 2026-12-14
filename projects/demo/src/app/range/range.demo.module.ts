@@ -7,13 +7,13 @@
 
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrRangeModule } from '@clr/angular/forms/range';
 
 import { RangeDemo } from './range.demo';
 import { ROUTING } from './range.demo.routing';
 
 @NgModule({
-  imports: [ClarityModule, FormsModule, ReactiveFormsModule, ROUTING],
+  imports: [ClrRangeModule, FormsModule, ReactiveFormsModule, ROUTING],
   declarations: [RangeDemo],
   exports: [RangeDemo],
 })

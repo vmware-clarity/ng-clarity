@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClarityIcons, homeIcon, timesIcon } from '@clr/angular';
+import { ClarityIcons, homeIcon, timesIcon } from '@clr/angular/icon';
 
 import { PopoverBasicDemo } from './popover-basic';
 import { PopoverContextMenuDemo } from './popover-context-menu';

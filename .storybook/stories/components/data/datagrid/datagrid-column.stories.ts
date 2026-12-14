@@ -5,14 +5,9 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import {
-  ClrConditionalModule,
-  ClrDatagridColumn,
-  ClrDatagridModule,
-  ClrDatagridSortOrder,
-  commonStringsDefault,
-  SelectionType,
-} from '@clr/angular';
+import { ClrDatagridColumn, ClrDatagridModule, ClrDatagridSortOrder, SelectionType } from '@clr/angular/data/datagrid';
+import { commonStringsDefault } from '@clr/angular/utils';
+import { ClrConditionalModule } from '@clr/angular/utils/conditional';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { ELECTRONEGATIVITY_STYLES, selectionTypeArgType } from '@storybook-helpers/datagrid.helpers';
@@ -173,14 +168,18 @@ export const ColumnFilter: Story = {};
 
 export const ColumnNameFilterOpened: Story = {
   play: async ({ canvasElement, userEvent }) => {
-    const stringFilterToggle = await canvasElement.querySelector('clr-dg-string-filter .datagrid-filter-toggle');
+    const stringFilterToggle = (await canvasElement.querySelector(
+      'clr-dg-string-filter .datagrid-filter-toggle'
+    )) as HTMLElement;
     await userEvent.click(stringFilterToggle);
   },
 };
 
 export const ColumnNumberFilterOpened: Story = {
   play: async ({ canvasElement, userEvent }) => {
-    const numericFilterToggle = await canvasElement.querySelector('clr-dg-numeric-filter .datagrid-filter-toggle');
+    const numericFilterToggle = (await canvasElement.querySelector(
+      'clr-dg-numeric-filter .datagrid-filter-toggle'
+    )) as HTMLElement;
     await userEvent.click(numericFilterToggle);
   },
 };

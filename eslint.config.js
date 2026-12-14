@@ -64,6 +64,13 @@ const storybookRecommendedStoryRules = Object.fromEntries(
 const HIDDEN_ARG_TYPE =
   '[value.properties.length=1][value.properties.0.key.name="disable"][value.properties.0.value.value=true]';
 
+// @clr/angular root imports and ClarityModule are deprecated since v19. Shared by every block that sets
+// no-restricted-imports, because the last matching block replaces the rule's options.
+const NO_CLR_ROOT_IMPORT = {
+  name: '@clr/angular',
+  message: 'Import from the @clr/angular entry points, e.g. @clr/angular/data/datagrid.',
+};
+
 module.exports = [
   // Base JS/recommended + globals
   {
@@ -191,6 +198,25 @@ module.exports = [
     },
   },
 
+  // @clr/angular root imports and ClarityModule are deprecated since v19. Import from the entry points instead.
+  // The library and addons must not use them either: they ship to consumers and break when the root is removed.
+  // Storybook is covered too; its story block below repeats NO_CLR_ROOT_IMPORT.
+  // The shared test helper still sets up specs with ClarityModule.
+  {
+    files: [
+      'projects/demo/**/*.ts',
+      'projects/website/**/*.ts',
+      'projects/angular/**/*.ts',
+      'projects/addons/**/*.ts',
+      '.storybook/**/*.ts',
+      '.storybook/**/*.js',
+    ],
+    ignores: ['projects/angular/utils/testing/helpers.ts'],
+    rules: {
+      'no-restricted-imports': ['error', { paths: [NO_CLR_ROOT_IMPORT] }],
+    },
+  },
+
   // Specs may assert that a queried element or a test value exists: a wrong assertion fails the test.
   // TODO: turn the rule back on for specs once they assert through a helper that fails with a clear message instead of
   // using `!` (about 1000 places in 120 spec files).
@@ -236,10 +262,12 @@ module.exports = [
       ...storybookRecommendedStoryRules,
 
       // R4: no StoryFn. R9: helper imports go through the @storybook-helpers/* alias.
+      // NO_CLR_ROOT_IMPORT is repeated because this block replaces the root import block's options for story files.
       'no-restricted-imports': [
         'error',
         {
           paths: [
+            NO_CLR_ROOT_IMPORT,
             {
               name: '@storybook/angular',
               importNames: ['StoryFn'],

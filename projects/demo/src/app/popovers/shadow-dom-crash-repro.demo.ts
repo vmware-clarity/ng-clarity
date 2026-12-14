@@ -15,7 +15,9 @@ import {
   OnDestroy,
   ViewChild,
 } from '@angular/core';
-import { ClarityModule, ClrDropdown, ClrPopoverService } from '@clr/angular';
+import { ClrPopoverService } from '@clr/angular/popover/common';
+import { ClrDropdown, ClrDropdownModule } from '@clr/angular/popover/dropdown';
+import { ClrSignpostModule } from '@clr/angular/popover/signpost';
 import { Subscription } from 'rxjs';
 
 /**
@@ -49,7 +51,7 @@ import { Subscription } from 'rxjs';
 @Component({
   selector: 'clr-shadow-dom-crash-repro-demo',
   standalone: true,
-  imports: [ClarityModule],
+  imports: [ClrDropdownModule, ClrSignpostModule],
   styleUrls: ['./popovers.demo.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
@@ -107,10 +109,10 @@ import { Subscription } from 'rxjs';
   `,
 })
 export class ShadowDomCrashReproDemo implements AfterViewInit, OnDestroy {
-  @ViewChild('hostFrame', { static: true }) hostFrame: ElementRef<HTMLIFrameElement>;
-  @ViewChild('reproContainer', { static: true }) reproContainer: ElementRef<HTMLElement>;
-  @ViewChild('dropdown', { static: true }) dropdown: ClrDropdown;
-  @ViewChild('signpost', { static: true, read: ClrPopoverService }) signpostPopoverService: ClrPopoverService;
+  @ViewChild('hostFrame', { static: true }) hostFrame!: ElementRef<HTMLIFrameElement>;
+  @ViewChild('reproContainer', { static: true }) reproContainer!: ElementRef<HTMLElement>;
+  @ViewChild('dropdown', { static: true }) dropdown!: ClrDropdown;
+  @ViewChild('signpost', { static: true, read: ClrPopoverService }) signpostPopoverService!: ClrPopoverService;
 
   relocated = false;
   dropdownOpened = false;
@@ -143,6 +145,9 @@ export class ShadowDomCrashReproDemo implements AfterViewInit, OnDestroy {
   relocateIntoShadowRealm() {
     const iframe = this.hostFrame.nativeElement;
     const iframeDoc = iframe.contentDocument;
+    if (!iframeDoc) {
+      return;
+    }
     iframeDoc.open();
     iframeDoc.write(`<!DOCTYPE html><html><head></head><body style="margin:0">
       <div id="scroll-container" style="height:165px; overflow-y:auto;">
@@ -157,7 +162,7 @@ export class ShadowDomCrashReproDemo implements AfterViewInit, OnDestroy {
     </body></html>`);
     iframeDoc.close();
 
-    const shadowHost = iframeDoc.getElementById('shadow-host');
+    const shadowHost = iframeDoc.getElementById('shadow-host') as HTMLElement;
     const shadowRoot = shadowHost.attachShadow({ mode: 'open' });
 
     // Native ShadowRoots never inherit page-level stylesheets, so clone the ones

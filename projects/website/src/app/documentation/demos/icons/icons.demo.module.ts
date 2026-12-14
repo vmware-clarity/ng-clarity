@@ -9,7 +9,6 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { IconAliasesPipe } from './icon-shapes/icon-details/icon-aliases.pipe';
 import { IconAriaLabelPipe } from './icon-shapes/icon-details/icon-aria-label.pipe';
@@ -26,7 +25,6 @@ import { DocTabsModule } from '../../../shared/doc-tabs/doc-tabs.module';
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    ClarityModule,
     DocTabsModule,
     CodeSnippetComponent,
     RouterModule.forChild([{ path: '', component: IconsDemo }]),

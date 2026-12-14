@@ -11,7 +11,7 @@ import { Keys } from '@clr/angular/utils';
 import { Observable } from 'rxjs';
 
 import { ClrPopoverService } from './popover.service';
-import { ClrPopoverModuleNext } from '../popover.module';
+import { ClrPopoverCommonModule } from '../popover.module';
 
 @Component({
   selector: 'test-host',
@@ -37,11 +37,11 @@ describe('ClrPopover', () => {
       describe('API', () => {
         beforeEach(() => {
           TestBed.configureTestingModule({
-            imports: [ClrPopoverModuleNext],
+            imports: [ClrPopoverCommonModule],
             declarations: [TestHost],
           });
           const fixture = TestBed.createComponent(TestHost);
-          testContext.popoverService = fixture.debugElement.injector.get(ClrPopoverService, null);
+          testContext.popoverService = fixture.debugElement.injector.get(ClrPopoverService, null)!;
         });
 
         it('exposes an observable for the open change events', () => {
@@ -64,14 +64,14 @@ describe('ClrPopover', () => {
           const subscription = visibleObservable.subscribe(() => {
             visible = true;
           });
-          testContext.popoverService.popoverVisibleEmit(null);
+          testContext.popoverService.popoverVisibleEmit(null!);
           expect(visible).toBe(true);
           subscription.unsubscribe();
         });
 
         it('updates and notifies when the openEvent changes', () => {
           const clickEvent: Event = new MouseEvent('click');
-          let testEvent: Event;
+          let testEvent: Event | undefined;
           const eventSubscription = testContext.popoverService.getEventChange().subscribe(event => {
             testEvent = event;
           });
@@ -83,7 +83,7 @@ describe('ClrPopover', () => {
         });
 
         it('updates and notifies when the open value changes', () => {
-          let openValue: boolean;
+          let openValue: boolean | undefined;
           const openSubscription = testContext.popoverService.openChange.subscribe(change => {
             openValue = change;
           });

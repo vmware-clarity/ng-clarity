@@ -7,7 +7,10 @@
 
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ClarityModule } from '@clr/angular';
+import { ClrLoadingButtonModule } from '@clr/angular/button';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrLoadingModule } from '@clr/angular/utils/loading';
 
 import { ButtonLoadingDemo } from './button-loading';
 import { ButtonSizesDemo } from './button-sizes';
@@ -25,7 +28,7 @@ import { SecondaryButtonDemo } from './secondary-button';
 import { TertiaryButtonDemo } from './tertiary-button';
 
 @NgModule({
-  imports: [CommonModule, ClarityModule, ROUTING],
+  imports: [CommonModule, ClrAlertModule, ClrIcon, ClrLoadingButtonModule, ClrLoadingModule, ROUTING],
   declarations: [
     ButtonsDemo,
     RealButtonDemo,

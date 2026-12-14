@@ -6,7 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrIcon, ClrIconModule, ClrTreeViewModule } from '@clr/angular';
+import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
+import { ClarityIcons, ClrIcon, ClrIconModule, folderOpenIcon } from '@clr/angular/icon';
 
 @Component({
   selector: 'app-disabled-nodes-overview-demo',
@@ -15,4 +16,8 @@ import { ClrIcon, ClrIconModule, ClrTreeViewModule } from '@clr/angular';
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [ClrTreeViewModule, ClrIcon, ClrIconModule],
 })
-export class DisabledNodesOverviewDemo {}
+export class DisabledNodesOverviewDemo {
+  constructor() {
+    ClarityIcons.addIcons(folderOpenIcon);
+  }
+}
