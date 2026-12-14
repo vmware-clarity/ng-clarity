@@ -45,7 +45,7 @@ export class WizardAcceptance {
   readonly pages = ['One', 'Two', 'Three'];
   nextDisabled = true;
   title = 'title';
-  @ViewChild(ClrWizard) private wizard: ClrWizard;
+  @ViewChild(ClrWizard) private wizard!: ClrWizard;
 
   later(change: () => void) {
     setTimeout(change, 25);

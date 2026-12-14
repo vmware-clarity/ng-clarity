@@ -62,7 +62,7 @@ import { ClrWizardModule } from './wizard.module';
   standalone: false,
 })
 class InPageWizardHost {
-  @ViewChild(ClrWizard, { static: true }) wizard: ClrWizard;
+  @ViewChild(ClrWizard, { static: true }) wizard!: ClrWizard;
 
   readonly pages = signal(['one', 'two', 'three']);
   readonly invalidPage = signal('');
@@ -74,8 +74,8 @@ class InPageWizardHost {
   readonly buttonHidden = signal(false);
   readonly disableStepnav = signal(false);
   readonly forceForward = signal(false);
-  readonly titleLevel = signal<HeadingLevel>(undefined);
-  readonly pageTitleLevel = signal<HeadingLevel>(undefined);
+  readonly titleLevel = signal<HeadingLevel | undefined>(undefined);
+  readonly pageTitleLevel = signal<HeadingLevel | undefined>(undefined);
   readonly note = signal('note');
   readonly loaded = signal('');
   readonly pageChanges = signal(0);
@@ -122,7 +122,7 @@ function latePagesTemplate(inPage: boolean): string {
   standalone: false,
 })
 class LatePagesInPageHost {
-  @ViewChild(ClrWizard, { static: true }) wizard: ClrWizard;
+  @ViewChild(ClrWizard, { static: true }) wizard!: ClrWizard;
 
   readonly pages = signal<string[]>([]);
 }
@@ -157,7 +157,7 @@ class LatePagesModalHost extends LatePagesInPageHost {}
   standalone: false,
 })
 class ModalWizardHost {
-  @ViewChild(ClrWizard, { static: true }) wizard: ClrWizard;
+  @ViewChild(ClrWizard, { static: true }) wizard!: ClrWizard;
 
   open = false;
   readonly showButtons = signal(false);
@@ -183,27 +183,27 @@ describe('ClrWizard (zoneless, OnPush host)', () => {
     }
 
     function stepTitles(): string[] {
-      return stepnavItems().map(item => item.querySelector('.clr-wizard-stepnav-link-title').textContent.trim());
+      return stepnavItems().map(item => item.querySelector('.clr-wizard-stepnav-link-title')!.textContent!.trim());
     }
 
     function activePage(): string {
-      return element().querySelector('clr-wizard-page.active .content').textContent.trim();
+      return element().querySelector('clr-wizard-page.active .content')!.textContent!.trim();
     }
 
-    function hiddenPages(): string[] {
+    function hiddenPages(): (string | null)[] {
       return Array.from(element().querySelectorAll('clr-wizard-page')).map(page => page.getAttribute('aria-hidden'));
     }
 
     function button(type: string): HTMLButtonElement {
-      return element().querySelector(`clr-wizard-button[type="${type}"] button`);
+      return element().querySelector(`clr-wizard-button[type="${type}"] button`)!;
     }
 
-    function buttonHidden(type: string): string {
-      return element().querySelector(`clr-wizard-button[type="${type}"]`).getAttribute('aria-hidden');
+    function buttonHidden(type: string): string | null {
+      return element().querySelector(`clr-wizard-button[type="${type}"]`)!.getAttribute('aria-hidden');
     }
 
     function pageTitle(): HTMLElement {
-      return element().querySelector('.clr-wizard-page-title');
+      return element().querySelector('.clr-wizard-page-title')!;
     }
 
     beforeEach(async () => {
@@ -224,7 +224,7 @@ describe('ClrWizard (zoneless, OnPush host)', () => {
       expect(buttonHidden('previous')).toBe('true');
       expect(buttonHidden('next')).toBe('false');
       expect(buttonHidden('finish')).toBe('true');
-      expect(element().querySelector('.loaded').textContent.trim()).toBe('one 1');
+      expect(element().querySelector('.loaded')!.textContent!.trim()).toBe('one 1');
     });
 
     it('moves to the next page when the next button is clicked', async () => {
@@ -237,7 +237,7 @@ describe('ClrWizard (zoneless, OnPush host)', () => {
       expect(activePage()).toBe('two note');
       expect(pageTitle().textContent.trim()).toBe('two title');
       expect(buttonHidden('previous')).toBe('false');
-      expect(element().querySelector('.loaded').textContent.trim()).toBe('two 2');
+      expect(element().querySelector('.loaded')!.textContent!.trim()).toBe('two 2');
     });
 
     it('follows the public API called outside a template event', async () => {
@@ -260,7 +260,7 @@ describe('ClrWizard (zoneless, OnPush host)', () => {
       await fixture.whenStable();
       expect(stepClasses('active')).toEqual([true, false, false]);
 
-      wizard.pages.get(1).completed = true;
+      wizard.pages.get(1)!.completed = true;
       await fixture.whenStable();
       expect(stepClasses('complete')).toEqual([true, true, false]);
       expect(stepTitles()).toEqual(['one done', 'two done', 'three']);
@@ -301,7 +301,7 @@ describe('ClrWizard (zoneless, OnPush host)', () => {
     it('follows the disabled state of a header action', async () => {
       host.showHeaderAction.set(true);
       await fixture.whenStable();
-      const action = () => element().querySelector('.clr-wizard-header-action');
+      const action = () => element().querySelector('.clr-wizard-header-action')!;
       expect(action().classList.contains('disabled')).toBe(false);
 
       host.headerActionDisabled.set(true);
@@ -409,7 +409,7 @@ describe('ClrWizard (zoneless, OnPush host)', () => {
     it('follows inputs written directly on the components', async () => {
       host.showHeaderAction.set(true);
       await fixture.whenStable();
-      const next = wizard.wizardButtons.find(wizardButton => wizardButton.type === 'next');
+      const next = wizard.wizardButtons.find(wizardButton => wizardButton.type === 'next')!;
       const action = wizard.headerActions.first;
 
       wizard.size = 'md';
@@ -418,9 +418,9 @@ describe('ClrWizard (zoneless, OnPush host)', () => {
       action.disabled = true;
       action.title = 'More help';
       await fixture.whenStable();
-      const actionButton = element().querySelector('.clr-wizard-header-action');
-      expect(element().querySelector('clr-wizard').classList).toContain('wizard-md');
-      expect(element().querySelector('.clr-wizard-stepnav-nav').getAttribute('aria-label')).toBe('Steps');
+      const actionButton = element().querySelector('.clr-wizard-header-action')!;
+      expect(element().querySelector('clr-wizard')!.classList).toContain('wizard-md');
+      expect(element().querySelector('.clr-wizard-stepnav-nav')!.getAttribute('aria-label')).toBe('Steps');
       expect(button('next').disabled).toBe(true);
       expect(actionButton.classList).toContain('disabled');
       expect(actionButton.getAttribute('title')).toBe('More help');
@@ -447,7 +447,7 @@ describe('ClrWizard (zoneless, OnPush host)', () => {
     });
 
     it('follows the heading levels of the titles', async () => {
-      const wizardTitle = () => element().querySelector('.clr-wizard-title').getAttribute('aria-level');
+      const wizardTitle = () => element().querySelector('.clr-wizard-title')!.getAttribute('aria-level');
       expect(wizardTitle()).toBe('1');
       expect(pageTitle().getAttribute('aria-level')).toBe('2');
 
@@ -473,8 +473,8 @@ describe('ClrWizard (zoneless, OnPush host)', () => {
       });
       await fixture.whenStable();
 
-      expect(stepnavItems()[0].querySelector('.clr-sr-only').textContent).toBe('Etape');
-      expect(element().querySelector('.clr-wizard-stepnav-nav').getAttribute('aria-label')).toBe('Etapes');
+      expect(stepnavItems()[0].querySelector('.clr-sr-only')!.textContent).toBe('Etape');
+      expect(element().querySelector('.clr-wizard-stepnav-nav')!.getAttribute('aria-label')).toBe('Etapes');
     });
 
     it('releases its subscriptions on destroy', () => {
@@ -556,8 +556,8 @@ describe('ClrWizard (zoneless, OnPush host)', () => {
     });
 
     it('switches the stepnav layout at runtime', async () => {
-      const wizardElement = () => element().querySelector('clr-wizard');
-      const currentStepIcon = () => element().querySelector('.clr-wizard-stepnav-item.active cds-icon');
+      const wizardElement = () => element().querySelector('clr-wizard')!;
+      const currentStepIcon = () => element().querySelector('.clr-wizard-stepnav-item.active cds-icon')!;
       report({ first: true, last: false });
       await fixture.whenStable();
       expect(currentStepIcon()).toBeNull();
@@ -607,7 +607,7 @@ describe('ClrWizard (zoneless, OnPush host)', () => {
       host.pages.set(['one', 'two']);
       await fixture.whenStable();
       expect(activePage()).toBe('one');
-      expect(element().querySelector('.clr-wizard-page-title').textContent.trim()).toBe('one title');
+      expect(element().querySelector('.clr-wizard-page-title')!.textContent!.trim()).toBe('one title');
     });
 
     it('opens and resets a modal wizard before its pages exist', async () => {
@@ -648,24 +648,24 @@ describe('ClrWizard (zoneless, OnPush host)', () => {
       host.wizard.open();
       await fixture.whenStable();
       expect(element().querySelector('.modal')).not.toBeNull();
-      expect(element().querySelector('.open-state').textContent).toBe('true');
-      expect(element().querySelector('.clr-wizard-page-title').textContent.trim()).toBe('First');
+      expect(element().querySelector('.open-state')!.textContent).toBe('true');
+      expect(element().querySelector('.clr-wizard-page-title')!.textContent!.trim()).toBe('First');
 
       host.wizard.close();
       await fixture.whenStable();
       expect(element().querySelector('.modal')).toBeNull();
-      expect(element().querySelector('.open-state').textContent).toBe('false');
+      expect(element().querySelector('.open-state')!.textContent).toBe('false');
     });
 
     it('renders the page buttons template with consumer state', async () => {
       host.wizard.open();
       await fixture.whenStable();
-      const custom = () => element().querySelector('.clr-wizard-footer clr-wizard-button.custom');
-      expect(custom().textContent.trim()).toBe('Custom');
+      const custom = () => element().querySelector('.clr-wizard-footer clr-wizard-button.custom')!;
+      expect(custom().textContent!.trim()).toBe('Custom');
 
       host.customLabel.set('Changed');
       await fixture.whenStable();
-      expect(custom().textContent.trim()).toBe('Changed');
+      expect(custom().textContent!.trim()).toBe('Changed');
 
       host.wizard.next();
       await fixture.whenStable();

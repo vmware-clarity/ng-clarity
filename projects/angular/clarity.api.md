@@ -8223,7 +8223,7 @@ export class ClrWizard implements OnDestroy, AfterContentInit {
     // (undocumented)
     wizardId: string;
     // (undocumented)
-    protected readonly wizardTitle: Signal<ClrWizardTitle>;
+    protected readonly wizardTitle: Signal<ClrWizardTitle | undefined>;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrWizard, "clr-wizard", never, {
         "stepnavAriaLabel": {
