@@ -138,6 +138,17 @@ This affects:
   and `ResponsiveNavigationService` to close it (for example `closeAllNavs()`).
 - `clr-combobox` no longer adds the `aria-required` class on its host. It had no styles.
 
+## OnPush breadcrumbs and label
+
+`clr-breadcrumbs` no longer checks its `items` for changes made in place (`push`, `splice` or editing an item). Assign a
+new array, through the binding or the component instance, so the view updates. The protected `ClrBreadcrumbs.limit`
+field has been removed.
+
+These fields became accessors. This is source compatible unless a subclass redeclares one of them as a field:
+
+- `ClrBreadcrumbs`: `items` and `isExpanded`
+- `ClrLabel`: `badgeText` and `textContent`
+
 ## Datagrid Filters (Addons)
 
 Three `DatagridFiltersStrings` keys from `@clr/addons/datagrid-filters` have been removed, because the filter bar no
