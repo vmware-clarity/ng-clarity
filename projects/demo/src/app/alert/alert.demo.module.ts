@@ -7,7 +7,9 @@
 
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ClarityModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrModalModule } from '@clr/angular/modal';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 
 import { AlertsDemo } from './alert.demo';
 import { ROUTING } from './alert.demo.routing';
@@ -27,7 +29,7 @@ import { AlertStaticDemo } from './static/alert-static';
 import { AlertStylesDemo } from './static/alert-styles';
 
 @NgModule({
-  imports: [CommonModule, ClarityModule, ROUTING],
+  imports: [CommonModule, ClrAlertModule, ClrDropdownModule, ClrModalModule, ROUTING],
   declarations: [
     AlertsDemo,
     AlertStaticDemo,

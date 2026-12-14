@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, OnDestroy, signal } from '@angular/core';
-import { ClrDatagridStateInterface } from '@clr/angular';
+import { ClrDatagridStateInterface } from '@clr/angular/data/datagrid';
 import { Subscription } from 'rxjs';
 
 import { Resource, ResourceBackend } from './resource-backend';
@@ -28,7 +28,7 @@ export class DatagridTreeDemo implements OnDestroy {
   cascadeSelection = true;
   pinName = true;
   log: string[] = [];
-  private request: Subscription;
+  private request?: Subscription;
 
   get selectedNames() {
     return this.selected.map(resource => resource.id).join(', ');

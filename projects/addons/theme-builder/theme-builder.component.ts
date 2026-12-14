@@ -22,18 +22,26 @@ import {
   ViewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  ClarityIcons,
-  ClarityModule,
-  ClrTimelineStepState,
-  cogIcon,
-  homeIcon,
-  moonIcon,
-  sunIcon,
-  ThemeType,
-  undoIcon,
-  userIcon,
-} from '@clr/angular';
+import { ClrAccordionModule } from '@clr/angular/accordion';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrStackViewModule } from '@clr/angular/data/stack-view';
+import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrLabel } from '@clr/angular/emphasis/label';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrRadioModule } from '@clr/angular/forms/radio';
+import { ClrTextareaModule } from '@clr/angular/forms/textarea';
+import { ClarityIcons, ClrIcon, cogIcon, homeIcon, moonIcon, sunIcon, undoIcon, userIcon } from '@clr/angular/icon';
+import { ClrBreadcrumbsModule } from '@clr/angular/layout/breadcrumbs';
+import { ClrTabsModule } from '@clr/angular/layout/tabs';
+import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
+import { ClrTooltipModule } from '@clr/angular/popover/tooltip';
+import { ClrProgressBarModule } from '@clr/angular/progress/progress-bars';
+import { ClrStepperModule } from '@clr/angular/stepper';
+import { ClrTimelineModule, ClrTimelineStepState } from '@clr/angular/timeline';
+import { ThemeType } from '@clr/angular/utils';
+import { ClrWizardModule } from '@clr/angular/wizard';
 
 import { Color } from './utils/color';
 import { generateCSS } from './utils/css-generator';
@@ -56,7 +64,29 @@ const THEMES: readonly ThemeType[] = ['light', 'dark'];
   selector: 'clr-theme-builder',
   templateUrl: './theme-builder.component.html',
   styleUrl: './theme-builder.component.scss',
-  imports: [ClarityModule, CommonModule, FormsModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ClrAccordionModule,
+    ClrAlertModule,
+    ClrBreadcrumbsModule,
+    ClrCheckboxModule,
+    ClrDatagridModule,
+    ClrIcon,
+    ClrInputModule,
+    ClrLabel,
+    ClrProgressBarModule,
+    ClrRadioModule,
+    ClrStackViewModule,
+    ClrStepperModule,
+    ClrTabsModule,
+    ClrTextareaModule,
+    ClrTimelineModule,
+    ClrTooltipModule,
+    ClrTreeViewModule,
+    ClrVerticalNavModule,
+    ClrWizardModule,
+  ],
 })
 export class ThemeBuilderComponent implements OnInit, AfterViewInit {
   /** Emits the generated CSS override text whenever a color, preset, reset, or override toggle changes. */

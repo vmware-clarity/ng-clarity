@@ -329,7 +329,7 @@ export class ClrDatagridColumn<T = any>
   }
 
   @Input('clrDgSortOrder')
-  get sortOrder() {
+  get sortOrder(): ClrDatagridSortOrder {
     return this._sortOrder;
   }
   set sortOrder(value: ClrDatagridSortOrder | null | undefined) {

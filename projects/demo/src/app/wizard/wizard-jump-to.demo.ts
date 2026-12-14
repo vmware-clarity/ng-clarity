@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
-import { ClrWizard, ClrWizardPage } from '@clr/angular';
+import { ClrWizard, ClrWizardPage } from '@clr/angular/wizard';
 
 @Component({
   selector: 'clr-wizard-jump-to',
@@ -15,9 +15,9 @@ import { ClrWizard, ClrWizardPage } from '@clr/angular';
   standalone: false,
 })
 export class WizardJumpToDemo {
-  @ViewChild('wizard') wizard: ClrWizard;
-  @ViewChild('pageThree') pageThree: ClrWizardPage;
-  @ViewChild('pageFive') pageFive: ClrWizardPage;
+  @ViewChild('wizard') wizard!: ClrWizard;
+  @ViewChild('pageThree') pageThree!: ClrWizardPage;
+  @ViewChild('pageFive') pageFive!: ClrWizardPage;
 
   open = false;
 

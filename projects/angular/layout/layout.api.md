@@ -132,6 +132,7 @@ export class ClrBreadcrumbs {
 
 // @public (undocumented)
 export class ClrBreadcrumbsModule {
+    constructor();
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrBreadcrumbsModule, never>;
     // (undocumented)
@@ -174,8 +175,6 @@ export class ClrHeader implements OnDestroy {
     get responsiveOverflowCommonString(): string;
     // (undocumented)
     role: string | null | undefined;
-    // @deprecated (undocumented)
-    toggleNav(navLevel: number): void;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrHeader, "clr-header", never, {
         "role": {

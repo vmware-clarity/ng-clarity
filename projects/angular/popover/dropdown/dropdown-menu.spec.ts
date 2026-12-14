@@ -30,7 +30,7 @@ import { DropdownFocusHandler } from './providers/dropdown-focus-handler.service
   standalone: false,
 })
 class SimpleTest {
-  position: string | ClrPopoverPosition;
+  position!: string | ClrPopoverPosition;
 
   menu = true;
 }

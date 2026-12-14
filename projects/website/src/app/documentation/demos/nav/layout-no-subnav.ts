@@ -6,7 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { ClrIcon, ClrIconModule, ClrVerticalNavModule } from '@clr/angular';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -19,7 +20,7 @@ const EXAMPLE = `
         <span class="title">Project Clarity</span>
       </a>
     </div>
-    <div class="settings">
+    <div class="header-actions">
       <a href="javascript://" class="nav-link nav-icon">
         <clr-icon shape="cog"></clr-icon>
       </a>

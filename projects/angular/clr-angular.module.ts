@@ -16,7 +16,7 @@ import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
 import { ClrLayoutModule } from '@clr/angular/layout';
 import { ClrModalModule, ClrSidePanelModule } from '@clr/angular/modal';
 import { ClrPopoverModule } from '@clr/angular/popover';
-import { ClrPopoverModuleNext } from '@clr/angular/popover/common';
+import { ClrPopoverCommonModule } from '@clr/angular/popover/common';
 import { ClrProgressBarModule } from '@clr/angular/progress/progress-bars';
 import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
 import { ClrStepperModule } from '@clr/angular/stepper';
@@ -24,6 +24,10 @@ import { ClrTimelineModule } from '@clr/angular/timeline';
 import { ClrConditionalModule, ClrFocusOnViewInitModule, ClrLoadingModule } from '@clr/angular/utils';
 import { ClrWizardModule } from '@clr/angular/wizard';
 
+/**
+ * @deprecated since v19. Import the modules you use from their entry points instead,
+ * e.g. `ClrDatagridModule` from `@clr/angular/data/datagrid`.
+ */
 @NgModule({
   imports: [ClrIcon],
   exports: [
@@ -46,7 +50,7 @@ import { ClrWizardModule } from '@clr/angular/wizard';
     ClrStepperModule,
     ClrSpinnerModule,
     ClrProgressBarModule,
-    ClrPopoverModuleNext,
+    ClrPopoverCommonModule,
     ClrTimelineModule,
   ],
 })

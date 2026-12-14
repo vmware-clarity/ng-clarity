@@ -31,7 +31,7 @@ describe('Alert Tests', () => {
     });
 
     afterEach(() => {
-      testMe = null;
+      testMe = null!;
     });
 
     describe('alertType()', function () {
@@ -67,7 +67,7 @@ describe('Alert Tests', () => {
 
       it('will set to empty string and return based on alertType if set to junk', function () {
         expect(testMe.alertIconShape).toBe('info-standard');
-        testMe.alertIconShape = null;
+        testMe.alertIconShape = null!;
         expect(testMe.alertIconShape).toBe('info-standard');
       });
     });
@@ -82,17 +82,17 @@ describe('Alert Tests', () => {
 
     describe('iconInfoFromType()', function () {
       it('returns default shape as fallthrough', function () {
-        expect(testShape(null as AlertType)).toBe('info-standard');
+        expect(testShape(null!)).toBe('info-standard');
         expect(testShape('ohai' as AlertType)).toBe('info-standard');
       });
 
       it('returns .alert-info class as fallthrough', function () {
-        expect(testCssClass(null as AlertType)).toBe('alert-info');
+        expect(testCssClass(null!)).toBe('alert-info');
         expect(testCssClass('ohai' as AlertType)).toBe('alert-info');
       });
 
       it('returns info title as fallthrough', function () {
-        expect(testTitle(null as AlertType)).toBe('Info');
+        expect(testTitle(null!)).toBe('Info');
         expect(testTitle('ohai' as AlertType)).toBe('Info');
       });
 

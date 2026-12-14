@@ -58,6 +58,45 @@ The exported `Reason` enum in `@clr/addons/wizard` is now a regular enum rather 
 applications using `isolatedModules` can reference its members. Its `finish` and `cancel` string values
 are unchanged. Internal icon size and certificate algorithm enums also use regular enum declarations.
 
+## Entry point imports
+
+Importing from the `@clr/angular` root is deprecated. Import each symbol from its entry point instead, for example
+`ClrDatagridModule` from `@clr/angular/data/datagrid` and `ClrModalModule` from `@clr/angular/modal`. Root imports
+still work in v19.
+
+`ClarityModule` is deprecated. Import the modules your application uses instead.
+
+`ClarityModule` also registered the icons of every Clarity module. Each module still registers the icons its own
+components use, but shapes you use directly in your templates (`<clr-icon shape="...">`) must be registered by your
+application with `ClarityIcons.addIcons(...)` or a `load*IconSet()` function from `@clr/angular/icon`. A shape that is
+not registered renders as the `unknown` icon.
+
+`ClrPopoverModuleNext` in `@clr/angular/popover/common` is renamed to `ClrPopoverCommonModule`. The old name is
+removed.
+
+`ng update @clr/angular` runs a v19 migration. To run it again, use `ng generate @clr/angular:migrate-v19`. In your
+TypeScript files, it:
+
+- renames `ClrPopoverModuleNext` to `ClrPopoverCommonModule`,
+- adds a TODO comment above the `@clr/angular` import in files that use `ClarityModule`.
+
+The migration does not change root imports. TypeScript does not report them as deprecated. To find them, add this
+rule to your ESLint config:
+
+```js
+'no-restricted-imports': [
+  'error',
+  {
+    paths: [
+      {
+        name: '@clr/angular',
+        message: 'Import from the @clr/angular entry points, e.g. @clr/angular/data/datagrid.',
+      },
+    ],
+  },
+],
+```
+
 ## Removed change detection helpers
 
 The following public symbols have been removed: `WillyWonka`, `OompaLoompa`, `AccordionWillyWonka`,
@@ -73,6 +112,31 @@ Some fields became accessors: `IfExpandService.expandable`, `hasExpandTemplate`,
 `isNavLevel2OnPage`. This is source compatible unless a subclass redeclares them as fields.
 
 When upgrading through v18, remove any `*WillyWonka` / `*OompaLoompa` imports left by the v18 rename schematic.
+
+## Icons
+
+The icon registry no longer lives on the `window.CDS` global. It belongs to `ClarityIcons` in `@clr/angular`, and
+importing the icons no longer touches `window` or `document`, so they can be imported during server-side rendering.
+
+This affects:
+
+- **Apps that also load `@cds/core`.** In v18 both libraries shared `window.CDS`, so an icon registered with one also
+  rendered in the other. Now each has its own registry. Register the shapes that Clarity Angular icons use with
+  `ClarityIcons.addIcons(...)`, and the shapes that `@cds/core` components use with `@cds/core`.
+- **Pages with more than one copy of `@clr/angular`**, such as Module Federation remotes that do not share it as a
+  singleton, or Angular Elements widgets. Each copy now has its own registry, so icons registered by the shell show as
+  `unknown` in another copy. Share `@clr/angular` as a singleton, or register the icons in each copy.
+- **Code that used `window.CDS` directly**, such as reading `window.CDS._state.iconRegistry`, calling
+  `window.CDS.getDetails()` or `window.CDS.logDetails()`, listening to the `CDS_STATE_UPDATE` event, or resetting
+  `window.CDS` between tests. Use `ClarityIcons.registry` or `ClarityIcons.getIconShape(name)` to read shapes, and
+  subscribe to `ClarityIcons.updates` instead of `CDS_STATE_UPDATE`. It emits no value after icons or aliases are added.
+  The registry cannot be reset. In tests, register the shapes a test needs instead of clearing the registry.
+
+## Removed component deprecations
+
+- `ClrHeader.toggleNav(navLevel)` has been removed. Use `openNav(navLevel)` to open a navigation level,
+  and `ResponsiveNavigationService` to close it (for example `closeAllNavs()`).
+- `clr-combobox` no longer adds the `aria-required` class on its host. It had no styles.
 
 ## Datagrid Filters (Addons)
 
@@ -161,6 +225,23 @@ Smaller behaviour changes:
 - `clrPageSizeOptionsId`: `undefined` gives the generated id.
 - `clrMenuPosition`, `clrPosition` of dropdown menus and date pickers, `clrSidePanelPosition` and
   `clrPopoverContentAt`: an empty value resets the position to its default instead of keeping the previous one.
+
+## Datagrid set-up (Addons)
+
+`AppfxDatagridModule.forRoot()` has been removed. Set up `appfx-datagrid` with `provideAppfxDatagrid()` from
+`@clr/addons/datagrid` in the application providers instead, and keep importing `AppfxDatagridModule` where the
+datagrid is used:
+
+```ts
+// Before
+imports: [AppfxDatagridModule.forRoot(MyErrorNotifier)];
+
+// After
+providers: [provideAppfxDatagrid({ errorNotifiable: MyErrorNotifier })];
+```
+
+`provideAppfxDatagrid()` also takes `strings`, a subclass of `DatagridStrings` that replaces the default strings.
+Providing `DatagridStrings` yourself still works.
 
 ## Removed animation helpers
 

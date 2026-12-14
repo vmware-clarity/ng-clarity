@@ -18,6 +18,13 @@ jobs:
       - name: Read repository Angular version
         id: version
         run: node scripts/angular-ci-matrix.js
+      - name: Save PR Number
+        run: echo ${{ github.event.number }} > pr-number
+      - name: Upload PR Number
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-number
+          path: pr-number
   pr-build:
     name: PR Build (${{matrix.angular}})
     needs: angular-version

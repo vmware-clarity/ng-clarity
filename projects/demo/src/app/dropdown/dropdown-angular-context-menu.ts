@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
-import { ClrDropdown } from '@clr/angular';
+import { ClrDropdown } from '@clr/angular/popover/dropdown';
 
 @Component({
   selector: 'clr-dropdown-angular-context-menu-demo',
@@ -29,7 +29,7 @@ import { ClrDropdown } from '@clr/angular';
   standalone: false,
 })
 export class DropdownAngularContextMenuDemo {
-  @ViewChild('contextDropdown', { static: true }) dropdown: ClrDropdown;
+  @ViewChild('contextDropdown', { static: true }) dropdown!: ClrDropdown;
 
   onContextMenu(event: MouseEvent) {
     event.preventDefault();

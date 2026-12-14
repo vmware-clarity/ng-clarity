@@ -348,7 +348,7 @@ describe('Datepicker', () => {
 class TestComponent {
   model = '';
   disabled = false;
-  position: string | ClrPopoverPosition;
+  position!: string | ClrPopoverPosition;
 }
 
 @Component({
@@ -363,5 +363,5 @@ class TestComponent {
 })
 class TestComponentWithFirstDay {
   model = '';
-  firstDayOfWeek: ClrWeekday = null;
+  firstDayOfWeek: ClrWeekday | null = null;
 }

@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ClrAlertModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
 
 import { GridAutoLayout1Demo } from './grid-auto-layout-1';
 import { GridAutoLayout2Demo } from './grid-auto-layout-2';

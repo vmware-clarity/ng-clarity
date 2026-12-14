@@ -6,16 +6,17 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
 import {
   ClarityIcons,
-  ClrAlertModule,
   ClrIcon,
   ClrIconModule,
   downloadIcon,
   exclamationCircleIcon,
   exclamationTriangleIcon,
   infoCircleIcon,
-} from '@clr/angular';
+  timesIcon,
+} from '@clr/angular/icon';
 
 import { StackblitzExampleComponent } from '../../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -157,6 +158,6 @@ export class AlertAppLevelDemo {
   htmlExample3 = HTML_EXAMPLE_3;
 
   constructor() {
-    ClarityIcons.addIcons(infoCircleIcon, downloadIcon, exclamationTriangleIcon, exclamationCircleIcon);
+    ClarityIcons.addIcons(timesIcon, infoCircleIcon, downloadIcon, exclamationTriangleIcon, exclamationCircleIcon);
   }
 }

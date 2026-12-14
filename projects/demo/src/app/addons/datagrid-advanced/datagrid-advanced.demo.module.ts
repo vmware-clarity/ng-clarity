@@ -7,8 +7,10 @@
 
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { provideAppfxDatagrid } from '@clr/addons/datagrid';
 
 import { DatagridAdvancedDemo } from './datagrid-advanced.demo';
+import { DemoErrorNotifier } from './demo-error-notifier';
 
 const ROUTES: Routes = [
   {
@@ -81,5 +83,6 @@ const ROUTES: Routes = [
 
 @NgModule({
   imports: [RouterModule.forChild(ROUTES), DatagridAdvancedDemo],
+  providers: [provideAppfxDatagrid({ errorNotifiable: DemoErrorNotifier })],
 })
 export class DatagridAdvancedDemoModule {}

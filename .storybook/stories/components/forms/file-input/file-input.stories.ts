@@ -6,7 +6,9 @@
  */
 
 import { FormsModule } from '@angular/forms';
-import { ClrFileInputModule, ClrFormLayout, commonStringsDefault } from '@clr/angular';
+import { ClrFormLayout } from '@clr/angular/forms/common';
+import { ClrFileInputModule } from '@clr/angular/forms/file-input';
+import { commonStringsDefault } from '@clr/angular/utils';
 import { type Meta, moduleMetadata, type StoryContext, type StoryObj } from '@storybook/angular';
 
 import { selectFiles } from '../../../../../projects/angular/forms/file-input/file-input.helpers';
@@ -115,6 +117,6 @@ export const VerticalFileInputWithSelectionInConstrainedContainer: Story = {
 };
 
 function selectFile({ canvasElement }: StoryContext) {
-  const fileInputElement = canvasElement.querySelector<HTMLInputElement>('input[type="file"]');
+  const fileInputElement = canvasElement.querySelector('input[type="file"]') as HTMLInputElement;
   selectFiles(fileInputElement, [new File([''], 'file.txt')]);
 }

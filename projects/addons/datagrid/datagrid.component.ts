@@ -157,6 +157,9 @@ export interface GridFooterModel {
    * passing the specific {@link ActionDefinition} and the current datagrid
    * selection (single or multiple items) as context.
    *
+   * Set `tooltip` for the title of an enabled action. Use `tooltipWhenDisabled` to explain why
+   * a footer action is unavailable. The disabled tooltip opens on hover or keyboard focus.
+   *
    * Note on Styling:
    * Unlike ActionBar actions, footer actions ignore the 'class' property and
    * apply a consistent style to maintain visual harmony with
@@ -249,17 +252,6 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
    * Defaults to `false`.
    */
   @Input() serverDrivenDatagrid = false;
-
-  /**
-   * All grid items count when no filter is added.
-   * Used for Export functionality when showExport is true.
-   * Should be provided only when the grid is server driven datagrid
-   * (serverDrivenDatagrid = true), otherwise the listItemsCount is calculated
-   * internally and shouldn't be set.
-   *
-   * @deprecated To be removed with VSUIP-4776
-   */
-  @Input() listItemsCount = 0;
 
   /**
    * Template for the content displayed when a row expands. Enables expandable row functionality.
@@ -829,6 +821,14 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
     return this.selectedItemsCount === 0;
   }
 
+  /**
+   * All grid items count used by the export. Taken from `footerModel.clientSideExportConfig.allItemsCount`
+   * when provided (required for server-driven grids), otherwise from the length of `gridItems`.
+   */
+  protected get exportAllItemsCount(): number {
+    return this.gridFooterModel.clientSideExportConfig?.allItemsCount || this.gridItems?.length || 0;
+  }
+
   protected get filteredItemsCount(): number {
     let filteredItemsCount = 0;
     if (this.searchTerm?.length > 0 || this.#hasAdvancedFilters) {
@@ -934,7 +934,7 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
    */
   scrollToIndex(index: number, behavior?: ScrollBehavior): void {
     if (this.virtualScrolling) {
-      this.clrDatagrid.virtualScroll.scrollToIndex(index, behavior);
+      this.clrDatagrid.virtualScroll?.scrollToIndex(index, behavior);
     }
   }
 
@@ -945,7 +945,6 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
 
       if (!this.serverDrivenDatagrid) {
         this.totalItems = this.gridItems.length;
-        this.listItemsCount = this.gridItems.length;
       } else if (!changes['gridItems'].isFirstChange() && this.selectionType === SelectionType.Multi) {
         this.notifyOnChanges();
       }
