@@ -273,10 +273,6 @@ describe('ClrHeader (zoneless, OnPush host)', () => {
       otherFixture.destroy();
     });
 
-    it('keeps the deprecated ngOnDestroy() callable', () => {
-      expect(() => header.ngOnDestroy()).not.toThrow();
-    });
-
     it('resets when the open nav level is destroyed and does not carry over to a new one', async () => {
       header.openNav(NAV_LEVEL_1);
       await fixture.whenStable();
@@ -347,6 +343,14 @@ describe('ClrHeader (zoneless, OnPush host)', () => {
       expect(navLevel(NAV_LEVEL_1).isOpen).toBe(false);
       expect(labels()).toEqual(closed);
       expect(mainContainerOpen()).toEqual({ hamburger: false, overflow: false });
+    });
+
+    it('renders the close icon of each nav level', () => {
+      const icons = Array.from<HTMLElement>(fixture.nativeElement.querySelectorAll('.clr-nav-close cds-icon'));
+      expect(icons.map(icon => [icon.getAttribute('shape'), icon.getAttribute('size')])).toEqual([
+        ['times', '32'],
+        ['times', '32'],
+      ]);
     });
 
     it('destroys the close button icon with its nav level', async () => {

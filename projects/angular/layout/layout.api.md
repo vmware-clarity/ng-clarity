@@ -146,7 +146,7 @@ export class ClrBreadcrumbsModule {
 }
 
 // @public (undocumented)
-export class ClrHeader implements OnDestroy {
+export class ClrHeader {
     constructor(responsiveNavService: ResponsiveNavigationService, commonStrings: ClrCommonStringsService);
     // (undocumented)
     closeOpenNav(): void;
@@ -160,8 +160,6 @@ export class ClrHeader implements OnDestroy {
     // (undocumented)
     get isNavLevel2OnPage(): boolean;
     set isNavLevel2OnPage(value: boolean);
-    // @deprecated (undocumented)
-    ngOnDestroy(): void;
     // (undocumented)
     openNav(navLevel: number): void;
     // (undocumented)

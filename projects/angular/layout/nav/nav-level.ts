@@ -246,8 +246,8 @@ export class ClrNavLevel implements OnInit {
       environmentInjector: this.environmentInjector,
       elementInjector: this.injector,
     });
-    this.closeIcon.setInput('shape', 'times');
-    this.closeIcon.setInput('size', '32');
+    this.closeIcon.instance.shape = 'times';
+    this.closeIcon.instance.size = '32';
     this.appRef.attachView(this.closeIcon.hostView);
     closeButton.appendChild(this.closeIcon.location.nativeElement);
 
