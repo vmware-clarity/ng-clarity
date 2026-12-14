@@ -7,7 +7,9 @@
 
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrNumberInputModule } from '@clr/angular/forms/number-input';
 import {
   ClrContextIgnore,
   ClrContextService,
@@ -22,7 +24,7 @@ import { SnapshotViewComponent } from './snapshot-view.component';
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'clr-context-playground',
   standalone: true,
-  imports: [FormsModule, ClarityModule, SnapshotViewComponent],
+  imports: [FormsModule, ClrCommonFormsModule, ClrInputModule, ClrNumberInputModule, SnapshotViewComponent],
   hostDirectives: [ClrContextIgnore],
   host: { class: 'clr-context-playground' },
   templateUrl: './context-playground.component.html',

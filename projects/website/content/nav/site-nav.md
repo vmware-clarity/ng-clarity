@@ -60,7 +60,9 @@ groups:
         url: /pages/addons
   - label: AI
     links:
-      - label: Contextual Engine
+      - label: Overview
+        url: /pages/ai-overview
+      - label: Context
         url: /documentation/contextual-engine
   - label: Updating
     links:
