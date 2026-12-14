@@ -41,8 +41,8 @@ const TEST_ROOT: TestNode = {
   standalone: false,
 })
 class TestComponent {
-  @ViewChild(ClrRecursiveForOf) recursiveForOf: ClrRecursiveForOf<TestNode>;
-  @ViewChild(TemplateRef) template: TemplateRef<ClrRecursiveForOfContext<TestNode>>;
+  @ViewChild(ClrRecursiveForOf) recursiveForOf!: ClrRecursiveForOf<TestNode>;
+  @ViewChild(TemplateRef) template!: TemplateRef<ClrRecursiveForOfContext<TestNode>>;
 
   root: TestNode | TestNode[] = TEST_ROOT;
   getChildren = getChildren;
@@ -93,16 +93,16 @@ describe('Tree View', () => {
 
       it('initializes the recursion service with the correct values', () => {
         expect(testContext.featuresService.recursion).toBeTruthy();
-        expect(testContext.featuresService.recursion.template.elementRef.nativeElement).toBe(
+        expect(testContext.featuresService.recursion!.template.elementRef.nativeElement).toBe(
           testContext.testComponent.template.elementRef.nativeElement
         );
         expectRoots([TEST_ROOT]);
       });
 
       it('updates the recursion service if the nodes change', () => {
-        testContext.testComponent.root = TEST_ROOT.children[0];
+        testContext.testComponent.root = TEST_ROOT.children![0];
         renderFixture(testContext.fixture);
-        expectRoots([TEST_ROOT.children[0]]);
+        expectRoots([TEST_ROOT.children![0]]);
       });
 
       it('keeps accepting the deprecated ChangeDetectorRef constructor argument and ngOnDestroy', () => {

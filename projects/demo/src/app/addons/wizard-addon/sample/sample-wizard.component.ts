@@ -32,14 +32,14 @@ import { SampleWorkflowService } from '../../_utils/sample-workflow/sample-workf
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class SampleWizardComponent implements OnInit {
-  @ViewChild(WizardComponent, { static: true }) wizard: WizardComponent;
+  @ViewChild(WizardComponent, { static: true }) wizard!: WizardComponent;
 
   @Output() onClose = new EventEmitter<void>();
 
-  @Input() vcMoRef: string;
+  @Input() vcMoRef!: string;
   @Input() useDescriptionForNavTitle = false;
   @Input() showSummaryPage = true;
-  @Input() wizardSize: string;
+  @Input() wizardSize!: string;
   @Input() asyncErrorOnSubmit = false;
   @Input() useCustomFooter = false;
 
@@ -48,14 +48,12 @@ export class SampleWizardComponent implements OnInit {
     onCancel: () => this.onWizardCancel(),
   };
 
-  pages: Step[];
-  wizardModel: SampleWorkflowModel;
+  pages!: Step[];
+  wizardModel!: SampleWorkflowModel;
+
+  protected readonly customFooter: WizardFooterConfig = { componentClass: CustomFooterComponent };
 
   private readonly workflowService = inject(SampleWorkflowService);
-
-  get footer(): WizardFooterConfig | undefined {
-    return this.useCustomFooter ? { componentClass: CustomFooterComponent } : undefined;
-  }
 
   ngOnInit(): void {
     this.wizardModel = this.workflowService.initModel(this.vcMoRef);

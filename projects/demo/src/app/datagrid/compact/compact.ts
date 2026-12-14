@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrDatagridSortOrder } from '@clr/angular';
+import { ClrDatagridSortOrder } from '@clr/angular/data/datagrid';
 
 import { User } from '../inventory/user';
 import { DatagridKitchenSinkData } from '../kitchen-sink/kitchen-sink-data';
@@ -29,10 +29,10 @@ export class DatagridCompactDemo {
   pokemonFilter = new PokemonFilter();
   singleSelected: User[] = [];
   _selected: User[] = [];
-  selected2: User[];
+  selected2?: User[];
   toAdd: User[] = [];
   toDelete: User[] = [];
-  toEdit: User;
+  toEdit: User | null = null;
   detail = 'default';
   replace = false;
   fixedHeight = false;

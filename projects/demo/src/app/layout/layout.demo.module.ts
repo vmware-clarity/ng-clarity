@@ -7,7 +7,12 @@
 
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ClarityModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrRadioModule } from '@clr/angular/forms/radio';
+import { ClrTextareaModule } from '@clr/angular/forms/textarea';
+import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 
 import { LayoutAdditionalSectionsDemo } from './layout-additional-sections';
 import { LayoutAllDemo } from './layout-all';
@@ -21,7 +26,16 @@ import { LayoutDemo } from './layout.demo';
 import { ROUTING } from './layout.demo.routing';
 
 @NgModule({
-  imports: [CommonModule, ClarityModule, ROUTING],
+  imports: [
+    CommonModule,
+    ClrAlertModule,
+    ClrCheckboxModule,
+    ClrDropdownModule,
+    ClrRadioModule,
+    ClrTextareaModule,
+    ClrVerticalNavModule,
+    ROUTING,
+  ],
   declarations: [
     LayoutDemo,
     LayoutAllDemo,

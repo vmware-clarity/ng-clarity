@@ -7,15 +7,11 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  ClrAlertModule,
-  ClrCommonFormsModule,
-  ClrDatepickerModule,
-  ClrPopoverHostDirective,
-  ClrSelectModule,
-  ClrStopEscapePropagationDirective,
-  ClrWeekday,
-} from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrDatepickerModule, ClrWeekday } from '@clr/angular/forms/datepicker';
+import { ClrSelectModule } from '@clr/angular/forms/select';
+import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
 
 import { StackblitzExampleComponent } from '../../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -88,7 +84,8 @@ const FIRST_DAY_OF_WEEK_EXAMPLE = `
 const FIRST_DAY_OF_WEEK_EXAMPLE_TS = `
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrFormsModule, ClrWeekday } from '@clr/angular';
+import { ClrFormsModule } from '@clr/angular/forms';
+import { ClrWeekday } from '@clr/angular/forms/datepicker';
 
 @Component({
   selector: 'app-example',
@@ -108,7 +105,7 @@ export class ExampleComponent {
 const COMMON_EXAMPLE_TS = `
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrFormsModule } from '@clr/angular';
+import { ClrFormsModule } from '@clr/angular/forms';
 
 @Component({
   selector: 'app-example',
@@ -156,7 +153,7 @@ export class DatepickerAPIDemo {
   firstDayOfWeekExample = FIRST_DAY_OF_WEEK_EXAMPLE;
   firstDayOfWeekExampleTs = FIRST_DAY_OF_WEEK_EXAMPLE_TS;
 
-  weekdayOptions: { label: string; value: ClrWeekday }[] = [
+  weekdayOptions: { label: string; value: ClrWeekday | null }[] = [
     { label: 'Locale Default', value: null },
     { label: ClrWeekday[0], value: ClrWeekday.Sunday },
     { label: ClrWeekday[1], value: ClrWeekday.Monday },
@@ -174,5 +171,5 @@ export class DatepickerAPIDemo {
   actionButtonsDemo: string | undefined;
   firstDayDemo: string | undefined;
 
-  firstDayOfWeek: ClrWeekday = null;
+  firstDayOfWeek: ClrWeekday | null = null;
 }

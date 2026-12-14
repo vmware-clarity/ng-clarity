@@ -7,7 +7,6 @@
 
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ClarityModule } from '@clr/angular';
 
 import { GridHorizontalAlignmentDemo } from './alignment/horizontal/horizontal-alignment';
 import { GridVerticalAlignmentDemo } from './alignment/vertical/vertical-alignment';
@@ -27,7 +26,7 @@ import { GridContainerDemo } from './overflow/grid-container';
 import { GridColumnStackingDemo } from './stacking/grid-column-stacking';
 
 @NgModule({
-  imports: [CommonModule, ClarityModule, ROUTING],
+  imports: [CommonModule, ROUTING],
   declarations: [
     GridDemo,
     GridColumnsDemo,

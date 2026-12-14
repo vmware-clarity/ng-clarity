@@ -8,8 +8,10 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ViewChild, ViewEncapsulation } from '@angular/core';
 import { AppfxMenuModule, MenuComponent } from '@clr/addons/menu';
-import { ClarityModule } from '@clr/angular';
-import { buildingIcon, ClarityIcons, clusterIcon, hostIcon, vmIcon } from '@clr/angular/icon';
+import { ClrButtonGroupModule } from '@clr/angular/button';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
+import { buildingIcon, ClarityIcons, ClrIcon, clusterIcon, hostIcon, vmIcon } from '@clr/angular/icon';
 
 import { AiSkillComponent } from '../../../shared/ai-skill/ai-skill.component';
 import { CodeSnippetComponent } from '../../../shared/code-snippet/code-snippet.component';
@@ -51,7 +53,10 @@ interface Vm {
   standalone: true,
   imports: [
     CommonModule,
-    ClarityModule,
+    ClrButtonGroupModule,
+    ClrDatagridModule,
+    ClrIcon,
+    ClrTreeViewModule,
     AppfxMenuModule,
     CodeSnippetComponent,
     DocTabComponent,

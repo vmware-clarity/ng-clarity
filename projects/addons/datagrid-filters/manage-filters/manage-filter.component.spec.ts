@@ -135,7 +135,7 @@ describe('ManageFilterComponent', () => {
     testContext.fixture.destroy();
   });
   it('manages string property filter', () => {
-    vi.spyOn(testContext.component.filterStrings, 'getConjoinerDisplayName').mockImplementation(() => undefined);
+    vi.spyOn(testContext.component.filterStrings, 'getConjoinerDisplayName').mockImplementation(() => undefined!);
     testContext.component.propertyFilter = stringPropertyFilter;
     stringPropertyFilter.criteria = [stringPredicate1, stringPredicate2];
     renderFixture(testContext.fixture);
@@ -280,7 +280,7 @@ describe('ManageFilterComponent', () => {
     }
   });
   it('manages numeric property filter', () => {
-    vi.spyOn(testContext.component.filterStrings, 'getConjoinerDisplayName').mockImplementation(() => undefined);
+    vi.spyOn(testContext.component.filterStrings, 'getConjoinerDisplayName').mockImplementation(() => undefined!);
     testContext.component.propertyFilter = numericPropertyFilter;
     numericPropertyFilter.criteria = [numericPredicate1, numericPredicate2];
     renderFixture(testContext.fixture);

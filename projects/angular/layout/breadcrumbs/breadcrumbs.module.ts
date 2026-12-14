@@ -8,7 +8,7 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ClrIcon } from '@clr/angular/icon';
+import { ClarityIcons, ClrIcon, ellipsisHorizontalIcon } from '@clr/angular/icon';
 import { ClrHostWrappingModule } from '@clr/angular/utils';
 
 import { ClrBreadcrumbItem } from './breadcrumb-item';
@@ -19,4 +19,8 @@ import { ClrBreadcrumbs } from './breadcrumbs';
   exports: [ClrBreadcrumbs, ClrIcon],
   imports: [CommonModule, ClrIcon, ClrHostWrappingModule, RouterModule],
 })
-export class ClrBreadcrumbsModule {}
+export class ClrBreadcrumbsModule {
+  constructor() {
+    ClarityIcons.addIcons(ellipsisHorizontalIcon);
+  }
+}

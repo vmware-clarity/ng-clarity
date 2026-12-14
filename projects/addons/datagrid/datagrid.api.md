@@ -28,6 +28,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { ElementRef } from '@angular/core';
 import { EmbeddedViewRef } from '@angular/core';
 import { EnvironmentInjector } from '@angular/core';
+import { EnvironmentProviders } from '@angular/core';
 import { EventEmitter } from '@angular/core';
 import { FactoryProvider } from '@angular/core';
 import { FlexibleConnectedPositionStrategyOrigin } from '@angular/cdk/overlay';
@@ -38,15 +39,14 @@ import { FormGroup } from '@angular/forms';
 import { FormGroupName } from '@angular/forms';
 import * as i0 from '@angular/core';
 import * as i15 from '@angular/cdk/a11y';
-import * as i17_2 from '@angular/cdk/overlay';
-import * as i25 from '@angular/forms';
+import * as i17 from '@angular/cdk/overlay';
+import * as i26 from '@angular/forms';
 import * as i5_2 from '@angular/common';
 import * as i6_2 from '@angular/cdk/drag-drop';
 import { InjectionToken } from '@angular/core';
 import { Injector } from '@angular/core';
 import { IterableDiffers } from '@angular/core';
 import { ListRange } from '@angular/cdk/collections';
-import { ModuleWithProviders } from '@angular/core';
 import { NgControl } from '@angular/forms';
 import { NgForOfContext } from '@angular/common';
 import { NgModelGroup } from '@angular/forms';
@@ -112,6 +112,7 @@ export interface ActionDefinition<T = string> {
     label: T;
     // (undocumented)
     tooltip?: T;
+    tooltipWhenDisabled?: T;
 }
 
 // @public (undocumented)
@@ -120,8 +121,6 @@ export const appfxDatagridErrorNotifiableToken: InjectionToken<ErrorNotifiable>;
 // @public (undocumented)
 export class AppfxDatagridModule {
     constructor();
-    // (undocumented)
-    static forRoot(errorNotifiableService: Type<ErrorNotifiable>): ModuleWithProviders<AppfxDatagridModule>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<AppfxDatagridModule, never>;
     // (undocumented)
@@ -138,10 +137,17 @@ export class AppfxDatagridModule {
     // Warning: (ae-forgotten-export) The symbol "i20" needs to be exported by the entry point clr-addons-datagrid.d.ts
     // Warning: (ae-forgotten-export) The symbol "i21" needs to be exported by the entry point clr-addons-datagrid.d.ts
     // Warning: (ae-forgotten-export) The symbol "i22" needs to be exported by the entry point clr-addons-datagrid.d.ts
+    // Warning: (ae-forgotten-export) The symbol "i23" needs to be exported by the entry point clr-addons-datagrid.d.ts
     // Warning: (ae-forgotten-export) The symbol "DatagridColumnsOrderModule" needs to be exported by the entry point clr-addons-datagrid.d.ts
     //
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxDatagridModule, [typeof DatagridComponent, typeof DatagridActionBarComponent, typeof DatagridFilterComponent, typeof DatagridPageDirective, typeof DatagridPersistSettingsDirective, typeof DatagridPreserveSelectionDirective, typeof DatagridContentNoWrapDirective, typeof DatagridCellContainerComponent, typeof DatagridColumnToggleComponent, typeof DatagridFilterContainerComponent, typeof ExportDatagridComponent, typeof IsRowSelectablePipe], [typeof i13.AppfxA11yModule, typeof i14.AppfxDatagridFiltersModule, typeof i15.A11yModule, typeof i6_2.DragDropModule, typeof i17_2.OverlayModule, typeof i18.ClrCheckboxModule, typeof i4_2.ClrDatagridModule, typeof i20.ClrDropdownModule, typeof i21.ClrIcon, typeof i18.ClrInputModule, typeof i22.ClrLoadingModule, typeof i5_2.CommonModule, typeof DatagridColumnsOrderModule, typeof i25.FormsModule], [typeof DatagridComponent, typeof DatagridActionBarComponent, typeof DatagridFilterComponent, typeof DatagridPageDirective, typeof DatagridPersistSettingsDirective, typeof DatagridPreserveSelectionDirective, typeof DatagridContentNoWrapDirective]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxDatagridModule, [typeof DatagridComponent, typeof DatagridActionBarComponent, typeof DatagridFilterComponent, typeof DatagridPageDirective, typeof DatagridPersistSettingsDirective, typeof DatagridPreserveSelectionDirective, typeof DatagridContentNoWrapDirective, typeof DatagridCellContainerComponent, typeof DatagridColumnToggleComponent, typeof DatagridFilterContainerComponent, typeof ExportDatagridComponent, typeof IsRowSelectablePipe], [typeof i13.AppfxA11yModule, typeof i14.AppfxDatagridFiltersModule, typeof i15.A11yModule, typeof i6_2.DragDropModule, typeof i17.OverlayModule, typeof i18.ClrCheckboxModule, typeof i4_2.ClrDatagridModule, typeof i20.ClrDropdownModule, typeof i21.ClrIcon, typeof i18.ClrInputModule, typeof i22.ClrLoadingModule, typeof i23.ClrTooltipModule, typeof i5_2.CommonModule, typeof DatagridColumnsOrderModule, typeof i26.FormsModule], [typeof DatagridComponent, typeof DatagridActionBarComponent, typeof DatagridFilterComponent, typeof DatagridPageDirective, typeof DatagridPersistSettingsDirective, typeof DatagridPreserveSelectionDirective, typeof DatagridContentNoWrapDirective]>;
+}
+
+// @public
+export interface AppfxDatagridOptions {
+    errorNotifiable?: Type<ErrorNotifiable>;
+    strings?: Type<DatagridStrings>;
 }
 
 // @public (undocumented)
@@ -1059,6 +1065,9 @@ export interface PreselectableComponent {
     // (undocumented)
     trackByGridItemProperty: string;
 }
+
+// @public
+export function provideAppfxDatagrid(options?: AppfxDatagridOptions): EnvironmentProviders;
 
 // @public (undocumented)
 export class SimpleNumericComparator<T> implements ClrDatagridComparatorInterface<T> {

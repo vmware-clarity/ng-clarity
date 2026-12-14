@@ -5,17 +5,17 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { angleDoubleIcon, angleIcon, banIcon, ClarityIcons, dragHandleIcon, plusIcon } from '@clr/angular/icon';
 
-import { AppfxDatagridModule, datagridStringsServiceFactory } from './datagrid.module';
-import { DatagridStrings } from './i18n/datagrid-strings.service';
-import { ErrorNotifiable } from './interfaces/tokens';
+import { AppfxDatagridModule } from './datagrid.module';
 
 describe('AppfxDatagridModule', () => {
   let module: AppfxDatagridModule;
+  let addIcons: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
+    addIcons = vi.spyOn(ClarityIcons, 'addIcons');
     TestBed.configureTestingModule({
       imports: [AppfxDatagridModule],
     });
@@ -23,15 +23,11 @@ describe('AppfxDatagridModule', () => {
   });
 
   it('should create an instance of the module', () => {
-    const mockErrorService = {} as Type<ErrorNotifiable>;
-    const forRootResult = AppfxDatagridModule.forRoot(mockErrorService);
-    expect(forRootResult).toBeDefined();
     expect(module).toBeTruthy();
   });
 
-  it('provides filters strings service factory', () => {
-    const datagridStrings = new DatagridStrings();
-    const stringsServiceFactory = datagridStringsServiceFactory(datagridStrings);
-    expect(stringsServiceFactory).toEqual(datagridStrings);
+  it('registers the datagrid icons', () => {
+    expect(addIcons).toHaveBeenCalledWith(angleDoubleIcon, angleIcon, banIcon, dragHandleIcon, plusIcon);
+    addIcons.mockRestore();
   });
 });
