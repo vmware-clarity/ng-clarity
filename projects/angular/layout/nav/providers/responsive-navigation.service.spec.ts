@@ -132,7 +132,7 @@ describe('ResponsiveNavigationService', () => {
     });
 
     it('is updated before the control message is sent', () => {
-      const seen: number[] = [];
+      const seen: (number | null)[] = [];
       service.navControl.subscribe(() => seen.push(service.openNavLevel()));
       service.sendControlMessage(NAV_OPEN, NAV_LEVEL_1);
       service.closeAllNavs();

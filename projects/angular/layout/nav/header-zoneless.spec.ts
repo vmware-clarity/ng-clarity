@@ -174,7 +174,7 @@ describe('ClrHeader (zoneless, OnPush host)', () => {
       return fixture.debugElement
         .queryAll(By.directive(ClrNavLevel))
         .map(element => element.injector.get(ClrNavLevel))
-        .find(nav => nav.level === level);
+        .find(nav => nav.level === level)!;
     }
 
     const closed = { hamburger: 'Open navigation menu', overflow: 'Open navigation overflow menu' };
