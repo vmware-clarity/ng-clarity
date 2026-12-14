@@ -138,6 +138,13 @@ This affects:
   and `ResponsiveNavigationService` to close it (for example `closeAllNavs()`).
 - `clr-combobox` no longer adds the `aria-required` class on its host. It had no styles.
 
+## OnPush tree view
+
+The `ClrRecursiveForOf` constructor no longer takes the unused `ChangeDetectorRef` argument, and `ClrRecursiveForOf` no
+longer implements `OnDestroy`. The `RecursiveTreeNodeModel` constructor no longer takes the unused `TreeFeaturesService`
+argument. `ClrTreeNode.isModelLoading` and `DeclarativeTreeNodeModel.children` became accessors. This is source
+compatible unless a subclass redeclares one of them as a field.
+
 ## Datagrid Filters (Addons)
 
 Three `DatagridFiltersStrings` keys from `@clr/addons/datagrid-filters` have been removed, because the filter bar no

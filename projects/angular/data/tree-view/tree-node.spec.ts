@@ -236,12 +236,7 @@ describe('Tree View', () => {
         });
 
         it('is expandable and does not fetch children if overriden to be expandable', () => {
-          const recursiveModel = new RecursiveTreeNodeModel<void>(
-            undefined,
-            null,
-            () => undefined,
-            testContext.featureService
-          );
+          const recursiveModel = new RecursiveTreeNodeModel<void>(undefined, null, () => undefined);
           const spy = vi.spyOn(recursiveModel, 'children', 'get').mockImplementation(() => []);
           testContext.node._model = recursiveModel;
           testContext.node.expandable = true;
@@ -250,12 +245,7 @@ describe('Tree View', () => {
         });
 
         it('is not expandable and does not fetch children if overriden not to be expandable', () => {
-          const recursiveModel = new RecursiveTreeNodeModel<void>(
-            undefined,
-            null,
-            () => undefined,
-            testContext.featureService
-          );
+          const recursiveModel = new RecursiveTreeNodeModel<void>(undefined, null, () => undefined);
           const spy = vi.spyOn(recursiveModel, 'children', 'get').mockImplementation(() => []);
           testContext.node._model = recursiveModel;
           testContext.node.expandable = false;

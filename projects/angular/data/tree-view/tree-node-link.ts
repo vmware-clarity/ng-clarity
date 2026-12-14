@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { isPlatformBrowser } from '@angular/common';
 import {
   AfterContentChecked,
   Directive,
@@ -13,6 +14,7 @@ import {
   inject,
   NgZone,
   OnDestroy,
+  PLATFORM_ID,
   signal,
 } from '@angular/core';
 
@@ -34,7 +36,7 @@ export class ClrTreeNodeLink implements AfterContentChecked, OnDestroy {
 
   constructor(private el: ElementRef<HTMLElement>) {
     this.updateActive();
-    if (typeof MutationObserver !== 'undefined') {
+    if (isPlatformBrowser(inject(PLATFORM_ID))) {
       // The signal write schedules change detection, the observer does not need to trigger it in Zone apps.
       this.classObserver = inject(NgZone).runOutsideAngular(() => new MutationObserver(() => this.updateActive()));
       this.classObserver.observe(el.nativeElement, { attributes: true, attributeFilter: ['class'] });

@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectorRef, Directive, Input, OnChanges, OnDestroy, TemplateRef } from '@angular/core';
+import { Directive, Input, OnChanges, TemplateRef } from '@angular/core';
 
 import { AsyncArray } from './models/async-array';
 import { RecursiveTreeNodeModel } from './models/recursive-tree-node.model';
@@ -21,7 +21,7 @@ export interface ClrRecursiveForOfContext<T> {
   selector: '[clrRecursiveFor][clrRecursiveForOf]',
   standalone: false,
 })
-export class ClrRecursiveForOf<T> implements OnChanges, OnDestroy {
+export class ClrRecursiveForOf<T> implements OnChanges {
   // TODO: accept NgIterable<T>
   @Input('clrRecursiveForOf') nodes!: T | T[];
 
@@ -35,9 +35,7 @@ export class ClrRecursiveForOf<T> implements OnChanges, OnDestroy {
 
   constructor(
     private template: TemplateRef<ClrRecursiveForOfContext<T>>,
-    private featuresService: TreeFeaturesService<T>,
-    /** @deprecated No longer used. Kept so that subclasses calling `super()` keep compiling. To be removed in a future major version. */
-    _cdr?: ChangeDetectorRef
+    private featuresService: TreeFeaturesService<T>
   ) {}
 
   // I'm using OnChanges instead of OnInit to easily keep up to date with dynamic trees. Maybe optimizable later.
@@ -52,10 +50,5 @@ export class ClrRecursiveForOf<T> implements OnChanges, OnDestroy {
       template: this.template,
       root: wrapped,
     };
-  }
-
-  /** @deprecated No longer needed, there is nothing to clean up. To be removed in a future major version. */
-  ngOnDestroy() {
-    // Intentionally empty.
   }
 }

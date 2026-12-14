@@ -73,8 +73,7 @@ describe('Tree View', () => {
             ],
           },
           null,
-          getChildren,
-          testContext.featuresService
+          getChildren
         );
         testContext.featuresService.recursion = {
           template: testContext.testComponent.template,

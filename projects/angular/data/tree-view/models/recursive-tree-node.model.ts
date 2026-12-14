@@ -8,7 +8,6 @@
 import { signal, untracked } from '@angular/core';
 import { isObservable, Subscription } from 'rxjs';
 
-import { TreeFeaturesService } from '../tree-features.service';
 import { AsyncArray, isPromise } from './async-array';
 import { TreeNodeModel } from './tree-node.model';
 
@@ -30,9 +29,7 @@ export class RecursiveTreeNodeModel<T> extends TreeNodeModel<T> {
   constructor(
     model: T,
     parent: RecursiveTreeNodeModel<T> | null,
-    private getChildren: (node: T) => AsyncArray<T> | undefined,
-    /** @deprecated No longer used, the children are a signal now. To be removed in a future major version. */
-    _featuresService?: TreeFeaturesService<T>
+    private getChildren: (node: T) => AsyncArray<T> | undefined
   ) {
     super();
     this.model = model;
