@@ -8,7 +8,10 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrDatepickerModule } from '@clr/angular/forms/datepicker';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrSelectModule } from '@clr/angular/forms/select';
 
 import { DatepickerCSSRegressionDemo } from './css-regression';
 import { DatepickerAKDemo } from './datepicker-AK';
@@ -34,7 +37,16 @@ import { NgModelAutoWrappedDatepickerDemo } from './ngmodel-auto-wrapped';
 import { NgModelExplicitWrapperDemo } from './ngmodel-wrapper-explicit-wrapper';
 
 @NgModule({
-  imports: [CommonModule, ClarityModule, ROUTING, FormsModule, ReactiveFormsModule],
+  imports: [
+    CommonModule,
+    ClrCheckboxModule,
+    ClrDatepickerModule,
+    ClrInputModule,
+    ClrSelectModule,
+    ROUTING,
+    FormsModule,
+    ReactiveFormsModule,
+  ],
   declarations: [
     DatepickerDemo,
     DatepickerInTemplateDrivenFormsDemo,

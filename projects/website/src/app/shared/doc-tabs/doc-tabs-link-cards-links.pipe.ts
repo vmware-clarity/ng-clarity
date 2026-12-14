@@ -6,7 +6,7 @@
  */
 
 import { Pipe, PipeTransform } from '@angular/core';
-import { accessibility2Icon, bulletListIcon, ClarityIcons, codeIcon } from '@clr/angular';
+import { accessibility2Icon, bulletListIcon, ClarityIcons, codeIcon } from '@clr/angular/icon';
 
 import { getFeatureFlags } from '../../feature-flags';
 import { LinkCardsLink } from '../link-cards/link-cards.component';

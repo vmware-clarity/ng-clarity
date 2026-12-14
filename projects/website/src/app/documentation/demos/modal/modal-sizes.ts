@@ -6,7 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrIcon, ClrIconModule, ClrModalModule } from '@clr/angular';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrModalModule } from '@clr/angular/modal';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 

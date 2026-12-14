@@ -5,7 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrConditionalModule, ClrDatagridModule, ClrDatagridPagination, SelectionType } from '@clr/angular';
+import { ClrDatagridModule, ClrDatagridPagination, SelectionType } from '@clr/angular/data/datagrid';
+import { ClrConditionalModule } from '@clr/angular/utils/conditional';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { ELECTRONEGATIVITY_STYLES, selectionTypeArgType } from '@storybook-helpers/datagrid.helpers';
@@ -24,9 +25,9 @@ type PaginationArgs = Pick<ClrDatagridPagination, 'next' | 'previous'> & {
   clrDgSelectionType: SelectionType;
   clrDgPageInputDisabled: boolean;
   clrDgPageSize: number;
-  clrDgPage: number;
-  clrDgLastPage: number;
-  clrDgTotalItems: number;
+  clrDgPage: number | null;
+  clrDgLastPage: number | null;
+  clrDgTotalItems: number | null;
   clrDgPageChange: (page: number) => void;
   elements: Element[];
   highlight: boolean;

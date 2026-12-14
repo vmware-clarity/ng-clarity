@@ -14,7 +14,7 @@ import { ComboboxFocusHandler } from '@clr/angular/forms/combobox/providers/comb
 import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 import { ClrSignpostModule } from '@clr/angular/popover/signpost';
 
-import { ClrPopoverModuleNext } from './popover.module';
+import { ClrPopoverCommonModule } from './popover.module';
 import { ClrPopoverService } from './providers/popover.service';
 
 @Component({
@@ -55,7 +55,7 @@ import { ClrPopoverService } from './providers/popover.service';
 class PopoverHost {
   readonly closed: string[] = [];
   readonly show = signal(true);
-  readonly selection = signal<string>(null);
+  readonly selection = signal<string | null>(null);
 }
 
 describe('Popover notifications (zoneless, OnPush host)', () => {
@@ -66,7 +66,7 @@ describe('Popover notifications (zoneless, OnPush host)', () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
       declarations: [PopoverHost],
-      imports: [FormsModule, ClrDropdownModule, ClrSignpostModule, ClrComboboxModule, ClrPopoverModuleNext],
+      imports: [FormsModule, ClrDropdownModule, ClrSignpostModule, ClrComboboxModule, ClrPopoverCommonModule],
     });
     fixture = TestBed.createComponent(PopoverHost);
     fixture.autoDetectChanges();
@@ -125,9 +125,9 @@ describe('Popover notifications (zoneless, OnPush host)', () => {
     await fixture.whenStable();
     expect(popover.open).toBe(true);
     expect(input.getAttribute('aria-expanded')).toBe('true');
-    const active = document.getElementById(input.getAttribute('aria-activedescendant'));
+    const active = document.getElementById(input.getAttribute('aria-activedescendant')!);
     expect(active).not.toBeNull();
-    expect(active.textContent).toContain('First');
+    expect(active!.textContent).toContain('First');
     trigger('.outside').focus();
     await fixture.whenStable();
     expect(input.getAttribute('aria-expanded')).toBe('false');
@@ -135,7 +135,7 @@ describe('Popover notifications (zoneless, OnPush host)', () => {
   });
 
   it('notifies the host when the origin observer closes the popover and disconnects it', async () => {
-    let callback: IntersectionObserverCallback;
+    let callback!: IntersectionObserverCallback;
     const observer = { observe: vi.fn(), disconnect: vi.fn() } as unknown as IntersectionObserver;
     vi.spyOn(window, 'IntersectionObserver').mockImplementation(function (cb) {
       callback = cb;

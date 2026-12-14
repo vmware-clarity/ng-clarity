@@ -6,7 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
-import { ClarityIcons, ClrIcon, ClrIconModule, ClrWizard, ClrWizardModule, resizeIcon } from '@clr/angular';
+import { ClarityIcons, ClrIcon, ClrIconModule, resizeIcon } from '@clr/angular/icon';
+import { ClrWizard, ClrWizardModule } from '@clr/angular/wizard';
 
 @Component({
   selector: 'clr-wizard-design-size-demo',

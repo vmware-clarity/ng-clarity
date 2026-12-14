@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrSignpostContent, ClrSignpostModule } from '@clr/angular';
+import { ClrSignpostContent, ClrSignpostModule } from '@clr/angular/popover/signpost';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { CommonModules } from '@storybook-helpers/common';
@@ -83,7 +83,7 @@ export const Initial: Story = {};
 
 export const Opened: Story = {
   play({ canvasElement }) {
-    canvasElement.querySelector('button').click();
+    (canvasElement.querySelector('button') as HTMLButtonElement).click();
   },
 };
 
@@ -103,14 +103,14 @@ export const DefaultPositionOpened: Story = {
     props: args,
   }),
   play({ canvasElement }) {
-    canvasElement.querySelector('button').click();
+    (canvasElement.querySelector('button') as HTMLButtonElement).click();
   },
 };
 
 // visual regression test for CDE-2226
 export const OpenedLongContent: Story = {
   play({ canvasElement }) {
-    canvasElement.querySelector('button').click();
+    (canvasElement.querySelector('button') as HTMLButtonElement).click();
   },
   args: {
     content: 'Hello World! '.repeat(170),
@@ -133,6 +133,6 @@ export const SignpostWithTitle: Story = {
     props: args,
   }),
   play({ canvasElement }) {
-    canvasElement.querySelector('button').click();
+    (canvasElement.querySelector('button') as HTMLButtonElement).click();
   },
 };

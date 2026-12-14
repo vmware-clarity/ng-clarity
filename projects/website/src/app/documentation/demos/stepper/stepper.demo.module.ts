@@ -9,7 +9,6 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { AngularStepperApiDemo } from './angular-stepper-api.demo';
 import { AngularStepperReactiveDemo } from './angular-stepper-reactive.demo';
@@ -26,7 +25,6 @@ import { ThemedImageComponent } from '../../../shared/themed-image/themed-image.
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
-    ClarityModule,
     DocTabsModule,
     RouterModule.forChild([{ path: '', component: StepperDemo }]),
     DoDontComponent,

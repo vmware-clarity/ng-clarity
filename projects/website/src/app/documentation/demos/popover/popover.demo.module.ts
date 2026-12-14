@@ -8,7 +8,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { PopoverBasicDemo } from './popover-basic';
 import { PopoverContextMenuDemo } from './popover-context-menu';
@@ -22,7 +21,6 @@ import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/s
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     RouterModule.forChild([{ path: '', component: PopoverDemo }]),
     DocTabsModule,
     StackblitzExampleComponent,

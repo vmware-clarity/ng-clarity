@@ -7,7 +7,6 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { AppfxCardContainerModule } from '@clr/addons/card-container';
-import { ClarityModule } from '@clr/angular';
 
 import { AiSkillComponent } from '../../../shared/ai-skill/ai-skill.component';
 import { CodeSnippetComponent } from '../../../shared/code-snippet/code-snippet.component';
@@ -42,7 +41,6 @@ export class MyModule {}
   },
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    ClarityModule,
     AppfxCardContainerModule,
     CodeSnippetComponent,
     DocTabComponent,

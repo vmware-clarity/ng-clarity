@@ -12,11 +12,11 @@ import {
   ClarityIcons,
   ClrIcon,
   ClrIconModule,
-  ClrSpinnerModule,
   dotCircleIcon,
   errorStandardIcon,
   successStandardIcon,
-} from '@clr/angular';
+} from '@clr/angular/icon';
+import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
 
 import { TimelineBodyDemo } from './timeline-body-demo';
 import { TimelineComponentDemo } from './timeline-component';

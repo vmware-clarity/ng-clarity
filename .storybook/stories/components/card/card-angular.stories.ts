@@ -5,7 +5,14 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrCard, ClrCardBody, ClrCardBodyText, ClrCardBodyTitle, ClrCardFooter, ClrCardModule } from '@clr/angular';
+import {
+  ClrCard,
+  ClrCardBody,
+  ClrCardBodyText,
+  ClrCardBodyTitle,
+  ClrCardFooter,
+  ClrCardModule,
+} from '@clr/angular/card';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { CommonModules } from '@storybook-helpers/common';
 

@@ -96,7 +96,8 @@ const EXAMPLE = `
 const CODE = `
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrFormsModule, ClrDropdownModule } from '@clr/angular';
+import { ClrFormsModule } from '@clr/angular/forms';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 
 @Component({
   selector: 'app-example',
