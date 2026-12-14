@@ -8,7 +8,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { FormsDemo } from './forms.demo';
 import { DoDontComponent } from '../../../shared/do-dont/do-dont.component';
@@ -20,7 +19,6 @@ import { ThemedImageComponent } from '../../../shared/themed-image/themed-image.
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     RouterModule.forChild([{ path: '', component: FormsDemo }]),
     DocTabsModule,
     DoDontComponent,

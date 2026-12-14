@@ -12,7 +12,7 @@ import { renderFixture } from '@clr/angular/utils/testing';
 import type { Mock } from 'vitest';
 
 import { ClrPopoverContent } from './popover-content';
-import { ClrPopoverModuleNext } from './popover.module';
+import { ClrPopoverCommonModule } from './popover.module';
 import { ClrPopoverService } from './providers/popover.service';
 import { ClrPopoverPosition } from './utils/popover-positions';
 
@@ -92,7 +92,7 @@ describe('ClrPopover', () => {
 
       type Context = TestContext<ClrPopoverContent, SimpleContent> & {
         testComponent: SimpleContent;
-        clarityDirective: ClrPopoverModuleNext;
+        clarityDirective: ClrPopoverCommonModule;
         popoverService: ClrPopoverService;
         changeDetectorRef: ChangeDetectorRef;
       };
@@ -104,7 +104,7 @@ describe('ClrPopover', () => {
          * the spec() helper wasn't working out of the box here.
          */
         TestBed.configureTestingModule({
-          imports: [ClrPopoverModuleNext],
+          imports: [ClrPopoverCommonModule],
           declarations: [SimpleContent],
         });
         testContext.fixture = TestBed.createComponent(SimpleContent);
@@ -781,7 +781,7 @@ describe('ClrPopover', () => {
     describe('Point-based positioning', () => {
       beforeEach(() => {
         TestBed.configureTestingModule({
-          imports: [ClrPopoverModuleNext],
+          imports: [ClrPopoverCommonModule],
           declarations: [PointContent],
         });
       });
@@ -840,7 +840,7 @@ describe('ClrPopover', () => {
     describe('an origin that comes in after the popover opened', () => {
       it('shows the popover once the origin is set, and nothing before', async () => {
         TestBed.configureTestingModule({
-          imports: [ClrPopoverModuleNext],
+          imports: [ClrPopoverCommonModule],
           declarations: [LateOriginContent],
         });
         const fixture = TestBed.createComponent(LateOriginContent);
@@ -868,7 +868,7 @@ describe('ClrPopover', () => {
 
       beforeEach(() => {
         TestBed.configureTestingModule({
-          imports: [ClrPopoverModuleNext],
+          imports: [ClrPopoverCommonModule],
           declarations: [PointContent],
         });
 

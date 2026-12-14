@@ -9,7 +9,9 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AppfxCertificateViewerModule } from '@clr/addons/certificate-viewer';
-import { ClarityModule } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrModalModule } from '@clr/angular/modal';
 
 import googleCerts from './certs/google-certs.json';
 import { AiSkillComponent } from '../../../shared/ai-skill/ai-skill.component';
@@ -39,7 +41,9 @@ export interface HostEntry {
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
-    ClarityModule,
+    ClrCommonFormsModule,
+    ClrDatagridModule,
+    ClrModalModule,
     FormsModule,
     AppfxCertificateViewerModule,
     CodeSnippetComponent,

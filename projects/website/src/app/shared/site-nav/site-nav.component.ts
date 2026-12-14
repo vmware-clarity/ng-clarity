@@ -8,7 +8,9 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { bookmarkIcon, ClarityIcons, ClrNavigationModule, ClrVerticalNavModule, objectsIcon } from '@clr/angular';
+import { bookmarkIcon, ClarityIcons, objectsIcon } from '@clr/angular/icon';
+import { ClrNavigationModule } from '@clr/angular/layout/nav';
+import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 
 import { UrlIsExternalPipe } from './url-is-external.pipe';
 import NAV from '../../../compiled-content/nav.json';

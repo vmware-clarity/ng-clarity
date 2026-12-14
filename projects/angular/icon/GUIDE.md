@@ -19,7 +19,7 @@ From the [icons guidance](https://guidance.clarity.design/102): use the Clarity 
 ## Setup
 
 ```ts
-import { ClarityIcons, ClrIcon, cogIcon, homeIcon, userIcon } from '@clr/angular';
+import { ClarityIcons, ClrIcon, cogIcon, homeIcon, userIcon } from '@clr/angular/icon';
 
 ClarityIcons.addIcons(homeIcon, cogIcon, userIcon); // once, e.g. in main.ts or the app root
 

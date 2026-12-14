@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrDatagridComparatorInterface, ClrDatagridSortOrder } from '@clr/angular';
+import { ClrDatagridComparatorInterface, ClrDatagridSortOrder } from '@clr/angular/data/datagrid';
 
 import { Inventory } from '../inventory/inventory';
 import { User } from '../inventory/user';

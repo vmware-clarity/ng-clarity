@@ -20,7 +20,7 @@ Use plain `clr-datagrid` (see the clr-datagrid guide in the `clarity-angular` sk
 ```ts
 import { ActionClickEvent, ActionDefinition, AppfxDatagridModule, ClientSideExportConfig, ColumnDefinition } from '@clr/addons/datagrid';
 import { SelectionType } from '@clr/angular/data/datagrid';
-import { ClrDatagridStateInterface } from '@clr/angular';
+import { ClrDatagridStateInterface } from '@clr/angular/data/datagrid';
 
 @Component({
   imports: [AppfxDatagridModule],

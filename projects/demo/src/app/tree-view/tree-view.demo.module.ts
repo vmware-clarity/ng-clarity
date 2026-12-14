@@ -8,7 +8,13 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrNumberInputModule } from '@clr/angular/forms/number-input';
+import { ClrRadioModule } from '@clr/angular/forms/radio';
+import { ClrLoadingModule } from '@clr/angular/utils/loading';
 
 import { EagerDeclarativeTreeDemo } from './eager-declarative-tree/eager-declarative-tree';
 import { EagerRecursiveTreeDemo } from './eager-recursive-tree/eager-recursive-tree';
@@ -26,7 +32,19 @@ import { ROUTING } from './tree-view.demo.routing';
 import { UtilsDemoModule } from '../_utils/utils.module';
 
 @NgModule({
-  imports: [CommonModule, FormsModule, ClarityModule, ROUTING, UtilsDemoModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ClrAlertModule,
+    ClrCheckboxModule,
+    ClrDatagridModule,
+    ClrLoadingModule,
+    ClrNumberInputModule,
+    ClrRadioModule,
+    ClrTreeViewModule,
+    ROUTING,
+    UtilsDemoModule,
+  ],
   declarations: [
     TreeViewDemo,
     EagerDeclarativeTreeDemo,
