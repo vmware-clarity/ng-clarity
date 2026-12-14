@@ -19,7 +19,7 @@ From the [spinner guidance](https://guidance.clarity.design/1028):
 ## Setup
 
 ```ts
-import { ClrSpinnerModule } from '@clr/angular';
+import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
 
 @Component({ imports: [ClrSpinnerModule] /* ... */ })
 ```

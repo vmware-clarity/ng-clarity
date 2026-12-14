@@ -9,15 +9,17 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AppfxCertificateViewerModule } from '@clr/addons/certificate-viewer';
-import { ClarityModule } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrModalModule } from '@clr/angular/modal';
 
+import googleCerts from './certs/google-certs.json';
 import { AiSkillComponent } from '../../../shared/ai-skill/ai-skill.component';
 import { CodeSnippetComponent } from '../../../shared/code-snippet/code-snippet.component';
 import { DocTabComponent } from '../../../shared/doc-tabs/doc-tab.component';
 import { DocTabsComponent } from '../../../shared/doc-tabs/doc-tabs.component';
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 import { ClarityDocComponent } from '../clarity-doc';
-import googleCerts from './certs/google-certs.json';
 
 const BasicCertHtml = require('!raw-loader!./ng/basic-cert.html').default;
 const BasicCertTs = require('!raw-loader!./ng/basic-cert.ts').default;
@@ -39,7 +41,9 @@ export interface HostEntry {
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
-    ClarityModule,
+    ClrCommonFormsModule,
+    ClrDatagridModule,
+    ClrModalModule,
     FormsModule,
     AppfxCertificateViewerModule,
     CodeSnippetComponent,

@@ -10,7 +10,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { WorkflowConfigurationService } from '@clr/addons/var';
 import { AppfxWizardModule } from '@clr/addons/wizard';
-import { ClarityModule } from '@clr/angular';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrRadioModule } from '@clr/angular/forms/radio';
 
 import { SampleStepperComponent } from './sample/sample-stepper.component';
 import { SampleWizardComponent } from './sample/sample-wizard.component';
@@ -19,7 +20,15 @@ import { SampleWorkflowService } from '../_utils/sample-workflow/sample-workflow
 @Component({
   selector: 'clr-wizard-addon-demo',
   standalone: true,
-  imports: [CommonModule, ClarityModule, FormsModule, AppfxWizardModule, SampleWizardComponent, SampleStepperComponent],
+  imports: [
+    CommonModule,
+    ClrCheckboxModule,
+    ClrRadioModule,
+    FormsModule,
+    AppfxWizardModule,
+    SampleWizardComponent,
+    SampleStepperComponent,
+  ],
   providers: [SampleWorkflowService],
   templateUrl: './wizard-addon.demo.html',
   changeDetection: ChangeDetectionStrategy.Eager,

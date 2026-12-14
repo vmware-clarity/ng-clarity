@@ -5,7 +5,9 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrFormLayout, ClrFormsModule, ClrLayoutModule } from '@clr/angular';
+import { ClrFormsModule } from '@clr/angular/forms';
+import { ClrFormLayout } from '@clr/angular/forms/common';
+import { ClrLayoutModule } from '@clr/angular/layout';
 import { argsToTemplate, type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { CommonModules } from '@storybook-helpers/common';
