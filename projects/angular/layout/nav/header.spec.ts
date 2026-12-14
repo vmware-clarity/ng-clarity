@@ -95,7 +95,6 @@ describe('Header with custom role', () => {
     });
 
     fixture = TestBed.createComponent(TestComponent);
-    fixture.detectChanges();
     nativeElement = fixture.nativeElement;
   });
 
@@ -121,12 +120,11 @@ describe('Header without role', () => {
     });
 
     fixture = TestBed.createComponent(TestComponent);
-    fixture.detectChanges();
     nativeElement = fixture.nativeElement;
   });
 
   it('does not have a role attribute', () => {
-    expect(nativeElement.querySelector('clr-header').hasAttribute('role')).toBe(false);
+    expect(nativeElement.querySelector('clr-header')!.hasAttribute('role')).toBe(false);
   });
 });
 

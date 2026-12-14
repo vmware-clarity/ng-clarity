@@ -107,7 +107,7 @@ export class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
   get flip(): Orientations | undefined {
     return this._flip;
   }
-  set flip(value: Orientations | string | undefined) {
+  set flip(value: Orientations | string | null | undefined) {
     const flip = ORIENTATIONS.includes(value as Orientations) ? (value as Orientations) : undefined;
     if (flip !== this._flip) {
       this._flip = flip;

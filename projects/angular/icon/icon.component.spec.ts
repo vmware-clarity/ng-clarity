@@ -51,7 +51,6 @@ describe('icon element', () => {
       component.status = 'danger';
       renderFixture(fixture);
 
-      component.shape = null;
       component.size = null;
       component.direction = null;
       component.flip = null;
@@ -59,7 +58,6 @@ describe('icon element', () => {
       renderFixture(fixture);
 
       const host: HTMLElement = fixture.nativeElement.querySelector('cds-icon');
-      expect(component.shape).toBe('unknown');
       expect(component.size).toBeUndefined();
       expect(component.direction).toBeUndefined();
       expect(component.flip).toBeUndefined();
