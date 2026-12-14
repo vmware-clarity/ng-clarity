@@ -34,8 +34,6 @@ export class ClrDropdownItem {
    */
   @Input() role = 'menuitem';
 
-  private readonly defaultId = this.focusableItem.id;
-
   constructor(
     private dropdown: ClrDropdown,
     private _dropdownService: RootDropdownService,
@@ -61,7 +59,7 @@ export class ClrDropdownItem {
     return this.focusableItem.id;
   }
   set dropdownItemId(value: string) {
-    this.focusableItem.id = value ?? this.defaultId;
+    this.focusableItem.id = value;
   }
 
   @HostListener('click')

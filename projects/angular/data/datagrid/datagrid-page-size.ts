@@ -28,19 +28,9 @@ import { Page } from './providers/page';
 })
 export class ClrDatagridPageSize {
   @Input('clrPageSizeOptions') pageSizeOptions: number[] = [];
-
-  private readonly defaultPageSizeOptionsId = uniqueIdFactory();
-  private _pageSizeOptionsId = this.defaultPageSizeOptionsId;
+  @Input('clrPageSizeOptionsId') pageSizeOptionsId = uniqueIdFactory();
 
   constructor(public page: Page) {}
-
-  @Input('clrPageSizeOptionsId')
-  get pageSizeOptionsId(): string {
-    return this._pageSizeOptionsId;
-  }
-  set pageSizeOptionsId(value: string | null | undefined) {
-    this._pageSizeOptionsId = value ?? this.defaultPageSizeOptionsId;
-  }
 
   @ViewChild(ClrControlLabel, { static: true })
   set label(label: ClrControlLabel) {

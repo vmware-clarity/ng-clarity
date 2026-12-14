@@ -57,6 +57,11 @@ import { ClrWizardTitle } from './wizard-title';
 })
 export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
   /**
+   * Set the aria-label for the stepnav section of the wizard. Set using `[clrWizardStepnavAriaLabel]` input.
+   */
+  @Input('clrWizardStepnavAriaLabel') stepnavAriaLabel = this.commonStrings.keys.wizardStepnavAriaLabel;
+
+  /**
    * Set the wizard stepnav layout to 'vertical' (default) or 'horizontal'. Set using `[clrWizardStepnavLayout]` input.
    */
   @Input({ alias: 'clrWizardStepnavLayout', transform: stepnavLayoutAttribute }) stepnavLayout =
@@ -164,7 +169,6 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
 
   @ViewChild('body') private readonly bodyElementRef!: ElementRef<HTMLElement>;
 
-  private _stepnavAriaLabel = this.commonStrings.keys.wizardStepnavAriaLabel;
   private _forceForward = false;
   private _stopNext = false;
   private _stopCancel = false;
@@ -192,17 +196,6 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     );
 
     this.differ = differs.find([]).create();
-  }
-
-  /**
-   * Set the aria-label for the stepnav section of the wizard. Set using `[clrWizardStepnavAriaLabel]` input.
-   */
-  @Input('clrWizardStepnavAriaLabel')
-  get stepnavAriaLabel(): string {
-    return this._stepnavAriaLabel;
-  }
-  set stepnavAriaLabel(value: string) {
-    this._stepnavAriaLabel = value ?? this.commonStrings.keys.wizardStepnavAriaLabel;
   }
 
   /**
