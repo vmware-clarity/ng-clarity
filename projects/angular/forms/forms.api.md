@@ -347,8 +347,6 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     // (undocumented)
     get multiSelectModel(): T[] | null | undefined;
     // (undocumented)
-    static ngAcceptInputType_placeholder: string | null | undefined;
-    // (undocumented)
     static ngAcceptInputType_showSelectAll: unknown;
     // (undocumented)
     ngAfterContentInit(): void;
@@ -643,7 +641,7 @@ export class ClrDatalist implements AfterContentInit {
     // (undocumented)
     datalistId?: string;
     // (undocumented)
-    set id(idValue: string | null | undefined);
+    set id(idValue: string);
     // (undocumented)
     ngAfterContentInit(): void;
     // (undocumented)
@@ -719,7 +717,7 @@ export class ClrDateContainer extends ClrAbstractContainer implements AfterViewI
     // (undocumented)
     set actionButton(button: ElementRef<HTMLButtonElement>);
     // (undocumented)
-    set clrPosition(position: string | ClrPopoverPosition | null | undefined);
+    set clrPosition(position: string | ClrPopoverPosition);
     // (undocumented)
     commonStrings: ClrCommonStringsService;
     // (undocumented)
@@ -1306,7 +1304,7 @@ export class ClrForm {
     // (undocumented)
     labels: QueryList<ClrControlLabel>;
     // (undocumented)
-    set labelSize(size: number | string | null | undefined);
+    set labelSize(size: number | string);
     // (undocumented)
     layoutService: LayoutService;
     // (undocumented)
@@ -1427,7 +1425,7 @@ export class ClrInputModule {
 export class ClrLayout implements OnInit {
     constructor(layoutService: LayoutService);
     // (undocumented)
-    layout: ClrFormLayout | string | null | undefined;
+    layout: ClrFormLayout | string;
     // (undocumented)
     layoutService: LayoutService;
     // (undocumented)
@@ -1562,8 +1560,8 @@ export class ClrOption<T> implements OnInit {
     // (undocumented)
     onClick(event: MouseEvent): void;
     // (undocumented)
-    get optionId(): string | null | undefined;
-    set optionId(id: string | null | undefined);
+    get optionId(): string;
+    set optionId(id: string);
     // Warning: (ae-forgotten-export) The symbol "OptionData" needs to be exported by the entry point clr-angular-forms.d.ts
     //
     // (undocumented)
@@ -1596,8 +1594,6 @@ export class ClrOptionGroup<T> {
     label: string;
     // (undocumented)
     protected labelId: string;
-    // (undocumented)
-    static ngAcceptInputType_label: string | null | undefined;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrOptionGroup<any>, "clr-option-group", never, {
         "label": {
@@ -1679,8 +1675,7 @@ export class ClrOptions<T> implements AfterViewInit, LoadingListener, OnDestroy 
     // (undocumented)
     optionSelectionService: OptionSelectionService<T>;
     // (undocumented)
-    get optionsId(): string;
-    set optionsId(value: string | null | undefined);
+    optionsId: string;
     // (undocumented)
     searchText(input: string): string;
     // (undocumented)

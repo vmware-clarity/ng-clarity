@@ -48,7 +48,7 @@ export class ClrButton implements LoadingListener {
     buttonInGroupService: ButtonInGroupService;
     // (undocumented)
     get classNames(): string;
-    set classNames(value: string | null | undefined);
+    set classNames(value: string);
     // (undocumented)
     _click: EventEmitter<boolean>;
     // (undocumented)
@@ -58,7 +58,7 @@ export class ClrButton implements LoadingListener {
     emitClick(): void;
     // (undocumented)
     get id(): string;
-    set id(value: string | null | undefined);
+    set id(value: string);
     // (undocumented)
     get inMenu(): boolean;
     set inMenu(value: boolean);
@@ -135,8 +135,7 @@ export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
     // (undocumented)
     buttons: QueryList<ClrButton>;
     // (undocumented)
-    get clrToggleButtonAriaLabel(): string;
-    set clrToggleButtonAriaLabel(value: string | null | undefined);
+    clrToggleButtonAriaLabel: string;
     // Warning: (ae-forgotten-export) The symbol "ClrCommonStringsService" needs to be exported by the entry point clr-angular-button.d.ts
     //
     // (undocumented)
@@ -158,7 +157,7 @@ export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
     //
     // (undocumented)
     get menuPosition(): ClrPopoverPosition;
-    set menuPosition(pos: ClrPopoverPosition | string | null | undefined);
+    set menuPosition(pos: ClrPopoverPosition | string);
     // (undocumented)
     menuToggle: ElementRef<HTMLElement>;
     ngAfterContentInit(): void;
@@ -262,7 +261,7 @@ export class ClrLoadingButtonModule {
 
 // Warnings were encountered during analysis:
 //
-// dist/clr-angular/types/clr-angular-button.d.ts:214:5 - (ae-forgotten-export) The symbol "i1" needs to be exported by the entry point clr-angular-button.d.ts
+// dist/clr-angular/types/clr-angular-button.d.ts:211:5 - (ae-forgotten-export) The symbol "i1" needs to be exported by the entry point clr-angular-button.d.ts
 
 // (No @packageDocumentation comment for this package)
 

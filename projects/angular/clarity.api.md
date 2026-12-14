@@ -1102,10 +1102,10 @@ export class ClrAlert implements OnInit, OnDestroy {
     // (undocumented)
     get alertClass(): string;
     // (undocumented)
-    set alertIconShape(value: string | null | undefined);
+    set alertIconShape(value: string);
     // (undocumented)
     get alertType(): AlertType;
-    set alertType(val: AlertType | string | null | undefined);
+    set alertType(val: AlertType | string);
     // (undocumented)
     closable: boolean;
     // (undocumented)
@@ -1117,10 +1117,7 @@ export class ClrAlert implements OnInit, OnDestroy {
     // (undocumented)
     _closedChanged: EventEmitter<boolean>;
     // (undocumented)
-    get clrCloseButtonAriaLabel(): string;
-    set clrCloseButtonAriaLabel(value: string | null | undefined);
-    // (undocumented)
-    configAlertType(val: AlertType | string): void;
+    clrCloseButtonAriaLabel: string;
     // (undocumented)
     get hidden(): boolean;
     set hidden(value: boolean);
@@ -1322,12 +1319,6 @@ export class ClrBadge {
     get colorClass(): string;
     // (undocumented)
     get isOutlined(): boolean;
-    // (undocumented)
-    static ngAcceptInputType_color: ClrBadgeColors | string | null | undefined;
-    // Warning: (ae-forgotten-export) The symbol "i1_3" needs to be exported by the entry point clr-angular.d.ts
-    //
-    // (undocumented)
-    static ngAcceptInputType_type: i1_3.Type | string | null | undefined;
     // Warning: (ae-forgotten-export) The symbol "Type_2" needs to be exported by the entry point clr-angular.d.ts
     //
     // (undocumented)
@@ -1430,7 +1421,7 @@ export class ClrButton implements LoadingListener {
     buttonInGroupService: ButtonInGroupService;
     // (undocumented)
     get classNames(): string;
-    set classNames(value: string | null | undefined);
+    set classNames(value: string);
     // (undocumented)
     _click: EventEmitter<boolean>;
     // (undocumented)
@@ -1440,7 +1431,7 @@ export class ClrButton implements LoadingListener {
     emitClick(): void;
     // (undocumented)
     get id(): string;
-    set id(value: string | null | undefined);
+    set id(value: string);
     // (undocumented)
     get inMenu(): boolean;
     set inMenu(value: boolean);
@@ -1513,8 +1504,7 @@ export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
     // (undocumented)
     buttons: QueryList<ClrButton>;
     // (undocumented)
-    get clrToggleButtonAriaLabel(): string;
-    set clrToggleButtonAriaLabel(value: string | null | undefined);
+    clrToggleButtonAriaLabel: string;
     // (undocumented)
     commonStrings: ClrCommonStringsService;
     getMoveIndex(buttonToMove: ClrButton): number;
@@ -1532,7 +1522,7 @@ export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
     menuButtons: ClrButton[];
     // (undocumented)
     get menuPosition(): ClrPopoverPosition;
-    set menuPosition(pos: ClrPopoverPosition | string | null | undefined);
+    set menuPosition(pos: ClrPopoverPosition | string);
     // (undocumented)
     menuToggle: ElementRef<HTMLElement>;
     ngAfterContentInit(): void;
@@ -1955,8 +1945,6 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     set multiSelect(value: boolean | string);
     // (undocumented)
     get multiSelectModel(): T[] | null | undefined;
-    // (undocumented)
-    static ngAcceptInputType_placeholder: string | null | undefined;
     // (undocumented)
     static ngAcceptInputType_showSelectAll: unknown;
     // (undocumented)
@@ -2452,18 +2440,15 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
     // (undocumented)
     _calculationRows: ViewContainerRef;
     // (undocumented)
-    get clrDetailExpandableAriaLabel(): string;
-    set clrDetailExpandableAriaLabel(value: string | null | undefined);
+    clrDetailExpandableAriaLabel: string;
     // (undocumented)
     clrDgDisablePageFocus: boolean;
     // (undocumented)
     set clrDgPreserveSelection(state: boolean);
     // (undocumented)
-    get clrDgSingleActionableAriaLabel(): string;
-    set clrDgSingleActionableAriaLabel(value: string | null | undefined);
+    clrDgSingleActionableAriaLabel: string;
     // (undocumented)
-    get clrDgSingleSelectionAriaLabel(): string;
-    set clrDgSingleSelectionAriaLabel(value: string | null | undefined);
+    clrDgSingleSelectionAriaLabel: string;
     collapseAllTreeRows(): void;
     columns: QueryList<ClrDatagridColumn<T>>;
     // (undocumented)
@@ -2578,6 +2563,18 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
             "alias": "clrLoadingMoreItems";
             "required": false;
         };
+        "clrDgSingleSelectionAriaLabel": {
+            "alias": "clrDgSingleSelectionAriaLabel";
+            "required": false;
+        };
+        "clrDgSingleActionableAriaLabel": {
+            "alias": "clrDgSingleActionableAriaLabel";
+            "required": false;
+        };
+        "clrDetailExpandableAriaLabel": {
+            "alias": "clrDetailExpandableAriaLabel";
+            "required": false;
+        };
         "clrDgDisablePageFocus": {
             "alias": "clrDgDisablePageFocus";
             "required": false;
@@ -2612,18 +2609,6 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
         };
         "identityFn": {
             "alias": "clrDgItemsIdentityFn";
-            "required": false;
-        };
-        "clrDgSingleSelectionAriaLabel": {
-            "alias": "clrDgSingleSelectionAriaLabel";
-            "required": false;
-        };
-        "clrDgSingleActionableAriaLabel": {
-            "alias": "clrDgSingleActionableAriaLabel";
-            "required": false;
-        };
-        "clrDetailExpandableAriaLabel": {
-            "alias": "clrDetailExpandableAriaLabel";
             "required": false;
         };
     }, {
@@ -2726,8 +2711,8 @@ export class ClrDatagridColumn<T = any> extends DatagridFilterRegistrar<T, ClrDa
     get ariaSort(): ClrDatagridAriaSortOrder;
     clearSort(): void;
     // (undocumented)
-    get colType(): "string" | "number" | null | undefined;
-    set colType(value: 'string' | 'number' | null | undefined);
+    get colType(): "string" | "number";
+    set colType(value: 'string' | 'number');
     // Warning: (ae-forgotten-export) The symbol "ColumnActionsService" needs to be exported by the entry point clr-angular.d.ts
     //
     // (undocumented)
@@ -3289,8 +3274,7 @@ export class ClrDatagridPageSize {
     // (undocumented)
     pageSizeOptions: number[];
     // (undocumented)
-    get pageSizeOptionsId(): string;
-    set pageSizeOptionsId(value: string | null | undefined);
+    pageSizeOptionsId: string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrDatagridPageSize, "clr-dg-page-size", never, {
         "pageSizeOptions": {
@@ -3391,13 +3375,13 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
     clearRanges(event: MouseEvent): void;
     // (undocumented)
     get clrDgDetailCloseLabel(): string;
-    set clrDgDetailCloseLabel(label: string | null | undefined);
+    set clrDgDetailCloseLabel(label: string);
     // (undocumented)
     get clrDgDetailOpenLabel(): string;
-    set clrDgDetailOpenLabel(label: string | null | undefined);
+    set clrDgDetailOpenLabel(label: string);
     // (undocumented)
     get clrDgRowSelectionLabel(): string;
-    set clrDgRowSelectionLabel(label: string | null | undefined);
+    set clrDgRowSelectionLabel(label: string);
     // (undocumented)
     get clrDgSelectable(): boolean | string;
     set clrDgSelectable(value: boolean | string);
@@ -3743,8 +3727,6 @@ export class ClrDatagridTreeToggleButton implements OnDestroy {
     // (undocumented)
     protected commonStrings: ClrCommonStringsService;
     labelIds: string;
-    // (undocumented)
-    static ngAcceptInputType_labelIds: string | null | undefined;
     ngOnDestroy(): void;
     // (undocumented)
     node: DatagridTreeNode<unknown>;
@@ -3917,7 +3899,7 @@ export class ClrDatalist implements AfterContentInit {
     // (undocumented)
     datalistId?: string;
     // (undocumented)
-    set id(idValue: string | null | undefined);
+    set id(idValue: string);
     // (undocumented)
     ngAfterContentInit(): void;
     // (undocumented)
@@ -3989,12 +3971,12 @@ export class ClrDataModule {
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrDataModule, never>;
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<ClrDataModule>;
-    // Warning: (ae-forgotten-export) The symbol "i1_4" needs to be exported by the entry point clr-angular.d.ts
+    // Warning: (ae-forgotten-export) The symbol "i1_3" needs to be exported by the entry point clr-angular.d.ts
     // Warning: (ae-forgotten-export) The symbol "i2_4" needs to be exported by the entry point clr-angular.d.ts
     // Warning: (ae-forgotten-export) The symbol "i3_3" needs to be exported by the entry point clr-angular.d.ts
     //
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrDataModule, never, never, [typeof i1_4.ClrDatagridModule, typeof i2_4.ClrStackViewModule, typeof i3_3.ClrTreeViewModule]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrDataModule, never, never, [typeof i1_3.ClrDatagridModule, typeof i2_4.ClrStackViewModule, typeof i3_3.ClrTreeViewModule]>;
 }
 
 // @public (undocumented)
@@ -4005,7 +3987,7 @@ export class ClrDateContainer extends ClrAbstractContainer implements AfterViewI
     // (undocumented)
     set actionButton(button: ElementRef<HTMLButtonElement>);
     // (undocumented)
-    set clrPosition(position: string | ClrPopoverPosition | null | undefined);
+    set clrPosition(position: string | ClrPopoverPosition);
     // (undocumented)
     commonStrings: ClrCommonStringsService;
     // (undocumented)
@@ -4365,12 +4347,10 @@ export class ClrDropdownItem {
     // (undocumented)
     get disabled(): boolean | undefined;
     set disabled(value: boolean | string);
-    get dropdownItemId(): string | null | undefined;
-    set dropdownItemId(value: string | null | undefined);
+    get dropdownItemId(): string;
+    set dropdownItemId(value: string);
     // (undocumented)
     protected focusableItem: FocusableItem;
-    // (undocumented)
-    static ngAcceptInputType_role: string | null | undefined;
     role: string;
     // (undocumented)
     static ɵdir: i0.ɵɵDirectiveDeclaration<ClrDropdownItem, "[clrDropdownItem]", never, {
@@ -4403,7 +4383,7 @@ export class ClrDropdownMenu implements AfterContentInit, OnDestroy {
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
-    set position(position: string | ClrPopoverPosition | null | undefined);
+    set position(position: string | ClrPopoverPosition);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrDropdownMenu, "clr-dropdown-menu", never, {
         "position": {
@@ -4816,7 +4796,7 @@ export class ClrForm {
     // (undocumented)
     labels: QueryList<ClrControlLabel>;
     // (undocumented)
-    set labelSize(size: number | string | null | undefined);
+    set labelSize(size: number | string);
     // (undocumented)
     layoutService: LayoutService;
     // (undocumented)
@@ -4929,7 +4909,7 @@ export class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
     el: ElementRef<HTMLElement>;
     // (undocumented)
     get flip(): Orientations | undefined;
-    set flip(value: Orientations | string | null | undefined);
+    set flip(value: Orientations | string | undefined);
     // (undocumented)
     iconSVG: string;
     get innerOffset(): number | undefined;
@@ -4953,7 +4933,7 @@ export class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
     ngOnInit(): void;
     // (undocumented)
     get shape(): string;
-    set shape(value: string | null | undefined);
+    set shape(value: string | undefined);
     // (undocumented)
     get size(): string | undefined;
     set size(value: string | null | undefined);
@@ -5236,8 +5216,6 @@ export class ClrKeyFocus {
     // (undocumented)
     protected nextKeyPressed(event: KeyboardEvent): boolean;
     // (undocumented)
-    static ngAcceptInputType_direction: ClrFocusDirection | string | null | undefined;
-    // (undocumented)
     ngAfterContentInit(): void;
     // (undocumented)
     ngOnDestroy(): void;
@@ -5309,14 +5287,6 @@ export class ClrLabel {
     // (undocumented)
     get isSolid(): boolean;
     // (undocumented)
-    static ngAcceptInputType_badgeText: string | null | undefined;
-    // (undocumented)
-    static ngAcceptInputType_color: ClrLabelColors | string | null | undefined;
-    // (undocumented)
-    static ngAcceptInputType_textContent: string | null | undefined;
-    // (undocumented)
-    static ngAcceptInputType_type: i1_3.Type | string | null | undefined;
-    // (undocumented)
     textContent: string;
     // (undocumented)
     type: Type_2 | string;
@@ -5379,7 +5349,7 @@ export enum ClrLabelColors {
 export class ClrLayout implements OnInit {
     constructor(layoutService: LayoutService);
     // (undocumented)
-    layout: ClrFormLayout | string | null | undefined;
+    layout: ClrFormLayout | string;
     // (undocumented)
     layoutService: LayoutService;
     // (undocumented)
@@ -5401,13 +5371,13 @@ export class ClrLayoutModule {
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrLayoutModule, never>;
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<ClrLayoutModule>;
-    // Warning: (ae-forgotten-export) The symbol "i1_5" needs to be exported by the entry point clr-angular.d.ts
+    // Warning: (ae-forgotten-export) The symbol "i1_4" needs to be exported by the entry point clr-angular.d.ts
     // Warning: (ae-forgotten-export) The symbol "i2_5" needs to be exported by the entry point clr-angular.d.ts
     // Warning: (ae-forgotten-export) The symbol "i3_4" needs to be exported by the entry point clr-angular.d.ts
     // Warning: (ae-forgotten-export) The symbol "i5_3" needs to be exported by the entry point clr-angular.d.ts
     //
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrLayoutModule, never, never, [typeof i1_5.ClrMainContainerModule, typeof i2_5.ClrNavigationModule, typeof i3_4.ClrTabsModule, typeof i18.ClrVerticalNavModule, typeof i5_3.ClrBreadcrumbsModule]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrLayoutModule, never, never, [typeof i1_4.ClrMainContainerModule, typeof i2_5.ClrNavigationModule, typeof i3_4.ClrTabsModule, typeof i18.ClrVerticalNavModule, typeof i5_3.ClrBreadcrumbsModule]>;
 }
 
 // @public (undocumented)
@@ -5552,8 +5522,7 @@ export class ClrModal implements OnChanges, OnDestroy {
     // (undocumented)
     close(): void;
     // (undocumented)
-    get closeButtonAriaLabel(): string;
-    set closeButtonAriaLabel(value: string | null | undefined);
+    closeButtonAriaLabel: string;
     // (undocumented)
     commonStrings: ClrCommonStringsService;
     protected get dialogEnterClass(): string;
@@ -5571,8 +5540,6 @@ export class ClrModal implements OnChanges, OnDestroy {
     protected readonly modalContentTemplate: TemplateRef<any>;
     // (undocumented)
     modalId: string;
-    // (undocumented)
-    static ngAcceptInputType_size: string | null | undefined;
     // (undocumented)
     ngOnChanges(changes: {
         [propName: string]: SimpleChange;
@@ -5607,6 +5574,10 @@ export class ClrModal implements OnChanges, OnDestroy {
             "alias": "clrModalClosable";
             "required": false;
         };
+        "closeButtonAriaLabel": {
+            "alias": "clrModalCloseButtonAriaLabel";
+            "required": false;
+        };
         "size": {
             "alias": "clrModalSize";
             "required": false;
@@ -5633,10 +5604,6 @@ export class ClrModal implements OnChanges, OnDestroy {
         };
         "inOverlay": {
             "alias": "clrModalInOverlay";
-            "required": false;
-        };
-        "closeButtonAriaLabel": {
-            "alias": "clrModalCloseButtonAriaLabel";
             "required": false;
         };
     }, {
@@ -5756,8 +5723,6 @@ export class ClrNavLevel implements OnInit {
     // (undocumented)
     _level: number;
     // (undocumented)
-    static ngAcceptInputType_closeButtonAriaLabel: string | null | undefined;
-    // (undocumented)
     ngAfterViewInit(): void;
     // (undocumented)
     ngOnDestroy(): void;
@@ -5866,8 +5831,8 @@ export class ClrOption<T> implements OnInit {
     // (undocumented)
     onClick(event: MouseEvent): void;
     // (undocumented)
-    get optionId(): string | null | undefined;
-    set optionId(id: string | null | undefined);
+    get optionId(): string;
+    set optionId(id: string);
     // Warning: (ae-forgotten-export) The symbol "OptionData" needs to be exported by the entry point clr-angular.d.ts
     //
     // (undocumented)
@@ -5900,8 +5865,6 @@ export class ClrOptionGroup<T> {
     label: string;
     // (undocumented)
     protected labelId: string;
-    // (undocumented)
-    static ngAcceptInputType_label: string | null | undefined;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrOptionGroup<any>, "clr-option-group", never, {
         "label": {
@@ -5983,8 +5946,7 @@ export class ClrOptions<T> implements AfterViewInit, LoadingListener, OnDestroy 
     // (undocumented)
     optionSelectionService: OptionSelectionService<T>;
     // (undocumented)
-    get optionsId(): string;
-    set optionsId(value: string | null | undefined);
+    optionsId: string;
     // (undocumented)
     searchText(input: string): string;
     // (undocumented)
@@ -6130,11 +6092,11 @@ export class ClrPopoverContent implements OnDestroy, AfterViewInit {
     set availablePositions(positions: ConnectedPosition[]);
     // (undocumented)
     get contentAt(): string | ClrPopoverPosition | ConnectedPosition;
-    set contentAt(position: string | ClrPopoverPosition | ConnectedPosition | null | undefined);
+    set contentAt(position: string | ClrPopoverPosition | ConnectedPosition);
     // (undocumented)
     set contentOrigin(origin: FlexibleConnectedPositionStrategyOrigin);
     // (undocumented)
-    set contentType(value: ClrPopoverType | null | undefined);
+    set contentType(type: ClrPopoverType);
     // (undocumented)
     ngAfterViewInit(): void;
     // (undocumented)
@@ -6739,8 +6701,7 @@ export class ClrSidePanel implements OnInit, OnDestroy {
     // (undocumented)
     close(): void;
     // (undocumented)
-    get closeButtonAriaLabel(): string;
-    set closeButtonAriaLabel(value: string | null | undefined);
+    closeButtonAriaLabel: string;
     // (undocumented)
     get clrSidePanelBackdrop(): boolean;
     set clrSidePanelBackdrop(backdrop: boolean);
@@ -6769,12 +6730,12 @@ export class ClrSidePanel implements OnInit, OnDestroy {
     set pinned(pinned: boolean);
     // (undocumented)
     get position(): string;
-    set position(value: string | null | undefined);
+    set position(position: string);
     // (undocumented)
     preventClose: boolean;
     // (undocumented)
     get size(): string;
-    set size(value: string | null | undefined);
+    set size(value: string);
     // (undocumented)
     skipAnimation: boolean;
     // (undocumented)
@@ -6783,6 +6744,10 @@ export class ClrSidePanel implements OnInit, OnDestroy {
     togglePinned(): void;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrSidePanel, "clr-side-panel", never, {
+        "closeButtonAriaLabel": {
+            "alias": "clrSidePanelCloseButtonAriaLabel";
+            "required": false;
+        };
         "skipAnimation": {
             "alias": "clrSidePanelSkipAnimation";
             "required": false;
@@ -6801,10 +6766,6 @@ export class ClrSidePanel implements OnInit, OnDestroy {
         };
         "preventClose": {
             "alias": "clrSidePanelPreventClose";
-            "required": false;
-        };
-        "closeButtonAriaLabel": {
-            "alias": "clrSidePanelCloseButtonAriaLabel";
             "required": false;
         };
         "_open": {
@@ -6901,8 +6862,8 @@ export class ClrSignpostContent implements OnDestroy, AfterViewInit {
     ngOnDestroy(): void;
     // (undocumented)
     onKeyDown(event: KeyboardEvent): void;
-    get position(): string | ClrPopoverPosition | null | undefined;
-    set position(position: string | ClrPopoverPosition | null | undefined);
+    get position(): string | ClrPopoverPosition;
+    set position(position: string | ClrPopoverPosition);
     // (undocumented)
     signpostCloseAriaLabel?: string | null;
     // (undocumented)
@@ -7147,7 +7108,7 @@ export class ClrStackViewCustomTags {
 export class ClrStackViewLabel implements OnInit {
     // (undocumented)
     get id(): string | null;
-    set id(val: string | null | undefined);
+    set id(val: string);
     // (undocumented)
     ngOnInit(): void;
     // (undocumented)
@@ -7235,8 +7196,6 @@ export class ClrStepButton implements OnInit {
     // (undocumented)
     navigateToNextPanel(): void;
     // (undocumented)
-    static ngAcceptInputType_type: ClrStepButtonType | string | null | undefined;
-    // (undocumented)
     ngOnInit(): void;
     // (undocumented)
     previousButton: boolean;
@@ -7292,8 +7251,6 @@ export class ClrStepper implements OnInit, OnChanges, AfterViewInit, OnDestroy {
     form: FormGroupDirective | NgForm;
     // (undocumented)
     initialPanel: string;
-    // (undocumented)
-    static ngAcceptInputType_initialPanel: string | null | undefined;
     // (undocumented)
     ngAfterViewInit(): void;
     // (undocumented)
@@ -7449,8 +7406,7 @@ export class ClrTabContent implements OnDestroy {
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
-    get tabContentId(): string;
-    set tabContentId(value: string | null | undefined);
+    tabContentId: string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrTabContent, "clr-tab-content", never, {
         "tabContentId": {
@@ -7491,8 +7447,7 @@ export class ClrTabLink {
     // (undocumented)
     get tabindex(): 0 | -1;
     // (undocumented)
-    get tabLinkId(): string;
-    set tabLinkId(value: string | null | undefined);
+    tabLinkId: string;
     // (undocumented)
     tabsId: number;
     // (undocumented)
@@ -7555,7 +7510,7 @@ export class ClrTabs implements AfterContentInit, OnDestroy {
     //
     // (undocumented)
     get layout(): TabsLayout | string;
-    set layout(layout: TabsLayout | string | null | undefined);
+    set layout(layout: TabsLayout | string);
     // (undocumented)
     _mousedown: boolean;
     // (undocumented)
@@ -7602,9 +7557,7 @@ export class ClrTabs implements AfterContentInit, OnDestroy {
 // @public (undocumented)
 export class ClrTabsActions {
     // (undocumented)
-    static ngAcceptInputType_position: ClrTabsActionsPosition | null | undefined;
-    // (undocumented)
-    position: ClrTabsActionsPosition;
+    position: ClrTabsActionsPosition | string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrTabsActions, "clr-tabs-actions", never, {
         "position": {
@@ -7678,9 +7631,7 @@ export class ClrTimeline {
     // (undocumented)
     get isVertical(): boolean;
     // (undocumented)
-    layout: ClrTimelineLayout;
-    // (undocumented)
-    static ngAcceptInputType_layout: ClrTimelineLayout | null | undefined;
+    layout: ClrTimelineLayout | string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrTimeline, "clr-timeline", never, {
         "layout": {
@@ -7724,11 +7675,9 @@ export class ClrTimelineStep {
     // (undocumented)
     get isProcessing(): boolean;
     // (undocumented)
-    static ngAcceptInputType_state: ClrTimelineStepState | null | undefined;
-    // (undocumented)
     ngAfterContentInit(): void;
     // (undocumented)
-    state: ClrTimelineStepState;
+    state: ClrTimelineStepState | string;
     // (undocumented)
     stepTitle: ElementRef<HTMLElement>;
     // (undocumented)
@@ -7803,15 +7752,15 @@ export class ClrTooltipContent implements OnInit {
     el: ElementRef;
     // (undocumented)
     get id(): string;
-    set id(value: string | null | undefined);
+    set id(value: string);
     // (undocumented)
     ngOnInit(): void;
     // (undocumented)
-    get position(): string | ClrPopoverPosition | null | undefined;
-    set position(value: string | ClrPopoverPosition | null | undefined);
+    get position(): string | ClrPopoverPosition;
+    set position(value: string | ClrPopoverPosition);
     // (undocumented)
-    get size(): string | null | undefined;
-    set size(value: string | null | undefined);
+    get size(): string;
+    set size(value: string);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrTooltipContent, "clr-tooltip-content", never, {
         "id": {
@@ -8234,8 +8183,6 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     // (undocumented)
     static ngAcceptInputType__footerAlign: ClrWizardFooterAlign | string;
     // (undocumented)
-    static ngAcceptInputType_size: string | null | undefined;
-    // (undocumented)
     static ngAcceptInputType_stepnavLayout: ClrWizardStepnavLayout | string;
     // (undocumented)
     ngAfterContentInit(): void;
@@ -8266,8 +8213,7 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     // (undocumented)
     get showHeader(): boolean;
     size: string;
-    get stepnavAriaLabel(): string;
-    set stepnavAriaLabel(value: string | null | undefined);
+    stepnavAriaLabel: string;
     stepnavLayout: ClrWizardStepnavLayout;
     get stopCancel(): boolean;
     set stopCancel(value: boolean);
@@ -8288,6 +8234,10 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     protected wizardTitle: ClrWizardTitle;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrWizard, "clr-wizard", never, {
+        "stepnavAriaLabel": {
+            "alias": "clrWizardStepnavAriaLabel";
+            "required": false;
+        };
         "stepnavLayout": {
             "alias": "clrWizardStepnavLayout";
             "required": false;
@@ -8318,10 +8268,6 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
         };
         "_stopModalAnimations": {
             "alias": "clrWizardPreventModalAnimation";
-            "required": false;
-        };
-        "stepnavAriaLabel": {
-            "alias": "clrWizardStepnavAriaLabel";
             "required": false;
         };
         "forceForward": {
@@ -8393,8 +8339,6 @@ export class ClrWizardButton {
     // (undocumented)
     navService: WizardNavigationService;
     // (undocumented)
-    static ngAcceptInputType_type: string | null | undefined;
-    // (undocumented)
     type: string;
     // (undocumented)
     wasClicked: EventEmitter<string>;
@@ -8438,10 +8382,7 @@ export class ClrWizardHeaderAction {
     // (undocumented)
     get id(): string;
     // (undocumented)
-    get _id(): string;
-    set _id(value: string | null | undefined);
-    // (undocumented)
-    static ngAcceptInputType_title: string | null | undefined;
+    _id: string;
     // (undocumented)
     title: string;
     // (undocumented)
@@ -8450,12 +8391,12 @@ export class ClrWizardHeaderAction {
             "alias": "title";
             "required": false;
         };
-        "disabled": {
-            "alias": "clrWizardHeaderActionDisabled";
-            "required": false;
-        };
         "_id": {
             "alias": "id";
+            "required": false;
+        };
+        "disabled": {
+            "alias": "clrWizardHeaderActionDisabled";
             "required": false;
         };
     }, {
@@ -11550,9 +11491,6 @@ export const strikethroughIcon: IconShapeTuple;
 
 // @public (undocumented)
 export const strikethroughIconName = "strikethrough";
-
-// @public
-export function stringOrEmpty(value: string | null | undefined): string;
 
 // @public (undocumented)
 export const subscriptIcon: IconShapeTuple;

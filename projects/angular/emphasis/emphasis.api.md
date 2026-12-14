@@ -48,10 +48,10 @@ export class ClrAlert implements OnInit, OnDestroy {
     // (undocumented)
     get alertClass(): string;
     // (undocumented)
-    set alertIconShape(value: string | null | undefined);
+    set alertIconShape(value: string);
     // (undocumented)
     get alertType(): AlertType;
-    set alertType(val: AlertType | string | null | undefined);
+    set alertType(val: AlertType | string);
     // (undocumented)
     closable: boolean;
     // (undocumented)
@@ -63,10 +63,7 @@ export class ClrAlert implements OnInit, OnDestroy {
     // (undocumented)
     _closedChanged: EventEmitter<boolean>;
     // (undocumented)
-    get clrCloseButtonAriaLabel(): string;
-    set clrCloseButtonAriaLabel(value: string | null | undefined);
-    // (undocumented)
-    configAlertType(val: AlertType | string): void;
+    clrCloseButtonAriaLabel: string;
     // (undocumented)
     get hidden(): boolean;
     set hidden(value: boolean);
@@ -255,12 +252,6 @@ export class ClrBadge {
     get colorClass(): string;
     // (undocumented)
     get isOutlined(): boolean;
-    // (undocumented)
-    static ngAcceptInputType_color: ClrBadgeColors | string | null | undefined;
-    // Warning: (ae-forgotten-export) The symbol "i1_2" needs to be exported by the entry point clr-angular-emphasis.d.ts
-    //
-    // (undocumented)
-    static ngAcceptInputType_type: i1_2.Type | string | null | undefined;
     // Warning: (ae-forgotten-export) The symbol "Type" needs to be exported by the entry point clr-angular-emphasis.d.ts
     //
     // (undocumented)
@@ -333,14 +324,6 @@ export class ClrLabel {
     disabled: boolean;
     // (undocumented)
     get isSolid(): boolean;
-    // (undocumented)
-    static ngAcceptInputType_badgeText: string | null | undefined;
-    // (undocumented)
-    static ngAcceptInputType_color: ClrLabelColors | string | null | undefined;
-    // (undocumented)
-    static ngAcceptInputType_textContent: string | null | undefined;
-    // (undocumented)
-    static ngAcceptInputType_type: i1_2.Type | string | null | undefined;
     // (undocumented)
     textContent: string;
     // (undocumented)

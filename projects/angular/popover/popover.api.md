@@ -92,14 +92,12 @@ export class ClrDropdownItem {
     // (undocumented)
     get disabled(): boolean | undefined;
     set disabled(value: boolean | string);
-    get dropdownItemId(): string | null | undefined;
-    set dropdownItemId(value: string | null | undefined);
+    get dropdownItemId(): string;
+    set dropdownItemId(value: string);
     // Warning: (ae-forgotten-export) The symbol "FocusableItem" needs to be exported by the entry point clr-angular-popover.d.ts
     //
     // (undocumented)
     protected focusableItem: FocusableItem;
-    // (undocumented)
-    static ngAcceptInputType_role: string | null | undefined;
     role: string;
     // (undocumented)
     static ɵdir: i0.ɵɵDirectiveDeclaration<ClrDropdownItem, "[clrDropdownItem]", never, {
@@ -132,7 +130,7 @@ export class ClrDropdownMenu implements AfterContentInit, OnDestroy {
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
-    set position(position: string | ClrPopoverPosition | null | undefined);
+    set position(position: string | ClrPopoverPosition);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrDropdownMenu, "clr-dropdown-menu", never, {
         "position": {
@@ -230,11 +228,11 @@ export class ClrPopoverContent implements OnDestroy, AfterViewInit {
     set availablePositions(positions: ConnectedPosition[]);
     // (undocumented)
     get contentAt(): string | ClrPopoverPosition | ConnectedPosition;
-    set contentAt(position: string | ClrPopoverPosition | ConnectedPosition | null | undefined);
+    set contentAt(position: string | ClrPopoverPosition | ConnectedPosition);
     // (undocumented)
     set contentOrigin(origin: FlexibleConnectedPositionStrategyOrigin);
     // (undocumented)
-    set contentType(value: ClrPopoverType | null | undefined);
+    set contentType(type: ClrPopoverType);
     // (undocumented)
     ngAfterViewInit(): void;
     // (undocumented)
@@ -511,8 +509,8 @@ export class ClrSignpostContent implements OnDestroy, AfterViewInit {
     ngOnDestroy(): void;
     // (undocumented)
     onKeyDown(event: KeyboardEvent): void;
-    get position(): string | ClrPopoverPosition | null | undefined;
-    set position(position: string | ClrPopoverPosition | null | undefined);
+    get position(): string | ClrPopoverPosition;
+    set position(position: string | ClrPopoverPosition);
     // (undocumented)
     signpostCloseAriaLabel?: string | null;
     // (undocumented)
@@ -615,15 +613,15 @@ export class ClrTooltipContent implements OnInit {
     el: ElementRef;
     // (undocumented)
     get id(): string;
-    set id(value: string | null | undefined);
+    set id(value: string);
     // (undocumented)
     ngOnInit(): void;
     // (undocumented)
-    get position(): string | ClrPopoverPosition | null | undefined;
-    set position(value: string | ClrPopoverPosition | null | undefined);
+    get position(): string | ClrPopoverPosition;
+    set position(value: string | ClrPopoverPosition);
     // (undocumented)
-    get size(): string | null | undefined;
-    set size(value: string | null | undefined);
+    get size(): string;
+    set size(value: string);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrTooltipContent, "clr-tooltip-content", never, {
         "id": {

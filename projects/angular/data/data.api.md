@@ -88,18 +88,15 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
     // (undocumented)
     _calculationRows: ViewContainerRef;
     // (undocumented)
-    get clrDetailExpandableAriaLabel(): string;
-    set clrDetailExpandableAriaLabel(value: string | null | undefined);
+    clrDetailExpandableAriaLabel: string;
     // (undocumented)
     clrDgDisablePageFocus: boolean;
     // (undocumented)
     set clrDgPreserveSelection(state: boolean);
     // (undocumented)
-    get clrDgSingleActionableAriaLabel(): string;
-    set clrDgSingleActionableAriaLabel(value: string | null | undefined);
+    clrDgSingleActionableAriaLabel: string;
     // (undocumented)
-    get clrDgSingleSelectionAriaLabel(): string;
-    set clrDgSingleSelectionAriaLabel(value: string | null | undefined);
+    clrDgSingleSelectionAriaLabel: string;
     collapseAllTreeRows(): void;
     columns: QueryList<ClrDatagridColumn<T>>;
     // Warning: (ae-forgotten-export) The symbol "ClrCommonStringsService" needs to be exported by the entry point clr-angular-data.d.ts
@@ -216,6 +213,18 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
             "alias": "clrLoadingMoreItems";
             "required": false;
         };
+        "clrDgSingleSelectionAriaLabel": {
+            "alias": "clrDgSingleSelectionAriaLabel";
+            "required": false;
+        };
+        "clrDgSingleActionableAriaLabel": {
+            "alias": "clrDgSingleActionableAriaLabel";
+            "required": false;
+        };
+        "clrDetailExpandableAriaLabel": {
+            "alias": "clrDetailExpandableAriaLabel";
+            "required": false;
+        };
         "clrDgDisablePageFocus": {
             "alias": "clrDgDisablePageFocus";
             "required": false;
@@ -250,18 +259,6 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
         };
         "identityFn": {
             "alias": "clrDgItemsIdentityFn";
-            "required": false;
-        };
-        "clrDgSingleSelectionAriaLabel": {
-            "alias": "clrDgSingleSelectionAriaLabel";
-            "required": false;
-        };
-        "clrDgSingleActionableAriaLabel": {
-            "alias": "clrDgSingleActionableAriaLabel";
-            "required": false;
-        };
-        "clrDetailExpandableAriaLabel": {
-            "alias": "clrDetailExpandableAriaLabel";
             "required": false;
         };
     }, {
@@ -368,8 +365,8 @@ export class ClrDatagridColumn<T = any> extends DatagridFilterRegistrar<T, ClrDa
     get ariaSort(): ClrDatagridAriaSortOrder;
     clearSort(): void;
     // (undocumented)
-    get colType(): "string" | "number" | null | undefined;
-    set colType(value: 'string' | 'number' | null | undefined);
+    get colType(): "string" | "number";
+    set colType(value: 'string' | 'number');
     // Warning: (ae-forgotten-export) The symbol "ColumnActionsService" needs to be exported by the entry point clr-angular-data.d.ts
     //
     // (undocumented)
@@ -946,8 +943,7 @@ export class ClrDatagridPageSize {
     // (undocumented)
     pageSizeOptions: number[];
     // (undocumented)
-    get pageSizeOptionsId(): string;
-    set pageSizeOptionsId(value: string | null | undefined);
+    pageSizeOptionsId: string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrDatagridPageSize, "clr-dg-page-size", never, {
         "pageSizeOptions": {
@@ -1048,13 +1044,13 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
     clearRanges(event: MouseEvent): void;
     // (undocumented)
     get clrDgDetailCloseLabel(): string;
-    set clrDgDetailCloseLabel(label: string | null | undefined);
+    set clrDgDetailCloseLabel(label: string);
     // (undocumented)
     get clrDgDetailOpenLabel(): string;
-    set clrDgDetailOpenLabel(label: string | null | undefined);
+    set clrDgDetailOpenLabel(label: string);
     // (undocumented)
     get clrDgRowSelectionLabel(): string;
-    set clrDgRowSelectionLabel(label: string | null | undefined);
+    set clrDgRowSelectionLabel(label: string);
     // (undocumented)
     get clrDgSelectable(): boolean | string;
     set clrDgSelectable(value: boolean | string);
@@ -1402,8 +1398,6 @@ export class ClrDatagridTreeToggleButton implements OnDestroy {
     // (undocumented)
     protected commonStrings: ClrCommonStringsService;
     labelIds: string;
-    // (undocumented)
-    static ngAcceptInputType_labelIds: string | null | undefined;
     ngOnDestroy(): void;
     // (undocumented)
     node: DatagridTreeNode<unknown>;
@@ -1779,7 +1773,7 @@ export class ClrStackViewCustomTags {
 export class ClrStackViewLabel implements OnInit {
     // (undocumented)
     get id(): string | null;
-    set id(val: string | null | undefined);
+    set id(val: string);
     // (undocumented)
     ngOnInit(): void;
     // (undocumented)
@@ -2414,7 +2408,7 @@ export class WrappedRow implements AfterViewInit, OnDestroy {
 
 // Warnings were encountered during analysis:
 //
-// dist/clr-angular/types/clr-angular-data-datagrid.d.ts:1803:5 - (ae-forgotten-export) The symbol "i1_2" needs to be exported by the entry point clr-angular-data.d.ts
+// dist/clr-angular/types/clr-angular-data-datagrid.d.ts:1797:5 - (ae-forgotten-export) The symbol "i1_2" needs to be exported by the entry point clr-angular-data.d.ts
 
 // (No @packageDocumentation comment for this package)
 

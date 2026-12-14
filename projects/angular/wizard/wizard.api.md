@@ -106,8 +106,6 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     // (undocumented)
     static ngAcceptInputType__footerAlign: ClrWizardFooterAlign | string;
     // (undocumented)
-    static ngAcceptInputType_size: string | null | undefined;
-    // (undocumented)
     static ngAcceptInputType_stepnavLayout: ClrWizardStepnavLayout | string;
     // (undocumented)
     ngAfterContentInit(): void;
@@ -138,8 +136,7 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     // (undocumented)
     get showHeader(): boolean;
     size: string;
-    get stepnavAriaLabel(): string;
-    set stepnavAriaLabel(value: string | null | undefined);
+    stepnavAriaLabel: string;
     stepnavLayout: ClrWizardStepnavLayout;
     get stopCancel(): boolean;
     set stopCancel(value: boolean);
@@ -160,6 +157,10 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     protected wizardTitle: ClrWizardTitle;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrWizard, "clr-wizard", never, {
+        "stepnavAriaLabel": {
+            "alias": "clrWizardStepnavAriaLabel";
+            "required": false;
+        };
         "stepnavLayout": {
             "alias": "clrWizardStepnavLayout";
             "required": false;
@@ -190,10 +191,6 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
         };
         "_stopModalAnimations": {
             "alias": "clrWizardPreventModalAnimation";
-            "required": false;
-        };
-        "stepnavAriaLabel": {
-            "alias": "clrWizardStepnavAriaLabel";
             "required": false;
         };
         "forceForward": {
@@ -265,8 +262,6 @@ export class ClrWizardButton {
     // (undocumented)
     navService: WizardNavigationService;
     // (undocumented)
-    static ngAcceptInputType_type: string | null | undefined;
-    // (undocumented)
     type: string;
     // (undocumented)
     wasClicked: EventEmitter<string>;
@@ -310,10 +305,7 @@ export class ClrWizardHeaderAction {
     // (undocumented)
     get id(): string;
     // (undocumented)
-    get _id(): string;
-    set _id(value: string | null | undefined);
-    // (undocumented)
-    static ngAcceptInputType_title: string | null | undefined;
+    _id: string;
     // (undocumented)
     title: string;
     // (undocumented)
@@ -322,12 +314,12 @@ export class ClrWizardHeaderAction {
             "alias": "title";
             "required": false;
         };
-        "disabled": {
-            "alias": "clrWizardHeaderActionDisabled";
-            "required": false;
-        };
         "_id": {
             "alias": "id";
+            "required": false;
+        };
+        "disabled": {
+            "alias": "clrWizardHeaderActionDisabled";
             "required": false;
         };
     }, {

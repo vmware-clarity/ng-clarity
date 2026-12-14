@@ -263,8 +263,6 @@ export class ClrNavLevel implements OnInit {
     // (undocumented)
     _level: number;
     // (undocumented)
-    static ngAcceptInputType_closeButtonAriaLabel: string | null | undefined;
-    // (undocumented)
     ngAfterViewInit(): void;
     // (undocumented)
     ngOnDestroy(): void;
@@ -347,8 +345,7 @@ export class ClrTabContent implements OnDestroy {
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
-    get tabContentId(): string;
-    set tabContentId(value: string | null | undefined);
+    tabContentId: string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrTabContent, "clr-tab-content", never, {
         "tabContentId": {
@@ -389,8 +386,7 @@ export class ClrTabLink {
     // (undocumented)
     get tabindex(): 0 | -1;
     // (undocumented)
-    get tabLinkId(): string;
-    set tabLinkId(value: string | null | undefined);
+    tabLinkId: string;
     // (undocumented)
     tabsId: number;
     // Warning: (ae-forgotten-export) The symbol "TemplateRefContainer" needs to be exported by the entry point clr-angular-layout.d.ts
@@ -457,7 +453,7 @@ export class ClrTabs implements AfterContentInit, OnDestroy {
     //
     // (undocumented)
     get layout(): TabsLayout | string;
-    set layout(layout: TabsLayout | string | null | undefined);
+    set layout(layout: TabsLayout | string);
     // (undocumented)
     _mousedown: boolean;
     // (undocumented)
@@ -506,9 +502,7 @@ export class ClrTabs implements AfterContentInit, OnDestroy {
 // @public (undocumented)
 export class ClrTabsActions {
     // (undocumented)
-    static ngAcceptInputType_position: ClrTabsActionsPosition | null | undefined;
-    // (undocumented)
-    position: ClrTabsActionsPosition;
+    position: ClrTabsActionsPosition | string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrTabsActions, "clr-tabs-actions", never, {
         "position": {
@@ -738,7 +732,7 @@ export class ResponsiveNavigationService {
 
 // Warnings were encountered during analysis:
 //
-// dist/clr-angular/types/clr-angular-layout-tabs.d.ts:152:5 - (ae-forgotten-export) The symbol "i1_3" needs to be exported by the entry point clr-angular-layout.d.ts
+// dist/clr-angular/types/clr-angular-layout-tabs.d.ts:146:5 - (ae-forgotten-export) The symbol "i1_3" needs to be exported by the entry point clr-angular-layout.d.ts
 
 // (No @packageDocumentation comment for this package)
 

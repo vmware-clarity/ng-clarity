@@ -597,7 +597,7 @@ export class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
     el: ElementRef<HTMLElement>;
     // (undocumented)
     get flip(): Orientations | undefined;
-    set flip(value: Orientations | string | null | undefined);
+    set flip(value: Orientations | string | undefined);
     // (undocumented)
     iconSVG: string;
     get innerOffset(): number | undefined;
@@ -621,7 +621,7 @@ export class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
     ngOnInit(): void;
     // (undocumented)
     get shape(): string;
-    set shape(value: string | null | undefined);
+    set shape(value: string | undefined);
     // (undocumented)
     get size(): string | undefined;
     set size(value: string | null | undefined);

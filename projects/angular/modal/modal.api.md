@@ -66,8 +66,7 @@ export class ClrModal implements OnChanges, OnDestroy {
     // (undocumented)
     close(): void;
     // (undocumented)
-    get closeButtonAriaLabel(): string;
-    set closeButtonAriaLabel(value: string | null | undefined);
+    closeButtonAriaLabel: string;
     // Warning: (ae-forgotten-export) The symbol "ClrCommonStringsService" needs to be exported by the entry point clr-angular-modal.d.ts
     //
     // (undocumented)
@@ -87,8 +86,6 @@ export class ClrModal implements OnChanges, OnDestroy {
     protected readonly modalContentTemplate: TemplateRef<any>;
     // (undocumented)
     modalId: string;
-    // (undocumented)
-    static ngAcceptInputType_size: string | null | undefined;
     // (undocumented)
     ngOnChanges(changes: {
         [propName: string]: SimpleChange;
@@ -123,6 +120,10 @@ export class ClrModal implements OnChanges, OnDestroy {
             "alias": "clrModalClosable";
             "required": false;
         };
+        "closeButtonAriaLabel": {
+            "alias": "clrModalCloseButtonAriaLabel";
+            "required": false;
+        };
         "size": {
             "alias": "clrModalSize";
             "required": false;
@@ -149,10 +150,6 @@ export class ClrModal implements OnChanges, OnDestroy {
         };
         "inOverlay": {
             "alias": "clrModalInOverlay";
-            "required": false;
-        };
-        "closeButtonAriaLabel": {
-            "alias": "clrModalCloseButtonAriaLabel";
             "required": false;
         };
     }, {
@@ -218,8 +215,7 @@ export class ClrSidePanel implements OnInit, OnDestroy {
     // (undocumented)
     close(): void;
     // (undocumented)
-    get closeButtonAriaLabel(): string;
-    set closeButtonAriaLabel(value: string | null | undefined);
+    closeButtonAriaLabel: string;
     // (undocumented)
     get clrSidePanelBackdrop(): boolean;
     set clrSidePanelBackdrop(backdrop: boolean);
@@ -248,12 +244,12 @@ export class ClrSidePanel implements OnInit, OnDestroy {
     set pinned(pinned: boolean);
     // (undocumented)
     get position(): string;
-    set position(value: string | null | undefined);
+    set position(position: string);
     // (undocumented)
     preventClose: boolean;
     // (undocumented)
     get size(): string;
-    set size(value: string | null | undefined);
+    set size(value: string);
     // (undocumented)
     skipAnimation: boolean;
     // (undocumented)
@@ -262,6 +258,10 @@ export class ClrSidePanel implements OnInit, OnDestroy {
     togglePinned(): void;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrSidePanel, "clr-side-panel", never, {
+        "closeButtonAriaLabel": {
+            "alias": "clrSidePanelCloseButtonAriaLabel";
+            "required": false;
+        };
         "skipAnimation": {
             "alias": "clrSidePanelSkipAnimation";
             "required": false;
@@ -280,10 +280,6 @@ export class ClrSidePanel implements OnInit, OnDestroy {
         };
         "preventClose": {
             "alias": "clrSidePanelPreventClose";
-            "required": false;
-        };
-        "closeButtonAriaLabel": {
-            "alias": "clrSidePanelCloseButtonAriaLabel";
             "required": false;
         };
         "_open": {

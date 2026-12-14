@@ -524,8 +524,6 @@ export class ClrKeyFocus {
     // (undocumented)
     protected nextKeyPressed(event: KeyboardEvent): boolean;
     // (undocumented)
-    static ngAcceptInputType_direction: ClrFocusDirection | string | null | undefined;
-    // (undocumented)
     ngAfterContentInit(): void;
     // (undocumented)
     ngOnDestroy(): void;
@@ -1040,9 +1038,6 @@ export class ScrollingService {
 
 // @public (undocumented)
 export const SMALL_BREAKPOINT = 576;
-
-// @public
-export function stringOrEmpty(value: string | null | undefined): string;
 
 // @public (undocumented)
 export class TemplateRefContainer {

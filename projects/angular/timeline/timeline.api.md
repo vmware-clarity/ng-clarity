@@ -21,9 +21,7 @@ export class ClrTimeline {
     // (undocumented)
     get isVertical(): boolean;
     // (undocumented)
-    layout: ClrTimelineLayout;
-    // (undocumented)
-    static ngAcceptInputType_layout: ClrTimelineLayout | null | undefined;
+    layout: ClrTimelineLayout | string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrTimeline, "clr-timeline", never, {
         "layout": {
@@ -70,11 +68,9 @@ export class ClrTimelineStep {
     // (undocumented)
     get isProcessing(): boolean;
     // (undocumented)
-    static ngAcceptInputType_state: ClrTimelineStepState | null | undefined;
-    // (undocumented)
     ngAfterContentInit(): void;
     // (undocumented)
-    state: ClrTimelineStepState;
+    state: ClrTimelineStepState | string;
     // (undocumented)
     stepTitle: ElementRef<HTMLElement>;
     // (undocumented)
