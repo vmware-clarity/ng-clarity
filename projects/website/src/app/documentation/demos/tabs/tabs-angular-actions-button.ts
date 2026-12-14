@@ -6,16 +6,9 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import {
-  ClarityIcons,
-  ClrIcon,
-  ClrIconModule,
-  ClrPopoverHostDirective,
-  ClrStopEscapePropagationDirective,
-  ClrTabsModule,
-  plusIcon,
-  trashIcon,
-} from '@clr/angular';
+import { ClarityIcons, ClrIcon, ClrIconModule, plusIcon, trashIcon } from '@clr/angular/icon';
+import { ClrTabsModule } from '@clr/angular/layout/tabs';
+import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -43,14 +36,15 @@ const EXAMPLE = `
 
 const EXAMPLE_TS = `
 import { Component } from '@angular/core';
-import { ClarityModule } from '@clr/angular';
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrTabsModule } from '@clr/angular/layout/tabs';
 
 @Component({
   selector: 'app-example',
   templateUrl: './example.component.html',
   styleUrl: './example.component.scss',
 
-  imports: [ClarityModule],
+  imports: [ClrTabsModule, ClrIcon],
 })
 export class ExampleComponent {
   layout = 'vertical';

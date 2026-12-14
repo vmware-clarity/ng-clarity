@@ -187,7 +187,7 @@ export class ClrCalendar implements OnDestroy {
 export class ClrCheckbox extends WrappedFormControl<ClrCheckboxWrapper> {
     constructor(vcr: ViewContainerRef, injector: Injector, control: NgControl, renderer: Renderer2, el: ElementRef<HTMLInputElement>, toggle: string);
     // (undocumented)
-    get controlDisabled(): boolean;
+    get controlDisabled(): boolean | null;
     // (undocumented)
     ngOnInit(): void;
     // (undocumented)
@@ -321,7 +321,7 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     // (undocumented)
     focusFirstActive(): void;
     // (undocumented)
-    getActiveDescendant(): string;
+    getActiveDescendant(): string | null;
     // (undocumented)
     getSelectionAriaLabel(): string;
     // (undocumented)
@@ -497,7 +497,7 @@ export class ClrComboboxModule {
     // Warning: (ae-forgotten-export) The symbol "i14" needs to be exported by the entry point clr-angular-forms.d.ts
     //
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrComboboxModule, [typeof ClrCombobox, typeof ClrComboboxContainer, typeof ClrOptions, typeof ClrOption, typeof ClrOptionGroup, typeof ClrOptionSelected, typeof ClrOptionItems], [typeof i1.CommonModule, typeof i9.FormsModule, typeof i12.ClrIcon, typeof i7.ClrKeyFocusModule, typeof i2.ClrCommonFormsModule, typeof i7.ClrConditionalModule, typeof i1_2.ClrPopoverModuleNext, typeof i14.ClrSpinnerModule], [typeof i2.ClrCommonFormsModule, typeof ClrCombobox, typeof ClrComboboxContainer, typeof ClrOptions, typeof ClrOption, typeof ClrOptionGroup, typeof ClrOptionSelected, typeof i7.ClrConditionalModule, typeof ClrOptionItems]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrComboboxModule, [typeof ClrCombobox, typeof ClrComboboxContainer, typeof ClrOptions, typeof ClrOption, typeof ClrOptionGroup, typeof ClrOptionSelected, typeof ClrOptionItems], [typeof i1.CommonModule, typeof i9.FormsModule, typeof i12.ClrIcon, typeof i7.ClrKeyFocusModule, typeof i2.ClrCommonFormsModule, typeof i7.ClrConditionalModule, typeof i1_2.ClrPopoverCommonModule, typeof i14.ClrSpinnerModule], [typeof i2.ClrCommonFormsModule, typeof ClrCombobox, typeof ClrComboboxContainer, typeof ClrOptions, typeof ClrOption, typeof ClrOptionGroup, typeof ClrOptionSelected, typeof i7.ClrConditionalModule, typeof ClrOptionItems]>;
 }
 
 // @public (undocumented)
@@ -706,7 +706,7 @@ export class ClrDatalistModule {
     // Warning: (ae-forgotten-export) The symbol "i7_2" needs to be exported by the entry point clr-angular-forms.d.ts
     //
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrDatalistModule, [typeof ClrDatalist, typeof ClrDatalistInput, typeof ClrDatalistContainer], [typeof i1.CommonModule, typeof i7_2.ClrInputModule, typeof i12.ClrIcon], [typeof ClrDatalist, typeof ClrDatalistInput, typeof ClrDatalistContainer]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrDatalistModule, [typeof ClrDatalist, typeof ClrDatalistInput, typeof ClrDatalistContainer], [typeof i1.CommonModule, typeof i7_2.ClrInputModule, typeof i12.ClrIcon], [typeof i2.ClrCommonFormsModule, typeof ClrDatalist, typeof ClrDatalistInput, typeof ClrDatalistContainer]>;
 }
 
 // @public (undocumented)
@@ -794,7 +794,7 @@ export class ClrDateInput extends ClrDateInputBase {
     // (undocumented)
     set date(date: Date | string);
     // (undocumented)
-    dateChange: EventEmitter<Date>;
+    dateChange: EventEmitter<Date | null>;
     // (undocumented)
     set max(dateString: string);
     // (undocumented)
@@ -802,7 +802,7 @@ export class ClrDateInput extends ClrDateInputBase {
     // (undocumented)
     protected updateDayModel(dayModel: DayModel | null): void;
     // (undocumented)
-    protected get userSelectedDayChange(): Observable<DayModel>;
+    protected get userSelectedDayChange(): Observable<DayModel | null | undefined>;
     // (undocumented)
     static ɵdir: i0.ɵɵDirectiveDeclaration<ClrDateInput, "[clrDate]", never, {
         "date": {
@@ -942,7 +942,7 @@ export class ClrDatepickerModule {
     // Warning: (ae-forgotten-export) The symbol "i18" needs to be exported by the entry point clr-angular-forms.d.ts
     //
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrDatepickerModule, [typeof ClrDateInput, typeof ClrDay, typeof ClrDateContainer, typeof ClrDateInputValidator, typeof ClrStartDateInput, typeof ClrEndDateInput, typeof ClrStartDateInputValidator, typeof ClrEndDateInputValidator, typeof ClrDatepickerViewManager, typeof ClrMonthpicker, typeof ClrYearpicker, typeof ClrDaypicker, typeof ClrCalendar, typeof ClrDatepickerActions], [typeof i1.CommonModule, typeof i7.CdkTrapFocusModule, typeof i7.ClrHostWrappingModule, typeof i7.ClrConditionalModule, typeof i1_2.ClrPopoverModuleNext, typeof i12.ClrIcon, typeof i2.ClrCommonFormsModule, typeof i18.ClrVerticalNavModule], [typeof ClrDateInput, typeof ClrDay, typeof ClrDateContainer, typeof ClrDateInputValidator, typeof ClrStartDateInput, typeof ClrEndDateInput, typeof ClrStartDateInputValidator, typeof ClrEndDateInputValidator, typeof ClrDatepickerViewManager, typeof ClrMonthpicker, typeof ClrYearpicker, typeof ClrDaypicker, typeof ClrCalendar, typeof ClrDatepickerActions]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrDatepickerModule, [typeof ClrDateInput, typeof ClrDay, typeof ClrDateContainer, typeof ClrDateInputValidator, typeof ClrStartDateInput, typeof ClrEndDateInput, typeof ClrStartDateInputValidator, typeof ClrEndDateInputValidator, typeof ClrDatepickerViewManager, typeof ClrMonthpicker, typeof ClrYearpicker, typeof ClrDaypicker, typeof ClrCalendar, typeof ClrDatepickerActions], [typeof i1.CommonModule, typeof i7.CdkTrapFocusModule, typeof i7.ClrHostWrappingModule, typeof i7.ClrConditionalModule, typeof i1_2.ClrPopoverCommonModule, typeof i12.ClrIcon, typeof i2.ClrCommonFormsModule, typeof i18.ClrVerticalNavModule], [typeof i2.ClrCommonFormsModule, typeof ClrDateInput, typeof ClrDay, typeof ClrDateContainer, typeof ClrDateInputValidator, typeof ClrStartDateInput, typeof ClrEndDateInput, typeof ClrStartDateInputValidator, typeof ClrEndDateInputValidator, typeof ClrDatepickerViewManager, typeof ClrMonthpicker, typeof ClrYearpicker, typeof ClrDaypicker, typeof ClrCalendar, typeof ClrDatepickerActions]>;
 }
 
 // @public (undocumented)
@@ -1033,7 +1033,7 @@ export class ClrEndDateInput extends ClrDateInputBase {
     // (undocumented)
     set date(date: Date | string);
     // (undocumented)
-    dateChange: EventEmitter<Date>;
+    dateChange: EventEmitter<Date | null>;
     // (undocumented)
     get inputSize(): number;
     // (undocumented)
@@ -1043,7 +1043,7 @@ export class ClrEndDateInput extends ClrDateInputBase {
     // (undocumented)
     protected updateDayModel(dayModel: DayModel | null): void;
     // (undocumented)
-    protected get userSelectedDayChange(): Observable<DayModel>;
+    protected get userSelectedDayChange(): Observable<DayModel | null | undefined>;
     // (undocumented)
     static ɵdir: i0.ɵɵDirectiveDeclaration<ClrEndDateInput, "[clrEndDate]", never, {
         "inputWidth": {
@@ -1133,7 +1133,7 @@ export class ClrFileInputContainer extends ClrAbstractContainer {
     // (undocumented)
     customButtonLabel?: string;
     // (undocumented)
-    protected get disabled(): boolean;
+    protected get disabled(): boolean | null;
     // (undocumented)
     protected get errorMessagePresent(): boolean;
     // (undocumented)
@@ -1611,7 +1611,7 @@ export class ClrOptionItems<T> implements DoCheck, OnDestroy {
     // (undocumented)
     set field(field: string);
     // (undocumented)
-    get hasResults(): number;
+    get hasResults(): number | undefined;
     // (undocumented)
     ngDoCheck(): void;
     // (undocumented)
@@ -1958,7 +1958,7 @@ export class ClrStartDateInput extends ClrDateInputBase {
     // (undocumented)
     set date(date: Date | string);
     // (undocumented)
-    dateChange: EventEmitter<Date>;
+    dateChange: EventEmitter<Date | null>;
     // (undocumented)
     get inputSize(): number;
     // (undocumented)
@@ -1968,7 +1968,7 @@ export class ClrStartDateInput extends ClrDateInputBase {
     // (undocumented)
     protected updateDayModel(dayModel: DayModel | null): void;
     // (undocumented)
-    protected get userSelectedDayChange(): Observable<DayModel>;
+    protected get userSelectedDayChange(): Observable<DayModel | null | undefined>;
     // (undocumented)
     static ɵdir: i0.ɵɵDirectiveDeclaration<ClrStartDateInput, "[clrStartDate]", never, {
         "inputWidth": {

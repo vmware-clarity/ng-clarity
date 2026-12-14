@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrSelect, ClrSelectModule } from '@clr/angular';
+import { ClrSelect, ClrSelectModule } from '@clr/angular/forms/select';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 

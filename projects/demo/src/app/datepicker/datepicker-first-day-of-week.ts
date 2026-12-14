@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrWeekday } from '@clr/angular';
+import { ClrWeekday } from '@clr/angular/forms/datepicker';
 
 @Component({
   selector: 'clr-datepicker-first-day-of-week-demo',
@@ -16,9 +16,9 @@ import { ClrWeekday } from '@clr/angular';
   standalone: false,
 })
 export class DatepickerFirstDayOfWeekDemo {
-  firstDayOfWeek: ClrWeekday = null;
+  firstDayOfWeek: ClrWeekday | null = null;
 
-  weekdayOptions: { label: string; value: ClrWeekday }[] = [
+  weekdayOptions: { label: string; value: ClrWeekday | null }[] = [
     { label: 'Locale Default', value: null },
     { label: ClrWeekday[0], value: ClrWeekday.Sunday },
     { label: ClrWeekday[1], value: ClrWeekday.Monday },

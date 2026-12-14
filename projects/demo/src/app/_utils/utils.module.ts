@@ -7,12 +7,11 @@
 
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ClarityModule } from '@clr/angular';
 
 import { FakeLoader } from './fake-loader';
 
 @NgModule({
-  imports: [CommonModule, ClarityModule],
+  imports: [CommonModule],
   declarations: [FakeLoader],
   exports: [FakeLoader],
 })

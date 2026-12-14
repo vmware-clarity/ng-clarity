@@ -21,7 +21,7 @@ From the [dropdown guidance](https://guidance.clarity.design/1011):
 ## Setup
 
 ```ts
-import { ClrDropdownModule } from '@clr/angular'; // also exports *clrIfOpen and ClrIcon
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown'; // also exports *clrIfOpen and ClrIcon
 
 @Component({ imports: [ClrDropdownModule] /* ... */ })
 export class HostActions {

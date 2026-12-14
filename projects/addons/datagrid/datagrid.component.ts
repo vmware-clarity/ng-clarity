@@ -157,6 +157,9 @@ export interface GridFooterModel {
    * passing the specific {@link ActionDefinition} and the current datagrid
    * selection (single or multiple items) as context.
    *
+   * Set `tooltip` for the title of an enabled action. Use `tooltipWhenDisabled` to explain why
+   * a footer action is unavailable. The disabled tooltip opens on hover or keyboard focus.
+   *
    * Note on Styling:
    * Unlike ActionBar actions, footer actions ignore the 'class' property and
    * apply a consistent style to maintain visual harmony with
@@ -931,7 +934,7 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
    */
   scrollToIndex(index: number, behavior?: ScrollBehavior): void {
     if (this.virtualScrolling) {
-      this.clrDatagrid.virtualScroll.scrollToIndex(index, behavior);
+      this.clrDatagrid.virtualScroll?.scrollToIndex(index, behavior);
     }
   }
 

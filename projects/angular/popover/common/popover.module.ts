@@ -18,4 +18,4 @@ import { ClrPopoverOrigin } from './popover-origin';
   declarations: [ClrPopoverOrigin, ClrPopoverCloseButton, ClrPopoverOpenCloseButton],
   exports: [ClrPopoverOrigin, ClrPopoverCloseButton, ClrPopoverOpenCloseButton, ClrPopoverContent, ClrIfOpen],
 })
-export class ClrPopoverModuleNext {}
+export class ClrPopoverCommonModule {}

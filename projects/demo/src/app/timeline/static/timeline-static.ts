@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { ClarityIcons } from '@clr/angular';
+import { ClarityIcons } from '@clr/angular/icon';
 
 @Component({
   selector: 'clr-timeline-demo-static',
