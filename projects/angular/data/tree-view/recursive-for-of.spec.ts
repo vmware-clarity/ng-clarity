@@ -64,7 +64,7 @@ describe('Tree View', () => {
       });
 
       function expectRoots(nodes: TestNode[]) {
-        const roots = testContext.featuresService.recursion.root;
+        const roots = testContext.featuresService.recursion!.root;
         expect(roots.every(root => root instanceof RecursiveTreeNodeModel && root.parent === null)).toBe(true);
         expect(roots.map(root => root.model)).toEqual(nodes);
         expect(roots.map(root => root.children.map(child => child.model))).toEqual(nodes.map(node => node.children));

@@ -92,9 +92,9 @@ abstract class TreeHost {
 
   readonly showRecursive = signal(true);
   readonly roots = signal<Node[]>([{ name: 'Root', children: [{ name: 'Leaf' }] }]);
-  resolveChildren: () => void;
+  resolveChildren!: () => void;
   readonly getChildren = (node: Node) =>
-    new Promise<Node[]>(resolve => (this.resolveChildren = () => resolve(node.children)));
+    new Promise<Node[]>(resolve => (this.resolveChildren = () => resolve(node.children ?? [])));
 }
 
 @Component({ template: TEMPLATE, changeDetection: ChangeDetectionStrategy.OnPush, standalone: false })
@@ -256,13 +256,13 @@ for (const { name, type, zoneTicks } of HOSTS) {
         parent.expanded = true;
         await render();
         expect(content('#parent').getAttribute('aria-expanded')).toBe('true');
-        expect(caret('#parent').querySelector('cds-icon').getAttribute('direction')).toBe('down');
+        expect(caret('#parent').querySelector('cds-icon')!.getAttribute('direction')).toBe('down');
       });
 
       it('renders strings localized after the tree was rendered', async () => {
         TestBed.inject(ClrCommonStringsService).localize({ unselectedTreeNode: 'Not chosen' });
         await render();
-        expect(content('#first').querySelector('.clr-sr-only').textContent.trim()).toBe('Not chosen');
+        expect(content('#first').querySelector('.clr-sr-only')!.textContent!.trim()).toBe('Not chosen');
       });
 
       it('renders the projected content of the app', async () => {
