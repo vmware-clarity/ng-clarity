@@ -63,6 +63,9 @@ import { ViewportRuler } from '@angular/cdk/scrolling';
 import { WritableSignal } from '@angular/core';
 
 // @public (undocumented)
+export type AsyncArray<T> = T[] | null | undefined | Promise<T[] | null | undefined> | Observable<T[] | null | undefined>;
+
+// @public (undocumented)
 export const CLR_DATAGRID_DIRECTIVES: Type<any>[];
 
 // @public (undocumented)
@@ -764,8 +767,6 @@ export class ClrDatagridFilter<T = any> extends DatagridFilterRegistrar<T, ClrDa
     protected columnActions: ColumnActionsService;
     // (undocumented)
     commonStrings: ClrCommonStringsService;
-    // Warning: (ae-forgotten-export) The symbol "RegisteredFilter" needs to be exported by the entry point clr-angular-data.d.ts
-    //
     // (undocumented)
     set customFilter(filter: ClrDatagridFilterInterface<T> | RegisteredFilter<T, ClrDatagridFilterInterface<T>>);
     // (undocumented)
@@ -1610,8 +1611,6 @@ export class ClrIfDetail implements OnInit, OnDestroy {
 export class ClrRecursiveForOf<T> implements OnChanges, OnDestroy {
     // Warning: (ae-forgotten-export) The symbol "TreeFeaturesService" needs to be exported by the entry point clr-angular-data.d.ts
     constructor(template: TemplateRef<ClrRecursiveForOfContext<T>>, featuresService: TreeFeaturesService<T>, cdr: ChangeDetectorRef);
-    // Warning: (ae-forgotten-export) The symbol "AsyncArray" needs to be exported by the entry point clr-angular-data.d.ts
-    //
     // (undocumented)
     getChildren: (node: T) => AsyncArray<T>;
     // (undocumented)
@@ -2257,6 +2256,15 @@ export class RecursiveTreeNodeModel<T> extends TreeNodeModel<T> {
     model: T;
     // (undocumented)
     parent: RecursiveTreeNodeModel<T> | null;
+}
+
+// @public (undocumented)
+export class RegisteredFilter<T, F extends ClrDatagridFilterInterface<T>> {
+    constructor(filter: F, unregister: () => void);
+    // (undocumented)
+    filter: F;
+    // (undocumented)
+    unregister: () => void;
 }
 
 // @public (undocumented)

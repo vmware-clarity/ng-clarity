@@ -221,10 +221,25 @@ outside `AlertType`: the alert keeps its current type, which is `info` until a v
 `clrState` of `ClrTimelineStep` and `clrLayout` of `ClrTimeline` also accept plain strings, so binding them no
 longer needs the `ClrTimelineStepState` and `ClrTimelineLayout` enums.
 
+The static `ngAcceptInputType_*` fields have been removed; the inputs now use the types of their setters:
+
+- `clrDate`, `clrStartDate` and `clrEndDate` accept `undefined`.
+- `clrLoading` still accepts `null`. `ClrLoading.loadingState` now returns `ClrLoadingState | string` instead of
+  also listing `boolean`, which it never returned.
+- `*clrIfOpen` accepts any string. A non-empty string, including `'false'`, opens the popover; bind a boolean
+  instead.
+
+These types used by inputs are now exported:
+
+- `TabsLayout` from `@clr/angular/layout/tabs`
+- `ClrFocusDirection` from `@clr/angular/utils`
+- `RegisteredFilter` from `@clr/angular/data/datagrid`
+- `AsyncArray` from `@clr/angular/data/tree-view`
+
 Smaller behaviour changes:
 
 - `ClrButton` `name` and `type`: `null` and `undefined` remove the attribute instead of keeping the previous value.
-- `DatagridStringFilter` `clrFilterValue`: `null` clears the filter.
+- `DatagridStringFilter` `clrFilterValue`: `null` clears the filter. The `value` getter now returns `string`.
 - `clrMenuPosition` of button groups, `clrPosition` of dropdown menus and date pickers, and string values of
   `clrPopoverContentAt`: an empty or invalid value sets the default position instead of keeping the previous
   one. A string `clrPopoverContentAt` set after a `ConnectedPosition` now replaces it.

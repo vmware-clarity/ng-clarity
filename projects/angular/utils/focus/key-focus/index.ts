@@ -10,3 +10,4 @@ export * from './util';
 export * from './key-focus-item';
 export * from './key-focus.module';
 export * from './roving-tabindex';
+export * from './enums/focus-direction.enum';

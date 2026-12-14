@@ -448,8 +448,6 @@ export class ClrTabs implements AfterContentInit, OnDestroy {
     //
     // (undocumented)
     keyFocus: ClrKeyFocus;
-    // Warning: (ae-forgotten-export) The symbol "TabsLayout" needs to be exported by the entry point clr-angular-layout.d.ts
-    //
     // (undocumented)
     get layout(): TabsLayout | string;
     set layout(layout: TabsLayout | string);
@@ -727,6 +725,14 @@ export class ResponsiveNavigationService {
     static ɵfac: i0.ɵɵFactoryDeclaration<ResponsiveNavigationService, never>;
     // (undocumented)
     static ɵprov: i0.ɵɵInjectableDeclaration<any>;
+}
+
+// @public (undocumented)
+export enum TabsLayout {
+    // (undocumented)
+    HORIZONTAL = "horizontal",
+    // (undocumented)
+    VERTICAL = "vertical"
 }
 
 // Warnings were encountered during analysis:

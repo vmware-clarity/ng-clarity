@@ -395,6 +395,16 @@ export class ClrExpandableAnimationModule {
 }
 
 // @public (undocumented)
+export enum ClrFocusDirection {
+    // (undocumented)
+    BOTH = "both",
+    // (undocumented)
+    HORIZONTAL = "horizontal",
+    // (undocumented)
+    VERTICAL = "vertical"
+}
+
+// @public (undocumented)
 export class ClrFocusOnViewInit implements AfterViewInit, OnDestroy {
     constructor(el: ElementRef<HTMLElement>, platformId: any, focusOnViewInit: boolean, document: any, renderer: Renderer2, ngZone: NgZone);
     // (undocumented)
@@ -502,8 +512,6 @@ export class ClrKeyFocus {
     get currentItem(): FocusableItem$1;
     // (undocumented)
     get currentItemElement(): HTMLElement;
-    // Warning: (ae-forgotten-export) The symbol "ClrFocusDirection" needs to be exported by the entry point clr-angular-utils.d.ts
-    //
     // (undocumented)
     direction: ClrFocusDirection | string;
     // Warning: (ae-forgotten-export) The symbol "FocusableItem$1" needs to be exported by the entry point clr-angular-utils.d.ts
