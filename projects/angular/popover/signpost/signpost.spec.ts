@@ -272,7 +272,7 @@ describe('Signpost', () => {
         testContext.triggerButton.click();
         renderFixture(testContext.fixture);
 
-        const firstId = testContext.signpostIdService.id();
+        const firstId = testContext.signpostIdService.id()!;
         checkAriaControlsId(firstId, document.body.querySelector('.clr-signpost-container')!);
 
         // Close it
@@ -286,7 +286,7 @@ describe('Signpost', () => {
         // Each opening creates new content, with an id of its own.
         expect(testContext.signpostIdService.id()).not.toBe(firstId);
         checkAriaControlsId(
-          testContext.signpostIdService.id(),
+          testContext.signpostIdService.id()!,
           document.body.querySelector('.clr-signpost-container')!
         );
       });

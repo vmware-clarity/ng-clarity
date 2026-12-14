@@ -49,7 +49,7 @@ export class ClrSignpostTrigger implements OnDestroy {
   private readonly ariaControlState = linkedSignal<string | undefined>(() => this.signpostIdService.id());
 
   private document: Document;
-  private subscription: Subscription;
+  private subscription: Subscription | undefined;
 
   constructor(
     private popoverService: ClrPopoverService,

@@ -34,13 +34,13 @@ import { ClrCommonStringsService } from '@clr/angular/utils';
   standalone: false,
 })
 class SignpostHost {
-  @ViewChild(ClrSignpost) signpost: ClrSignpost;
-  @ViewChild(ClrSignpostContent) content: ClrSignpostContent;
+  @ViewChild(ClrSignpost) signpost!: ClrSignpost;
+  @ViewChild(ClrSignpostContent) content!: ClrSignpostContent;
 
-  readonly triggerLabel = signal<string>(undefined);
+  readonly triggerLabel = signal<string | undefined>(undefined);
   readonly hideTrigger = signal(false);
   readonly customTrigger = signal(false);
-  readonly closeLabel = signal<string>(undefined);
+  readonly closeLabel = signal<string | undefined>(undefined);
   readonly title = signal('Title');
   readonly body = signal('Body');
 }
@@ -159,7 +159,7 @@ function popoverService(fixture: ComponentFixture<unknown>, selector: string) {
 }
 
 function overlay(selector: string): HTMLElement {
-  return document.querySelector(`.cdk-overlay-container ${selector}`);
+  return document.querySelector(`.cdk-overlay-container ${selector}`)!;
 }
 
 function wait(ms: number) {
@@ -271,7 +271,7 @@ describe('Popover components under an OnPush host', () => {
       expect(trigger.getAttribute('aria-expanded')).toBe('true');
       expect(trigger.classList).toContain('active');
       expect(trigger.getAttribute('aria-controls')).toBe(content.id);
-      expect(content.querySelector('.close').getAttribute('aria-controls')).toBe(content.id);
+      expect(content.querySelector('.close')!.getAttribute('aria-controls')).toBe(content.id);
 
       service.open = false;
       await fixture.whenStable();
@@ -376,7 +376,7 @@ describe('Popover components under an OnPush host', () => {
     it('renders an initially open signpost as open', () => {
       expect(trigger('initially-open').getAttribute('aria-expanded')).toBe('true');
       expect(trigger('initially-open').classList).toContain('active');
-      const controlled = document.getElementById(trigger('initially-open').getAttribute('aria-controls'));
+      const controlled = document.getElementById(trigger('initially-open').getAttribute('aria-controls')!)!;
       expect(controlled.textContent).toContain('Open body');
     });
   });
@@ -489,13 +489,13 @@ describe('Popover components under an OnPush host', () => {
       await fixture.whenStable();
       (overlay('.nested-trigger') as HTMLButtonElement).click();
       await fixture.whenStable();
-      const nested = overlay('.nested-trigger').closest('clr-dropdown');
+      const nested = overlay('.nested-trigger').closest('clr-dropdown')!;
       expect(nested.classList).toContain('open');
       expect(overlay('.nested-trigger').classList).toContain('active');
 
       const nestedItem = Array.from(
         document.querySelectorAll<HTMLElement>('.cdk-overlay-container [clrDropdownItem]')
-      ).find(item => item.textContent.includes('Nested'));
+      ).find(item => item.textContent!.includes('Nested'))!;
       nestedItem.click();
       await wait(0);
       await fixture.whenStable();
@@ -552,7 +552,7 @@ describe('Popover components under an OnPush host', () => {
 
     it('hides a menu without clrIfOpen until it opens', async () => {
       const menu = () =>
-        document.querySelector('clr-dropdown.persistent clr-dropdown-menu, .cdk-overlay-container clr-dropdown-menu');
+        document.querySelector('clr-dropdown.persistent clr-dropdown-menu, .cdk-overlay-container clr-dropdown-menu')!;
       expect(menu().classList).toContain('is-off-screen');
 
       popoverService(fixture, 'clr-dropdown.persistent').open = true;
