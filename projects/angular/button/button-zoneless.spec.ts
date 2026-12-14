@@ -94,9 +94,9 @@ describe('Button group (zoneless, OnPush host)', () => {
   const button = (label: string) =>
     Array.from<HTMLButtonElement>(
       document.querySelectorAll('clr-button-group > button, .clr-button-group-menu > button')
-    ).find(element => element.textContent.trim() === label);
+    ).find(element => element.textContent!.trim() === label)!;
   async function openMenu() {
-    overflow().querySelector<HTMLElement>('.dropdown-toggle').click();
+    overflow().querySelector<HTMLElement>('.dropdown-toggle')!.click();
     await fixture.whenStable();
   }
 
@@ -180,18 +180,18 @@ describe('Button group (zoneless, OnPush host)', () => {
 
   it('shows the loading spinner of inline and menu buttons', async () => {
     await openMenu();
-    expect(button('Third').querySelector('.spinner')).toBeNull();
-    expect(button('Fourth').querySelector('.spinner')).toBeNull();
+    expect(button('Third').querySelector('.spinner')!).toBeNull();
+    expect(button('Fourth').querySelector('.spinner')!).toBeNull();
 
     host.loading.set(true);
     await fixture.whenStable();
-    expect(button('Third').querySelector('.spinner')).not.toBeNull();
-    expect(button('Fourth').querySelector('.spinner')).not.toBeNull();
+    expect(button('Third').querySelector('.spinner')!).not.toBeNull();
+    expect(button('Fourth').querySelector('.spinner')!).not.toBeNull();
 
     host.loading.set(false);
     await fixture.whenStable();
-    expect(button('Third').querySelector('.spinner')).toBeNull();
-    expect(button('Fourth').querySelector('.spinner')).toBeNull();
+    expect(button('Third').querySelector('.spinner')!).toBeNull();
+    expect(button('Fourth').querySelector('.spinner')!).toBeNull();
   });
 
   it('moves a button into the menu and back while the menu is open', async () => {
@@ -222,7 +222,7 @@ describe('Button group (zoneless, OnPush host)', () => {
     expect(button('Second').getAttribute('name')).toBe('second');
     expect(button('Second').getAttribute('type')).toBe('submit');
     expect(button('Second').id).toBe('second-button');
-    expect(overflow().querySelector('.dropdown-toggle').getAttribute('aria-label')).toBe('More actions');
+    expect(overflow().querySelector('.dropdown-toggle')!.getAttribute('aria-label')).toBe('More actions');
     expect(overflow().classList).toContain('top-right');
 
     second.inMenu = true;
@@ -247,8 +247,8 @@ describe('Button group (zoneless, OnPush host)', () => {
   });
 
   it('shows the common strings localized after the first render', async () => {
-    const icon = () => overflow().querySelector('cds-icon');
-    const toggle = () => overflow().querySelector('.dropdown-toggle');
+    const icon = () => overflow().querySelector('cds-icon')!;
+    const toggle = () => overflow().querySelector('.dropdown-toggle')!;
     expect(icon().getAttribute('title')).toBe('More');
     expect(toggle().getAttribute('aria-label')).toBe('Available actions');
 
@@ -293,7 +293,7 @@ describe('Button group with routerLinkActive (zoneless, OnPush host)', () => {
     fixture.nativeElement.querySelector('.dropdown-toggle').click();
     await fixture.whenStable();
     expect(inline.classList).not.toContain('btn-primary');
-    expect(document.querySelector('.clr-button-group-menu > button').classList).toContain('btn-primary');
+    expect(document.querySelector('.clr-button-group-menu > button')!.classList).toContain('btn-primary');
     fixture.destroy();
   });
 });
