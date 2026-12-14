@@ -7,17 +7,12 @@
 
 import {
   ChangeDetectionStrategy,
-  ChangeDetectorRef,
   Component,
-  ElementRef,
   EventEmitter,
   Input,
   linkedSignal,
-  OnDestroy,
-  OnInit,
   Optional,
   Output,
-  Renderer2,
   signal,
 } from '@angular/core';
 import { ClrCommonStringsService } from '@clr/angular/utils';
@@ -33,7 +28,7 @@ import { MultiAlertService } from './providers/multi-alert.service';
   standalone: false,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ClrAlert implements OnInit, OnDestroy {
+export class ClrAlert {
   @Output('clrAlertClosedChange') _closedChanged = new EventEmitter<boolean>(false);
 
   private readonly small = signal(false);
@@ -50,17 +45,10 @@ export class ClrAlert implements OnInit, OnDestroy {
   );
   private _origAlertType = '';
 
-  /**
-   * @deprecated The `_cdr`, `_renderer` and `_hostElement` parameters are no longer used and will be removed
-   * in a future major version. They are kept so that subclasses calling `super()` keep compiling.
-   */
   constructor(
     private iconService: AlertIconAndTypesService,
-    _cdr: ChangeDetectorRef,
     @Optional() private multiAlertService: MultiAlertService,
-    private commonStrings: ClrCommonStringsService,
-    _renderer: Renderer2,
-    _hostElement: ElementRef<HTMLElement>
+    private commonStrings: ClrCommonStringsService
   ) {}
 
   @Input('clrAlertSizeSmall')
@@ -148,20 +136,6 @@ export class ClrAlert implements OnInit, OnDestroy {
   }
   set hidden(value: boolean) {
     this.isHidden.set(value);
-  }
-
-  /**
-   * @deprecated No longer does anything. Kept for backwards compatibility with subclasses calling `super.ngOnInit()`.
-   */
-  ngOnInit() {
-    // intentionally empty
-  }
-
-  /**
-   * @deprecated No longer does anything. Kept for backwards compatibility with subclasses calling `super.ngOnDestroy()`.
-   */
-  ngOnDestroy() {
-    // intentionally empty
   }
 
   configAlertType(val: string) {
