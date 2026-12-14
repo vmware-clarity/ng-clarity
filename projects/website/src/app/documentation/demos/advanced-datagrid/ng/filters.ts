@@ -19,7 +19,9 @@ import {
   StringPropertyDefinition,
   UserPropertyDefinition,
 } from '@clr/addons/datagrid-filters';
-import { ClarityModule, SelectionType } from '@clr/angular';
+import { SelectionType } from '@clr/angular/data/datagrid';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrSelectModule } from '@clr/angular/forms/select';
 import { Observable, throwError, timer } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
 
@@ -125,7 +127,7 @@ export class CustomUserService extends DatagridFiltersUserService {
 
 @Component({
   selector: 'app-filters-advanced-grid-demo',
-  imports: [AppfxDatagridModule, ClarityModule, FormsModule],
+  imports: [AppfxDatagridModule, ClrCheckboxModule, ClrSelectModule, FormsModule],
   standalone: true,
   templateUrl: './filters.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

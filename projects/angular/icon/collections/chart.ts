@@ -43,7 +43,7 @@ export const chartCollectionAliases: IconAlias[] = [[lineChartIconName, ['analyt
  * Function that can be called to load the core icon set.
  *
  * ```typescript
- * import { loadChartIconSet } from '@clr/angular';
+ * import { loadChartIconSet } from '@clr/angular/icon';
  *
  * loadChartIconSet();
  * ```

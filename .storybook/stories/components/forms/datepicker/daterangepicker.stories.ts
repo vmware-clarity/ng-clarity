@@ -5,7 +5,12 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrDatepickerModule, ClrEndDateInput, ClrStartDateInput, DateRangeOption } from '@clr/angular';
+import {
+  ClrDatepickerModule,
+  ClrEndDateInput,
+  ClrStartDateInput,
+  DateRangeOption,
+} from '@clr/angular/forms/datepicker';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { CommonModules } from '@storybook-helpers/common';
@@ -27,8 +32,8 @@ type DateRangePickerArgs = {
   id: string;
   clrStartDateChange: (date: Date) => void;
   clrEndDateChange: (date: Date) => void;
-  getDateObject: (date: Date | number | string) => Date;
-  getDateString: (date: Date | number | string) => string;
+  getDateObject: (date: Date | number | string) => Date | number | string;
+  getDateString: (date: Date | number | string) => string | number;
   predefinedDateRanges: { label: string; value: Date[] }[];
   // `argTypes`-only: date-input methods whose generated docs rows are hidden
   onValueChange: never;

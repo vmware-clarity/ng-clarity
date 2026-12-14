@@ -8,7 +8,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { ColorInteractionDemo } from './color-interaction/color-interaction.demo';
 import { ColorObjectBorderDemo } from './color-object-border/color-object-border.demo';
@@ -26,7 +25,6 @@ import { ThemedImageComponent } from '../../../shared/themed-image/themed-image.
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     RouterModule.forChild([{ path: '', component: ColorDemo }]),
     DocTabsModule,
     CssVariablePipe,

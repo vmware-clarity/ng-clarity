@@ -7,7 +7,11 @@
 
 import { ChangeDetectionStrategy, Component, OnDestroy, signal } from '@angular/core';
 import { AppfxDatagridModule, ColumnDefinition, DatagridTreeConfig } from '@clr/addons/datagrid';
-import { ClrDatagridStateInterface, ClrDatagridVirtualScrollRangeInterface, SelectionType } from '@clr/angular';
+import {
+  ClrDatagridStateInterface,
+  ClrDatagridVirtualScrollRangeInterface,
+  SelectionType,
+} from '@clr/angular/data/datagrid';
 import { Subscription } from 'rxjs';
 
 import { Resource, ResourceBackend } from '../../../datagrid/tree/resource-backend';
@@ -54,7 +58,7 @@ export class TreeVirtualScrollGridDemoComponent implements OnDestroy {
 
   // The page counts roots: the children of the rows expanded in between don't move it.
   protected loadRoots(state: ClrDatagridStateInterface) {
-    const { from, size } = state.page;
+    const { from = 0, size = 0 } = state.page ?? {};
     this.requested = [...this.requested.slice(-4), `${from + 1} - ${from + size}`];
     this.requests.add(
       this.backend.range(from, size).subscribe(result => {

@@ -8,13 +8,16 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrPasswordModule } from '@clr/angular/forms/password';
+import { ClrSelectModule } from '@clr/angular/forms/select';
 
 import { LoginDemo } from './login.demo';
 import { ROUTING } from './login.demo.routing';
 
 @NgModule({
-  imports: [CommonModule, FormsModule, ClarityModule, ROUTING],
+  imports: [CommonModule, FormsModule, ClrCheckboxModule, ClrInputModule, ClrPasswordModule, ClrSelectModule, ROUTING],
   declarations: [LoginDemo],
   exports: [LoginDemo],
 })

@@ -12,7 +12,7 @@ import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/s
 const code = `
 import { CommonModule } from '@angular/common';
 import { Component, ViewChild } from '@angular/core';
-import { ClrWizard, ClrWizardModule } from '@clr/angular';
+import { ClrWizard, ClrWizardModule } from '@clr/angular/wizard';
 
 @Component({
   selector: 'app-example',
