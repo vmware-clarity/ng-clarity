@@ -49,6 +49,8 @@ import { ButtonInGroupService } from '../providers/button-in-group.service';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
+  @Input('clrToggleButtonAriaLabel') clrToggleButtonAriaLabel: string = this.commonStrings.keys.rowActions;
+
   @ViewChild('menuToggle') menuToggle!: ElementRef<HTMLElement>;
   @ViewChild('menu') menu!: ElementRef<HTMLElement>;
 
@@ -61,7 +63,6 @@ export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
   menuButtons: ClrButton[] = [];
   protected popoverType = ClrPopoverType.DROPDOWN;
   private _menuPosition = ClrPopoverPosition.BOTTOM_LEFT;
-  private _toggleButtonAriaLabel = this.commonStrings.keys.rowActions;
 
   constructor(
     public buttonGroupNewService: ButtonInGroupService,
@@ -71,19 +72,11 @@ export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
     private focusHandler: ButtonGroupFocusHandler
   ) {}
 
-  @Input('clrToggleButtonAriaLabel')
-  get clrToggleButtonAriaLabel(): string {
-    return this._toggleButtonAriaLabel;
-  }
-  set clrToggleButtonAriaLabel(value: string | null | undefined) {
-    this._toggleButtonAriaLabel = value ?? this.commonStrings.keys.rowActions;
-  }
-
   @Input('clrMenuPosition')
   get menuPosition(): ClrPopoverPosition {
     return this._menuPosition;
   }
-  set menuPosition(pos: ClrPopoverPosition | string | null | undefined) {
+  set menuPosition(pos: ClrPopoverPosition | string) {
     if (!pos) {
       this._menuPosition = ClrPopoverPosition.BOTTOM_LEFT;
       return;
