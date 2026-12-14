@@ -147,10 +147,10 @@ describe('ClrVerticalNav (groups and icons registered from a projected OnPush co
   }
 
   function sectionGroupState(): string {
-    const group = nav().querySelector('clr-vertical-nav-group');
+    const group = nav().querySelector('clr-vertical-nav-group')!;
     return (
       `${group.classList.contains('is-expanded')}/` +
-      `${group.querySelector('.nav-group-trigger').getAttribute('aria-expanded')}/` +
+      `${group.querySelector('.nav-group-trigger')!.getAttribute('aria-expanded')}/` +
       `${!!group.querySelector('clr-vertical-nav-group-children')}`
     );
   }
@@ -301,7 +301,7 @@ describe('ClrVerticalNav (zoneless, OnPush host)', () => {
   }
 
   function trigger(): HTMLButtonElement {
-    return nav().querySelector('.nav-trigger');
+    return nav().querySelector('.nav-trigger')!;
   }
 
   function groups(): HTMLElement[] {
@@ -312,13 +312,13 @@ describe('ClrVerticalNav (zoneless, OnPush host)', () => {
     return groups().map(
       group =>
         `${group.classList.contains('is-expanded')}/` +
-        `${group.querySelector('.nav-group-trigger').getAttribute('aria-expanded')}/` +
+        `${group.querySelector('.nav-group-trigger')!.getAttribute('aria-expanded')}/` +
         `${!!group.querySelector('clr-vertical-nav-group-children')}`
     );
   }
 
   function clickGroupTrigger(index: number) {
-    groups()[index].querySelector<HTMLButtonElement>('.nav-group-trigger').click();
+    groups()[index].querySelector<HTMLButtonElement>('.nav-group-trigger')!.click();
   }
 
   async function create() {
@@ -355,7 +355,7 @@ describe('ClrVerticalNav (zoneless, OnPush host)', () => {
       expect(trigger().classList).toContain('on-collapse');
       expect(nav().querySelector('.nav-btn')).not.toBeNull();
 
-      nav().querySelector<HTMLButtonElement>('.nav-btn').click();
+      nav().querySelector<HTMLButtonElement>('.nav-btn')!.click();
       await fixture.whenStable();
 
       expect(host.collapsed()).toBe(false);
@@ -388,7 +388,7 @@ describe('ClrVerticalNav (zoneless, OnPush host)', () => {
       await fixture.whenStable();
 
       expect(trigger().getAttribute('aria-label')).toBe('Navigation umschalten');
-      expect(nav().querySelector('.nav-btn').getAttribute('aria-label')).toBe('Navigation umschalten');
+      expect(nav().querySelector('.nav-btn')!.getAttribute('aria-label')).toBe('Navigation umschalten');
       commonStrings.localize(commonStringsDefault);
     });
 
@@ -396,7 +396,7 @@ describe('ClrVerticalNav (zoneless, OnPush host)', () => {
       host.label.set('Dashboard');
       await fixture.whenStable();
 
-      expect(nav().querySelector('.link-label').textContent).toBe('Dashboard');
+      expect(nav().querySelector('.link-label')!.textContent).toBe('Dashboard');
     });
   });
 
@@ -443,12 +443,12 @@ describe('ClrVerticalNav (zoneless, OnPush host)', () => {
 
       expect(groupStates()).toEqual(['true/true/true', 'false/false/false']);
       expect(host.groupExpanded()).toBe(true);
-      expect(nav().querySelector('.child-link').textContent).toBe('Home child');
+      expect(nav().querySelector('.child-link')!.textContent).toBe('Home child');
 
       host.label.set('Dashboard');
       await fixture.whenStable();
 
-      expect(nav().querySelector('.child-link').textContent).toBe('Dashboard child');
+      expect(nav().querySelector('.child-link')!.textContent).toBe('Dashboard child');
 
       clickGroupTrigger(0);
       await fixture.whenStable();
@@ -470,7 +470,7 @@ describe('ClrVerticalNav (zoneless, OnPush host)', () => {
     });
 
     it('expands a group when one of its links is clicked', async () => {
-      nav().querySelector<HTMLElement>('.group-link').click();
+      nav().querySelector<HTMLElement>('.group-link')!.click();
       await fixture.whenStable();
 
       expect(groupStates()).toEqual(['true/true/true', 'false/false/false']);
@@ -579,7 +579,7 @@ describe('ClrVerticalNav (zoneless, OnPush host)', () => {
       await fixture.whenStable();
 
       expect(trigger().getAttribute('aria-label')).toBe('Toggle the menu');
-      expect(nav().querySelector('.nav-btn').getAttribute('aria-label')).toBe('Toggle the menu');
+      expect(nav().querySelector('.nav-btn')!.getAttribute('aria-label')).toBe('Toggle the menu');
 
       api.nav().toggleLabel = undefined;
       await fixture.whenStable();
