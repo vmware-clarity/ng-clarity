@@ -13,14 +13,11 @@ import {
   Optional,
   Output,
   signal,
-  SkipSelf,
   TemplateRef,
   ViewChild,
 } from '@angular/core';
 import { RouterLinkActive } from '@angular/router';
 import { ClrLoadingState, LoadingListener, uniqueIdFactory } from '@clr/angular/utils';
-
-import { ButtonInGroupService } from '../providers/button-in-group.service';
 
 @Component({
   selector: 'clr-button',
@@ -51,7 +48,6 @@ export class ClrButton implements LoadingListener {
 
   @ViewChild('buttonProjectedRef', { static: true }) templateRef!: TemplateRef<ClrButton>;
 
-  private _enableService = false;
   // The inputs are signals, so that writing them from code also renders under OnPush.
   private readonly _inMenu = signal(false);
   private readonly _loading = signal(false);
@@ -62,14 +58,7 @@ export class ClrButton implements LoadingListener {
   private readonly _disabled = signal<'' | null>(null);
   private readonly _id = signal(uniqueIdFactory());
 
-  constructor(
-    @Optional() private readonly routerLinkActive: RouterLinkActive,
-    /**
-     * @deprecated The button group derives its buttons from its content and no longer uses this service.
-     * It will be removed in a future major version.
-     */
-    @SkipSelf() @Optional() public buttonInGroupService: ButtonInGroupService
-  ) {}
+  constructor(@Optional() private readonly routerLinkActive: RouterLinkActive) {}
 
   @Input('routerLinkActive')
   get routerLinkActiveClasses(): string | undefined {
@@ -88,9 +77,6 @@ export class ClrButton implements LoadingListener {
     value = !!value;
     if (this._inMenu() !== value) {
       this._inMenu.set(value);
-      if (this._enableService && this.buttonInGroupService) {
-        this.buttonInGroupService.updateButtonGroup(this);
-      }
     }
   }
 
@@ -156,10 +142,6 @@ export class ClrButton implements LoadingListener {
 
   get role(): string | null {
     return this.inMenu ? 'menuitem' : null;
-  }
-
-  ngAfterViewInit() {
-    this._enableService = true;
   }
 
   loadingStateChange(state: ClrLoadingState): void {

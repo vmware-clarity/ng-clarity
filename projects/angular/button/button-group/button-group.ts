@@ -39,12 +39,11 @@ import {
   ButtonGroupFocusHandler,
 } from '../providers/button-group-focus-handler.service';
 import { InitialFocus } from '../providers/button-group-focus.enum';
-import { ButtonInGroupService } from '../providers/button-in-group.service';
 
 @Component({
   selector: 'clr-button-group',
   templateUrl: 'button-group.html',
-  providers: [ButtonInGroupService, ClrDestroyService, BUTTON_GROUP_FOCUS_HANDLER_PROVIDER, FOCUS_SERVICE_PROVIDER],
+  providers: [ClrDestroyService, BUTTON_GROUP_FOCUS_HANDLER_PROVIDER, FOCUS_SERVICE_PROVIDER],
   hostDirectives: [ClrPopoverHostDirective],
   host: { '[class.btn-group]': 'true' },
   standalone: false,
@@ -69,10 +68,6 @@ export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
   private readonly _menuButtons = computed(() => this.projectedButtons().filter(button => button.inMenu));
 
   constructor(
-    /**
-     * @deprecated The button group no longer uses this service. It will be removed in a future major version.
-     */
-    public buttonGroupNewService: ButtonInGroupService,
     private popoverService: ClrPopoverService,
     public commonStrings: ClrCommonStringsService,
     private destroy$: ClrDestroyService,
@@ -129,12 +124,6 @@ export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
   ngAfterViewInit() {
     this.handleFocusOnMenuOpen();
   }
-
-  /**
-   * @deprecated The buttons are arranged automatically, following their `clrInMenu` input. This does nothing.
-   */
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  rearrangeButton(button: ClrButton): void {}
 
   /**
    * Finds the order of a button w.r.t other buttons

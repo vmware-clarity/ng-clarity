@@ -138,6 +138,20 @@ This affects:
   and `ResponsiveNavigationService` to close it (for example `closeAllNavs()`).
 - `clr-combobox` no longer adds the `aria-required` class on its host. It had no styles.
 
+## OnPush button group and loading button
+
+The button group arranges its buttons from their `clrInMenu` input, so the following members have been removed:
+
+- `ClrButtonGroup.rearrangeButton()` and the `buttonGroupNewService` constructor argument and property
+- The `buttonInGroupService` constructor argument and property of `ClrButton`, and `ClrButton.ngAfterViewInit()`
+
+`ClrButtonGroup.inlineButtons` and `menuButtons` are read-only: they follow the projected buttons. These fields became
+accessors, which is source compatible unless a subclass redeclares one of them as a field:
+
+- `ClrButton`: `loading` and `routerLinkActiveClasses`
+- `ClrButtonGroup.clrToggleButtonAriaLabel`
+- `ClrLoadingButton`: `disabled` and `state`
+
 ## Datagrid Filters (Addons)
 
 Three `DatagridFiltersStrings` keys from `@clr/addons/datagrid-filters` have been removed, because the filter bar no
