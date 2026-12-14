@@ -65,8 +65,8 @@ const storybookRecommendedStoryRules = Object.fromEntries(
 const HIDDEN_ARG_TYPE =
   '[value.properties.length=1][value.properties.0.key.name="disable"][value.properties.0.value.value=true]';
 
-// angular-eslint rules the libraries already follow. A migration enables its rule once it is done (prefer-standalone,
-// prefer-inject, prefer-signals, template/prefer-control-flow, ...).
+// angular-eslint rules the libraries already follow. Each open migration enables its rule once it is done: prefer-standalone,
+// prefer-inject, prefer-on-push-component-change-detection, template/prefer-control-flow (addons) and prefer-signals.
 const ANGULAR_RULES = Object.fromEntries(
   [
     'computed-must-return',
@@ -78,6 +78,7 @@ const ANGULAR_RULES = Object.fromEntries(
     'no-implicit-take-until-destroyed',
     'no-inputs-metadata-property',
     'no-outputs-metadata-property',
+    'no-queries-metadata-property',
     'prefer-signal-model',
     'require-lifecycle-on-prototype',
     'use-component-view-encapsulation',
@@ -88,13 +89,21 @@ const ANGULAR_TEMPLATE_RULES = Object.fromEntries(
   [
     'alt-text',
     'banana-in-box',
+    'conditional-complexity',
+    'mouse-events-have-key-events',
     'no-autofocus',
+    'no-distracting-elements',
     'no-empty-control-flow',
+    'no-multi-token-class-key',
     'no-negated-async',
+    'no-nested-tags',
+    'no-non-null-assertion',
+    'no-outerhtml',
     'no-positive-tabindex',
     'prefer-at-else',
     'prefer-at-empty',
     'prefer-built-in-pipes',
+    'prefer-let-for-async-pipe',
     'prefer-ngsrc',
     'prefer-style-binding',
     'table-scope',
@@ -394,6 +403,13 @@ module.exports = [
       '@angular-eslint/template/no-duplicate-attributes': ['error', { allowStylePrecedenceDuplicates: true }],
       '@angular-eslint/template/no-inline-styles': ['error', { allowNgStyle: true, allowBindToStyle: true }],
       'ng-clarity-eslint-rules/html-no-style-element': ['error', NO_INLINE_STYLES_MESSAGE],
+    },
+  },
+  {
+    // The control flow migration is done in @clr/angular only.
+    files: ['projects/angular/**/*.html'],
+    rules: {
+      '@angular-eslint/template/prefer-control-flow': 'error',
     },
   },
 
