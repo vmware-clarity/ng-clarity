@@ -8,7 +8,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ClarityModule } from '@clr/angular';
-import { ClrContext } from '@clr/angular/ai';
+import { ClrContext } from '@clr/angular/experimental/ai';
 
 import { DEMO_HOSTS, DemoHost } from '../hosts';
 

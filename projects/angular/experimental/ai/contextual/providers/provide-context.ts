@@ -24,6 +24,8 @@ export const CLR_CONTEXT_SCOPE = new InjectionToken<ClrContextSnapshotOptions>('
  * Sets what every snapshot reads. Add it to the application's root providers, next to `provideRouter()`;
  * without it, snapshots read the whole page with the defaults. A snapshot's own `scope` replaces `root`, `depth` and
  * `annotatedOnly` and adds to the exclusions.
+ *
+ * @experimental
  */
 export function provideClrContext(scope: ClrContextSnapshotOptions): EnvironmentProviders {
   return makeEnvironmentProviders([{ provide: CLR_CONTEXT_SCOPE, useValue: scope }]);

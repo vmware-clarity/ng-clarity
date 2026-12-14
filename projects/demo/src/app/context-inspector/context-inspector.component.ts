@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrContextService, ClrPageContext } from '@clr/angular/ai';
+import { ClrContextService, ClrPageContext } from '@clr/angular/experimental/ai';
 
 /** App-shell panel showing what the context engine sees, on every demo page. */
 @Component({

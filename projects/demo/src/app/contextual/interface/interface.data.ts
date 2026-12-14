@@ -12,18 +12,28 @@ import { InterfaceExport } from './interface.model';
 export const INTERFACE_EXPORTS: InterfaceExport[] = [
   {
     name: 'CLR_PAGE_CONTEXT_SCHEMA',
-    file: 'projects/angular/ai/contextual/schema.ts',
+    file: 'projects/angular/experimental/ai/contextual/schema.ts',
     doc: 'JSON Schema (2020-12) of {@link ClrPageContext } at the current `schemaVersion`, for consumers that validate\nsnapshots outside TypeScript. Component `state` is application-specific and left open.',
-    tags: [],
+    tags: [
+      {
+        name: 'experimental',
+        text: '',
+      },
+    ],
     kind: 'const',
     signature: 'const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>>',
-    packages: ['@clr/angular/ai'],
+    packages: ['@clr/angular/experimental/ai'],
   },
   {
     name: 'ClrComponentContext',
-    file: 'projects/angular/ai/contextual/interfaces/context.interface.ts',
+    file: 'projects/angular/experimental/ai/contextual/interfaces/context.interface.ts',
     doc: 'Compact, serializable description of one piece of UI at the moment of the snapshot.',
-    tags: [],
+    tags: [
+      {
+        name: 'experimental',
+        text: '',
+      },
+    ],
     kind: 'interface',
     signature: 'export interface ClrComponentContext',
     members: [
@@ -58,13 +68,18 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
         tags: [],
       },
     ],
-    packages: ['@clr/angular/ai'],
+    packages: ['@clr/angular/experimental/ai'],
   },
   {
     name: 'ClrContext',
-    file: 'projects/angular/ai/contextual/context.ts',
+    file: 'projects/angular/experimental/ai/contextual/context.ts',
     doc: "Annotates the element it sits on with context for AI agents, such as what a section is for. It takes a\nproperty binding only, so nothing it says is written to the DOM:\n```ts\nreadonly rules = () => ({ label: 'Firewall rules', state: { cluster: this.cluster() } });\n```\n```html\n<section [clrContext]=\"rules\">\n```\nThe annotation is reported on that element's node in `components`, merged over what the DOM says about it.",
-    tags: [],
+    tags: [
+      {
+        name: 'experimental',
+        text: '',
+      },
+    ],
     kind: 'directive',
     selector: '[clrContext]',
     signature: 'export class ClrContext implements OnInit, OnDestroy',
@@ -76,23 +91,33 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
         tags: [],
       },
     ],
-    packages: ['@clr/angular/ai'],
+    packages: ['@clr/angular/experimental/ai'],
   },
   {
     name: 'ClrContextAnnotation',
-    file: 'projects/angular/ai/contextual/context.ts',
+    file: 'projects/angular/experimental/ai/contextual/context.ts',
     doc: 'What `[clrContext]` takes: the annotation, or a function that returns it when a snapshot is taken. Its label and\nstate strings are cut to 100 characters; state values other than strings, numbers, booleans, `null`, arrays and\nplain objects, such as a `Date`, are left out; a function that throws counts as no annotation.',
-    tags: [],
+    tags: [
+      {
+        name: 'experimental',
+        text: '',
+      },
+    ],
     kind: 'type',
     signature:
       'export type ClrContextAnnotation = Partial<ClrComponentContext> | (() => Partial<ClrComponentContext> | null | undefined);',
-    packages: ['@clr/angular/ai'],
+    packages: ['@clr/angular/experimental/ai'],
   },
   {
     name: 'ClrContextIgnore',
-    file: 'projects/angular/ai/contextual/marks.ts',
+    file: 'projects/angular/experimental/ai/contextual/marks.ts',
     doc: 'Hides the element and everything inside it from AI page context, by setting `data-clr-context-ignore`.\nPut it on UI that consumes context, such as a chat panel, to avoid feedback loops.',
-    tags: [],
+    tags: [
+      {
+        name: 'experimental',
+        text: '',
+      },
+    ],
     kind: 'directive',
     selector: '[clrContextIgnore]',
     signature: 'export class ClrContextIgnore',
@@ -104,13 +129,18 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
         tags: [],
       },
     ],
-    packages: ['@clr/angular/ai'],
+    packages: ['@clr/angular/experimental/ai'],
   },
   {
     name: 'ClrContextRedact',
-    file: 'projects/angular/ai/contextual/marks.ts',
+    file: 'projects/angular/experimental/ai/contextual/marks.ts',
     doc: 'Withholds the values and text of the element and everything inside it from AI page context, by setting\n`data-clr-context-redact`. The element is still described, so an agent knows the value is withheld.',
-    tags: [],
+    tags: [
+      {
+        name: 'experimental',
+        text: '',
+      },
+    ],
     kind: 'directive',
     selector: '[clrContextRedact]',
     signature: 'export class ClrContextRedact',
@@ -122,13 +152,18 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
         tags: [],
       },
     ],
-    packages: ['@clr/angular/ai'],
+    packages: ['@clr/angular/experimental/ai'],
   },
   {
     name: 'ClrContextService',
-    file: 'projects/angular/ai/contextual/providers/contextual-engine.service.ts',
+    file: 'projects/angular/experimental/ai/contextual/providers/contextual-engine.service.ts',
     doc: 'Reads the current page for an AI agent: the title, the URL, the route and the rendered components.',
-    tags: [],
+    tags: [
+      {
+        name: 'experimental',
+        text: '',
+      },
+    ],
     kind: 'service',
     signature: 'export class ClrContextService',
     members: [
@@ -145,13 +180,18 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
         tags: [],
       },
     ],
-    packages: ['@clr/angular/ai'],
+    packages: ['@clr/angular/experimental/ai'],
   },
   {
     name: 'ClrContextSnapshotOptions',
-    file: 'projects/angular/ai/contextual/interfaces/context.interface.ts',
+    file: 'projects/angular/experimental/ai/contextual/interfaces/context.interface.ts',
     doc: 'What a snapshot describes.',
-    tags: [],
+    tags: [
+      {
+        name: 'experimental',
+        text: '',
+      },
+    ],
     kind: 'interface',
     signature: 'export interface ClrContextSnapshotOptions',
     members: [
@@ -186,13 +226,18 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
         tags: [],
       },
     ],
-    packages: ['@clr/angular/ai'],
+    packages: ['@clr/angular/experimental/ai'],
   },
   {
     name: 'ClrPageContext',
-    file: 'projects/angular/ai/contextual/interfaces/context.interface.ts',
+    file: 'projects/angular/experimental/ai/contextual/interfaces/context.interface.ts',
     doc: 'A snapshot of the page context, always computed on demand from the live application.',
-    tags: [],
+    tags: [
+      {
+        name: 'experimental',
+        text: '',
+      },
+    ],
     kind: 'interface',
     signature: 'export interface ClrPageContext',
     members: [
@@ -239,13 +284,18 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
         tags: [],
       },
     ],
-    packages: ['@clr/angular/ai'],
+    packages: ['@clr/angular/experimental/ai'],
   },
   {
     name: 'ClrRouteContext',
-    file: 'projects/angular/ai/contextual/interfaces/context.interface.ts',
+    file: 'projects/angular/experimental/ai/contextual/interfaces/context.interface.ts',
     doc: 'The active route, when the application uses the Angular router.',
-    tags: [],
+    tags: [
+      {
+        name: 'experimental',
+        text: '',
+      },
+    ],
     kind: 'interface',
     signature: 'export interface ClrRouteContext',
     members: [
@@ -268,15 +318,20 @@ export const INTERFACE_EXPORTS: InterfaceExport[] = [
         tags: [],
       },
     ],
-    packages: ['@clr/angular/ai'],
+    packages: ['@clr/angular/experimental/ai'],
   },
   {
     name: 'provideClrContext',
-    file: 'projects/angular/ai/contextual/providers/provide-context.ts',
+    file: 'projects/angular/experimental/ai/contextual/providers/provide-context.ts',
     doc: "Sets what every snapshot reads. Add it to the application's root providers, next to `provideRouter()`;\nwithout it, snapshots read the whole page with the defaults. A snapshot's own `scope` replaces `root`, `depth` and\n`annotatedOnly` and adds to the exclusions.",
-    tags: [],
+    tags: [
+      {
+        name: 'experimental',
+        text: '',
+      },
+    ],
     kind: 'function',
     signature: 'export function provideClrContext(scope: ClrContextSnapshotOptions): EnvironmentProviders',
-    packages: ['@clr/angular/ai'],
+    packages: ['@clr/angular/experimental/ai'],
   },
 ];

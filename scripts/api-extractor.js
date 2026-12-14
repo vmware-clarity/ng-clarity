@@ -52,6 +52,9 @@ const BASE_CONFIG_PATH = path.join(CWD, 'api-extractor-base.json');
 /** Directories within a library source root that are not secondary entry points. */
 const EXCLUDED_SUB_DIRS = new Set(['src', 'assets', 'styles', 'types', 'schematics', 'migrations']);
 
+/** Directories within a library source root that hold secondary entry points one level down, e.g. experimental/ai. */
+const ENTRY_POINT_GROUPS = new Set(['experimental']);
+
 /**
  * Library configurations. Each entry describes one publishable package:
  *   id         — Short identifier used in log output and task IDs.
@@ -122,7 +125,7 @@ function getTypeDeclarationPath(libConfig, entryName) {
   if (entryName === 'root') {
     return path.join(libConfig.typesDir, `${cleanPkgName}.d.ts`);
   }
-  return path.join(libConfig.typesDir, `${cleanPkgName}-${entryName}.d.ts`);
+  return path.join(libConfig.typesDir, `${cleanPkgName}-${entryName.replace(/\//g, '-')}.d.ts`);
 }
 
 /**
@@ -167,21 +170,30 @@ function getTasks() {
       }
 
       const subPath = path.join(lib.srcRoot, dirent.name);
-      const subEntry = getEntryFile(subPath);
-
-      if (subEntry) {
-        tasks.push({
-          id: `${lib.id}/${dirent.name}`,
-          libConfig: lib,
-          entryName: dirent.name,
-          isSubEntry: true,
-          distEntryFile: getTypeDeclarationPath(lib, dirent.name),
+      if (ENTRY_POINT_GROUPS.has(dirent.name)) {
+        fs.readdirSync(subPath, { withFileTypes: true }).forEach(child => {
+          if (child.isDirectory() && getEntryFile(path.join(subPath, child.name))) {
+            tasks.push(getSubEntryTask(lib, `${dirent.name}/${child.name}`));
+          }
         });
+      } else if (getEntryFile(subPath)) {
+        tasks.push(getSubEntryTask(lib, dirent.name));
       }
     });
   });
 
   return tasks;
+}
+
+/** A task for the secondary entry point at `entryName`, a path relative to the library source root. */
+function getSubEntryTask(lib, entryName) {
+  return {
+    id: `${lib.id}/${entryName}`,
+    libConfig: lib,
+    entryName,
+    isSubEntry: true,
+    distEntryFile: getTypeDeclarationPath(lib, entryName),
+  };
 }
 
 /**
@@ -190,7 +202,7 @@ function getTasks() {
  */
 function getReportFilename(task) {
   if (task.isSubEntry) {
-    return `${task.entryName}.api.md`;
+    return `${path.basename(task.entryName)}.api.md`;
   }
   return task.libConfig.reportName;
 }

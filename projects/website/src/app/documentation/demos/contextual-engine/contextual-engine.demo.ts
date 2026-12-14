@@ -19,7 +19,7 @@ const INSTALL_EXAMPLE = `npm install @clr/angular`;
 
 const SNAPSHOT_EXAMPLE = `
 import { Component, inject } from '@angular/core';
-import { ClrContextService } from '@clr/angular/ai';
+import { ClrContextService } from '@clr/angular/experimental/ai';
 
 @Component({
   selector: 'app-assistant',
@@ -80,7 +80,7 @@ const MARKS_EXAMPLE = `
 
 const PROVIDE_EXAMPLE = `
 import { ApplicationConfig } from '@angular/core';
-import { provideClrContext } from '@clr/angular/ai';
+import { provideClrContext } from '@clr/angular/experimental/ai';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -92,7 +92,7 @@ export const appConfig: ApplicationConfig = {
 
 const DIRECTIVE_EXAMPLE = `
 import { Component, input } from '@angular/core';
-import { ClrContext } from '@clr/angular/ai';
+import { ClrContext } from '@clr/angular/experimental/ai';
 
 @Component({
   selector: 'app-firewall-rules',
@@ -111,7 +111,7 @@ export class FirewallRulesComponent {
 
 const PROVIDERS_EXAMPLE = `
 import { ApplicationConfig } from '@angular/core';
-import { ClrChatAdapter, provideClrContext } from '@clr/angular/ai';
+import { ClrChatAdapter, provideClrContext } from '@clr/angular/experimental/ai';
 
 import { MyChatAdapter } from './my-chat-adapter';
 
@@ -127,7 +127,12 @@ export const appConfig: ApplicationConfig = {
 
 const CHAT_ADAPTER_EXAMPLE = `
 import { Injectable } from '@angular/core';
-import { ClrChatAdapter, ClrChatRequest, ClrPageContext, ClrSuggestedAction } from '@clr/angular/ai';
+import {
+  ClrChatAdapter,
+  ClrChatRequest,
+  ClrPageContext,
+  ClrSuggestedAction,
+} from '@clr/angular/experimental/ai';
 import { Observable } from 'rxjs';
 
 @Injectable()
@@ -161,7 +166,7 @@ const TRIGGER_EXAMPLE = `
 `;
 
 const TRIGGER_CONFIG_EXAMPLE = `
-import { ClrAiTriggerConfig } from '@clr/angular/ai';
+import { ClrAiTriggerConfig } from '@clr/angular/experimental/ai';
 
 export class VmAlarmComponent {
   readonly alarmTriggerConfig: ClrAiTriggerConfig = {
@@ -177,7 +182,11 @@ export class VmAlarmComponent {
 
 const CONTEXT_PROVIDER_EXAMPLE = `
 import { Component, input } from '@angular/core';
-import { ClrComponentContext, ClrContextProvider, ClrContextProviderDirective } from '@clr/angular/ai';
+import {
+  ClrComponentContext,
+  ClrContextProvider,
+  ClrContextProviderDirective,
+} from '@clr/angular/experimental/ai';
 
 @Component({
   selector: 'app-vm-alarm',

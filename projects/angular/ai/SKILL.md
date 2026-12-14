@@ -14,7 +14,7 @@ Follow these rules whenever you add or change Clarity UI.
   stylesheet). Clarity's component styles come from `@clr/ui`.
 - Import what `@clr/angular` exports. Most components ship in NgModules: import the module, not the
   component class (`imports: [ClrDatagridModule]`). These are standalone and imported directly:
-  `ClrIcon`, `ClrBadge`, `ClrLabel`, `ClrIfExpanded`, `ClrIfActive`, `ClrIfOpen`, and the `@clr/angular/ai`
+  `ClrIcon`, `ClrBadge`, `ClrLabel`, `ClrIfExpanded`, `ClrIfActive`, `ClrIfOpen`, and the `@clr/angular/experimental/ai`
   directives `ClrContext`, `ClrContextRedact` and `ClrContextIgnore`.
 - No animations provider is needed: Clarity animates with CSS and the Web Animations API, not
   `@angular/animations`.
@@ -35,7 +35,7 @@ Follow these rules whenever you add or change Clarity UI.
 - Native `<button>` defaults to `type="submit"`. Set `type="button"` unless it submits a form.
 - Use `@for (...; track ...)` and `@if`, not `*ngFor` / `*ngIf`.
 - Never invent `clr*` inputs. If unsure, read the matching guide below before writing code.
-- When page context goes to an AI model (`@clr/angular/ai`), mark private regions with `clrContextRedact` and
+- When page context goes to an AI model (`@clr/angular/experimental/ai`), mark private regions with `clrContextRedact` and
   UI the agent must not read, such as your chat panel, with `clrContextIgnore` first (outside Angular templates,
   the `data-clr-context-redact` and `data-clr-context-ignore` attributes they set).
 
@@ -55,7 +55,7 @@ Each guide is `references/<guide>.md`, next to this file. Design rules: https://
 | `clr-card`              | Cards (`clr-card` parts, media, collapsible, clickable cards)                                                                            |
 | `clr-collapsible-panel` | Custom collapsible panel groups (`CollapsiblePanel` base, service, models)                                                               |
 | `clr-combobox`          | Filterable single/multi-select (`clr-combobox`, `clrMulti`, `*clrOptionItems`), async options                                            |
-| `clr-contextual-engine` | Page context for AI agents (`@clr/angular/ai`): snapshots, `clrContext`, redaction                                                       |
+| `clr-contextual-engine` | Page context for AI agents (`@clr/angular/experimental/ai`): snapshots, `clrContext`, redaction                                          |
 | `clr-datagrid`          | Data tables: `clr-datagrid`, client/server-driven, selection, row details, custom filters, virtual scroll (`ClrVirtualScroll`)           |
 | `clr-datepicker`        | Date and date range pickers (`clrDate`, `clrStartDate`/`clrEndDate`)                                                                     |
 | `clr-dropdown`          | Action menus (`clr-dropdown`, `clrDropdownTrigger`, `clrDropdownItem`), nested and context menus                                         |

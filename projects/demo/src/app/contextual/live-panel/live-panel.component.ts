@@ -8,7 +8,12 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ClarityModule } from '@clr/angular';
-import { ClrContextIgnore, ClrContextService, ClrContextSnapshotOptions, ClrPageContext } from '@clr/angular/ai';
+import {
+  ClrContextIgnore,
+  ClrContextService,
+  ClrContextSnapshotOptions,
+  ClrPageContext,
+} from '@clr/angular/experimental/ai';
 
 import { SnapshotViewComponent } from '../../snapshot-view/snapshot-view.component';
 

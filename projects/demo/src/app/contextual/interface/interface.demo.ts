@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { CLR_PAGE_CONTEXT_SCHEMA } from '@clr/angular/ai';
+import { CLR_PAGE_CONTEXT_SCHEMA } from '@clr/angular/experimental/ai';
 
 import { INTERFACE_EXPORTS } from './interface.data';
 import { INTERFACE_AREAS, InterfaceArea, InterfaceExport, InterfaceKind } from './interface.model';
@@ -26,7 +26,7 @@ const SCHEMAS: Record<string, unknown> = { CLR_PAGE_CONTEXT_SCHEMA };
 const KINDS: InterfaceKind[] = ['service', 'directive', 'module', 'interface', 'type', 'function', 'const', 'class'];
 const LIBRARY_NAME = /\b(?:Clr|Resolved)[A-Z]\w*/g;
 
-/** The public interface of @clr/angular/ai, read from the sources, for review. */
+/** The public interface of @clr/angular/experimental/ai, read from the sources, for review. */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'clr-contextual-interface-demo',

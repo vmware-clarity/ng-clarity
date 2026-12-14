@@ -37,6 +37,8 @@ export function isContextHidden(element: Element): boolean {
 /**
  * Hides the element and everything inside it from AI page context, by setting `data-clr-context-ignore`.
  * Put it on UI that consumes context, such as a chat panel, to avoid feedback loops.
+ *
+ * @experimental
  */
 @Directive({
   selector: '[clrContextIgnore]',
@@ -50,6 +52,8 @@ export class ClrContextIgnore {
 /**
  * Withholds the values and text of the element and everything inside it from AI page context, by setting
  * `data-clr-context-redact`. The element is still described, so an agent knows the value is withheld.
+ *
+ * @experimental
  */
 @Directive({
   selector: '[clrContextRedact]',

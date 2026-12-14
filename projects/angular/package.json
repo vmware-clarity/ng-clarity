@@ -19,7 +19,7 @@
   },
   "schematics": "./schematics/collection.json",
   "exports": {
-    "./ai/schemas/*": "./ai/schemas/*"
+    "./experimental/ai/schemas/*": "./experimental/ai/schemas/*"
   },
   "ng-update": {
     "migrations": "./schematics/collection.json"

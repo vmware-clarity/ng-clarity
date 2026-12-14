@@ -13,7 +13,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
-const DIR = 'projects/angular/ai/contextual/schemas';
+const DIR = 'projects/angular/experimental/ai/contextual/schemas';
 const NAME = 'page-context';
 const LOCK = path.join(DIR, 'versions.json');
 
@@ -23,7 +23,7 @@ async function main() {
   const problems = [];
 
   const { CLR_PAGE_CONTEXT_SCHEMA: schema, CLR_PAGE_CONTEXT_SCHEMA_VERSION: version } = await import(
-    path.resolve('projects/angular/ai/contextual/schema.ts')
+    path.resolve('projects/angular/experimental/ai/contextual/schema.ts')
   );
   const json = JSON.stringify(schema, null, 2) + '\n';
   const hash = crypto.createHash('sha256').update(json).digest('hex');

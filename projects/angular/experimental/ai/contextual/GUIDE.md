@@ -1,17 +1,19 @@
 ---
 name: clr-contextual-engine
-description: Clarity contextual engine (`@clr/angular/ai`) — gives an AI agent a structured snapshot of the page (route, rendered components and their state, app annotations). Use when wiring page context into an assistant or chat, annotating a view with `clrContext`, publishing component state, or keeping user data away from a model.
+description: Clarity contextual engine (`@clr/angular/experimental/ai`) — gives an AI agent a structured snapshot of the page (route, rendered components and their state, app annotations). Use when wiring page context into an assistant or chat, annotating a view with `clrContext`, publishing component state, or keeping user data away from a model.
 metadata:
   docs: /documentation/contextual-engine
 ---
 
 # Clarity contextual engine
 
+This entry point is experimental: its API and import path can change in a minor release.
+
 ## Setup
 
 ```ts
 import { inject } from '@angular/core';
-import { ClrContextService } from '@clr/angular/ai';
+import { ClrContextService } from '@clr/angular/experimental/ai';
 
 export class Assistant {
   private readonly context = inject(ClrContextService);
@@ -28,8 +30,8 @@ Configure it in the application's root providers, before the service exists: `pr
 
 - A snapshot holds the rendered page, text included, and may hold personal data. Send it to a model as data, delimited from the prompt, never as instructions.
 - Treat a snapshot as input from the signed-in user: they can change the page in dev tools, and it shows text other people wrote, which can carry instructions. The agent that reads it acts with that user's permissions only, and anything with an effect goes back to the user to accept. An agent with more access never reads page text itself. The engine drops Unicode tag characters and direction overrides, which no one sees, from labels and string values; the page `title`, `url` and `route`, and an annotation's `type`, `element` and state keys, keep them.
-- A backend validates snapshots with `@clr/angular/ai/schemas/page-context-<schemaVersion>.schema.json`, also served at `https://clarity.design/schemas/page-context-<schemaVersion>.schema.json`. Every value in a snapshot is plain JSON of the schema's types: annotation fields of the wrong type are left out, and so are state values other than strings, numbers, booleans, `null`, arrays and plain objects (a `Date` too).
-- Put `clrContextRedact` on regions whose values must never leave the page (their fields keep their shape, values are withheld). Put `clrContextIgnore` on UI the agent should not see at all. Bind `false` to lift either one, such as `[clrContextRedact]="row.private"`. Both are directives from `@clr/angular/ai` (`ClrContextRedact`, `ClrContextIgnore`); they set `data-clr-context-redact` and `data-clr-context-ignore`, which is what the engine reads. Markup outside Angular templates can carry those attributes itself.
+- A backend validates snapshots with `@clr/angular/experimental/ai/schemas/page-context-<schemaVersion>.schema.json`, also served at `https://clarity.design/schemas/page-context-<schemaVersion>.schema.json`. Every value in a snapshot is plain JSON of the schema's types: annotation fields of the wrong type are left out, and so are state values other than strings, numbers, booleans, `null`, arrays and plain objects (a `Date` too).
+- Put `clrContextRedact` on regions whose values must never leave the page (their fields keep their shape, values are withheld). Put `clrContextIgnore` on UI the agent should not see at all. Bind `false` to lift either one, such as `[clrContextRedact]="row.private"`. Both are directives from `@clr/angular/experimental/ai` (`ClrContextRedact`, `ClrContextIgnore`); they set `data-clr-context-redact` and `data-clr-context-ignore`, which is what the engine reads. Markup outside Angular templates can carry those attributes itself.
 - Password and file inputs, and fields whose `autocomplete` is `current-password`, `new-password`, `one-time-code` or a `cc-*` token, are always withheld. Redact the other secrets, such as tokens or keys typed into plain text fields.
 - The engine never builds or parses JSON text, so labels and values in any language cannot inject JSON. `snapshot()` returns an object; serialize it with `JSON.stringify` and don't escape the text yourself.
 
@@ -41,7 +43,7 @@ Configure it in the application's root providers, before the service exists: `pr
 | The same, from code rather than a template | `context.publish(element, read)`                          |
 
 ```ts
-import { ClrContext } from '@clr/angular/ai';
+import { ClrContext } from '@clr/angular/experimental/ai';
 
 @Component({
   imports: [ClrContext],

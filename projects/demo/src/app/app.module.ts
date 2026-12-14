@@ -10,7 +10,7 @@ import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
 import { ClarityModule } from '@clr/angular';
-import { ClrContextIgnore } from '@clr/angular/ai';
+import { ClrContextIgnore } from '@clr/angular/experimental/ai';
 
 import { AppComponent } from './app.component';
 import { ROUTING } from './app.routing';

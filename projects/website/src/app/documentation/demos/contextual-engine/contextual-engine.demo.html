@@ -8,7 +8,8 @@
   <app-doc-tab tab="overview">
     <p class="component-summary" id="summary">
       The contextual engine describes the page your user is looking at, so an AI assistant can answer questions about
-      it. One call returns the route, and the controls and content on the page with their labels and state.
+      it. One call returns the route, and the controls and content on the page with their labels and state. It is
+      experimental: its API and import path can change in a minor release.
     </p>
 
     <figure id="architecture" class="clr-mt-24px">
@@ -117,9 +118,9 @@
 
     <h3 data-toc-item id="installing" class="clr-mt-32px" cds-text="section">Step 1: Install</h3>
     <p class="clr-mt-16px" cds-text="body">
-      The engine is the <code cds-text="code">&#64;clr/angular/ai</code> entry point of
+      The engine is the <code cds-text="code">&#64;clr/angular/experimental/ai</code> entry point of
       <code cds-text="code">&#64;clr/angular</code>. If your application already uses Clarity, there is nothing to
-      install. The entry point is experimental: its API can change in a minor release.
+      install. This entry point is experimental: its API and import path can change in a minor release.
     </p>
     <div class="clr-mt-16px">
       <app-code-snippet [code]="installExample" language="bash"></app-code-snippet>

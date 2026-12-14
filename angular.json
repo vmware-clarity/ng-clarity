@@ -223,7 +223,7 @@
               },
               {
                 "glob": "*.schema.json",
-                "input": "projects/angular/ai/contextual/schemas/",
+                "input": "projects/angular/experimental/ai/contextual/schemas/",
                 "output": "/schemas/"
               },
               "projects/website/src/assets"

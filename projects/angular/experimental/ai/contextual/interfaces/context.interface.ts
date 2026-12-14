@@ -5,7 +5,11 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-/** Compact, serializable description of one piece of UI at the moment of the snapshot. */
+/**
+ * Compact, serializable description of one piece of UI at the moment of the snapshot.
+ *
+ * @experimental
+ */
 export interface ClrComponentContext {
   /**
    * ARIA role, e.g. `'dialog'` or `'grid'`; `'generic'` without one, `'text'` for prose, `'frame'` for an iframe, or an
@@ -22,7 +26,11 @@ export interface ClrComponentContext {
   children?: ClrComponentContext[];
 }
 
-/** What a snapshot describes. */
+/**
+ * What a snapshot describes.
+ *
+ * @experimental
+ */
 export interface ClrContextSnapshotOptions {
   /**
    * A CSS selector for the element to describe, resolved like `querySelector`: the first match the snapshot can
@@ -52,7 +60,11 @@ export interface ClrContextSnapshotOptions {
   annotatedOnly?: boolean;
 }
 
-/** The active route, when the application uses the Angular router. */
+/**
+ * The active route, when the application uses the Angular router.
+ *
+ * @experimental
+ */
 export interface ClrRouteContext {
   /** The current router URL, e.g. `/users/42?tab=details`. */
   url: string;
@@ -65,7 +77,11 @@ export interface ClrRouteContext {
   params?: Record<string, string>;
 }
 
-/** A snapshot of the page context, always computed on demand from the live application. */
+/**
+ * A snapshot of the page context, always computed on demand from the live application.
+ *
+ * @experimental
+ */
 export interface ClrPageContext {
   /** Version of the snapshot format; any change to the format comes as a new version. */
   schemaVersion: string;

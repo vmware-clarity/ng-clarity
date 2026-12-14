@@ -1,4 +1,4 @@
-# `@clr/angular/ai`
+# `@clr/angular/experimental/ai`
 
 AI building blocks for Clarity applications, shipped as a secondary entry point of
 `@clr/angular` — available to any application already on a Clarity version that includes it,
@@ -9,6 +9,8 @@ up-to-date context about the page an application is currently showing — the ac
 components rendered right now and their state, as a tree in which every control sits where it is
 on the page, and any semantic annotations the application provides. UI building blocks for AI chat
 surfaces are planned under the same entry point.
+
+> This entry point is experimental: its API and import path can change in a minor release.
 
 ## Quickstart
 
@@ -23,7 +25,7 @@ the node of the element it sits on. It takes a property binding only, so nothing
 
 ```ts
 import { Component } from '@angular/core';
-import { ClrContext } from '@clr/angular/ai';
+import { ClrContext } from '@clr/angular/experimental/ai';
 
 @Component({
   selector: 'app-firewall',

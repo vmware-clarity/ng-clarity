@@ -21,7 +21,11 @@ import {
 import { CLR_PAGE_CONTEXT_SCHEMA_VERSION } from '../schema';
 import { resolveSnapshotOptions, withCallOptions } from '../snapshot-options';
 
-/** Reads the current page for an AI agent: the title, the URL, the route and the rendered components. */
+/**
+ * Reads the current page for an AI agent: the title, the URL, the route and the rendered components.
+ *
+ * @experimental
+ */
 @Injectable({ providedIn: 'root' })
 export class ClrContextService {
   private readonly scope = inject(CLR_CONTEXT_SCOPE);

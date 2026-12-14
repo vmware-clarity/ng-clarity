@@ -30,9 +30,7 @@ if (errors.length) {
   process.exit(1);
 }
 
-// `ai` is also the `@clr/angular/ai` entry point, so only what this script writes is replaced.
-fs.rmSync(path.join(dest, 'skills'), { recursive: true, force: true });
-fs.rmSync(path.join(dest, 'AGENTS.md'), { force: true });
+fs.rmSync(dest, { recursive: true, force: true });
 const referencesDir = path.join(dest, 'skills', skill.name, 'references');
 fs.mkdirSync(referencesDir, { recursive: true });
 
@@ -46,13 +44,14 @@ for (const guide of guides) {
   fs.writeFileSync(path.join(referencesDir, `${guide.name}.md`), guide.body.trimStart());
 }
 
-// The JSON Schemas a backend validates snapshots and operations with, as `@clr/angular/ai/schemas/<file>`.
-const schemasDir = `projects/${lib}/ai/contextual/schemas`;
+// The JSON Schemas a backend validates snapshots and operations with, as `@clr/angular/experimental/ai/schemas/<file>`.
+const schemasDir = `projects/${lib}/experimental/ai/contextual/schemas`;
 if (fs.existsSync(schemasDir)) {
-  fs.rmSync(path.join(dest, 'schemas'), { recursive: true, force: true });
-  fs.mkdirSync(path.join(dest, 'schemas'), { recursive: true });
+  const schemasDest = path.join(process.argv[3] || `dist/clr-${lib}`, 'experimental', 'ai', 'schemas');
+  fs.rmSync(schemasDest, { recursive: true, force: true });
+  fs.mkdirSync(schemasDest, { recursive: true });
   for (const file of fs.readdirSync(schemasDir).filter(name => name.endsWith('.schema.json'))) {
-    fs.copyFileSync(path.join(schemasDir, file), path.join(dest, 'schemas', file));
+    fs.copyFileSync(path.join(schemasDir, file), path.join(schemasDest, file));
   }
 }
 
