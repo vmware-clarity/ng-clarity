@@ -32,7 +32,7 @@ export class DateNavigationService {
   private readonly _hoveredYear = signal<number | undefined>(undefined);
   private readonly _isRangePicker = signal(false);
   private readonly _hasActionButtons = signal(false);
-  private readonly _displayedCalendar = signal<CalendarModel>(undefined);
+  private readonly _displayedCalendar = signal<CalendarModel | undefined>(undefined);
   private _todaysFullDate: Date = new Date();
   private _today!: DayModel;
   private _selectedDayChange = new Subject<DayModel | null | undefined>();
@@ -45,7 +45,7 @@ export class DateNavigationService {
   }
 
   get displayedCalendar(): CalendarModel {
-    return this._displayedCalendar();
+    return this._displayedCalendar() as CalendarModel;
   }
 
   get selectedDay(): DayModel | null | undefined {

@@ -55,7 +55,7 @@ export class ClrDay {
 
   @Input('clrDayView')
   get dayView(): DayViewModel {
-    return this._dayView();
+    return this._dayView() as DayViewModel;
   }
   set dayView(day: DayViewModel) {
     this._dayView.set(day);
@@ -67,11 +67,8 @@ export class ClrDay {
    */
   get isSelected(): boolean {
     const { dayModel, isExcluded } = this.dayView;
-    return (
-      !isExcluded &&
-      (dayModel.isEqual(this._dateNavigationService.selectedDay) ||
-        dayModel.isEqual(this._dateNavigationService.selectedEndDay))
-    );
+    const { selectedDay, selectedEndDay } = this._dateNavigationService;
+    return !isExcluded && !!(selectedDay?.isEqual(dayModel) || selectedEndDay?.isEqual(dayModel));
   }
 
   get dayString(): string {

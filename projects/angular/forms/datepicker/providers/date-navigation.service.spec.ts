@@ -158,7 +158,7 @@ describe('Datepicker', () => {
       });
 
       describe('Subscriptions', () => {
-        let sub: Subscription;
+        let sub: Subscription | undefined;
 
         beforeEach(() => {
           dateNavigationService = new DateNavigationService();

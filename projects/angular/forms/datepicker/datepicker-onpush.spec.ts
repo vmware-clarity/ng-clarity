@@ -141,18 +141,18 @@ class EagerHorizontalHost {
 }
 
 function overlay(): HTMLElement {
-  return document.querySelector('clr-datepicker-view-manager');
+  return document.querySelector('clr-datepicker-view-manager')!;
 }
 
 function dayButton(date: number): HTMLButtonElement {
   // Only buttons of the displayed month: days of the months around it are marked as excluded.
   return Array.from(document.querySelectorAll<HTMLButtonElement>('.day-btn:not(.is-excluded)')).find(
-    button => button.textContent.trim() === String(date)
-  );
+    button => button.textContent!.trim() === String(date)
+  )!;
 }
 
 function hover(date: number) {
-  dayButton(date).closest('clr-day').dispatchEvent(new MouseEvent('mouseenter'));
+  dayButton(date).closest('clr-day')!.dispatchEvent(new MouseEvent('mouseenter'));
 }
 
 function selectedDays(): string[] {
@@ -164,11 +164,11 @@ function inRangeDays(): string[] {
 }
 
 function weekdays(): string[] {
-  return Array.from(document.querySelectorAll('.weekday span')).map(span => span.getAttribute('aria-label'));
+  return Array.from(document.querySelectorAll('.weekday span')).map(span => span.getAttribute('aria-label')!);
 }
 
 function monthTrigger(): HTMLButtonElement {
-  return document.querySelector('.monthpicker-trigger');
+  return document.querySelector('.monthpicker-trigger')!;
 }
 
 describe('Datepicker OnPush views', () => {
@@ -208,7 +208,7 @@ describe('Datepicker OnPush views', () => {
       expect(monthTrigger().textContent.trim()).toBe('Nov');
       expect(dayButton(1)).not.toBe(firstDay);
       // 1 November 2026 is a Sunday, so it is the first cell of the calendar.
-      expect(document.querySelector('.day-btn').textContent.trim()).toBe('1');
+      expect(document.querySelector('.day-btn')!.textContent!.trim()).toBe('1');
     });
 
     it('moves the selection between days while the popover stays open', async () => {
@@ -293,19 +293,19 @@ describe('Datepicker OnPush views', () => {
       document.querySelectorAll<HTMLButtonElement>('.year')[0].click();
       await fixture.whenStable();
       expect(document.querySelector('clr-daypicker')).not.toBeNull();
-      expect(document.querySelector('.yearpicker-trigger').textContent.trim()).toBe('2020');
+      expect(document.querySelector('.yearpicker-trigger')!.textContent!.trim()).toBe('2020');
     });
 
     it('follows clrFirstDayOfWeek while the calendar is open', async () => {
       expect(weekdays()[0]).toBe('Sunday');
-      expect(document.querySelector('.day-btn').textContent.trim()).toBe('27');
+      expect(document.querySelector('.day-btn')!.textContent!.trim()).toBe('27');
 
       fixture.componentInstance.firstDayOfWeek.set(ClrWeekday.Monday);
       await fixture.whenStable();
 
       expect(weekdays()[0]).toBe('Monday');
       // 1 October 2026 is a Thursday, so a Monday-first grid starts on 28 September.
-      expect(document.querySelector('.day-btn').textContent.trim()).toBe('28');
+      expect(document.querySelector('.day-btn')!.textContent!.trim()).toBe('28');
     });
 
     it('shows the action buttons when showActionButtons turns on while open', async () => {
@@ -350,8 +350,8 @@ describe('Datepicker OnPush views', () => {
       dayButton(12).click();
       await fixture.whenStable();
       expect(selectedDays()).toEqual(['5', '12']);
-      expect(document.querySelector('.is-start-range').textContent.trim()).toBe('5');
-      expect(document.querySelector('.is-end-range').textContent.trim()).toBe('12');
+      expect(document.querySelector('.is-start-range')!.textContent!.trim()).toBe('5');
+      expect(document.querySelector('.is-end-range')!.textContent!.trim()).toBe('12');
 
       fixture.destroy();
     });
@@ -368,7 +368,7 @@ describe('Datepicker OnPush views', () => {
       await fixture.whenStable();
 
       expect(selectedDays()).toEqual(['8']);
-      expect(document.querySelector('.is-start-range').textContent.trim()).toBe('8');
+      expect(document.querySelector('.is-start-range')!.textContent!.trim()).toBe('8');
       expect(dayButton(5).getAttribute('aria-selected')).toBe('false');
 
       fixture.destroy();
@@ -384,7 +384,7 @@ describe('Datepicker OnPush views', () => {
       await fixture.whenStable();
       expect(monthTrigger().textContent.trim()).toBe('Oct');
 
-      document.querySelector<HTMLAnchorElement>('.clr-date-range-picker-nav a').click();
+      document.querySelector<HTMLAnchorElement>('.clr-date-range-picker-nav a')!.click();
       await fixture.whenStable();
 
       expect(monthTrigger().textContent.trim()).toBe('Nov');
@@ -403,7 +403,7 @@ describe('Datepicker OnPush views', () => {
       fixture.nativeElement.querySelector('.clr-input-group-icon-action').click();
       await fixture.whenStable();
 
-      expect(document.querySelector('.clr-date-range-picker-nav').textContent.trim()).toBe('Today');
+      expect(document.querySelector('.clr-date-range-picker-nav')!.textContent!.trim()).toBe('Today');
 
       fixture.destroy();
     });
@@ -423,7 +423,7 @@ describe('Datepicker OnPush views', () => {
       await fixture.whenStable();
 
       expect(monthTrigger().textContent.trim()).toBe('Mar');
-      expect(document.querySelector('.yearpicker-trigger').textContent.trim()).toBe('2027');
+      expect(document.querySelector('.yearpicker-trigger')!.textContent!.trim()).toBe('2027');
       expect(selectedDays()).toEqual(['9']);
 
       fixture.destroy();
@@ -449,7 +449,7 @@ describe('Datepicker OnPush views', () => {
       zoneTick(fixture);
 
       expect(containers[0].querySelector('clr-control-error')).not.toBeNull();
-      expect(containers[0].querySelector('.clr-control-container').classList).toContain('clr-error');
+      expect(containers[0].querySelector('.clr-control-container')!.classList).toContain('clr-error');
     });
 
     it('disables the toggle when the host disables the control from code', () => {
@@ -457,7 +457,7 @@ describe('Datepicker OnPush views', () => {
       zoneTick(fixture);
 
       expect(containers[0].classList).toContain('clr-form-control-disabled');
-      expect(containers[0].querySelector<HTMLButtonElement>('.clr-input-group-icon-action').disabled).toBe(true);
+      expect(containers[0].querySelector<HTMLButtonElement>('.clr-input-group-icon-action')!.disabled).toBe(true);
     });
 
     it('disables the toggle when the host binds disabled on the input', () => {
@@ -465,12 +465,12 @@ describe('Datepicker OnPush views', () => {
       zoneTick(fixture);
 
       expect(containers[1].classList).toContain('clr-form-control-disabled');
-      expect(containers[1].querySelector<HTMLButtonElement>('.clr-input-group-icon-action').disabled).toBe(true);
+      expect(containers[1].querySelector<HTMLButtonElement>('.clr-input-group-icon-action')!.disabled).toBe(true);
     });
 
     it('shows the focus ring while the input has focus', async () => {
-      const input: HTMLInputElement = containers[0].querySelector('input');
-      const group = containers[0].querySelector('.clr-input-group');
+      const input: HTMLInputElement = containers[0].querySelector('input')!;
+      const group = containers[0].querySelector('.clr-input-group')!;
 
       input.focus();
       await fixture.whenStable();
@@ -485,7 +485,7 @@ describe('Datepicker OnPush views', () => {
       fixture.componentInstance.showHelper = true;
       zoneTick(fixture);
 
-      expect(containers[0].querySelector('clr-control-helper').textContent).toBe('Pick a date');
+      expect(containers[0].querySelector('clr-control-helper')!.textContent).toBe('Pick a date');
     });
   });
 
@@ -584,14 +584,14 @@ describe('Datepicker OnPush views', () => {
         ClrWeekday.Sunday,
         { minDate: new DayModel(1900, 0, 1), maxDate: new DayModel(2100, 0, 1) }
       );
-      expect(document.querySelector('.day-btn').textContent.trim()).toBe('27');
+      expect(document.querySelector('.day-btn')!.textContent!.trim()).toBe('27');
 
       calendar.calendarViewModel = replacement;
       await fixture.whenStable();
 
       expect(calendar.calendarViewModel).toBe(replacement);
       // 1 January 2020 is a Wednesday, so a Sunday-first grid starts on 29 December.
-      expect(document.querySelector('.day-btn').textContent.trim()).toBe('29');
+      expect(document.querySelector('.day-btn')!.textContent!.trim()).toBe('29');
       fixture.destroy();
     });
 
@@ -600,15 +600,15 @@ describe('Datepicker OnPush views', () => {
       await fixture.whenStable();
       fixture.nativeElement.querySelector('.clr-input-group-icon-action').click();
       await fixture.whenStable();
-      document.querySelector<HTMLButtonElement>('.yearpicker-trigger').click();
+      document.querySelector<HTMLButtonElement>('.yearpicker-trigger')!.click();
       await fixture.whenStable();
       const yearpicker: ClrYearpicker = fixture.debugElement.query(By.directive(ClrYearpicker)).componentInstance;
-      expect(document.querySelector('.year-range').textContent.trim()).toBe('2020 - 2029');
+      expect(document.querySelector('.year-range')!.textContent!.trim()).toBe('2020 - 2029');
 
       yearpicker.nextDecade();
       await fixture.whenStable();
 
-      expect(document.querySelector('.year-range').textContent.trim()).toBe('2030 - 2039');
+      expect(document.querySelector('.year-range')!.textContent!.trim()).toBe('2030 - 2039');
       fixture.destroy();
     });
   });
