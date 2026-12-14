@@ -622,7 +622,7 @@ export class ClrDatagridColumnSeparator implements AfterViewInit, OnDestroy {
 }
 
 // @public (undocumented)
-export class ClrDatagridColumnToggle implements OnDestroy {
+export class ClrDatagridColumnToggle {
     constructor(commonStrings: ClrCommonStringsService, columnsService: ColumnsService, popoverService: ClrPopoverService);
     // (undocumented)
     allColumnsSelected(): void;
@@ -635,8 +635,6 @@ export class ClrDatagridColumnToggle implements OnDestroy {
     get hasOnlyOneVisibleColumn(): boolean;
     // (undocumented)
     get hideableColumnStates(): ColumnState[];
-    // @deprecated (undocumented)
-    ngOnDestroy(): void;
     // (undocumented)
     get openState(): boolean;
     set openState(open: boolean);
@@ -1051,8 +1049,8 @@ export class ClrDatagridPlaceholder<T = any> {
 }
 
 // @public (undocumented)
-export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContentInit, AfterViewInit {
-    constructor(selection: Selection_2<T>, rowActionService: RowActionService, globalExpandable: ExpandableRowsCount, expand: DatagridIfExpandService, detailService: DetailService, displayMode: DisplayModeService, vcr: ViewContainerRef, renderer: Renderer2, el: ElementRef<HTMLElement>, commonStrings: ClrCommonStringsService, items: Items, columnsService: ColumnsService, document: any);
+export class ClrDatagridRow<T = any> implements OnChanges, AfterContentInit, AfterViewInit {
+    constructor(selection: Selection_2<T>, rowActionService: RowActionService, globalExpandable: ExpandableRowsCount, expand: DatagridIfExpandService, detailService: DetailService, displayMode: DisplayModeService, vcr: ViewContainerRef, el: ElementRef<HTMLElement>, commonStrings: ClrCommonStringsService, items: Items, columnsService: ColumnsService, document: any);
     // (undocumented)
     _calculatedCells: ViewContainerRef;
     // (undocumented)
@@ -1122,8 +1120,6 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
     ngAfterContentInit(): void;
     // (undocumented)
     ngAfterViewInit(): void;
-    // @deprecated (undocumented)
-    ngDoCheck(): void;
     // (undocumented)
     ngOnChanges(changes: SimpleChanges): void;
     // (undocumented)
@@ -1230,7 +1226,7 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
         optional: true;
     }, {
         optional: true;
-    }, null, null, null, null, {
+    }, null, null, null, {
         optional: true;
     }, {
         optional: true;
@@ -2437,7 +2433,7 @@ export class WrappedRow implements AfterViewInit, OnDestroy {
 
 // Warnings were encountered during analysis:
 //
-// dist/clr-angular/types/clr-angular-data-datagrid.d.ts:1890:5 - (ae-forgotten-export) The symbol "i1_2" needs to be exported by the entry point clr-angular-data.d.ts
+// dist/clr-angular/types/clr-angular-data-datagrid.d.ts:1885:5 - (ae-forgotten-export) The symbol "i1_2" needs to be exported by the entry point clr-angular-data.d.ts
 
 // (No @packageDocumentation comment for this package)
 

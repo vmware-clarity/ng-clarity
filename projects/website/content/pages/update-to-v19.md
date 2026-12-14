@@ -138,6 +138,17 @@ This affects:
   and `ResponsiveNavigationService` to close it (for example `closeAllNavs()`).
 - `clr-combobox` no longer adds the `aria-required` class on its host. It had no styles.
 
+## OnPush datagrid
+
+The following members have been removed:
+
+- The unused `Renderer2` argument of the `ClrDatagridRow` constructor, and `ClrDatagridRow.ngDoCheck()`. Remove
+  `super.ngDoCheck()` calls from subclasses.
+- `ClrDatagridColumnToggle.ngOnDestroy()`. Remove `super.ngOnDestroy()` calls from subclasses.
+
+Inputs and fields that the datagrid renders became accessors, so values written from code render under OnPush. This is
+source compatible unless a subclass redeclares one of them as a field.
+
 ## Datagrid Filters (Addons)
 
 Three `DatagridFiltersStrings` keys from `@clr/addons/datagrid-filters` have been removed, because the filter bar no

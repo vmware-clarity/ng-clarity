@@ -13,7 +13,6 @@ import {
   Component,
   computed,
   ContentChildren,
-  DoCheck,
   DOCUMENT,
   ElementRef,
   EmbeddedViewRef,
@@ -26,7 +25,6 @@ import {
   Optional,
   Output,
   QueryList,
-  Renderer2,
   signal,
   SimpleChanges,
   TemplateRef,
@@ -79,7 +77,7 @@ let nbRow = 0;
   standalone: false,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContentInit, AfterViewInit {
+export class ClrDatagridRow<T = any> implements OnChanges, AfterContentInit, AfterViewInit {
   @Output('clrDgSelectedChange') selectedChanged = new EventEmitter<boolean>(false);
   @Output('clrDgExpandedChange') expandedChange = new EventEmitter<boolean>(false);
 
@@ -168,9 +166,6 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
     @Optional() public detailService: DetailService,
     @Optional() private displayMode: DisplayModeService,
     private vcr: ViewContainerRef,
-    // Deprecated and not used anymore, the replaced state is a host class binding. Kept so that classes extending the
-    // row that call `super(...)` still compile; it will be removed in the next major version.
-    renderer: Renderer2,
     public el: ElementRef<HTMLElement>,
     public commonStrings: ClrCommonStringsService,
     @Optional() private items: Items,
@@ -395,14 +390,6 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
   ngOnInit() {
     this.wrappedInjector = new HostWrapper(WrappedRow, this.vcr);
     this.selection.lockItem(this.item, this.clrDgSelectable === false);
-  }
-
-  /**
-   * @deprecated Nothing is checked here anymore, the row reads signals instead. Kept so that classes extending
-   * the row that call it still compile. Will be removed in the next major version.
-   */
-  ngDoCheck() {
-    // Intentionally empty.
   }
 
   ngAfterContentInit() {
