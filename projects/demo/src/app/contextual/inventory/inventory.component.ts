@@ -7,7 +7,11 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrModalModule } from '@clr/angular/modal';
 import { ClrContext } from '@clr/angular/experimental/ai';
 
 import { DEMO_HOSTS, DemoHost } from '../hosts';
@@ -17,7 +21,15 @@ import { DEMO_HOSTS, DemoHost } from '../hosts';
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'clr-context-inventory',
   standalone: true,
-  imports: [FormsModule, ClarityModule, ClrContext],
+  imports: [
+    FormsModule,
+    ClrAlertModule,
+    ClrDatagridModule,
+    ClrCommonFormsModule,
+    ClrInputModule,
+    ClrModalModule,
+    ClrContext,
+  ],
   templateUrl: './inventory.component.html',
 })
 export class ContextInventoryComponent {

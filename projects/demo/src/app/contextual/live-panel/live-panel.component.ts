@@ -7,7 +7,8 @@
 
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrSelectModule } from '@clr/angular/forms/select';
 import {
   ClrContextIgnore,
   ClrContextService,
@@ -36,7 +37,7 @@ type Profile = keyof typeof PROFILES;
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'clr-context-live-panel',
   standalone: true,
-  imports: [FormsModule, ClarityModule, ClrContextIgnore, SnapshotViewComponent],
+  imports: [FormsModule, ClrCommonFormsModule, ClrSelectModule, ClrContextIgnore, SnapshotViewComponent],
   templateUrl: './live-panel.component.html',
   styleUrls: ['./live-panel.component.scss'],
 })

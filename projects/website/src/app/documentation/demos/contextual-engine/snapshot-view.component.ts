@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { ClarityModule } from '@clr/angular';
+import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
 
 /** One property or array item of the snapshot, as a tree node. */
 export interface JsonTreeNode {
@@ -32,7 +32,7 @@ const SUMMARIZED_KEYS = new Set(['type', 'label', 'element']);
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'clr-snapshot-view',
   standalone: true,
-  imports: [ClarityModule],
+  imports: [ClrTreeViewModule],
   templateUrl: './snapshot-view.component.html',
   styleUrls: ['./snapshot-view.component.scss'],
 })

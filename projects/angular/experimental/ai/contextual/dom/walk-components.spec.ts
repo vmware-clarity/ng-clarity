@@ -9,7 +9,13 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { ClarityModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrModalModule } from '@clr/angular/modal';
+import { ClrSelectModule } from '@clr/angular/forms/select';
+import { ClrTabsModule } from '@clr/angular/layout/tabs';
 
 import { ClrComponentContext, ClrContextSnapshotOptions } from '../interfaces/context.interface';
 import { ResolvedSnapshotOptions, resolveSnapshotOptions } from '../snapshot-options';
@@ -152,7 +158,17 @@ describe('DOM context collector - Clarity Angular components', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [ClarityModule, FormsModule, NoopAnimationsModule],
+      imports: [
+        ClrAlertModule,
+        ClrDatagridModule,
+        ClrCommonFormsModule,
+        ClrInputModule,
+        ClrModalModule,
+        ClrSelectModule,
+        ClrTabsModule,
+        FormsModule,
+        NoopAnimationsModule,
+      ],
       declarations: [TestComponent],
     });
     fixture = TestBed.createComponent(TestComponent);
@@ -280,7 +296,17 @@ describe('DOM context collector - equivalence across rendering surfaces', () => 
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [ClarityModule, FormsModule, NoopAnimationsModule],
+      imports: [
+        ClrAlertModule,
+        ClrDatagridModule,
+        ClrCommonFormsModule,
+        ClrInputModule,
+        ClrModalModule,
+        ClrSelectModule,
+        ClrTabsModule,
+        FormsModule,
+        NoopAnimationsModule,
+      ],
       declarations: [TestComponent],
     });
     fixture = TestBed.createComponent(TestComponent);
