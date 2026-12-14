@@ -44,7 +44,7 @@ export class VerticalNavAcceptance {
   label = 'Consumer home';
   collapsed = false;
   groupExpanded = false;
-  @ViewChild(ClrVerticalNav) nav: ClrVerticalNav;
+  @ViewChild(ClrVerticalNav) nav!: ClrVerticalNav;
 
   later(change: () => void) {
     setTimeout(change, 25);
