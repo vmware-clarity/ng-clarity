@@ -7,15 +7,15 @@
 
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ClrFormsModule } from '@clr/angular/forms';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrIcon } from '@clr/angular/icon';
 import {
-  ClrCommonFormsModule,
-  ClrFormsModule,
-  ClrIcon,
+  ClrPopoverCommonModule,
   ClrPopoverContent,
-  ClrPopoverModuleNext,
   ClrPopoverPosition,
   ClrPopoverService,
-} from '@clr/angular';
+} from '@clr/angular/popover/common';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -33,13 +33,17 @@ const HTML = `
 
 const CODE = `
 import { Component } from '@angular/core';
-import { ClrPopoverPosition, ClrPopoverService, ClrPopoverModuleNext } from '@clr/angular';
+import {
+  ClrPopoverPosition,
+  ClrPopoverService,
+  ClrPopoverCommonModule,
+} from '@clr/angular/popover/common';
 
 @Component({
   selector: 'app-popover-positions',
   templateUrl: './popover-positions.component.html',
   providers: [ClrPopoverService],
-  imports: [ClrPopoverModuleNext],
+  imports: [ClrPopoverCommonModule],
 })
 export class PopoverPositionsComponent {
   open = false;
@@ -60,7 +64,7 @@ export class PopoverPositionsComponent {
     ClrCommonFormsModule,
     ClrFormsModule,
     FormsModule,
-    ClrPopoverModuleNext,
+    ClrPopoverCommonModule,
     StackblitzExampleComponent,
   ],
 })

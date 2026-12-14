@@ -8,13 +8,30 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrAccordionModule } from '@clr/angular/accordion';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrStackViewModule } from '@clr/angular/data/stack-view';
+import { ClrModalModule } from '@clr/angular/modal';
+import { ClrSignpostModule } from '@clr/angular/popover/signpost';
+import { ClrTooltipModule } from '@clr/angular/popover/tooltip';
+import { ClrWizardModule } from '@clr/angular/wizard';
 
 import { OverlayClippingDemo } from './overlay-clipping.demo';
 import { ROUTING } from './overlay-clipping.routing';
 
 @NgModule({
-  imports: [CommonModule, FormsModule, ClarityModule, ROUTING],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ClrAccordionModule,
+    ClrDatagridModule,
+    ClrModalModule,
+    ClrSignpostModule,
+    ClrStackViewModule,
+    ClrTooltipModule,
+    ClrWizardModule,
+    ROUTING,
+  ],
   declarations: [OverlayClippingDemo],
   exports: [OverlayClippingDemo],
 })

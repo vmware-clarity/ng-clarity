@@ -5,6 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+// Importing from the @clr/angular root is deprecated since v19. Import from the entry points instead,
+// e.g. `@clr/angular/data/datagrid`. TypeScript does not report @deprecated on `export *`, so this is a comment.
 export * from './clr-angular.module';
 
 export * from '@clr/angular/button';

@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrSelectedState } from '@clr/angular';
+import { ClrSelectedState } from '@clr/angular/data/tree-view';
 
 export interface Permissions {
   type: string;

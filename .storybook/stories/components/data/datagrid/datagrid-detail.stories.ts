@@ -5,7 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrConditionalModule, ClrDatagridDetail, ClrDatagridModule, SelectionType } from '@clr/angular';
+import { ClrDatagridDetail, ClrDatagridModule, SelectionType } from '@clr/angular/data/datagrid';
+import { ClrConditionalModule } from '@clr/angular/utils/conditional';
 import { type Meta, moduleMetadata, type StoryContext, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { ELECTRONEGATIVITY_STYLES, selectionTypeArgType } from '@storybook-helpers/datagrid.helpers';
@@ -308,6 +309,8 @@ export const HiddenDetailButton: Story = {
 };
 
 async function openDetail({ canvasElement, userEvent }: StoryContext) {
-  const detailCaretButton = await canvasElement.querySelector<HTMLButtonElement>('button.datagrid-detail-caret-button');
+  const detailCaretButton = (await canvasElement.querySelector(
+    'button.datagrid-detail-caret-button'
+  )) as HTMLButtonElement;
   await userEvent.click(detailCaretButton);
 }

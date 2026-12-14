@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
-import { ClrWizard } from '@clr/angular';
+import { ClrWizard } from '@clr/angular/wizard';
 
 @Component({
   selector: 'clr-wizard-step-error',
@@ -15,6 +15,6 @@ import { ClrWizard } from '@clr/angular';
   standalone: false,
 })
 export class WizardStepErrorDemo {
-  @ViewChild('wizard') wizard: ClrWizard;
+  @ViewChild('wizard') wizard!: ClrWizard;
   open = false;
 }

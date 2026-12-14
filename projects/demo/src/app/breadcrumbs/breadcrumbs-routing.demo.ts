@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
-import { BreadcrumbItem } from '@clr/angular';
+import { BreadcrumbItem } from '@clr/angular/layout/breadcrumbs';
 import { Observable } from 'rxjs';
 import { filter, map, startWith } from 'rxjs/operators';
 

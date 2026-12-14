@@ -91,7 +91,7 @@ const unselectableRow = `
 const componentTS = `
 import { CommonModule, DatePipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { ClrDatagridModule } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
 import { Inventory } from './inventory/inventory';
 import { User } from './inventory/user';
 
@@ -181,7 +181,7 @@ import { DatePipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { Inventory } from './inventory/inventory';
 import { User } from './inventory/user';
-import { ClrDatagridModule } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
 
 @Component({
   selector: 'app-example',
