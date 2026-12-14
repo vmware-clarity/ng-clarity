@@ -8,7 +8,7 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrComboboxModule } from '@clr/angular';
+import { ClrComboboxModule } from '@clr/angular/forms/combobox';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -33,7 +33,7 @@ const basicComponent = `
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrComboboxModule } from '@clr/angular';
+import { ClrComboboxModule } from '@clr/angular/forms/combobox';
 
 @Component({
   selector: 'app-example',

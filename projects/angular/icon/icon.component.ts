@@ -22,7 +22,6 @@ import { Subscription } from 'rxjs';
 
 import { ClarityIcons } from './icon.service';
 import { Directions, Orientations, StatusTypes } from './interfaces/icon.interfaces';
-import { GlobalStateService } from './services/global.service';
 import { IconHtmlPipe } from './utils/icon-html.pipe';
 import { pxToRem, updateIconSizeStyle } from './utils/icon.classnames';
 import { getIconBadgeSVG, getIconSVG } from './utils/icon.svg-helpers';
@@ -167,8 +166,8 @@ export class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
   ngOnInit() {
     this.updateIcon(); // Initial render
 
-    this.subscription = GlobalStateService.stateUpdates.subscribe(update => {
-      if (update.key === 'iconRegistry' && ClarityIcons.getIconShape(this.shape) && this._priorShape !== this.shape) {
+    this.subscription = ClarityIcons.updates.subscribe(() => {
+      if (ClarityIcons.getIconShape(this.shape) && this._priorShape !== this.shape) {
         this._priorShape = this.shape;
         this.updateIcon();
       }

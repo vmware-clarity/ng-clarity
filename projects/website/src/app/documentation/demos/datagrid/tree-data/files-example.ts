@@ -7,7 +7,7 @@
 
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnDestroy, signal } from '@angular/core';
-import { ClrDatagridModule, ClrDatagridStateInterface } from '@clr/angular';
+import { ClrDatagridModule, ClrDatagridStateInterface } from '@clr/angular/data/datagrid';
 import { Observable, of, Subscription } from 'rxjs';
 import { delay } from 'rxjs/operators';
 

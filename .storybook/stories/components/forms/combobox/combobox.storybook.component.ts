@@ -8,7 +8,8 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrComboboxModule, ClrLoadingModule } from '@clr/angular';
+import { ClrComboboxModule } from '@clr/angular/forms/combobox';
+import { ClrLoadingModule } from '@clr/angular/utils/loading';
 import { elements } from '@storybook-helpers/elements.data';
 
 interface OptionGroup {
@@ -31,7 +32,7 @@ interface OptionGroup {
         [placeholder]="placeholder"
         [id]="id"
         [clrLoading]="clrLoading"
-        [clrComboboxIdentityFn]="useIdentityFn ? identityBySymbol : undefined"
+        [clrComboboxIdentityFn]="useIdentityFn ? identityBySymbol : identityByItem"
         [ngModel]="clrMulti ? multiModel : singleModel"
         (ngModelChange)="onModelChange($event)"
         (clrInputChange)="clrInputChange.emit($event)"
@@ -50,7 +51,7 @@ interface OptionGroup {
                 <ng-template
                   clrOptionItems
                   [clrOptionItemsOf]="group.options"
-                  [clrOptionItemsField]="objectValues ? 'symbol' : undefined"
+                  [clrOptionItemsField]="objectValues ? 'symbol' : ''"
                   let-option
                 >
                   <clr-option [clrValue]="objectValues ? option : option.symbol">
@@ -66,7 +67,7 @@ interface OptionGroup {
             <ng-template
               clrOptionItems
               [clrOptionItemsOf]="elements"
-              [clrOptionItemsField]="objectValues ? 'name' : undefined"
+              [clrOptionItemsField]="objectValues ? 'name' : ''"
               let-element
             >
               <clr-option [clrValue]="objectValues ? element : element.symbol">
@@ -141,6 +142,7 @@ export class StorybookComboboxComponent {
     }, []);
 
   identityBySymbol = (item: { symbol?: string }) => item?.symbol;
+  identityByItem = (item: unknown) => item;
 
   elementResolver = (input: string) => ({
     name: input,

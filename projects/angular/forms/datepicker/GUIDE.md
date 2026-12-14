@@ -19,7 +19,8 @@ From the [date picker guidance](https://guidance.clarity.design/1010):
 ## Setup
 
 ```ts
-import { ClrDatepickerModule, ClrFormsModule } from '@clr/angular';
+import { ClrFormsModule } from '@clr/angular/forms';
+import { ClrDatepickerModule } from '@clr/angular/forms/datepicker';
 
 @Component({ imports: [ReactiveFormsModule, ClrFormsModule] }) // ClrFormsModule includes ClrDatepickerModule
 ```

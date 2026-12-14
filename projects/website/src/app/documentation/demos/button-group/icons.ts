@@ -15,7 +15,7 @@ import {
   ellipsisHorizontalIcon,
   homeIcon,
   userIcon,
-} from '@clr/angular';
+} from '@clr/angular/icon';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 

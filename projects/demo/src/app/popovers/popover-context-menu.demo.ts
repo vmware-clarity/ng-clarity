@@ -6,12 +6,12 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrPopoverModuleNext, ClrPopoverService } from '@clr/angular';
+import { ClrPopoverCommonModule, ClrPopoverService } from '@clr/angular/popover/common';
 
 @Component({
   selector: 'clr-popover-context-menu-demo',
   standalone: true,
-  imports: [ClrPopoverModuleNext],
+  imports: [ClrPopoverCommonModule],
   providers: [ClrPopoverService],
   styleUrls: ['./popovers.demo.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -40,7 +40,7 @@ import { ClrPopoverModuleNext, ClrPopoverService } from '@clr/angular';
 })
 export class PopoverContextMenuDemo {
   contextMenuOpen = false;
-  contextMenuPoint: { x: number; y: number } | null = null;
+  contextMenuPoint = { x: 0, y: 0 };
 
   constructor(private popoverService: ClrPopoverService) {}
 
