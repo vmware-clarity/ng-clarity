@@ -138,6 +138,12 @@ This affects:
   and `ResponsiveNavigationService` to close it (for example `closeAllNavs()`).
 - `clr-combobox` no longer adds the `aria-required` class on its host. It had no styles.
 
+## OnPush vertical nav
+
+The `ClrVerticalNavLink` constructor no longer takes the unused `ChangeDetectorRef` argument. A subclass passes only the
+host `ElementRef` and the `VerticalNavGroupService` to `super()`. `ClrVerticalNav.toggleLabel` became an accessor. This
+is source compatible unless a subclass redeclares it as a field.
+
 ## Datagrid Filters (Addons)
 
 Three `DatagridFiltersStrings` keys from `@clr/addons/datagrid-filters` have been removed, because the filter bar no

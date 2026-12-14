@@ -5,15 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import {
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  ElementRef,
-  Inject,
-  OnDestroy,
-  Optional,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, Inject, OnDestroy, Optional } from '@angular/core';
 import { fromEvent, Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
@@ -38,8 +30,6 @@ export class ClrVerticalNavLink implements OnDestroy {
 
   constructor(
     host: ElementRef<HTMLElement>,
-    /** @deprecated Unused; kept for constructor signature compatibility. To be removed in a future major version. */
-    ref: ChangeDetectorRef,
     @Optional() @Inject(VerticalNavGroupService) navGroupService: VerticalNavGroupService | null
   ) {
     // Note: since the `VerticalNavGroupService` is an optional provider, we'll setup the event

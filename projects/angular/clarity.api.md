@@ -8070,14 +8070,13 @@ export class ClrVerticalNavIcon implements OnDestroy {
 
 // @public (undocumented)
 export class ClrVerticalNavLink implements OnDestroy {
-    constructor(host: ElementRef<HTMLElement>,
-    ref: ChangeDetectorRef, navGroupService: VerticalNavGroupService | null);
+    constructor(host: ElementRef<HTMLElement>, navGroupService: VerticalNavGroupService | null);
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrVerticalNavLink, "[clrVerticalNavLink]", never, {}, {}, never, ["[clrVerticalNavIcon]", "*"], false, never>;
     // (undocumented)
-    static ɵfac: i0.ɵɵFactoryDeclaration<ClrVerticalNavLink, [null, null, {
+    static ɵfac: i0.ɵɵFactoryDeclaration<ClrVerticalNavLink, [null, {
         optional: true;
     }]>;
 }
