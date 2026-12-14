@@ -71,12 +71,12 @@ class NestedBlocks {}
   standalone: false,
 })
 class ZonelessStackViewHost {
-  @ViewChild('imperative') imperativeBlock: ClrStackBlock;
-  @ViewChild('imperativeChild') imperativeChild: ClrStackBlock;
+  @ViewChild('imperative') imperativeBlock!: ClrStackBlock;
+  @ViewChild('imperativeChild') imperativeChild!: ClrStackBlock;
 
-  readonly headerLevel = signal<1 | 2>(null);
+  readonly headerLevel = signal<1 | 2 | null>(null);
   readonly expanded = signal(false);
-  readonly labelId = signal<string>(undefined);
+  readonly labelId = signal<string | undefined>(undefined);
   readonly content = signal('Parent content');
   readonly showChild = signal(false);
   readonly showNested = signal(false);
@@ -212,7 +212,7 @@ describe('ClrStackView (zoneless, OnPush host)', () => {
     await fixture.whenStable();
 
     expect(element('.parent').classList).toContain('stack-block-changed');
-    expect(label('.parent').querySelector('.clr-sr-only').textContent).toBe('Value changed.');
+    expect(label('.parent').querySelector('.clr-sr-only')!.textContent).toBe('Value changed.');
 
     // An expanded parent shows the change on the child itself.
     host.expanded.set(true);
@@ -262,7 +262,7 @@ describe('ClrStackView (zoneless, OnPush host)', () => {
     await fixture.whenStable();
 
     expect(element('.imperative').classList).toContain('stack-block-changed');
-    expect(label('.imperative').querySelector('.clr-sr-only').textContent).toBe('Value changed.');
+    expect(label('.imperative').querySelector('.clr-sr-only')!.textContent).toBe('Value changed.');
 
     host.imperativeChild.setChangedValue = false;
     await fixture.whenStable();
@@ -275,12 +275,12 @@ describe('ClrStackView (zoneless, OnPush host)', () => {
     await fixture.whenStable();
     host.childChanged.set(true);
     await fixture.whenStable();
-    expect(label('.parent').querySelector('.clr-sr-only').textContent).toBe('Value changed.');
+    expect(label('.parent').querySelector('.clr-sr-only')!.textContent).toBe('Value changed.');
 
     TestBed.inject(ClrCommonStringsService).localize({ stackViewChanged: 'Changed value.' });
     await fixture.whenStable();
 
-    expect(label('.parent').querySelector('.clr-sr-only').textContent).toBe('Changed value.');
+    expect(label('.parent').querySelector('.clr-sr-only')!.textContent).toBe('Changed value.');
   });
 
   it('renders expanded state set on the block instance, as the lazy loading example does', async () => {
