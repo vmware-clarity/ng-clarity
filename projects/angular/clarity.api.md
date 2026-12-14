@@ -4909,7 +4909,7 @@ export class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
     el: ElementRef<HTMLElement>;
     // (undocumented)
     get flip(): Orientations | undefined;
-    set flip(value: Orientations | string | undefined);
+    set flip(value: Orientations | string | null | undefined);
     // (undocumented)
     iconSVG: string;
     get innerOffset(): number | undefined;
