@@ -7,15 +7,15 @@
 
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrCommonFormsModule } from '@clr/angular/forms/common';
-import { ClrInputModule } from '@clr/angular/forms/input';
-import { ClrNumberInputModule } from '@clr/angular/forms/number-input';
 import {
   ClrContextIgnore,
   ClrContextService,
   ClrContextSnapshotOptions,
   ClrPageContext,
 } from '@clr/angular/experimental/ai';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrNumberInputModule } from '@clr/angular/forms/number-input';
 
 import { SnapshotViewComponent } from './snapshot-view.component';
 
@@ -41,6 +41,8 @@ export class ContextPlaygroundComponent implements OnInit {
   bytes = 0;
   nodes = 0;
   truncated = false;
+  /** The browser's message for an invalid selector, typed so far. */
+  error = '';
   optionsJson = '{}';
 
   constructor(private readonly contextEngine: ClrContextService) {}
@@ -70,8 +72,16 @@ export class ContextPlaygroundComponent implements OnInit {
 
   run(): void {
     const options = this.currentOptions();
-    const snapshot = this.contextEngine.snapshot(options);
     this.optionsJson = JSON.stringify(options, null, 2);
+    let snapshot: ClrPageContext;
+    try {
+      snapshot = this.contextEngine.snapshot(options);
+    } catch (error) {
+      // `snapshot()` throws a SyntaxError for an invalid selector, such as one the user is still typing.
+      this.error = error instanceof Error ? error.message : String(error);
+      return;
+    }
+    this.error = '';
     this.snapshot = snapshot;
     this.bytes = JSON.stringify(snapshot).length;
     this.nodes = snapshot.components.reduce((total, node) => total + countNodes(node), 0);

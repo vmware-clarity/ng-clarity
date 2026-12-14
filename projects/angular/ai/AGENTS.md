@@ -1,4 +1,4 @@
-<!-- clarity:start -->
+<!-- clarity:start — managed by Clarity; edits inside this block are overwritten -->
 
 ## Clarity Design System (`@clr/angular`)
 

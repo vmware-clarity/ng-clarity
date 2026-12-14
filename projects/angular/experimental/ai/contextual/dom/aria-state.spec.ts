@@ -150,6 +150,10 @@ describe('ariaState', () => {
     expect(stateOf('<a href="/clusters/42">x</a>').href).toBe('/clusters/42');
   });
 
+  it('reports an href without its query string and fragment, which may carry tokens', () => {
+    expect(stateOf('<a href="/reset?token=abc#t">x</a>').href).toBe('/reset');
+  });
+
   it('reports no href for an element that has none', () => {
     expect('href' in stateOf('<button>x</button>')).toBe(false);
   });
@@ -186,6 +190,13 @@ describe('ariaState', () => {
 
       expect(state.value).toBeUndefined();
       expect(JSON.stringify(state)).not.toContain('hunter2');
+    });
+
+    it('never reports a ClrPassword value while the password is shown', () => {
+      const state = stateOf('<input clrPassword type="text" value="hunter2" />');
+
+      expect(state.value).toBeUndefined();
+      expect(state.redacted).toBe(true);
     });
 
     it('says a value is withheld rather than silently omitting it', () => {

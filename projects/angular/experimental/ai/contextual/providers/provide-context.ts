@@ -26,6 +26,7 @@ export const CLR_CONTEXT_SCOPE = new InjectionToken<ClrContextSnapshotOptions>('
  * `annotatedOnly` and adds to the exclusions.
  *
  * @experimental
+ * @beta
  */
 export function provideClrContext(scope: ClrContextSnapshotOptions): EnvironmentProviders {
   return makeEnvironmentProviders([{ provide: CLR_CONTEXT_SCOPE, useValue: scope }]);

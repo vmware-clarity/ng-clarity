@@ -22,7 +22,7 @@ import {
   VALUELESS_INPUT_TYPES,
 } from './tables/aria';
 import { CONTENT_ROLES } from './tables/roles';
-import { accessibleText, referencedText, truncate } from './text';
+import { accessibleText, referencedText, truncate, withoutQueryAndFragment } from './text';
 import { isHiddenFromContext, isRedactedWithin } from './visibility';
 import { mapTree } from '../tree';
 
@@ -136,7 +136,7 @@ function assignNativeState(element: Element, state: Record<string, unknown>): vo
     state.maxlength = maxLength;
   }
 
-  const href = element.getAttribute('href');
+  const href = withoutQueryAndFragment(element.getAttribute('href') ?? '');
   if (href) {
     state.href = truncate(href, MAX_TEXT_LENGTH);
   }
@@ -210,7 +210,8 @@ function assignValueState(
 
 /** Whether this control's value must be withheld, whatever the caller asked for. */
 export function isRedacted(element: Element, insideRedactedRegion: boolean): boolean {
-  if (insideRedactedRegion) {
+  // ClrPassword switches `type` to `text` while the user shows the password.
+  if (insideRedactedRegion || element.hasAttribute('clrpassword')) {
     return true;
   }
   const type = element.getAttribute('type')?.toLowerCase();

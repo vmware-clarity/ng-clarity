@@ -84,7 +84,8 @@
     <p class="clr-mt-16px" cds-text="body">
       Your own code gets the page as the user sees it, including the values in its fields. Only passwords, file inputs
       and fields whose <code cds-text="code">autocomplete</code> names a credential or a payment card are withheld
-      automatically. Before a snapshot goes to a model:
+      automatically, and URLs lose their query string and fragment, which may carry tokens. Before a snapshot goes to a
+      model:
     </p>
     <ul class="list" cds-text="body" cds-layout="m-t:md m-l:lg">
       <li>

@@ -9,13 +9,13 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { ClrAlertModule } from '@clr/angular/emphasis/alert';
 import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
 import { ClrInputModule } from '@clr/angular/forms/input';
-import { ClrModalModule } from '@clr/angular/modal';
 import { ClrSelectModule } from '@clr/angular/forms/select';
 import { ClrTabsModule } from '@clr/angular/layout/tabs';
+import { ClrModalModule } from '@clr/angular/modal';
 
 import { ClrComponentContext, ClrContextSnapshotOptions } from '../interfaces/context.interface';
 import { ResolvedSnapshotOptions, resolveSnapshotOptions } from '../snapshot-options';

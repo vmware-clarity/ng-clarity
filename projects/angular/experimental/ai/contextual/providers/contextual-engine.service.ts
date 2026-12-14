@@ -11,6 +11,7 @@ import { ActivatedRouteSnapshot, Router } from '@angular/router';
 
 import { CLR_CONTEXT_SCOPE } from './provide-context';
 import { ClrAnnotationReader } from '../dom/element-context';
+import { withoutQueryAndFragment } from '../dom/text';
 import { collectContextTreeWithin } from '../dom/walk';
 import {
   ClrComponentContext,
@@ -25,6 +26,7 @@ import { resolveSnapshotOptions, withCallOptions } from '../snapshot-options';
  * Reads the current page for an AI agent: the title, the URL, the route and the rendered components.
  *
  * @experimental
+ * @beta
  */
 @Injectable({ providedIn: 'root' })
 export class ClrContextService {
@@ -43,10 +45,18 @@ export class ClrContextService {
   publish(element: Element, read: () => Partial<ClrComponentContext> | null | undefined): () => void {
     const reader: ClrAnnotationReader = () => read() ?? null;
     this.annotations.set(element, reader);
-    return () => this.annotations.delete(element);
+    return () => {
+      // Another publisher may have taken the element since; its annotation stays.
+      if (this.annotations.get(element) === reader) {
+        this.annotations.delete(element);
+      }
+    };
   }
 
-  /** A fresh snapshot of the page, with `scope` applied over the configured one. */
+  /**
+   * A fresh snapshot of the page, with `scope` applied over the configured one.
+   * Throws the browser's SyntaxError when `root` or an `excludeSelectors` entry is not a valid CSS selector.
+   */
   snapshot(scope?: ClrContextSnapshotOptions): ClrPageContext {
     const snapshot: ClrPageContext = {
       schemaVersion: CLR_PAGE_CONTEXT_SCHEMA_VERSION,
@@ -59,7 +69,7 @@ export class ClrContextService {
       snapshot.route = route;
     }
     if (isPlatformBrowser(this.platformId)) {
-      snapshot.url = this.document.location.href;
+      snapshot.url = withoutQueryAndFragment(this.document.location.href);
       const resolved = resolveSnapshotOptions(withCallOptions(this.scope, scope));
       const tree = collectContextTreeWithin(this.document, resolved, this.annotations);
       snapshot.components = tree.components;
@@ -67,7 +77,7 @@ export class ClrContextService {
         snapshot.truncated = true;
       }
     } else {
-      snapshot.url = this.router.url;
+      snapshot.url = withoutQueryAndFragment(this.router.url);
     }
     return snapshot;
   }
@@ -90,7 +100,7 @@ export class ClrContextService {
       Object.assign(params, route.params);
       route = route.firstChild;
     }
-    const context: ClrRouteContext = { url: this.router.url, path: pathSegments.join('/') };
+    const context: ClrRouteContext = { url: withoutQueryAndFragment(this.router.url), path: pathSegments.join('/') };
     if (Object.keys(params).length) {
       context.params = params;
     }

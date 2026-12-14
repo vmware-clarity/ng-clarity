@@ -22,6 +22,11 @@ const OPENING_DIRECTION_MARKS = new Set(['\u202a', '\u202b', '\u2066', '\u2067',
  */
 const INVISIBLE_TEXT = /[\u{e0000}-\u{e007f}\u202d\u202e]/gu;
 
+/** The URL without its query string and fragment, which may carry tokens. */
+export function withoutQueryAndFragment(url: string): string {
+  return url.split(/[?#]/)[0];
+}
+
 /**
  * Drops text no one sees, normalizes whitespace and truncates to `maxLength` UTF-16 code units, ending shortened text
  * with an ellipsis.

@@ -31,7 +31,7 @@ describe('ClrContextService', () => {
       const snapshot = engine.snapshot();
 
       expect(snapshot.title).toBe(document.title);
-      expect(snapshot.url).toBe(document.location.href);
+      expect(snapshot.url).toBe(document.location.href.split(/[?#]/)[0]);
       expect(snapshot.route).toBeUndefined();
       expect(new Date(snapshot.collectedAt).getTime()).not.toBeNaN();
     });
@@ -50,6 +50,19 @@ describe('ClrContextService', () => {
 
       unpublish();
       expect(engine.snapshot().components.find(node => node.label === 'Cluster')?.state).toBeUndefined();
+    });
+
+    it('keeps the annotation of a later publisher when an earlier one unpublishes', () => {
+      const host = document.createElement('section');
+      host.setAttribute('aria-label', 'Hosts');
+      document.body.appendChild(host);
+      onTestFinished(() => host.remove());
+      const unpublishFirst = engine.publish(host, () => ({ state: { help: 'first' } }));
+      engine.publish(host, () => ({ state: { help: 'second' } }));
+
+      unpublishFirst();
+
+      expect(engine.snapshot().components.find(node => node.label === 'Hosts')?.state).toEqual({ help: 'second' });
     });
   });
 
@@ -70,7 +83,7 @@ describe('ClrContextService', () => {
       await TestBed.inject(Router).navigateByUrl('/items/42?tab=general');
       const route = engine.snapshot().route;
 
-      expect(route?.url).toBe('/items/42?tab=general');
+      expect(route?.url).toBe('/items/42');
       expect(route?.path).toBe('items/:id');
       expect(route?.params).toEqual({ id: '42' });
     });

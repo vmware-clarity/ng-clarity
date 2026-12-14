@@ -9,6 +9,7 @@
  * Compact, serializable description of one piece of UI at the moment of the snapshot.
  *
  * @experimental
+ * @beta
  */
 export interface ClrComponentContext {
   /**
@@ -30,6 +31,7 @@ export interface ClrComponentContext {
  * What a snapshot describes.
  *
  * @experimental
+ * @beta
  */
 export interface ClrContextSnapshotOptions {
   /**
@@ -64,15 +66,16 @@ export interface ClrContextSnapshotOptions {
  * The active route, when the application uses the Angular router.
  *
  * @experimental
+ * @beta
  */
 export interface ClrRouteContext {
-  /** The current router URL, e.g. `/users/42?tab=details`. */
+  /** The current router URL without its query string and fragment, which may carry tokens, e.g. `/users/42`. */
   url: string;
   /**
    * The configured route path pattern, e.g. `users/:id`; `''` at the root, `*` for each segment a custom matcher
-   * matched. Always set.
+   * matched.
    */
-  path?: string;
+  path: string;
   /** Route parameters of the active route chain; a child route's value wins over a parent's of the same name. */
   params?: Record<string, string>;
 }
@@ -81,13 +84,14 @@ export interface ClrRouteContext {
  * A snapshot of the page context, always computed on demand from the live application.
  *
  * @experimental
+ * @beta
  */
 export interface ClrPageContext {
   /** Version of the snapshot format; any change to the format comes as a new version. */
   schemaVersion: string;
   /** The document title. */
   title: string;
-  /** The browser location; on the server, the router URL. */
+  /** The browser location without its query string and fragment, which may carry tokens; on the server, the router URL. */
   url?: string;
   /** Route information, present when the application uses the Angular router. */
   route?: ClrRouteContext;

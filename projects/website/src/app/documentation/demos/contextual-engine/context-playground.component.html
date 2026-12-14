@@ -76,6 +76,9 @@
     <div class="playground-summary">
       <span class="label label-info">{{ bytes }} bytes</span>
       <span class="label">{{ nodes }} nodes</span>
+      @if (error) {
+        <span class="label label-danger">{{ error }}</span>
+      }
       @if (truncated) {
         <span class="label label-warning">truncated</span>
       }

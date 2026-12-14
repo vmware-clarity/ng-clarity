@@ -153,10 +153,11 @@
   <code cds-text="code">data-clr-context-redact</code> attribute, which also works in plain markup.
 </p>
 <p class="clr-mt-16px" cds-text="body">
-  Password and file inputs, and inputs with <code cds-text="code">autocomplete</code> set to
-  <code cds-text="code">current-password</code>, <code cds-text="code">new-password</code>,
-  <code cds-text="code">one-time-code</code> or a <code cds-text="code">cc-</code> value, are always withheld. Mark
-  other secrets, such as API tokens or private keys in plain text fields.
+  Password and file inputs (a <code cds-text="code">clrPassword</code> input too, while the user shows the password),
+  and inputs with <code cds-text="code">autocomplete</code> set to <code cds-text="code">current-password</code>,
+  <code cds-text="code">new-password</code>, <code cds-text="code">one-time-code</code> or a
+  <code cds-text="code">cc-</code> value, are always withheld. Mark other secrets, such as API tokens or private keys in
+  plain text fields.
 </p>
 
 <h3 id="ClrContextIgnore" cds-text="section" class="clr-mt-32px"><code cds-text="code">clrContextIgnore</code></h3>
@@ -221,7 +222,8 @@
       <td class="left">
         A CSS selector for the part of the page to describe, such as <code cds-text="code">'main'</code>. It is resolved
         like <code cds-text="code">querySelector</code>: the snapshot describes the first matching element it can read,
-        and nothing when no element matches. A call's value replaces the application's.
+        and nothing when no element matches. An invalid selector throws the browser's
+        <code cds-text="code">SyntaxError</code>. A call's value replaces the application's.
       </td>
     </tr>
     <tr>
@@ -324,7 +326,10 @@
     <tr>
       <td class="left"><b cds-text="medium">url</b></td>
       <td class="left clr-hidden-xs-down"><code cds-text="code">string</code></td>
-      <td class="left">Optional. The current URL: the browser location, or the router URL when there is no browser.</td>
+      <td class="left">
+        Optional. The current URL without its query string and fragment, which may carry tokens: the browser location,
+        or the router URL when there is no browser.
+      </td>
     </tr>
     <tr>
       <td class="left"><b cds-text="medium">route</b></td>
@@ -376,13 +381,15 @@
     <tr>
       <td class="left"><b cds-text="medium">url</b></td>
       <td class="left clr-hidden-xs-down"><code cds-text="code">string</code></td>
-      <td class="left">The router URL, such as <code cds-text="code">/users/42?tab=details</code>.</td>
+      <td class="left">
+        The router URL without its query string and fragment, such as <code cds-text="code">/users/42</code>.
+      </td>
     </tr>
     <tr>
       <td class="left"><b cds-text="medium">path</b></td>
       <td class="left clr-hidden-xs-down"><code cds-text="code">string</code></td>
       <td class="left">
-        Optional, but always set. The configured route pattern, such as <code cds-text="code">users/:id</code>, or
+        The configured route pattern, such as <code cds-text="code">users/:id</code>, or
         <code cds-text="code">''</code> at the root. A custom matcher's segments are <code cds-text="code">*</code>.
       </td>
     </tr>

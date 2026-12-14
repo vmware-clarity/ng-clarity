@@ -123,6 +123,11 @@ export function idScope(element: Element): IdScope {
 }
 
 /** Every open shadow root under `root` (its own included) that the walk reads, nested ones too. */
+/** Whether an open shadow root the walk reads is below `root`. */
+export function hasOpenShadowRoots(root: ParentNode): boolean {
+  return openShadowRoots(root).length > 0;
+}
+
 function openShadowRoots(root: ParentNode): ShadowRoot[] {
   const own = root.nodeType === Node.ELEMENT_NODE ? walkedShadowRoot(root as Element) : null;
   const roots: ShadowRoot[] = own ? [own, ...openShadowRoots(own)] : [];

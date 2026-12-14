@@ -19,9 +19,9 @@ Follow these rules whenever you add or change Clarity UI.
   `ClrIcon`, `ClrBadge`, `ClrLabel`, `ClrIfExpanded`, `ClrIfActive`, `ClrIfOpen`, and the `@clr/angular/experimental/ai`
   directives `ClrContext`, `ClrContextRedact` and `ClrContextIgnore`.
 - No animations provider is needed: Clarity animates with CSS and the Web Animations API, not
-  `@angular/animations`.
-- App components may be standalone, OnPush, and use Signals. Bind Clarity inputs and outputs in templates
-  (`[clrDgLoading]`, `(clrDgRefresh)`).
+  `@angular/animations`. `provideNoopAnimations()` turns Clarity's animations off.
+- App components may be standalone, OnPush, and use Signals. Clarity bindings stay as template
+  inputs and outputs (`[clrDgLoading]`, `(clrDgRefresh)`), not signal inputs.
 - Icons: `<clr-icon shape="...">`; register the shapes you use. Icon-only buttons need `aria-label`.
 - Use Clarity design tokens (CSS custom properties) for color, spacing, and typography. Never
   hard-code hex colors ([tokens guidance](https://guidance.clarity.design/109)). Use only token
@@ -30,7 +30,7 @@ Follow these rules whenever you add or change Clarity UI.
 - Component styles: `@clr/ui/STYLES.md` (`node_modules/@clr/ui/STYLES.md`) has one section per component
   (`# Button`, `# Layout`, ...) listing its CSS classes and its `--clr-*` CSS custom properties. Read the
   component's section before styling or theming it.
-- Themes: always set `cds-theme` on `<body>`: empty or `"light"` for light, `"dark"` for dark. Never style colors per
+- Themes: light is the default, set `cds-theme` or `cds-theme="light"` on `<body>`. Set `cds-theme="dark"` for dark; never style colors per
   theme yourself (tokens follow the attribute).
 - Name your own components with your app's prefix (`app-`). Never use `clr-`, `cds-` or `appfx-`
   for your own selectors, classes or tokens.

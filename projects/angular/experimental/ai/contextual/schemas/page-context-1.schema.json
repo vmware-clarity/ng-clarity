@@ -22,7 +22,8 @@
     "route": {
       "type": "object",
       "required": [
-        "url"
+        "url",
+        "path"
       ],
       "properties": {
         "url": {

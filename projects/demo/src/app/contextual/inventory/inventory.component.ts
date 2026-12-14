@@ -7,12 +7,12 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrAlertModule } from '@clr/angular/emphasis/alert';
 import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrContext } from '@clr/angular/experimental/ai';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
 import { ClrInputModule } from '@clr/angular/forms/input';
 import { ClrModalModule } from '@clr/angular/modal';
-import { ClrContext } from '@clr/angular/experimental/ai';
 
 import { DEMO_HOSTS, DemoHost } from '../hosts';
 

@@ -14,6 +14,7 @@ import { resolveRole, roleCandidateSelector } from './roles';
 import {
   closestAcrossShadow,
   containsAcrossShadow,
+  hasOpenShadowRoots,
   hasRendered,
   idScope,
   IdScope,
@@ -28,7 +29,7 @@ import { mapTree } from '../tree';
 import { NAME_FROM_CONTENTS, PRESENTATIONAL_ROLES, TERMINAL_ROLES, WRITABLE_ROLES } from './tables/roles';
 import { CONTROL_SELECTOR, DESCRIBABLE_SELECTOR } from './tables/selectors';
 import { NAMING_TAGS, PHRASING_TAGS, SKIPPED_TAGS } from './tables/tags';
-import { accessibleText, isVisuallyHidden, truncate } from './text';
+import { accessibleText, isVisuallyHidden, truncate, withoutQueryAndFragment } from './text';
 import { hidesFromContext, isHiddenFromContext, isVisible } from './visibility';
 import { ClrComponentContext } from '../interfaces/context.interface';
 
@@ -43,6 +44,8 @@ interface Walk {
   readonly excludeTypes: ReadonlySet<string>;
   readonly excludeRoleCandidates: string;
   readonly excludeSelector: string;
+  /** Whether the page has open shadow roots; without them, a plain query sees everything rendered. */
+  readonly shadowRoots: boolean;
   /** Ids that `aria-describedby` and `aria-labelledby` point at, per document or shadow root. */
   referencedIds: Map<IdScope, ReferencedIds>;
   truncated: boolean;
@@ -77,6 +80,7 @@ export function collectContextTreeWithin(
     excludeTypes,
     excludeRoleCandidates: roleCandidateSelector(excludeTypes),
     excludeSelector: options.excludeSelectors.join(', '),
+    shadowRoots: hasOpenShadowRoots(root),
     referencedIds: new Map(),
     truncated: false,
     redactedDepth: 0,
@@ -500,8 +504,7 @@ function* describeFrame(frame: HTMLIFrameElement, walk: Walk): Step {
 
   const location = contents ? contents.location.href : (frame.getAttribute('src') ?? '');
   if (location && !location.startsWith('about:')) {
-    // Without the query string and fragment, which may carry tokens.
-    state.url = truncate(location.split(/[?#]/)[0], MAX_TEXT_LENGTH);
+    state.url = truncate(withoutQueryAndFragment(location), MAX_TEXT_LENGTH);
   }
 
   if (contents === null) {
@@ -677,7 +680,10 @@ function holdsExcludedRole(element: Element, walk: Walk, renderedOnly = false): 
   if (!walk.excludeRoleCandidates) {
     return false;
   }
-  return queryRendered(element, walk.excludeRoleCandidates).some(descendant => {
+  const candidates = walk.shadowRoots
+    ? queryRendered(element, walk.excludeRoleCandidates)
+    : Array.from(element.querySelectorAll(walk.excludeRoleCandidates));
+  return candidates.some(descendant => {
     const role = resolveRole(descendant);
     return (
       !!role &&

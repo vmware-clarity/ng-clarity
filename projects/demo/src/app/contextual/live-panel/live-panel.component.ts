@@ -7,14 +7,14 @@
 
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrCommonFormsModule } from '@clr/angular/forms/common';
-import { ClrSelectModule } from '@clr/angular/forms/select';
 import {
   ClrContextIgnore,
   ClrContextService,
   ClrContextSnapshotOptions,
   ClrPageContext,
 } from '@clr/angular/experimental/ai';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrSelectModule } from '@clr/angular/forms/select';
 
 import { SnapshotViewComponent } from '../../snapshot-view/snapshot-view.component';
 

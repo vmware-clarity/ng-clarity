@@ -11,10 +11,10 @@ import { InputSignalWithTransform } from '@angular/core';
 import { OnDestroy } from '@angular/core';
 import { OnInit } from '@angular/core';
 
-// @public
+// @beta
 export const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>>;
 
-// @public
+// @beta
 export interface ClrComponentContext {
     children?: ClrComponentContext[];
     element?: string;
@@ -23,7 +23,7 @@ export interface ClrComponentContext {
     type: string;
 }
 
-// @public
+// @beta
 export class ClrContext implements OnInit, OnDestroy {
     readonly clrContext: InputSignal<ClrContextAnnotation>;
     // (undocumented)
@@ -42,10 +42,10 @@ export class ClrContext implements OnInit, OnDestroy {
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrContext, never>;
 }
 
-// @public
+// @beta
 export type ClrContextAnnotation = Partial<ClrComponentContext> | (() => Partial<ClrComponentContext> | null | undefined);
 
-// @public
+// @beta
 export class ClrContextIgnore {
     readonly clrContextIgnore: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
@@ -60,7 +60,7 @@ export class ClrContextIgnore {
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrContextIgnore, never>;
 }
 
-// @public
+// @beta
 export class ClrContextRedact {
     readonly clrContextRedact: InputSignalWithTransform<boolean, unknown>;
     // (undocumented)
@@ -75,7 +75,7 @@ export class ClrContextRedact {
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrContextRedact, never>;
 }
 
-// @public
+// @beta
 export class ClrContextService {
     publish(element: Element, read: () => Partial<ClrComponentContext> | null | undefined): () => void;
     snapshot(scope?: ClrContextSnapshotOptions): ClrPageContext;
@@ -85,7 +85,7 @@ export class ClrContextService {
     static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
 
-// @public
+// @beta
 export interface ClrContextSnapshotOptions {
     annotatedOnly?: boolean;
     depth?: number;
@@ -94,7 +94,7 @@ export interface ClrContextSnapshotOptions {
     root?: string;
 }
 
-// @public
+// @beta
 export interface ClrPageContext {
     collectedAt: string;
     components: ClrComponentContext[];
@@ -105,14 +105,14 @@ export interface ClrPageContext {
     url?: string;
 }
 
-// @public
+// @beta
 export interface ClrRouteContext {
     params?: Record<string, string>;
-    path?: string;
+    path: string;
     url: string;
 }
 
-// @public
+// @beta
 export function provideClrContext(scope: ClrContextSnapshotOptions): EnvironmentProviders;
 
 // (No @packageDocumentation comment for this package)
