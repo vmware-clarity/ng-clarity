@@ -583,10 +583,8 @@ export class ClrKeyFocusModule {
 export class ClrLoading implements OnDestroy {
     constructor(listener: LoadingListener);
     // (undocumented)
-    get loadingState(): boolean | string | ClrLoadingState;
-    set loadingState(value: boolean | string | ClrLoadingState);
-    // (undocumented)
-    static ngAcceptInputType_loadingState: boolean | ClrLoadingState | null | string;
+    get loadingState(): ClrLoadingState | string;
+    set loadingState(value: boolean | string | ClrLoadingState | null);
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)

@@ -121,7 +121,7 @@ export class DatagridStringFilter<T = any>
    * Common setter for the input value
    */
   @Input('clrFilterValue')
-  get value() {
+  get value(): string {
     return this.filter.value;
   }
   set value(value: string | null | undefined) {

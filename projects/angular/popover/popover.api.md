@@ -182,8 +182,6 @@ export class ClrDropdownTrigger {
 export class ClrIfOpen implements OnDestroy {
     constructor(popoverService: ClrPopoverService, template: TemplateRef<any>, container: ViewContainerRef);
     // (undocumented)
-    static ngAcceptInputType_open: boolean | '';
-    // (undocumented)
     ngOnDestroy(): void;
     get open(): boolean | string;
     set open(value: boolean | string);

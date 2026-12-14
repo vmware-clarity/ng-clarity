@@ -849,15 +849,13 @@ export abstract class ClrDateInputBase extends WrappedFormControl<ClrDateContain
     // (undocumented)
     get inputType(): string;
     // (undocumented)
-    static ngAcceptInputType_date: Date | null | string;
-    // (undocumented)
     ngAfterViewInit(): void;
     // (undocumented)
     ngOnInit(): void;
     // (undocumented)
     onValueChange(target: HTMLInputElement): void;
     // (undocumented)
-    placeholder?: string;
+    placeholder?: string | null;
     // (undocumented)
     get placeholderText(): string;
     // (undocumented)

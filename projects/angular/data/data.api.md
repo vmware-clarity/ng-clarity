@@ -2197,7 +2197,7 @@ export class DatagridStringFilter<T = any> extends DatagridFilterRegistrar<T, Da
     placeholder?: string | null;
     // (undocumented)
     get placeholderValue(): string;
-    get value(): string | null | undefined;
+    get value(): string;
     set value(value: string | null | undefined);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<DatagridStringFilter<any>, "clr-dg-string-filter", never, {

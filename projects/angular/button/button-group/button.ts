@@ -101,13 +101,7 @@ export class ClrButton implements LoadingListener {
     return this._name;
   }
   set name(value: string | null | undefined) {
-    if (value === null || value === undefined) {
-      this._name = null;
-      return;
-    }
-    if (typeof value === 'string') {
-      this._name = value;
-    }
+    this._name = value ?? null;
   }
 
   @Input('type')
@@ -115,13 +109,7 @@ export class ClrButton implements LoadingListener {
     return this._type;
   }
   set type(value: string | null | undefined) {
-    if (value === null || value === undefined) {
-      this._type = null;
-      return;
-    }
-    if (typeof value === 'string') {
-      this._type = value;
-    }
+    this._type = value ?? null;
   }
 
   @Input('id')

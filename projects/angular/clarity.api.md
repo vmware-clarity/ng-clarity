@@ -4121,15 +4121,13 @@ export abstract class ClrDateInputBase extends WrappedFormControl<ClrDateContain
     // (undocumented)
     get inputType(): string;
     // (undocumented)
-    static ngAcceptInputType_date: Date | null | string;
-    // (undocumented)
     ngAfterViewInit(): void;
     // (undocumented)
     ngOnInit(): void;
     // (undocumented)
     onValueChange(target: HTMLInputElement): void;
     // (undocumented)
-    placeholder?: string;
+    placeholder?: string | null;
     // (undocumented)
     get placeholderText(): string;
     // (undocumented)
@@ -5112,8 +5110,6 @@ export class ClrIfExpanded implements OnInit, OnDestroy {
 export class ClrIfOpen implements OnDestroy {
     constructor(popoverService: ClrPopoverService, template: TemplateRef<any>, container: ViewContainerRef);
     // (undocumented)
-    static ngAcceptInputType_open: boolean | '';
-    // (undocumented)
     ngOnDestroy(): void;
     get open(): boolean | string;
     set open(value: boolean | string);
@@ -5384,10 +5380,8 @@ export class ClrLayoutModule {
 export class ClrLoading implements OnDestroy {
     constructor(listener: LoadingListener);
     // (undocumented)
-    get loadingState(): boolean | string | ClrLoadingState;
-    set loadingState(value: boolean | string | ClrLoadingState);
-    // (undocumented)
-    static ngAcceptInputType_loadingState: boolean | ClrLoadingState | null | string;
+    get loadingState(): ClrLoadingState | string;
+    set loadingState(value: boolean | string | ClrLoadingState | null);
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
@@ -6355,14 +6349,14 @@ export class ClrProgressBar {
     // (undocumented)
     set clrLoop(value: boolean | string);
     // (undocumented)
-    color?: string;
+    color?: string | null;
     // (undocumented)
     get compactClass(): boolean;
     // (undocumented)
     get dangerClass(): boolean;
     displayStringValue(): boolean;
     // (undocumented)
-    displayval?: string;
+    displayval?: string | null;
     get displayValue(): string;
     // (undocumented)
     externalId: string | null;
@@ -9298,7 +9292,7 @@ export class DatagridStringFilter<T = any> extends DatagridFilterRegistrar<T, Da
     placeholder?: string | null;
     // (undocumented)
     get placeholderValue(): string;
-    get value(): string | null | undefined;
+    get value(): string;
     set value(value: string | null | undefined);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<DatagridStringFilter<any>, "clr-dg-string-filter", never, {
