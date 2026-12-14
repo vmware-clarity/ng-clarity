@@ -203,28 +203,31 @@ the radio buttons (or, when the field fixes the operator, a `span`).
 longer uses it. Apps that show it with `<clr-icon shape="filter-grid">` need to register it themselves, unless they also
 import `ClrDatagridModule`, which registers it.
 
-## Inputs accept `null` and `undefined`
+## Optional inputs accept `null`
 
-Inputs of `@clr/angular` components now accept `null` and `undefined` and fall back to their default value, so
-applications using `strictTemplates` can bind optional values without `$any(...)`.
+Optional inputs of `@clr/angular` components now accept `null` (and `undefined`), so applications using
+`strictTemplates` can bind optional values without `$any(...)`. Inputs that have a default value stay strictly
+typed; to use the default, leave the binding out.
 
 `ClrIcon` accepts any string for `direction`, `flip` and `status`, but only keeps the values of `Directions`,
-`Orientations` and `StatusTypes`. Other values remove the attribute. The `direction` and `status` getters now
-return `Directions | undefined` and `StatusTypes | undefined`.
+`Orientations` and `StatusTypes`. Other values, `null` and `undefined` remove the attribute. The `direction` and
+`status` getters now return `Directions | undefined` and `StatusTypes | undefined`.
 
 The new `AlertType` union lists the alert types. `clrAlertType` still accepts any string and ignores values
-outside `AlertType`, but `ClrAlert.alertType`, `ClrAlerts.currentAlertType` and `ALERT_TYPES` are now typed with
-`AlertType`. Values such as `'alert-danger'` were never valid and fall back to `info`; use `'danger'`.
+outside `AlertType`: the alert keeps its current type, which is `info` until a valid type is set.
+`ClrAlert.alertType` and `ALERT_TYPES` are now typed with `AlertType`, and `ClrAlerts.currentAlertType` with
+`AlertType | ''`. Values such as `'alert-danger'` were never valid; use `'danger'`.
+
+`clrState` of `ClrTimelineStep` and `clrLayout` of `ClrTimeline` also accept plain strings, so binding them no
+longer needs the `ClrTimelineStepState` and `ClrTimelineLayout` enums.
 
 Smaller behaviour changes:
 
 - `ClrButton` `name` and `type`: `null` and `undefined` remove the attribute instead of keeping the previous value.
-- `clrDropdownItem` `role`: `null` and `undefined` fall back to `menuitem`.
-- `ClrWizardButton` `type`: `null` becomes `''`.
 - `DatagridStringFilter` `clrFilterValue`: `null` clears the filter.
-- `clrPageSizeOptionsId`: `undefined` gives the generated id.
-- `clrMenuPosition`, `clrPosition` of dropdown menus and date pickers, `clrSidePanelPosition` and
-  `clrPopoverContentAt`: an empty value resets the position to its default instead of keeping the previous one.
+- `clrMenuPosition` of button groups, `clrPosition` of dropdown menus and date pickers, and string values of
+  `clrPopoverContentAt`: an empty or invalid value sets the default position instead of keeping the previous
+  one. A string `clrPopoverContentAt` set after a `ConnectedPosition` now replaces it.
 
 ## Datagrid set-up (Addons)
 
