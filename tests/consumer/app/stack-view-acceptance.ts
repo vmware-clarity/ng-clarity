@@ -49,8 +49,8 @@ import { ClarityModule, ClrStackBlock } from '@clr/angular';
   `,
 })
 export class StackViewAcceptance {
-  @ViewChild('direct') direct: ClrStackBlock;
-  headerLevel: 2 = null;
+  @ViewChild('direct') direct!: ClrStackBlock;
+  headerLevel?: 2;
   expanded = false;
   showChild = false;
   childChanged = false;
