@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ThemeType } from '@clr/angular';
+import { ThemeType } from '@clr/angular/utils';
 
 import { Color } from './color';
 import { TOKEN_KEYS } from './presets';

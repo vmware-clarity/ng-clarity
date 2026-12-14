@@ -8,7 +8,9 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AppfxDatagridModule, ColumnDefinition } from '@clr/addons/datagrid';
-import { ClrCheckboxModule, ClrInputModule, DatagridPropertyStringFilter } from '@clr/angular';
+import { DatagridPropertyStringFilter } from '@clr/angular/data/datagrid';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrInputModule } from '@clr/angular/forms/input';
 
 import { Inventory, VmItem } from './inventory/inventory';
 

@@ -23,7 +23,7 @@ import {
 export class MockDatagridFiltersComponent {
   @Input() filterMode = FilterMode.Quick;
 
-  @Input() filterableProperties: FilterablePropertyDefinition[];
+  @Input() filterableProperties!: FilterablePropertyDefinition[];
 
   @Input() predefinedFilters: FilterablePropertyDefinition[] = [];
 

@@ -7,7 +7,10 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ClrAlert, ClrAlertModule, ClrIcon, ClrIconModule, ClrModalModule, FOCUS_ON_VIEW_INIT } from '@clr/angular';
+import { ClrAlert, ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClarityIcons, ClrIcon, ClrIconModule, timesIcon } from '@clr/angular/icon';
+import { ClrModalModule } from '@clr/angular/modal';
+import { FOCUS_ON_VIEW_INIT } from '@clr/angular/utils';
 
 import { AlertAngularAppLevelDemo } from './angular/alert-angular-app-level';
 import { AlertAngularAppLevelAlertsDemo } from './angular/alert-angular-app-level-alerts';
@@ -89,6 +92,8 @@ export class AlertsDemo extends ClarityDocComponent {
 
   constructor() {
     super('alert');
+
+    ClarityIcons.addIcons(timesIcon);
   }
 
   protected preventAlertClose(alert: ClrAlert) {

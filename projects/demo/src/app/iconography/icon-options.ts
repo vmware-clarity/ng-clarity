@@ -17,7 +17,7 @@ import {
   technologyCollectionIcons as TechnologyShapes,
   textEditCollectionIcons as TextEditShapes,
   travelCollectionIcons as TravelShapes,
-} from '@clr/angular';
+} from '@clr/angular/icon';
 
 @Component({
   selector: 'clr-icon-options-demo',
@@ -30,7 +30,7 @@ export class IconOptionsDemo {
   shape = 'info-circle';
   size = 'lg';
   direction = '';
-  flip: Orientations;
+  flip?: Orientations;
   solid = false;
   status = '';
   inverse = false;

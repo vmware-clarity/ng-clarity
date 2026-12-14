@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrTimelineLayout, ClrTimelineStepState } from '@clr/angular';
+import { ClrTimelineLayout, ClrTimelineStepState } from '@clr/angular/timeline';
 
 @Component({
   selector: 'clr-timeline-demo-angular',
