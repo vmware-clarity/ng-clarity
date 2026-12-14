@@ -48,7 +48,7 @@ import { ClarityModule, ClrHeader, ResponsiveNavigationService } from '@clr/angu
 export class HeaderAcceptance {
   readonly enabled = new URLSearchParams(location.search).get('suite') === 'header';
   overflow = false;
-  @ViewChild(ClrHeader) private header: ClrHeader;
+  @ViewChild(ClrHeader) private header!: ClrHeader;
   private readonly responsiveNavService = inject(ResponsiveNavigationService);
 
   constructor() {
