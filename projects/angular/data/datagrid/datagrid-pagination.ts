@@ -167,7 +167,7 @@ export class ClrDatagridPagination implements OnDestroy, OnInit {
    */
   @ContentChild(ClrDatagridPageSize)
   get _pageSizeComponent(): ClrDatagridPageSize {
-    return this.pageSizeComponent();
+    return this.pageSizeComponent() as ClrDatagridPageSize;
   }
   set _pageSizeComponent(pageSize: ClrDatagridPageSize) {
     this.pageSizeComponent.set(pageSize);

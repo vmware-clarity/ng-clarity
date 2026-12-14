@@ -123,7 +123,7 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
 
   protected readonly tree = inject<DatagridTreeService<T>>(DatagridTreeService, { optional: true });
 
-  private readonly _item = signal<T>(undefined);
+  private readonly _item = signal<T | undefined>(undefined);
   // Inputs that code can also write directly: signals, so that the row renders those writes.
   private readonly _selected = signal(false);
   private readonly _detailOpenLabel = signal('');
@@ -243,7 +243,7 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
 
   @Input('clrDgItem')
   get item(): T {
-    return this._item();
+    return this._item() as T;
   }
   set item(item: T) {
     this._item.set(item);
@@ -579,7 +579,8 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
       if (this.columnsService.isPinned(index)) {
         pinned ??= cell;
       }
-      if (toggleColumns.has(this.columnsService.columnAt(index))) {
+      const column = this.columnsService.columnAt(index);
+      if (column && toggleColumns.has(column)) {
         marked.add(cell);
       }
     });

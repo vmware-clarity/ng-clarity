@@ -225,7 +225,7 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
    */
   @ContentChild(ClrDatagridPlaceholder)
   get placeholder(): ClrDatagridPlaceholder<T> {
-    return this._placeholder();
+    return this._placeholder() as ClrDatagridPlaceholder<T>;
   }
   set placeholder(placeholder: ClrDatagridPlaceholder<T>) {
     this._placeholder.set(placeholder);

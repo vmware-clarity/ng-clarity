@@ -55,7 +55,7 @@ export class ClrDatagridDetail {
 
   @ContentChild(ClrDatagridDetailHeader)
   get header(): ClrDatagridDetailHeader {
-    return this._header();
+    return this._header() as ClrDatagridDetailHeader;
   }
   set header(header: ClrDatagridDetailHeader) {
     this._header.set(header);

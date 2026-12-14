@@ -249,32 +249,32 @@ export class ClrDatagridVirtualScrollDirective<T> implements AfterViewInit, DoCh
   }
 
   ngAfterViewInit() {
-    runInInjectionContext(this.injector, () => {
-      this.virtualScrollViewport.set(
-        this.createCdkVirtualScrollViewport(
-          this.datagrid.contentWrapper,
-          this.datagrid.rowsWrapper,
-          this.changeDetectorRef,
-          this.ngZone,
-          this.renderer2,
-          this.virtualScrollStrategy,
-          this.directionality,
-          this.scrollDispatcher,
-          this.viewportRuler,
-          // No separate scrollable element: the viewport scrolls the datagrid content itself.
-          null
-        )
+    const viewport = runInInjectionContext(this.injector, () => {
+      const scrollViewport = this.createCdkVirtualScrollViewport(
+        this.datagrid.contentWrapper,
+        this.datagrid.rowsWrapper,
+        this.changeDetectorRef,
+        this.ngZone,
+        this.renderer2,
+        this.virtualScrollStrategy,
+        this.directionality,
+        this.scrollDispatcher,
+        this.viewportRuler,
+        // No separate scrollable element: the viewport scrolls the datagrid content itself.
+        null
       );
+      this.virtualScrollViewport.set(scrollViewport);
 
       this.cdkVirtualFor = this.createCdkVirtualForOfDirective(
         this.viewContainerRef,
         this.templateRef,
         this.iterableDiffers,
-        this.virtualScrollViewport(),
+        scrollViewport,
         this.ngZone
       );
 
-      this.virtualScrollViewport().ngOnInit();
+      scrollViewport.ngOnInit();
+      return scrollViewport;
     });
 
     this.gridRoleElement = this.datagridElementRef.nativeElement.querySelector<HTMLElement>(
@@ -293,10 +293,10 @@ export class ClrDatagridVirtualScrollDirective<T> implements AfterViewInit, DoCh
       this.cdkVirtualFor.dataStream.subscribe(data => {
         this.updateAriaRowCount(data.length);
       }),
-      this.virtualScrollViewport().scrolledIndexChange.subscribe(index => {
+      viewport.scrolledIndexChange.subscribe(index => {
         this.topIndex = index;
       }),
-      this.virtualScrollViewport().renderedRangeStream.subscribe(renderedRange => {
+      viewport.renderedRangeStream.subscribe(renderedRange => {
         this.renderedRangeChange.emit(renderedRange);
         this.shouldUpdateAriaRowIndexes = true;
       }),

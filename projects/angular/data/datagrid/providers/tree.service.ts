@@ -470,8 +470,9 @@ export class DatagridTreeService<T = any> implements OnDestroy {
   }
 
   private cancel(node: DatagridTreeNode<T>) {
-    if (node.request()) {
-      this.cancelled.next(node.request());
+    const request = node.request();
+    if (request) {
+      this.cancelled.next(request);
       node.request.set(null);
     }
   }
@@ -536,17 +537,18 @@ export class DatagridTreeService<T = any> implements OnDestroy {
   }
 
   private setChildren(node: DatagridTreeNode<T>, children: TreeChildren<T>) {
-    node.children.set((children || []).map(child => this.toNode(child, node)));
-    this.loadOpen(node.children());
+    const nodes = (children || []).map(child => this.toNode(child, node));
+    node.children.set(nodes);
+    this.loadOpen(nodes);
     // Children of a selected parent come in selected. Their rows haven't said yet whether they can
     // be selected, so the ones that can't are taken out again once they are rendered.
-    if (this.cascading && node.children().length && this.selection.isSelected(node.item)) {
+    if (this.cascading && nodes.length && this.selection.isSelected(node.item)) {
       const unselected = node.descendants().filter(descendant => !this.selection.isSelected(descendant.item));
       this.setSelected([node.item], true);
       unselected.forEach(descendant => (descendant.selectedWithParent = this.selection.isSelected(descendant.item)));
     }
     // An item that turned out to have no children is no longer offered as expandable.
-    if (!node.children().length) {
+    if (!nodes.length) {
       this.collapse(node);
     }
   }
@@ -590,8 +592,9 @@ export class DatagridTreeService<T = any> implements OnDestroy {
         visible.push(node?.item);
         if (node) {
           node.index.set(index);
-          if (node.expanded() && node.children()) {
-            walk(node.children(), true);
+          const children = node.children();
+          if (node.expanded() && children) {
+            walk(children, true);
           }
         }
       }

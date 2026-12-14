@@ -237,7 +237,7 @@ hosts.forEach(([description, hostType]) => {
     }
 
     const rows = () => queryAll('.datagrid-rows .datagrid-row-master');
-    const rowNames = () => rows().map(row => row.querySelector('clr-dg-cell').textContent.trim());
+    const rowNames = () => rows().map(row => row.querySelector('clr-dg-cell')!.textContent!.trim());
     const rowCheckboxes = () => queryAll('.datagrid-rows .datagrid-select input') as HTMLInputElement[];
 
     beforeEach(async () => {
@@ -280,33 +280,33 @@ hosts.forEach(([description, hostType]) => {
     it('shows a selection set by the application in the rows, the header and the footer', async () => {
       await change(() => host.set('selected', [ITEMS[1]]));
       expect(rowCheckboxes().map(checkbox => checkbox.checked)).toEqual([false, true, false]);
-      expect(query('.datagrid-footer-select').textContent).toContain('1');
-      expect(query<HTMLInputElement>('.datagrid-header .datagrid-select input').checked).toBe(false);
+      expect(query('.datagrid-footer-select')!.textContent).toContain('1');
+      expect(query<HTMLInputElement>('.datagrid-header .datagrid-select input')!.checked).toBe(false);
 
       await change(() => host.set('selected', [...ITEMS]));
       expect(rowCheckboxes().every(checkbox => checkbox.checked)).toBe(true);
-      expect(query('.datagrid-footer-select').textContent).toContain('3');
-      expect(query<HTMLInputElement>('.datagrid-header .datagrid-select input').checked).toBe(true);
+      expect(query('.datagrid-footer-select')!.textContent).toContain('3');
+      expect(query<HTMLInputElement>('.datagrid-header .datagrid-select input')!.checked).toBe(true);
     });
 
     it('moves to a page set by the application', async () => {
       await change(() => host.set('pageSize', 2));
       expect(rows().length).toBe(2);
-      expect(query<HTMLInputElement>('.pagination-current').value).toBe('1');
+      expect(query<HTMLInputElement>('.pagination-current')!.value).toBe('1');
 
       await change(() => host.set('page', 2));
       expect(rowNames()).toEqual(['a2']);
-      expect(query<HTMLInputElement>('.pagination-current').value).toBe('2');
-      expect(query<HTMLButtonElement>('.pagination-next').disabled).toBe(true);
+      expect(query<HTMLInputElement>('.pagination-current')!.value).toBe('2');
+      expect(query<HTMLButtonElement>('.pagination-next')!.disabled).toBe(true);
     });
 
     it('shows a custom filter that changes from code as active, and filters the rows', async () => {
       await change(() => host.filter.search('a'));
-      expect(query('.datagrid-filter-toggle').classList).toContain('datagrid-filtered');
+      expect(query('.datagrid-filter-toggle')!.classList).toContain('datagrid-filtered');
       expect(rowNames()).toEqual(['a1', 'a2']);
 
       await change(() => host.filter.search(''));
-      expect(query('.datagrid-filter-toggle').classList).not.toContain('datagrid-filtered');
+      expect(query('.datagrid-filter-toggle')!.classList).not.toContain('datagrid-filtered');
       expect(rows().length).toBe(3);
     });
 
@@ -323,13 +323,13 @@ hosts.forEach(([description, hostType]) => {
 
     it('opens and closes the detail pane from code', async () => {
       await change(() => host.set('detail', ITEMS[0]));
-      expect(query('.datagrid-detail-pane-content').textContent).toContain('Pane of a1');
-      expect(query('.datagrid').getAttribute('aria-hidden')).toBe('true');
+      expect(query('.datagrid-detail-pane-content')!.textContent).toContain('Pane of a1');
+      expect(query('.datagrid')!.getAttribute('aria-hidden')).toBe('true');
       expect(query('.datagrid-detail-caret-button.is-open')).not.toBeNull();
 
       await change(() => host.set('detail', null));
       expect(query('.datagrid-detail-pane-content')).toBeNull();
-      expect(query('.datagrid').hasAttribute('aria-hidden')).toBe(false);
+      expect(query('.datagrid')!.hasAttribute('aria-hidden')).toBe(false);
       expect(query('.datagrid-detail-caret-button.is-open')).toBeNull();
     });
 
@@ -337,7 +337,7 @@ hosts.forEach(([description, hostType]) => {
       const carets = () => queryAll('.datagrid-detail-caret-button').map(caret => caret.classList.contains('is-open'));
       await change(() => host.set('detail', ITEMS[0]));
       await change(() => host.set('detail', ITEMS[1]));
-      expect(query('.datagrid-detail-pane-content').textContent).toContain('Pane of b1');
+      expect(query('.datagrid-detail-pane-content')!.textContent).toContain('Pane of b1');
       expect(carets()).toEqual([false, true, false]);
     });
 
@@ -360,9 +360,9 @@ hosts.forEach(([description, hostType]) => {
       instance(ClrDatagridPagination).disableCurrentPageInput = true;
       instance(ClrDatagridPageSize).pageSizeOptions = [3, 6];
       await fixture.whenStable();
-      expect(query<HTMLButtonElement>('.datagrid-detail-caret-button').disabled).toBe(true);
-      expect(query('clr-dg-row').classList).toContain('datagrid-row-skeleton');
-      expect(query('.datagrid-header .datagrid-select input').hasAttribute('disabled')).toBe(true);
+      expect(query<HTMLButtonElement>('.datagrid-detail-caret-button')!.disabled).toBe(true);
+      expect(query('clr-dg-row')!.classList).toContain('datagrid-row-skeleton');
+      expect(query('.datagrid-header .datagrid-select input')!.hasAttribute('disabled')).toBe(true);
       expect(query('.datagrid-column-pin')).not.toBeNull();
       expect(query('.pagination-current')).toBeNull();
       expect(queryAll('.pagination-size option').map(option => option.textContent.trim())).toEqual(['3', '6']);
@@ -374,14 +374,14 @@ hosts.forEach(([description, hostType]) => {
       await change(() => host.set('detail', ITEMS[0]));
       instance(ClrDatagridDetail).ariaLabel = 'Item details';
       await fixture.whenStable();
-      expect(query('.datagrid-detail-pane-content').getAttribute('aria-label')).toBe('Item details');
+      expect(query('.datagrid-detail-pane-content')!.getAttribute('aria-label')).toBe('Item details');
     });
 
     it('shows strings localized after it was rendered', async () => {
       await change(() => host.set('pageSize', 2));
       await change(() => TestBed.inject(ClrCommonStringsService).localize({ selectAll: 'Alle', nextPage: 'Weiter' }));
-      expect(query('.datagrid-header .datagrid-select input').getAttribute('aria-label')).toBe('Alle');
-      expect(query('.pagination-next').getAttribute('aria-label')).toBe('Weiter');
+      expect(query('.datagrid-header .datagrid-select input')!.getAttribute('aria-label')).toBe('Alle');
+      expect(query('.pagination-next')!.getAttribute('aria-label')).toBe('Weiter');
     });
 
     describe('late children', () => {
@@ -391,11 +391,11 @@ hosts.forEach(([description, hostType]) => {
           host.set('customPlaceholder', true);
         });
         expect(queryAll('clr-dg-placeholder').length).toBe(1);
-        expect(query('clr-dg-placeholder').textContent).toContain('Nothing found');
+        expect(query('clr-dg-placeholder')!.textContent).toContain('Nothing found');
 
         await change(() => host.set('customPlaceholder', false));
         expect(queryAll('clr-dg-placeholder').length).toBe(1);
-        expect(query('clr-dg-placeholder').textContent).not.toContain('Nothing found');
+        expect(query('clr-dg-placeholder')!.textContent).not.toContain('Nothing found');
       });
 
       it('shows a page size added later', async () => {
@@ -407,11 +407,11 @@ hosts.forEach(([description, hostType]) => {
 
       it('names the detail pane after a header added later', async () => {
         await change(() => host.set('detail', ITEMS[0]));
-        expect(query('.datagrid-detail-pane-content').getAttribute('aria-labelledby')).toBe('');
+        expect(query('.datagrid-detail-pane-content')!.getAttribute('aria-labelledby')).toBe('');
 
         await change(() => host.set('detailHeader', true));
-        const title = query('.datagrid-detail-header-title');
-        expect(query('.datagrid-detail-pane-content').getAttribute('aria-labelledby')).toBe(title.id);
+        const title = query('.datagrid-detail-header-title')!;
+        expect(query('.datagrid-detail-pane-content')!.getAttribute('aria-labelledby')).toBe(title.id);
       });
     });
 
@@ -575,9 +575,9 @@ describe('ClrDatagrid OnPush (OnPush host with signals, more cases)', () => {
 
     const rows = () => queryAll(fixture, 'clr-dg-row:not(.datagrid-row-loading)');
     const rowNames = () =>
-      rows().map(row => row.querySelector<HTMLElement>('.datagrid-tree-cell-text').innerText.trim());
-    const masterRow = (index: number) => rows()[index].querySelector('[role=row]');
-    const toggleButton = (index: number) => rows()[index].querySelector('.datagrid-tree-toggle');
+      rows().map(row => row.querySelector<HTMLElement>('.datagrid-tree-cell-text')!.innerText.trim());
+    const masterRow = (index: number) => rows()[index].querySelector('[role=row]')!;
+    const toggleButton = (index: number) => rows()[index].querySelector('.datagrid-tree-toggle')!;
 
     /** The children come back from the server, outside of any view. The tree renders them on the next frame. */
     async function respond(ids: string[]) {
@@ -684,7 +684,7 @@ describe('ClrDatagrid OnPush (OnPush host with signals, more cases)', () => {
 
     it('shows a column hidden by the application in the column toggle', async () => {
       await fixture.whenStable();
-      query<HTMLButtonElement>(fixture, '.column-toggle-action').click();
+      query<HTMLButtonElement>(fixture, '.column-toggle-action')!.click();
       await fixture.whenStable();
       expect(switches().map(input => input.checked)).toEqual([true, true]);
 
@@ -743,7 +743,7 @@ describe('ClrDatagrid OnPush (OnPush host with signals, more cases)', () => {
       await new Promise(resolve => setTimeout(resolve, 50));
       await fixture.whenStable();
       expect(query(fixture, '.datagrid-header .datagrid-select input')).toBeNull();
-      expect(query(fixture, '.datagrid-content-virtual-spacer').style.height).toBe('3600px');
+      expect(query(fixture, '.datagrid-content-virtual-spacer')!.style.height).toBe('3600px');
       fixture.destroy();
     });
   });
@@ -775,7 +775,7 @@ describe('ClrDatagrid OnPush (OnPush host with signals, more cases)', () => {
       await fixture.whenStable();
       const carets = queryAll(fixture, '.datagrid-expandable-caret-button');
       expect(carets.map(caret => caret.getAttribute('aria-expanded'))).toEqual(['false', 'true', 'false']);
-      expect(query(fixture, 'clr-dg-row-detail').textContent).toContain('Detail of b1');
+      expect(query(fixture, 'clr-dg-row-detail')!.textContent).toContain('Detail of b1');
       fixture.destroy();
     });
   });
