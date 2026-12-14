@@ -71,8 +71,8 @@ export class MultiAlertService {
     return this.openAlerts();
   }
 
-  get currentAlert() {
-    return this.selectedAlert();
+  get currentAlert(): ClrAlert {
+    return this.selectedAlert() as ClrAlert;
   }
   set currentAlert(alert: ClrAlert) {
     if (this.activeAlerts.includes(alert)) {

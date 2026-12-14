@@ -34,7 +34,7 @@ import { MultiAlertService } from './providers/multi-alert.service';
   standalone: false,
 })
 class AlertHost {
-  @ViewChild(ClrAlert) alert: ClrAlert;
+  @ViewChild(ClrAlert) alert!: ClrAlert;
 
   readonly type = signal('info');
   readonly small = signal(false);
@@ -60,8 +60,8 @@ class AlertHost {
   standalone: false,
 })
 class AlertsHost {
-  @ViewChild(ClrAlerts) group: ClrAlerts;
-  @ViewChildren(ClrAlert) alertList: QueryList<ClrAlert>;
+  @ViewChild(ClrAlerts) group!: ClrAlerts;
+  @ViewChildren(ClrAlert) alertList!: QueryList<ClrAlert>;
 
   readonly index = signal(0);
   readonly alerts = signal<{ type: string; text: string; closed?: boolean }[]>([
@@ -89,8 +89,8 @@ class AlertsHost {
   standalone: false,
 })
 class EagerAlertsHost {
-  @ViewChild(ClrAlerts) group: ClrAlerts;
-  @ViewChildren(ClrAlert) alertList: QueryList<ClrAlert>;
+  @ViewChild(ClrAlerts) group!: ClrAlerts;
+  @ViewChildren(ClrAlert) alertList!: QueryList<ClrAlert>;
 
   index = 0;
   texts = ['First', 'Second'];
@@ -108,11 +108,11 @@ class EagerAlertsHost {
   standalone: false,
 })
 class LoneAlertHost {
-  @ViewChild(ClrAlert) alert: ClrAlert;
+  @ViewChild(ClrAlert) alert!: ClrAlert;
 }
 
 function iconShape(element: HTMLElement): string {
-  return element.querySelector('cds-icon.alert-icon').getAttribute('shape');
+  return element.querySelector('cds-icon.alert-icon')!.getAttribute('shape')!;
 }
 
 describe('ClrAlert (zoneless, OnPush host)', () => {
@@ -121,7 +121,7 @@ describe('ClrAlert (zoneless, OnPush host)', () => {
   let element: HTMLElement;
 
   function alertBox(): HTMLElement {
-    return element.querySelector('.alert');
+    return element.querySelector('.alert')!;
   }
 
   beforeEach(async () => {
@@ -150,7 +150,7 @@ describe('ClrAlert (zoneless, OnPush host)', () => {
     expect(alertBox().classList).toContain('alert-sm');
     expect(alertBox().classList).toContain('alert-lightweight');
     expect(iconShape(element)).toBe('warning-standard');
-    expect(element.querySelector('.alert-text').textContent).toBe('Second message');
+    expect(element.querySelector('.alert-text')!.textContent).toBe('Second message');
   });
 
   it('renders imperative close() and open() and reports them through clrAlertClosedChange', async () => {
@@ -166,7 +166,7 @@ describe('ClrAlert (zoneless, OnPush host)', () => {
   });
 
   it('closes from the close button', async () => {
-    element.querySelector<HTMLButtonElement>('button.close').click();
+    element.querySelector<HTMLButtonElement>('button.close')!.click();
     await fixture.whenStable();
 
     expect(alertBox()).toBeNull();
@@ -218,7 +218,7 @@ describe('ClrAlert (zoneless, OnPush host)', () => {
     expect(alertBox().classList).toContain('alert-sm');
     expect(alertBox().classList).toContain('alert-lightweight');
     expect(alertBox().classList).toContain('alert-app-level');
-    expect(element.querySelector('button.close').getAttribute('aria-label')).toBe('Dismiss');
+    expect(element.querySelector('button.close')!.getAttribute('aria-label')!).toBe('Dismiss');
 
     host.alert.closable = false;
     await fixture.whenStable();
@@ -226,22 +226,22 @@ describe('ClrAlert (zoneless, OnPush host)', () => {
   });
 
   it('follows localize() in the close button label', async () => {
-    expect(element.querySelector('button.close').getAttribute('aria-label')).toBe('Close alert');
+    expect(element.querySelector('button.close')!.getAttribute('aria-label')!).toBe('Close alert');
 
     TestBed.inject(ClrCommonStringsService).localize({ alertCloseButtonAriaLabel: 'Fermer' });
     await fixture.whenStable();
 
-    expect(element.querySelector('button.close').getAttribute('aria-label')).toBe('Fermer');
+    expect(element.querySelector('button.close')!.getAttribute('aria-label')!).toBe('Fermer');
   });
 
   it('renders the hidden setter until the group recomputes it', async () => {
     host.alert.hidden = true;
     await fixture.whenStable();
-    expect(element.querySelector('clr-alert').classList).toContain('alert-hidden');
+    expect(element.querySelector('clr-alert')!.classList).toContain('alert-hidden');
 
     host.alert.hidden = false;
     await fixture.whenStable();
-    expect(element.querySelector('clr-alert').classList).not.toContain('alert-hidden');
+    expect(element.querySelector('clr-alert')!.classList).not.toContain('alert-hidden');
   });
 
   it('renders a close() made from an asynchronous callback', async () => {
@@ -269,11 +269,11 @@ describe('ClrAlerts (zoneless, OnPush host)', () => {
   }
 
   function pagerText(): string {
-    return element.querySelector('.alerts-pager-text')?.textContent.trim();
+    return element.querySelector('.alerts-pager-text')!.textContent!.trim();
   }
 
   function groupElement(): HTMLElement {
-    return element.querySelector('clr-alerts');
+    return element.querySelector('clr-alerts')!;
   }
 
   function service(): MultiAlertService {
@@ -299,18 +299,18 @@ describe('ClrAlerts (zoneless, OnPush host)', () => {
   });
 
   it('pages from the pager buttons and reports the index to the host', async () => {
-    element.querySelector<HTMLButtonElement>('.alerts-page-up button').click();
+    element.querySelector<HTMLButtonElement>('.alerts-page-up button')!.click();
     await fixture.whenStable();
 
     expect(hiddenStates()).toEqual([true, false]);
     expect(pagerText()).toBe('2 / 2');
     expect(host.index()).toBe(1);
     expect(groupElement().classList).toContain('alert-danger');
-    expect(element.querySelector('.alerts-page-up button').getAttribute('aria-label')).toBe(
+    expect(element.querySelector('.alerts-page-up button')!.getAttribute('aria-label')!).toBe(
       'Next alert message, 1 of 2'
     );
 
-    element.querySelector<HTMLButtonElement>('.alerts-page-down button').click();
+    element.querySelector<HTMLButtonElement>('.alerts-page-down button')!.click();
     await fixture.whenStable();
 
     expect(hiddenStates()).toEqual([false, true]);
@@ -382,7 +382,7 @@ describe('ClrAlerts (zoneless, OnPush host)', () => {
     host.alerts.update(alerts => [...alerts, { type: 'success', text: 'Third' }]);
     await fixture.whenStable();
 
-    host.alertList.get(1).close();
+    host.alertList.get(1)!.close();
     await fixture.whenStable();
 
     expect(element.querySelectorAll('.alert').length).toBe(2);
@@ -405,7 +405,7 @@ describe('ClrAlerts (zoneless, OnPush host)', () => {
     expect(host.index()).toBe(1);
     expect(groupElement().classList).toContain('alert-success');
 
-    element.querySelector<HTMLButtonElement>('.alerts-page-up button').click();
+    element.querySelector<HTMLButtonElement>('.alerts-page-up button')!.click();
     await fixture.whenStable();
     expect(hiddenStates()).toEqual([true, false, true]);
     expect(pagerText()).toBe('1 / 2');
@@ -481,9 +481,11 @@ describe('ClrAlerts (zoneless, OnPush host)', () => {
     });
     await fixture.whenStable();
 
-    expect(element.querySelector('.alerts-page-up button').getAttribute('aria-label')).toBe('Alerte suivante, 2 sur 2');
-    expect(element.querySelector('.alerts-page-up cds-icon').getAttribute('title')).toBe('Suivant');
-    expect(element.querySelector('cds-icon.alert-icon').getAttribute('aria-label')).toBe('Information');
+    expect(element.querySelector('.alerts-page-up button')!.getAttribute('aria-label')!).toBe(
+      'Alerte suivante, 2 sur 2'
+    );
+    expect(element.querySelector('.alerts-page-up cds-icon')!.getAttribute('title')!).toBe('Suivant');
+    expect(element.querySelector('cds-icon.alert-icon')!.getAttribute('aria-label')!).toBe('Information');
   });
 
   it('stops reporting changes after it is destroyed', () => {
@@ -524,23 +526,23 @@ describe('ClrAlerts in a Zone app (Eager host, plain ticks)', () => {
     host.group.currentAlertIndex = 1;
     renderFixture(fixture);
     expect(hiddenStates()).toEqual([true, false]);
-    expect(element.querySelector('.alerts-pager-text').textContent.trim()).toBe('2 / 2');
+    expect(element.querySelector('.alerts-pager-text')!.textContent!.trim()).toBe('2 / 2');
 
     host.texts = [...host.texts, 'Third'];
     renderFixture(fixture);
     expect(hiddenStates()).toEqual([true, false, true]);
-    expect(element.querySelector('.alerts-pager-text').textContent.trim()).toBe('2 / 3');
+    expect(element.querySelector('.alerts-pager-text')!.textContent!.trim()).toBe('2 / 3');
 
-    host.alertList.get(1).alertType = 'danger';
+    host.alertList.get(1)!.alertType = 'danger';
     renderFixture(fixture);
-    expect(element.querySelector('clr-alerts').classList).toContain('alert-danger');
+    expect(element.querySelector('clr-alerts')!.classList).toContain('alert-danger');
     expect(iconShape(element.querySelectorAll('clr-alert')[1] as HTMLElement)).toBe('error-standard');
 
-    host.alertList.get(1).close();
+    host.alertList.get(1)!.close();
     renderFixture(fixture);
     expect(element.querySelectorAll('.alert').length).toBe(2);
     expect(hiddenStates()).toEqual([false, true, true]);
-    expect(element.querySelector('.alerts-pager-text').textContent.trim()).toBe('1 / 2');
+    expect(element.querySelector('.alerts-pager-text')!.textContent!.trim()).toBe('1 / 2');
     expect(host.index).toBe(0);
   });
 
@@ -551,7 +553,7 @@ describe('ClrAlerts in a Zone app (Eager host, plain ticks)', () => {
     host.texts = ['Zeroth', ...host.texts];
     renderFixture(fixture);
     expect(hiddenStates()).toEqual([true, true, false]);
-    expect(element.querySelector('.alerts-pager-text').textContent.trim()).toBe('3 / 3');
+    expect(element.querySelector('.alerts-pager-text')!.textContent!.trim()).toBe('3 / 3');
 
     // the index is reported after the tick that changed it, and Zone.js runs another tick for it
     await Promise.resolve();
@@ -563,7 +565,7 @@ describe('ClrAlerts in a Zone app (Eager host, plain ticks)', () => {
     await Promise.resolve();
     renderFixture(fixture);
     expect(hiddenStates()).toEqual([true, true, false]);
-    expect(element.querySelector('.alerts-pager-text').textContent.trim()).toBe('2 / 2');
+    expect(element.querySelector('.alerts-pager-text')!.textContent!.trim()).toBe('2 / 2');
     expect(host.index).toBe(1);
   });
 });
@@ -583,7 +585,7 @@ describe('A lone ClrAlert (zoneless, OnPush host)', () => {
 
   it('is visible and can be closed and reopened without a clr-alerts group', async () => {
     const element: HTMLElement = fixture.nativeElement;
-    expect(element.querySelector('clr-alert').classList).not.toContain('alert-hidden');
+    expect(element.querySelector('clr-alert')!.classList).not.toContain('alert-hidden');
     expect(element.querySelector('.alert')).not.toBeNull();
 
     fixture.componentInstance.alert.close();
