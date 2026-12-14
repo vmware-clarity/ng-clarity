@@ -119,7 +119,7 @@ export class ClrPopoverContent implements OnDestroy, AfterViewInit {
   get contentAt(): string | ClrPopoverPosition | ConnectedPosition {
     return this.preferredPositionIsSet ? this._preferredPosition : this._position;
   }
-  set contentAt(position: string | ClrPopoverPosition | ConnectedPosition | null | undefined) {
+  set contentAt(position: string | ClrPopoverPosition | ConnectedPosition) {
     if (!position) {
       this.preferredPositionIsSet = false;
       this._position = ClrPopoverPosition.BOTTOM_LEFT;
@@ -150,8 +150,7 @@ export class ClrPopoverContent implements OnDestroy, AfterViewInit {
   }
 
   @Input('clrPopoverContentType')
-  set contentType(value: ClrPopoverType | null | undefined) {
-    const type = value ?? ClrPopoverType.DEFAULT;
+  set contentType(type: ClrPopoverType) {
     this.popoverType = type;
 
     if (!this.availablePositionsAreSet) {

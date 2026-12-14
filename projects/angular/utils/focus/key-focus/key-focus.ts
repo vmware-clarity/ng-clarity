@@ -31,11 +31,7 @@ import { Keys } from '../../enums/keys.enum';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrKeyFocus {
-  @Input({
-    alias: 'clrDirection',
-    transform: (value: ClrFocusDirection | string | null | undefined) => value ?? ClrFocusDirection.VERTICAL,
-  })
-  direction: ClrFocusDirection | string = ClrFocusDirection.VERTICAL;
+  @Input('clrDirection') direction: ClrFocusDirection | string = ClrFocusDirection.VERTICAL;
   @Input('clrFocusOnLoad') focusOnLoad = false;
 
   @ContentChildren(ClrKeyFocusItem, { descendants: true }) protected clrKeyFocusItems!: QueryList<ClrKeyFocusItem>;

@@ -64,7 +64,7 @@ export class ClrTabContent implements OnDestroy {
   get tabContentId(): string {
     return this._tabContentId;
   }
-  set tabContentId(value: string | null | undefined) {
+  set tabContentId(value: string) {
     this._tabContentId = value ?? this.defaultTabContentId;
   }
 

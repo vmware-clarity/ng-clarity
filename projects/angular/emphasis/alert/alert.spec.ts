@@ -36,7 +36,7 @@ const CLOSE_ARIA_LABEL = 'Close Test Alert';
 class TestComponent {
   @ViewChild(ClrAlert) alertInstance: ClrAlert;
 
-  type: string | null = '';
+  type = '';
   isSmall = false;
   isClosable = false;
   isLightweight = false;
@@ -162,15 +162,11 @@ describe('Alert Tests', () => {
       expect(compiled.querySelector('.alert')).toBeNull();
     });
 
-    it('falls back to the defaults when clrAlertType and clrCloseButtonAriaLabel are null', () => {
+    it('falls back to the default clrCloseButtonAriaLabel when null', () => {
       fixture.componentInstance.isClosable = true;
-      fixture.componentInstance.type = 'danger';
       renderFixture(fixture);
-      fixture.componentInstance.type = null;
       fixture.componentInstance.closeAriaLabel = null;
       renderFixture(fixture);
-      expect(fixture.componentInstance.alertInstance.alertType).toBe('info');
-      expect(compiled.querySelector('.alert-info')).not.toBeNull();
       expect(compiled.querySelector('.close').getAttribute('aria-label')).toBe(
         fixture.componentInstance.alertInstance.clrCloseButtonAriaLabel
       );

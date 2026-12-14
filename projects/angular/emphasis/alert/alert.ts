@@ -44,7 +44,7 @@ export class ClrAlert implements OnInit, OnDestroy {
   private _hidden = false;
   private subscriptions: Subscription[] = [];
   private _isLightweight = false;
-  private _origAlertType: AlertType | string = '';
+  private _origAlertType = '';
   private _closeButtonAriaLabel = this.commonStrings.keys.alertCloseButtonAriaLabel;
 
   constructor(
@@ -78,16 +78,15 @@ export class ClrAlert implements OnInit, OnDestroy {
   get alertType(): AlertType {
     return this.iconService.alertType;
   }
-  set alertType(val: AlertType | string | null | undefined) {
-    const alertType = val ?? 'info';
-    this._origAlertType = alertType;
+  set alertType(val: AlertType | string) {
+    this._origAlertType = val;
 
-    this.configAlertType(alertType);
+    this.configAlertType(val);
   }
 
   @Input('clrAlertIcon')
-  set alertIconShape(value: string | null | undefined) {
-    this.iconService.alertIconShape = value ?? '';
+  set alertIconShape(value: string) {
+    this.iconService.alertIconShape = value;
   }
 
   @Input('clrAlertClosed')

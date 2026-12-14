@@ -113,7 +113,7 @@ export class ClrOptions<T> implements AfterViewInit, LoadingListener, OnDestroy 
   get optionsId(): string {
     return this._optionsId;
   }
-  set optionsId(value: string | null | undefined) {
+  set optionsId(value: string) {
     this._optionsId = value ?? this.defaultOptionsId;
   }
 

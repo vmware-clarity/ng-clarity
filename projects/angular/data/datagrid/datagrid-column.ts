@@ -294,8 +294,8 @@ export class ClrDatagridColumn<T = any>
   get colType() {
     return this._colType;
   }
-  set colType(value: 'string' | 'number' | null | undefined) {
-    this._colType = value ?? 'string';
+  set colType(value: 'string' | 'number') {
+    this._colType = value;
   }
 
   @Input('clrDgField')

@@ -66,7 +66,7 @@ export class ClrTabLink {
   get tabLinkId(): string {
     return this._tabLinkId;
   }
-  set tabLinkId(value: string | null | undefined) {
+  set tabLinkId(value: string) {
     this._tabLinkId = value ?? this.defaultTabLinkId;
   }
 

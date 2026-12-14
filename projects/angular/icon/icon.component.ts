@@ -75,7 +75,7 @@ export class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
   get shape(): string {
     return this._shape;
   }
-  set shape(value: string | null | undefined) {
+  set shape(value: string | undefined) {
     if ((value || (value && value.length)) && this._shape !== value) {
       this._priorShape = this._shape;
       this._shape = value;
@@ -108,7 +108,7 @@ export class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
   get flip(): Orientations | undefined {
     return this._flip;
   }
-  set flip(value: Orientations | string | null | undefined) {
+  set flip(value: Orientations | string | undefined) {
     const flip = ORIENTATIONS.includes(value as Orientations) ? (value as Orientations) : undefined;
     if (flip !== this._flip) {
       this._flip = flip;

@@ -23,7 +23,7 @@ export type ClrTabsActionsPosition = 'left' | 'right';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrTabsActions {
-  @Input({ transform: (value: ClrTabsActionsPosition | null | undefined) => value ?? 'right' })
+  @Input()
   @HostBinding('attr.position')
-  position: ClrTabsActionsPosition = 'right';
+  position: ClrTabsActionsPosition | string = 'right';
 }

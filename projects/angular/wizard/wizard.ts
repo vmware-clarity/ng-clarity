@@ -65,7 +65,7 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
   /**
    * Set the modal size of the wizard. Set using `[clrWizardSize]` input.
    */
-  @Input({ alias: 'clrWizardSize', transform: (value: string | null | undefined) => value ?? 'xl' }) size = 'xl';
+  @Input('clrWizardSize') size = 'xl';
 
   /**
    * Enable "in page" wizard. Set using `[clrWizardInPage]` input.
@@ -201,7 +201,7 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
   get stepnavAriaLabel(): string {
     return this._stepnavAriaLabel;
   }
-  set stepnavAriaLabel(value: string | null | undefined) {
+  set stepnavAriaLabel(value: string) {
     this._stepnavAriaLabel = value ?? this.commonStrings.keys.wizardStepnavAriaLabel;
   }
 

@@ -34,6 +34,7 @@ import { ClrModalConfigurationService } from './modal-configuration.service';
 })
 export class ClrSidePanel implements OnInit, OnDestroy {
   @Output('clrSidePanelOpenChange') openChange = new EventEmitter<boolean>(false);
+  @Input('clrSidePanelCloseButtonAriaLabel') closeButtonAriaLabel = this.commonStrings.keys.close;
   @Input('clrSidePanelSkipAnimation') skipAnimation = false;
   @Input('clrSidePanelLabelledById') labelledById?: string | null;
   @Input('clrSidePanelStaticBackdrop') staticBackdrop = false;
@@ -49,21 +50,12 @@ export class ClrSidePanel implements OnInit, OnDestroy {
   private __open = false;
 
   private _size = 'md';
-  private _closeButtonAriaLabel = this.commonStrings.keys.close;
 
   constructor(
     private element: ElementRef<HTMLElement>,
     private configuration: ClrModalConfigurationService,
     public commonStrings: ClrCommonStringsService
   ) {}
-
-  @Input('clrSidePanelCloseButtonAriaLabel')
-  get closeButtonAriaLabel(): string {
-    return this._closeButtonAriaLabel;
-  }
-  set closeButtonAriaLabel(value: string | null | undefined) {
-    this._closeButtonAriaLabel = value ?? this.commonStrings.keys.close;
-  }
 
   @Input('clrSidePanelOpen')
   get _open(): boolean {
@@ -83,7 +75,7 @@ export class ClrSidePanel implements OnInit, OnDestroy {
     return this._size;
   }
 
-  set size(value: string | null | undefined) {
+  set size(value: string) {
     if (!value) {
       value = 'md';
     }
@@ -100,8 +92,7 @@ export class ClrSidePanel implements OnInit, OnDestroy {
     return this._position;
   }
 
-  set position(value: string | null | undefined) {
-    const position = value || 'right';
+  set position(position: string) {
     if (position && position !== this._position) {
       this._position = position;
       if (this._position === 'right') {

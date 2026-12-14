@@ -131,7 +131,7 @@ export class ClrSignpostContent implements OnDestroy, AfterViewInit {
   get position() {
     return this._position;
   }
-  set position(position: string | ClrPopoverPosition | null | undefined) {
+  set position(position: string | ClrPopoverPosition) {
     const posIndex = SIGNPOST_POSITIONS.indexOf(position as ClrPopoverPosition);
     this._position = position && posIndex > -1 ? SIGNPOST_POSITIONS[posIndex] : ClrPopoverPosition.RIGHT_MIDDLE;
 

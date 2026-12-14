@@ -6,7 +6,6 @@
  */
 
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
-import { stringOrEmpty } from '@clr/angular/utils';
 
 let wizardHeaderActionIndex = 0;
 
@@ -30,7 +29,7 @@ let wizardHeaderActionIndex = 0;
 })
 export class ClrWizardHeaderAction {
   // title is explanatory text added to the header action
-  @Input({ alias: 'title', transform: stringOrEmpty }) title = '';
+  @Input('title') title = '';
 
   @Input('clrWizardHeaderActionDisabled') disabled = false;
 
@@ -44,7 +43,7 @@ export class ClrWizardHeaderAction {
   get _id(): string {
     return this._currentId;
   }
-  set _id(value: string | null | undefined) {
+  set _id(value: string) {
     this._currentId = value ?? this._defaultId;
   }
 

@@ -48,7 +48,6 @@ import {
   IF_ACTIVE_ID_PROVIDER,
   Keys,
   LoadingListener,
-  stringOrEmpty,
 } from '@clr/angular/utils';
 import { debounceTime, Subject } from 'rxjs';
 
@@ -85,7 +84,7 @@ export class ClrCombobox<T>
   extends WrappedFormControl<ClrComboboxContainer>
   implements ControlValueAccessor, LoadingListener, AfterContentInit
 {
-  @Input({ alias: 'placeholder', transform: stringOrEmpty }) placeholder = '';
+  @Input('placeholder') placeholder = '';
 
   @Output('clrInputChange') clrInputChange = new EventEmitter<string>(false);
   @Output('clrOpenChange') clrOpenChange = this.popoverService.openChange;

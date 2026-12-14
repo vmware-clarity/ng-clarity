@@ -82,7 +82,7 @@ export class ClrDropdownMenu implements AfterContentInit, OnDestroy {
   }
 
   @Input('clrPosition')
-  set position(position: string | ClrPopoverPosition | null | undefined) {
+  set position(position: string | ClrPopoverPosition) {
     if (!position) {
       this.popoverContent.contentAt = this.defaultPosition;
       return;

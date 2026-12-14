@@ -20,7 +20,6 @@ import {
 } from '@angular/core';
 import { AbstractControl, FormGroupDirective, NgForm } from '@angular/forms';
 import { CollapsiblePanelService } from '@clr/angular/collapsible-panel';
-import { stringOrEmpty } from '@clr/angular/utils';
 import { Observable, Subscription } from 'rxjs';
 import { startWith } from 'rxjs/operators';
 
@@ -38,7 +37,7 @@ import { ClrStepperPanel } from './stepper-panel';
   standalone: false,
 })
 export class ClrStepper implements OnInit, OnChanges, AfterViewInit, OnDestroy {
-  @Input({ alias: 'clrInitialStep', transform: stringOrEmpty }) initialPanel!: string;
+  @Input('clrInitialStep') initialPanel!: string;
   @ContentChildren(ClrStepperPanel) panels!: QueryList<ClrStepperPanel>;
   form!: FormGroupDirective | NgForm;
   private subscriptions: Subscription[] = [];

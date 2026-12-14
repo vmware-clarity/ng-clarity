@@ -80,7 +80,7 @@ export class ClrTooltipContent implements OnInit {
   get id(): string {
     return this._id;
   }
-  set id(value: string | null | undefined) {
+  set id(value: string) {
     const id = value || '';
 
     this._id = id;
@@ -91,7 +91,7 @@ export class ClrTooltipContent implements OnInit {
   get position() {
     return this._position;
   }
-  set position(value: string | ClrPopoverPosition | null | undefined) {
+  set position(value: string | ClrPopoverPosition) {
     const posIndex = TOOLTIP_POSITIONS.indexOf(value as ClrPopoverPosition);
 
     this._position = value && posIndex > -1 ? TOOLTIP_POSITIONS[posIndex] : defaultPosition;
@@ -103,9 +103,9 @@ export class ClrTooltipContent implements OnInit {
   get size() {
     return this._size;
   }
-  set size(value: string | null | undefined) {
+  set size(value: string) {
     const oldSize = this._size;
-    const newSize = value && SIZES.includes(value) ? value : defaultSize;
+    const newSize = SIZES.includes(value) ? value : defaultSize;
 
     this._size = newSize;
     this.updateCssClass({ oldClass: `tooltip-${oldSize}`, newClass: `tooltip-${newSize}` });

@@ -61,7 +61,8 @@ export class ClrModal implements OnChanges, OnDestroy {
   @Output('clrModalOpenChange') _openChanged = new EventEmitter<boolean>(false);
 
   @Input('clrModalClosable') closable = true;
-  @Input({ alias: 'clrModalSize', transform: (value: string | null | undefined) => value ?? 'md' }) size = 'md';
+  @Input('clrModalCloseButtonAriaLabel') closeButtonAriaLabel = this.commonStrings.keys.close;
+  @Input('clrModalSize') size = 'md';
   @Input('clrModalStaticBackdrop') staticBackdrop = true;
   @Input('clrModalSkipAnimation') skipAnimation = false;
 
@@ -88,7 +89,6 @@ export class ClrModal implements OnChanges, OnDestroy {
   private destroyed = false;
   /** Set when the modal closes, until it opens again: identifies the closing to notify. */
   private closeRequest: object | null = null;
-  private _closeButtonAriaLabel = this.commonStrings.keys.close;
 
   constructor(
     private _scrollingService: ScrollingService,
@@ -96,14 +96,6 @@ export class ClrModal implements OnChanges, OnDestroy {
     private modalStackService: ModalStackService,
     private configuration: ClrModalConfigurationService
   ) {}
-
-  @Input('clrModalCloseButtonAriaLabel')
-  get closeButtonAriaLabel(): string {
-    return this._closeButtonAriaLabel;
-  }
-  set closeButtonAriaLabel(value: string | null | undefined) {
-    this._closeButtonAriaLabel = value ?? this.commonStrings.keys.close;
-  }
 
   get fadeMove(): string {
     return this.skipAnimation ? '' : this.configuration.fadeMove;
