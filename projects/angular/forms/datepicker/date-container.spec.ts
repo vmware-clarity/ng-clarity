@@ -190,6 +190,14 @@ describe('Datepicker', () => {
           expect(context.clarityDirective.popoverPosition).toEqual(ClrPopoverPosition.TOP_LEFT);
         });
 
+        it('falls back to the default clrPosition for an invalid value', () => {
+          context.testComponent.position = ClrPopoverPosition.TOP_LEFT;
+          context.detectChanges();
+          context.testComponent.position = 'invalid';
+          context.detectChanges();
+          expect(context.clarityDirective.popoverPosition).toEqual(ClrPopoverPosition.BOTTOM_LEFT);
+        });
+
         it('should add/remove success icon and text', () => {
           /* valid */
           setValid(true);
@@ -340,7 +348,7 @@ describe('Datepicker', () => {
 class TestComponent {
   model = '';
   disabled = false;
-  position: ClrPopoverPosition;
+  position: string | ClrPopoverPosition;
 }
 
 @Component({

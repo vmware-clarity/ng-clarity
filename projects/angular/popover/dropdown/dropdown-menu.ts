@@ -83,19 +83,10 @@ export class ClrDropdownMenu implements AfterContentInit, OnDestroy {
 
   @Input('clrPosition')
   set position(position: string | ClrPopoverPosition) {
-    if (!position) {
-      this.popoverContent.contentAt = this.defaultPosition;
-      return;
-    }
-
     const posIndex = DROPDOWN_POSITIONS.indexOf(position as ClrPopoverPosition);
 
-    if (posIndex === -1) {
-      return;
-    }
-
     // set the popover values based on menu position
-    this.popoverContent.contentAt = DROPDOWN_POSITIONS[posIndex];
+    this.popoverContent.contentAt = position && posIndex > -1 ? DROPDOWN_POSITIONS[posIndex] : this.defaultPosition;
   }
 
   ngAfterContentInit() {

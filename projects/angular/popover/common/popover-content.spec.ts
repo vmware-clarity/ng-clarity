@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { ConnectedPosition } from '@angular/cdk/overlay';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, signal, ViewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TestContext } from '@clr/angular/testing';
@@ -39,7 +40,7 @@ import { ClrPopoverPosition } from './utils/popover-positions';
 })
 class SimpleContent {
   @ViewChild(ClrPopoverContent, { read: ClrPopoverContent, static: true }) content: ClrPopoverContent;
-  popoverPosition = ClrPopoverPosition.BOTTOM_LEFT;
+  popoverPosition: string | ClrPopoverPosition | ConnectedPosition = ClrPopoverPosition.BOTTOM_LEFT;
   openState = false;
   closeClick = true;
   closeScroll = true;
@@ -154,6 +155,33 @@ describe('ClrPopover', () => {
           testContext.testComponent.popoverPosition = newPosition;
           renderFixture(testContext.fixture);
           expect(testContext.testComponent.content.contentAt as ClrPopoverPosition).toEqual(newPosition);
+        });
+
+        it('uses a string [clrPopoverContentAt] position set after a ConnectedPosition', () => {
+          const connectedPosition: ConnectedPosition = {
+            originX: 'end',
+            originY: 'top',
+            overlayX: 'end',
+            overlayY: 'bottom',
+          };
+          testContext.testComponent.popoverPosition = connectedPosition;
+          renderFixture(testContext.fixture);
+          expect(testContext.testComponent.content.contentAt).toEqual(connectedPosition);
+          testContext.testComponent.popoverPosition = ClrPopoverPosition.TOP_RIGHT;
+          renderFixture(testContext.fixture);
+          expect(testContext.testComponent.content.contentAt as ClrPopoverPosition).toEqual(
+            ClrPopoverPosition.TOP_RIGHT
+          );
+        });
+
+        it('falls back to the default [clrPopoverContentAt] position for an invalid value', () => {
+          testContext.testComponent.popoverPosition = ClrPopoverPosition.TOP_RIGHT;
+          renderFixture(testContext.fixture);
+          testContext.testComponent.popoverPosition = 'invalid';
+          renderFixture(testContext.fixture);
+          expect(testContext.testComponent.content.contentAt as ClrPopoverPosition).toEqual(
+            ClrPopoverPosition.BOTTOM_LEFT
+          );
         });
 
         it('binds to [clrPopoverContentOutsideClickToClose]', () => {

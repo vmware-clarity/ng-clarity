@@ -30,7 +30,7 @@ import { DropdownFocusHandler } from './providers/dropdown-focus-handler.service
   standalone: false,
 })
 class SimpleTest {
-  position: ClrPopoverPosition;
+  position: string | ClrPopoverPosition;
 
   menu = true;
 }
@@ -83,6 +83,14 @@ describe('Dropdown', () => {
         fixture.componentInstance.position = ClrPopoverPosition.TOP_RIGHT;
         renderFixture(fixture);
         expect(popoverContent.contentAt as ClrPopoverPosition).toEqual(ClrPopoverPosition.TOP_RIGHT);
+      });
+
+      it('falls back to the default clrPosition for an invalid value', function () {
+        fixture.componentInstance.position = ClrPopoverPosition.TOP_RIGHT;
+        renderFixture(fixture);
+        fixture.componentInstance.position = 'invalid';
+        renderFixture(fixture);
+        expect(popoverContent.contentAt as ClrPopoverPosition).toEqual(ClrPopoverPosition.BOTTOM_LEFT);
       });
 
       it('adds the menu role to the host', function () {

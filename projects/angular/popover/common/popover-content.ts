@@ -120,21 +120,12 @@ export class ClrPopoverContent implements OnDestroy, AfterViewInit {
     return this.preferredPositionIsSet ? this._preferredPosition : this._position;
   }
   set contentAt(position: string | ClrPopoverPosition | ConnectedPosition) {
-    if (!position) {
-      this.preferredPositionIsSet = false;
-      this._position = ClrPopoverPosition.BOTTOM_LEFT;
-      this.popoverService.positionChange(this._position);
-
-      return;
-    }
-
     if (typeof position === 'string') {
-      if (Object.values(ClrPopoverPosition).indexOf(position as ClrPopoverPosition) === -1) {
-        return;
-      }
+      const isValid = Object.values(ClrPopoverPosition).indexOf(position as ClrPopoverPosition) > -1;
 
       // set the popover values based on menu position
-      this._position = position as ClrPopoverPosition;
+      this.preferredPositionIsSet = false;
+      this._position = position && isValid ? (position as ClrPopoverPosition) : ClrPopoverPosition.BOTTOM_LEFT;
       this.popoverService.positionChange(this._position);
     } else {
       this.preferredPositionIsSet = true;

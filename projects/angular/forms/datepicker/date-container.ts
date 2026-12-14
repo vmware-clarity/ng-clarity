@@ -184,18 +184,10 @@ export class ClrDateContainer extends ClrAbstractContainer implements AfterViewI
 
   @Input('clrPosition')
   set clrPosition(position: string | ClrPopoverPosition) {
-    if (!position) {
-      this.viewManagerService.position = ClrPopoverPosition.BOTTOM_LEFT;
-      return;
-    }
-
     const posIndex = DROPDOWN_POSITIONS.indexOf(position as ClrPopoverPosition);
 
-    if (posIndex === -1) {
-      return;
-    }
-
-    this.viewManagerService.position = DROPDOWN_POSITIONS[posIndex];
+    this.viewManagerService.position =
+      position && posIndex > -1 ? DROPDOWN_POSITIONS[posIndex] : ClrPopoverPosition.BOTTOM_LEFT;
   }
 
   @Input()
