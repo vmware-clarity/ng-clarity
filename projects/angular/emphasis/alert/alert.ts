@@ -63,7 +63,7 @@ export class ClrAlert implements OnInit, OnDestroy {
   set isLightweight(val: boolean) {
     this._isLightweight = val;
 
-    this.configAlertType(this._origAlertType);
+    this.iconService.alertType = this._origAlertType;
   }
 
   @Input('clrAlertType')
@@ -73,7 +73,7 @@ export class ClrAlert implements OnInit, OnDestroy {
   set alertType(val: AlertType | string) {
     this._origAlertType = val;
 
-    this.configAlertType(val);
+    this.iconService.alertType = val;
   }
 
   @Input('clrAlertIcon')
@@ -123,10 +123,6 @@ export class ClrAlert implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.subscriptions.forEach(sub => sub.unsubscribe());
-  }
-
-  configAlertType(val: AlertType | string) {
-    this.iconService.alertType = val;
   }
 
   open(): void {
