@@ -253,6 +253,8 @@ function writeExtractorConfig(filePath, baseConfig, task, tempTsConfigPath, repo
       reportFileName,
       reportFolder: reportDir,
       reportTempFolder: tempGenDir,
+      // Marks experimental API in the report, next to the default tags such as `@deprecated`.
+      tagsToReport: { '@experimental': true },
     },
   };
 
