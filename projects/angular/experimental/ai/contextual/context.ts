@@ -16,7 +16,6 @@ import { ClrContextService } from './providers/contextual-engine.service';
  * plain objects, such as a `Date`, are left out; a function that throws counts as no annotation.
  *
  * @experimental
- * @beta
  */
 export type ClrContextAnnotation =
   Partial<ClrComponentContext> | (() => Partial<ClrComponentContext> | null | undefined);
@@ -33,7 +32,6 @@ export type ClrContextAnnotation =
  * The annotation is reported on that element's node in `components`, merged over what the DOM says about it.
  *
  * @experimental
- * @beta
  */
 @Directive({
   selector: '[clrContext]',

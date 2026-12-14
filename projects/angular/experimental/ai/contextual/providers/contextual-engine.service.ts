@@ -26,7 +26,6 @@ import { resolveSnapshotOptions, withCallOptions } from '../snapshot-options';
  * Reads the current page for an AI agent: the title, the URL, the route and the rendered components.
  *
  * @experimental
- * @beta
  */
 @Injectable({ providedIn: 'root' })
 export class ClrContextService {

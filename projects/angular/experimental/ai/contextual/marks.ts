@@ -39,7 +39,6 @@ export function isContextHidden(element: Element): boolean {
  * Put it on UI that consumes context, such as a chat panel, to avoid feedback loops.
  *
  * @experimental
- * @beta
  */
 @Directive({
   selector: '[clrContextIgnore]',
@@ -55,7 +54,6 @@ export class ClrContextIgnore {
  * `data-clr-context-redact`. The element is still described, so an agent knows the value is withheld.
  *
  * @experimental
- * @beta
  */
 @Directive({
   selector: '[clrContextRedact]',

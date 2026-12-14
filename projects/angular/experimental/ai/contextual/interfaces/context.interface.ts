@@ -9,7 +9,6 @@
  * Compact, serializable description of one piece of UI at the moment of the snapshot.
  *
  * @experimental
- * @beta
  */
 export interface ClrComponentContext {
   /**
@@ -31,7 +30,6 @@ export interface ClrComponentContext {
  * What a snapshot describes.
  *
  * @experimental
- * @beta
  */
 export interface ClrContextSnapshotOptions {
   /**
@@ -66,7 +64,6 @@ export interface ClrContextSnapshotOptions {
  * The active route, when the application uses the Angular router.
  *
  * @experimental
- * @beta
  */
 export interface ClrRouteContext {
   /** The current router URL without its query string and fragment, which may carry tokens, e.g. `/users/42`. */
@@ -84,7 +81,6 @@ export interface ClrRouteContext {
  * A snapshot of the page context, always computed on demand from the live application.
  *
  * @experimental
- * @beta
  */
 export interface ClrPageContext {
   /** Version of the snapshot format; any change to the format comes as a new version. */

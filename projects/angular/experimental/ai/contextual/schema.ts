@@ -16,7 +16,6 @@ export const CLR_PAGE_CONTEXT_SCHEMA_VERSION = '1';
  * snapshots outside TypeScript. Component `state` is application-specific and left open.
  *
  * @experimental
- * @beta
  */
 export const CLR_PAGE_CONTEXT_SCHEMA: Readonly<Record<string, unknown>> = {
   $schema: 'https://json-schema.org/draft/2020-12/schema',
