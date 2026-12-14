@@ -31,7 +31,7 @@ const HOST: BreadcrumbItem = { label: 'host-01' };
 class OnPushHost {
   readonly show = signal(true);
   readonly items = signal<BreadcrumbItem[]>([HOME, HOSTS, HOST]);
-  readonly clicked = signal<BreadcrumbItem>(undefined);
+  readonly clicked = signal<BreadcrumbItem | undefined>(undefined);
 }
 
 /** A zone-era consumer: an Eager host with a plain field that relies on the next tick. */

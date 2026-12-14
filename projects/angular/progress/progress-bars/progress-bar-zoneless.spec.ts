@@ -33,7 +33,7 @@ class OnPushHost {
   readonly id = signal('progress');
   readonly value = signal<number | string>(10);
   readonly max = signal<number | string>(100);
-  readonly displayval = signal<string>(undefined);
+  readonly displayval = signal<string | undefined>(undefined);
   readonly labeled = signal(false);
   readonly color = signal('');
 }
@@ -52,7 +52,7 @@ class OnPushHost {
 class EagerHost {
   value = 0;
   max = 100;
-  displayval: string;
+  displayval!: string;
 }
 
 /**
@@ -182,16 +182,16 @@ describe('ClrProgressBar (writes from code)', () => {
     await fixture.whenStable();
 
     const element: HTMLElement = fixture.nativeElement.querySelector('clr-progress-bar');
-    const progress = element.querySelector('progress');
+    const progress = element.querySelector('progress')!;
     expect(progress.getAttribute('value')).toBe('55');
     expect(progress.getAttribute('max')).toBe('200');
     expect(progress.id).toBe('written');
     expect(element.classList).toContain('labeled');
-    expect(element.querySelector('span').textContent).toBe('55%');
+    expect(element.querySelector('span')!.textContent).toBe('55%');
 
     bar.displayval = 'More than half';
     await fixture.whenStable();
-    expect(element.querySelector('span').textContent).toBe('More than half');
+    expect(element.querySelector('span')!.textContent).toBe('More than half');
     expect(progress.getAttribute('data-displayval')).toBe('More than half');
   });
 

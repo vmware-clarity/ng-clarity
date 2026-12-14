@@ -83,11 +83,11 @@ describe('ClrTimeline (zoneless, OnPush host)', () => {
   }
 
   function icon(step: HTMLElement): HTMLElement {
-    return step.querySelector('cds-icon');
+    return step.querySelector('cds-icon')!;
   }
 
   function srText(step: HTMLElement): string {
-    return step.querySelector('.clr-sr-only').textContent;
+    return step.querySelector('.clr-sr-only')!.textContent;
   }
 
   beforeEach(async () => {
@@ -108,7 +108,7 @@ describe('ClrTimeline (zoneless, OnPush host)', () => {
     host.setState(1, ClrTimelineStepState.PROCESSING);
     await fixture.whenStable();
     expect(icon(steps()[1])).toBeNull();
-    expect(steps()[1].querySelector('clr-spinner').getAttribute('aria-label')).toBe('In progress');
+    expect(steps()[1].querySelector('clr-spinner')!.getAttribute('aria-label')).toBe('In progress');
 
     host.setState(1, ClrTimelineStepState.ERROR);
     await fixture.whenStable();
@@ -126,9 +126,9 @@ describe('ClrTimeline (zoneless, OnPush host)', () => {
     // Same step instance (tracked by index). Known limitation, as on next: the screen-reader copy of the
     // title is read once after the content is initialized, so it keeps the first title.
     const step = steps()[0];
-    expect(step.querySelector('clr-timeline-step-header').textContent).toBe('12:00 pm');
-    expect(step.querySelector('clr-timeline-step-title').textContent).toBe('Renamed');
-    expect(step.querySelector('clr-timeline-step-description').textContent).toBe('Changed');
+    expect(step.querySelector('clr-timeline-step-header')!.textContent).toBe('12:00 pm');
+    expect(step.querySelector('clr-timeline-step-title')!.textContent).toBe('Renamed');
+    expect(step.querySelector('clr-timeline-step-description')!.textContent).toBe('Changed');
   });
 
   it('renders steps added and removed after the first render', async () => {

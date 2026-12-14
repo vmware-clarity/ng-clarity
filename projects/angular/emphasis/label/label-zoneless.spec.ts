@@ -86,8 +86,8 @@ describe('ClrLabel (zoneless, OnPush host)', () => {
     host.clickable.set(true);
     await fixture.whenStable();
 
-    expect(labelElement().querySelector('.text').textContent).toBe('Name');
-    expect(labelElement().querySelector('clr-badge').textContent).toBe('42');
+    expect(labelElement().querySelector('.text')!.textContent).toBe('Name');
+    expect(labelElement().querySelector('clr-badge')!.textContent).toBe('42');
     expect(labelElement().classList).toContain('label-blue');
     expect(labelElement().classList).toContain('solid');
     expect(labelElement().getAttribute('role')).toBe('button');
@@ -119,7 +119,7 @@ describe('ClrLabel (zoneless, OnPush host)', () => {
       })
     );
     await fixture.whenStable();
-    expect(labelElement().querySelector('clr-badge').textContent).toBe('later');
+    expect(labelElement().querySelector('clr-badge')!.textContent).toBe('later');
   });
 
   it('keeps blocking clicks after the disabled state changes, and is removed cleanly', async () => {
@@ -153,8 +153,8 @@ describe('ClrLabel (Eager host, Zone tick)', () => {
     zoneTick(fixture);
 
     const element: HTMLElement = fixture.nativeElement.querySelector('clr-label');
-    expect(element.querySelector('.text').textContent).toBe('Text');
-    expect(element.querySelector('clr-badge').textContent).toBe('3');
+    expect(element.querySelector('.text')!.textContent).toBe('Text');
+    expect(element.querySelector('clr-badge')!.textContent).toBe('3');
     expect(element.classList).toContain('label-info');
     expect(element.textContent).toContain('Changed');
   });
@@ -171,8 +171,8 @@ describe('ClrLabel (writes from code)', () => {
     await fixture.whenStable();
 
     const element: HTMLElement = fixture.nativeElement.querySelector('clr-label');
-    expect(element.querySelector('.text').textContent).toBe('Written');
-    expect(element.querySelector('clr-badge').textContent).toBe('7');
+    expect(element.querySelector('.text')!.textContent).toBe('Written');
+    expect(element.querySelector('clr-badge')!.textContent).toBe('7');
 
     label.textContent = '';
     await fixture.whenStable();
