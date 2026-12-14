@@ -3,7 +3,8 @@
  */
 import * as i0 from "@angular/core";
 import { AfterViewInit, ElementRef, EventEmitter, OnInit } from "@angular/core";
-import { ClrTimelineStepState, ThemeType } from "@clr/angular";
+import { ClrTimelineStepState } from "@clr/angular/timeline";
+import { ThemeType } from "@clr/angular/utils";
 interface WcagLevel {
   label: string;
   score: string;

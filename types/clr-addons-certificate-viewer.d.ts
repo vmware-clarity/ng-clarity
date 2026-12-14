@@ -6,9 +6,12 @@ import { ChangeDetectorRef, OnChanges, PipeTransform, SimpleChanges, TemplateRef
 import * as i5 from "@clr/addons/translate";
 import { AppfxTranslateService, DateTimeFormatOptions, DateTimeService, InterpolationParams } from "@clr/addons/translate";
 import { Certificate, Extension } from "pkijs";
-import * as i6 from "@clr/angular";
-import * as i7 from "@angular/common";
-import * as i8 from "@angular/router";
+import * as i6 from "@clr/angular/emphasis/alert";
+import * as i7 from "@clr/angular/progress/spinner";
+import * as i8 from "@clr/angular/layout/tabs";
+import * as i9 from "@clr/angular/data/tree-view";
+import * as i10 from "@angular/common";
+import * as i11 from "@angular/router";
 /**
  * Know PKI Object Identifiers.
  *
@@ -423,7 +426,7 @@ declare class CertificateViewerTranslateFieldPipe implements PipeTransform {
 export declare class AppfxCertificateViewerModule {
   constructor();
   static ɵfac: i0.ɵɵFactoryDeclaration<AppfxCertificateViewerModule, never>;
-  static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxCertificateViewerModule, [typeof CertificateViewerComponent, typeof CertificateViewerDetailsComponent, typeof CertificateViewerGeneralComponent, typeof CertificateViewerTranslateFieldPipe], [typeof i5.AppfxTranslateModule, typeof i6.ClrAlertModule, typeof i6.ClrSpinnerModule, typeof i6.ClrTabsModule, typeof i6.ClrTreeViewModule, typeof i7.CommonModule, typeof i8.RouterModule], [typeof CertificateViewerComponent]>;
+  static ɵmod: i0.ɵɵNgModuleDeclaration<AppfxCertificateViewerModule, [typeof CertificateViewerComponent, typeof CertificateViewerDetailsComponent, typeof CertificateViewerGeneralComponent, typeof CertificateViewerTranslateFieldPipe], [typeof i5.AppfxTranslateModule, typeof i6.ClrAlertModule, typeof i7.ClrSpinnerModule, typeof i8.ClrTabsModule, typeof i9.ClrTreeViewModule, typeof i10.CommonModule, typeof i11.RouterModule], [typeof CertificateViewerComponent]>;
   static ɵinj: i0.ɵɵInjectorDeclaration<AppfxCertificateViewerModule>;
 }
 export {};

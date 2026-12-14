@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, Elem
 import * as i3$1 from "@clr/angular/forms";
 import { ClrCheckboxModule, ClrCombobox, ClrComboboxModule, ClrDatepickerModule, ClrInputModule, ClrLocaleDateFormat, ClrRadioModule, ClrSelectModule } from "@clr/angular/forms";
 import * as i5 from "@clr/angular/popover/common";
-import { ClrPopoverHostDirective, ClrPopoverModuleNext, ClrPopoverPosition, ClrPopoverService, ClrPopoverType } from "@clr/angular/popover/common";
+import { ClrPopoverCommonModule, ClrPopoverHostDirective, ClrPopoverPosition, ClrPopoverService, ClrPopoverType } from "@clr/angular/popover/common";
 import { uniqueIdFactory } from "@clr/angular/utils";
 import * as i1 from "@angular/cdk/a11y";
 import { A11yModule } from "@angular/cdk/a11y";
@@ -4083,7 +4083,7 @@ var AppfxDatagridFiltersModule = class AppfxDatagridFiltersModule {
 				ClrInputModule,
 				ClrRadioModule,
 				ClrSelectModule,
-				ClrPopoverModuleNext,
+				ClrPopoverCommonModule,
 				ClrSpinnerModule,
 				ClrTooltipModule,
 				CommonModule,
@@ -4135,7 +4135,7 @@ var AppfxDatagridFiltersModule = class AppfxDatagridFiltersModule {
 				ClrInputModule,
 				ClrRadioModule,
 				ClrSelectModule,
-				ClrPopoverModuleNext,
+				ClrPopoverCommonModule,
 				ClrSpinnerModule,
 				ClrTooltipModule,
 				CommonModule,
@@ -4175,7 +4175,7 @@ i0.ɵɵngDeclareClassMetadata({
 				ClrInputModule,
 				ClrRadioModule,
 				ClrSelectModule,
-				ClrPopoverModuleNext,
+				ClrPopoverCommonModule,
 				ClrSpinnerModule,
 				ClrTooltipModule,
 				CommonModule,

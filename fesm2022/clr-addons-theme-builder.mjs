@@ -1,30 +1,47 @@
-import * as i21 from "@angular/common";
+import * as i1 from "@angular/common";
 import { CommonModule } from "@angular/common";
 import * as i0 from "@angular/core";
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Injector, Input, Output, ViewChild, afterNextRender, inject } from "@angular/core";
-import * as i22 from "@angular/forms";
+import * as i2 from "@angular/forms";
 import { FormsModule } from "@angular/forms";
-import { ClarityIcons, ClarityModule, ClrTimelineStepState, cogIcon, homeIcon, moonIcon, sunIcon, undoIcon, userIcon } from "@clr/angular";
-import * as i1 from "@clr/angular/emphasis/alert";
-import * as i2 from "@clr/angular/emphasis/label";
-import * as i3 from "@clr/angular/data/datagrid";
-import * as i4 from "@clr/angular/data/stack-view";
-import * as i5 from "@clr/angular/data/tree-view";
-import * as i6 from "@clr/angular/icon";
-import * as i7 from "@clr/angular/forms/common";
+import * as i3 from "@clr/angular/accordion";
+import { ClrAccordionModule } from "@clr/angular/accordion";
+import * as i9 from "@clr/angular/data/datagrid";
+import { ClrDatagridModule } from "@clr/angular/data/datagrid";
+import * as i13 from "@clr/angular/data/stack-view";
+import { ClrStackViewModule } from "@clr/angular/data/stack-view";
+import * as i19 from "@clr/angular/data/tree-view";
+import { ClrTreeViewModule } from "@clr/angular/data/tree-view";
+import * as i4 from "@clr/angular/emphasis/alert";
+import { ClrAlertModule } from "@clr/angular/emphasis/alert";
+import { ClrLabel } from "@clr/angular/emphasis/label";
 import * as i8 from "@clr/angular/forms/checkbox";
-import * as i9 from "@clr/angular/forms/input";
-import * as i10 from "@clr/angular/forms/radio";
-import * as i11 from "@clr/angular/forms/textarea";
-import * as i12 from "@clr/angular/layout/tabs";
-import * as i13 from "@clr/angular/layout/vertical-nav";
-import * as i14 from "@clr/angular/layout/breadcrumbs";
-import * as i15 from "@clr/angular/popover/tooltip";
-import * as i16 from "@clr/angular/wizard";
-import * as i17 from "@clr/angular/accordion";
-import * as i18 from "@clr/angular/stepper";
-import * as i19 from "@clr/angular/progress/progress-bars";
-import * as i20 from "@clr/angular/timeline";
+import { ClrCheckboxModule } from "@clr/angular/forms/checkbox";
+import * as i10 from "@clr/angular/forms/input";
+import { ClrInputModule } from "@clr/angular/forms/input";
+import * as i12 from "@clr/angular/forms/radio";
+import { ClrRadioModule } from "@clr/angular/forms/radio";
+import * as i16 from "@clr/angular/forms/textarea";
+import { ClrTextareaModule } from "@clr/angular/forms/textarea";
+import * as i6 from "@clr/angular/icon";
+import { ClarityIcons, ClrIcon, cogIcon, homeIcon, moonIcon, sunIcon, undoIcon, userIcon } from "@clr/angular/icon";
+import * as i5 from "@clr/angular/layout/breadcrumbs";
+import { ClrBreadcrumbsModule } from "@clr/angular/layout/breadcrumbs";
+import * as i15 from "@clr/angular/layout/tabs";
+import { ClrTabsModule } from "@clr/angular/layout/tabs";
+import * as i20 from "@clr/angular/layout/vertical-nav";
+import { ClrVerticalNavModule } from "@clr/angular/layout/vertical-nav";
+import * as i18 from "@clr/angular/popover/tooltip";
+import { ClrTooltipModule } from "@clr/angular/popover/tooltip";
+import * as i11 from "@clr/angular/progress/progress-bars";
+import { ClrProgressBarModule } from "@clr/angular/progress/progress-bars";
+import * as i14 from "@clr/angular/stepper";
+import { ClrStepperModule } from "@clr/angular/stepper";
+import * as i17 from "@clr/angular/timeline";
+import { ClrTimelineModule, ClrTimelineStepState } from "@clr/angular/timeline";
+import * as i21 from "@clr/angular/wizard";
+import { ClrWizardModule } from "@clr/angular/wizard";
+import * as i7 from "@clr/angular/forms/common";
 function clamp(value, min, max) {
 	return Math.max(min, Math.min(max, value));
 }
@@ -850,11 +867,119 @@ var ThemeBuilderComponent = class ThemeBuilderComponent {
 			dependencies: [
 				{
 					kind: "ngmodule",
-					type: ClarityModule
+					type: CommonModule
+				},
+				{
+					kind: "directive",
+					type: i1.NgIf,
+					selector: "[ngIf]",
+					inputs: [
+						"ngIf",
+						"ngIfThen",
+						"ngIfElse"
+					]
+				},
+				{
+					kind: "ngmodule",
+					type: FormsModule
+				},
+				{
+					kind: "directive",
+					type: i2.ɵNgNoValidate,
+					selector: "form:not([ngNoForm]):not([ngNativeValidate])"
+				},
+				{
+					kind: "directive",
+					type: i2.DefaultValueAccessor,
+					selector: "input:not([type=checkbox]):not([ngNoCva])[formControlName],textarea:not([ngNoCva])[formControlName],input:not([type=checkbox]):not([ngNoCva])[formControl],textarea:not([ngNoCva])[formControl],input:not([type=checkbox]):not([ngNoCva])[ngModel],textarea:not([ngNoCva])[ngModel],[ngDefaultControl]"
+				},
+				{
+					kind: "directive",
+					type: i2.CheckboxControlValueAccessor,
+					selector: "input[type=checkbox]:not([ngNoCva])[formControlName],input[type=checkbox]:not([ngNoCva])[formControl],input[type=checkbox]:not([ngNoCva])[ngModel]"
+				},
+				{
+					kind: "directive",
+					type: i2.NgControlStatus,
+					selector: "[formControlName],[ngModel],[formControl]"
+				},
+				{
+					kind: "directive",
+					type: i2.NgControlStatusGroup,
+					selector: "[formGroupName],[formArrayName],[ngModelGroup],[formGroup],[formArray],form:not([ngNoForm]),[ngForm]"
+				},
+				{
+					kind: "directive",
+					type: i2.RequiredValidator,
+					selector: ":not([type=checkbox])[required][formControlName],:not([type=checkbox])[required][formControl],:not([type=checkbox])[required][ngModel]",
+					inputs: ["required"]
+				},
+				{
+					kind: "directive",
+					type: i2.NgModel,
+					selector: "[ngModel]:not([formControlName]):not([formControl])",
+					inputs: [
+						"name",
+						"disabled",
+						"ngModel",
+						"ngModelOptions"
+					],
+					outputs: ["ngModelChange"],
+					exportAs: ["ngModel"]
+				},
+				{
+					kind: "directive",
+					type: i2.NgModelGroup,
+					selector: "[ngModelGroup]",
+					inputs: ["ngModelGroup"],
+					exportAs: ["ngModelGroup"]
+				},
+				{
+					kind: "directive",
+					type: i2.NgForm,
+					selector: "form:not([ngNoForm]):not([formGroup]):not([formArray]),ng-form,[ngForm]",
+					inputs: ["ngFormOptions"],
+					outputs: ["ngSubmit"],
+					exportAs: ["ngForm"]
+				},
+				{
+					kind: "ngmodule",
+					type: ClrAccordionModule
 				},
 				{
 					kind: "component",
-					type: i1.ClrAlert,
+					type: i3.ClrAccordion,
+					selector: "clr-accordion",
+					inputs: ["clrAccordionMultiPanel"]
+				},
+				{
+					kind: "component",
+					type: i3.ClrAccordionPanel,
+					selector: "clr-accordion-panel",
+					inputs: [
+						"clrAccordionPanelDisabled",
+						"clrAccordionPanelOpen",
+						"clrAccordionPanelHeadingLevel"
+					],
+					outputs: ["clrAccordionPanelOpenChange"]
+				},
+				{
+					kind: "component",
+					type: i3.ClrAccordionTitle,
+					selector: "clr-accordion-title"
+				},
+				{
+					kind: "component",
+					type: i3.ClrAccordionContent,
+					selector: "clr-accordion-content"
+				},
+				{
+					kind: "ngmodule",
+					type: ClrAlertModule
+				},
+				{
+					kind: "component",
+					type: i4.ClrAlert,
 					selector: "clr-alert",
 					inputs: [
 						"clrAlertSizeSmall",
@@ -870,178 +995,24 @@ var ThemeBuilderComponent = class ThemeBuilderComponent {
 				},
 				{
 					kind: "component",
-					type: i1.ClrAlertItem,
+					type: i4.ClrAlertItem,
 					selector: "clr-alert-item"
 				},
 				{
 					kind: "directive",
-					type: i1.ClrAlertText,
+					type: i4.ClrAlertText,
 					selector: ".alert-text"
 				},
 				{
-					kind: "component",
-					type: i2.ClrLabel,
-					selector: "clr-label",
-					inputs: [
-						"clrColor",
-						"clrBadgeText",
-						"clrText",
-						"clrClickable",
-						"clrDisabled",
-						"clrType"
-					]
+					kind: "ngmodule",
+					type: ClrBreadcrumbsModule
 				},
 				{
 					kind: "component",
-					type: i3.ClrDatagrid,
-					selector: "clr-datagrid",
-					inputs: [
-						"clrLoadingMoreItems",
-						"clrDgSingleSelectionAriaLabel",
-						"clrDgSingleActionableAriaLabel",
-						"clrDetailExpandableAriaLabel",
-						"clrDgDisablePageFocus",
-						"clrDgCustomSelectAllEnabled",
-						"clrDgSelectAllDisabled",
-						"clrDgLoading",
-						"clrDgSelectionType",
-						"clrDgSelected",
-						"clrDgPreserveSelection",
-						"clrDgRowSelection",
-						"clrDgItemsIdentityFn"
-					],
-					outputs: [
-						"clrDgSelectedChange",
-						"clrDgRefresh",
-						"clrDgCustomSelectAll"
-					]
-				},
-				{
-					kind: "component",
-					type: i3.ClrDatagridCell,
-					selector: "clr-dg-cell"
-				},
-				{
-					kind: "component",
-					type: i3.ClrDatagridColumn,
-					selector: "clr-dg-column",
-					inputs: [
-						"clrFilterStringPlaceholder",
-						"clrFilterNumberMaxPlaceholder",
-						"clrFilterNumberMinPlaceholder",
-						"clrDgDisableUnsort",
-						"clrDgPinnable",
-						"clrDgPinned",
-						"clrDgTreeToggle",
-						"clrDgColType",
-						"clrDgField",
-						"clrDgSortBy",
-						"clrDgSortOrder",
-						"clrFilterValue"
-					],
-					outputs: [
-						"clrDgSortOrderChange",
-						"clrDgPinnedChange",
-						"clrFilterValueChange"
-					]
-				},
-				{
-					kind: "component",
-					type: i3.ClrDatagridFooter,
-					selector: "clr-dg-footer"
-				},
-				{
-					kind: "component",
-					type: i3.ClrDatagridRow,
-					selector: "clr-dg-row",
-					inputs: [
-						"clrDgDetailDisabled",
-						"clrDgDetailHidden",
-						"clrDgSkeletonLoading",
-						"clrDgTreeExpandable",
-						"clrDgItem",
-						"clrDgSelectable",
-						"clrDgSelected",
-						"clrDgExpanded",
-						"clrDgDetailOpenLabel",
-						"clrDgDetailCloseLabel",
-						"clrDgRowSelectionLabel"
-					],
-					outputs: ["clrDgSelectedChange", "clrDgExpandedChange"]
-				},
-				{
-					kind: "directive",
-					type: i3.DatagridCellRenderer,
-					selector: "clr-dg-cell"
-				},
-				{
-					kind: "directive",
-					type: i3.DatagridHeaderRenderer,
-					selector: "clr-dg-column",
-					outputs: ["clrDgColumnResize"]
-				},
-				{
-					kind: "directive",
-					type: i3.DatagridMainRenderer,
-					selector: "clr-datagrid"
-				},
-				{
-					kind: "directive",
-					type: i3.DatagridRowRenderer,
-					selector: "clr-dg-row"
-				},
-				{
-					kind: "component",
-					type: i4.ClrStackView,
-					selector: "clr-stack-view"
-				},
-				{
-					kind: "component",
-					type: i4.ClrStackHeader,
-					selector: "clr-stack-header",
-					inputs: ["clrStackHeaderLevel"]
-				},
-				{
-					kind: "component",
-					type: i4.ClrStackBlock,
-					selector: "clr-stack-block",
-					inputs: [
-						"clrSbExpanded",
-						"clrSbExpandable",
-						"clrStackViewLevel",
-						"clrSbNotifyChange"
-					],
-					outputs: ["clrSbExpandedChange"]
-				},
-				{
-					kind: "component",
-					type: i4.ClrStackViewLabel,
-					selector: "clr-stack-label",
-					inputs: ["id"]
-				},
-				{
-					kind: "directive",
-					type: i4.ClrStackViewCustomTags,
-					selector: "clr-stack-content"
-				},
-				{
-					kind: "component",
-					type: i5.ClrTree,
-					selector: "clr-tree",
-					inputs: ["clrLazy"]
-				},
-				{
-					kind: "component",
-					type: i5.ClrTreeNode,
-					selector: "clr-tree-node",
-					inputs: [
-						"clrExpandable",
-						"clrDisabled",
-						"clrSelected",
-						"clrExpanded",
-						"clrForTypeAhead"
-					],
-					outputs: ["clrSelectedChange", "clrExpandedChange"]
+					type: i5.ClrBreadcrumbs,
+					selector: "clr-breadcrumbs",
+					inputs: ["items"],
+					outputs: ["clrBreadcrumbItemClick"]
 				},
 				{
 					kind: "component",
@@ -1060,9 +1031,8 @@ var ThemeBuilderComponent = class ThemeBuilderComponent {
 					]
 				},
 				{
-					kind: "directive",
-					type: i6.CdsIconCustomTag,
-					selector: "cds-icon"
+					kind: "ngmodule",
+					type: ClrCheckboxModule
 				},
 				{
 					kind: "directive",
@@ -1115,67 +1085,375 @@ var ThemeBuilderComponent = class ThemeBuilderComponent {
 					selector: "clr-checkbox-wrapper,clr-toggle-wrapper"
 				},
 				{
+					kind: "ngmodule",
+					type: ClrDatagridModule
+				},
+				{
+					kind: "component",
+					type: i9.ClrDatagrid,
+					selector: "clr-datagrid",
+					inputs: [
+						"clrLoadingMoreItems",
+						"clrDgSingleSelectionAriaLabel",
+						"clrDgSingleActionableAriaLabel",
+						"clrDetailExpandableAriaLabel",
+						"clrDgDisablePageFocus",
+						"clrDgCustomSelectAllEnabled",
+						"clrDgSelectAllDisabled",
+						"clrDgLoading",
+						"clrDgSelectionType",
+						"clrDgSelected",
+						"clrDgPreserveSelection",
+						"clrDgRowSelection",
+						"clrDgItemsIdentityFn"
+					],
+					outputs: [
+						"clrDgSelectedChange",
+						"clrDgRefresh",
+						"clrDgCustomSelectAll"
+					]
+				},
+				{
+					kind: "component",
+					type: i9.ClrDatagridCell,
+					selector: "clr-dg-cell"
+				},
+				{
+					kind: "component",
+					type: i9.ClrDatagridColumn,
+					selector: "clr-dg-column",
+					inputs: [
+						"clrFilterStringPlaceholder",
+						"clrFilterNumberMaxPlaceholder",
+						"clrFilterNumberMinPlaceholder",
+						"clrDgDisableUnsort",
+						"clrDgPinnable",
+						"clrDgPinned",
+						"clrDgTreeToggle",
+						"clrDgColType",
+						"clrDgField",
+						"clrDgSortBy",
+						"clrDgSortOrder",
+						"clrFilterValue"
+					],
+					outputs: [
+						"clrDgSortOrderChange",
+						"clrDgPinnedChange",
+						"clrFilterValueChange"
+					]
+				},
+				{
+					kind: "component",
+					type: i9.ClrDatagridFooter,
+					selector: "clr-dg-footer"
+				},
+				{
+					kind: "component",
+					type: i9.ClrDatagridRow,
+					selector: "clr-dg-row",
+					inputs: [
+						"clrDgDetailDisabled",
+						"clrDgDetailHidden",
+						"clrDgSkeletonLoading",
+						"clrDgTreeExpandable",
+						"clrDgItem",
+						"clrDgSelectable",
+						"clrDgSelected",
+						"clrDgExpanded",
+						"clrDgDetailOpenLabel",
+						"clrDgDetailCloseLabel",
+						"clrDgRowSelectionLabel"
+					],
+					outputs: ["clrDgSelectedChange", "clrDgExpandedChange"]
+				},
+				{
 					kind: "directive",
-					type: i9.ClrInput,
+					type: i9.DatagridCellRenderer,
+					selector: "clr-dg-cell"
+				},
+				{
+					kind: "directive",
+					type: i9.DatagridHeaderRenderer,
+					selector: "clr-dg-column",
+					outputs: ["clrDgColumnResize"]
+				},
+				{
+					kind: "directive",
+					type: i9.DatagridMainRenderer,
+					selector: "clr-datagrid"
+				},
+				{
+					kind: "directive",
+					type: i9.DatagridRowRenderer,
+					selector: "clr-dg-row"
+				},
+				{
+					kind: "ngmodule",
+					type: ClrInputModule
+				},
+				{
+					kind: "directive",
+					type: i10.ClrInput,
 					selector: "[clrInput]"
 				},
 				{
 					kind: "component",
-					type: i9.ClrInputContainer,
+					type: i10.ClrInputContainer,
 					selector: "clr-input-container"
 				},
 				{
+					kind: "component",
+					type: ClrLabel,
+					selector: "clr-label",
+					inputs: [
+						"clrColor",
+						"clrBadgeText",
+						"clrText",
+						"clrClickable",
+						"clrDisabled",
+						"clrType"
+					]
+				},
+				{
+					kind: "ngmodule",
+					type: ClrProgressBarModule
+				},
+				{
+					kind: "component",
+					type: i11.ClrProgressBar,
+					selector: "clr-progress-bar",
+					inputs: [
+						"clrMax",
+						"clrDisplayval",
+						"clrColor",
+						"clrValue",
+						"id",
+						"clrCompact",
+						"clrLabeled",
+						"clrFade",
+						"clrLoop"
+					]
+				},
+				{
+					kind: "ngmodule",
+					type: ClrRadioModule
+				},
+				{
 					kind: "directive",
-					type: i10.ClrRadio,
+					type: i12.ClrRadio,
 					selector: "[clrRadio]"
 				},
 				{
 					kind: "component",
-					type: i10.ClrRadioContainer,
+					type: i12.ClrRadioContainer,
 					selector: "clr-radio-container",
 					inputs: ["clrInline"]
 				},
 				{
 					kind: "component",
-					type: i10.ClrRadioWrapper,
+					type: i12.ClrRadioWrapper,
 					selector: "clr-radio-wrapper"
 				},
 				{
+					kind: "ngmodule",
+					type: ClrStackViewModule
+				},
+				{
+					kind: "component",
+					type: i13.ClrStackView,
+					selector: "clr-stack-view"
+				},
+				{
+					kind: "component",
+					type: i13.ClrStackHeader,
+					selector: "clr-stack-header",
+					inputs: ["clrStackHeaderLevel"]
+				},
+				{
+					kind: "component",
+					type: i13.ClrStackBlock,
+					selector: "clr-stack-block",
+					inputs: [
+						"clrSbExpanded",
+						"clrSbExpandable",
+						"clrStackViewLevel",
+						"clrSbNotifyChange"
+					],
+					outputs: ["clrSbExpandedChange"]
+				},
+				{
+					kind: "component",
+					type: i13.ClrStackViewLabel,
+					selector: "clr-stack-label",
+					inputs: ["id"]
+				},
+				{
 					kind: "directive",
-					type: i11.ClrTextarea,
-					selector: "[clrTextarea]"
+					type: i13.ClrStackViewCustomTags,
+					selector: "clr-stack-content"
+				},
+				{
+					kind: "ngmodule",
+					type: ClrStepperModule
 				},
 				{
 					kind: "component",
-					type: i11.ClrTextareaContainer,
-					selector: "clr-textarea-container"
+					type: i14.ClrStepper,
+					selector: "form[clrStepper]",
+					inputs: ["clrInitialStep"]
+				},
+				{
+					kind: "directive",
+					type: i14.ClrStepButton,
+					selector: "[clrStepButton]",
+					inputs: ["clrStepButton"]
 				},
 				{
 					kind: "component",
-					type: i12.ClrTabContent,
+					type: i14.ClrStepTitle,
+					selector: "clr-step-title"
+				},
+				{
+					kind: "component",
+					type: i14.ClrStepDescription,
+					selector: "clr-step-description"
+				},
+				{
+					kind: "component",
+					type: i14.ClrStepContent,
+					selector: "clr-step-content"
+				},
+				{
+					kind: "component",
+					type: i14.ClrStepperPanel,
+					selector: "clr-stepper-panel"
+				},
+				{
+					kind: "ngmodule",
+					type: ClrTabsModule
+				},
+				{
+					kind: "component",
+					type: i15.ClrTabContent,
 					selector: "clr-tab-content",
 					inputs: ["id"]
 				},
 				{
 					kind: "component",
-					type: i12.ClrTab,
+					type: i15.ClrTab,
 					selector: "clr-tab"
 				},
 				{
 					kind: "component",
-					type: i12.ClrTabs,
+					type: i15.ClrTabs,
 					selector: "clr-tabs",
 					inputs: ["clrLayout"]
 				},
 				{
 					kind: "directive",
-					type: i12.ClrTabLink,
+					type: i15.ClrTabLink,
 					selector: "[clrTabLink]",
 					inputs: ["id", "clrTabLinkInOverflow"]
 				},
 				{
+					kind: "ngmodule",
+					type: ClrTextareaModule
+				},
+				{
+					kind: "directive",
+					type: i16.ClrTextarea,
+					selector: "[clrTextarea]"
+				},
+				{
 					kind: "component",
-					type: i13.ClrVerticalNav,
+					type: i16.ClrTextareaContainer,
+					selector: "clr-textarea-container"
+				},
+				{
+					kind: "ngmodule",
+					type: ClrTimelineModule
+				},
+				{
+					kind: "component",
+					type: i17.ClrTimeline,
+					selector: "clr-timeline",
+					inputs: ["clrLayout"]
+				},
+				{
+					kind: "component",
+					type: i17.ClrTimelineStep,
+					selector: "clr-timeline-step",
+					inputs: ["clrState"]
+				},
+				{
+					kind: "component",
+					type: i17.ClrTimelineStepDescription,
+					selector: "clr-timeline-step-description"
+				},
+				{
+					kind: "component",
+					type: i17.ClrTimelineStepHeader,
+					selector: "clr-timeline-step-header"
+				},
+				{
+					kind: "component",
+					type: i17.ClrTimelineStepTitle,
+					selector: "clr-timeline-step-title"
+				},
+				{
+					kind: "ngmodule",
+					type: ClrTooltipModule
+				},
+				{
+					kind: "component",
+					type: i18.ClrTooltip,
+					selector: "clr-tooltip"
+				},
+				{
+					kind: "directive",
+					type: i18.ClrTooltipTrigger,
+					selector: "[clrTooltipTrigger]"
+				},
+				{
+					kind: "component",
+					type: i18.ClrTooltipContent,
+					selector: "clr-tooltip-content",
+					inputs: [
+						"id",
+						"clrPosition",
+						"clrSize"
+					]
+				},
+				{
+					kind: "ngmodule",
+					type: ClrTreeViewModule
+				},
+				{
+					kind: "component",
+					type: i19.ClrTree,
+					selector: "clr-tree",
+					inputs: ["clrLazy"]
+				},
+				{
+					kind: "component",
+					type: i19.ClrTreeNode,
+					selector: "clr-tree-node",
+					inputs: [
+						"clrExpandable",
+						"clrDisabled",
+						"clrSelected",
+						"clrExpanded",
+						"clrForTypeAhead"
+					],
+					outputs: ["clrSelectedChange", "clrExpandedChange"]
+				},
+				{
+					kind: "ngmodule",
+					type: ClrVerticalNavModule
+				},
+				{
+					kind: "component",
+					type: i20.ClrVerticalNav,
 					selector: "clr-vertical-nav",
 					inputs: [
 						"clrVerticalNavToggleLabel",
@@ -1186,56 +1464,33 @@ var ThemeBuilderComponent = class ThemeBuilderComponent {
 				},
 				{
 					kind: "component",
-					type: i13.ClrVerticalNavLink,
+					type: i20.ClrVerticalNavLink,
 					selector: "[clrVerticalNavLink]"
 				},
 				{
 					kind: "component",
-					type: i13.ClrVerticalNavGroup,
+					type: i20.ClrVerticalNavGroup,
 					selector: "clr-vertical-nav-group",
 					inputs: ["clrVerticalNavGroupExpanded"],
 					outputs: ["clrVerticalNavGroupExpandedChange"]
 				},
 				{
 					kind: "component",
-					type: i13.ClrVerticalNavGroupChildren,
+					type: i20.ClrVerticalNavGroupChildren,
 					selector: "clr-vertical-nav-group-children"
 				},
 				{
 					kind: "directive",
-					type: i13.ClrVerticalNavIcon,
+					type: i20.ClrVerticalNavIcon,
 					selector: "[clrVerticalNavIcon]"
 				},
 				{
-					kind: "component",
-					type: i14.ClrBreadcrumbs,
-					selector: "clr-breadcrumbs",
-					inputs: ["items"],
-					outputs: ["clrBreadcrumbItemClick"]
+					kind: "ngmodule",
+					type: ClrWizardModule
 				},
 				{
 					kind: "component",
-					type: i15.ClrTooltip,
-					selector: "clr-tooltip"
-				},
-				{
-					kind: "directive",
-					type: i15.ClrTooltipTrigger,
-					selector: "[clrTooltipTrigger]"
-				},
-				{
-					kind: "component",
-					type: i15.ClrTooltipContent,
-					selector: "clr-tooltip-content",
-					inputs: [
-						"id",
-						"clrPosition",
-						"clrSize"
-					]
-				},
-				{
-					kind: "component",
-					type: i16.ClrWizard,
+					type: i21.ClrWizard,
 					selector: "clr-wizard",
 					inputs: [
 						"clrWizardStepnavAriaLabel",
@@ -1266,7 +1521,7 @@ var ThemeBuilderComponent = class ThemeBuilderComponent {
 				},
 				{
 					kind: "component",
-					type: i16.ClrWizardPage,
+					type: i21.ClrWizardPage,
 					selector: "clr-wizard-page",
 					inputs: [
 						"id",
@@ -1294,7 +1549,7 @@ var ThemeBuilderComponent = class ThemeBuilderComponent {
 				},
 				{
 					kind: "component",
-					type: i16.ClrWizardButton,
+					type: i21.ClrWizardButton,
 					selector: "clr-wizard-button",
 					inputs: [
 						"type",
@@ -1305,198 +1560,19 @@ var ThemeBuilderComponent = class ThemeBuilderComponent {
 				},
 				{
 					kind: "directive",
-					type: i16.ClrWizardTitle,
+					type: i21.ClrWizardTitle,
 					selector: "clr-wizard-title",
 					inputs: ["clrHeadingLevel"]
 				},
 				{
 					kind: "directive",
-					type: i16.ClrWizardPageTitle,
+					type: i21.ClrWizardPageTitle,
 					selector: "[clrPageTitle]",
 					inputs: ["clrHeadingLevel"]
 				},
 				{
-					kind: "component",
-					type: i17.ClrAccordion,
-					selector: "clr-accordion",
-					inputs: ["clrAccordionMultiPanel"]
-				},
-				{
-					kind: "component",
-					type: i17.ClrAccordionPanel,
-					selector: "clr-accordion-panel",
-					inputs: [
-						"clrAccordionPanelDisabled",
-						"clrAccordionPanelOpen",
-						"clrAccordionPanelHeadingLevel"
-					],
-					outputs: ["clrAccordionPanelOpenChange"]
-				},
-				{
-					kind: "component",
-					type: i17.ClrAccordionTitle,
-					selector: "clr-accordion-title"
-				},
-				{
-					kind: "component",
-					type: i17.ClrAccordionContent,
-					selector: "clr-accordion-content"
-				},
-				{
-					kind: "component",
-					type: i18.ClrStepper,
-					selector: "form[clrStepper]",
-					inputs: ["clrInitialStep"]
-				},
-				{
-					kind: "directive",
-					type: i18.ClrStepButton,
-					selector: "[clrStepButton]",
-					inputs: ["clrStepButton"]
-				},
-				{
-					kind: "component",
-					type: i18.ClrStepTitle,
-					selector: "clr-step-title"
-				},
-				{
-					kind: "component",
-					type: i18.ClrStepDescription,
-					selector: "clr-step-description"
-				},
-				{
-					kind: "component",
-					type: i18.ClrStepContent,
-					selector: "clr-step-content"
-				},
-				{
-					kind: "component",
-					type: i18.ClrStepperPanel,
-					selector: "clr-stepper-panel"
-				},
-				{
-					kind: "component",
-					type: i19.ClrProgressBar,
-					selector: "clr-progress-bar",
-					inputs: [
-						"clrMax",
-						"clrDisplayval",
-						"clrColor",
-						"clrValue",
-						"id",
-						"clrCompact",
-						"clrLabeled",
-						"clrFade",
-						"clrLoop"
-					]
-				},
-				{
-					kind: "component",
-					type: i20.ClrTimeline,
-					selector: "clr-timeline",
-					inputs: ["clrLayout"]
-				},
-				{
-					kind: "component",
-					type: i20.ClrTimelineStep,
-					selector: "clr-timeline-step",
-					inputs: ["clrState"]
-				},
-				{
-					kind: "component",
-					type: i20.ClrTimelineStepDescription,
-					selector: "clr-timeline-step-description"
-				},
-				{
-					kind: "component",
-					type: i20.ClrTimelineStepHeader,
-					selector: "clr-timeline-step-header"
-				},
-				{
-					kind: "component",
-					type: i20.ClrTimelineStepTitle,
-					selector: "clr-timeline-step-title"
-				},
-				{
-					kind: "ngmodule",
-					type: CommonModule
-				},
-				{
-					kind: "directive",
-					type: i21.NgIf,
-					selector: "[ngIf]",
-					inputs: [
-						"ngIf",
-						"ngIfThen",
-						"ngIfElse"
-					]
-				},
-				{
-					kind: "ngmodule",
-					type: FormsModule
-				},
-				{
-					kind: "directive",
-					type: i22.ɵNgNoValidate,
-					selector: "form:not([ngNoForm]):not([ngNativeValidate])"
-				},
-				{
-					kind: "directive",
-					type: i22.DefaultValueAccessor,
-					selector: "input:not([type=checkbox]):not([ngNoCva])[formControlName],textarea:not([ngNoCva])[formControlName],input:not([type=checkbox]):not([ngNoCva])[formControl],textarea:not([ngNoCva])[formControl],input:not([type=checkbox]):not([ngNoCva])[ngModel],textarea:not([ngNoCva])[ngModel],[ngDefaultControl]"
-				},
-				{
-					kind: "directive",
-					type: i22.CheckboxControlValueAccessor,
-					selector: "input[type=checkbox]:not([ngNoCva])[formControlName],input[type=checkbox]:not([ngNoCva])[formControl],input[type=checkbox]:not([ngNoCva])[ngModel]"
-				},
-				{
-					kind: "directive",
-					type: i22.NgControlStatus,
-					selector: "[formControlName],[ngModel],[formControl]"
-				},
-				{
-					kind: "directive",
-					type: i22.NgControlStatusGroup,
-					selector: "[formGroupName],[formArrayName],[ngModelGroup],[formGroup],[formArray],form:not([ngNoForm]),[ngForm]"
-				},
-				{
-					kind: "directive",
-					type: i22.RequiredValidator,
-					selector: ":not([type=checkbox])[required][formControlName],:not([type=checkbox])[required][formControl],:not([type=checkbox])[required][ngModel]",
-					inputs: ["required"]
-				},
-				{
-					kind: "directive",
-					type: i22.NgModel,
-					selector: "[ngModel]:not([formControlName]):not([formControl])",
-					inputs: [
-						"name",
-						"disabled",
-						"ngModel",
-						"ngModelOptions"
-					],
-					outputs: ["ngModelChange"],
-					exportAs: ["ngModel"]
-				},
-				{
-					kind: "directive",
-					type: i22.NgModelGroup,
-					selector: "[ngModelGroup]",
-					inputs: ["ngModelGroup"],
-					exportAs: ["ngModelGroup"]
-				},
-				{
-					kind: "directive",
-					type: i22.NgForm,
-					selector: "form:not([ngNoForm]):not([formGroup]):not([formArray]),ng-form,[ngForm]",
-					inputs: ["ngFormOptions"],
-					outputs: ["ngSubmit"],
-					exportAs: ["ngForm"]
-				},
-				{
 					kind: "pipe",
-					type: i21.UpperCasePipe,
+					type: i1.UpperCasePipe,
 					name: "uppercase"
 				}
 			],
@@ -1515,9 +1591,27 @@ i0.ɵɵngDeclareClassMetadata({
 			changeDetection: ChangeDetectionStrategy.Eager,
 			selector: "clr-theme-builder",
 			imports: [
-				ClarityModule,
 				CommonModule,
-				FormsModule
+				FormsModule,
+				ClrAccordionModule,
+				ClrAlertModule,
+				ClrBreadcrumbsModule,
+				ClrCheckboxModule,
+				ClrDatagridModule,
+				ClrIcon,
+				ClrInputModule,
+				ClrLabel,
+				ClrProgressBarModule,
+				ClrRadioModule,
+				ClrStackViewModule,
+				ClrStepperModule,
+				ClrTabsModule,
+				ClrTextareaModule,
+				ClrTimelineModule,
+				ClrTooltipModule,
+				ClrTreeViewModule,
+				ClrVerticalNavModule,
+				ClrWizardModule
 			],
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<!-- Preset selector -->\n<div class=\"tb-presets\" cds-layout=\"m-t:lg\">\n  <div class=\"tb-preset-cards clr-row\">\n    @for (preset of presets; track preset.name) {\n      <button\n        type=\"button\"\n        class=\"card clickable tb-preset-card clr-col-1\"\n        [class.tb-preset-card-active]=\"activePreset?.name === preset.name\"\n        (click)=\"applyPreset(preset)\"\n      >\n        <div class=\"tb-preset-swatch\" [style.background-color]=\"presetSwatchColor(preset)\"></div>\n        <div class=\"card-text\">{{ preset.name }}</div>\n      </button>\n    }\n  </div>\n</div>\n\n<!-- ── Preview DARK card ── -->\n<!-- Invisible for filling the dark values on initial load -->\n<div hidden #previewDarkWrapper cds-theme=\"dark\"></div>\n\n<!-- ── Two-column layout: controls | preview ── -->\n<div class=\"tb-layout\" cds-layout=\"m-t:lg m-b:lg\">\n  <!-- ── Controls card (sticky left column) ── -->\n  <div class=\"card tb-controls-card\">\n    <div class=\"card-block\">\n      @for (colorGroup of themeColors; track colorGroup.key) {\n        <div>\n          <clr-stack-view>\n            <clr-stack-header>\n              <div class=\"tb-control-header\">\n                {{ colorGroup.key | uppercase }}\n\n                <clr-tooltip>\n                  <clr-label\n                    cds-layout=\"m:none\"\n                    clrTooltipTrigger\n                    [clrText]=\"'Contrast ' + colorGroup.contrast.minContrast.wcag.label\"\n                    [clrBadgeText]=\"colorGroup.contrast.minContrast.wcag.score\"\n                    [clrColor]=\"colorGroup.contrast.minContrast.wcag.type\"\n                  >\n                  </clr-label>\n                  <clr-tooltip-content clrPosition=\"right\" clrSize=\"lg\">\n                    <div class=\"tb-wcag-container\">\n                      @for (background of colorGroup.contrast.backgrounds; track background.name) {\n                        <div class=\"tb-wcag-item\">\n                          {{ background.name }}:\n                          <clr-label\n                            cds-layout=\"m:none\"\n                            clrType=\"solid\"\n                            [clrText]=\"background.wcag.label\"\n                            [clrBadgeText]=\"background.wcag.score\"\n                            [clrColor]=\"background.wcag.type\"\n                          />\n                        </div>\n                      }\n                    </div>\n                  </clr-tooltip-content>\n                </clr-tooltip>\n              </div>\n            </clr-stack-header>\n            <clr-stack-block [clrStackViewLevel]=\"1\">\n              <clr-stack-label class=\"tb-stack-label\">{{ colorGroup.base.label }}</clr-stack-label>\n              <clr-stack-content class=\"tb-stack-content\">\n                <div class=\"tb-color-input-wrap\">\n                  <input\n                    type=\"color\"\n                    class=\"tb-color-picker\"\n                    [value]=\"colorGroup.base.hex\"\n                    [attr.aria-label]=\"colorGroup.key + ' ' + colorGroup.base.label + ' color picker'\"\n                    (input)=\"\n                      setCurrentColor(\n                        colorGroup.base,\n                        $any($event.target).value,\n                        colorStruct[activeTheme][colorGroup.key]\n                      )\n                    \"\n                  />\n                  <input\n                    readonly\n                    type=\"text\"\n                    class=\"tb-hex-input\"\n                    [value]=\"colorGroup.base.hex\"\n                    [attr.aria-label]=\"colorGroup.key + ' ' + colorGroup.base.label + ' color hex value'\"\n                  />\n                  <button\n                    *ngIf=\"!colorGroup.base.isOriginalColor\"\n                    class=\"btn btn-sm btn-icon btn-primary\"\n                    (click)=\"resetColor($event, colorGroup.base, colorStruct[activeTheme][colorGroup.key])\"\n                    title=\"Back to original color\"\n                  >\n                    <cds-icon shape=\"undo\"></cds-icon>\n                  </button>\n                </div>\n              </clr-stack-content>\n\n              @for (colorVariant of colorGroup.variants; track colorVariant.label) {\n                <clr-stack-block [clrStackViewLevel]=\"2\">\n                  <clr-stack-label>{{ colorVariant.label }}</clr-stack-label>\n                  <clr-stack-content>\n                    <div class=\"tb-color-input-wrap\">\n                      <input\n                        type=\"color\"\n                        class=\"tb-color-picker\"\n                        [value]=\"colorVariant.hex\"\n                        [attr.aria-label]=\"colorGroup.key + ' ' + colorVariant.label + ' color picker'\"\n                        (input)=\"setCurrentColor(colorVariant, $any($event.target).value)\"\n                      />\n                      <input\n                        readonly\n                        type=\"text\"\n                        class=\"tb-hex-input\"\n                        [value]=\"colorVariant.hex\"\n                        [attr.aria-label]=\"colorGroup.key + ' ' + colorVariant.label + ' color hex value'\"\n                      />\n                      <button\n                        *ngIf=\"!colorVariant.isOriginalColor\"\n                        class=\"btn btn-sm btn-icon btn-primary\"\n                        (click)=\"resetColor($event, colorVariant)\"\n                        title=\"Back to original color\"\n                      >\n                        <cds-icon shape=\"undo\"></cds-icon>\n                      </button>\n                    </div>\n                  </clr-stack-content>\n                </clr-stack-block>\n              }\n            </clr-stack-block>\n          </clr-stack-view>\n\n          @if (colorGroup.key === 'warning' && !colorGroup.base.isOriginalColor) {\n            <clr-toggle-wrapper>\n              <input\n                type=\"checkbox\"\n                clrToggle\n                [(ngModel)]=\"warningTextOverrideEnabled\"\n                (ngModelChange)=\"onWarningTextOverrideChange()\"\n              />\n              <label>Light Theme Warning Text Override</label>\n            </clr-toggle-wrapper>\n          }\n        </div>\n      }\n    </div>\n  </div>\n  <!-- end controls card -->\n\n  <!-- ── Preview card (right column) ── -->\n  <div class=\"card tb-preview-card\">\n    <div class=\"card-header\">\n      Live Preview:\n      <button\n        class=\"btn btn-outline-neutral\"\n        [attr.aria-label]=\"'Switch to ' + (isDarkTheme ? 'light' : 'dark') + ' theme'\"\n        (click)=\"toggleActiveTheme()\"\n      >\n        <cds-icon [shape]=\"isDarkTheme ? 'moon' : 'sun'\" [solid]=\"true\" [size]=\"'md'\"></cds-icon>\n        {{ isDarkTheme ? 'Dark' : 'Light' }}\n      </button>\n    </div>\n\n    <div class=\"card-block tb-preview-sandbox\" #previewWrapper [attr.cds-theme]=\"activeTheme\">\n      <ng-content></ng-content>\n\n      <!-- Breadcrumbs -->\n      <div class=\"tb-preview-section\">\n        <p cds-text=\"subsection uppercase bold\">Breadcrumbs</p>\n        <!-- The links of the preview go nowhere. -->\n        <div class=\"tb-preview-row\" (click)=\"$event.preventDefault()\">\n          <clr-breadcrumbs [items]=\"breadcrumbs\"></clr-breadcrumbs>\n        </div>\n      </div>\n\n      <!-- Buttons -->\n      <div class=\"tb-preview-section\">\n        <p cds-text=\"subsection uppercase bold\">Buttons</p>\n        <div class=\"tb-preview-row\">\n          <button class=\"btn btn-primary\">Primary</button>\n          <button class=\"btn\">Primary Outline</button>\n          <button class=\"btn btn-link\">Primary FLAT</button>\n          <button class=\"btn btn-info\">Info</button>\n          <button class=\"btn btn-info-outline\">Info Outline</button>\n          <button class=\"btn btn-link-info\">Info Flat</button>\n          <button class=\"btn btn-danger\">Danger</button>\n          <button class=\"btn btn-success\">Success</button>\n          <button class=\"btn btn-warning\">Warning</button>\n          <button class=\"btn btn-primary\" disabled>Disabled</button>\n        </div>\n      </div>\n\n      <!-- Badges & Labels -->\n      <div class=\"tb-preview-section\">\n        <p cds-text=\"subsection uppercase bold\">Badges &amp; Labels</p>\n        <div class=\"tb-preview-row\">\n          <clr-label\n            [clrType]=\"'outlined'\"\n            [clrClickable]=\"true\"\n            [clrColor]=\"'info'\"\n            [clrText]=\"'info'\"\n            [clrBadgeText]=\"'99+'\"\n          />\n          <clr-label [clrType]=\"'outlined'\" [clrColor]=\"'danger'\" [clrText]=\"'danger'\" [clrBadgeText]=\"'99+'\" />\n          <clr-label [clrType]=\"'outlined'\" [clrColor]=\"'success'\" [clrText]=\"'success'\" [clrBadgeText]=\"'99+'\" />\n          <clr-label\n            [clrType]=\"'outlined'\"\n            [clrClickable]=\"true\"\n            [clrColor]=\"'warning'\"\n            [clrText]=\"'warning'\"\n            [clrBadgeText]=\"'99+'\"\n          />\n\n          <clr-label [clrType]=\"'solid'\" [clrColor]=\"'info'\" [clrText]=\"'info'\" [clrBadgeText]=\"'99+'\" />\n          <clr-label\n            [clrType]=\"'solid'\"\n            [clrClickable]=\"true\"\n            [clrColor]=\"'danger'\"\n            [clrText]=\"'danger'\"\n            [clrBadgeText]=\"'99+'\"\n          />\n          <clr-label\n            [clrType]=\"'solid'\"\n            [clrClickable]=\"true\"\n            [clrColor]=\"'success'\"\n            [clrText]=\"'success'\"\n            [clrBadgeText]=\"'99+'\"\n          />\n          <clr-label [clrType]=\"'solid'\" [clrColor]=\"'warning'\" [clrText]=\"'warning'\" [clrBadgeText]=\"'99+'\" />\n        </div>\n      </div>\n\n      <!-- Alerts -->\n      <div class=\"tb-preview-section\">\n        <p cds-text=\"subsection uppercase bold\">Alerts</p>\n        <clr-alert [clrAlertType]=\"'info'\">\n          <clr-alert-item><span class=\"alert-text\">This is an info alert.</span></clr-alert-item>\n        </clr-alert>\n        <clr-alert [clrAlertType]=\"'success'\">\n          <clr-alert-item><span class=\"alert-text\">Operation completed successfully.</span></clr-alert-item>\n        </clr-alert>\n        <clr-alert [clrAlertType]=\"'warning'\">\n          <clr-alert-item><span class=\"alert-text\">Please review before proceeding.</span></clr-alert-item>\n        </clr-alert>\n        <clr-alert [clrAlertType]=\"'danger'\">\n          <clr-alert-item><span class=\"alert-text\">Something went wrong.</span></clr-alert-item>\n        </clr-alert>\n      </div>\n\n      <!-- App-Level Alerts -->\n      <div class=\"tb-preview-section\">\n        <p cds-text=\"subsection uppercase bold\">App-Level Alerts</p>\n        <clr-alert [clrAlertType]=\"'info'\" [clrAlertAppLevel]=\"true\">\n          <clr-alert-item>\n            <span class=\"alert-text\">This is an app level info.</span>\n            <div class=\"alert-actions\">\n              <button class=\"btn alert-action\"><cds-icon shape=\"user\"></cds-icon>Thanks</button>\n            </div>\n          </clr-alert-item>\n        </clr-alert>\n        <clr-alert [clrAlertType]=\"'danger'\" [clrAlertAppLevel]=\"true\">\n          <clr-alert-item>\n            <span class=\"alert-text\">This is an app level alert.</span>\n            <div class=\"alert-actions\">\n              <button class=\"btn alert-action\"><cds-icon shape=\"user\"></cds-icon>Fix</button>\n            </div>\n          </clr-alert-item>\n        </clr-alert>\n        <clr-alert [clrAlertType]=\"'warning'\" [clrAlertAppLevel]=\"true\">\n          <clr-alert-item>\n            <span class=\"alert-text\">This is an app level warning.</span>\n            <div class=\"alert-actions\">\n              <button class=\"btn alert-action\"><cds-icon shape=\"user\"></cds-icon>Check</button>\n            </div>\n          </clr-alert-item>\n        </clr-alert>\n        <clr-alert [clrAlertType]=\"'success'\" [clrAlertAppLevel]=\"true\">\n          <clr-alert-item>\n            <span class=\"alert-text\">This is an app level success.</span>\n            <div class=\"alert-actions\">\n              <button class=\"btn alert-action\"><cds-icon shape=\"user\"></cds-icon>Great</button>\n            </div>\n          </clr-alert-item>\n        </clr-alert>\n      </div>\n\n      <!-- Forms -->\n      <div class=\"tb-preview-section\">\n        <p cds-text=\"subsection uppercase bold\">Form Controls</p>\n        <form clrForm #tbForm=\"ngForm\" clrLayout=\"horizontal\">\n          <clr-input-container>\n            <label>Text input</label>\n            <input clrInput type=\"text\" placeholder=\"Enter value...\" />\n          </clr-input-container>\n          <clr-checkbox-container>\n            <label>Checkbox</label>\n            <clr-checkbox-wrapper>\n              <input type=\"checkbox\" clrCheckbox checked />\n              <label>Checkbox (checked)</label>\n            </clr-checkbox-wrapper>\n            <clr-checkbox-wrapper>\n              <input type=\"checkbox\" clrCheckbox />\n              <label>Checkbox (unchecked)</label>\n            </clr-checkbox-wrapper>\n          </clr-checkbox-container>\n          <clr-radio-container>\n            <label>Radio</label>\n            <clr-radio-wrapper>\n              <input type=\"radio\" clrRadio name=\"r1\" value=\"a\" checked />\n              <label>Radio A</label>\n            </clr-radio-wrapper>\n            <clr-radio-wrapper>\n              <input type=\"radio\" clrRadio name=\"r1\" value=\"b\" />\n              <label>Radio B</label>\n            </clr-radio-wrapper>\n          </clr-radio-container>\n          <clr-toggle-container>\n            <label>Toggle</label>\n            <clr-toggle-wrapper>\n              <input type=\"checkbox\" clrToggle checked />\n              <label>Toggle (on)</label>\n            </clr-toggle-wrapper>\n          </clr-toggle-container>\n\n          <clr-textarea-container>\n            <label>Textarea</label>\n            <textarea clrTextarea [(ngModel)]=\"description\" name=\"description\" required></textarea>\n            <clr-control-helper>Please provide a description.</clr-control-helper>\n            <clr-control-error *clrIfError=\"'required'\">You must provide a description!</clr-control-error>\n          </clr-textarea-container>\n        </form>\n      </div>\n\n      <!-- Accordion -->\n      <div class=\"tb-preview-section\">\n        <p cds-text=\"subsection uppercase bold\">Accordion</p>\n        <clr-accordion>\n          <clr-accordion-panel [clrAccordionPanelOpen]=\"true\">\n            <clr-accordion-title>Panel One</clr-accordion-title>\n            <clr-accordion-content>Content for the first accordion panel.</clr-accordion-content>\n          </clr-accordion-panel>\n          <clr-accordion-panel>\n            <clr-accordion-title>Panel Two</clr-accordion-title>\n            <clr-accordion-content>Content for the second accordion panel.</clr-accordion-content>\n          </clr-accordion-panel>\n        </clr-accordion>\n      </div>\n\n      <!-- Tree view -->\n      <div class=\"tb-preview-section\">\n        <p cds-text=\"subsection uppercase bold\">Tree View</p>\n        <clr-tree>\n          <clr-tree-node [clrExpanded]=\"true\">\n            Root Node\n            <clr-tree-node [clrSelected]=\"1\"> Child One </clr-tree-node>\n            <clr-tree-node>\n              Child Two\n              <clr-tree-node>Grandchild</clr-tree-node>\n            </clr-tree-node>\n          </clr-tree-node>\n        </clr-tree>\n      </div>\n\n      <!-- Progress bar -->\n      <div class=\"tb-preview-section\">\n        <p cds-text=\"subsection uppercase bold\">Progress Bar</p>\n        <clr-progress-bar clrValue=\"20\" clrMax=\"100\"></clr-progress-bar>\n        <clr-progress-bar clrValue=\"55\" clrMax=\"100\" clrColor=\"warning\" clrLabeled></clr-progress-bar>\n        <clr-progress-bar clrValue=\"80\" clrMax=\"100\" clrColor=\"success\"></clr-progress-bar>\n        <clr-progress-bar clrValue=\"40\" clrMax=\"100\" clrColor=\"danger\"></clr-progress-bar>\n      </div>\n\n      <!-- Vertical nav -->\n      <div class=\"tb-preview-section\">\n        <p cds-text=\"subsection uppercase bold\">Vertical Navigation</p>\n        <div class=\"tb-nav-preview-wrap\" (click)=\"$event.preventDefault()\">\n          <clr-vertical-nav [clrVerticalNavCollapsible]=\"true\">\n            <clr-vertical-nav-group clrVerticalNavGroupExpanded>\n              <cds-icon shape=\"home\" clrVerticalNavIcon></cds-icon>\n              Dashboard\n              <clr-vertical-nav-group-children>\n                <a clrVerticalNavLink href=\"#\" class=\"active\">Overview</a>\n                <a clrVerticalNavLink href=\"#\">Analytics</a>\n              </clr-vertical-nav-group-children>\n            </clr-vertical-nav-group>\n            <clr-vertical-nav-group>\n              <cds-icon shape=\"cog\" clrVerticalNavIcon></cds-icon>\n              Settings\n              <clr-vertical-nav-group-children>\n                <a clrVerticalNavLink href=\"#\">Profile</a>\n                <a clrVerticalNavLink href=\"#\">Security</a>\n              </clr-vertical-nav-group-children>\n            </clr-vertical-nav-group>\n          </clr-vertical-nav>\n        </div>\n      </div>\n\n      <!-- Stepper -->\n      <div class=\"tb-preview-section\">\n        <p cds-text=\"subsection uppercase bold\">Stepper</p>\n        <form clrStepper #tbStepperForm=\"ngForm\">\n          <clr-stepper-panel ngModelGroup=\"account\">\n            <clr-step-title>Account Details</clr-step-title>\n            <clr-step-description>Tell us about yourself</clr-step-description>\n            <clr-step-content>\n              <clr-input-container>\n                <label>Full Name</label>\n                <input clrInput name=\"fullName\" [(ngModel)]=\"stepperForm.account.fullName\" />\n              </clr-input-container>\n              <button clrStepButton=\"next\">Next</button>\n            </clr-step-content>\n          </clr-stepper-panel>\n\n          <clr-stepper-panel ngModelGroup=\"confirm\">\n            <clr-step-title>Confirmation</clr-step-title>\n            <clr-step-description>Review and submit</clr-step-description>\n            <clr-step-content>\n              <clr-checkbox-container>\n                <clr-checkbox-wrapper>\n                  <input type=\"checkbox\" clrCheckbox name=\"agree\" [(ngModel)]=\"stepperForm.confirm.agree\" />\n                  <label>I agree to the terms</label>\n                </clr-checkbox-wrapper>\n              </clr-checkbox-container>\n              <button clrStepButton=\"previous\">Previous</button>\n              <button clrStepButton=\"submit\">Submit</button>\n            </clr-step-content>\n          </clr-stepper-panel>\n        </form>\n      </div>\n\n      <!-- Datagrid -->\n      <div class=\"tb-preview-section\">\n        <p cds-text=\"subsection uppercase bold\">Datagrid</p>\n        <clr-datagrid [clrDgSelectionType]=\"'multi'\">\n          <clr-dg-column>Name</clr-dg-column>\n          <clr-dg-column>Role</clr-dg-column>\n          <clr-dg-column>Status</clr-dg-column>\n          @for (row of rows; track row.name) {\n            <clr-dg-row [clrDgItem]=\"row\">\n              <clr-dg-cell>{{ row.name }}</clr-dg-cell>\n              <clr-dg-cell>{{ row.role }}</clr-dg-cell>\n              <clr-dg-cell>\n                <span\n                  class=\"badge\"\n                  [class.badge-success]=\"row.status === 'Active'\"\n                  [class.badge-danger]=\"row.status === 'Inactive'\"\n                >\n                  {{ row.status }}\n                </span>\n              </clr-dg-cell>\n            </clr-dg-row>\n          }\n          <clr-dg-footer>{{ rows.length }} users</clr-dg-footer>\n        </clr-datagrid>\n      </div>\n\n      <!-- Tabs -->\n      <div class=\"tb-preview-section\">\n        <p cds-text=\"subsection uppercase bold\">Tabs</p>\n        <clr-tabs>\n          <clr-tab>\n            <button clrTabLink>Dashboard</button>\n            <clr-tab-content>\n              <p>Content for the Dashboard tab.</p>\n            </clr-tab-content>\n          </clr-tab>\n          <clr-tab>\n            <button clrTabLink>Management</button>\n            <clr-tab-content>\n              <p>Content for the Management tab.</p>\n            </clr-tab-content>\n          </clr-tab>\n          <clr-tab>\n            <button clrTabLink>Settings</button>\n            <clr-tab-content>\n              <p>Content for the Settings tab.</p>\n            </clr-tab-content>\n          </clr-tab>\n        </clr-tabs>\n      </div>\n\n      <!-- Timeline -->\n      <div class=\"tb-preview-section\">\n        <p cds-text=\"subsection uppercase bold\">Timeline</p>\n        <clr-timeline>\n          <clr-timeline-step [clrState]=\"timelineStates.SUCCESS\">\n            <clr-timeline-step-header>11:59 am</clr-timeline-step-header>\n            <clr-timeline-step-title>Add KMS</clr-timeline-step-title>\n            <clr-timeline-step-description>Root CA certificate requested.</clr-timeline-step-description>\n          </clr-timeline-step>\n          <clr-timeline-step [clrState]=\"timelineStates.CURRENT\">\n            <clr-timeline-step-header>12:04 pm</clr-timeline-step-header>\n            <clr-timeline-step-title>Make KMS trust vCenter</clr-timeline-step-title>\n            <clr-timeline-step-description>\n              Upload the certificate to the KMS to complete the connection.\n            </clr-timeline-step-description>\n          </clr-timeline-step>\n          <clr-timeline-step [clrState]=\"timelineStates.NOT_STARTED\">\n            <clr-timeline-step-header>--:-- --</clr-timeline-step-header>\n            <clr-timeline-step-title>Enable Encryption</clr-timeline-step-title>\n            <clr-timeline-step-description>Not started yet.</clr-timeline-step-description>\n          </clr-timeline-step>\n        </clr-timeline>\n      </div>\n\n      <!-- Wizard launcher -->\n      <div class=\"tb-preview-section\">\n        <p cds-text=\"subsection uppercase bold\">Wizard</p>\n        <button class=\"btn btn-outline\" (click)=\"wizardOpen = true\">Open Wizard</button>\n        <clr-wizard [(clrWizardOpen)]=\"wizardOpen\" clrWizardSize=\"md\">\n          <clr-wizard-title>Sample Wizard</clr-wizard-title>\n          <clr-wizard-button [type]=\"'cancel'\">Cancel</clr-wizard-button>\n          <clr-wizard-button [type]=\"'previous'\">Back</clr-wizard-button>\n          <clr-wizard-button [type]=\"'next'\">Next</clr-wizard-button>\n          <clr-wizard-button [type]=\"'finish'\">Finish</clr-wizard-button>\n          <clr-wizard-page>\n            <ng-template clrPageTitle>Step 1: Introduction</ng-template>\n            Welcome to the wizard. This step introduces the process.\n          </clr-wizard-page>\n          <clr-wizard-page>\n            <ng-template clrPageTitle>Step 2: Configuration</ng-template>\n            Configure the required options in this step.\n          </clr-wizard-page>\n          <clr-wizard-page>\n            <ng-template clrPageTitle>Step 3: Confirm</ng-template>\n            Review your choices and click Finish.\n          </clr-wizard-page>\n        </clr-wizard>\n      </div>\n    </div>\n  </div>\n  <!-- end preview card -->\n</div>\n<!-- end .tb-layout -->\n",
 			styles: [":host{display:block}:host ::ng-deep .stack-view .stack-view-key{min-width:26%;max-width:26%}:host ::ng-deep .stack-view .stack-block-content{max-width:46%}:host ::ng-deep .card .alert{margin:0}:host ::ng-deep .card-block .progress,:host ::ng-deep .card-block .progress-static{position:relative;height:var(--clr-base-progress-bar-height);margin:0}:host ::ng-deep .card-block .progress>progress,:host ::ng-deep .card-block .progress-static>progress{height:100%;position:static}.tb-stack-content{width:52%}.tb-presets{display:flex;align-items:center;gap:var(--clr-base-gap-m);flex-wrap:wrap;margin:0 var(--clr-base-gap-m)}.tb-preset-cards{gap:var(--clr-base-gap-l)}.tb-preset-cards .tb-preset-card{display:inline-flex;align-items:center;gap:var(--clr-base-gap-m);margin:0;padding:var(--clr-base-vertical-offset-m) var(--clr-base-horizontal-offset-m);min-width:170px}.tb-preset-cards .tb-preset-card.tb-preset-card-active{outline:var(--cds-alias-object-border-width-200) solid var(--cds-alias-primary);outline-offset:2px}.tb-preset-cards .tb-preset-card .card-text{margin-bottom:0}.tb-preset-swatch{display:flex;align-items:center;justify-content:center;height:var(--clr-base-row-height-m);min-width:var(--clr-base-row-height-m);border:var(--cds-alias-object-border-width-100) solid var(--cds-alias-object-border-color);border-radius:var(--cds-alias-object-border-radius-100);background:var(--cds-alias-object-container-background);color:var(--cds-alias-typography-color-300)}.tb-layout{display:grid;grid-template-columns:370px 1fr;gap:var(--clr-base-gap-l);align-items:start}.tb-controls-card{margin-top:0;position:sticky;top:0;max-height:calc(100vh - var(--cds-global-space-15));overflow-y:auto}.tb-controls-card .tb-control-header{display:flex;align-items:center;justify-content:space-between}.tb-wcag-container{display:flex;flex-direction:column;gap:var(--clr-base-gap-s)}.tb-wcag-container .tb-wcag-item{display:flex;justify-content:space-between;align-items:center}.card-block{display:flex;flex-direction:column;gap:var(--clr-base-gap-l)}.card-block .tb-color-input-wrap{display:flex;align-items:center;gap:var(--clr-base-gap-s);min-width:190px}.card-block .tb-color-picker{padding:var(--clr-base-vertical-offset-2xs) var(--clr-base-horizontal-offset-2xs);border:var(--cds-alias-object-border-width-100) solid var(--cds-alias-object-border-color);border-radius:var(--cds-alias-object-border-radius-100);cursor:pointer;background:var(--cds-alias-object-container-background);width:var(--cds-global-space-11)}.card-block .tb-hex-input{width:var(--clr-base-layout-space-5xl);padding:var(--clr-base-vertical-offset-2xs) var(--clr-base-horizontal-offset-s);border:var(--cds-alias-object-border-width-100) solid var(--cds-alias-object-border-color);border-radius:var(--cds-alias-object-border-radius-100)}.card-block .tb-stack-label{display:flex;gap:var(--clr-base-gap-m);align-items:center}.tb-preview-card{margin-top:0}.tb-preview-card .card-header{display:flex;align-items:center;gap:var(--clr-base-gap-m)}.tb-preview-sandbox{display:flex;flex-direction:column;gap:var(--clr-base-gap-l);border-bottom-left-radius:var(--cds-alias-object-border-radius-100);border-bottom-right-radius:var(--cds-alias-object-border-radius-100)}.tb-preview-section{display:flex;flex-direction:column;gap:var(--clr-base-gap-m)}.tb-preview-row{display:flex;align-items:center;gap:var(--clr-base-gap-m);flex-wrap:wrap}.tb-nav-preview-wrap{height:180px;border:var(--cds-alias-object-border-width-100) solid var(--cds-alias-object-border-color);overflow:hidden;display:flex}\n"]

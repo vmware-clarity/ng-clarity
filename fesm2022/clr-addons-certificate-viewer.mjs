@@ -3,13 +3,20 @@ import { CommonModule } from "@angular/common";
 import * as i0 from "@angular/core";
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, NgModule, Pipe } from "@angular/core";
 import { RouterModule } from "@angular/router";
-import * as i3 from "@clr/addons/translate";
+import * as i3$1 from "@clr/addons/translate";
 import { AppfxTranslateModule, AppfxTranslateService, DateTimeKind, DateTimeService, HourFormat, appfxMissingTranslationToken, appfxTranslationsToken, defaultMissingTranslationHandler } from "@clr/addons/translate";
-import * as i1 from "@clr/angular";
-import { ClarityIcons, ClrAlertModule, ClrSpinnerModule, ClrTabsModule, ClrTreeViewModule, angleIcon } from "@clr/angular";
+import * as i1$1 from "@clr/angular/data/tree-view";
+import { ClrTreeViewModule } from "@clr/angular/data/tree-view";
+import * as i1 from "@clr/angular/emphasis/alert";
+import { ClrAlertModule } from "@clr/angular/emphasis/alert";
+import { ClarityIcons, angleIcon } from "@clr/angular/icon";
+import * as i3 from "@clr/angular/layout/tabs";
+import { ClrTabsModule } from "@clr/angular/layout/tabs";
+import * as i2 from "@clr/angular/progress/spinner";
+import { ClrSpinnerModule } from "@clr/angular/progress/spinner";
 import { fromBER } from "asn1js";
 import { Certificate, ECPublicKey, RSAPublicKey, RelativeDistinguishedNames } from "pkijs";
-import * as i2 from "@clr/angular/utils";
+import * as i4 from "@clr/angular/utils";
 const translations = {
 	en: {
 		loading: "Loading",
@@ -1890,13 +1897,13 @@ var CertificateViewerDetailsComponent = class CertificateViewerDetailsComponent 
 			dependencies: [
 				{
 					kind: "component",
-					type: i1.ClrTree,
+					type: i1$1.ClrTree,
 					selector: "clr-tree",
 					inputs: ["clrLazy"]
 				},
 				{
 					kind: "component",
-					type: i1.ClrTreeNode,
+					type: i1$1.ClrTreeNode,
 					selector: "clr-tree-node",
 					inputs: [
 						"clrExpandable",
@@ -1909,13 +1916,13 @@ var CertificateViewerDetailsComponent = class CertificateViewerDetailsComponent 
 				},
 				{
 					kind: "directive",
-					type: i1.ClrRecursiveForOf,
+					type: i1$1.ClrRecursiveForOf,
 					selector: "[clrRecursiveFor][clrRecursiveForOf]",
 					inputs: ["clrRecursiveForOf", "clrRecursiveForGetChildren"]
 				},
 				{
 					kind: "directive",
-					type: i1.ClrTreeNodeLink,
+					type: i1$1.ClrTreeNodeLink,
 					selector: ".clr-treenode-link"
 				},
 				{
@@ -1930,7 +1937,7 @@ var CertificateViewerDetailsComponent = class CertificateViewerDetailsComponent 
 				},
 				{
 					kind: "pipe",
-					type: i3.TranslatePipe,
+					type: i3$1.TranslatePipe,
 					name: "translate"
 				},
 				{
@@ -2008,12 +2015,12 @@ var CertificateViewerGeneralComponent = class CertificateViewerGeneralComponent 
 				},
 				{
 					kind: "pipe",
-					type: i3.DateTimePipe,
+					type: i3$1.DateTimePipe,
 					name: "dateTime"
 				},
 				{
 					kind: "pipe",
-					type: i3.TranslatePipe,
+					type: i3$1.TranslatePipe,
 					name: "translate"
 				}
 			],
@@ -2140,7 +2147,7 @@ var CertificateViewerComponent = class CertificateViewerComponent {
 				},
 				{
 					kind: "component",
-					type: i1.ClrSpinner,
+					type: i2.ClrSpinner,
 					selector: "clr-spinner",
 					inputs: [
 						"clrInline",
@@ -2151,30 +2158,30 @@ var CertificateViewerComponent = class CertificateViewerComponent {
 				},
 				{
 					kind: "component",
-					type: i1.ClrTabContent,
+					type: i3.ClrTabContent,
 					selector: "clr-tab-content",
 					inputs: ["id"]
 				},
 				{
 					kind: "component",
-					type: i1.ClrTab,
+					type: i3.ClrTab,
 					selector: "clr-tab"
 				},
 				{
 					kind: "component",
-					type: i1.ClrTabs,
+					type: i3.ClrTabs,
 					selector: "clr-tabs",
 					inputs: ["clrLayout"]
 				},
 				{
 					kind: "directive",
-					type: i1.ClrTabLink,
+					type: i3.ClrTabLink,
 					selector: "[clrTabLink]",
 					inputs: ["id", "clrTabLinkInOverflow"]
 				},
 				{
 					kind: "directive",
-					type: i2.ClrIfActive,
+					type: i4.ClrIfActive,
 					selector: "[clrIfActive]",
 					inputs: ["clrIfActive"],
 					outputs: ["clrIfActiveChange"]
@@ -2244,7 +2251,7 @@ var CertificateViewerComponent = class CertificateViewerComponent {
 				},
 				{
 					kind: "pipe",
-					type: i3.TranslatePipe,
+					type: i3$1.TranslatePipe,
 					name: "translate"
 				}
 			],
