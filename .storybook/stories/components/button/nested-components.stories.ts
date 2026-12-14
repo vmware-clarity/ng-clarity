@@ -5,7 +5,6 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClarityModule } from '@clr/angular';
 import { argsToTemplate, type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { CommonModules } from '@storybook-helpers/common';
@@ -64,7 +63,7 @@ const meta = {
   title: 'Components/Button/Nested Components',
   decorators: [
     moduleMetadata({
-      imports: [...CommonModules, ClarityModule, RenderComponentStorybook],
+      imports: [...CommonModules, RenderComponentStorybook],
     }),
   ],
   argTypes: {

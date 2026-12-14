@@ -6,12 +6,12 @@
  */
 
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
-import { ClarityModule, ClrSignpost } from '@clr/angular';
+import { ClrSignpost, ClrSignpostModule } from '@clr/angular/popover/signpost';
 
 @Component({
   selector: 'clr-signpost-context-menu-demo',
   standalone: true,
-  imports: [ClarityModule],
+  imports: [ClrSignpostModule],
   styleUrls: ['./popovers.demo.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
@@ -30,7 +30,7 @@ import { ClarityModule, ClrSignpost } from '@clr/angular';
   `,
 })
 export class SignpostContextMenuDemo {
-  @ViewChild('signpost', { static: true }) signpost: ClrSignpost;
+  @ViewChild('signpost', { static: true }) signpost!: ClrSignpost;
 
   lastPoint: { x: number; y: number } | null = null;
 

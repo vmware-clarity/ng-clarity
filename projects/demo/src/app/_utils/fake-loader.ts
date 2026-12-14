@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectorRef, Directive, inject, Input, OnInit, TemplateRef, ViewContainerRef } from '@angular/core';
-import { ClrLoading, ClrLoadingState } from '@clr/angular';
+import { ClrLoading, ClrLoadingState } from '@clr/angular/utils/loading';
 
 const LATENCY = 2000;
 
@@ -15,7 +15,7 @@ const LATENCY = 2000;
   standalone: false,
 })
 export class FakeLoader implements OnInit {
-  @Input('clrFakeLoader') fake: boolean;
+  @Input('clrFakeLoader') fake!: boolean;
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
 
   constructor(

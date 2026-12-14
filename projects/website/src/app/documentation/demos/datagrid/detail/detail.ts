@@ -9,7 +9,8 @@ import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { ClrDatagridModule, ClrRangeModule } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrRangeModule } from '@clr/angular/forms/range';
 
 import { CodeSnippetComponent } from '../../../../shared/code-snippet/code-snippet.component';
 import { StackblitzExampleComponent } from '../../../../shared/stackblitz-example/stackblitz-example.component';
@@ -275,7 +276,9 @@ const DETAIL_WIDTH_EXAMPLE_TS = `
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrDatagridModule, ClrIcon, ClrRangeModule } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrRangeModule } from '@clr/angular/forms/range';
+import { ClrIcon } from '@clr/angular/icon';
 import { Inventory } from './inventory/inventory';
 import { User } from './inventory/user';
 

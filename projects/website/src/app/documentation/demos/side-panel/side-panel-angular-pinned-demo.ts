@@ -6,7 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { ClarityIcons, ClrModalModule, ClrSidePanelModule, pinIcon, unpinIcon } from '@clr/angular';
+import { ClarityIcons, pinIcon, unpinIcon } from '@clr/angular/icon';
+import { ClrModalModule, ClrSidePanelModule } from '@clr/angular/modal';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -42,7 +43,7 @@ const EXAMPLE = `
 
 const EXAMPLE_TS = `
 import { Component } from '@angular/core';
-import { ClrSidePanelModule } from '@clr/angular';
+import { ClrSidePanelModule } from '@clr/angular/modal';
 
 @Component({
   selector: 'app-example',

@@ -7,7 +7,8 @@
 
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ClarityModule } from '@clr/angular';
+import { ClrLabel } from '@clr/angular/emphasis/label';
+import { ClrIcon } from '@clr/angular/icon';
 
 import { LabelsClickableDemo } from './labels-clickable';
 import { LabelsColorOptionsDemo } from './labels-color-options';
@@ -18,7 +19,7 @@ import { LabelsDemo } from './labels.demo';
 import { ROUTING } from './labels.demo.routing';
 
 @NgModule({
-  imports: [CommonModule, ClarityModule, ROUTING],
+  imports: [CommonModule, ClrIcon, ClrLabel, ROUTING],
   declarations: [
     LabelsDemo,
     LabelsWithBadgesDemo,

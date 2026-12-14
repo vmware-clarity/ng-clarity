@@ -19,7 +19,7 @@ From the [badge guidance](https://guidance.clarity.design/1002):
 ## Component
 
 ```ts
-import { ClrBadge, ClrBadgeColors } from '@clr/angular';
+import { ClrBadge, ClrBadgeColors } from '@clr/angular/emphasis/badge';
 
 @Component({ imports: [ClrBadge] /* ... */ })
 export class Counts {

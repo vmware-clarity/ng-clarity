@@ -6,15 +6,14 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { angleIcon, ClarityIcons, ClrIcon, ClrIconModule } from '@clr/angular/icon';
 import {
-  ClrAlertModule,
-  ClrDropdownModule,
-  ClrIcon,
-  ClrIconModule,
   ClrPopoverContent,
   ClrPopoverHostDirective,
   ClrStopEscapePropagationDirective,
-} from '@clr/angular';
+} from '@clr/angular/popover/common';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 
 import { StackblitzExampleComponent } from '../../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -62,4 +61,7 @@ const HTML_EXAMPLE = `
 })
 export class AlertAngularNotClosableDemo {
   htmlExample = HTML_EXAMPLE;
+  constructor() {
+    ClarityIcons.addIcons(angleIcon);
+  }
 }

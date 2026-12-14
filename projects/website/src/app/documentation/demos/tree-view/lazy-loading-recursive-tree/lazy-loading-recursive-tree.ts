@@ -7,7 +7,8 @@
 
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrIcon, ClrIconModule, ClrTreeViewModule } from '@clr/angular';
+import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
 import { of, timer } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -31,7 +32,8 @@ const EXAMPLE_HTML = `
 const EXAMPLE_TS = `
 import { AsyncPipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { ClrIcon, ClrTreeViewModule } from '@clr/angular';
+import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
+import { ClrIcon } from '@clr/angular/icon';
 import { timer, of } from 'rxjs';
 import { map } from 'rxjs/operators';
 

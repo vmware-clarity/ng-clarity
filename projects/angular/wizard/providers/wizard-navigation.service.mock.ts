@@ -11,14 +11,14 @@ import { MockPage } from '../wizard-page.mock';
 
 // Signal-backed like WizardNavigationService, so OnPush views refresh when a spec changes it.
 export class NavServiceMock {
-  private readonly _currentPage = signal<MockPage>(undefined);
+  private readonly _currentPage = signal<MockPage | undefined>(undefined);
   private readonly _currentPageIsLast = signal(false);
   private readonly _currentPageIsFirst = signal(false);
   private readonly _wizardStopNavigation = signal(false);
   private readonly _wizardDisableStepnav = signal(false);
 
   get currentPage(): MockPage {
-    return this._currentPage();
+    return this._currentPage() as MockPage;
   }
   set currentPage(value: MockPage) {
     this._currentPage.set(value);

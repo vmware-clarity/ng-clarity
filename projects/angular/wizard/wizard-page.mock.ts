@@ -10,7 +10,7 @@ import { signal, TemplateRef } from '@angular/core';
 // Signal-backed like ClrWizardPage, so OnPush views that read a mock page refresh when a spec changes it.
 export class MockPage {
   id: string;
-  navTitle: TemplateRef<any>;
+  navTitle!: TemplateRef<any>;
 
   private readonly _disabled = signal(false);
   private readonly _current = signal(false);

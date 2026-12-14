@@ -8,13 +8,13 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
 
 import { TogglesDemo } from './toggles.demo';
 import { ROUTING } from './toggles.demo.routing';
 
 @NgModule({
-  imports: [CommonModule, ClarityModule, FormsModule, ROUTING],
+  imports: [CommonModule, ClrCheckboxModule, FormsModule, ROUTING],
   declarations: [TogglesDemo],
   exports: [TogglesDemo],
 })

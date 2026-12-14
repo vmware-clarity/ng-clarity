@@ -8,18 +8,18 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
 import { AppfxMenuModule, MenuComponent } from '@clr/addons/menu';
-import { ClarityModule } from '@clr/angular';
-import { buildingIcon, ClarityIcons, clusterIcon, hostIcon } from '@clr/angular/icon';
+import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
+import { buildingIcon, ClarityIcons, ClrIcon, clusterIcon, hostIcon } from '@clr/angular/icon';
 
 @Component({
   selector: 'clr-tree-menu-demo',
   standalone: true,
-  imports: [CommonModule, ClarityModule, AppfxMenuModule],
+  imports: [CommonModule, ClrIcon, ClrTreeViewModule, AppfxMenuModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: 'tree-menu.html',
 })
 export class TreeMenuDemoComponent {
-  @ViewChild('demoMenu') demoMenu: MenuComponent;
+  @ViewChild('demoMenu') demoMenu!: MenuComponent;
 
   constructor() {
     ClarityIcons.addIcons(buildingIcon, clusterIcon, hostIcon);
