@@ -8,7 +8,19 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrDatalistModule } from '@clr/angular/forms/datalist';
+import { ClrDatepickerModule } from '@clr/angular/forms/datepicker';
+import { ClrFileInputModule } from '@clr/angular/forms/file-input';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrPasswordModule } from '@clr/angular/forms/password';
+import { ClrRadioModule } from '@clr/angular/forms/radio';
+import { ClrRangeModule } from '@clr/angular/forms/range';
+import { ClrSelectModule } from '@clr/angular/forms/select';
+import { ClrTextareaModule } from '@clr/angular/forms/textarea';
+import { ClrModalModule } from '@clr/angular/modal';
+import { ClrSignpostModule } from '@clr/angular/popover/signpost';
+import { ClrTooltipModule } from '@clr/angular/popover/tooltip';
 
 import { FormsA11yDemo } from './a11y/a11y';
 import { FormsCheckboxDemo } from './controls/checkbox';
@@ -41,7 +53,25 @@ import { FormsTemplateDrivenDemo, FormsTemplateDrivenOnPushDemo } from './templa
 import { FormsValidationDemo } from './validation/validation';
 
 @NgModule({
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, ClarityModule, ROUTING],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    ClrCheckboxModule,
+    ClrDatalistModule,
+    ClrDatepickerModule,
+    ClrFileInputModule,
+    ClrInputModule,
+    ClrModalModule,
+    ClrPasswordModule,
+    ClrRadioModule,
+    ClrRangeModule,
+    ClrSelectModule,
+    ClrSignpostModule,
+    ClrTextareaModule,
+    ClrTooltipModule,
+    ROUTING,
+  ],
   declarations: [
     FormsDemo,
     FormsInputGroupDemo,

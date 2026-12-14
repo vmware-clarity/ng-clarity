@@ -26,14 +26,11 @@ import {
   ThemePreset,
   validateGeneratedCSS,
 } from '@clr/addons/theme-builder';
-import {
-  ClarityIcons,
-  ClrAlertModule,
-  ClrInputModule,
-  ClrModalModule,
-  ClrTextareaModule,
-  trashIcon,
-} from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrTextareaModule } from '@clr/angular/forms/textarea';
+import { ClarityIcons, trashIcon } from '@clr/angular/icon';
+import { ClrModalModule } from '@clr/angular/modal';
 import { debounceTime, Subject } from 'rxjs';
 
 import { getFeatureFlags } from '../feature-flags';
@@ -216,7 +213,7 @@ export class ThemeBuilderComponent implements OnDestroy {
 
     // Target origin is unknown (the theme builder can be embedded by any host) and the
     // payload (generated CSS) isn't sensitive, so a wildcard target is intentional here.
-    window.top.postMessage(css, '*');
+    window.top?.postMessage(css, '*');
 
     try {
       await navigator.clipboard.writeText(css);

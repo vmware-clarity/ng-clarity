@@ -8,7 +8,8 @@
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
 import { FormsModule, NgModel } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { ClrCommonFormsModule, ClrRangeModule } from '@clr/angular';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrRangeModule } from '@clr/angular/forms/range';
 
 import { RangeBasicDemo } from './range-basic.demo';
 import { DocTabActiveDirective } from '../../../shared/doc-tabs/doc-tab-active.directive';
@@ -59,11 +60,11 @@ export class RangeDemo extends ClarityDocComponent {
   exampleValue2 = 50;
   exampleValue3 = 50;
 
-  @ViewChild('successRange') successRange: NgModel;
-  successRangeModel: 50;
+  @ViewChild('successRange') successRange!: NgModel;
+  successRangeModel!: number;
 
-  @ViewChild('errorRange') errorRange: NgModel;
-  errorRangeModel: 1;
+  @ViewChild('errorRange') errorRange!: NgModel;
+  errorRangeModel!: number;
 
   constructor() {
     super('range');

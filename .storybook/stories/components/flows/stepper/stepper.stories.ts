@@ -6,7 +6,9 @@
  */
 
 import { AbstractControl, FormControl, FormGroup } from '@angular/forms';
-import { ClrConditionalModule, ClrInputModule, ClrStepper, ClrStepperModule } from '@clr/angular';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrStepper, ClrStepperModule } from '@clr/angular/stepper';
+import { ClrConditionalModule } from '@clr/angular/utils/conditional';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { CommonModules } from '@storybook-helpers/common';
@@ -283,9 +285,9 @@ export const NestedStepper: Story = {
 
 export const StepperPanelStatusIndicators: Story = {
   play: async ({ canvasElement, userEvent }) => {
-    const nextButton1 = await canvasElement.querySelector<HTMLButtonElement>('#next-button-1');
+    const nextButton1 = (await canvasElement.querySelector('#next-button-1')) as HTMLButtonElement;
     await userEvent.click(nextButton1);
-    const nextButton2 = await canvasElement.querySelector<HTMLButtonElement>('#next-button-2');
+    const nextButton2 = (await canvasElement.querySelector('#next-button-2')) as HTMLButtonElement;
     await userEvent.click(nextButton2);
   },
   argTypes: {

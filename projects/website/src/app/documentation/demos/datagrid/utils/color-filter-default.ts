@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrDatagridFilter, ClrDatagridFilterInterface } from '@clr/angular';
+import { ClrDatagridFilter, ClrDatagridFilterInterface } from '@clr/angular/data/datagrid';
 import { Observable, Subject } from 'rxjs';
 
 import INVENTORY_ITEMS from '../inventory/inventory-items.json';

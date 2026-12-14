@@ -116,21 +116,23 @@ You can toggle to dark theme by setting `cds-theme="dark"`.
 
 ### Step 5: Add Clarity to Angular Application
 
-Import the `ClarityModule` into your Angular application's module. Clarity does not use `@angular/animations` and does not
-need `BrowserAnimationsModule` or `provideAnimations()`; keep them only if your application uses `@angular/animations`
-triggers of its own. For example:
+Import the Clarity modules your application uses from their entry points, for example `ClrDatagridModule` from
+`@clr/angular/data/datagrid`. Clarity does not use `@angular/animations` and does not need `BrowserAnimationsModule` or
+`provideAnimations()`; keep them only if your application uses `@angular/animations` triggers of its own. For example:
 
 ```typescript
 import { NgModule } from "@angular/core";
 import { BrowserModule } from "@angular/platform-browser";
-import { ClarityModule } from "@clr/angular";
+import { ClrDatagridModule } from "@clr/angular/data/datagrid";
+import { ClrModalModule } from "@clr/angular/modal";
 
 import { AppComponent } from "./app.component";
 
 @NgModule({
   imports: [
     BrowserModule,
-    ClarityModule,
+    ClrDatagridModule,
+    ClrModalModule,
     ...
   ],
   declarations: [ AppComponent ],

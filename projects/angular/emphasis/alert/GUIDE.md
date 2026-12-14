@@ -21,7 +21,7 @@ From the [alert guidance](https://guidance.clarity.design/1001):
 ## Setup
 
 ```ts
-import { ClrAlertModule } from '@clr/angular'; // or ClrEmphasisModule
+import { ClrAlertModule } from '@clr/angular/emphasis/alert'; // or ClrEmphasisModule
 
 @Component({ imports: [ClrAlertModule] /* ... */ })
 export class Page {

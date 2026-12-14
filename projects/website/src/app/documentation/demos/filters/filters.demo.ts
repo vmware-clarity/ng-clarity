@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ClrAccordionModule } from '@clr/angular';
+import { ClrAccordionModule } from '@clr/angular/accordion';
 
 import { DatagridFiltersCombinedLoadDemoComponent } from './ng/combined-load';
 import { DatagridFiltersDateTimeDemoComponent } from './ng/date-time-filters';

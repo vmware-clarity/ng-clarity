@@ -21,7 +21,7 @@ From the [datagrid design guidance](https://guidance.clarity.design/1008):
 ## Setup
 
 ```ts
-import { ClrDatagridModule, ClrDatagridStateInterface } from '@clr/angular';
+import { ClrDatagridModule, ClrDatagridStateInterface } from '@clr/angular/data/datagrid';
 
 @Component({
   imports: [ClrDatagridModule],
@@ -29,7 +29,7 @@ import { ClrDatagridModule, ClrDatagridStateInterface } from '@clr/angular';
 })
 ```
 
-The datagrid components are NgModule-declared (not standalone) — always import `ClrDatagridModule` (or `ClarityModule`), never the individual component classes.
+The datagrid components are NgModule-declared (not standalone) — always import `ClrDatagridModule` from `@clr/angular/data/datagrid`, never the individual component classes or `ClarityModule` (deprecated).
 
 ## Pick the data mode first
 

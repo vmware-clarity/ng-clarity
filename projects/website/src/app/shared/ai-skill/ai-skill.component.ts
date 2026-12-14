@@ -8,7 +8,7 @@
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { ChangeDetectionStrategy, Component, Input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ClarityIcons, ClrIcon, copyIcon, downloadIcon } from '@clr/angular';
+import { ClarityIcons, ClrIcon, copyIcon, downloadIcon } from '@clr/angular/icon';
 
 import RAW_AI_DOCS from '../../../compiled-content/ai-docs.json';
 import { SafeHtmlPipe } from '../pipes/safe-html.pipe';

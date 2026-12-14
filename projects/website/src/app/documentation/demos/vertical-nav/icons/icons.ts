@@ -13,14 +13,14 @@ import {
   ClarityIcons,
   ClrIcon,
   ClrIconModule,
-  ClrVerticalNavModule,
   downloadCloudIcon,
   flameIcon,
   imageIcon,
   sadFaceIcon,
   shieldIcon,
   userIcon,
-} from '@clr/angular';
+} from '@clr/angular/icon';
+import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 
 @Component({
   selector: 'clr-vertical-nav-icons-demo',

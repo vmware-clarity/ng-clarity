@@ -385,7 +385,7 @@ export class CompositeFiltersComponent implements OnInit, OnChanges {
     }
   }
 
-  onFilterCriteriaChange(propertyFilter: PropertyFilter) {
+  onFilterCriteriaChange(propertyFilter: PropertyFilter | undefined) {
     if (propertyFilter) {
       if (propertyFilter.criteria.length > 0) {
         // One filter per field: replace the field's filter, or add it when the field has none yet.

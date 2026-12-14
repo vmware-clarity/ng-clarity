@@ -5,7 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrSpinnerModule, ClrStackView, ClrStackViewModule } from '@clr/angular';
+import { ClrStackView, ClrStackViewModule } from '@clr/angular/data/stack-view';
+import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { CommonModules } from '@storybook-helpers/common';
@@ -28,7 +29,7 @@ interface Block {
 
 class ElementsBlockService {
   loading = false;
-  blocks: Observable<Block[]>;
+  blocks?: Observable<Block[]>;
 
   getBlocks() {
     this.loading = true;
