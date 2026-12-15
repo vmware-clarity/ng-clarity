@@ -40,7 +40,7 @@ import { ClrTimelineStepTitle } from './timeline-step-title';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrTimelineStep {
-  @Input('clrState') state: ClrTimelineStepState = ClrTimelineStepState.NOT_STARTED;
+  @Input('clrState') state: ClrTimelineStepState | string = ClrTimelineStepState.NOT_STARTED;
 
   @ContentChild(ClrTimelineStepTitle, { read: ElementRef }) stepTitle!: ElementRef<HTMLElement>;
 
@@ -52,15 +52,15 @@ export class ClrTimelineStep {
   ) {}
 
   get iconAriaLabel(): string {
-    return this.iconAttributeService.getAriaLabel(this.state);
+    return this.iconAttributeService.getAriaLabel(this.state as ClrTimelineStepState);
   }
 
   get iconShape(): string | undefined {
-    return this.iconAttributeService.getIconShape(this.state);
+    return this.iconAttributeService.getIconShape(this.state as ClrTimelineStepState);
   }
 
   get iconStatus(): string | null {
-    return this.iconAttributeService.getIconStatus(this.state);
+    return this.iconAttributeService.getIconStatus(this.state as ClrTimelineStepState);
   }
 
   get isProcessing(): boolean {

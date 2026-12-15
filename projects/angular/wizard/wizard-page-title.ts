@@ -14,15 +14,15 @@ import { HeadingLevel } from '@clr/angular/utils';
 })
 export class ClrWizardPageTitle {
   // The wizard renders the level, so it is a signal.
-  private readonly level = signal<HeadingLevel | undefined>(undefined);
+  private readonly level = signal<HeadingLevel | null | undefined>(undefined);
 
   constructor(public pageTitleTemplateRef: TemplateRef<any>) {}
 
   @Input('clrHeadingLevel')
-  get headingLevel(): HeadingLevel | undefined {
+  get headingLevel(): HeadingLevel | null | undefined {
     return this.level();
   }
-  set headingLevel(value: HeadingLevel | undefined) {
+  set headingLevel(value: HeadingLevel | null | undefined) {
     this.level.set(value);
   }
 }

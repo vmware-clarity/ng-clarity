@@ -76,7 +76,7 @@ export class ClrWizardStepnav implements OnDestroy {
 
   @ViewChildren(ClrWizardStepnavItem) private readonly stepnavItems!: QueryList<ClrWizardStepnavItem>;
 
-  private readonly _label = signal<string | undefined>(undefined);
+  private readonly _label = signal<string | null | undefined>(undefined);
   private subscription: Subscription | undefined;
   private intersectionObserver: IntersectionObserver | undefined;
   private firstItemVisible = true;
@@ -95,10 +95,10 @@ export class ClrWizardStepnav implements OnDestroy {
   }
 
   @Input()
-  get label(): string | undefined {
+  get label(): string | null | undefined {
     return this._label();
   }
-  set label(value: string | undefined) {
+  set label(value: string | null | undefined) {
     this._label.set(value);
   }
 

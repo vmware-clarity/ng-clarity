@@ -16,7 +16,6 @@ import { ClrNumberInputModule } from '@clr/angular/forms/number-input';
 import { ClrRadioModule } from '@clr/angular/forms/radio';
 import { ClrLoadingModule } from '@clr/angular/utils/loading';
 
-import { UtilsDemoModule } from '../_utils/utils.module';
 import { EagerDeclarativeTreeDemo } from './eager-declarative-tree/eager-declarative-tree';
 import { EagerRecursiveTreeDemo } from './eager-recursive-tree/eager-recursive-tree';
 import { ExpandAllPerformanceDemo } from './expand-all-performance/expand-all-performance';
@@ -30,6 +29,7 @@ import { TreeNodeRoutingRevolverDemo } from './tree-node-routing/tree-node-routi
 import { TreeNodeRoutingRubberSoulDemo } from './tree-node-routing/tree-node-routing-rubber-soul';
 import { TreeViewDemo } from './tree-view.demo';
 import { ROUTING } from './tree-view.demo.routing';
+import { UtilsDemoModule } from '../_utils/utils.module';
 
 @NgModule({
   imports: [
