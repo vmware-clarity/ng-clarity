@@ -5,20 +5,20 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { signal, WritableSignal } from '@angular/core';
+import { signal } from '@angular/core';
 
 /**
  * Errors, warnings and infos of a step. Assigning a new list notifies the views that show it.
  */
 export class StepValidationState {
-  readonly #errors: WritableSignal<string[]>;
-  readonly #warnings: WritableSignal<string[]>;
-  readonly #infos: WritableSignal<string[]>;
+  readonly #errors = signal<string[]>([]);
+  readonly #warnings = signal<string[]>([]);
+  readonly #infos = signal<string[]>([]);
 
   constructor(errors: string[] = [], warnings: string[] = [], infos: string[] = []) {
-    this.#errors = signal(errors);
-    this.#warnings = signal(warnings);
-    this.#infos = signal(infos);
+    this.errors = errors;
+    this.warnings = warnings;
+    this.infos = infos;
   }
 
   get errors(): string[] {

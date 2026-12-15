@@ -112,7 +112,7 @@ export class TabsComponent implements OnChanges, AfterViewInit, AfterContentInit
 
   readonly #loading = signal(false);
   // Not equal to itself, so that setting the same array again re-renders the steps whose fields changed in place.
-  readonly #steps = signal<StepInternal[] | undefined>(undefined, { equal: () => false });
+  readonly #steps = signal<StepInternal[]>([], { equal: () => false });
   readonly #activeTabStep = signal<Step>(<Step>{});
   readonly #errorIconVisibleList = signal<boolean[]>([]);
   readonly #errorActivatingStep = signal(false);
@@ -147,7 +147,7 @@ export class TabsComponent implements OnChanges, AfterViewInit, AfterContentInit
   }
 
   get tabs(): Step[] {
-    return this.#steps() as Step[];
+    return this.#steps();
   }
 
   @Input()
@@ -180,7 +180,7 @@ export class TabsComponent implements OnChanges, AfterViewInit, AfterContentInit
   }
 
   get tabsInternal(): StepInternal[] {
-    return this.#steps() as StepInternal[];
+    return this.#steps();
   }
 
   /** The step of the active tab. */
@@ -350,7 +350,7 @@ export class TabsComponent implements OnChanges, AfterViewInit, AfterContentInit
   }
 
   private activateFirstTab(): void {
-    const firstTab = this.#steps()?.find(item => !item.isSkipped);
+    const firstTab = this.#steps().find(item => !item.isSkipped);
     if (firstTab) {
       firstTab.instantiateLazy = false;
       this.#activeTabStep.set(firstTab);
