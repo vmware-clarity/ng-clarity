@@ -430,8 +430,7 @@ var ClrAlertItem = class ClrAlertItem {
     <div class="alert-icon-wrapper">
       @if (iconService.alertIconShape === 'loading') {
         <clr-spinner class="alert-spinner" clrInline></clr-spinner>
-      }
-      @if (iconService.alertIconShape !== 'loading') {
+      } @else {
         <cds-icon
           class="alert-icon"
           role="img"
@@ -486,8 +485,7 @@ i0.ɵɵngDeclareClassMetadata({
     <div class="alert-icon-wrapper">
       @if (iconService.alertIconShape === 'loading') {
         <clr-spinner class="alert-spinner" clrInline></clr-spinner>
-      }
-      @if (iconService.alertIconShape !== 'loading') {
+      } @else {
         <cds-icon
           class="alert-icon"
           role="img"
