@@ -5,7 +5,12 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrDatepickerModule, ClrEndDateInput, ClrStartDateInput, DateRangeOption } from '@clr/angular';
+import {
+  ClrDatepickerModule,
+  ClrEndDateInput,
+  ClrStartDateInput,
+  DateRangeOption,
+} from '@clr/angular/forms/datepicker';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { CommonModules } from '@storybook-helpers/common';

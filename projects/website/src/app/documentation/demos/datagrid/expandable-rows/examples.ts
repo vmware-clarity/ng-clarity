@@ -46,7 +46,8 @@ const lazyLoadingRow = `
 const lazyLoadingTs = `
 import { DatePipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { ClrConditionalModule, ClrDatagridModule } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrConditionalModule } from '@clr/angular/utils/conditional';
 import { Inventory } from './inventory/inventory';
 import { User } from './inventory/user';
 import { ExpandableRowComponent } from './expandableRowComponent';
@@ -73,7 +74,7 @@ export class ExampleComponent {
 const lazyLoadingDetailComponent = `
 import { JsonPipe } from '@angular/common';
 import { Component, Input, OnInit, signal } from '@angular/core';
-import { ClrSpinnerModule } from '@clr/angular';
+import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
 import { User } from './inventory/user';
 
 @Component({
@@ -203,13 +204,10 @@ const fullTs = `
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Component } from '@angular/core';
-import {
-  ClrCheckboxModule,
-  ClrConditionalModule,
-  ClrDatagridModule,
-  ClrDatagridStringFilterInterface,
-  ClrRadioModule,
-} from '@clr/angular';
+import { ClrDatagridModule, ClrDatagridStringFilterInterface } from '@clr/angular/data/datagrid';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrRadioModule } from '@clr/angular/forms/radio';
+import { ClrConditionalModule } from '@clr/angular/utils/conditional';
 import { Inventory } from './inventory/inventory';
 import { User } from './inventory/user';
 

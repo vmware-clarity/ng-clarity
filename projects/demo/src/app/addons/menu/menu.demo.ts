@@ -8,8 +8,10 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ViewChild, ViewEncapsulation } from '@angular/core';
 import { AppfxMenuModule, MenuComponent } from '@clr/addons/menu';
-import { ClarityModule } from '@clr/angular';
-import { buildingIcon, ClarityIcons, clusterIcon, hostIcon, vmIcon } from '@clr/angular/icon';
+import { ClrButtonGroupModule } from '@clr/angular/button';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
+import { buildingIcon, ClarityIcons, ClrIcon, clusterIcon, hostIcon, vmIcon } from '@clr/angular/icon';
 
 export type MenuDemoMode = 'context-area' | 'tree' | 'datagrid' | 'button' | 'icons';
 
@@ -26,7 +28,7 @@ interface Vm {
   templateUrl: './menu.demo.html',
   styleUrls: ['./menu.demo.scss'],
   standalone: true,
-  imports: [CommonModule, ClarityModule, AppfxMenuModule],
+  imports: [CommonModule, ClrButtonGroupModule, ClrDatagridModule, ClrIcon, ClrTreeViewModule, AppfxMenuModule],
   changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })

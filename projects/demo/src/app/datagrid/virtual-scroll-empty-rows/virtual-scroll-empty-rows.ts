@@ -12,7 +12,7 @@ import {
   ClrDatagridItemsIdentityFunction,
   ClrDatagridStateInterface,
   ClrDatagridVirtualScrollRangeInterface,
-} from '@clr/angular';
+} from '@clr/angular/data/datagrid';
 
 import { Inventory } from '../inventory/inventory';
 import { User } from '../inventory/user';

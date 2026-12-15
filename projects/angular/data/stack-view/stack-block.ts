@@ -91,7 +91,7 @@ export class ClrStackBlock implements OnInit {
   /**
    * Depth of the stack view starting from 1 for first level
    */
-  @Input('clrStackViewLevel') ariaLevel?: HeadingLevel;
+  @Input('clrStackViewLevel') ariaLevel?: HeadingLevel | null;
 
   @Output('clrSbExpandedChange') expandedChange = new EventEmitter<boolean>(false);
 

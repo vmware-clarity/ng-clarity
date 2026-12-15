@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrDropdown, ClrDropdownModule } from '@clr/angular';
+import { ClrDropdown, ClrDropdownModule } from '@clr/angular/popover/dropdown';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { CommonModules } from '@storybook-helpers/common';
 

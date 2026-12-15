@@ -18,7 +18,7 @@ interface ClrDatagridFilterInterface<T, S = any> {
 const inlineFilterTS = `
 import { DatePipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { ClrDatagridFilterInterface, ClrDatagridModule } from '@clr/angular';
+import { ClrDatagridFilterInterface, ClrDatagridModule } from '@clr/angular/data/datagrid';
 import { Observable, Subject } from 'rxjs';
 import { Inventory } from './inventory/inventory';
 import INVENTORY_ITEMS from './inventory/inventory-items.json';
@@ -124,7 +124,7 @@ import { Component } from '@angular/core';
 import { ColorFilter } from './utils/color-filter';
 import { Inventory } from './inventory/inventory';
 import { User } from './inventory/user';
-import { ClrDatagridModule } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
 
 @Component({
   selector: 'app-example',
@@ -179,7 +179,7 @@ import { Component } from '@angular/core';
 import { ColorFilter } from './utils/color-filter';
 import { Inventory } from './inventory/inventory';
 import { User } from './inventory/user';
-import { ClrDatagridModule } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
 
 @Component({
   selector: 'app-example',
@@ -262,7 +262,7 @@ import { Component } from '@angular/core';
 import { Inventory } from './inventory/inventory';
 import { User } from './inventory/user';
 import { PokemonFilter } from './utils/pokemon-filter';
-import { ClrDatagridModule } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
 
 @Component({
   selector: 'app-example',

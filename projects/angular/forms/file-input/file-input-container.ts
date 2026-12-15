@@ -106,7 +106,7 @@ import { ClrFileError, ClrFileSuccess } from './file-messages';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrFileInputContainer extends ClrAbstractContainer implements AfterContentChecked {
-  @Input('clrButtonLabel') customButtonLabel?: string;
+  @Input('clrButtonLabel') customButtonLabel?: string | null;
 
   protected readonly fileList = contentChild<ClrFileList>(forwardRef(() => ClrFileList));
 

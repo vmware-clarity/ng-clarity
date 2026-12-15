@@ -26,7 +26,6 @@ import {
 } from '@clr/angular/testing';
 import { renderFixture } from '@clr/angular/utils/testing';
 
-import { ClrFormsModule } from '../forms.module';
 import { ClrDateContainer } from './date-container';
 import { ClrDateInput } from './date-single-input';
 import { DayModel } from './model/day.model';
@@ -38,6 +37,7 @@ import { MockDatepickerEnabledService } from './providers/datepicker-enabled.ser
 import { DatepickerFocusService } from './providers/datepicker-focus.service';
 import { LocaleHelperService } from './providers/locale-helper.service';
 import { ViewManagerService } from './providers/view-manager.service';
+import { ClrFormsModule } from '../forms.module';
 
 describe('Datepicker', () => {
   describe('Components', () => {
@@ -695,6 +695,17 @@ describe('Datepicker', () => {
           expect(dateNavigationService.selectedDay!.year).toBe(2015);
           expect(dateNavigationService.selectedDay!.month).toBe(1);
           expect(dateNavigationService.selectedDay!.date).toBe(1);
+        });
+
+        it('clears the date when null is bound to clrDate', () => {
+          fixture.componentInstance.date = new Date(2015, 1, 1);
+          renderFixture(fixture);
+
+          fixture.componentInstance.date = null;
+          renderFixture(fixture);
+
+          expect(dateNavigationService.selectedDay).toBeNull();
+          expect(fixture.nativeElement.querySelector('input').value).toBe('');
         });
 
         it('emits the output date correctly if using clarity datepicker', () => {

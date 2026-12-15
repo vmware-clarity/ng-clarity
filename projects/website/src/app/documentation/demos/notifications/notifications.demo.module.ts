@@ -8,7 +8,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { NotificationsDemo } from './notifications.demo';
 import { DocTabsModule } from '../../../shared/doc-tabs/doc-tabs.module';
@@ -18,7 +17,6 @@ import { UseDontUseComponent } from '../../../shared/use-dont-use/use-dont-use.c
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     RouterModule.forChild([{ path: '', component: NotificationsDemo }]),
     DocTabsModule,
     UseDontUseComponent,

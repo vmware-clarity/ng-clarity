@@ -7,7 +7,8 @@
 
 import { NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { ClrIcon, ClrLabel } from '@clr/angular';
+import { ClrLabel } from '@clr/angular/emphasis/label';
+import { ClrIcon } from '@clr/angular/icon';
 import { RenderComponentStorybook } from '@storybook-helpers/render-component';
 
 @Component({

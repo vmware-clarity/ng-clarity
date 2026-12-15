@@ -7,8 +7,11 @@
 
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { ClrButtonGroupModule, ClrIcon, ClrLoadingModule, commonStringsDefault } from '@clr/angular';
+import { ClrButtonGroupModule } from '@clr/angular/button';
+import { ClrIcon } from '@clr/angular/icon';
 import { ClrPopoverPosition } from '@clr/angular/popover/common';
+import { commonStringsDefault } from '@clr/angular/utils';
+import { ClrLoadingModule } from '@clr/angular/utils/loading';
 import { BUTTON_STYLES, BUTTON_TYPES, getButtonClass } from '@storybook-helpers/button-class.helper';
 import { createArray } from '@storybook-helpers/common';
 @Component({

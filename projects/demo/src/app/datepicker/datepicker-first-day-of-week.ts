@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrWeekday } from '@clr/angular';
+import { ClrWeekday } from '@clr/angular/forms/datepicker';
 
 @Component({
   selector: 'clr-datepicker-first-day-of-week-demo',

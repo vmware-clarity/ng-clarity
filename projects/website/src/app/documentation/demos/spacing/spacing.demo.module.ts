@@ -8,7 +8,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { SpacingDemo } from './spacing.demo';
 import { DocTabsModule } from '../../../shared/doc-tabs/doc-tabs.module';
@@ -17,7 +16,6 @@ import { ThemedImageComponent } from '../../../shared/themed-image/themed-image.
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     DocTabsModule,
     ThemedImageComponent,
     RouterModule.forChild([{ path: '', component: SpacingDemo }]),
