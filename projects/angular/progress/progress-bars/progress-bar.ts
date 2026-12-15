@@ -20,14 +20,14 @@ import { isBooleanAttributeSet } from '@clr/angular/utils';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrProgressBar {
-  @Input('clrColor') color?: string;
+  @Input('clrColor') color?: string | null;
 
   @HostBinding('attr.id') externalId: string | null = '';
 
   // Signals for the inputs that the template reads, so that writes from code (e.g. through a ViewChild)
   // also render under OnPush. The other inputs are only read by host bindings, which the parent view refreshes.
   private readonly _max = signal<number | string>(100);
-  private readonly _displayval = signal<string | undefined>(undefined);
+  private readonly _displayval = signal<string | null | undefined>(undefined);
   private readonly _value = signal<number | string>(0);
   private readonly _ID = signal<string | undefined>(undefined);
   private readonly _labeled = signal(false);
@@ -44,10 +44,10 @@ export class ClrProgressBar {
   }
 
   @Input('clrDisplayval')
-  get displayval(): string | undefined {
+  get displayval(): string | null | undefined {
     return this._displayval();
   }
-  set displayval(value: string | undefined) {
+  set displayval(value: string | null | undefined) {
     this._displayval.set(value);
   }
 
