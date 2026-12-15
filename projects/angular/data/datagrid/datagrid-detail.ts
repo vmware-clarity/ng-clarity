@@ -42,8 +42,8 @@ import { DEFAULT_DETAIL_WIDTH, DetailService, MAX_DETAIL_WIDTH, MIN_DETAIL_WIDTH
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrDatagridDetail {
-  @Input('clrDetailAriaLabelledBy') ariaLabelledBy?: string;
-  @Input('clrDetailAriaLabel') ariaLabel?: string;
+  @Input('clrDetailAriaLabelledBy') ariaLabelledBy?: string | null;
+  @Input('clrDetailAriaLabel') ariaLabel?: string | null;
 
   @ContentChild(ClrDatagridDetailHeader) header!: ClrDatagridDetailHeader;
 

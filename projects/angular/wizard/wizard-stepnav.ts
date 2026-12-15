@@ -71,7 +71,7 @@ import { ClrWizardStepnavItem } from './wizard-stepnav-item';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrWizardStepnav implements AfterViewInit, OnDestroy {
-  @Input() label?: string;
+  @Input() label?: string | null;
 
   protected showScrollLeftButton = false;
   protected showScrollRightButton = false;
