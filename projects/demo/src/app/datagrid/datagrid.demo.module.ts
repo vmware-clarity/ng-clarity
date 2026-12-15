@@ -9,9 +9,22 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AppfxDatagridModule } from '@clr/addons/datagrid';
-import { ClarityModule } from '@clr/angular';
+import { ClrAccordionModule } from '@clr/angular/accordion';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrComboboxModule } from '@clr/angular/forms/combobox';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrNumberInputModule } from '@clr/angular/forms/number-input';
+import { ClrRadioModule } from '@clr/angular/forms/radio';
+import { ClrSelectModule } from '@clr/angular/forms/select';
+import { ClrTabsModule } from '@clr/angular/layout/tabs';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
+import { ClrSignpostModule } from '@clr/angular/popover/signpost';
+import { ClrTooltipModule } from '@clr/angular/popover/tooltip';
+import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
+import { ClrLoadingModule } from '@clr/angular/utils/loading';
 
-import { UtilsDemoModule } from '../_utils/utils.module';
 import { DatagridBasicStructureDemo } from './basic-structure/basic-structure';
 import { DatagridBasicOnPushDemo } from './basic-with-on-push/basic-on-push';
 import { DatagridBasicOnPushWrapperDemo } from './basic-with-on-push/basic-on-push-wrapper';
@@ -57,13 +70,28 @@ import { ColorFilter } from './utils/color-filter';
 import { DatagridVirtualScrollClientSideDemo } from './virtual-scroll-client-side/virtual-scroll-client-side';
 import { DatagridVirtualScrollEmptyRowsDemo } from './virtual-scroll-empty-rows/virtual-scroll-empty-rows';
 import { DatagridVirtualScrollServerSideDemo } from './virtual-scroll-server-side/virtual-scroll-server-side';
+import { UtilsDemoModule } from '../_utils/utils.module';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
-    ClarityModule,
+    ClrAccordionModule,
+    ClrAlertModule,
+    ClrCheckboxModule,
+    ClrComboboxModule,
+    ClrDatagridModule,
+    ClrDropdownModule,
+    ClrInputModule,
+    ClrLoadingModule,
+    ClrNumberInputModule,
+    ClrRadioModule,
+    ClrSelectModule,
+    ClrSignpostModule,
+    ClrSpinnerModule,
+    ClrTabsModule,
+    ClrTooltipModule,
     AppfxDatagridModule,
     ROUTING,
     UtilsDemoModule,

@@ -6,17 +6,14 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ClarityIcons, ClrIcon, helpInfoIcon, userIcon } from '@clr/angular/icon';
 import {
-  ClarityIcons,
-  ClrIcon,
   ClrIfOpen,
   ClrPopoverContent,
   ClrPopoverHostDirective,
-  ClrSignpostModule,
   ClrStopEscapePropagationDirective,
-  helpInfoIcon,
-  userIcon,
-} from '@clr/angular';
+} from '@clr/angular/popover/common';
+import { ClrSignpostModule } from '@clr/angular/popover/signpost';
 
 import { SignpostOpenAtPointDemo } from './signpost-open-at-point.demo';
 import { SignpostParagraphDemo } from './signpost-paragraph.demo';

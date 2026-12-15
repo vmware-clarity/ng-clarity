@@ -26,7 +26,7 @@ export class ClrEndDateInput extends ClrDateInputBase {
   @Input('inputWidth') inputWidth = 13;
 
   @Input('clrEndDate')
-  set date(date: Date | string) {
+  set date(date: Date | string | null | undefined) {
     this.setDate(date);
   }
 

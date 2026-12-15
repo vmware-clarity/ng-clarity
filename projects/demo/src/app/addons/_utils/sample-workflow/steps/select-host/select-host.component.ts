@@ -7,7 +7,8 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { OnStepValidate, StepModelHolder } from '@clr/addons/var';
-import { buildingIcon, ClarityIcons, ClarityModule, clusterIcon, hostIcon } from '@clr/angular';
+import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
+import { buildingIcon, ClarityIcons, ClrIcon, clusterIcon, hostIcon } from '@clr/angular/icon';
 import { map, Observable, of } from 'rxjs';
 
 import { SelectHostModel } from './select-host.model';
@@ -15,7 +16,7 @@ import { SelectHostModel } from './select-host.model';
 @Component({
   selector: 'clr-demo-select-host',
   standalone: true,
-  imports: [ClarityModule],
+  imports: [ClrIcon, ClrTreeViewModule],
   templateUrl: 'select-host.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
 })

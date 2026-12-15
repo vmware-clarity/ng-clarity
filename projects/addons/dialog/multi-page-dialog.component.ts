@@ -7,18 +7,16 @@
 
 import {
   ChangeDetectionStrategy,
-  ChangeDetectorRef,
   Component,
   EventEmitter,
   Inject,
   Input,
-  OnDestroy,
-  OnInit,
   Optional,
   Output,
+  Signal,
   ViewChild,
 } from '@angular/core';
-import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
+import { ZoomLevel, zoomLevelOf, ZoomLevelService } from '@clr/addons/a11y';
 import { TabsComponent } from '@clr/addons/tabs';
 import {
   CloseHandler,
@@ -33,7 +31,7 @@ import {
   WorkflowModelMonitor,
 } from '@clr/addons/var';
 import { WorkflowStrings } from '@clr/addons/workflow/strings';
-import { isObservable, Observable, of, Subscription } from 'rxjs';
+import { isObservable, Observable, of } from 'rxjs';
 import { filter, take } from 'rxjs/operators';
 
 import { DefaultButton, ModalSize } from './multi-page-dialog.model';
@@ -66,12 +64,14 @@ import { DefaultButton, ModalSize } from './multi-page-dialog.model';
  */
 @Component({
   selector: 'appfx-dialog',
+  // Stays Eager: the dialog renders consumer step components (through appfx-tabs). In a Zone app they refresh
+  // with every change detection, and an OnPush dialog would skip them when they change asynchronously.
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   templateUrl: 'multi-page-dialog.component.html',
   styleUrls: ['multi-page-dialog.component.scss', 'multi-page-dialog.a11y.scss'],
 })
-export class DialogComponent implements OnInit, OnDestroy {
+export class DialogComponent {
   /** The title of the dialog. */
   @Input() title!: string;
 
@@ -144,20 +144,18 @@ export class DialogComponent implements OnInit, OnDestroy {
 
   errorIconVisibleList: boolean[] = [];
   closeHandlerValidationState = new StepValidationState();
-  currentZoomLevel = ZoomLevel.none;
   ZoomLevel = ZoomLevel;
   tabLinksOpened = false;
 
   @ViewChild(WorkflowModelMonitor, { static: false }) private debugPopup?: WorkflowModelMonitor;
 
-  private subscriptions = new Subscription();
   private readonly defaultMinHeight = '545px';
+  private readonly zoomLevel: Signal<ZoomLevel | undefined>;
 
   #opened = true;
   #subTitle$!: Observable<string>;
 
   constructor(
-    private cdr: ChangeDetectorRef,
     readonly workflowStrings: WorkflowStrings,
     readonly configService: WorkflowConfigurationService,
     /**
@@ -166,11 +164,12 @@ export class DialogComponent implements OnInit, OnDestroy {
      * openModalComponent = false - opened using ModalService.openModal API
      */
     @Inject(modalServiceToken) @Optional() openModalComponent?: boolean,
-    @Optional() private zoomLevelService?: ZoomLevelService
+    @Optional() zoomLevelService?: ZoomLevelService
   ) {
     if (openModalComponent === false) {
       throw new Error('AppFx Dialog must be opened using ModalService.openModalComponent method.');
     }
+    this.zoomLevel = zoomLevelOf(zoomLevelService);
     this.cancelButtonLabel = workflowStrings.defaultCancelButtonLabel ?? '';
     this.okButtonLabel = workflowStrings.defaultOkButtonLabel ?? '';
   }
@@ -199,6 +198,10 @@ export class DialogComponent implements OnInit, OnDestroy {
     if (!value) {
       this.onClose.emit();
     }
+  }
+
+  get currentZoomLevel(): ZoomLevel {
+    return this.zoomLevel() ?? ZoomLevel.none;
   }
 
   get subTitle$(): Observable<string> {
@@ -237,21 +240,6 @@ export class DialogComponent implements OnInit, OnDestroy {
 
   get isSignPostOpen(): boolean {
     return !!(this.debugPopup && this.debugPopup.isOpen);
-  }
-
-  ngOnInit(): void {
-    if (this.zoomLevelService) {
-      this.subscriptions.add(
-        this.zoomLevelService.onChange.subscribe((level: ZoomLevel) => {
-          this.currentZoomLevel = level;
-          this.cdr.detectChanges();
-        })
-      );
-    }
-  }
-
-  ngOnDestroy() {
-    this.subscriptions.unsubscribe();
   }
 
   onOkButtonClick(): void {

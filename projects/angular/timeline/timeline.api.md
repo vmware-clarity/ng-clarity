@@ -10,6 +10,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { ElementRef } from '@angular/core';
 import * as i0 from '@angular/core';
 import * as i6 from '@angular/common';
+import { Observable } from 'rxjs';
 import { OnDestroy } from '@angular/core';
 import { OnInit } from '@angular/core';
 import { PipeTransform } from '@angular/core';
@@ -21,7 +22,7 @@ export class ClrTimeline {
     // (undocumented)
     get isVertical(): boolean;
     // (undocumented)
-    layout: ClrTimelineLayout;
+    layout: ClrTimelineLayout | string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrTimeline, "clr-timeline", never, {
         "layout": {
@@ -70,7 +71,7 @@ export class ClrTimelineStep {
     // (undocumented)
     ngAfterContentInit(): void;
     // (undocumented)
-    state: ClrTimelineStepState;
+    state: ClrTimelineStepState | string;
     // (undocumented)
     stepTitle: ElementRef<HTMLElement>;
     // (undocumented)

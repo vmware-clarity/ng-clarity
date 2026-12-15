@@ -6,8 +6,9 @@
  */
 
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { ClrAlertModule, ClrDropdownModule, commonStringsDefault } from '@clr/angular';
-import { ALERT_TYPES } from '@clr/angular/emphasis/alert';
+import { ALERT_TYPES, ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
+import { commonStringsDefault } from '@clr/angular/utils';
 import { createArray } from '@storybook-helpers/common';
 import { RenderComponentStorybook } from '@storybook-helpers/render-component';
 @Component({

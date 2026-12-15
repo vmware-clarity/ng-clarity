@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrCommonStrings } from '@clr/angular';
+import { ClrCommonStrings } from '@clr/angular/utils';
 
 export const frenchTranslation: Partial<ClrCommonStrings> = {
   open: 'Ouvrir',

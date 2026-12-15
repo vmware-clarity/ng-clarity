@@ -5,7 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrSidePanel, ClrSidePanelModule, commonStringsDefault } from '@clr/angular';
+import { ClrSidePanel, ClrSidePanelModule } from '@clr/angular/modal';
+import { commonStringsDefault } from '@clr/angular/utils';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { CommonModules } from '@storybook-helpers/common';

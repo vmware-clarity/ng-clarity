@@ -7,21 +7,20 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ClrButtonGroupModule } from '@clr/angular/button';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
 import {
   checkIcon,
   ClarityIcons,
-  ClrButtonGroupModule,
-  ClrCommonFormsModule,
   ClrIcon,
   ClrIconModule,
-  ClrPopoverHostDirective,
-  ClrStopEscapePropagationDirective,
   downloadIcon,
   folderIcon,
   homeIcon,
   refreshIcon,
   userIcon,
-} from '@clr/angular';
+} from '@clr/angular/icon';
+import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
 
 import { ButtonGroupAngularBasicStructureDemo } from './angular-basic-structure';
 import { ButtonGroupAngularDirectionsDemo } from './angular-directions';

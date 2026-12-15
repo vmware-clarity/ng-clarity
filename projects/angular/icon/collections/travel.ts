@@ -74,7 +74,7 @@ export const travelCollectionAliases: IconAlias[] = [
  * Function that can be called to load the core icon set.
  *
  * ```typescript
- * import { loadTravelIconSet } from '@clr/angular';
+ * import { loadTravelIconSet } from '@clr/angular/icon';
  *
  * loadTravelIconSet();
  * ```
