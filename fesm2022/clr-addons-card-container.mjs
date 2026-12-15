@@ -41,20 +41,6 @@ const translations = {
 		cardDragHandleDescription: "Enter キーを押し、←または→キーを押してカードを新しい位置に移動します。"
 	}
 };
-const cardSize = {
-	unitWidthInPixels: 258,
-	unitHeightInPixels: 58,
-	unitGutterSizeInPixels: 18,
-	headerHeightInPixels: 50,
-	footerHeightInPixels: 50
-};
-const cardDefaults = {
-	unitWidth: 1,
-	unitHeight: 5,
-	order: Infinity,
-	hidden: false,
-	canHide: true
-};
 var PersistenceService = class PersistenceService {
 	constructor() {
 		this.appfxCardSettings = [];
@@ -114,6 +100,20 @@ i0.ɵɵngDeclareClassMetadata({
 	type: PersistenceService,
 	decorators: [{ type: Injectable }]
 });
+const cardSize = {
+	unitWidthInPixels: 258,
+	unitHeightInPixels: 58,
+	unitGutterSizeInPixels: 18,
+	headerHeightInPixels: 50,
+	footerHeightInPixels: 50
+};
+const cardDefaults = {
+	unitWidth: 1,
+	unitHeight: 5,
+	order: Infinity,
+	hidden: false,
+	canHide: true
+};
 var ContainerService = class ContainerService {
 	constructor(persistenceService) {
 		this.persistenceService = persistenceService;
