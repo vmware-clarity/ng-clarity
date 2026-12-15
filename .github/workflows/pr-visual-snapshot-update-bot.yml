@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: haya14busa/action-workflow_run-status@v1
       - name: Download PR Number
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: pr-number
           path: ${{runner.temp}}
@@ -31,7 +31,7 @@ jobs:
           echo "pullRequestNumber=$number" >> "$GITHUB_OUTPUT"
       # The PR head may come from a fork: check out only the snapshots, and run nothing from it.
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ github.repository }}
           ref: ${{ github.event.workflow_run.head_sha }}
@@ -41,13 +41,13 @@ jobs:
             /.nvmrc
           sparse-checkout-cone-mode: false
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
       - name: Create Temp Directory for Diff Artifacts
         run: mkdir -p ${{runner.temp}}/artifacts/
       - name: Download Changes
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: visual-snapshot-changes-*.diff
           path: ${{runner.temp}}/artifacts/
@@ -101,7 +101,7 @@ jobs:
           echo "commit-sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
       - name: Comment
         if: ${{steps.diff.outputs.status == 'dirty'}}
-        uses: peter-evans/create-or-update-comment@v2
+        uses: peter-evans/create-or-update-comment@v5
         with:
           issue-number: ${{steps.get-pr-event.outputs.pullRequestNumber}}
           body: |

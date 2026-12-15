@@ -103,7 +103,7 @@ import { ClrFileError, ClrFileSuccess } from './file-messages';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrFileInputContainer extends ClrAbstractContainer {
-  @Input('clrButtonLabel') customButtonLabel?: string;
+  @Input('clrButtonLabel') customButtonLabel?: string | null;
 
   @ContentChild(forwardRef(() => ClrFileInput)) readonly fileInput!: ClrFileInput;
   @ContentChild(forwardRef(() => ClrFileList)) protected readonly fileList!: ClrFileList;

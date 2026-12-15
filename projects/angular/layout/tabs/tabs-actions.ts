@@ -24,14 +24,14 @@ export type ClrTabsActionsPosition = 'left' | 'right';
 })
 export class ClrTabsActions {
   // A signal, so that a write from code renders: the host binding belongs to the consumer's view.
-  private readonly _position = signal<ClrTabsActionsPosition>('right');
+  private readonly _position = signal<ClrTabsActionsPosition | string>('right');
 
   @Input()
   @HostBinding('attr.position')
-  get position(): ClrTabsActionsPosition {
+  get position(): ClrTabsActionsPosition | string {
     return this._position();
   }
-  set position(position: ClrTabsActionsPosition) {
+  set position(position: ClrTabsActionsPosition | string) {
     this._position.set(position);
   }
 }

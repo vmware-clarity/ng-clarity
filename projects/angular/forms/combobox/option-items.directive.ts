@@ -60,9 +60,9 @@ export class ClrOptionItems<T> implements DoCheck, OnDestroy {
   }
 
   @Input('clrOptionItemsField')
-  set field(field: string) {
-    this._filterField = field;
-    this.optionService.displayField = field;
+  set field(field: string | null | undefined) {
+    this._filterField = field ?? '';
+    this.optionService.displayField = field ?? undefined;
   }
 
   get hasResults() {
