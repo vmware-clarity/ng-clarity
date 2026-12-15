@@ -166,7 +166,10 @@ export const alarmOffIcon: IconShapeTuple;
 export const alarmOffIconName = "alarm-off";
 
 // @public (undocumented)
-export const ALERT_TYPES: string[];
+export const ALERT_TYPES: AlertType[];
+
+// @public (undocumented)
+export type AlertType = 'info' | 'warning' | 'danger' | 'success' | 'neutral' | 'unknown' | 'loading';
 
 // @public (undocumented)
 export const alignBottomIcon: IconShapeTuple;
@@ -303,6 +306,9 @@ export const asteriskIcon: IconShapeTuple;
 
 // @public (undocumented)
 export const asteriskIconName = "asterisk";
+
+// @public (undocumented)
+export type AsyncArray<T> = T[] | null | undefined | Promise<T[] | null | undefined> | Observable<T[] | null | undefined>;
 
 // @public (undocumented)
 export const atomIcon: IconShapeTuple;
@@ -1046,7 +1052,7 @@ export class ClrAccordionPanel extends CollapsiblePanel implements OnChanges {
     accordionDescription: QueryList<ClrAccordionDescription>;
     // (undocumented)
     disabled: boolean;
-    explicitHeadingLevel?: HeadingLevel;
+    explicitHeadingLevel?: HeadingLevel | null;
     // (undocumented)
     getContentId(id: string): string;
     // (undocumented)
@@ -1100,8 +1106,8 @@ export class ClrAlert implements OnInit, OnDestroy {
     // (undocumented)
     set alertIconShape(value: string);
     // (undocumented)
-    get alertType(): string;
-    set alertType(val: string);
+    get alertType(): AlertType;
+    set alertType(val: AlertType | string);
     // (undocumented)
     closable: boolean;
     // (undocumented)
@@ -1114,8 +1120,6 @@ export class ClrAlert implements OnInit, OnDestroy {
     _closedChanged: EventEmitter<boolean>;
     // (undocumented)
     clrCloseButtonAriaLabel: string;
-    // (undocumented)
-    configAlertType(val: string): void;
     // (undocumented)
     get hidden(): boolean;
     set hidden(value: boolean);
@@ -1215,7 +1219,7 @@ export class ClrAlerts implements AfterContentInit, OnDestroy {
     // (undocumented)
     currentAlertIndexChange: EventEmitter<number>;
     // (undocumented)
-    get currentAlertType(): string;
+    get currentAlertType(): AlertType | '';
     set _inputCurrentIndex(index: number);
     // (undocumented)
     multiAlertService: MultiAlertService;
@@ -1436,17 +1440,17 @@ export class ClrButton implements LoadingListener {
     loadingStateChange(state: ClrLoadingState): void;
     // (undocumented)
     get name(): string | null;
-    set name(value: string);
+    set name(value: string | null | undefined);
     // (undocumented)
     get role(): string | null;
     // (undocumented)
-    get routerLinkActiveClasses(): string | undefined;
-    set routerLinkActiveClasses(value: string | undefined);
+    get routerLinkActiveClasses(): string | null | undefined;
+    set routerLinkActiveClasses(value: string | null | undefined);
     // (undocumented)
     templateRef: TemplateRef<ClrButton>;
     // (undocumented)
     get type(): string | null;
-    set type(value: string);
+    set type(value: string | null | undefined);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrButton, "clr-button", never, {
         "routerLinkActiveClasses": {
@@ -1662,7 +1666,7 @@ export class ClrCardBodyText {
 
 // @public (undocumented)
 export class ClrCardBodyTitle {
-    explicitHeadingLevel?: HeadingLevel;
+    explicitHeadingLevel?: HeadingLevel | null;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrCardBodyTitle, "clr-card-body-title", never, {
         "explicitHeadingLevel": {
@@ -1697,7 +1701,7 @@ export class ClrCardHeader {
     protected readonly card: ClrCard;
     // (undocumented)
     protected readonly commonStrings: ClrCommonStringsService;
-    explicitHeadingLevel?: HeadingLevel;
+    explicitHeadingLevel?: HeadingLevel | null;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrCardHeader, "clr-card-header", never, {
         "explicitHeadingLevel": {
@@ -2621,7 +2625,7 @@ export class ClrDatagridActionBar {
 export class ClrDatagridActionOverflow implements OnDestroy {
     constructor(rowActionService: RowActionService, commonStrings: ClrCommonStringsService, platformId: any, popoverService: ClrPopoverService);
     // (undocumented)
-    buttonLabel?: string;
+    buttonLabel?: string | null;
     // (undocumented)
     closeOverflowContent(event: Event): void;
     // (undocumented)
@@ -2713,13 +2717,13 @@ export class ClrDatagridColumn<T = any> extends DatagridFilterRegistrar<T, ClrDa
     disableUnsort: boolean;
     // (undocumented)
     get field(): string | undefined;
-    set field(field: string);
+    set field(field: string | null | undefined);
     // (undocumented)
-    filterNumberMaxPlaceholder?: string;
+    filterNumberMaxPlaceholder?: string | null;
     // (undocumented)
-    filterNumberMinPlaceholder?: string;
+    filterNumberMinPlaceholder?: string | null;
     // (undocumented)
-    filterStringPlaceholder?: string;
+    filterStringPlaceholder?: string | null;
     get filterValue(): any;
     set filterValue(newValue: any);
     // (undocumented)
@@ -2759,12 +2763,12 @@ export class ClrDatagridColumn<T = any> extends DatagridFilterRegistrar<T, ClrDa
     get sortable(): boolean;
     // (undocumented)
     get sortBy(): ClrDatagridComparatorInterface<T> | undefined;
-    set sortBy(comparator: ClrDatagridComparatorInterface<T> | string);
+    set sortBy(comparator: ClrDatagridComparatorInterface<T> | string | null | undefined);
     // (undocumented)
     get sortDirection(): 'up' | 'down' | null;
     // (undocumented)
     get sortOrder(): ClrDatagridSortOrder;
-    set sortOrder(value: ClrDatagridSortOrder);
+    set sortOrder(value: ClrDatagridSortOrder | null | undefined);
     // (undocumented)
     sortOrderChange: EventEmitter<ClrDatagridSortOrder>;
     // (undocumented)
@@ -2773,7 +2777,7 @@ export class ClrDatagridColumn<T = any> extends DatagridFilterRegistrar<T, ClrDa
     get treeToggle(): boolean;
     set treeToggle(value: boolean);
     // (undocumented)
-    set updateFilterValue(newValue: string | [number | null, number | null]);
+    set updateFilterValue(newValue: string | [number | null, number | null] | null | undefined);
     // (undocumented)
     get _view(): any;
     // (undocumented)
@@ -3008,9 +3012,9 @@ export interface ClrDatagridComparatorInterface<T> {
 export class ClrDatagridDetail {
     constructor(detailService: DetailService, commonStrings: ClrCommonStringsService);
     // (undocumented)
-    ariaLabel?: string;
+    ariaLabel?: string | null;
     // (undocumented)
-    ariaLabelledBy?: string;
+    ariaLabelledBy?: string | null;
     // (undocumented)
     close(): void;
     // (undocumented)
@@ -3090,8 +3094,6 @@ export class ClrDatagridFilter<T = any> extends DatagridFilterRegistrar<T, ClrDa
     protected columnActions: ColumnActionsService;
     // (undocumented)
     commonStrings: ClrCommonStringsService;
-    // Warning: (ae-forgotten-export) The symbol "RegisteredFilter" needs to be exported by the entry point clr-angular.d.ts
-    //
     // (undocumented)
     set customFilter(filter: ClrDatagridFilterInterface<T> | RegisteredFilter<T, ClrDatagridFilterInterface<T>>);
     // (undocumented)
@@ -3541,7 +3543,7 @@ export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, Af
     // (undocumented)
     get beginningOfExpandableContentAriaText(): string;
     // (undocumented)
-    _beginningOfExpandableContentAriaText?: string;
+    _beginningOfExpandableContentAriaText?: string | null;
     // (undocumented)
     cells: QueryList<ClrDatagridCell>;
     columnAligned: boolean;
@@ -3550,7 +3552,7 @@ export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, Af
     // (undocumented)
     get endOfExpandableContentAriaText(): string;
     // (undocumented)
-    _endOfExpandableContentAriaText?: string;
+    _endOfExpandableContentAriaText?: string | null;
     // (undocumented)
     expand: DatagridIfExpandService;
     // (undocumented)
@@ -3993,9 +3995,9 @@ export class ClrDateContainer extends ClrAbstractContainer implements AfterViewI
     // (undocumented)
     protected layoutService: LayoutService;
     // (undocumented)
-    set max(dateString: string);
+    set max(dateString: string | null | undefined);
     // (undocumented)
-    set min(dateString: string);
+    set min(dateString: string | null | undefined);
     // (undocumented)
     ngAfterViewInit(): void;
     // (undocumented)
@@ -4051,13 +4053,13 @@ export class ClrDateContainer extends ClrAbstractContainer implements AfterViewI
 // @public (undocumented)
 export class ClrDateInput extends ClrDateInputBase {
     // (undocumented)
-    set date(date: Date | string);
+    set date(date: Date | string | null | undefined);
     // (undocumented)
     dateChange: EventEmitter<Date | null>;
     // (undocumented)
-    set max(dateString: string);
+    set max(dateString: string | null | undefined);
     // (undocumented)
-    set min(dateString: string);
+    set min(dateString: string | null | undefined);
     // (undocumented)
     protected updateDayModel(dayModel: DayModel | null): void;
     // (undocumented)
@@ -4108,21 +4110,19 @@ export abstract class ClrDateInputBase extends WrappedFormControl<ClrDateContain
     // (undocumented)
     get inputType(): string;
     // (undocumented)
-    static ngAcceptInputType_date: Date | null | string;
-    // (undocumented)
     ngAfterViewInit(): void;
     // (undocumented)
     ngOnInit(): void;
     // (undocumented)
     onValueChange(target: HTMLInputElement): void;
     // (undocumented)
-    placeholder?: string;
+    placeholder?: string | null;
     // (undocumented)
     get placeholderText(): string;
     // (undocumented)
     protected renderer: Renderer2;
     // (undocumented)
-    protected setDate(date: Date | string): void;
+    protected setDate(date: Date | string | null | undefined): void;
     // (undocumented)
     setFocusStates(): void;
     // (undocumented)
@@ -4435,7 +4435,7 @@ export class ClrEmphasisModule {
 // @public (undocumented)
 export class ClrEndDateInput extends ClrDateInputBase {
     // (undocumented)
-    set date(date: Date | string);
+    set date(date: Date | string | null | undefined);
     // (undocumented)
     dateChange: EventEmitter<Date | null>;
     // (undocumented)
@@ -4579,7 +4579,7 @@ export class ClrFileInputContainer extends ClrAbstractContainer {
     // (undocumented)
     protected clearSelectedFiles(): void;
     // (undocumented)
-    customButtonLabel?: string;
+    customButtonLabel?: string | null;
     // (undocumented)
     protected get disabled(): boolean | null;
     // (undocumented)
@@ -4747,6 +4747,16 @@ export class ClrFileSuccess {
 }
 
 // @public (undocumented)
+export enum ClrFocusDirection {
+    // (undocumented)
+    BOTH = "both",
+    // (undocumented)
+    HORIZONTAL = "horizontal",
+    // (undocumented)
+    VERTICAL = "vertical"
+}
+
+// @public (undocumented)
 export class ClrFocusOnViewInit implements AfterViewInit, OnDestroy {
     constructor(el: ElementRef<HTMLElement>, platformId: any, focusOnViewInit: boolean, document: any, renderer: Renderer2, ngZone: NgZone);
     // (undocumented)
@@ -4861,7 +4871,7 @@ export class ClrHeader implements OnDestroy {
     // (undocumented)
     get responsiveOverflowCommonString(): string;
     // (undocumented)
-    role: string;
+    role: string | null | undefined;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrHeader, "clr-header", never, {
         "role": {
@@ -4890,13 +4900,13 @@ export class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
     get badge(): string | boolean | undefined;
     set badge(value: string | boolean | undefined);
     // (undocumented)
-    get direction(): string | undefined;
-    set direction(value: string | undefined);
+    get direction(): Directions | undefined;
+    set direction(value: Directions | string | null | undefined);
     // (undocumented)
     el: ElementRef<HTMLElement>;
     // (undocumented)
     get flip(): Orientations | undefined;
-    set flip(value: Orientations | undefined);
+    set flip(value: Orientations | string | null | undefined);
     // (undocumented)
     iconSVG: string;
     get innerOffset(): number | undefined;
@@ -4923,13 +4933,13 @@ export class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
     set shape(value: string | undefined);
     // (undocumented)
     get size(): string | undefined;
-    set size(value: string);
+    set size(value: string | null | undefined);
     // (undocumented)
     get solid(): boolean;
     set solid(value: boolean);
     // (undocumented)
-    get status(): string | null | undefined;
-    set status(value: string | null | undefined);
+    get status(): StatusTypes | undefined;
+    set status(value: StatusTypes | string | null | undefined);
     // (undocumented)
     updateIcon(): void;
     // (undocumented)
@@ -5052,7 +5062,7 @@ export class ClrIfError extends AbstractIfState {
     constructor(ngControlService: NgControlService, template: TemplateRef<any>, container: ViewContainerRef);
     // (undocumented)
     get error(): string;
-    set error(value: string);
+    set error(value: string | null | undefined);
     // (undocumented)
     protected handleState(state: CONTROL_STATE | undefined): void;
     // (undocumented)
@@ -5098,8 +5108,6 @@ export class ClrIfExpanded implements OnInit, OnDestroy {
 // @public
 export class ClrIfOpen implements OnDestroy {
     constructor(popoverService: ClrPopoverService, template: TemplateRef<any>, container: ViewContainerRef);
-    // (undocumented)
-    static ngAcceptInputType_open: boolean | '';
     // (undocumented)
     ngOnDestroy(): void;
     get open(): boolean | string;
@@ -5181,8 +5189,6 @@ export class ClrKeyFocus {
     get currentItem(): FocusableItem$1;
     // (undocumented)
     get currentItemElement(): HTMLElement;
-    // Warning: (ae-forgotten-export) The symbol "ClrFocusDirection" needs to be exported by the entry point clr-angular.d.ts
-    //
     // (undocumented)
     direction: ClrFocusDirection | string;
     // Warning: (ae-forgotten-export) The symbol "FocusableItem$1" needs to be exported by the entry point clr-angular.d.ts
@@ -5371,10 +5377,8 @@ export class ClrLayoutModule {
 export class ClrLoading implements OnDestroy {
     constructor(listener: LoadingListener);
     // (undocumented)
-    get loadingState(): boolean | string | ClrLoadingState;
-    set loadingState(value: boolean | string | ClrLoadingState);
-    // (undocumented)
-    static ngAcceptInputType_loadingState: boolean | ClrLoadingState | null | string;
+    get loadingState(): ClrLoadingState | string;
+    set loadingState(value: boolean | string | ClrLoadingState | null);
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
@@ -5524,7 +5528,7 @@ export class ClrModal implements OnChanges, OnDestroy {
     set fadeMove(move: string);
     inOverlay: boolean | undefined;
     // (undocumented)
-    labelledBy?: string;
+    labelledBy?: string | null;
     // (undocumented)
     protected readonly modalContentTemplate: TemplateRef<any>;
     // (undocumented)
@@ -5869,7 +5873,7 @@ export class ClrOptionGroup<T> {
 export class ClrOptionItems<T> implements DoCheck, OnDestroy {
     constructor(template: TemplateRef<NgForOfContext<T>>, differs: IterableDiffers, optionService: OptionSelectionService<T>, vcr: ViewContainerRef);
     // (undocumented)
-    set field(field: string);
+    set field(field: string | null | undefined);
     // (undocumented)
     get hasResults(): number | undefined;
     // (undocumented)
@@ -6344,14 +6348,14 @@ export class ClrProgressBar {
     // (undocumented)
     set clrLoop(value: boolean | string);
     // (undocumented)
-    color?: string;
+    color?: string | null;
     // (undocumented)
     get compactClass(): boolean;
     // (undocumented)
     get dangerClass(): boolean;
     displayStringValue(): boolean;
     // (undocumented)
-    displayval?: string;
+    displayval?: string | null;
     get displayValue(): string;
     // (undocumented)
     externalId: string | null;
@@ -6543,8 +6547,6 @@ export class ClrRangeModule {
 export class ClrRecursiveForOf<T> implements OnChanges, OnDestroy {
     // Warning: (ae-forgotten-export) The symbol "TreeFeaturesService" needs to be exported by the entry point clr-angular.d.ts
     constructor(template: TemplateRef<ClrRecursiveForOfContext<T>>, featuresService: TreeFeaturesService<T>, cdr: ChangeDetectorRef);
-    // Warning: (ae-forgotten-export) The symbol "AsyncArray" needs to be exported by the entry point clr-angular.d.ts
-    //
     // (undocumented)
     getChildren: (node: T) => AsyncArray<T>;
     // (undocumented)
@@ -6588,7 +6590,7 @@ export class ClrRovingTabindex extends ClrKeyFocus {
     protected initializeFocus(): void;
     // (undocumented)
     get rovingIndexItems(): Array<FocusableItem$1> | string;
-    set rovingIndexItems(elements: Array<FocusableItem$1> | string);
+    set rovingIndexItems(elements: Array<FocusableItem$1> | string | null | undefined);
     // (undocumented)
     set rovingTabindexDisabled(disabled: boolean);
     // (undocumented)
@@ -6686,7 +6688,7 @@ export class ClrSidePanel implements OnInit, OnDestroy {
     // (undocumented)
     handleModalOpen(open: boolean): void;
     // (undocumented)
-    labelledById?: string;
+    labelledById?: string | null;
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
@@ -6796,7 +6798,7 @@ export class ClrSignpost {
     // (undocumented)
     get showDefaultTrigger(): boolean;
     // (undocumented)
-    signpostTriggerAriaLabel?: string;
+    signpostTriggerAriaLabel?: string | null;
     useCustomTrigger: boolean;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrSignpost, "clr-signpost", never, {
@@ -6838,7 +6840,7 @@ export class ClrSignpostContent implements OnDestroy, AfterViewInit {
     get position(): string | ClrPopoverPosition;
     set position(position: string | ClrPopoverPosition);
     // (undocumented)
-    signpostCloseAriaLabel?: string;
+    signpostCloseAriaLabel?: string | null;
     // (undocumented)
     signpostContentId: string;
     // (undocumented)
@@ -6969,7 +6971,7 @@ export class ClrStackBlock implements OnInit {
     addChild(): void;
     // (undocumented)
     get ariaExpanded(): string | null;
-    ariaLevel?: HeadingLevel;
+    ariaLevel?: HeadingLevel | null;
     // (undocumented)
     get caretDirection(): string;
     // (undocumented)
@@ -7047,7 +7049,7 @@ export class ClrStackContentInput {
 // @public (undocumented)
 export class ClrStackHeader {
     constructor(stackView: ClrStackView);
-    ariaLevel?: HeadingLevel;
+    ariaLevel?: HeadingLevel | null;
     // (undocumented)
     stackView: ClrStackView;
     // (undocumented)
@@ -7118,7 +7120,7 @@ export class ClrStandaloneCdkTrapFocus extends CdkTrapFocus {
 // @public (undocumented)
 export class ClrStartDateInput extends ClrDateInputBase {
     // (undocumented)
-    set date(date: Date | string);
+    set date(date: Date | string | null | undefined);
     // (undocumented)
     dateChange: EventEmitter<Date | null>;
     // (undocumented)
@@ -7479,8 +7481,6 @@ export class ClrTabs implements AfterContentInit, OnDestroy {
     get isVertical(): boolean;
     // (undocumented)
     keyFocus: ClrKeyFocus;
-    // Warning: (ae-forgotten-export) The symbol "TabsLayout" needs to be exported by the entry point clr-angular.d.ts
-    //
     // (undocumented)
     get layout(): TabsLayout | string;
     set layout(layout: TabsLayout | string);
@@ -7530,7 +7530,7 @@ export class ClrTabs implements AfterContentInit, OnDestroy {
 // @public (undocumented)
 export class ClrTabsActions {
     // (undocumented)
-    position: ClrTabsActionsPosition;
+    position: ClrTabsActionsPosition | string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrTabsActions, "clr-tabs-actions", never, {
         "position": {
@@ -7604,7 +7604,7 @@ export class ClrTimeline {
     // (undocumented)
     get isVertical(): boolean;
     // (undocumented)
-    layout: ClrTimelineLayout;
+    layout: ClrTimelineLayout | string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrTimeline, "clr-timeline", never, {
         "layout": {
@@ -7650,7 +7650,7 @@ export class ClrTimelineStep {
     // (undocumented)
     ngAfterContentInit(): void;
     // (undocumented)
-    state: ClrTimelineStepState;
+    state: ClrTimelineStepState | string;
     // (undocumented)
     stepTitle: ElementRef<HTMLElement>;
     // (undocumented)
@@ -7824,7 +7824,7 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
     // @deprecated (undocumented)
     get childrenAnimationState(): string;
     // (undocumented)
-    set clrForTypeAhead(value: string);
+    set clrForTypeAhead(value: string | null | undefined);
     collapseDescendants(): void;
     // (undocumented)
     commonStrings: ClrCommonStringsService;
@@ -7970,7 +7970,7 @@ export class ClrVerticalNav implements OnDestroy {
     // (undocumented)
     toggleByButton(): void;
     // (undocumented)
-    toggleLabel?: string;
+    toggleLabel?: string | null;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrVerticalNav, "clr-vertical-nav", never, {
         "toggleLabel": {
@@ -8529,7 +8529,7 @@ export class ClrWizardPageNavTitle {
 export class ClrWizardPageTitle {
     constructor(pageTitleTemplateRef: TemplateRef<any>);
     // (undocumented)
-    headingLevel?: HeadingLevel;
+    headingLevel?: HeadingLevel | null;
     // (undocumented)
     pageTitleTemplateRef: TemplateRef<any>;
     // (undocumented)
@@ -8547,7 +8547,7 @@ export class ClrWizardPageTitle {
 export class ClrWizardStepnav implements AfterViewInit, OnDestroy {
     constructor(pageService: PageCollectionService, navService: WizardNavigationService, elementRef: ElementRef<HTMLElement>);
     // (undocumented)
-    label?: string;
+    label?: string | null;
     // (undocumented)
     ngAfterViewInit(): void;
     // (undocumented)
@@ -8647,7 +8647,7 @@ export enum ClrWizardStepnavLayout {
 // @public (undocumented)
 export class ClrWizardTitle {
     // (undocumented)
-    headingLevel?: HeadingLevel;
+    headingLevel?: HeadingLevel | null;
     // (undocumented)
     static ɵdir: i0.ɵɵDirectiveDeclaration<ClrWizardTitle, "clr-wizard-title", never, {
         "headingLevel": {
@@ -9138,7 +9138,7 @@ export class DatagridNumericFilter<T = any> extends DatagridFilterRegistrar<T, D
     // (undocumented)
     filterValueChange: EventEmitter<any>;
     // (undocumented)
-    fromLabel?: string;
+    fromLabel?: string | null;
     // (undocumented)
     get fromLabelValue(): string;
     // (undocumented)
@@ -9149,11 +9149,11 @@ export class DatagridNumericFilter<T = any> extends DatagridFilterRegistrar<T, D
     get low(): number | string | null;
     set low(low: number | string | null);
     // (undocumented)
-    maxPlaceholder?: string;
+    maxPlaceholder?: string | null;
     // (undocumented)
     get maxPlaceholderValue(): string;
     // (undocumented)
-    minPlaceholder?: string;
+    minPlaceholder?: string | null;
     // (undocumented)
     get minPlaceholderValue(): string;
     // (undocumented)
@@ -9162,7 +9162,7 @@ export class DatagridNumericFilter<T = any> extends DatagridFilterRegistrar<T, D
     ngOnDestroy(): void;
     open: boolean;
     // (undocumented)
-    toLabel?: string;
+    toLabel?: string | null;
     // (undocumented)
     get toLabelValue(): string;
     get value(): [number | null, number | null];
@@ -9274,7 +9274,7 @@ export class DatagridStringFilter<T = any> extends DatagridFilterRegistrar<T, Da
     filterValueChange: EventEmitter<any>;
     input: ElementRef<HTMLInputElement>;
     // (undocumented)
-    label?: string;
+    label?: string | null;
     // (undocumented)
     labelValue: string;
     // (undocumented)
@@ -9284,11 +9284,11 @@ export class DatagridStringFilter<T = any> extends DatagridFilterRegistrar<T, Da
     // (undocumented)
     ngOnDestroy(): void;
     open: boolean;
-    placeholder?: string;
+    placeholder?: string | null;
     // (undocumented)
     get placeholderValue(): string;
     get value(): string;
-    set value(value: string);
+    set value(value: string | null | undefined);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<DatagridStringFilter<any>, "clr-dg-string-filter", never, {
         "placeholder": {
@@ -11013,6 +11013,15 @@ export const refreshIcon: IconShapeTuple;
 export const refreshIconName = "refresh";
 
 // @public (undocumented)
+export class RegisteredFilter<T, F extends ClrDatagridFilterInterface<T>> {
+    constructor(filter: F, unregister: () => void);
+    // (undocumented)
+    filter: F;
+    // (undocumented)
+    unregister: () => void;
+}
+
+// @public (undocumented)
 export function renderIcon(shapeOrStringIcon: IconShapeCollection | string): string | IconShapeCollection;
 
 // @public (undocumented)
@@ -11515,6 +11524,14 @@ export const tabletIcon: IconShapeTuple;
 
 // @public (undocumented)
 export const tabletIconName = "tablet";
+
+// @public (undocumented)
+export enum TabsLayout {
+    // (undocumented)
+    HORIZONTAL = "horizontal",
+    // (undocumented)
+    VERTICAL = "vertical"
+}
 
 // @public (undocumented)
 export const tagIcon: IconShapeTuple;
