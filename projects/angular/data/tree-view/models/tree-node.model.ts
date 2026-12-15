@@ -8,9 +8,9 @@
 import { signal } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
-import type { ClrTreeNode } from '../tree-node';
 import { ClrSelectedState } from './selected-state.enum';
 import { SignalBehaviorSubject } from './signal-behavior-subject';
+import type { ClrTreeNode } from '../tree-node';
 
 export abstract class TreeNodeModel<T> {
   nodeId!: string;
