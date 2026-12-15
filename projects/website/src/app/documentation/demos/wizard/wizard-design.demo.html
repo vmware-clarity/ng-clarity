@@ -98,7 +98,7 @@
         <ng-template clrPageNavTitle>{{ pageThreeTitle }}</ng-template>
 
         @if (showPowerError) {
-        <clr-alert [clrAlertClosable]="false" clrAlertType="alert-error" [clrCloseButtonAriaLabel]="'Close Wiki alert'">
+        <clr-alert [clrAlertClosable]="false" clrAlertType="danger" [clrCloseButtonAriaLabel]="'Close Wiki alert'">
           <clr-alert-item>
             <span class="alert-text"> Your power and weakness cannot be from the same source. </span>
           </clr-alert-item>
@@ -131,7 +131,7 @@
         <ng-template clrPageNavTitle>{{ pageFourTitle }}</ng-template>
 
         @if (showPowerError) {
-        <clr-alert [clrAlertClosable]="false" clrAlertType="alert-error">
+        <clr-alert [clrAlertClosable]="false" clrAlertType="danger">
           <clr-alert-item>
             <span class="alert-text"> Your power and weakness cannot be from the same source. </span>
           </clr-alert-item>

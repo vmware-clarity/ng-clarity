@@ -17,7 +17,7 @@ export class TimelineComponentDemo {
   props = [
     {
       name: '[clrLayout]',
-      values: 'ClrTimelineLayout',
+      values: 'ClrTimelineLayout | string',
       defaultValue: 'HORIZONTAL',
       description: 'Define the timeline orientation',
     },
@@ -26,7 +26,7 @@ export class TimelineComponentDemo {
   stepProps = [
     {
       name: '[clrState]',
-      values: 'ClrTimelineStepState',
+      values: 'ClrTimelineStepState | string',
       defaultValue: 'NOT_STARTED',
       description: 'Define the symbol (icon or spinner) to use to decorate the step',
     },

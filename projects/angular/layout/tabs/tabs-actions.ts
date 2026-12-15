@@ -25,5 +25,5 @@ export type ClrTabsActionsPosition = 'left' | 'right';
 export class ClrTabsActions {
   @Input()
   @HostBinding('attr.position')
-  position: ClrTabsActionsPosition = 'right';
+  position: ClrTabsActionsPosition | string = 'right';
 }
