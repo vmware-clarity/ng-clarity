@@ -42,7 +42,7 @@ import { ResponsiveNavCodes } from './responsive-nav-codes';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrHeader {
-  @Input() @HostBinding('attr.role') role = 'banner';
+  @Input() @HostBinding('attr.role') role: string | null | undefined = 'banner';
 
   responsiveNavCodes = ResponsiveNavCodes;
 
