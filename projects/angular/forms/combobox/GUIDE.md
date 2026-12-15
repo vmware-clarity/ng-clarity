@@ -19,7 +19,8 @@ From the [combobox guidance](https://guidance.clarity.design/1007):
 ## Setup
 
 ```ts
-import { ClrComboboxModule, ClrIcon } from '@clr/angular'; // or ClrFormsModule
+import { ClrComboboxModule } from '@clr/angular/forms/combobox';
+import { ClrIcon } from '@clr/angular/icon'; // or ClrFormsModule
 ```
 
 `ClrIcon` is standalone; import it whenever a template contains `<clr-icon>`.

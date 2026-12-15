@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrCommonStringsService } from '@clr/angular';
+import { ClrCommonStringsService } from '@clr/angular/utils';
 
 @Component({
   templateUrl: './input-group.html',

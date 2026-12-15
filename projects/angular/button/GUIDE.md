@@ -61,7 +61,8 @@ From the [button design guidance](https://guidance.clarity.design/1003):
 ## Loading button
 
 ```ts
-import { ClrLoadingButtonModule, ClrLoadingModule, ClrLoadingState } from '@clr/angular';
+import { ClrLoadingButtonModule } from '@clr/angular/button';
+import { ClrLoadingModule, ClrLoadingState } from '@clr/angular/utils/loading';
 
 @Component({ imports: [ClrLoadingButtonModule, ClrLoadingModule] /* ... */ })
 export class SaveForm {
@@ -97,7 +98,7 @@ export class SaveForm {
 
 ## Imports
 
-- All from `@clr/angular`: `ClrLoadingButtonModule` plus `ClrLoadingModule` for `[clrLoading]` (both are re-exported by `ClrButtonModule`). Or use `ClarityModule`.
+- Import `ClrLoadingButtonModule` from `@clr/angular/button` plus `ClrLoadingModule` from `@clr/angular/utils/loading` for `[clrLoading]` (both are re-exported by `ClrButtonModule`). Do not use `ClarityModule` (deprecated).
 - These are NgModules (not standalone) — import the modules, not the component classes.
 - Plain `.btn` buttons need no Angular import, only Clarity styles.
 

@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrSelectedState, ClrTreeViewModule } from '@clr/angular';
+import { ClrSelectedState, ClrTreeViewModule } from '@clr/angular/data/tree-view';
 
 import { groceries } from './groceries';
 import { StackblitzExampleComponent } from '../../../../shared/stackblitz-example/stackblitz-example.component';
@@ -30,7 +30,7 @@ const EXAMPLE_HTML = `
 
 const EXAMPLE_TS = `
 import { Component } from '@angular/core';
-import { ClrSelectedState, ClrTreeViewModule } from '@clr/angular';
+import { ClrSelectedState, ClrTreeViewModule } from '@clr/angular/data/tree-view';
 import { groceries } from './groceries';
 
 @Component({

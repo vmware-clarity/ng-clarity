@@ -8,7 +8,8 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrSelectModule } from '@clr/angular/forms/select';
 
 import { TypographyFontAutopsyDemo } from './typography-font-autopsy';
 import { TypographyFontCharTestDemo } from './typography-font-char-test';
@@ -22,7 +23,7 @@ import { ROUTING } from './typography.demo.routing';
 import { FontSwitcher } from './utils/font-switcher';
 
 @NgModule({
-  imports: [CommonModule, ClarityModule, ROUTING, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, ClrInputModule, ClrSelectModule, ROUTING, FormsModule, ReactiveFormsModule],
   declarations: [
     TypographyDemo,
     TypographyFontWeightDemo,

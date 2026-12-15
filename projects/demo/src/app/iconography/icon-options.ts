@@ -17,7 +17,7 @@ import {
   technologyCollectionIcons as TechnologyShapes,
   textEditCollectionIcons as TextEditShapes,
   travelCollectionIcons as TravelShapes,
-} from '@clr/angular';
+} from '@clr/angular/icon';
 
 @Component({
   selector: 'clr-icon-options-demo',

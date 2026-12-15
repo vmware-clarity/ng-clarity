@@ -21,7 +21,8 @@ From the [tabs design guidance](https://guidance.clarity.design/1032):
 ## Setup
 
 ```ts
-import { ClrIcon, ClrTabsModule } from '@clr/angular';
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrTabsModule } from '@clr/angular/layout/tabs';
 
 @Component({ imports: [ClrTabsModule, ClrIcon] /* ... */ })
 export class Settings {

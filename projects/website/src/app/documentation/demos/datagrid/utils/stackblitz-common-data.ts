@@ -8,7 +8,8 @@
 const exampleTs = `
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { ClrDatagridModule, ClrIcon } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrIcon } from '@clr/angular/icon';
 import { Inventory } from './inventory/inventory';
 import { User } from './inventory/user';
 

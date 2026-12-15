@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ClarityIcons, codeIcon, rulerPencilIcon } from '@clr/angular';
+import { ClarityIcons, codeIcon, rulerPencilIcon } from '@clr/angular/icon';
 
 import { CodeSnippetComponent } from '../../../shared/code-snippet/code-snippet.component';
 import { DocTabComponent } from '../../../shared/doc-tabs/doc-tab.component';
