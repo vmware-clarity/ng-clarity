@@ -47,7 +47,7 @@ import { ButtonInGroupService } from '../providers/button-in-group.service';
 })
 export class ClrButton implements LoadingListener {
   @Output('click') _click = new EventEmitter<boolean>(false);
-  @Input('routerLinkActive') routerLinkActiveClasses?: string;
+  @Input('routerLinkActive') routerLinkActiveClasses?: string | null;
 
   @ViewChild('buttonProjectedRef', { static: true }) templateRef!: TemplateRef<ClrButton>;
 
@@ -100,20 +100,16 @@ export class ClrButton implements LoadingListener {
   get name(): string | null {
     return this._name;
   }
-  set name(value: string) {
-    if (typeof value === 'string') {
-      this._name = value;
-    }
+  set name(value: string | null | undefined) {
+    this._name = value ?? null;
   }
 
   @Input('type')
   get type(): string | null {
     return this._type;
   }
-  set type(value: string) {
-    if (typeof value === 'string') {
-      this._type = value;
-    }
+  set type(value: string | null | undefined) {
+    this._type = value ?? null;
   }
 
   @Input('id')
