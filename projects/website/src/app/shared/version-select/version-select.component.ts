@@ -8,7 +8,8 @@
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrDropdownModule, ClrIcon } from '@clr/angular';
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 import { Observable } from 'rxjs';
 
 import { environment } from '../../../environments/environment';

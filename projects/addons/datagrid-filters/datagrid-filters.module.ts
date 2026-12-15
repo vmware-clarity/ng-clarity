@@ -20,7 +20,7 @@ import {
   ClrSelectModule,
 } from '@clr/angular/forms';
 import { angleIcon, checkIcon, ClarityIcons, ClrIcon, plusIcon, searchIcon, windowCloseIcon } from '@clr/angular/icon';
-import { ClrPopoverModuleNext } from '@clr/angular/popover/common';
+import { ClrPopoverCommonModule } from '@clr/angular/popover/common';
 import { ClrTooltipModule } from '@clr/angular/popover/tooltip';
 import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
 
@@ -67,7 +67,7 @@ export function datagridFiltersUserServiceFactory(existing: DatagridFiltersUserS
     ClrInputModule,
     ClrRadioModule,
     ClrSelectModule,
-    ClrPopoverModuleNext,
+    ClrPopoverCommonModule,
     ClrSpinnerModule,
     ClrTooltipModule,
     CommonModule,

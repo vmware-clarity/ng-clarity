@@ -7,7 +7,10 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrCommonFormsModule, ClrInputModule, ClrPasswordModule, ClrStepperModule } from '@clr/angular';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrPasswordModule } from '@clr/angular/forms/password';
+import { ClrStepperModule } from '@clr/angular/stepper';
 
 import { AngularStepperApiDemo } from './angular-stepper-api.demo';
 import { AngularStepperReactiveDemo } from './angular-stepper-reactive.demo';

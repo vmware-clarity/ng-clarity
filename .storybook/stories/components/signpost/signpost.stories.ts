@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrSignpostContent, ClrSignpostModule } from '@clr/angular';
+import { ClrSignpostContent, ClrSignpostModule } from '@clr/angular/popover/signpost';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { CommonModules } from '@storybook-helpers/common';

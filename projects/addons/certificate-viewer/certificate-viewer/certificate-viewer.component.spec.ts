@@ -9,7 +9,9 @@ import { ChangeDetectionStrategy, Component, Input, signal, TemplateRef } from '
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { AppfxTranslateModule } from '@clr/addons/translate';
-import { ClrAlertModule, ClrSpinnerModule, ClrTabsModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrTabsModule } from '@clr/angular/layout/tabs';
+import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
 import { renderFixture } from '@clr/angular/utils/testing';
 
 import { CertificateViewerComponent } from './certificate-viewer.component';

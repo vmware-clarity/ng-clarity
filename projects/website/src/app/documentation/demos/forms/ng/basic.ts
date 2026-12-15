@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormControl, FormsModule } from '@angular/forms';
-import { ClrFormsModule } from '@clr/angular';
+import { ClrFormsModule } from '@clr/angular/forms';
 
 @Component({
   selector: 'app-example',

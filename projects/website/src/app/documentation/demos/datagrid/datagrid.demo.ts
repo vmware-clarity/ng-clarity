@@ -17,25 +17,22 @@ import {
   viewChild,
 } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Route, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { ClrAccordionModule } from '@clr/angular/accordion';
+import { ClrDatagridModule, ClrDatagridSortOrder, ClrDatagridStringFilterInterface } from '@clr/angular/data/datagrid';
 import {
   angleIcon,
   ClarityIcons,
-  ClrAccordionModule,
-  ClrDatagridModule,
-  ClrDatagridSortOrder,
-  ClrDatagridStringFilterInterface,
   ClrIcon,
-  ClrIfExpanded,
-  ClrLoadingModule,
   infoCircleIcon,
   pencilIcon,
   plusIcon,
   trashIcon,
   userIcon,
-} from '@clr/angular';
+} from '@clr/angular/icon';
+import { ClrIfExpanded } from '@clr/angular/utils/conditional';
+import { ClrLoadingModule } from '@clr/angular/utils/loading';
 import { Subscription } from 'rxjs';
 
-import { ClarityDocComponent } from '../clarity-doc';
 import { DatagridDetailAccessibilityGuidance } from './accessibility/datagrid-detail-accessibility-guidance.component';
 import { DatagridBasicStructureDemo } from './basic-structure/basic-structure';
 import { Inventory } from './inventory/inventory';
@@ -47,6 +44,7 @@ import { AiSkillComponent } from '../../../shared/ai-skill/ai-skill.component';
 import { DocTabComponent } from '../../../shared/doc-tabs/doc-tab.component';
 import { DocTabsComponent } from '../../../shared/doc-tabs/doc-tabs.component';
 import { StyleDocsComponent } from '../../../shared/style-docs/style-docs.component';
+import { ClarityDocComponent } from '../clarity-doc';
 
 class DateFilter implements ClrDatagridStringFilterInterface<User> {
   accepts(user: User, search: string): boolean {

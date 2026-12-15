@@ -9,7 +9,8 @@ import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { ConnectedPosition } from '@angular/cdk/overlay';
 import { JsonPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { ClarityModule, ClrPopoverPosition, ClrPopoverService } from '@clr/angular';
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrPopoverCommonModule, ClrPopoverPosition, ClrPopoverService } from '@clr/angular/popover/common';
 
 import {
   ClrPopoverType,
@@ -51,7 +52,7 @@ import {
   </ng-container>`,
   providers: [ClrPopoverService],
   standalone: true,
-  imports: [ClarityModule, JsonPipe, CdkTrapFocus],
+  imports: [ClrIcon, ClrPopoverCommonModule, JsonPipe, CdkTrapFocus],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class StorybookPopoverComponent {

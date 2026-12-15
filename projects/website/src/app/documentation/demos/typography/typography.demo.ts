@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ClrAlertModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
 
 import { ColorTypeDemo } from './color-type/color-type.demo';
 import { ColorizeCapitalizeLettersPipe } from './colorize-capitalized-letters.pipe';

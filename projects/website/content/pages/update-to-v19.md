@@ -58,6 +58,45 @@ The exported `Reason` enum in `@clr/addons/wizard` is now a regular enum rather 
 applications using `isolatedModules` can reference its members. Its `finish` and `cancel` string values
 are unchanged. Internal icon size and certificate algorithm enums also use regular enum declarations.
 
+## Entry point imports
+
+Importing from the `@clr/angular` root is deprecated. Import each symbol from its entry point instead, for example
+`ClrDatagridModule` from `@clr/angular/data/datagrid` and `ClrModalModule` from `@clr/angular/modal`. Root imports
+still work in v19.
+
+`ClarityModule` is deprecated. Import the modules your application uses instead.
+
+`ClarityModule` also registered the icons of every Clarity module. Each module still registers the icons its own
+components use, but shapes you use directly in your templates (`<clr-icon shape="...">`) must be registered by your
+application with `ClarityIcons.addIcons(...)` or a `load*IconSet()` function from `@clr/angular/icon`. A shape that is
+not registered renders as the `unknown` icon.
+
+`ClrPopoverModuleNext` in `@clr/angular/popover/common` is renamed to `ClrPopoverCommonModule`. The old name is
+removed.
+
+`ng update @clr/angular` runs a v19 migration. To run it again, use `ng generate @clr/angular:migrate-v19`. In your
+TypeScript files, it:
+
+- renames `ClrPopoverModuleNext` to `ClrPopoverCommonModule`,
+- adds a TODO comment above the `@clr/angular` import in files that use `ClarityModule`.
+
+The migration does not change root imports. TypeScript does not report them as deprecated. To find them, add this
+rule to your ESLint config:
+
+```js
+'no-restricted-imports': [
+  'error',
+  {
+    paths: [
+      {
+        name: '@clr/angular',
+        message: 'Import from the @clr/angular entry points, e.g. @clr/angular/data/datagrid.',
+      },
+    ],
+  },
+],
+```
+
 ## Removed change detection helpers
 
 The following public symbols have been removed: `WillyWonka`, `OompaLoompa`, `AccordionWillyWonka`,

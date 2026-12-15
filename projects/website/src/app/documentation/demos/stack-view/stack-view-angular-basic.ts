@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrStackViewModule } from '@clr/angular';
+import { ClrStackViewModule } from '@clr/angular/data/stack-view';
 
 import { RemoveStackViewHeadingsDirective } from './remove-stack-view-headings.directive';
 import { StackViewNgDemo } from './stack-view-ng-demo';

@@ -5,14 +5,11 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import {
-  CLR_MENU_POSITIONS,
-  ClrButtonGroup,
-  ClrButtonGroupModule,
-  ClrLoadingModule,
-  commonStringsDefault,
-} from '@clr/angular';
+import { ClrButtonGroup, ClrButtonGroupModule } from '@clr/angular/button';
 import { ClrPopoverPosition } from '@clr/angular/popover/common';
+import { CLR_MENU_POSITIONS } from '@clr/angular/popover/dropdown';
+import { commonStringsDefault } from '@clr/angular/utils';
+import { ClrLoadingModule } from '@clr/angular/utils/loading';
 import { argsToTemplate, type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { BUTTON_STYLES, BUTTON_TYPES } from '@storybook-helpers/button-class.helper';

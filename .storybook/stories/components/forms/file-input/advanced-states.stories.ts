@@ -6,7 +6,8 @@
  */
 
 import { FormsModule } from '@angular/forms';
-import { ClrFileInputModule, ClrFormLayout } from '@clr/angular';
+import { ClrFormLayout } from '@clr/angular/forms/common';
+import { ClrFileInputModule } from '@clr/angular/forms/file-input';
 import { type Meta, moduleMetadata, type StoryContext, type StoryObj } from '@storybook/angular';
 import { toCamelCase, toKebabCase } from '@storybook-helpers/casing.helpers';
 

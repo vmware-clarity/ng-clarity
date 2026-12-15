@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component, ViewChildren } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ClrForm } from '@clr/angular';
+import { ClrForm } from '@clr/angular/forms/common';
 
 @Component({
   templateUrl: './validation.html',

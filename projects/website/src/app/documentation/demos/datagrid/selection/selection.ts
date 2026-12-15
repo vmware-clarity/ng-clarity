@@ -7,7 +7,8 @@
 
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrAlertModule, ClrDatagridModule } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
 
 import { EXAMPLES } from './examples';
 import { CodeSnippetComponent } from '../../../../shared/code-snippet/code-snippet.component';

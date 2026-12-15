@@ -21,7 +21,8 @@ From the [signpost guidance](https://guidance.clarity.design/1027):
 ## Setup
 
 ```ts
-import { ClrIcon, ClrSignpostModule } from '@clr/angular'; // the module also exports *clrIfOpen
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrSignpostModule } from '@clr/angular/popover/signpost'; // the module also exports *clrIfOpen
 
 @Component({ imports: [ClrSignpostModule, ClrIcon] /* ... */ })
 export class StorageInfo {

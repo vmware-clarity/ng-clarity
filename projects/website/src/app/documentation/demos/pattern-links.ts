@@ -17,7 +17,7 @@ import {
   layersIconName,
   lineChartIcon,
   lineChartIconName,
-} from '@clr/angular';
+} from '@clr/angular/icon';
 
 import { LinkCardsLink } from '../../shared/link-cards/link-cards.component';
 

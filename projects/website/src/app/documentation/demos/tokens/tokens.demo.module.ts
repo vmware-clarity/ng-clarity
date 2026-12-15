@@ -8,7 +8,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { TokensDemo } from './tokens.demo';
 import { CodeSnippetComponent } from '../../../shared/code-snippet/code-snippet.component';
@@ -19,7 +18,6 @@ import { ThemedImageComponent } from '../../../shared/themed-image/themed-image.
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     DocTabsModule,
     CodeSnippetComponent,
     LinkCardsComponent,
