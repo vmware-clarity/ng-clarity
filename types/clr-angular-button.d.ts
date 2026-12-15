@@ -57,7 +57,7 @@ export declare class ClrButton implements LoadingListener {
   private readonly routerLinkActive;
   buttonInGroupService: ButtonInGroupService;
   _click: EventEmitter<boolean>;
-  routerLinkActiveClasses?: string;
+  routerLinkActiveClasses?: string | null;
   templateRef: TemplateRef<ClrButton>;
   loading?: boolean;
   private _inMenu;
@@ -73,9 +73,9 @@ export declare class ClrButton implements LoadingListener {
   get classNames(): string;
   set classNames(value: string);
   get name(): string | null;
-  set name(value: string);
+  set name(value: string | null | undefined);
   get type(): string | null;
-  set type(value: string);
+  set type(value: string | null | undefined);
   get id(): string;
   set id(value: string);
   get disabled(): any;

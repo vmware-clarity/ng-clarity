@@ -276,7 +276,7 @@ declare class FiltersProvider<T = any> {
   static ɵfac: i0.ɵɵFactoryDeclaration<FiltersProvider<any>, never>;
   static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
-declare class RegisteredFilter<T, F extends ClrDatagridFilterInterface<T>> {
+export declare class RegisteredFilter<T, F extends ClrDatagridFilterInterface<T>> {
   filter: F;
   unregister: () => void;
   constructor(filter: F, unregister: () => void);
@@ -344,9 +344,9 @@ export declare class ClrDatagridColumn<T = any> extends DatagridFilterRegistrar<
   protected commonStrings: ClrCommonStringsService;
   private columnsService;
   private columnState;
-  filterStringPlaceholder?: string;
-  filterNumberMaxPlaceholder?: string;
-  filterNumberMinPlaceholder?: string;
+  filterStringPlaceholder?: string | null;
+  filterNumberMaxPlaceholder?: string | null;
+  filterNumberMinPlaceholder?: string | null;
   disableUnsort: boolean;
   /**
    * Lets the user pin and unpin the column from within the datagrid. It only offers the control - the
@@ -411,12 +411,12 @@ export declare class ClrDatagridColumn<T = any> extends DatagridFilterRegistrar<
   get colType(): "string" | "number";
   set colType(value: 'string' | 'number');
   get field(): string | undefined;
-  set field(field: string);
+  set field(field: string | null | undefined);
   get sortBy(): ClrDatagridComparatorInterface<T> | undefined;
-  set sortBy(comparator: ClrDatagridComparatorInterface<T> | string);
+  set sortBy(comparator: ClrDatagridComparatorInterface<T> | string | null | undefined);
   get sortOrder(): ClrDatagridSortOrder;
-  set sortOrder(value: ClrDatagridSortOrder);
-  set updateFilterValue(newValue: string | [number | null, number | null]);
+  set sortOrder(value: ClrDatagridSortOrder | null | undefined);
+  set updateFilterValue(newValue: string | [number | null, number | null] | null | undefined);
   set projectedFilter(custom: any);
   /**
    * Indicates if the column is sortable
@@ -1767,7 +1767,7 @@ export declare class ClrDatagridActionOverflow implements OnDestroy {
   commonStrings: ClrCommonStringsService;
   private platformId;
   private popoverService;
-  buttonLabel?: string;
+  buttonLabel?: string | null;
   openChange: EventEmitter<boolean>;
   popoverId: string;
   smartPosition: ClrPopoverPosition;
@@ -2104,8 +2104,8 @@ export declare class ClrDatagridDetailHeader implements AfterViewInit {
 export declare class ClrDatagridDetail {
   detailService: DetailService;
   commonStrings: ClrCommonStringsService;
-  ariaLabelledBy?: string;
-  ariaLabel?: string;
+  ariaLabelledBy?: string | null;
+  ariaLabel?: string | null;
   header: ClrDatagridDetailHeader;
   constructor(detailService: DetailService, commonStrings: ClrCommonStringsService);
   get detailWidth(): number;
@@ -2515,8 +2515,8 @@ export declare class ClrDatagridRowDetail implements AfterContentInit, AfterView
   commonStrings: ClrCommonStringsService;
   private columnsService;
   private displayMode;
-  _beginningOfExpandableContentAriaText?: string;
-  _endOfExpandableContentAriaText?: string;
+  _beginningOfExpandableContentAriaText?: string | null;
+  _endOfExpandableContentAriaText?: string | null;
   replacedRow: boolean;
   /**
    * Whether the detail lays its cells out in the same columns as the row, which it does when it
@@ -2736,8 +2736,8 @@ export declare class DatagridStringFilter<T = any> extends DatagridFilterRegistr
   /**
    * Provide a way to pass external placeholder and aria-label to the filter input
    */
-  placeholder?: string;
-  label?: string;
+  placeholder?: string | null;
+  label?: string | null;
   filterValueChange: EventEmitter<any>;
   /**
    * Indicates if the filter dropdown is open
@@ -2763,7 +2763,7 @@ export declare class DatagridStringFilter<T = any> extends DatagridFilterRegistr
    * Common setter for the input value
    */
   get value(): string;
-  set value(value: string);
+  set value(value: string | null | undefined);
   get placeholderValue(): string;
   ngAfterViewInit(): void;
   ngOnChanges(): void;
@@ -2833,10 +2833,10 @@ export declare class DatagridNumericFilter<T = any> extends DatagridFilterRegist
   commonStrings: ClrCommonStringsService;
   private popoverService;
   private ngZone;
-  minPlaceholder?: string;
-  maxPlaceholder?: string;
-  fromLabel?: string;
-  toLabel?: string;
+  minPlaceholder?: string | null;
+  maxPlaceholder?: string | null;
+  fromLabel?: string | null;
+  toLabel?: string | null;
   filterValueChange: EventEmitter<any>;
   /**
    * Indicates if the filter dropdown is open

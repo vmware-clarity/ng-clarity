@@ -17,7 +17,7 @@ export declare class ClrStackHeader {
   /**
    * Depth of the stack view header starting from 1 for first level
    */
-  ariaLevel?: HeadingLevel;
+  ariaLevel?: HeadingLevel | null;
   constructor(stackView: ClrStackView);
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrStackHeader, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrStackHeader, "clr-stack-header", never, {
@@ -35,7 +35,7 @@ export declare class ClrStackBlock implements OnInit {
   /**
    * Depth of the stack view starting from 1 for first level
    */
-  ariaLevel?: HeadingLevel;
+  ariaLevel?: HeadingLevel | null;
   expandedChange: EventEmitter<boolean>;
   stackBlockTitle: any;
   focused: boolean;

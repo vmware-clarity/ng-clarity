@@ -1455,7 +1455,7 @@ var ClrIfError = class ClrIfError extends AbstractIfState {
 		return this._error;
 	}
 	set error(value) {
-		this._error = value;
+		this._error = value ?? "";
 		this.handleState(this.state);
 	}
 	handleState(state) {

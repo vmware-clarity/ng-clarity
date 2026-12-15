@@ -94,7 +94,7 @@ export declare class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterVi
   set selected(value: ClrSelectedState | boolean);
   get expanded(): boolean;
   set expanded(value: boolean);
-  set clrForTypeAhead(value: string);
+  set clrForTypeAhead(value: string | null | undefined);
   get ariaSelected(): boolean | null;
   get treeNodeLink(): ClrTreeNodeLink;
   /** @deprecated No longer used: the children animate without Angular animations. To be removed in a future major version. */
@@ -321,4 +321,4 @@ export declare class DeclarativeTreeNodeModel<T> extends TreeNodeModel<T> {
   _addChild(child: DeclarativeTreeNodeModel<T>): void;
   _removeChild(child: DeclarativeTreeNodeModel<T>): void;
 }
-export {};
+export type { AsyncArray };

@@ -57,7 +57,7 @@ export declare class ClrWizardPageNavTitle {
 }
 export declare class ClrWizardPageTitle {
   pageTitleTemplateRef: TemplateRef<any>;
-  headingLevel?: HeadingLevel;
+  headingLevel?: HeadingLevel | null;
   constructor(pageTitleTemplateRef: TemplateRef<any>);
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrWizardPageTitle, never>;
   static ɵdir: i0.ɵɵDirectiveDeclaration<ClrWizardPageTitle, "[clrPageTitle]", never, {
@@ -1225,7 +1225,7 @@ export declare class ClrWizardButton {
   }, never, ["*"], false, never>;
 }
 export declare class ClrWizardTitle {
-  headingLevel?: HeadingLevel;
+  headingLevel?: HeadingLevel | null;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrWizardTitle, never>;
   static ɵdir: i0.ɵɵDirectiveDeclaration<ClrWizardTitle, "clr-wizard-title", never, {
     "headingLevel": {
@@ -1576,7 +1576,7 @@ export declare class ClrWizardStepnav implements AfterViewInit, OnDestroy {
   pageService: PageCollectionService;
   private navService;
   private elementRef;
-  label?: string;
+  label?: string | null;
   protected showScrollLeftButton: boolean;
   protected showScrollRightButton: boolean;
   private readonly stepnavItems;

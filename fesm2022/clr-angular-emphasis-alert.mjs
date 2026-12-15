@@ -29,7 +29,7 @@ var AlertIconAndTypesService = class AlertIconAndTypesService {
 		return this._alertType;
 	}
 	set alertType(val) {
-		if (ALERT_TYPES.indexOf(val) > -1) this._alertType = val;
+		if (ALERT_TYPES.includes(val)) this._alertType = val;
 	}
 	get alertIconShape() {
 		if ("" === this._alertIconShape) return this.iconInfoFromType(this._alertType).shape;
@@ -222,14 +222,14 @@ var ClrAlert = class ClrAlert {
 	}
 	set isLightweight(val) {
 		this._isLightweight = val;
-		this.configAlertType(this._origAlertType);
+		this.iconService.alertType = this._origAlertType;
 	}
 	get alertType() {
 		return this.iconService.alertType;
 	}
 	set alertType(val) {
 		this._origAlertType = val;
-		this.configAlertType(val);
+		this.iconService.alertType = val;
 	}
 	set alertIconShape(value) {
 		this.iconService.alertIconShape = value;
@@ -259,9 +259,6 @@ var ClrAlert = class ClrAlert {
 	}
 	ngOnDestroy() {
 		this.subscriptions.forEach((sub) => sub.unsubscribe());
-	}
-	configAlertType(val) {
-		this.iconService.alertType = val;
 	}
 	open() {
 		this._closed = false;

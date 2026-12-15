@@ -572,8 +572,9 @@ var ClrPopoverContent = class ClrPopoverContent {
 	}
 	set contentAt(position) {
 		if (typeof position === "string") {
-			if (!position || Object.values(ClrPopoverPosition).indexOf(position) === -1) return;
-			this._position = position;
+			const isValid = Object.values(ClrPopoverPosition).indexOf(position) > -1;
+			this.preferredPositionIsSet = false;
+			this._position = position && isValid ? position : ClrPopoverPosition.BOTTOM_LEFT;
 			this.popoverService.positionChange(this._position);
 		} else {
 			this.preferredPositionIsSet = true;

@@ -385,7 +385,7 @@ export declare class ClrOptionItems<T> implements DoCheck, OnDestroy {
   constructor(template: TemplateRef<NgForOfContext<T>>, differs: IterableDiffers, optionService: OptionSelectionService<T>, vcr: ViewContainerRef);
   set rawItems(items: T[]);
   set trackBy(value: TrackByFunction<T>);
-  set field(field: string);
+  set field(field: string | null | undefined);
   get hasResults(): number | undefined;
   ngDoCheck(): void;
   ngOnDestroy(): void;

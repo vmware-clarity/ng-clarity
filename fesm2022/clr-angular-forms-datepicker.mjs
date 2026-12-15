@@ -2138,10 +2138,8 @@ var ClrDateContainer = class ClrDateContainer extends ClrAbstractContainer {
 		else this.dateNavigationService.hasActionButtons = flag;
 	}
 	set clrPosition(position) {
-		if (!position) return;
 		const posIndex = DROPDOWN_POSITIONS.indexOf(position);
-		if (posIndex === -1) return;
-		this.viewManagerService.position = DROPDOWN_POSITIONS[posIndex];
+		this.viewManagerService.position = position && posIndex > -1 ? DROPDOWN_POSITIONS[posIndex] : ClrPopoverPosition.BOTTOM_LEFT;
 	}
 	set rangeOptions(rangeOptions) {
 		this.dateIOService.setRangeOptions(rangeOptions);
@@ -2582,7 +2580,7 @@ var ClrDateInputBase = class ClrDateInputBase extends WrappedFormControl {
 	setDate(date) {
 		if (typeof date === "string") date = new Date(date);
 		if (this.previousDateChange !== date) this.updateDate(date);
-		if (!this.initialClrDateInputValue) this.initialClrDateInputValue = date;
+		if (!this.initialClrDateInputValue) this.initialClrDateInputValue = date ?? void 0;
 	}
 	triggerControlInputValidation() {
 		if (this.datepickerHasFormControl()) {

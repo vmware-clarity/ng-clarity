@@ -100,7 +100,7 @@ export declare class ClrVerticalNav implements OnDestroy {
   private _navIconService;
   private _navGroupRegistrationService;
   commonStrings: ClrCommonStringsService;
-  toggleLabel?: string;
+  toggleLabel?: string | null;
   contentId: string;
   private _collapsedChanged;
   private _sub;

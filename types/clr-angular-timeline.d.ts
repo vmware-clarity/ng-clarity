@@ -12,7 +12,7 @@ export declare enum ClrTimelineLayout {
   VERTICAL = "vertical"
 }
 export declare class ClrTimeline {
-  layout: ClrTimelineLayout;
+  layout: ClrTimelineLayout | string;
   get isVertical(): boolean;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrTimeline, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrTimeline, "clr-timeline", never, {
@@ -41,7 +41,7 @@ declare class TimelineIconAttributeService {
 export declare class ClrTimelineStep {
   private iconAttributeService;
   private platformId;
-  state: ClrTimelineStepState;
+  state: ClrTimelineStepState | string;
   stepTitle: ElementRef<HTMLElement>;
   stepTitleText: string;
   constructor(iconAttributeService: TimelineIconAttributeService, platformId: any);

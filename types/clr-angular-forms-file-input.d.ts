@@ -96,7 +96,7 @@ export declare class ClrFileList {
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrFileList, "clr-file-list", never, {}, {}, ["fileMessagesTemplate"], never, false, never>;
 }
 export declare class ClrFileInputContainer extends ClrAbstractContainer {
-  customButtonLabel?: string;
+  customButtonLabel?: string | null;
   readonly fileInput: ClrFileInput;
   protected readonly fileList: ClrFileList;
   private browseButtonElementRef;

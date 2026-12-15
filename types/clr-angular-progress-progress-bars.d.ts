@@ -6,8 +6,8 @@ import { Type } from "@angular/core";
 import * as i2 from "@angular/common";
 export declare class ClrProgressBar {
   max: number | string;
-  displayval?: string;
-  color?: string;
+  displayval?: string | null;
+  color?: string | null;
   value: number | string;
   externalId: string | null;
   private _ID;

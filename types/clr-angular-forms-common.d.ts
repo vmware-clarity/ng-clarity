@@ -264,7 +264,7 @@ export declare class ClrIfError extends AbstractIfState {
   private embeddedViewRef;
   constructor(ngControlService: NgControlService, template: TemplateRef<any>, container: ViewContainerRef);
   get error(): string;
-  set error(value: string);
+  set error(value: string | null | undefined);
   /**
    * @param state CONTROL_STATE
    */

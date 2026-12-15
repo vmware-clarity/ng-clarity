@@ -44,7 +44,7 @@ export declare class ClrModal implements OnChanges, OnDestroy {
   skipAnimation: boolean;
   stopClose: boolean;
   altClose: EventEmitter<boolean>;
-  labelledBy?: string;
+  labelledBy?: string | null;
   bypassScrollService: boolean;
   /** Whether this modal participates in overlay Escape handling, independently of scroll locking. */
   inOverlay: boolean | undefined;
@@ -169,7 +169,7 @@ export declare class ClrSidePanel implements OnInit, OnDestroy {
   openChange: EventEmitter<boolean>;
   closeButtonAriaLabel: string;
   skipAnimation: boolean;
-  labelledById?: string;
+  labelledById?: string | null;
   staticBackdrop: boolean;
   closable: boolean;
   preventClose: boolean;

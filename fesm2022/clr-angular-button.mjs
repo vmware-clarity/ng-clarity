@@ -83,13 +83,13 @@ var ClrButton = class ClrButton {
 		return this._name;
 	}
 	set name(value) {
-		if (typeof value === "string") this._name = value;
+		this._name = value ?? null;
 	}
 	get type() {
 		return this._type;
 	}
 	set type(value) {
-		if (typeof value === "string") this._type = value;
+		this._type = value ?? null;
 	}
 	get id() {
 		return this._id;
@@ -393,10 +393,8 @@ var ClrButtonGroup = class ClrButtonGroup {
 		return this._menuPosition;
 	}
 	set menuPosition(pos) {
-		if (!pos) return;
 		const posIndex = DROPDOWN_POSITIONS.indexOf(pos);
-		if (posIndex === -1) return;
-		this._menuPosition = DROPDOWN_POSITIONS[posIndex];
+		this._menuPosition = pos && posIndex > -1 ? DROPDOWN_POSITIONS[posIndex] : ClrPopoverPosition.BOTTOM_LEFT;
 	}
 	get open() {
 		return this.popoverService.open;

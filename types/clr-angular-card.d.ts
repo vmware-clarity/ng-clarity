@@ -49,7 +49,7 @@ export declare class ClrCardHeader {
   /**
    * Level of the card header heading from 1 to 6.
    */
-  explicitHeadingLevel?: HeadingLevel;
+  explicitHeadingLevel?: HeadingLevel | null;
   constructor(card: ClrCard, commonStrings: ClrCommonStringsService);
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrCardHeader, [{
     optional: true;
@@ -69,7 +69,7 @@ export declare class ClrCardBodyTitle {
   /**
    * Level of the card body title heading from 1 to 6.
    */
-  explicitHeadingLevel?: HeadingLevel;
+  explicitHeadingLevel?: HeadingLevel | null;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrCardBodyTitle, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrCardBodyTitle, "clr-card-body-title", never, {
     "explicitHeadingLevel": {

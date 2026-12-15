@@ -147,8 +147,8 @@ declare class DateIOService {
   private readonly localeDateFormat;
   constructor(localeHelperService: LocaleHelperService);
   get placeholderText(): string;
-  setMinDate(date: string): void;
-  setMaxDate(date: string): void;
+  setMinDate(date: string | null | undefined): void;
+  setMaxDate(date: string | null | undefined): void;
   setRangeOptions(rangeOptions: DateRangeOption[]): void;
   getRangeOptions(): DateRangeOption[];
   toLocaleDisplayFormatString(date: Date | null | undefined): string;
@@ -339,8 +339,8 @@ export declare class ClrDateContainer extends ClrAbstractContainer implements Af
   set showActionButtons(flag: boolean);
   set clrPosition(position: string | ClrPopoverPosition);
   set rangeOptions(rangeOptions: DateRangeOption[]);
-  set min(dateString: string);
-  set max(dateString: string);
+  set min(dateString: string | null | undefined);
+  set max(dateString: string | null | undefined);
   set actionButton(button: ElementRef<HTMLButtonElement>);
   get popoverPosition(): ClrPopoverPosition;
   get open(): boolean;
@@ -424,8 +424,7 @@ export declare abstract class ClrDateInputBase extends WrappedFormControl<ClrDat
   private platformId;
   private focusService;
   protected datepickerFocusService: DatepickerFocusService;
-  static ngAcceptInputType_date: Date | null | string;
-  placeholder?: string;
+  placeholder?: string | null;
   protected index: number;
   private initialClrDateInputValue?;
   private previousDateChange;
@@ -442,7 +441,7 @@ export declare abstract class ClrDateInputBase extends WrappedFormControl<ClrDat
   triggerValidation(): void;
   onValueChange(target: HTMLInputElement): void;
   protected datepickerHasFormControl(): boolean;
-  protected setDate(date: Date | string): void;
+  protected setDate(date: Date | string | null | undefined): void;
   protected triggerControlInputValidation(): void;
   private usingClarityDatepicker;
   private usingNativeDatepicker;
@@ -493,9 +492,9 @@ export declare abstract class ClrDateInputBase extends WrappedFormControl<ClrDat
 }
 export declare class ClrDateInput extends ClrDateInputBase {
   dateChange: EventEmitter<Date | null>;
-  set date(date: Date | string);
-  set min(dateString: string);
-  set max(dateString: string);
+  set date(date: Date | string | null | undefined);
+  set min(dateString: string | null | undefined);
+  set max(dateString: string | null | undefined);
   protected get userSelectedDayChange(): import("rxjs").Observable<DayModel | null | undefined>;
   protected updateDayModel(dayModel: DayModel | null): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrDateInput, never>;
@@ -519,7 +518,7 @@ export declare class ClrDateInput extends ClrDateInputBase {
 export declare class ClrStartDateInput extends ClrDateInputBase {
   dateChange: EventEmitter<Date | null>;
   inputWidth: number;
-  set date(date: Date | string);
+  set date(date: Date | string | null | undefined);
   get inputSize(): number;
   protected get userSelectedDayChange(): import("rxjs").Observable<DayModel | null | undefined>;
   ngOnInit(): void;
@@ -541,7 +540,7 @@ export declare class ClrStartDateInput extends ClrDateInputBase {
 export declare class ClrEndDateInput extends ClrDateInputBase {
   dateChange: EventEmitter<Date | null>;
   inputWidth: number;
-  set date(date: Date | string);
+  set date(date: Date | string | null | undefined);
   get inputSize(): number;
   protected get userSelectedDayChange(): import("rxjs").Observable<DayModel | null | undefined>;
   ngOnInit(): void;

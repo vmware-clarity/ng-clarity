@@ -9,7 +9,7 @@ import * as i9 from "@clr/angular/utils";
 import { ClrCommonStringsService, ClrKeyFocus, IfActiveService, TemplateRefContainer } from "@clr/angular/utils";
 import * as i8 from "@angular/common";
 import * as i10 from "@clr/angular/icon";
-declare enum TabsLayout {
+export declare enum TabsLayout {
   HORIZONTAL = "horizontal",
   VERTICAL = "vertical"
 }
@@ -150,7 +150,7 @@ export declare class ClrTabs implements AfterContentInit, OnDestroy {
 }
 export type ClrTabsActionsPosition = 'left' | 'right';
 export declare class ClrTabsActions {
-  position: ClrTabsActionsPosition;
+  position: ClrTabsActionsPosition | string;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrTabsActions, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrTabsActions, "clr-tabs-actions", never, {
     "position": {

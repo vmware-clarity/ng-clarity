@@ -60,7 +60,7 @@ export declare class ClrSignpost {
    *
    */
   useCustomTrigger: boolean;
-  signpostTriggerAriaLabel?: string;
+  signpostTriggerAriaLabel?: string | null;
   /**
    * Hides the default trigger button. Use when the signpost is opened
    * programmatically via `openAtPoint()` and no trigger icon is needed.
@@ -101,7 +101,7 @@ export declare class ClrSignpostContent implements OnDestroy, AfterViewInit {
   private document;
   private popoverService;
   private popoverContent;
-  signpostCloseAriaLabel?: string;
+  signpostCloseAriaLabel?: string | null;
   closeButton: ElementRef<HTMLButtonElement>;
   signpostContentId: string;
   private _position;

@@ -298,17 +298,16 @@ var ClrDropdownMenu = class ClrDropdownMenu {
 		if (!parentHost) throw new Error("clr-dropdown-menu should only be used inside of a clr-dropdown");
 		popoverContent.scrollToClose = true;
 		popoverContent.contentType = ClrPopoverType.DROPDOWN;
-		popoverContent.contentAt = nested ? ClrPopoverPosition.RIGHT_TOP : ClrPopoverPosition.BOTTOM_LEFT;
+		this.defaultPosition = nested ? ClrPopoverPosition.RIGHT_TOP : ClrPopoverPosition.BOTTOM_LEFT;
+		popoverContent.contentAt = this.defaultPosition;
 		popoverService.panelClass.push("clr-dropdown-container");
 	}
 	get isOffScreen() {
 		return !this.popoverService.open;
 	}
 	set position(position) {
-		if (!position) return;
 		const posIndex = DROPDOWN_POSITIONS.indexOf(position);
-		if (posIndex === -1) return;
-		this.popoverContent.contentAt = DROPDOWN_POSITIONS[posIndex];
+		this.popoverContent.contentAt = position && posIndex > -1 ? DROPDOWN_POSITIONS[posIndex] : this.defaultPosition;
 	}
 	ngAfterContentInit() {
 		this.focusHandler.container = this.elementRef.nativeElement;

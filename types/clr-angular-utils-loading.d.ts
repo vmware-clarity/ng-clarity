@@ -19,11 +19,10 @@ export declare enum ClrLoadingState {
 }
 export declare class ClrLoading implements OnDestroy {
   private listener;
-  static ngAcceptInputType_loadingState: boolean | ClrLoadingState | null | string;
   private _loadingState;
   constructor(listener: LoadingListener);
-  get loadingState(): boolean | string | ClrLoadingState;
-  set loadingState(value: boolean | string | ClrLoadingState);
+  get loadingState(): ClrLoadingState | string;
+  set loadingState(value: boolean | string | ClrLoadingState | null);
   ngOnDestroy(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrLoading, [{
     optional: true;

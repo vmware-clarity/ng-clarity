@@ -14,18 +14,20 @@ interface AlertInfoObject {
   cssClass: string;
   title: string;
 }
+export type AlertType = 'info' | 'warning' | 'danger' | 'success' | 'neutral' | 'unknown' | 'loading';
+export declare const ALERT_TYPES: AlertType[];
 declare class AlertIconAndTypesService {
   private commonStrings;
   private defaultIconShape;
   private _alertIconShape;
   private _alertType;
   constructor(commonStrings: ClrCommonStringsService);
-  get alertType(): string;
-  set alertType(val: string);
+  get alertType(): AlertType;
+  set alertType(val: AlertType | string);
   get alertIconShape(): string;
   set alertIconShape(val: string);
   get alertIconTitle(): string;
-  iconInfoFromType(type: string): AlertInfoObject;
+  iconInfoFromType(type: AlertType): AlertInfoObject;
   static ɵfac: i0.ɵɵFactoryDeclaration<AlertIconAndTypesService, never>;
   static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
@@ -73,8 +75,8 @@ export declare class ClrAlert implements OnInit, OnDestroy {
   constructor(iconService: AlertIconAndTypesService, cdr: ChangeDetectorRef, multiAlertService: MultiAlertService, commonStrings: ClrCommonStringsService, renderer: Renderer2, hostElement: ElementRef<HTMLElement>);
   get isLightweight(): boolean;
   set isLightweight(val: boolean);
-  get alertType(): string;
-  set alertType(val: string);
+  get alertType(): AlertType;
+  set alertType(val: AlertType | string);
   set alertIconShape(value: string);
   set closed(value: boolean);
   get alertClass(): string;
@@ -82,7 +84,6 @@ export declare class ClrAlert implements OnInit, OnDestroy {
   set hidden(value: boolean);
   ngOnInit(): void;
   ngOnDestroy(): void;
-  configAlertType(val: string): void;
   open(): void;
   close(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrAlert, [null, null, {
@@ -161,7 +162,7 @@ export declare class ClrAlerts implements AfterContentInit, OnDestroy {
    * Ensure we are only dealing with alerts that have not been closed yet
    */
   get alerts(): ClrAlert[];
-  get currentAlertType(): string;
+  get currentAlertType(): AlertType | '';
   ngAfterContentInit(): void;
   ngOnDestroy(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrAlerts, never>;
@@ -224,5 +225,4 @@ export declare class ClrAlertModule {
   static ɵmod: i0.ɵɵNgModuleDeclaration<ClrAlertModule, [typeof ClrAlert, typeof ClrAlertItem, typeof ClrAlerts, typeof ClrAlertsPager, typeof ClrAlertText], [typeof i6.CommonModule, typeof i7.ClrIcon, typeof i8.ClrDropdownModule, typeof i9.ClrSpinnerModule], [typeof ClrAlert, typeof ClrAlertItem, typeof ClrAlerts, typeof ClrAlertsPager, typeof ClrAlertText]>;
   static ɵinj: i0.ɵɵInjectorDeclaration<ClrAlertModule>;
 }
-export declare const ALERT_TYPES: string[];
 export {};

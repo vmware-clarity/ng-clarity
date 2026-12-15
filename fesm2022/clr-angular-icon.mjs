@@ -319,6 +319,20 @@ function getIconSVG(icon) {
 	if (hasAlertBadge(icon)) shape = icon.solid ? iconShape.solidAlerted ?? shape : iconShape.outlineAlerted ?? shape;
 	return shape;
 }
+const DIRECTIONS = [
+	"up",
+	"down",
+	"left",
+	"right"
+];
+const ORIENTATIONS = ["horizontal", "vertical"];
+const STATUS_TYPES = [
+	"neutral",
+	"info",
+	"success",
+	"warning",
+	"danger"
+];
 var ClrIcon = class ClrIcon {
 	constructor(el, cdr) {
 		this.el = el;
@@ -344,17 +358,19 @@ var ClrIcon = class ClrIcon {
 		return this._size;
 	}
 	set size(value) {
-		if (value !== this._size) {
-			this._size = value;
-			this.updateIconSize(value);
+		const size = value ?? void 0;
+		if (size !== this._size) {
+			this._size = size;
+			this.updateIconSize(size ?? "");
 		}
 	}
 	get direction() {
 		return this._direction;
 	}
 	set direction(value) {
-		if (value !== this._direction) {
-			this._direction = value;
+		const direction = DIRECTIONS.includes(value) ? value : void 0;
+		if (direction !== this._direction) {
+			this._direction = direction;
 			this.updateIcon();
 		}
 	}
@@ -362,8 +378,9 @@ var ClrIcon = class ClrIcon {
 		return this._flip;
 	}
 	set flip(value) {
-		if (value !== this._flip) {
-			this._flip = value;
+		const flip = ORIENTATIONS.includes(value) ? value : void 0;
+		if (flip !== this._flip) {
+			this._flip = flip;
 			this.updateIcon();
 		}
 	}
@@ -380,8 +397,9 @@ var ClrIcon = class ClrIcon {
 		return this._status;
 	}
 	set status(value) {
-		if (value !== this._status) {
-			this._status = value;
+		const status = STATUS_TYPES.includes(value) ? value : void 0;
+		if (status !== this._status) {
+			this._status = status;
 			this.updateIcon();
 		}
 	}

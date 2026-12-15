@@ -610,7 +610,7 @@ export declare class ClrStandaloneCdkTrapFocus extends CdkTrapFocus {
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrStandaloneCdkTrapFocus, never>;
   static ɵdir: i0.ɵɵDirectiveDeclaration<ClrStandaloneCdkTrapFocus, never, never, {}, {}, never, never, true, never>;
 }
-declare enum ClrFocusDirection {
+export declare enum ClrFocusDirection {
   VERTICAL = "vertical",
   HORIZONTAL = "horizontal",
   BOTH = "both"
@@ -689,7 +689,7 @@ export declare class ClrRovingTabindex extends ClrKeyFocus {
   private disabled;
   constructor(elementRef: ElementRef<HTMLElement>, renderer: Renderer2);
   get rovingIndexItems(): Array<FocusableItem$1> | string;
-  set rovingIndexItems(elements: Array<FocusableItem$1> | string);
+  set rovingIndexItems(elements: Array<FocusableItem$1> | string | null | undefined);
   set rovingTabindexDisabled(disabled: boolean);
   handleKeyboardEvent(event: KeyboardEvent): void;
   setClickedItemCurrent(event: any): void;

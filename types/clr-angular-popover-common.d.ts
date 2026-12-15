@@ -295,7 +295,6 @@ export declare class ClrIfOpen implements OnDestroy {
   private popoverService;
   private template;
   private container;
-  static ngAcceptInputType_open: boolean | '';
   /**********
    * @property openChange
    *

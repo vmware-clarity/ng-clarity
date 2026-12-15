@@ -104,6 +104,7 @@ export declare class ClrDropdownMenu implements AfterContentInit, OnDestroy {
   private popoverService;
   private popoverContent;
   items: QueryList<FocusableItem>;
+  private readonly defaultPosition;
   constructor(parentHost: ElementRef<HTMLElement>, nested: ClrDropdownMenu, focusHandler: DropdownFocusHandler, elementRef: ElementRef, popoverService: ClrPopoverService, popoverContent: ClrPopoverContent);
   get isOffScreen(): boolean;
   set position(position: string | ClrPopoverPosition);
