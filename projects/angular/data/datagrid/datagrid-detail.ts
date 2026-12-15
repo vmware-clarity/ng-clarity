@@ -45,8 +45,8 @@ export class ClrDatagridDetail {
   // A query the template reads, so it is held in a signal for a header added later.
   private readonly _header = signal<ClrDatagridDetailHeader | undefined>(undefined);
 
-  private readonly _ariaLabelledBy = signal<string | undefined>(undefined);
-  private readonly _ariaLabel = signal<string | undefined>(undefined);
+  private readonly _ariaLabelledBy = signal<string | null | undefined>(undefined);
+  private readonly _ariaLabel = signal<string | null | undefined>(undefined);
 
   constructor(
     public detailService: DetailService,
@@ -62,18 +62,18 @@ export class ClrDatagridDetail {
   }
 
   @Input('clrDetailAriaLabelledBy')
-  get ariaLabelledBy(): string | undefined {
+  get ariaLabelledBy(): string | null | undefined {
     return this._ariaLabelledBy();
   }
-  set ariaLabelledBy(value: string | undefined) {
+  set ariaLabelledBy(value: string | null | undefined) {
     this._ariaLabelledBy.set(value);
   }
 
   @Input('clrDetailAriaLabel')
-  get ariaLabel(): string | undefined {
+  get ariaLabel(): string | null | undefined {
     return this._ariaLabel();
   }
-  set ariaLabel(value: string | undefined) {
+  set ariaLabel(value: string | null | undefined) {
     this._ariaLabel.set(value);
   }
 

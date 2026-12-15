@@ -79,8 +79,8 @@ export class DatagridStringFilter<T = any>
   private initFilterValue?: string;
   private subs: Subscription[] = [];
 
-  private readonly _placeholder = signal<string | undefined>(undefined);
-  private readonly _label = signal<string | undefined>(undefined);
+  private readonly _placeholder = signal<string | null | undefined>(undefined);
+  private readonly _label = signal<string | null | undefined>(undefined);
 
   constructor(
     filters: FiltersProvider<T>,
@@ -98,18 +98,18 @@ export class DatagridStringFilter<T = any>
    * Provide a way to pass external placeholder and aria-label to the filter input
    */
   @Input('clrFilterPlaceholder')
-  get placeholder(): string | undefined {
+  get placeholder(): string | null | undefined {
     return this._placeholder();
   }
-  set placeholder(value: string | undefined) {
+  set placeholder(value: string | null | undefined) {
     this._placeholder.set(value);
   }
 
   @Input('clrFilterLabel')
-  get label(): string | undefined {
+  get label(): string | null | undefined {
     return this._label();
   }
-  set label(value: string | undefined) {
+  set label(value: string | null | undefined) {
     this._label.set(value);
   }
 
@@ -138,10 +138,14 @@ export class DatagridStringFilter<T = any>
    * Common setter for the input value
    */
   @Input('clrFilterValue')
-  get value() {
+  get value(): string {
     return this.filter.value;
   }
-  set value(value: string) {
+  set value(value: string | null | undefined) {
+    // null clears the filter, same as an empty string
+    if (value === null) {
+      value = '';
+    }
     if (this.filter && typeof value === 'string') {
       if (!value) {
         value = '';

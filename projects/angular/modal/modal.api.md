@@ -81,7 +81,7 @@ export class ClrModal implements OnChanges, OnDestroy {
     set fadeMove(move: string);
     inOverlay: boolean | undefined;
     // (undocumented)
-    labelledBy?: string;
+    labelledBy?: string | null;
     // (undocumented)
     protected readonly modalContentTemplate: TemplateRef<any>;
     // (undocumented)
@@ -227,7 +227,7 @@ export class ClrSidePanel implements OnInit, OnDestroy {
     // (undocumented)
     handleModalOpen(open: boolean): void;
     // (undocumented)
-    labelledById?: string;
+    labelledById?: string | null;
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)

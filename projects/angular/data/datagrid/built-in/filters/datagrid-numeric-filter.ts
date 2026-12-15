@@ -92,10 +92,10 @@ export class DatagridNumericFilter<T = any>
   private initFilterValues?: [number | null, number | null];
   private subscriptions: Subscription[] = [];
 
-  private readonly _minPlaceholder = signal<string | undefined>(undefined);
-  private readonly _maxPlaceholder = signal<string | undefined>(undefined);
-  private readonly _fromLabel = signal<string | undefined>(undefined);
-  private readonly _toLabel = signal<string | undefined>(undefined);
+  private readonly _minPlaceholder = signal<string | null | undefined>(undefined);
+  private readonly _maxPlaceholder = signal<string | null | undefined>(undefined);
+  private readonly _fromLabel = signal<string | null | undefined>(undefined);
+  private readonly _toLabel = signal<string | null | undefined>(undefined);
 
   constructor(
     filters: FiltersProvider<T>,
@@ -108,34 +108,34 @@ export class DatagridNumericFilter<T = any>
   }
 
   @Input('clrFilterMinPlaceholder')
-  get minPlaceholder(): string | undefined {
+  get minPlaceholder(): string | null | undefined {
     return this._minPlaceholder();
   }
-  set minPlaceholder(value: string | undefined) {
+  set minPlaceholder(value: string | null | undefined) {
     this._minPlaceholder.set(value);
   }
 
   @Input('clrFilterMaxPlaceholder')
-  get maxPlaceholder(): string | undefined {
+  get maxPlaceholder(): string | null | undefined {
     return this._maxPlaceholder();
   }
-  set maxPlaceholder(value: string | undefined) {
+  set maxPlaceholder(value: string | null | undefined) {
     this._maxPlaceholder.set(value);
   }
 
   @Input('clrFilterFromLabel')
-  get fromLabel(): string | undefined {
+  get fromLabel(): string | null | undefined {
     return this._fromLabel();
   }
-  set fromLabel(value: string | undefined) {
+  set fromLabel(value: string | null | undefined) {
     this._fromLabel.set(value);
   }
 
   @Input('clrFilterToLabel')
-  get toLabel(): string | undefined {
+  get toLabel(): string | null | undefined {
     return this._toLabel();
   }
-  set toLabel(value: string | undefined) {
+  set toLabel(value: string | null | undefined) {
     this._toLabel.set(value);
   }
 

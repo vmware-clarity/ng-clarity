@@ -69,7 +69,7 @@ export class ClrModal implements OnChanges, OnDestroy {
   @Input('clrModalPreventClose') stopClose = false;
   @Output('clrModalAlternateClose') altClose = new EventEmitter<boolean>(false);
 
-  @Input('clrModalLabelledById') labelledBy?: string;
+  @Input('clrModalLabelledById') labelledBy?: string | null;
 
   // Legacy inline wizards bypass both scrolling and stack participation unless inOverlay is explicit.
   @Input('clrModalOverrideScrollService') bypassScrollService = false;

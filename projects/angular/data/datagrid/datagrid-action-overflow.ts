@@ -57,7 +57,6 @@ let clrDgActionId = 0;
       class="datagrid-action-overflow"
       [id]="popoverId"
       [attr.aria-hidden]="!open"
-      [attr.id]="popoverId"
       clrKeyFocus
       cdkTrapFocus
       (click)="closeOverflowContent($event)"
@@ -91,7 +90,7 @@ export class ClrDatagridActionOverflow implements OnDestroy {
   private readonly _open = signal(false);
   private subscriptions: Subscription[] = [];
 
-  private readonly _buttonLabel = signal<string | undefined>(undefined);
+  private readonly _buttonLabel = signal<string | null | undefined>(undefined);
 
   constructor(
     private rowActionService: RowActionService,
@@ -114,10 +113,10 @@ export class ClrDatagridActionOverflow implements OnDestroy {
   }
 
   @Input('clrDgActionOverflowButtonLabel')
-  get buttonLabel(): string | undefined {
+  get buttonLabel(): string | null | undefined {
     return this._buttonLabel();
   }
-  set buttonLabel(value: string | undefined) {
+  set buttonLabel(value: string | null | undefined) {
     this._buttonLabel.set(value);
   }
 

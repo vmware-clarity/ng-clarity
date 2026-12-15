@@ -109,8 +109,8 @@ export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, Af
   private hadCells = false;
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
 
-  private readonly beginningAriaText = signal<string | undefined>(undefined);
-  private readonly endAriaText = signal<string | undefined>(undefined);
+  private readonly beginningAriaText = signal<string | null | undefined>(undefined);
+  private readonly endAriaText = signal<string | null | undefined>(undefined);
 
   constructor(
     public selection: Selection,
@@ -128,18 +128,18 @@ export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, Af
   }
 
   @Input('clrRowDetailBeginningAriaText')
-  get _beginningOfExpandableContentAriaText(): string | undefined {
+  get _beginningOfExpandableContentAriaText(): string | null | undefined {
     return this.beginningAriaText();
   }
-  set _beginningOfExpandableContentAriaText(value: string | undefined) {
+  set _beginningOfExpandableContentAriaText(value: string | null | undefined) {
     this.beginningAriaText.set(value);
   }
 
   @Input('clrRowDetailEndAriaText')
-  get _endOfExpandableContentAriaText(): string | undefined {
+  get _endOfExpandableContentAriaText(): string | null | undefined {
     return this.endAriaText();
   }
-  set _endOfExpandableContentAriaText(value: string | undefined) {
+  set _endOfExpandableContentAriaText(value: string | null | undefined) {
     this.endAriaText.set(value);
   }
 
