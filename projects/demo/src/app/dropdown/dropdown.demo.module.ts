@@ -7,7 +7,9 @@
 
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ClarityModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 
 import { DropdownAngularCloseItemFalseDemo } from './dropdown-angular-close-item-false';
 import { DropdownAngularContextMenuDemo } from './dropdown-angular-context-menu';
@@ -24,7 +26,7 @@ import { DropdownDemo } from './dropdown.demo';
 import { ROUTING } from './dropdown.demo.routing';
 
 @NgModule({
-  imports: [CommonModule, ClarityModule, ROUTING],
+  imports: [CommonModule, ClrAlertModule, ClrCommonFormsModule, ClrDropdownModule, ROUTING],
   declarations: [
     DropdownDemo,
     DropdownStaticDefaultDemo,

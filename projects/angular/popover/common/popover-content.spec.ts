@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { ConnectedPosition } from '@angular/cdk/overlay';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, signal, ViewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TestContext } from '@clr/angular/testing';
@@ -12,7 +13,7 @@ import { renderFixture } from '@clr/angular/utils/testing';
 import type { Mock } from 'vitest';
 
 import { ClrPopoverContent } from './popover-content';
-import { ClrPopoverModuleNext } from './popover.module';
+import { ClrPopoverCommonModule } from './popover.module';
 import { ClrPopoverService } from './providers/popover.service';
 import { ClrPopoverPosition } from './utils/popover-positions';
 
@@ -39,7 +40,7 @@ import { ClrPopoverPosition } from './utils/popover-positions';
 })
 class SimpleContent {
   @ViewChild(ClrPopoverContent, { read: ClrPopoverContent, static: true }) content!: ClrPopoverContent;
-  popoverPosition = ClrPopoverPosition.BOTTOM_LEFT;
+  popoverPosition: string | ClrPopoverPosition | ConnectedPosition = ClrPopoverPosition.BOTTOM_LEFT;
   openState = false;
   closeClick = true;
   closeScroll = true;
@@ -92,7 +93,7 @@ describe('ClrPopover', () => {
 
       type Context = TestContext<ClrPopoverContent, SimpleContent> & {
         testComponent: SimpleContent;
-        clarityDirective: ClrPopoverModuleNext;
+        clarityDirective: ClrPopoverCommonModule;
         popoverService: ClrPopoverService;
         changeDetectorRef: ChangeDetectorRef;
       };
@@ -104,7 +105,7 @@ describe('ClrPopover', () => {
          * the spec() helper wasn't working out of the box here.
          */
         TestBed.configureTestingModule({
-          imports: [ClrPopoverModuleNext],
+          imports: [ClrPopoverCommonModule],
           declarations: [SimpleContent],
         });
         testContext.fixture = TestBed.createComponent(SimpleContent);
@@ -154,6 +155,33 @@ describe('ClrPopover', () => {
           testContext.testComponent.popoverPosition = newPosition;
           renderFixture(testContext.fixture);
           expect(testContext.testComponent.content.contentAt as ClrPopoverPosition).toEqual(newPosition);
+        });
+
+        it('uses a string [clrPopoverContentAt] position set after a ConnectedPosition', () => {
+          const connectedPosition: ConnectedPosition = {
+            originX: 'end',
+            originY: 'top',
+            overlayX: 'end',
+            overlayY: 'bottom',
+          };
+          testContext.testComponent.popoverPosition = connectedPosition;
+          renderFixture(testContext.fixture);
+          expect(testContext.testComponent.content.contentAt).toEqual(connectedPosition);
+          testContext.testComponent.popoverPosition = ClrPopoverPosition.TOP_RIGHT;
+          renderFixture(testContext.fixture);
+          expect(testContext.testComponent.content.contentAt as ClrPopoverPosition).toEqual(
+            ClrPopoverPosition.TOP_RIGHT
+          );
+        });
+
+        it('falls back to the default [clrPopoverContentAt] position for an invalid value', () => {
+          testContext.testComponent.popoverPosition = ClrPopoverPosition.TOP_RIGHT;
+          renderFixture(testContext.fixture);
+          testContext.testComponent.popoverPosition = 'invalid';
+          renderFixture(testContext.fixture);
+          expect(testContext.testComponent.content.contentAt as ClrPopoverPosition).toEqual(
+            ClrPopoverPosition.BOTTOM_LEFT
+          );
         });
 
         it('binds to [clrPopoverContentOutsideClickToClose]', () => {
@@ -781,7 +809,7 @@ describe('ClrPopover', () => {
     describe('Point-based positioning', () => {
       beforeEach(() => {
         TestBed.configureTestingModule({
-          imports: [ClrPopoverModuleNext],
+          imports: [ClrPopoverCommonModule],
           declarations: [PointContent],
         });
       });
@@ -840,7 +868,7 @@ describe('ClrPopover', () => {
     describe('an origin that comes in after the popover opened', () => {
       it('shows the popover once the origin is set, and nothing before', async () => {
         TestBed.configureTestingModule({
-          imports: [ClrPopoverModuleNext],
+          imports: [ClrPopoverCommonModule],
           declarations: [LateOriginContent],
         });
         const fixture = TestBed.createComponent(LateOriginContent);
@@ -868,7 +896,7 @@ describe('ClrPopover', () => {
 
       beforeEach(() => {
         TestBed.configureTestingModule({
-          imports: [ClrPopoverModuleNext],
+          imports: [ClrPopoverCommonModule],
           declarations: [PointContent],
         });
 

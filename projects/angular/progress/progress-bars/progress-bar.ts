@@ -21,8 +21,8 @@ import { isBooleanAttributeSet } from '@clr/angular/utils';
 })
 export class ClrProgressBar {
   @Input('clrMax') max: number | string = 100;
-  @Input('clrDisplayval') displayval?: string;
-  @Input('clrColor') color?: string;
+  @Input('clrDisplayval') displayval?: string | null;
+  @Input('clrColor') color?: string | null;
 
   /*
    * No need to convert to `number` cause we could have

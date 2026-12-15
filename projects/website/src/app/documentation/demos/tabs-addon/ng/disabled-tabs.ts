@@ -10,7 +10,7 @@ import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AppfxTabsModule } from '@clr/addons/tabs';
 import { Step, StepModel, StepModelHolder, Var } from '@clr/addons/var';
-import { ClarityModule } from '@clr/angular';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
 
 // ─── Step 1 model ─────────────────────────────────────────────────────────────
 export class NameModel implements StepModel {
@@ -99,7 +99,7 @@ export class TabsWorkflowModel {
   imports: [
     CommonModule,
     FormsModule,
-    ClarityModule,
+    ClrCheckboxModule,
     AppfxTabsModule,
     DisabledTabsNameStepComponent,
     DisabledTabsRegionStepComponent,

@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrIcon } from '@clr/angular/icon';
+import { ClarityIcons, ClrIcon, infoCircleIcon } from '@clr/angular/icon';
 
 import { CodeSnippetComponent } from '../../../shared/code-snippet/code-snippet.component';
 import { DocTabComponent } from '../../../shared/doc-tabs/doc-tab.component';
@@ -144,6 +144,7 @@ export class LayoutUtilitiesDemo extends ClarityDocComponent {
   readonly gapValues = ['none', 'xxs', 'xs', 'sm', 'md', 'lg', 'xl', 'xxl'];
 
   constructor() {
+    ClarityIcons.addIcons(infoCircleIcon);
     super('layout-utilities');
   }
 }

@@ -8,7 +8,14 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { ClrAlertModule } from '@clr/angular/emphasis/alert';
-import { ClarityIcons, ClrIcon, errorStandardIcon, successStandardIcon } from '@clr/angular/icon';
+import {
+  angleIcon,
+  ClarityIcons,
+  ClrIcon,
+  dotCircleIcon,
+  errorStandardIcon,
+  successStandardIcon,
+} from '@clr/angular/icon';
 import { ClrModalModule } from '@clr/angular/modal';
 
 import { ClrWizard } from './wizard';
@@ -44,6 +51,7 @@ export const CLR_WIZARD_DIRECTIVES: any[] = [
 })
 export class ClrWizardModule {
   constructor() {
-    ClarityIcons.addIcons(errorStandardIcon, successStandardIcon);
+    // `window-close` (wizard.html close button) is registered by the imported ClrModalModule.
+    ClarityIcons.addIcons(angleIcon, dotCircleIcon, errorStandardIcon, successStandardIcon);
   }
 }

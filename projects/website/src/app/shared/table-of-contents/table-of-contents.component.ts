@@ -18,7 +18,7 @@ import {
   SimpleChanges,
 } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
-import { ClrIcon } from '@clr/angular';
+import { ClrIcon } from '@clr/angular/icon';
 import { Subscription } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
 

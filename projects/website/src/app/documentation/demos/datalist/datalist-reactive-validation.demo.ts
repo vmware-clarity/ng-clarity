@@ -7,7 +7,8 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ClrCommonFormsModule, ClrDatalistModule } from '@clr/angular';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrDatalistModule } from '@clr/angular/forms/datalist';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -31,7 +32,7 @@ const reactiveHTML = `
 const reactiveTS = `
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ClrFormsModule } from '@clr/angular';
+import { ClrFormsModule } from '@clr/angular/forms';
 
 @Component({
   selector: 'app-example',

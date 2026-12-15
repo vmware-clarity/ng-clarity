@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrDatagridSortOrder } from '@clr/angular';
+import { ClrDatagridSortOrder } from '@clr/angular/data/datagrid';
 
 import { User } from '../inventory/user';
 import { DatagridKitchenSinkData } from '../kitchen-sink/kitchen-sink-data';

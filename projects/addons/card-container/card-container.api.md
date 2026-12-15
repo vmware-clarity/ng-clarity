@@ -41,6 +41,7 @@ import { PipeTransform } from '@angular/core';
 import { QueryList } from '@angular/core';
 import { Renderer2 } from '@angular/core';
 import { SafeHtml } from '@angular/platform-browser';
+import { Signal } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
 import { Subscription } from 'rxjs';
@@ -187,7 +188,8 @@ export class AppfxCardContainerModule {
 export class AppfxCardContainerSettingsComponent {
     constructor();
     // (undocumented)
-    cards: AppfxCardInternal[];
+    get cards(): AppfxCardInternal[];
+    set cards(cards: AppfxCardInternal[]);
     set containerCards(cards: AppfxCardInternal[]);
     toggleCardVisibility: EventEmitter<string>;
     toggleShowHide(card: AppfxCardInternal): void;

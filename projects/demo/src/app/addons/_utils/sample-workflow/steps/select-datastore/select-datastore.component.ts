@@ -8,7 +8,9 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ModelChanges, OnStepActivate, OnStepValidate, StepModelHolder } from '@clr/addons/var';
-import { ClarityModule } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 import { delay, Observable, of } from 'rxjs';
 
 import { DatastoreGridItem, SelectDatastoreModel, StoragePolicy } from './select-datastore.model';
@@ -16,7 +18,7 @@ import { DatastoreGridItem, SelectDatastoreModel, StoragePolicy } from './select
 @Component({
   selector: 'clr-demo-select-datastore',
   standalone: true,
-  imports: [CommonModule, ClarityModule],
+  imports: [CommonModule, ClrCommonFormsModule, ClrDatagridModule, ClrDropdownModule],
   templateUrl: 'select-datastore.component.html',
   styleUrl: 'select-datastore.component.scss',
   changeDetection: ChangeDetectionStrategy.Eager,

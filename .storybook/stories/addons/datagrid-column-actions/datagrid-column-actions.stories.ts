@@ -91,7 +91,7 @@ const meta = {
         [gridItems]="vms"
         [columns]="columns"
         [selectionType]="selectionType"
-        [footerModel]="{ showFooter: true }"
+        [footerModel]="{ showFooter: true, footerActions }"
         [enableColumnActions]="enableColumnActions"
         [columnActions]="columnActions"
         (columnPinnedChange)="onColumnPinnedChange($event)"
@@ -106,6 +106,14 @@ const meta = {
       ...args,
       selectionType: SelectionType.None,
       columnActions: gridColumnActions,
+      footerActions: [
+        {
+          id: 'export-pdf',
+          label: 'Export to PDF',
+          enabled: false,
+          tooltipWhenDisabled: 'PDF export is unavailable in this demo.',
+        },
+      ] satisfies ActionDefinition[],
       columns: [
         { displayName: 'Name', field: 'name', pinnable: args.pinnable, width: '200px' },
         { displayName: 'State', field: 'state', pinnable: args.pinnable, width: '200px' },

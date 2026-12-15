@@ -42,13 +42,14 @@
           ? failingExportConfig
           : exportConfig
         : undefined,
+      footerActions,
       showFooter: options.showFooter,
       hideColumnToggle: !options.showColumnToggle,
     }"
     [loading]="options.loading"
     [selectionType]="options.selectionType"
     [pageSize]="options.pageSize ?? 0"
-    [pageSizeOptions]="options.pageSizeOptions"
+    [pageSizeOptions]="options.pageSizeOptions ?? []"
     [rowSelectionMode]="options.enableRowSelection"
     (selectedItemsChange)="onSelectedItemsChange($event)"
     (searchTermChange)="onSearchTermChange($event)"
