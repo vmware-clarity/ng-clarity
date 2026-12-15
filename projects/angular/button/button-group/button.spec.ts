@@ -31,9 +31,9 @@ import { ButtonInGroupService } from '../providers/button-in-group.service';
   standalone: false,
 })
 class TestButtonComponent {
-  @ViewChild('button1') button1: ClrButton;
-  @ViewChild('button2') button2: ClrButton;
-  @ViewChild('button3') button3: ClrButton;
+  @ViewChild('button1') button1!: ClrButton;
+  @ViewChild('button2') button2!: ClrButton;
+  @ViewChild('button3') button3!: ClrButton;
 
   flag = false;
   button2InMenu = true;
@@ -58,9 +58,9 @@ class TestButtonComponent {
   standalone: false,
 })
 export class ButtonViewTestComponent {
-  @ViewChild('button1') button1: ClrButton;
-  @ViewChild('button2') button2: ClrButton;
-  @ViewChild('button3') button3: ClrButton;
+  @ViewChild('button1') button1!: ClrButton;
+  @ViewChild('button2') button2!: ClrButton;
+  @ViewChild('button3') button3!: ClrButton;
 
   load = true;
 }
@@ -146,6 +146,18 @@ describe('Button Group Directives', () => {
         expect(componentInstance.button1.id).toBe('button1');
         expect(componentInstance.button2.id).toBeTruthy();
         expect(componentInstance.button3.id).toBeTruthy();
+      });
+
+      it('removes type and name when they are null', () => {
+        const button: ClrButton = componentInstance.button2;
+        button.type = 'submit';
+        button.name = 'test';
+
+        button.type = null;
+        button.name = null;
+
+        expect(button.type).toBeNull();
+        expect(button.name).toBeNull();
       });
 
       it('supports a disabled input which is set to an empty string when the user passes a value', () => {

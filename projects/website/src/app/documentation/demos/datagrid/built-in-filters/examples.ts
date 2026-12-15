@@ -26,7 +26,7 @@ import {
   ClrDatagridModule,
   ClrDatagridStringFilterInterface,
   ClrDatagridNumericFilterInterface,
-} from '@clr/angular';
+} from '@clr/angular/data/datagrid';
 import { Inventory } from './inventory/inventory';
 import { User } from './inventory/user';
 

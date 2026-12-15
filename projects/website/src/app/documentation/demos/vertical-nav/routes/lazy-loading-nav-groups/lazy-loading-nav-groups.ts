@@ -7,14 +7,11 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import {
-  ClrAlertModule,
-  ClrDatagridModule,
-  ClrIcon,
-  ClrIconModule,
-  ClrIfExpanded,
-  ClrVerticalNavModule,
-} from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
+import { ClrIfExpanded } from '@clr/angular/utils/conditional';
 
 import { CodeSnippetComponent } from '../../../../../shared/code-snippet/code-snippet.component';
 import { StackblitzExampleComponent } from '../../../../../shared/stackblitz-example/stackblitz-example.component';

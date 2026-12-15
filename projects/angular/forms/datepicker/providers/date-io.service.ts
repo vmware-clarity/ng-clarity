@@ -30,7 +30,7 @@ export class DateIOService {
   minDateChange = new Subject<DayModel>();
   maxDateChange = new Subject<DayModel>();
 
-  private dateRangeOptions: DateRangeOption[];
+  private dateRangeOptions: DateRangeOption[] = [];
   // Locale-only formatting and parsing; the state above is per date picker.
   private readonly localeDateFormat: ClrLocaleDateFormat;
 
@@ -42,7 +42,7 @@ export class DateIOService {
     return this.localeDateFormat.placeholder;
   }
 
-  setMinDate(date: string): void {
+  setMinDate(date: string | null | undefined): void {
     // NOTE: I'm expecting consumers to pass one of four things here:
     //       A proper date string(2019-11-11), null, undefined or empty string ('')
     if (!date) {
@@ -55,7 +55,7 @@ export class DateIOService {
     this.minDateChange.next(this.disabledDates.minDate);
   }
 
-  setMaxDate(date: string): void {
+  setMaxDate(date: string | null | undefined): void {
     // NOTE: I'm expecting consumers to pass one of four things here:
     //       A proper date string(2019-11-11), null, undefined or empty string ('')
     if (!date) {

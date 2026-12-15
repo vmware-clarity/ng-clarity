@@ -15,10 +15,10 @@ import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
 import { renderFixture } from '@clr/angular/utils/testing';
 import { of, throwError } from 'rxjs';
 
-import { DatagridFiltersStrings } from '../datagrid-filters-strings.service';
-import { DatagridFiltersUserService } from '../datagrid-filters-user-service';
 import { FilterFormComponent } from './filter-form.component';
 import { ErrorType, UsersFilterComponent } from './users-filter.component';
+import { DatagridFiltersStrings } from '../datagrid-filters-strings.service';
+import { DatagridFiltersUserService } from '../datagrid-filters-user-service';
 import { ComparisonOperator, LogicalOperator } from '../model/datagrid-filters.enums';
 import { PropertyFilter, PropertyPredicate, UserPropertyDefinition } from '../model/datagrid-filters.interfaces';
 
@@ -125,7 +125,7 @@ describe('UsersFilterComponent', () => {
       component.onApplyButtonClick();
 
       expect(spy).toHaveBeenCalled();
-      const emittedFilter = vi.mocked(spy).mock.lastCall[0];
+      const emittedFilter = vi.mocked(spy).mock.lastCall![0];
 
       // Verify it emits both the original and the newly added predicate
       expect(emittedFilter?.criteria.length).toBe(2);
@@ -164,7 +164,7 @@ describe('UsersFilterComponent', () => {
       component.onApplyButtonClick();
 
       expect(spy).toHaveBeenCalled();
-      const emittedFilter = vi.mocked(spy).mock.lastCall[0];
+      const emittedFilter = vi.mocked(spy).mock.lastCall![0];
 
       // Verify the top-level operator changed to 'And' (mapping for DoesNotEqual)
       expect(emittedFilter?.operator).toBe(LogicalOperator.And);
@@ -405,7 +405,7 @@ describe('UsersFilterComponent', () => {
       component.onApplyButtonClick();
 
       expect(spy).toHaveBeenCalled();
-      const emittedFilter = vi.mocked(spy).mock.lastCall[0];
+      const emittedFilter = vi.mocked(spy).mock.lastCall![0];
       expect(emittedFilter?.operator).toBe(LogicalOperator.Or); // Equals -> OR
       expect(emittedFilter?.criteria.length).toBe(1);
       expect(emittedFilter?.criteria[0].value).toBe(alice);

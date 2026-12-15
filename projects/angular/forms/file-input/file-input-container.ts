@@ -103,7 +103,7 @@ import { ClrFileError, ClrFileSuccess } from './file-messages';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrFileInputContainer extends ClrAbstractContainer {
-  @Input('clrButtonLabel') customButtonLabel?: string;
+  @Input('clrButtonLabel') customButtonLabel?: string | null;
 
   @ContentChild(forwardRef(() => ClrFileInput)) readonly fileInput!: ClrFileInput;
   @ContentChild(forwardRef(() => ClrFileList)) protected readonly fileList!: ClrFileList;
@@ -139,11 +139,11 @@ export class ClrFileInputContainer extends ClrAbstractContainer {
     return `${this.label?.forAttr} ${this.fileInput.elementRef.nativeElement.getAttribute('aria-describedby')}`;
   }
 
-  protected override get successMessagePresent() {
+  protected override get successMessagePresent(): boolean {
     return super.successMessagePresent || !!this.fileSuccessComponent;
   }
 
-  protected override get errorMessagePresent() {
+  protected override get errorMessagePresent(): boolean {
     return super.errorMessagePresent || !!this.fileErrorComponent;
   }
 

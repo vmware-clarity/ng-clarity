@@ -8,7 +8,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { ClrCheckboxModule, ClrCommonFormsModule, ClrIcon, ClrIconModule } from '@clr/angular';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
 
 import { DocTabComponent } from '../../../shared/doc-tabs/doc-tab.component';
 import { DocTabsComponent } from '../../../shared/doc-tabs/doc-tabs.component';
@@ -22,7 +24,7 @@ import { formsPatternLink } from '../pattern-links';
 const ExampleTs = `
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrCheckboxModule } from '@clr/angular';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
 
 @Component({
   selector: 'app-example',

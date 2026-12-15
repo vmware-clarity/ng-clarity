@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, inject, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ClrLoadingState } from '@clr/angular';
+import { ClrLoadingState } from '@clr/angular/utils/loading';
 
 @Component({
   templateUrl: 'stepper.demo.html',

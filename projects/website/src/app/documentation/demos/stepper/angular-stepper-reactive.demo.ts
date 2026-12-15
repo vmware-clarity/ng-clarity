@@ -7,14 +7,12 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import {
-  ClrCommonFormsModule,
-  ClrDatagridModule,
-  ClrIfExpanded,
-  ClrInputModule,
-  ClrPasswordModule,
-  ClrStepperModule,
-} from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrPasswordModule } from '@clr/angular/forms/password';
+import { ClrStepperModule } from '@clr/angular/stepper';
+import { ClrIfExpanded } from '@clr/angular/utils/conditional';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -81,7 +79,8 @@ const templateExample = `
 const componentExample = `
 import { Component } from '@angular/core';
 import { FormGroup, Validators, FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { ClrFormsModule, ClrStepperModule } from '@clr/angular';
+import { ClrFormsModule } from '@clr/angular/forms';
+import { ClrStepperModule } from '@clr/angular/stepper';
 
 @Component({
   selector: 'app-example',

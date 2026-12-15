@@ -42,7 +42,7 @@ export class ClrSidePanel implements OnInit, OnDestroy {
   /** A custom label; the default reads the common strings, so that it follows localize(). */
   private readonly closeButtonAriaLabelState = signal<string | undefined>(undefined);
   private readonly skipAnimationState = signal(false);
-  private readonly labelledByState = signal<string | undefined>(undefined);
+  private readonly labelledByState = signal<string | null | undefined>(undefined);
   private readonly staticBackdropState = signal(false);
   private readonly closableState = signal(true);
   private readonly preventCloseState = signal(false);
@@ -78,10 +78,10 @@ export class ClrSidePanel implements OnInit, OnDestroy {
   }
 
   @Input('clrSidePanelLabelledById')
-  get labelledById(): string | undefined {
+  get labelledById(): string | null | undefined {
     return this.labelledByState();
   }
-  set labelledById(value: string | undefined) {
+  set labelledById(value: string | null | undefined) {
     this.labelledByState.set(value);
   }
 

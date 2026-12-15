@@ -5,7 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrIcon, ClrTree, ClrTreeViewModule } from '@clr/angular';
+import { ClrTree, ClrTreeViewModule } from '@clr/angular/data/tree-view';
+import { ClrIcon } from '@clr/angular/icon';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { CommonModules } from '@storybook-helpers/common';
 import { filesRoot, getFileTreeNodeMarkup } from '@storybook-helpers/files.data';

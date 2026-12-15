@@ -84,7 +84,7 @@ export class ClrModal implements OnChanges, OnDestroy {
   private readonly sizeState = signal('md');
   private readonly staticBackdropState = signal(true);
   private readonly skipAnimationState = signal(false);
-  private readonly labelledByState = signal<string | undefined>(undefined);
+  private readonly labelledByState = signal<string | null | undefined>(undefined);
   private destroyed = false;
   /** Set when the modal closes, until it opens again: identifies the closing to notify. */
   private closeRequest: object | null = null;
@@ -138,10 +138,10 @@ export class ClrModal implements OnChanges, OnDestroy {
   }
 
   @Input('clrModalLabelledById')
-  get labelledBy(): string | undefined {
+  get labelledBy(): string | null | undefined {
     return this.labelledByState();
   }
-  set labelledBy(labelledBy: string | undefined) {
+  set labelledBy(labelledBy: string | null | undefined) {
     this.labelledByState.set(labelledBy);
   }
 

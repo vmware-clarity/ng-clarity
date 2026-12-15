@@ -31,7 +31,7 @@ import { NgControlService } from './providers/ng-control.service';
 })
 class OnPushLateLabelTest {
   readonly show = signal(true);
-  @ViewChild(ClrControlLabel) label: ClrControlLabel;
+  @ViewChild(ClrControlLabel) label!: ClrControlLabel;
 }
 
 @Component({
@@ -47,7 +47,7 @@ class NoForTest {}
   standalone: false,
 })
 class ExplicitForTest {
-  forValue = 'hello';
+  forValue: string | null = 'hello';
 }
 
 @Component({
@@ -57,7 +57,7 @@ class ExplicitForTest {
   standalone: false,
 })
 class ContainerizedTest {
-  @ViewChild(ClrControlLabel, { static: true }) label: ClrControlLabel;
+  @ViewChild(ClrControlLabel, { static: true }) label!: ClrControlLabel;
 }
 
 @Component({
@@ -88,7 +88,7 @@ class ExistingGridTest {}
   standalone: false,
 })
 class SignpostTest {
-  @ViewChild(ClrSignpostTrigger) signpostTrigger: ClrSignpostTrigger;
+  @ViewChild(ClrSignpostTrigger) signpostTrigger!: ClrSignpostTrigger;
 }
 
 @Component({
@@ -270,6 +270,18 @@ describe('Forms common utilities', () => {
       renderFixture(fixture);
       const label = fixture.nativeElement.querySelector('label');
       expect(label.getAttribute('for')).toBe('updatedFor');
+    });
+
+    it('removes the for attribute when null is bound', function () {
+      TestBed.configureTestingModule({
+        declarations: [ClrControlLabel, ExplicitForTest],
+      });
+      const fixture = TestBed.createComponent(ExplicitForTest);
+      renderFixture(fixture);
+      fixture.componentInstance.forValue = null;
+      renderFixture(fixture);
+      const label = fixture.nativeElement.querySelector('label');
+      expect(label.hasAttribute('for')).toBe(false);
     });
 
     it('leaves the id attribute untouched if it exists (with control id service)', function () {

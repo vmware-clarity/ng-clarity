@@ -18,7 +18,7 @@ metadata:
 ## Setup
 
 ```ts
-import { ClrModalModule } from '@clr/angular';
+import { ClrModalModule } from '@clr/angular/modal';
 
 @Component({ imports: [ClrModalModule] /* ... */ })
 export class Hosts {

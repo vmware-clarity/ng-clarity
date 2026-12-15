@@ -51,9 +51,7 @@ export abstract class ClrDateInputBase
   extends WrappedFormControl<ClrDateContainer>
   implements OnInit, AfterViewInit, OnDestroy
 {
-  static ngAcceptInputType_date: Date | null | string;
-
-  @Input() placeholder?: string;
+  @Input() placeholder?: string | null;
 
   protected override index = 1;
 
@@ -160,7 +158,7 @@ export abstract class ClrDateInputBase
     return !!this.control;
   }
 
-  protected setDate(date: Date | string) {
+  protected setDate(date: Date | string | null | undefined) {
     if (typeof date === 'string') {
       date = new Date(date);
     }
@@ -170,7 +168,7 @@ export abstract class ClrDateInputBase
     }
 
     if (!this.initialClrDateInputValue) {
-      this.initialClrDateInputValue = date;
+      this.initialClrDateInputValue = date ?? undefined;
     }
   }
 
