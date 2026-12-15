@@ -500,8 +500,8 @@ export class ClrWizardPageTitle {
     // Warning: (ae-forgotten-export) The symbol "HeadingLevel" needs to be exported by the entry point clr-angular-wizard.d.ts
     //
     // (undocumented)
-    get headingLevel(): HeadingLevel | undefined;
-    set headingLevel(value: HeadingLevel | undefined);
+    get headingLevel(): HeadingLevel | null | undefined;
+    set headingLevel(value: HeadingLevel | null | undefined);
     // (undocumented)
     pageTitleTemplateRef: TemplateRef<any>;
     // (undocumented)
@@ -519,8 +519,8 @@ export class ClrWizardPageTitle {
 export class ClrWizardStepnav implements OnDestroy {
     constructor(pageService: PageCollectionService, navService: WizardNavigationService, elementRef: ElementRef<HTMLElement>);
     // (undocumented)
-    get label(): string | undefined;
-    set label(value: string | undefined);
+    get label(): string | null | undefined;
+    set label(value: string | null | undefined);
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
@@ -618,8 +618,8 @@ export enum ClrWizardStepnavLayout {
 // @public (undocumented)
 export class ClrWizardTitle {
     // (undocumented)
-    get headingLevel(): HeadingLevel | undefined;
-    set headingLevel(value: HeadingLevel | undefined);
+    get headingLevel(): HeadingLevel | null | undefined;
+    set headingLevel(value: HeadingLevel | null | undefined);
     // (undocumented)
     static ɵdir: i0.ɵɵDirectiveDeclaration<ClrWizardTitle, "clr-wizard-title", never, {
         "headingLevel": {
