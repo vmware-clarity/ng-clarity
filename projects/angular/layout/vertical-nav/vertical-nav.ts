@@ -33,7 +33,7 @@ export class ClrVerticalNav implements OnDestroy {
 
   private _sub: Subscription;
   // A signal, so that the OnPush template renders the label whether the binding or code sets it.
-  private readonly _toggleLabel = signal<string | undefined>(undefined);
+  private readonly _toggleLabel = signal<string | null | undefined>(undefined);
 
   constructor(
     private _navService: VerticalNavService,
@@ -47,10 +47,10 @@ export class ClrVerticalNav implements OnDestroy {
   }
 
   @Input('clrVerticalNavToggleLabel')
-  get toggleLabel(): string | undefined {
+  get toggleLabel(): string | null | undefined {
     return this._toggleLabel();
   }
-  set toggleLabel(value: string | undefined) {
+  set toggleLabel(value: string | null | undefined) {
     this._toggleLabel.set(value);
   }
 
