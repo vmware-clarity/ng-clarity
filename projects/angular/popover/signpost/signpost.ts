@@ -47,7 +47,7 @@ import { ClrSignpostTrigger } from './signpost-trigger';
  */
 export class ClrSignpost {
   // Signals, so that the template also renders values written from code.
-  private readonly triggerAriaLabelState = signal<string | undefined>(undefined);
+  private readonly triggerAriaLabelState = signal<string | null | undefined>(undefined);
   private readonly hideTriggerState = signal(false);
   // Set by the content query, which runs outside this component's own check, so it has to notify.
   private readonly _useCustomTrigger = signal(false);
@@ -58,10 +58,10 @@ export class ClrSignpost {
   ) {}
 
   @Input('clrSignpostTriggerAriaLabel')
-  get signpostTriggerAriaLabel(): string | undefined {
+  get signpostTriggerAriaLabel(): string | null | undefined {
     return this.triggerAriaLabelState();
   }
-  set signpostTriggerAriaLabel(value: string | undefined) {
+  set signpostTriggerAriaLabel(value: string | null | undefined) {
     this.triggerAriaLabelState.set(value);
   }
 

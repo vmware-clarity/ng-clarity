@@ -45,6 +45,8 @@ import { DropdownFocusHandler } from './providers/dropdown-focus-handler.service
 export class ClrDropdownMenu implements AfterContentInit, OnDestroy {
   @ContentChildren(FocusableItem) items!: QueryList<FocusableItem>;
 
+  private readonly defaultPosition: ClrPopoverPosition;
+
   constructor(
     @Optional()
     @Inject(POPOVER_HOST_ORIGIN)
@@ -65,7 +67,8 @@ export class ClrDropdownMenu implements AfterContentInit, OnDestroy {
 
     popoverContent.contentType = ClrPopoverType.DROPDOWN;
 
-    popoverContent.contentAt = nested ? ClrPopoverPosition.RIGHT_TOP : ClrPopoverPosition.BOTTOM_LEFT;
+    this.defaultPosition = nested ? ClrPopoverPosition.RIGHT_TOP : ClrPopoverPosition.BOTTOM_LEFT;
+    popoverContent.contentAt = this.defaultPosition;
 
     popoverService.panelClass.push('clr-dropdown-container');
   }
@@ -80,18 +83,10 @@ export class ClrDropdownMenu implements AfterContentInit, OnDestroy {
 
   @Input('clrPosition')
   set position(position: string | ClrPopoverPosition) {
-    if (!position) {
-      return;
-    }
-
     const posIndex = DROPDOWN_POSITIONS.indexOf(position as ClrPopoverPosition);
 
-    if (posIndex === -1) {
-      return;
-    }
-
     // set the popover values based on menu position
-    this.popoverContent.contentAt = DROPDOWN_POSITIONS[posIndex];
+    this.popoverContent.contentAt = position && posIndex > -1 ? DROPDOWN_POSITIONS[posIndex] : this.defaultPosition;
   }
 
   ngAfterContentInit() {

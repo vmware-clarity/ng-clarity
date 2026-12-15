@@ -7,6 +7,7 @@
 
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ClrPopoverPosition } from '@clr/angular/popover/common';
 import { renderFixture } from '@clr/angular/utils/testing';
 
 import { ClrButtonGroup } from './button-group';
@@ -99,6 +100,13 @@ describe('Button Group Directives', () => {
       it('should be able to set toggle button aria-label text', async () => {
         const dropdownToggle: HTMLElement = compiled.querySelector('.dropdown-toggle');
         expect(dropdownToggle.getAttribute('aria-label')).toBe('Button Group Menu Toggle');
+      });
+
+      it('falls back to the default clrMenuPosition for an invalid value', () => {
+        testBtnGroup.menuPosition = ClrPopoverPosition.TOP_RIGHT;
+        expect(testBtnGroup.menuPosition).toBe(ClrPopoverPosition.TOP_RIGHT);
+        testBtnGroup.menuPosition = 'invalid';
+        expect(testBtnGroup.menuPosition).toBe(ClrPopoverPosition.BOTTOM_LEFT);
       });
 
       it('overflow is visible when atleast one button exists in the menu', () => {

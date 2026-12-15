@@ -70,18 +70,18 @@ export class ClrButton implements LoadingListener {
     loadingStateChange(state: ClrLoadingState): void;
     // (undocumented)
     get name(): string | null;
-    set name(value: string);
+    set name(value: string | null | undefined);
     // (undocumented)
     ngAfterViewInit(): void;
     // (undocumented)
     get role(): string | null;
     // (undocumented)
-    routerLinkActiveClasses?: string;
+    routerLinkActiveClasses?: string | null;
     // (undocumented)
     templateRef: TemplateRef<ClrButton>;
     // (undocumented)
     get type(): string | null;
-    set type(value: string);
+    set type(value: string | null | undefined);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrButton, "clr-button", never, {
         "routerLinkActiveClasses": {

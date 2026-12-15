@@ -12,5 +12,5 @@ export { OverflowClrTabsDirective } from './clr-tabs/overflow-clr-tabs.directive
 export { RequiredFieldLegendComponent } from './forms/required-field-legend.component';
 export { ElementResizeService } from './resize/element-resize.service';
 export { ZoomLevel } from './zoom/zoom-level.model';
-export { ZoomLevelService } from './zoom/zoom-level.service';
+export { ZoomLevelService, zoomLevelOf } from './zoom/zoom-level.service';
 export { ZoomLevelIndicatorDirective } from './zoom/zoom-level-indicator.directive';
