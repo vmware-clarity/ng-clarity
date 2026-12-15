@@ -3,7 +3,7 @@ import { CdkDrag, CdkDropList, DragDropModule } from "@angular/cdk/drag-drop";
 import * as i6 from "@angular/common";
 import { CommonModule } from "@angular/common";
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, EventEmitter, Injectable, Input, IterableDiffers, NgModule, Optional, Output, Renderer2, ViewChild, ViewContainerRef } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, EventEmitter, Injectable, Input, IterableDiffers, NgModule, Optional, Output, Renderer2, ViewChild, ViewContainerRef, signal } from "@angular/core";
 import * as i3$1 from "@clr/addons/translate";
 import { AppfxTranslateModule, AppfxTranslateService, appfxMissingTranslationToken, appfxTranslationsToken, defaultMissingTranslationHandler } from "@clr/addons/translate";
 import * as i3 from "@clr/angular/forms/checkbox";
@@ -762,10 +762,17 @@ const sortCardsByTitleFn = (a, b) => {
 	return 0;
 };
 var AppfxCardContainerSettingsComponent = class AppfxCardContainerSettingsComponent {
+	#cards;
 	constructor() {
-		this.cards = [];
 		this.toggleCardVisibility = new EventEmitter();
+		this.#cards = signal([], ...ngDevMode ? [{ debugName: "#cards" }] : /* istanbul ignore next */ []);
 		ClarityIcons.addIcons(cogIcon);
+	}
+	get cards() {
+		return this.#cards();
+	}
+	set cards(cards) {
+		this.#cards.set(cards);
 	}
 	set containerCards(cards) {
 		this.cards = cards.sort(sortCardsByTitleFn);
@@ -892,7 +899,7 @@ var AppfxCardContainerSettingsComponent = class AppfxCardContainerSettingsCompon
 					name: "translate"
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -917,7 +924,7 @@ i0.ɵɵngDeclareClassMetadata({
 					useValue: translations
 				}
 			],
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<clr-dropdown [clrCloseMenuOnItemClick]=\"false\">\n  <button class=\"settings-btn\" clrDropdownTrigger>\n    <cds-icon shape=\"cog\" size=\"24\" data-test-id=\"toggleContainerSettingsDropDown\"> </cds-icon>\n    <span class=\"clr-sr-only\">\n      {{ 'settingsCog' | translate }}\n    </span>\n  </button>\n  <clr-dropdown-menu class=\"container-settings\" clrPosition=\"bottom-right\" *clrIfOpen>\n    <div *ngFor=\"let card of cards; trackBy: trackByFn\" clrDropdownItem>\n      <clr-checkbox-wrapper\n        [class.disabled-item]=\"card.canHide === false\"\n        (keydown.space)=\"toggleShowHide(card)\"\n        (keydown.enter)=\"toggleShowHide(card)\"\n      >\n        <input\n          type=\"checkbox\"\n          clrCheckbox\n          name=\"cards\"\n          (change)=\"toggleShowHide(card)\"\n          [checked]=\"!card.hidden\"\n          [disabled]=\"card.canHide === false\"\n          tabindex=\"-1\"\n        />\n        <label [title]=\"card.title\" cds-text=\"truncate\">{{ card.title }}</label>\n      </clr-checkbox-wrapper>\n    </div>\n  </clr-dropdown-menu>\n</clr-dropdown>\n",
 			styles: [".settings-btn{padding:0}.container-settings{margin-top:7px;max-height:350px;overflow-y:auto}.container-settings .disabled-item input[type=checkbox]+label:before{background-color:#ccc}.container-settings .disabled-item label{color:#ccc;cursor:not-allowed}.container-settings .container-settings-list{max-height:350px;overflow-y:auto}.container-settings .dropdown-item .clr-checkbox-wrapper{padding:0 var(--cds-global-space-3)}.container-settings .dropdown-item .clr-checkbox-wrapper label.clr-control-label{padding-left:18px;padding-right:18px;max-width:250px;flex:1 1 100%}clr-dropdown .settings-btn{margin-top:10px;padding-right:0}:host ::ng-deep .dropdown-menu .dropdown-item{flex:1 0;padding:0}\n"]
 		}]

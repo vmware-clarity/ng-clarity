@@ -476,12 +476,14 @@ export declare class AppfxCardContainerComponent implements OnInit, DoCheck {
  * Shows card list alphabetically according to title with checkboxes.
  */
 export declare class AppfxCardContainerSettingsComponent {
-  cards: AppfxCardInternal[];
+  #private;
   /**
    * Event Emitter when user wants to show/hide card.
    */
   toggleCardVisibility: EventEmitter<string>;
   constructor();
+  get cards(): AppfxCardInternal[];
+  set cards(cards: AppfxCardInternal[]);
   /**
    * Cards list to display in settings dropdown menu.
    */

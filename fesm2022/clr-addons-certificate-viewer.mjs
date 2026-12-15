@@ -1,7 +1,7 @@
 import * as i2$1 from "@angular/common";
 import { CommonModule } from "@angular/common";
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, NgModule, Pipe } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, NgModule, Pipe, signal } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import * as i3$1 from "@clr/addons/translate";
 import { AppfxTranslateModule, AppfxTranslateService, DateTimeKind, DateTimeService, HourFormat, appfxMissingTranslationToken, appfxTranslationsToken, defaultMissingTranslationHandler } from "@clr/addons/translate";
@@ -1946,7 +1946,7 @@ var CertificateViewerDetailsComponent = class CertificateViewerDetailsComponent 
 					name: "translateField"
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -1960,7 +1960,7 @@ i0.ɵɵngDeclareClassMetadata({
 		args: [{
 			selector: "appfx-certificate-viewer-details",
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<section class=\"certificate-chain\">\n  <ng-container\n    *ngTemplateOutlet=\"\n      headingTemplate;\n      context: {\n        level: topHeadingLevel + 1,\n        textContent: 'certificate-hierarchy' | translate,\n        class: 'certificate-viewer-details-subtitle',\n      }\n    \"\n  >\n  </ng-container>\n\n  <clr-tree class=\"content\">\n    <clr-tree-node\n      *clrRecursiveFor=\"let certificate of certificateChain?.rootCertificate ?? []; getChildren: getNextCertificate\"\n      [clrExpanded]=\"true\"\n    >\n      <button\n        class=\"clr-treenode-link\"\n        [class.active]=\"isSelected(certificate)\"\n        (click)=\"selectCertificate(certificate)\"\n        tabindex=\"-1\"\n      >\n        {{ certificate?.subject.commonName }}\n      </button>\n    </clr-tree-node>\n  </clr-tree>\n</section>\n\n<section class=\"fields\">\n  <ng-container\n    *ngTemplateOutlet=\"\n      headingTemplate;\n      context: {\n        level: topHeadingLevel + 1,\n        textContent: 'certificate-fields' | translate,\n        class: 'certificate-viewer-details-subtitle',\n      }\n    \"\n  >\n  </ng-container>\n\n  <clr-tree class=\"content\">\n    <clr-tree-node\n      *clrRecursiveFor=\"let field of this.selectedCertificate?.rootField ?? []; getChildren: getFieldsChildren\"\n      [clrExpanded]=\"true\"\n    >\n      <button\n        class=\"clr-treenode-link\"\n        [class.active]=\"isSelectedField(field)\"\n        (click)=\"selectCertificateField(field)\"\n        tabindex=\"-1\"\n      >\n        {{ field | translateField: 'name' }}\n      </button>\n    </clr-tree-node>\n  </clr-tree>\n</section>\n\n<section class=\"value\">\n  <ng-container\n    *ngTemplateOutlet=\"\n      headingTemplate;\n      context: {\n        level: topHeadingLevel + 1,\n        textContent: 'field-value' | translate,\n        class: 'certificate-viewer-details-subtitle',\n      }\n    \"\n  >\n  </ng-container>\n\n  <pre class=\"content\">{{ selectedCertificateField | translateField: 'value' }}</pre>\n</section>\n",
 			styles: ["pre{flex:1 1 0;margin:0;padding:0 .4rem;overflow:auto}clr-tree{flex:1 1 0;border-color:var(--cds-alias-object-border-color, #ccc);border-width:var(--cds-alias-object-border-width, .05rem);border-radius:var(--cds-alias-object-border-radius, .15rem);border-style:solid;padding:0 .5rem;overflow:auto}:host>section{flex:0 1 auto;margin-top:1.2rem}:host>section.certificate-chain{flex:1 1 0}:host>section.certificate-chain>.content{min-height:3.5rem}:host>section.fields{flex:2 1 0}:host>section.fields>.content{min-height:7rem}:host>section.value{flex:1 1 0}:host>section.value>.content{min-height:3.5rem}\n"]
 		}]
@@ -2024,7 +2024,7 @@ var CertificateViewerGeneralComponent = class CertificateViewerGeneralComponent 
 					name: "translate"
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -2038,7 +2038,7 @@ i0.ɵɵngDeclareClassMetadata({
 		args: [{
 			selector: "appfx-certificate-viewer-general",
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<section>\n  <ng-container\n    *ngTemplateOutlet=\"\n      headingTemplate;\n      context: {\n        level: topHeadingLevel + 1,\n        textContent: 'issued-to' | translate,\n        class: 'certificate-viewer-general-subtitle',\n      }\n    \"\n  >\n  </ng-container>\n\n  <ng-container\n    *ngTemplateOutlet=\"relativeDistinguishedNames; context: { certificate: certificate?.subject ?? null }\"\n  ></ng-container>\n</section>\n\n<section>\n  <ng-container\n    *ngTemplateOutlet=\"\n      headingTemplate;\n      context: {\n        level: topHeadingLevel + 1,\n        textContent: 'issued-by' | translate,\n        class: 'certificate-viewer-general-subtitle',\n      }\n    \"\n  >\n  </ng-container>\n\n  <ng-container\n    *ngTemplateOutlet=\"relativeDistinguishedNames; context: { certificate: certificate?.issuer ?? null }\"\n  ></ng-container>\n</section>\n\n<section>\n  <ng-container\n    *ngTemplateOutlet=\"\n      headingTemplate;\n      context: {\n        level: topHeadingLevel + 1,\n        textContent: 'validity-period' | translate,\n        class: 'certificate-viewer-general-subtitle',\n      }\n    \"\n  >\n  </ng-container>\n\n  <dl class=\"key-value\">\n    <dt>{{ 'issued-on' | translate }}</dt>\n    <dd id=\"issue-date\">\n      {{ certificate?.certificate?.notBefore?.value | dateTime: dateTimeFormat }}\n    </dd>\n  </dl>\n  <dl class=\"key-value\">\n    <dt>{{ 'expires-on' | translate }}</dt>\n    <dd id=\"expiry-date\">\n      {{ certificate?.certificate?.notAfter?.value | dateTime: dateTimeFormat }}\n    </dd>\n  </dl>\n</section>\n\n<section class=\"fingerprints\">\n  <ng-container\n    *ngTemplateOutlet=\"\n      headingTemplate;\n      context: {\n        level: topHeadingLevel + 1,\n        textContent: 'fingerprints' | translate,\n        class: 'certificate-viewer-general-subtitle',\n      }\n    \"\n  >\n  </ng-container>\n\n  <dl class=\"key-value\">\n    <dt>{{ 'sha-256-fingerprint' | translate }}</dt>\n    <dd class=\"pre-wrap\">{{ certificate?.fingerprints?.sha256 }}</dd>\n  </dl>\n  <dl class=\"key-value\">\n    <dt>{{ 'sha-1-fingerprint' | translate }}</dt>\n    <dd class=\"pre-wrap\">{{ certificate?.fingerprints?.sha1 }}</dd>\n  </dl>\n</section>\n\n<ng-template #relativeDistinguishedNames let-certificate=\"certificate\">\n  <dl class=\"key-value\">\n    <dt>{{ KnownOids.CommonName | translate }}</dt>\n    <dd id=\"issued-cn\">\n      {{ certificate?.commonName || ('not-part-of-certificate' | translate) }}\n    </dd>\n  </dl>\n  <dl class=\"key-value\">\n    <dt>{{ KnownOids.Organization | translate }}</dt>\n    <dd id=\"issued-o\">\n      {{ certificate?.organization || ('not-part-of-certificate' | translate) }}\n    </dd>\n  </dl>\n  <dl class=\"key-value\">\n    <dt>{{ KnownOids.OrganizationalUnit | translate }}</dt>\n    <dd id=\"issued-ou\">\n      {{ certificate?.organizationalUnit || ('not-part-of-certificate' | translate) }}\n    </dd>\n  </dl>\n</ng-template>\n",
 			styles: [":host>section{flex:0 1 auto;margin-top:1.2rem}:host>section.fingerprints .key-value+.key-value{margin-top:.6rem}.key-value{display:flex;margin:0}.key-value>*:first-child{flex:0 0 12rem}.key-value>*:last-child{flex:1 1 auto}.pre-wrap{white-space:pre-wrap}\n"]
 		}]
@@ -2050,11 +2050,18 @@ i0.ɵɵngDeclareClassMetadata({
 	}
 });
 var CertificateViewerComponent = class CertificateViewerComponent {
+	#topHeadingLevel;
 	constructor(cdr) {
 		this.cdr = cdr;
 		this.KnownOids = KnownOids;
-		this.topHeadingLevel = 5;
 		this.loading = false;
+		this.#topHeadingLevel = signal(5, ...ngDevMode ? [{ debugName: "#topHeadingLevel" }] : /* istanbul ignore next */ []);
+	}
+	get topHeadingLevel() {
+		return this.#topHeadingLevel();
+	}
+	set topHeadingLevel(topHeadingLevel) {
+		this.#topHeadingLevel.set(topHeadingLevel);
 	}
 	ngOnChanges(changes) {
 		if (changes["pemEncodedCertificatesChain"]) {
@@ -2255,7 +2262,7 @@ var CertificateViewerComponent = class CertificateViewerComponent {
 					name: "translate"
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -2280,7 +2287,7 @@ i0.ɵɵngDeclareClassMetadata({
 					useValue: translations
 				}
 			],
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<clr-spinner *ngIf=\"loading; else loaded\">{{ 'loading' | translate }}</clr-spinner>\n<ng-template #loaded>\n  <clr-alert *ngIf=\"parseError\" clrAlertType=\"danger\" [clrAlertClosable]=\"false\">\n    <clr-alert-item\n      ><span class=\"alert-text\">{{ parseError }}</span></clr-alert-item\n    >\n  </clr-alert>\n  <ng-container\n    *ngTemplateOutlet=\"\n      heading;\n      context: {\n        level: topHeadingLevel,\n        textContent:\n          'title'\n          | translate\n            : {\n                title: certificateChain?.leafCertificate?.subject?.commonName ?? null,\n              },\n        class: 'certificate-viewer-title',\n      }\n    \"\n  >\n  </ng-container>\n\n  <clr-tabs>\n    <clr-tab>\n      <button clrTabLink>{{ 'general' | translate }}</button>\n      <clr-tab-content *clrIfActive>\n        <appfx-certificate-viewer-general\n          [certificate]=\"certificateChain?.leafCertificate\"\n          [topHeadingLevel]=\"topHeadingLevel\"\n          [headingTemplate]=\"heading\"\n        >\n        </appfx-certificate-viewer-general>\n      </clr-tab-content>\n    </clr-tab>\n\n    <clr-tab>\n      <button clrTabLink>{{ 'details' | translate }}</button>\n      <clr-tab-content *clrIfActive>\n        <appfx-certificate-viewer-details\n          [certificateChain]=\"certificateChain\"\n          [topHeadingLevel]=\"topHeadingLevel\"\n          [headingTemplate]=\"heading\"\n        >\n        </appfx-certificate-viewer-details>\n      </clr-tab-content>\n    </clr-tab>\n  </clr-tabs>\n</ng-template>\n\n<ng-template #heading let-level=\"level\" let-textContent=\"textContent\" let-class=\"class\">\n  <ng-container [ngSwitch]=\"level\">\n    <h1 *ngSwitchCase=\"1\" [ngClass]=\"class\">{{ textContent }}</h1>\n    <h2 *ngSwitchCase=\"2\" [ngClass]=\"class\">{{ textContent }}</h2>\n    <h3 *ngSwitchCase=\"3\" [ngClass]=\"class\">{{ textContent }}</h3>\n    <h4 *ngSwitchCase=\"4\" [ngClass]=\"class\">{{ textContent }}</h4>\n    <h5 *ngSwitchCase=\"5\" [ngClass]=\"class\">{{ textContent }}</h5>\n    <h6 *ngSwitchCase=\"6\" [ngClass]=\"class\">{{ textContent }}</h6>\n    <div *ngSwitchDefault role=\"heading\" [attr.aria-level]=\"level\" [ngClass]=\"class\">{{ textContent }}</div>\n  </ng-container>\n</ng-template>\n",
 			styles: [":host{display:flex;flex-direction:column}h1,h2,h3,h4,h5,h6,[role=heading]{margin-top:0}h1.certificate-viewer-title,h2.certificate-viewer-title,h3.certificate-viewer-title,h4.certificate-viewer-title,h5.certificate-viewer-title,h6.certificate-viewer-title,[role=heading].certificate-viewer-title{color:var(--clr-h5-color);font-weight:var(--clr-h5-font-weight);font-size:var(--clr-h5-font-size);line-height:var(--clr-h5-line-height);letter-spacing:var(--clr-h5-letter-spacing)}h1.certificate-viewer-general-subtitle,h2.certificate-viewer-general-subtitle,h3.certificate-viewer-general-subtitle,h4.certificate-viewer-general-subtitle,h5.certificate-viewer-general-subtitle,h6.certificate-viewer-general-subtitle,[role=heading].certificate-viewer-general-subtitle{color:var(--clr-h6-color);font-weight:var(--clr-h6-font-weight);font-size:var(--clr-h6-font-size);line-height:var(--clr-h6-line-height);letter-spacing:var(--clr-h6-letter-spacing)}h1.certificate-viewer-details-subtitle,h2.certificate-viewer-details-subtitle,h3.certificate-viewer-details-subtitle,h4.certificate-viewer-details-subtitle,h5.certificate-viewer-details-subtitle,h6.certificate-viewer-details-subtitle,[role=heading].certificate-viewer-details-subtitle{margin-bottom:.5rem;color:var(--clr-h5-color);font-weight:var(--clr-h5-font-weight);font-size:var(--clr-h5-font-size);line-height:var(--clr-h5-line-height);letter-spacing:var(--clr-h5-letter-spacing)}clr-tabs{display:flex;flex-direction:column;flex:1 1 auto}clr-tabs ::ng-deep section{display:flex;flex-direction:column;flex:1 1 auto}appfx-certificate-viewer-general,appfx-certificate-viewer-details{display:flex;flex-direction:column;flex:1 1 auto}\n"]
 		}]

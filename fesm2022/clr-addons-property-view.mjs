@@ -8,7 +8,7 @@ import { ClrDropdownModule } from "@clr/angular/popover/dropdown";
 import * as i2 from "@clr/angular/popover/common";
 import * as i3 from "@clr/angular/icon";
 import { ClarityIcons, angleIcon } from "@clr/angular/icon";
-import { ZoomLevel, ZoomLevelService } from "@clr/addons/a11y";
+import { ZoomLevel, ZoomLevelService, zoomLevelOf } from "@clr/addons/a11y";
 var PropertyViewModelType;
 (function(PropertyViewModelType) {
 	PropertyViewModelType["Message"] = "Message";
@@ -708,9 +708,11 @@ i0.ɵɵngDeclareClassMetadata({
 var PropertyViewPropertyComponent = class PropertyViewPropertyComponent {
 	constructor(propertyViewConfigProvider, zoomLevelService) {
 		this.propertyViewConfigProvider = propertyViewConfigProvider;
-		this.zoomLevelService = zoomLevelService;
 		this.PropertyViewModelType = PropertyViewModelType;
-		this.is4xZoomed = false;
+		this.zoomLevel = zoomLevelOf(zoomLevelService);
+	}
+	get is4xZoomed() {
+		return this.zoomLevel() === ZoomLevel.x4;
 	}
 	ngOnChanges(changes) {
 		if (changes.data) {
@@ -723,12 +725,6 @@ var PropertyViewPropertyComponent = class PropertyViewPropertyComponent {
 	}
 	getValueTrackingId(index) {
 		return index;
-	}
-	ngOnInit() {
-		this.zoomLevelSubscription = this.zoomLevelService?.onChange.subscribe((level) => this.is4xZoomed = level === ZoomLevel.x4);
-	}
-	ngOnDestroy() {
-		this.zoomLevelSubscription?.unsubscribe();
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({

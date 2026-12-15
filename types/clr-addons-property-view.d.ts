@@ -317,21 +317,18 @@ declare class PropertyViewMessageComponent {
     };
   }, {}, never, never, false, never>;
 }
-declare class PropertyViewPropertyComponent implements OnInit, OnChanges, OnDestroy {
+declare class PropertyViewPropertyComponent implements OnChanges {
   propertyViewConfigProvider: PropertyViewConfigProvider;
-  private zoomLevelService?;
   readonly PropertyViewModelType: typeof PropertyViewModelType;
   data: PropertyViewPropertyModel;
   propertyValueModelContent: PropertyViewPropertyValueModel[];
   propertyValueComponentModelContent: PropertyViewPropertyValueComponentModel<unknown>[];
-  is4xZoomed: boolean;
-  private zoomLevelSubscription;
-  constructor(propertyViewConfigProvider: PropertyViewConfigProvider, zoomLevelService?: ZoomLevelService | undefined);
+  private readonly zoomLevel;
+  constructor(propertyViewConfigProvider: PropertyViewConfigProvider, zoomLevelService?: ZoomLevelService);
+  get is4xZoomed(): boolean;
   ngOnChanges(changes: SimpleChanges): void;
   handleLinkClick(link: PropertyViewLinkModel): void;
   getValueTrackingId(index: number): number;
-  ngOnInit(): void;
-  ngOnDestroy(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<PropertyViewPropertyComponent, [null, {
     optional: true;
   }]>;

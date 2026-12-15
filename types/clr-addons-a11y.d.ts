@@ -2,7 +2,7 @@
  * Generated bundle index. Do not edit.
  */
 import * as i0 from "@angular/core";
-import { AfterViewInit, ChangeDetectorRef, ElementRef, OnDestroy, OnInit, Renderer2 } from "@angular/core";
+import { AfterViewInit, ChangeDetectorRef, ElementRef, OnDestroy, OnInit, Renderer2, Signal } from "@angular/core";
 import { ClrTabs } from "@clr/angular/layout/tabs";
 import { Observable } from "rxjs";
 import { ClrStepperPanel } from "@clr/angular/stepper";
@@ -143,19 +143,22 @@ export declare enum ZoomLevel {
  */
 export declare class ZoomLevelService implements OnDestroy {
   private document;
-  private observer;
-  private resizeSubject;
-  private lastZoomLevel;
+  /**
+   * The current zoom level, `undefined` until the document is first measured.
+   * Read it in a template or a `computed()`: views that read it refresh when it changes, OnPush ones included.
+   */
+  readonly level: Signal<ZoomLevel | undefined>;
   /**
    * Emits when the zoom level is changed.
    *
-   * NOTE: This observable emits <b>outside Angular</b>. You might need to explicitly invoke
-   * <code>ChangeDetectorRef.detectChanges()</code> to trigger Angular change detection.
+   * NOTE: This observable emits <b>outside Angular</b>. To render the zoom level, read
+   * <code>level</code> instead: it needs no explicit change detection.
    */
-  private _onChange;
+  readonly onChange: Observable<ZoomLevel>;
+  private observer;
+  private resizeSubject;
+  private readonly currentLevel;
   constructor(document: Document);
-  get onChange(): Observable<ZoomLevel>;
-  set onChange(value: Observable<ZoomLevel>);
   ngOnDestroy(): void;
   private observe;
   private unobserve;
@@ -163,14 +166,17 @@ export declare class ZoomLevelService implements OnDestroy {
   static ɵfac: i0.ɵɵFactoryDeclaration<ZoomLevelService, never>;
   static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
-export declare class ZoomLevelIndicatorDirective implements OnInit, OnDestroy {
-  private zoomLevelService;
-  zoomLevel?: ZoomLevel;
-  private subscription?;
-  private readonly changeDetectorRef;
-  constructor(zoomLevelService: ZoomLevelService);
-  ngOnInit(): void;
-  ngOnDestroy(): void;
+/**
+ * The zoom level of `service` as a signal, for components that render it.
+ *
+ * Returns `service.level`. A test double or replacement that has only `onChange` is followed through `onChange`,
+ * so doubles written before `level` existed keep working.
+ */
+export declare function zoomLevelOf(service: ZoomLevelService | null | undefined): Signal<ZoomLevel | undefined>;
+export declare class ZoomLevelIndicatorDirective {
+  private readonly level;
+  constructor(zoomLevelService?: ZoomLevelService);
+  get zoomLevel(): ZoomLevel | undefined;
   static ɵfac: i0.ɵɵFactoryDeclaration<ZoomLevelIndicatorDirective, [{
     optional: true;
   }]>;

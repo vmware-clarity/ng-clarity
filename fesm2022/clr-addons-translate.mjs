@@ -1,5 +1,5 @@
 import * as i0 from "@angular/core";
-import { Inject, Injectable, InjectionToken, NgModule, Pipe } from "@angular/core";
+import { Inject, Injectable, InjectionToken, NgModule, Pipe, signal } from "@angular/core";
 import { BehaviorSubject } from "rxjs";
 import { CommonModule } from "@angular/common";
 const appfxTranslationsToken = new InjectionToken("appfx-translations", {
@@ -23,6 +23,9 @@ var AppfxLocale;
 const placeholderRegex = /{{\s*?([^{}\s]*?)\s*?}}/g;
 var AppfxTranslateService = class AppfxTranslateService {
 	static {
+		this.currentLocale = signal(AppfxLocale.En, ...ngDevMode ? [{ debugName: "currentLocale" }] : /* istanbul ignore next */ []);
+	}
+	static {
 		this.localeSubject = new BehaviorSubject(AppfxLocale.En);
 	}
 	constructor(translations, emptyTranslationKeyCallback) {
@@ -31,9 +34,10 @@ var AppfxTranslateService = class AppfxTranslateService {
 		this.localeChanged$ = AppfxTranslateService.localeSubject.asObservable();
 	}
 	get locale() {
-		return AppfxTranslateService.localeSubject.value;
+		return AppfxTranslateService.currentLocale();
 	}
 	set locale(locale) {
+		AppfxTranslateService.currentLocale.set(locale);
 		AppfxTranslateService.localeSubject.next(locale);
 	}
 	translate(key, args) {

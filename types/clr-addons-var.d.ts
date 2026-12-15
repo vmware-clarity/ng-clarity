@@ -755,11 +755,14 @@ export declare class StepContainerComponent implements OnInit, OnDestroy {
 export declare class WorkflowModelMonitorComponent implements OnInit, OnDestroy {
   modelMgr: WorkflowModelManager;
   isOpen: boolean;
-  debugModel: NameValue[];
   private subscriptions;
+  private readonly entries;
   set popoverContent(popoverContent: ClrPopoverContent);
+  get debugModel(): NameValue[];
+  set debugModel(entries: NameValue[]);
   ngOnInit(): void;
   ngOnDestroy(): void;
+  protected trackByName(_index: number, entry: NameValue): string;
   private bindModelChangeListeners;
   private bindStepChangeListeners;
   private updateDebugModel;
@@ -782,10 +785,12 @@ interface NameValue {
   changed: boolean;
 }
 export declare class ErrorComponent {
+  #private;
   workflowStrings: WorkflowStrings;
-  error?: ActivationError;
   onRetry: EventEmitter<any>;
   constructor(workflowStrings: WorkflowStrings);
+  get error(): ActivationError | undefined;
+  set error(error: ActivationError | undefined);
   retry(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<ErrorComponent, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ErrorComponent, "appfx-error", never, {
@@ -798,40 +803,47 @@ export declare class ErrorComponent {
   }, never, never, false, never>;
 }
 export declare class SpinnerComponent {
+  #private;
+  /**
+   * Emits when the action button is clicked.
+   */
+  actionClick: EventEmitter<void>;
   /**
    * String that should be announced
    */
-  message: string;
+  get message(): string;
+  set message(message: string);
   /**
    * Politeness when announcing, This could be 'polite', 'assertive' or 'off'
    * @default 'assertive'
    */
-  politeness: 'assertive' | 'polite' | 'off';
+  get politeness(): 'assertive' | 'polite' | 'off';
+  set politeness(politeness: 'assertive' | 'polite' | 'off');
   /**
    * Modal content has its own container (the modal), so that overlay spinner is already within its scope.
    * Specify "false" for non-modal cases to contain the overlay spinner within desired scope and not whole page.
    * @default 'true'
    */
-  isModal: boolean;
+  get isModal(): boolean;
+  set isModal(isModal: boolean);
   /**
    * Optional message to be shown below the spinner. It can be used to
    * report progress details.
    */
-  progressDetails: string;
+  get progressDetails(): string;
+  set progressDetails(progressDetails: string);
   /**
    * Optional flag, when set to true an Action button will be rendered below the spinner and
    * the progress details text. For example, this can be used to render a "cancel" button
    * below the spinner.
    */
-  showActionButton: boolean;
+  get showActionButton(): boolean;
+  set showActionButton(showActionButton: boolean);
   /**
    * The label of the action button. Applicable only when showActionButton is set to True.
    */
-  actionButtonLabel: string;
-  /**
-   * Emits when the action button is clicked.
-   */
-  actionClick: EventEmitter<void>;
+  get actionButtonLabel(): string;
+  set actionButtonLabel(actionButtonLabel: string);
   invokeAction(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<SpinnerComponent, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<SpinnerComponent, "appfx-spinner", never, {

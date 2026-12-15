@@ -1,5 +1,5 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Directive, ElementRef, HostBinding, Inject, Injectable, Input, NgModule, Optional, Renderer2, inject } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Directive, ElementRef, HostBinding, Inject, Injectable, Input, NgModule, Optional, Renderer2, signal } from "@angular/core";
 import * as i1 from "@clr/addons/translate";
 import { AppfxTranslateModule, AppfxTranslateService, appfxTranslationsToken } from "@clr/addons/translate";
 import { ClrStepperPanel } from "@clr/angular/stepper";
@@ -8,6 +8,7 @@ import { ClrTabs } from "@clr/angular/layout/tabs";
 import { Observable, ReplaySubject, Subscription, merge, of } from "rxjs";
 import { debounceTime, delay } from "rxjs/operators";
 import { DOCUMENT } from "@angular/common";
+import { toSignal } from "@angular/core/rxjs-interop";
 const a11ykeys = {
 	enter: "Enter",
 	arrowLeft: "ArrowLeft",
@@ -282,7 +283,7 @@ var RequiredFieldLegendComponent = class RequiredFieldLegendComponent {
 				type: i1.TranslatePipe,
 				name: "translate"
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -300,7 +301,7 @@ i0.ɵɵngDeclareClassMetadata({
 				provide: appfxTranslationsToken,
 				useValue: translations
 			}],
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<div class=\"legend-wrapper\">\n  <span>{{ 'legendPrefix' | translate }}</span>\n  <span class=\"icon-margin clr-required-mark\"></span>\n  <span>{{ 'legendSuffix' | translate }}</span>\n</div>\n",
 			styles: [".legend-wrapper{display:inline-block;position:relative;height:1.5rem;font-style:italic}.legend-wrapper .icon-margin{margin-right:.3rem}\n"]
 		}]
@@ -330,14 +331,10 @@ var ZoomLevelService = class ZoomLevelService {
 	constructor(document) {
 		this.document = document;
 		this.resizeSubject = new ReplaySubject(1);
-		this._onChange = this.resizeSubject.pipe(debounceTime(10));
+		this.currentLevel = signal(void 0, ...ngDevMode ? [{ debugName: "currentLevel" }] : /* istanbul ignore next */ []);
+		this.level = this.currentLevel.asReadonly();
+		this.onChange = this.resizeSubject.pipe(debounceTime(10));
 		this.observe();
-	}
-	get onChange() {
-		return this._onChange;
-	}
-	set onChange(value) {
-		this._onChange = value;
 	}
 	ngOnDestroy() {
 		this.unobserve();
@@ -356,12 +353,12 @@ var ZoomLevelService = class ZoomLevelService {
 	}
 	detectZoomLevelChange(entry) {
 		const docCurrentWidth = entry.contentRect.width;
-		const newResponsiveBreakpoint = zoomBreakpoints.find((breakpoint) => {
+		const zoomLevel = zoomBreakpoints.find((breakpoint) => {
 			return breakpoint.maxWidth >= docCurrentWidth;
-		});
-		if (newResponsiveBreakpoint?.zoomLevel === this.lastZoomLevel) return;
-		this.lastZoomLevel = newResponsiveBreakpoint?.zoomLevel;
-		this.resizeSubject.next(this.lastZoomLevel);
+		})?.zoomLevel;
+		if (zoomLevel === this.currentLevel()) return;
+		this.currentLevel.set(zoomLevel);
+		this.resizeSubject.next(zoomLevel);
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -396,19 +393,16 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}]
 });
+function zoomLevelOf(service) {
+	if (!service) return signal(void 0).asReadonly();
+	return service.level ?? toSignal(service.onChange, { manualCleanup: true });
+}
 var ZoomLevelIndicatorDirective = class ZoomLevelIndicatorDirective {
 	constructor(zoomLevelService) {
-		this.zoomLevelService = zoomLevelService;
-		this.changeDetectorRef = inject(ChangeDetectorRef);
+		this.level = zoomLevelOf(zoomLevelService);
 	}
-	ngOnInit() {
-		if (this.zoomLevelService) this.subscription = this.zoomLevelService.onChange.subscribe((v) => {
-			this.zoomLevel = v;
-			this.changeDetectorRef.markForCheck();
-		});
-	}
-	ngOnDestroy() {
-		if (this.subscription) this.subscription.unsubscribe();
+	get zoomLevel() {
+		return this.level();
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -524,6 +518,6 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}]
 });
-export { AppfxA11yModule, ElementResizeService, OverflowClrTabsDirective, OverrideClrStringsDirective, RequiredFieldLegendComponent, ZoomLevel, ZoomLevelIndicatorDirective, ZoomLevelService, a11ykeys };
+export { AppfxA11yModule, ElementResizeService, OverflowClrTabsDirective, OverrideClrStringsDirective, RequiredFieldLegendComponent, ZoomLevel, ZoomLevelIndicatorDirective, ZoomLevelService, a11ykeys, zoomLevelOf };
 
 //# sourceMappingURL=clr-addons-a11y.mjs.map

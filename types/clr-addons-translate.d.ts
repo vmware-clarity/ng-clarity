@@ -65,6 +65,7 @@ export declare enum AppfxLocale {
 export declare class AppfxTranslateService {
   private readonly translations;
   private readonly emptyTranslationKeyCallback;
+  private static readonly currentLocale;
   private static readonly localeSubject;
   readonly localeChanged$: Observable<AppfxLocale>;
   constructor(translations: AppfxTranslations, emptyTranslationKeyCallback: EmptyTranslationCallback);

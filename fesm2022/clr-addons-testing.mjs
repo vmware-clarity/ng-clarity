@@ -1,5 +1,5 @@
 import * as i0 from "@angular/core";
-import { ANIMATION_MODULE_TYPE, ChangeDetectionStrategy, Component, Directive, ElementRef, EventEmitter, Injectable, Input, NgModule, Output, Pipe, ViewChild, ViewContainerRef } from "@angular/core";
+import { ANIMATION_MODULE_TYPE, ChangeDetectionStrategy, Component, Directive, ElementRef, EventEmitter, Injectable, Input, NgModule, Output, Pipe, ViewChild, ViewContainerRef, signal } from "@angular/core";
 import { ReplaySubject, of } from "rxjs";
 import { By } from "@angular/platform-browser";
 import { ClrDatagrid } from "@clr/angular/data/datagrid";
@@ -93,6 +93,8 @@ var ZoomLevelServiceMock = class {
 	constructor() {
 		this.resizeSubject = new ReplaySubject(1);
 		this.onChange = this.resizeSubject.asObservable();
+		this.level = signal(void 0, ...ngDevMode ? [{ debugName: "level" }] : /* istanbul ignore next */ []);
+		this.resizeSubject.subscribe((level) => this.level.set(level));
 	}
 };
 var MockAppfxCardContainerComponent = class MockAppfxCardContainerComponent {

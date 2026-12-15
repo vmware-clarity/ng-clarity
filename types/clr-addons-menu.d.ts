@@ -45,12 +45,17 @@ declare class FocusableMenuDirective implements FocusableItemProvider {
  * Used as type injection token used to query heterogeneous list of menu items.
  */
 export declare abstract class MenuItem {
+  #private;
   /**
    * Optional ID of the menu item.
    */
   id?: string;
-  hidden: boolean;
   type: MenuItemType;
+  /**
+   * Hides the item. A change renders also while the menu is open.
+   */
+  get hidden(): boolean;
+  set hidden(hidden: boolean);
 }
 export declare enum MenuItemType {
   action = 0,
@@ -59,12 +64,17 @@ export declare enum MenuItemType {
   menu = 3
 }
 export declare class MenuActionComponent extends MenuItem {
+  #private;
   type: MenuItemType;
-  iconClass?: string;
-  text?: string;
-  shortcut?: string;
-  enabled?: boolean;
   handle: EventEmitter<void>;
+  get iconClass(): string | undefined;
+  set iconClass(iconClass: string | undefined);
+  get text(): string | undefined;
+  set text(text: string | undefined);
+  get shortcut(): string | undefined;
+  set shortcut(shortcut: string | undefined);
+  get enabled(): boolean | undefined;
+  set enabled(enabled: boolean | undefined);
   static ɵfac: i0.ɵɵFactoryDeclaration<MenuActionComponent, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<MenuActionComponent, "appfx-menu-action", never, {
     "iconClass": {
@@ -110,14 +120,18 @@ export interface Menu {
  * A MenuItem where multiple menuItems can be nested.
  */
 export declare class NestedMenu extends MenuItem {
+  #private;
   type: MenuItemType;
-  text?: string;
-  iconClass?: string;
   menuItems: Iterable<MenuItem>;
+  get text(): string | undefined;
+  set text(text: string | undefined);
+  get iconClass(): string | undefined;
+  set iconClass(iconClass: string | undefined);
 }
 export declare class MenuComponent extends NestedMenu implements Menu, OnInit, OnDestroy, AfterContentInit {
   private cdr;
   private zoomLevelService?;
+  private parentMenu?;
   private trigger?;
   private openingEvent?;
   itemTypes: typeof MenuItemType;
@@ -125,16 +139,18 @@ export declare class MenuComponent extends NestedMenu implements Menu, OnInit, O
   /**
    * The text that will be displayed as label of a nested menu
    */
-  text: string;
+  get text(): string;
+  set text(text: string);
   opened: EventEmitter<void>;
   closed: EventEmitter<void>;
   dropdown: ClrDropdown;
   dropdownElRef: ElementRef<HTMLElement>;
   menuItems: QueryList<MenuItem>;
-  currentZoomLevel?: ZoomLevel;
   ZoomLevel: typeof ZoomLevel;
   private subscriptions;
-  constructor(cdr: ChangeDetectorRef, zoomLevelService?: ZoomLevelService | undefined);
+  private readonly zoomLevel;
+  constructor(cdr: ChangeDetectorRef, zoomLevelService?: ZoomLevelService | undefined, parentMenu?: MenuComponent | undefined);
+  get currentZoomLevel(): ZoomLevel | undefined;
   ngOnInit(): void;
   ngOnDestroy(): void;
   show(e: Event, x: number, y: number, trigger?: HTMLElement): void;
@@ -142,10 +158,14 @@ export declare class MenuComponent extends NestedMenu implements Menu, OnInit, O
   close(e: Event): void;
   handleAction(actionItem: MenuActionComponent): void;
   documentContextMenu(event: Event): void;
+  private renderItemSetChange;
   protected menuHasIcons(menuItems: Iterable<MenuItem>): boolean;
   protected getIconClass(iconClass: string, menuHasIcons: boolean): string;
   static ɵfac: i0.ɵɵFactoryDeclaration<MenuComponent, [null, {
     optional: true;
+  }, {
+    optional: true;
+    skipSelf: true;
   }]>;
   static ɵcmp: i0.ɵɵComponentDeclaration<MenuComponent, "appfx-menu", never, {
     "text": {
@@ -158,9 +178,12 @@ export declare class MenuComponent extends NestedMenu implements Menu, OnInit, O
   }, ["menuItems"], never, false, never>;
 }
 export declare class MenuHeaderComponent extends MenuItem {
+  #private;
   type: MenuItemType;
-  iconClass: string;
-  text: string;
+  get iconClass(): string;
+  set iconClass(iconClass: string);
+  get text(): string;
+  set text(text: string);
   static ɵfac: i0.ɵɵFactoryDeclaration<MenuHeaderComponent, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<MenuHeaderComponent, "appfx-menu-header", never, {
     "iconClass": {

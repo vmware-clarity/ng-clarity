@@ -26,6 +26,8 @@ export declare class MockRequiredFieldLegendStandaloneComponent extends MockRequ
 export declare class ZoomLevelServiceMock {
   resizeSubject: ReplaySubject<ZoomLevel>;
   onChange: import("rxjs").Observable<ZoomLevel>;
+  readonly level: import("@angular/core").WritableSignal<ZoomLevel | undefined>;
+  constructor();
 }
 export declare class MockAppfxCardContainerComponent {
   containerId: string;

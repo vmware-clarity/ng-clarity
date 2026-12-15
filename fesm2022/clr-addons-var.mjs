@@ -1,7 +1,7 @@
 import * as i3 from "@angular/common";
 import { CommonModule } from "@angular/common";
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, EventEmitter, Injectable, InjectionToken, Input, NgModule, Optional, Output, SkipSelf, ViewChild, ViewContainerRef } from "@angular/core";
+import { ChangeDetectionStrategy, Component, EventEmitter, Injectable, InjectionToken, Input, NgModule, Optional, Output, SkipSelf, ViewChild, ViewContainerRef, signal } from "@angular/core";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { AppfxA11yModule } from "@clr/addons/a11y";
 import { PropertyViewModule } from "@clr/addons/property-view";
@@ -739,11 +739,17 @@ const missingOptionalProperty = new OptionalProperty();
 var WorkflowModelMonitorComponent = class WorkflowModelMonitorComponent {
 	constructor() {
 		this.isOpen = false;
-		this.debugModel = [];
 		this.subscriptions = new Subscription();
+		this.entries = signal([], ...ngDevMode ? [{ debugName: "entries" }] : /* istanbul ignore next */ []);
 	}
 	set popoverContent(popoverContent) {
 		if (popoverContent) popoverContent.outsideClickClose = false;
+	}
+	get debugModel() {
+		return this.entries();
+	}
+	set debugModel(entries) {
+		this.entries.set(entries);
 	}
 	ngOnInit() {
 		this.bindModelChangeListeners();
@@ -752,6 +758,9 @@ var WorkflowModelMonitorComponent = class WorkflowModelMonitorComponent {
 	}
 	ngOnDestroy() {
 		this.subscriptions.unsubscribe();
+	}
+	trackByName(_index, entry) {
+		return entry.name;
 	}
 	bindModelChangeListeners() {
 		this.subscriptions.add(this.modelMgr.onModelChange$.pipe(bufferTime(100), map((changes) => [].concat(...changes))).subscribe((changes) => this.updateDebugModel(changes)));
@@ -763,33 +772,32 @@ var WorkflowModelMonitorComponent = class WorkflowModelMonitorComponent {
 		}));
 	}
 	updateDebugModel(changes) {
-		if (!this.modelMgr.model) return;
+		const model = this.modelMgr.model;
+		if (!model || !changes.length) return;
+		const entries = new Map(this.entries().map((entry) => [entry.name, entry]));
 		for (const change of changes) {
-			const propertyModelValue = this.modelMgr.model[change.propertyName];
-			const nameValue = this.getPropertyNameValue(change.propertyName, propertyModelValue);
-			const existing = this.debugModel.find((value) => value.name === change.propertyName);
-			if (!nameValue) continue;
-			if (existing) {
-				existing.value = nameValue.value;
-				existing.changed = true;
-			} else {
-				nameValue.changed = true;
-				this.debugModel.push(nameValue);
-				this.debugModel.sort((a, b) => a.name.localeCompare(b.name));
-			}
+			const nameValue = this.getPropertyNameValue(change.propertyName, model[change.propertyName]);
+			if (nameValue) entries.set(nameValue.name, {
+				...nameValue,
+				changed: true
+			});
 		}
+		this.entries.set(sortByName([...entries.values()]));
 	}
 	initDebugModel() {
-		this.debugModel = [];
-		if (!this.modelMgr.model) return;
-		for (const [name, value] of Object.entries(this.modelMgr.model)) {
-			const nameValue = this.getPropertyNameValue(name, value);
-			if (nameValue) this.debugModel.push(nameValue);
+		const model = this.modelMgr.model;
+		if (!model) {
+			this.entries.set([]);
+			return;
 		}
-		this.debugModel.sort((a, b) => a.name.localeCompare(b.name));
+		const entries = Object.entries(model).map(([name, value]) => this.getPropertyNameValue(name, value)).filter((entry) => !!entry);
+		this.entries.set(sortByName(entries));
 	}
 	resetDebugModel() {
-		for (const entry of this.debugModel) entry.changed = false;
+		this.entries.update((entries) => entries.map((entry) => ({
+			...entry,
+			changed: false
+		})));
 	}
 	getPropertyNameValue(name, value) {
 		let propValue = value;
@@ -844,7 +852,7 @@ var WorkflowModelMonitorComponent = class WorkflowModelMonitorComponent {
 				descendants: true
 			}],
 			ngImport: i0,
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<clr-signpost>\n  <ng-template [(clrIfOpen)]=\"isOpen\">\n    <clr-signpost-content #signpostContent clrPosition=\"left-bottom\">\n      <h4 class=\"title\">Workflow Model</h4>\n\n      <div *ngFor=\"let prop of debugModel\" class=\"clr-row clr-flex-nowrap\">\n        <div class=\"clr-col-7\">\n          <h6\n            class=\"prop-name text-truncate\"\n            title=\"{{ prop.name }}\"\n            [class.simple-var]=\"prop.simpleVar\"\n            [class.computed-var]=\"prop.computedVar\"\n          >\n            {{ prop.name }}\n          </h6>\n        </div>\n        <div class=\"clr-col-5\">\n          <h6 class=\"prop-value text-truncate\" title=\"{{ prop.value }}\" [class.prop-changed]=\"prop.changed\">\n            {{ prop.value }}\n          </h6>\n        </div>\n      </div>\n    </clr-signpost-content>\n  </ng-template>\n</clr-signpost>\n",
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<clr-signpost>\n  <ng-template [(clrIfOpen)]=\"isOpen\">\n    <clr-signpost-content #signpostContent clrPosition=\"left-bottom\">\n      <h4 class=\"title\">Workflow Model</h4>\n\n      <div *ngFor=\"let prop of debugModel; trackBy: trackByName\" class=\"clr-row clr-flex-nowrap\">\n        <div class=\"clr-col-7\">\n          <h6\n            class=\"prop-name text-truncate\"\n            title=\"{{ prop.name }}\"\n            [class.simple-var]=\"prop.simpleVar\"\n            [class.computed-var]=\"prop.computedVar\"\n          >\n            {{ prop.name }}\n          </h6>\n        </div>\n        <div class=\"clr-col-5\">\n          <h6 class=\"prop-value text-truncate\" title=\"{{ prop.value }}\" [class.prop-changed]=\"prop.changed\">\n            {{ prop.value }}\n          </h6>\n        </div>\n      </div>\n    </clr-signpost-content>\n  </ng-template>\n</clr-signpost>\n",
 			styles: [".title{margin-bottom:.36rem}.prop-name{margin-top:.12rem}.prop-value{white-space:nowrap;margin-top:.12rem}.text-truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.simple-var{color:#2283bc}.computed-var{color:#9c46bf}.prop-changed{color:#3fa740}:host ::ng-deep .signpost-content-body{max-height:650px}:host ::ng-deep .signpost-trigger{height:1.2rem;line-height:normal}\n"],
 			dependencies: [
 				{
@@ -877,7 +885,7 @@ var WorkflowModelMonitorComponent = class WorkflowModelMonitorComponent {
 					]
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -891,8 +899,8 @@ i0.ɵɵngDeclareClassMetadata({
 		args: [{
 			selector: "appfx-model-popup",
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<clr-signpost>\n  <ng-template [(clrIfOpen)]=\"isOpen\">\n    <clr-signpost-content #signpostContent clrPosition=\"left-bottom\">\n      <h4 class=\"title\">Workflow Model</h4>\n\n      <div *ngFor=\"let prop of debugModel\" class=\"clr-row clr-flex-nowrap\">\n        <div class=\"clr-col-7\">\n          <h6\n            class=\"prop-name text-truncate\"\n            title=\"{{ prop.name }}\"\n            [class.simple-var]=\"prop.simpleVar\"\n            [class.computed-var]=\"prop.computedVar\"\n          >\n            {{ prop.name }}\n          </h6>\n        </div>\n        <div class=\"clr-col-5\">\n          <h6 class=\"prop-value text-truncate\" title=\"{{ prop.value }}\" [class.prop-changed]=\"prop.changed\">\n            {{ prop.value }}\n          </h6>\n        </div>\n      </div>\n    </clr-signpost-content>\n  </ng-template>\n</clr-signpost>\n",
+			changeDetection: ChangeDetectionStrategy.OnPush,
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<clr-signpost>\n  <ng-template [(clrIfOpen)]=\"isOpen\">\n    <clr-signpost-content #signpostContent clrPosition=\"left-bottom\">\n      <h4 class=\"title\">Workflow Model</h4>\n\n      <div *ngFor=\"let prop of debugModel; trackBy: trackByName\" class=\"clr-row clr-flex-nowrap\">\n        <div class=\"clr-col-7\">\n          <h6\n            class=\"prop-name text-truncate\"\n            title=\"{{ prop.name }}\"\n            [class.simple-var]=\"prop.simpleVar\"\n            [class.computed-var]=\"prop.computedVar\"\n          >\n            {{ prop.name }}\n          </h6>\n        </div>\n        <div class=\"clr-col-5\">\n          <h6 class=\"prop-value text-truncate\" title=\"{{ prop.value }}\" [class.prop-changed]=\"prop.changed\">\n            {{ prop.value }}\n          </h6>\n        </div>\n      </div>\n    </clr-signpost-content>\n  </ng-template>\n</clr-signpost>\n",
 			styles: [".title{margin-bottom:.36rem}.prop-name{margin-top:.12rem}.prop-value{white-space:nowrap;margin-top:.12rem}.text-truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.simple-var{color:#2283bc}.computed-var{color:#9c46bf}.prop-changed{color:#3fa740}:host ::ng-deep .signpost-content-body{max-height:650px}:host ::ng-deep .signpost-trigger{height:1.2rem;line-height:normal}\n"]
 		}]
 	}],
@@ -904,10 +912,21 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}
 });
+function sortByName(entries) {
+	return entries.sort((a, b) => a.name.localeCompare(b.name));
+}
 var ErrorComponent = class ErrorComponent {
+	#error;
 	constructor(workflowStrings) {
 		this.workflowStrings = workflowStrings;
 		this.onRetry = new EventEmitter();
+		this.#error = signal(void 0, ...ngDevMode ? [{ debugName: "#error" }] : /* istanbul ignore next */ []);
+	}
+	get error() {
+		return this.#error();
+	}
+	set error(error) {
+		this.#error.set(error);
 	}
 	retry() {
 		this.onRetry.emit();
@@ -990,7 +1009,7 @@ var ErrorComponent = class ErrorComponent {
 					]
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -1004,23 +1023,68 @@ i0.ɵɵngDeclareClassMetadata({
 		args: [{
 			selector: "appfx-error",
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<div class=\"clr-row\">\n  <div class=\"clr-col-12\">\n    <div class=\"card\">\n      <div class=\"card-header\">\n        <cds-icon shape=\"exclamation-circle\" solid status=\"danger\" size=\"36\"></cds-icon>\n        <span>{{ workflowStrings.error.title }}</span>\n      </div>\n      <div class=\"card-block\">\n        <div>{{ workflowStrings.error.description }}</div>\n        <clr-stack-view class=\"clr-component mt-1\">\n          <clr-stack-block [clrStackViewLevel]=\"1\">\n            <clr-stack-label>{{ workflowStrings.error.details }}</clr-stack-label>\n            <clr-stack-block [clrStackViewLevel]=\"2\" class=\"error-details-block\">\n              <clr-stack-content>\n                <span>{{ error?.data?.message }}</span>\n                <div *ngIf=\"error?.data?.stackTrace\" class=\"stack-trace mt-1\">\n                  {{ error?.data?.stackTrace }}\n                </div>\n              </clr-stack-content>\n            </clr-stack-block>\n          </clr-stack-block>\n        </clr-stack-view>\n      </div>\n      <div class=\"card-footer text-right\">\n        <button class=\"btn btn-primary\" (click)=\"retry()\">\n          <cds-icon shape=\"refresh\"></cds-icon>{{ workflowStrings.error.retry }}\n        </button>\n      </div>\n    </div>\n  </div>\n</div>\n",
 			styles: ["clr-stack-view ::ng-deep .stack-view{height:unset}.error-details-block{font-family:monospace}.error-details-block ::ng-deep div.stack-view-key{display:none}.error-details-block ::ng-deep div.stack-block-label{padding-left:0;width:100%}.stack-trace{white-space:pre;overflow-x:auto}.btn-primary cds-icon{margin-right:5px}\n"]
 		}]
 	}],
 	ctorParameters: () => [{ type: WorkflowStrings }],
 	propDecorators: {
-		error: [{ type: Input }],
-		onRetry: [{ type: Output }]
+		onRetry: [{ type: Output }],
+		error: [{ type: Input }]
 	}
 });
 var SpinnerComponent = class SpinnerComponent {
 	constructor() {
-		this.politeness = "assertive";
-		this.isModal = true;
-		this.showActionButton = false;
 		this.actionClick = new EventEmitter();
+		this.#message = signal(void 0, ...ngDevMode ? [{ debugName: "#message" }] : /* istanbul ignore next */ []);
+		this.#politeness = signal("assertive", ...ngDevMode ? [{ debugName: "#politeness" }] : /* istanbul ignore next */ []);
+		this.#isModal = signal(true, ...ngDevMode ? [{ debugName: "#isModal" }] : /* istanbul ignore next */ []);
+		this.#progressDetails = signal(void 0, ...ngDevMode ? [{ debugName: "#progressDetails" }] : /* istanbul ignore next */ []);
+		this.#showActionButton = signal(false, ...ngDevMode ? [{ debugName: "#showActionButton" }] : /* istanbul ignore next */ []);
+		this.#actionButtonLabel = signal(void 0, ...ngDevMode ? [{ debugName: "#actionButtonLabel" }] : /* istanbul ignore next */ []);
+	}
+	#message;
+	#politeness;
+	#isModal;
+	#progressDetails;
+	#showActionButton;
+	#actionButtonLabel;
+	get message() {
+		return this.#message();
+	}
+	set message(message) {
+		this.#message.set(message);
+	}
+	get politeness() {
+		return this.#politeness();
+	}
+	set politeness(politeness) {
+		this.#politeness.set(politeness);
+	}
+	get isModal() {
+		return this.#isModal();
+	}
+	set isModal(isModal) {
+		this.#isModal.set(isModal);
+	}
+	get progressDetails() {
+		return this.#progressDetails();
+	}
+	set progressDetails(progressDetails) {
+		this.#progressDetails.set(progressDetails);
+	}
+	get showActionButton() {
+		return this.#showActionButton();
+	}
+	set showActionButton(showActionButton) {
+		this.#showActionButton.set(showActionButton);
+	}
+	get actionButtonLabel() {
+		return this.#actionButtonLabel();
+	}
+	set actionButtonLabel(actionButtonLabel) {
+		this.#actionButtonLabel.set(actionButtonLabel);
 	}
 	invokeAction() {
 		this.actionClick.next();
@@ -1087,7 +1151,7 @@ var SpinnerComponent = class SpinnerComponent {
 					]
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -1101,19 +1165,19 @@ i0.ɵɵngDeclareClassMetadata({
 		args: [{
 			selector: "appfx-spinner",
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<section class=\"overlay-spinner\" *ngIf=\"!isModal; else spinner\">\n  <ng-template [ngTemplateOutlet]=\"spinner\"></ng-template>\n</section>\n\n<ng-template #spinner>\n  <clr-spinner>\n    {{ message }}\n  </clr-spinner>\n  <span [attr.aria-live]=\"politeness\" class=\"clr-sr-only\">\n    {{ message }}\n  </span>\n\n  <span *ngIf=\"progressDetails\" class=\"progress-item\" aria-live=\"polite\">\n    {{ progressDetails }}\n  </span>\n\n  <button *ngIf=\"showActionButton\" class=\"btn btn-link btn-sm\" (click)=\"invokeAction()\">\n    {{ actionButtonLabel }}\n  </button>\n</ng-template>\n",
 			styles: [":host{position:absolute;top:50%;left:0;z-index:999;width:100%;display:flex;flex-direction:column;align-items:center}:host .progress-item{padding-top:.5rem}:host .overlay-spinner{position:absolute;display:flex;align-items:center;flex-direction:column;justify-content:center;width:100%;min-height:inherit;inset:0;z-index:1200}\n"]
 		}]
 	}],
 	propDecorators: {
+		actionClick: [{ type: Output }],
 		message: [{ type: Input }],
 		politeness: [{ type: Input }],
 		isModal: [{ type: Input }],
 		progressDetails: [{ type: Input }],
 		showActionButton: [{ type: Input }],
-		actionButtonLabel: [{ type: Input }],
-		actionClick: [{ type: Output }]
+		actionButtonLabel: [{ type: Input }]
 	}
 });
 var StepValidationState = class {

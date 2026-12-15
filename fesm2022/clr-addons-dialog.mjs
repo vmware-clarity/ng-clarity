@@ -1,12 +1,12 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Inject, Input, NgModule, Optional, Output, ViewChild } from "@angular/core";
-import { ZoomLevel, ZoomLevelService } from "@clr/addons/a11y";
+import { ChangeDetectionStrategy, Component, EventEmitter, Inject, Input, NgModule, Optional, Output, ViewChild, signal } from "@angular/core";
+import { ZoomLevel, ZoomLevelService, zoomLevelOf } from "@clr/addons/a11y";
 import * as i1$1 from "@clr/addons/tabs";
 import { AppfxTabsModule, TabsComponent } from "@clr/addons/tabs";
 import * as i2$1 from "@clr/addons/var";
 import { AppfxWorkflowCoreModule, StepValidationState, TabLayout, WorkflowConfigurationService, WorkflowModelMonitor, formatError, modalServiceToken } from "@clr/addons/var";
 import { WorkflowStrings } from "@clr/addons/workflow/strings";
-import { Subscription, isObservable, of } from "rxjs";
+import { isObservable, of } from "rxjs";
 import { filter, take } from "rxjs/operators";
 import * as i3$1 from "@clr/angular/modal";
 import { ClrModalModule } from "@clr/angular/modal";
@@ -20,11 +20,9 @@ import * as i1 from "@clr/angular/forms/common";
 var DialogComponent = class DialogComponent {
 	#opened;
 	#subTitle$;
-	constructor(cdr, workflowStrings, configService, openModalComponent, zoomLevelService) {
-		this.cdr = cdr;
+	constructor(workflowStrings, configService, openModalComponent, zoomLevelService) {
 		this.workflowStrings = workflowStrings;
 		this.configService = configService;
-		this.zoomLevelService = zoomLevelService;
 		this.tabLayout = TabLayout.horizontal;
 		this.disableTabsContent = false;
 		this.loading = false;
@@ -34,13 +32,12 @@ var DialogComponent = class DialogComponent {
 		this.openedChange = new EventEmitter();
 		this.errorIconVisibleList = [];
 		this.closeHandlerValidationState = new StepValidationState();
-		this.currentZoomLevel = ZoomLevel.none;
 		this.ZoomLevel = ZoomLevel;
 		this.tabLinksOpened = false;
-		this.subscriptions = new Subscription();
 		this.defaultMinHeight = "545px";
 		this.#opened = true;
 		if (openModalComponent === false) throw new Error("AppFx Dialog must be opened using ModalService.openModalComponent method.");
+		this.zoomLevel = zoomLevelOf(zoomLevelService);
 		this.cancelButtonLabel = workflowStrings.defaultCancelButtonLabel ?? "";
 		this.okButtonLabel = workflowStrings.defaultOkButtonLabel ?? "";
 	}
@@ -55,6 +52,9 @@ var DialogComponent = class DialogComponent {
 		this.#opened = value;
 		this.openedChange.emit(value);
 		if (!value) this.onClose.emit();
+	}
+	get currentZoomLevel() {
+		return this.zoomLevel() ?? ZoomLevel.none;
 	}
 	get subTitle$() {
 		return this.#subTitle$;
@@ -81,15 +81,6 @@ var DialogComponent = class DialogComponent {
 	}
 	get isSignPostOpen() {
 		return !!(this.debugPopup && this.debugPopup.isOpen);
-	}
-	ngOnInit() {
-		if (this.zoomLevelService) this.subscriptions.add(this.zoomLevelService.onChange.subscribe((level) => {
-			this.currentZoomLevel = level;
-			this.cdr.detectChanges();
-		}));
-	}
-	ngOnDestroy() {
-		this.subscriptions.unsubscribe();
 	}
 	onOkButtonClick() {
 		this.tabs.validate$().pipe(take(1), filter((isValid) => isValid)).subscribe(() => this.submitDialog());
@@ -130,7 +121,6 @@ var DialogComponent = class DialogComponent {
 			ngImport: i0,
 			type: DialogComponent,
 			deps: [
-				{ token: ChangeDetectorRef },
 				{ token: WorkflowStrings },
 				{ token: WorkflowConfigurationService },
 				{
@@ -308,7 +298,6 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: ChangeDetectorRef },
 		{ type: WorkflowStrings },
 		{ type: WorkflowConfigurationService },
 		{
@@ -374,7 +363,7 @@ var DialogHeaderComponent = class DialogHeaderComponent {
 			ngImport: i0,
 			template: `<ng-content></ng-content>`,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -386,7 +375,7 @@ i0.ɵɵngDeclareClassMetadata({
 	decorators: [{
 		type: Component,
 		args: [{
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			selector: "appfx-dialog-header",
 			standalone: false,
 			template: `<ng-content></ng-content>`
@@ -397,11 +386,42 @@ var ToggleComponent = class ToggleComponent {
 	static {
 		this.instanceCount = 0;
 	}
+	#toggleState;
+	#toggleId;
+	#label;
+	#disabled;
 	constructor() {
 		this.toggleStateChange = new EventEmitter();
-		this.toggleState = false;
+		this.#toggleState = signal(false, ...ngDevMode ? [{ debugName: "#toggleState" }] : /* istanbul ignore next */ []);
+		this.#toggleId = signal(void 0, ...ngDevMode ? [{ debugName: "#toggleId" }] : /* istanbul ignore next */ []);
+		this.#label = signal(void 0, ...ngDevMode ? [{ debugName: "#label" }] : /* istanbul ignore next */ []);
+		this.#disabled = signal(void 0, ...ngDevMode ? [{ debugName: "#disabled" }] : /* istanbul ignore next */ []);
 		ToggleComponent.instanceCount++;
 		this.toggleId = "toggle_" + ToggleComponent.instanceCount;
+	}
+	get toggleState() {
+		return this.#toggleState();
+	}
+	set toggleState(toggleState) {
+		this.#toggleState.set(toggleState);
+	}
+	get toggleId() {
+		return this.#toggleId();
+	}
+	set toggleId(toggleId) {
+		this.#toggleId.set(toggleId);
+	}
+	get label() {
+		return this.#label();
+	}
+	set label(label) {
+		this.#label.set(label);
+	}
+	get disabled() {
+		return this.#disabled();
+	}
+	set disabled(disabled) {
+		this.#disabled.set(disabled);
 	}
 	onToggleStateChanged(state) {
 		this.toggleStateChange.emit(state);
@@ -474,7 +494,7 @@ var ToggleComponent = class ToggleComponent {
 					exportAs: ["ngModel"]
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -487,7 +507,7 @@ i0.ɵɵngDeclareClassMetadata({
 		type: Component,
 		args: [{
 			selector: "appfx-toggle",
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			standalone: false,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<div class=\"clr-row toggle-header\">\n  <label class=\"toggle-label\" for=\"{{ toggleId }}\">{{ label }}</label>\n  <clr-checkbox-wrapper>\n    <input\n      type=\"checkbox\"\n      clrToggle\n      id=\"{{ toggleId }}\"\n      [(ngModel)]=\"toggleState\"\n      (ngModelChange)=\"onToggleStateChanged(toggleState)\"\n      [attr.disabled]=\"disabled\"\n    />\n  </clr-checkbox-wrapper>\n</div>\n",
 			styles: [".toggle-header{display:flex;margin-left:0;margin-bottom:5px}.toggle-label{margin-right:5px}\n"]

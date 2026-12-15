@@ -309,6 +309,7 @@ type TopHeadingLevel = 1 | 2 | 3 | 4 | 5;
  * ```
  */
 export declare class CertificateViewerComponent implements OnChanges {
+  #private;
   private cdr;
   readonly KnownOids: typeof KnownOids;
   /**
@@ -317,16 +318,17 @@ export declare class CertificateViewerComponent implements OnChanges {
    * This order is described in the TLS 1.2 RFC section 7.4.2.
    */
   pemEncodedCertificatesChain: string[];
-  /**
-   * The top heading level for this component.
-   * All nested headings are incremented automatically. Use to satisfy WCAG heading hierarchy.
-   */
-  topHeadingLevel: TopHeadingLevel;
   certificateChain?: CertificateChain;
   parseError?: string;
   loading: boolean;
   private certificateChainPromise?;
   constructor(cdr: ChangeDetectorRef);
+  /**
+   * The top heading level for this component.
+   * All nested headings are incremented automatically. Use to satisfy WCAG heading hierarchy.
+   */
+  get topHeadingLevel(): TopHeadingLevel;
+  set topHeadingLevel(topHeadingLevel: TopHeadingLevel);
   ngOnChanges(changes: SimpleChanges): void;
   private parseCertificateChain;
   static ɵfac: i0.ɵɵFactoryDeclaration<CertificateViewerComponent, never>;
