@@ -7,7 +7,8 @@
 
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ClarityModule } from '@clr/angular';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
+import { ClrTooltipModule } from '@clr/angular/popover/tooltip';
 
 import { TooltipsAngularDemo } from './tooltips-angular';
 import { TooltipsAngularOnPushDemo } from './tooltips-angular-on-push';
@@ -20,7 +21,7 @@ import { TooltipsDemo } from './tooltips.demo';
 import { ROUTING } from './tooltips.demo.routing';
 
 @NgModule({
-  imports: [CommonModule, ClarityModule, ROUTING],
+  imports: [CommonModule, ClrDropdownModule, ClrTooltipModule, ROUTING],
   declarations: [
     TooltipsDemo,
     TooltipsSizesDemo,

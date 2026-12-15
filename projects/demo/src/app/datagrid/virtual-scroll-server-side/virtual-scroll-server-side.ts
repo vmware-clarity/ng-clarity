@@ -7,7 +7,7 @@
 
 import { ListRange } from '@angular/cdk/collections';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { ClrDatagridItemsIdentityFunction, ClrDatagridStateInterface } from '@clr/angular';
+import { ClrDatagridItemsIdentityFunction, ClrDatagridStateInterface } from '@clr/angular/data/datagrid';
 import { Observable } from 'rxjs';
 
 import { Inventory } from '../inventory/inventory';

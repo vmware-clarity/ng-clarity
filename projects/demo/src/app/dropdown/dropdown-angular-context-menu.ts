@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
-import { ClrDropdown } from '@clr/angular';
+import { ClrDropdown } from '@clr/angular/popover/dropdown';
 
 @Component({
   selector: 'clr-dropdown-angular-context-menu-demo',

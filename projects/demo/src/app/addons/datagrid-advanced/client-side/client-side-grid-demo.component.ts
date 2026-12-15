@@ -83,6 +83,15 @@ export class ClientSideDatagridDemoComponent {
     },
   ];
 
+  protected readonly footerActions: ActionDefinition[] = [
+    {
+      id: 'export-pdf',
+      label: 'Export to PDF',
+      enabled: false,
+      tooltipWhenDisabled: 'PDF export is unavailable in this demo.',
+    },
+  ];
+
   protected options: GridConfigDemoOptions = {
     totalItems: 100,
     selectionType: SelectionType.Multi,

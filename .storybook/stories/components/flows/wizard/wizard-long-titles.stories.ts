@@ -5,7 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrWizard, ClrWizardModule, commonStringsDefault } from '@clr/angular';
+import { commonStringsDefault } from '@clr/angular/utils';
+import { ClrWizard, ClrWizardModule } from '@clr/angular/wizard';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { action } from 'storybook/actions';

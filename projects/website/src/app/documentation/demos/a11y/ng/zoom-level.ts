@@ -9,7 +9,7 @@ import { A11yModule } from '@angular/cdk/a11y';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { AppfxA11yModule } from '@clr/addons/a11y';
-import { ClrTabsModule } from '@clr/angular';
+import { ClrTabsModule } from '@clr/angular/layout/tabs';
 
 @Component({
   selector: 'app-example',

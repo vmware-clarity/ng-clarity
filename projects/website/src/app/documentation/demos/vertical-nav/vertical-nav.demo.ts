@@ -16,13 +16,15 @@ import {
   viewChild,
 } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Route, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
 import {
+  angleDoubleIcon,
+  angleIcon,
   blockIcon,
   boltIcon,
   bugIcon,
   certificateIcon,
   ClarityIcons,
-  ClrAlertModule,
   ClrIcon,
   ClrIconModule,
   downloadCloudIcon,
@@ -31,7 +33,7 @@ import {
   sadFaceIcon,
   shieldIcon,
   userIcon,
-} from '@clr/angular';
+} from '@clr/angular/icon';
 import { Subscription } from 'rxjs';
 
 import { BasicNavDemo } from './basic-nav/basic-nav';
@@ -103,6 +105,8 @@ export class VerticalNavDemo extends ClarityDocComponent implements OnInit, OnDe
   ) {
     super('vertical-nav');
     ClarityIcons.addIcons(
+      angleDoubleIcon,
+      angleIcon,
       boltIcon,
       userIcon,
       flameIcon,

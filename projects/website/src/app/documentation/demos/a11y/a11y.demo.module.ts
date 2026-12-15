@@ -10,7 +10,6 @@ import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { AppfxA11yModule } from '@clr/addons/a11y';
-import { ClarityModule } from '@clr/angular';
 
 import { AcessibilityAddonDemo } from './a11y.demo';
 import { CodeSnippetComponent } from '../../../shared/code-snippet/code-snippet.component';
@@ -23,7 +22,6 @@ import { ThemedImageComponent } from '../../../shared/themed-image/themed-image.
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     FormsModule,
     RouterModule.forChild([{ path: '', component: AcessibilityAddonDemo }]),
     DocTabsModule,

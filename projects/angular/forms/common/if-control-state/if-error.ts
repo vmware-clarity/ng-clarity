@@ -33,11 +33,11 @@ export class ClrIfError extends AbstractIfState {
   }
 
   @Input('clrIfError')
-  get error() {
+  get error(): string {
     return this._error;
   }
-  set error(value: string) {
-    this._error = value;
+  set error(value: string | null | undefined) {
+    this._error = value ?? '';
 
     this.handleState(this.state);
   }

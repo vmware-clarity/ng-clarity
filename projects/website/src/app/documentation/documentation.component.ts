@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { checkboxListIcon, ClarityIcons, cogIcon, helpInfoIcon, homeIcon, libraryIcon } from '@clr/angular';
+import { checkboxListIcon, ClarityIcons, cogIcon, helpInfoIcon, homeIcon, libraryIcon } from '@clr/angular/icon';
 
 import { SiteNavComponent } from '../shared/site-nav/site-nav.component';
 

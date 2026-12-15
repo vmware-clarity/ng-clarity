@@ -14,7 +14,7 @@ import {
   homeIcon,
   imageIcon,
   userIcon,
-} from '@clr/angular';
+} from '@clr/angular/icon';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { CommonModules } from '@storybook-helpers/common';
 import { withStyles } from '@storybook-helpers/decorators';

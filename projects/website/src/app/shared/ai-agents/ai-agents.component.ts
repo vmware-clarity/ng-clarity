@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrAccordionModule } from '@clr/angular';
+import { ClrAccordionModule } from '@clr/angular/accordion';
 
 import AI_AGENTS from '../../../compiled-content/ai-agents.json';
 import { SafeHtmlPipe } from '../pipes/safe-html.pipe';

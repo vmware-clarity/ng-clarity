@@ -20,7 +20,7 @@ From the [tooltip guidance](https://guidance.clarity.design/1035):
 ## Setup
 
 ```ts
-import { ClrTooltipModule } from '@clr/angular'; // also exports ClrIcon
+import { ClrTooltipModule } from '@clr/angular/popover/tooltip'; // also exports ClrIcon
 
 @Component({ imports: [ClrTooltipModule] /* ... */ })
 export class Toolbar {

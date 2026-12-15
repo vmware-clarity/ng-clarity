@@ -10,7 +10,8 @@ import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AppfxMultiPageDialogModule } from '@clr/addons/dialog';
 import { Step, TabLayout } from '@clr/addons/var';
-import { ClarityModule } from '@clr/angular';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrSelectModule } from '@clr/angular/forms/select';
 
 import type { SampleWorkflowModel } from '../_utils/sample-workflow/sample-workflow.model';
 import { SampleWorkflowService } from '../_utils/sample-workflow/sample-workflow.service';
@@ -20,7 +21,7 @@ import { SampleWorkflowService } from '../_utils/sample-workflow/sample-workflow
   templateUrl: './dialog.demo.html',
   styleUrls: ['./dialog.demo.scss'],
   standalone: true,
-  imports: [CommonModule, ClarityModule, FormsModule, AppfxMultiPageDialogModule],
+  imports: [CommonModule, ClrCheckboxModule, ClrSelectModule, FormsModule, AppfxMultiPageDialogModule],
   providers: [SampleWorkflowService],
   changeDetection: ChangeDetectionStrategy.Eager,
 })

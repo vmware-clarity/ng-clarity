@@ -24,7 +24,7 @@ Do not migrate existing `clr-dropdown` usage unless asked.
 
 ```ts
 import { AppfxMenuModule, MenuComponent } from '@clr/addons/menu';
-import { ClrIcon } from '@clr/angular';
+import { ClrIcon } from '@clr/angular/icon';
 
 @Component({ imports: [AppfxMenuModule, ClrIcon] })
 ```

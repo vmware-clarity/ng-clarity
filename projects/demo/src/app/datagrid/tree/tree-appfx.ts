@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component, OnDestroy, signal } from '@angular/core';
 import { ColumnDefinition, ColumnOrderChanged, DatagridTreeConfig } from '@clr/addons/datagrid';
-import { ClrDatagridStateInterface, SelectionType } from '@clr/angular';
+import { ClrDatagridStateInterface, SelectionType } from '@clr/angular/data/datagrid';
 import { Subscription } from 'rxjs';
 
 import { Resource, ResourceBackend } from './resource-backend';

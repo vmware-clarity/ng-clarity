@@ -7,29 +7,21 @@
 
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  ClrAlertModule,
-  ClrCommonFormsModule,
-  ClrInputModule,
-  ClrSpinnerModule,
-  ClrWizard,
-  ClrWizardModule,
-  ClrWizardPage,
-} from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
+import { ClrWizard, ClrWizardModule, ClrWizardPage } from '@clr/angular/wizard';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
 const code = `
 import { Component, ViewChild, ChangeDetectorRef, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  ClrAlertModule,
-  ClrFormsModule,
-  ClrSpinnerModule,
-  ClrWizard,
-  ClrWizardPage,
-  ClrWizardModule,
-} from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrFormsModule } from '@clr/angular/forms';
+import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
+import { ClrWizard, ClrWizardPage, ClrWizardModule } from '@clr/angular/wizard';
 
 @Component({
   selector: 'app-example',
@@ -118,7 +110,7 @@ const html = `
     <ng-template clrPageTitle>Form question</ng-template>
 
     <clr-alert
-      [clrAlertType]="'alert-info'"
+      [clrAlertType]="'info'"
       [clrAlertClosable]="false"
       [clrCloseButtonAriaLabel]="'Close Wiki alert'"
     >
@@ -150,7 +142,7 @@ const html = `
     <ng-template clrPageTitle>Async validation on finish</ng-template>
 
     @if (errorFlag) {
-      <clr-alert [clrAlertType]="'alert-danger'" [clrCloseButtonAriaLabel]="'Close Answer alert'">
+      <clr-alert [clrAlertType]="'danger'" [clrCloseButtonAriaLabel]="'Close Answer alert'">
         <div class="alert-item">Your answer is incorrect.</div>
       </clr-alert>
     }

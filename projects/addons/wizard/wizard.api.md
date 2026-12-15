@@ -122,7 +122,7 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
     configService: WorkflowConfigurationService;
     // (undocumented)
     get currentZoomLevel(): ZoomLevel | undefined;
-    footer?: WizardFooterConfig;
+    footer: WizardFooterConfig;
     get footerComponentInputs(): Record<string, unknown>;
     set footerComponentInputs(inputs: Record<string, unknown>);
     // (undocumented)
