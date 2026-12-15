@@ -7,7 +7,8 @@
 
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
-import { ClarityModule, ClrDropdown } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrDropdown, ClrDropdownModule } from '@clr/angular/popover/dropdown';
 
 interface FileItem {
   id: number;
@@ -21,7 +22,7 @@ interface FileItem {
 @Component({
   selector: 'clr-datagrid-context-menu-demo',
   standalone: true,
-  imports: [ClarityModule, DatePipe],
+  imports: [ClrDatagridModule, ClrDropdownModule, DatePipe],
   styleUrls: ['./popovers.demo.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `

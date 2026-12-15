@@ -6,17 +6,14 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { angleIcon, ClarityIcons, ClrIcon, exclamationCircleIcon, pinIcon } from '@clr/angular/icon';
 import {
-  ClarityIcons,
-  ClrAlertModule,
-  ClrDropdownModule,
-  ClrIcon,
   ClrPopoverContent,
   ClrPopoverHostDirective,
   ClrStopEscapePropagationDirective,
-  exclamationCircleIcon,
-  pinIcon,
-} from '@clr/angular';
+} from '@clr/angular/popover/common';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 
 import { DropdownAngularCloseItemFalseDemo } from './dropdown-angular-close-item-false';
 import { DropdownAngularContextMenuDemo } from './dropdown-angular-context-menu';
@@ -80,6 +77,6 @@ export class DropdownsDemo extends ClarityDocComponent {
 
   constructor() {
     super('dropdown');
-    ClarityIcons.addIcons(pinIcon, exclamationCircleIcon);
+    ClarityIcons.addIcons(angleIcon, pinIcon, exclamationCircleIcon);
   }
 }

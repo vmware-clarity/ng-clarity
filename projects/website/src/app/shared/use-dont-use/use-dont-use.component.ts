@@ -7,7 +7,7 @@
 
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { ClarityIcons, ClrIcon, successStandardIcon, timesCircleIcon } from '@clr/angular';
+import { ClarityIcons, ClrIcon, successStandardIcon, timesCircleIcon } from '@clr/angular/icon';
 
 @Component({
   selector: 'app-use-dont-use',

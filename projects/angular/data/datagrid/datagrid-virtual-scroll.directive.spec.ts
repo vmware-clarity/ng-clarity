@@ -22,8 +22,8 @@ import { renderFixture } from '@clr/angular/utils/testing';
 import { BehaviorSubject, Observable } from 'rxjs';
 
 import { ClrDatagridVirtualScrollDirective } from './datagrid-virtual-scroll.directive';
+import { ClrDatagridModule } from './datagrid.module';
 import { DATAGRID_SPEC_PROVIDERS } from './helpers.mock';
-import { ClarityModule } from '../../clr-angular.module';
 import { ClrDatagridVirtualScrollRangeInterface } from './interfaces/virtual-scroll-data-range.interface';
 
 export interface Column {
@@ -198,7 +198,7 @@ describe('Datagrid', () => {
 
         beforeEach(async function () {
           await TestBed.configureTestingModule({
-            imports: [ClarityModule],
+            imports: [ClrDatagridModule],
             declarations: [FullTest, ClrDatagridVirtualScrollDirective],
             schemas: [CUSTOM_ELEMENTS_SCHEMA],
             providers: DATAGRID_SPEC_PROVIDERS,

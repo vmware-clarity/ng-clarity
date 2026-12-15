@@ -8,7 +8,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { GridAutoLayout1Demo } from './grid-auto-layout-1';
 import { GridAutoLayout2Demo } from './grid-auto-layout-2';
@@ -31,7 +30,6 @@ import { StyleDocsComponent } from '../../../shared/style-docs/style-docs.compon
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     RouterModule.forChild([{ path: '', component: GridDemo }]),
     DocTabsModule,
     StyleDocsComponent,

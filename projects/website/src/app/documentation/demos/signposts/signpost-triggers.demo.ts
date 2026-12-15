@@ -6,15 +6,14 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
 import {
-  ClrIcon,
-  ClrIconModule,
   ClrIfOpen,
   ClrPopoverContent,
   ClrPopoverHostDirective,
-  ClrSignpostModule,
   ClrStopEscapePropagationDirective,
-} from '@clr/angular';
+} from '@clr/angular/popover/common';
+import { ClrSignpostModule } from '@clr/angular/popover/signpost';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 

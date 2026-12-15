@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
-import { ClrFormLayout } from '@clr/angular';
+import { ClrFormLayout } from '@clr/angular/forms/common';
 
 // Class binding for inputs is not working due to 'initControlClass' function for that service being called in the constructor. However moving it to ngOnInit
 // breaks the tests.

@@ -7,7 +7,8 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrModalModule, ClrStackViewModule } from '@clr/angular';
+import { ClrStackViewModule } from '@clr/angular/data/stack-view';
+import { ClrModalModule } from '@clr/angular/modal';
 
 import { RemoveStackViewHeadingsDirective } from './remove-stack-view-headings.directive';
 import { StackViewNgDemo } from './stack-view-ng-demo';
@@ -75,7 +76,8 @@ const EXAMPLE = `
 const CODE = `
 import { Component, ChangeDetectorRef, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrModalModule, ClrStackViewModule } from '@clr/angular';
+import { ClrStackViewModule } from '@clr/angular/data/stack-view';
+import { ClrModalModule } from '@clr/angular/modal';
 
 @Component({
   selector: 'app-example',

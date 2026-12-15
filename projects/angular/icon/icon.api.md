@@ -10,6 +10,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { ElementRef } from '@angular/core';
 import * as i0 from '@angular/core';
 import * as i2 from '@angular/common';
+import { Observable } from 'rxjs';
 import { OnDestroy } from '@angular/core';
 import { OnInit } from '@angular/core';
 import { PipeTransform } from '@angular/core';
@@ -531,6 +532,7 @@ export class ClarityIcons {
     static getIconNameFromShape(iconShape: IconShapeTuple): string;
     static getIconShape(name: string): IconRegistrySources[string] | undefined;
     static get registry(): Readonly<IconRegistry>;
+    static readonly updates: Observable<void>;
 }
 
 // @public (undocumented)
@@ -591,13 +593,13 @@ export class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
     get badge(): string | boolean | undefined;
     set badge(value: string | boolean | undefined);
     // (undocumented)
-    get direction(): string | undefined;
-    set direction(value: string | undefined);
+    get direction(): Directions | undefined;
+    set direction(value: Directions | string | null | undefined);
     // (undocumented)
     el: ElementRef<HTMLElement>;
     // (undocumented)
     get flip(): Orientations | undefined;
-    set flip(value: Orientations | undefined);
+    set flip(value: Orientations | string | null | undefined);
     // (undocumented)
     iconSVG: string;
     get innerOffset(): number | undefined;
@@ -624,13 +626,13 @@ export class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
     set shape(value: string | undefined);
     // (undocumented)
     get size(): string | undefined;
-    set size(value: string);
+    set size(value: string | null | undefined);
     // (undocumented)
     get solid(): boolean;
     set solid(value: boolean);
     // (undocumented)
-    get status(): string | null | undefined;
-    set status(value: string | null | undefined);
+    get status(): StatusTypes | undefined;
+    set status(value: StatusTypes | string | null | undefined);
     // (undocumented)
     updateIcon(): void;
     // (undocumented)

@@ -15,12 +15,13 @@ const tsParser = require('@typescript-eslint/parser');
 const tsPlugin = require('@typescript-eslint/eslint-plugin');
 
 // Plugins
-const importPlugin = require('eslint-plugin-import');
+const importPlugin = require('eslint-plugin-import-x');
 const unusedImports = require('eslint-plugin-unused-imports');
 const decoratorPosition = require('eslint-plugin-decorator-position');
 const licenseHeader = require('eslint-plugin-license-header');
-const htmlParser = require('@html-eslint/parser');
-const htmlPlugin = require('@html-eslint/eslint-plugin');
+const angularPlugin = require('@angular-eslint/eslint-plugin');
+const angularTemplatePlugin = require('@angular-eslint/eslint-plugin-template');
+const angularTemplateParser = require('@angular-eslint/template-parser');
 // eslint-plugin-storybook ships as ESM with a default export; `require` of it yields the module namespace.
 const storybookPluginModule = require('eslint-plugin-storybook');
 const storybookPlugin = storybookPluginModule.default ?? storybookPluginModule;
@@ -64,6 +65,59 @@ const storybookRecommendedStoryRules = Object.fromEntries(
 const HIDDEN_ARG_TYPE =
   '[value.properties.length=1][value.properties.0.key.name="disable"][value.properties.0.value.value=true]';
 
+// angular-eslint rules the libraries already follow. Each open migration enables its rule once it is done: prefer-standalone,
+// prefer-inject, prefer-on-push-component-change-detection, template/prefer-control-flow (addons) and prefer-signals.
+const ANGULAR_RULES = Object.fromEntries(
+  [
+    'computed-must-return',
+    'contextual-decorator',
+    'contextual-lifecycle',
+    'no-async-lifecycle-method',
+    'no-duplicates-in-metadata-arrays',
+    'no-empty-lifecycle-method',
+    'no-implicit-take-until-destroyed',
+    'no-inputs-metadata-property',
+    'no-outputs-metadata-property',
+    'no-queries-metadata-property',
+    'prefer-signal-model',
+    'require-lifecycle-on-prototype',
+    'use-component-view-encapsulation',
+    'use-pipe-transform-interface',
+  ].map(rule => [`@angular-eslint/${rule}`, 'error'])
+);
+const ANGULAR_TEMPLATE_RULES = Object.fromEntries(
+  [
+    'alt-text',
+    'banana-in-box',
+    'conditional-complexity',
+    'mouse-events-have-key-events',
+    'no-autofocus',
+    'no-distracting-elements',
+    'no-empty-control-flow',
+    'no-multi-token-class-key',
+    'no-negated-async',
+    'no-nested-tags',
+    'no-non-null-assertion',
+    'no-outerhtml',
+    'no-positive-tabindex',
+    'prefer-at-else',
+    'prefer-at-empty',
+    'prefer-built-in-pipes',
+    'prefer-let-for-async-pipe',
+    'prefer-ngsrc',
+    'prefer-style-binding',
+    'table-scope',
+    'valid-aria',
+  ].map(rule => [`@angular-eslint/template/${rule}`, 'error'])
+);
+
+// @clr/angular root imports and ClarityModule are deprecated since v19. Shared by every block that sets
+// no-restricted-imports, because the last matching block replaces the rule's options.
+const NO_CLR_ROOT_IMPORT = {
+  name: '@clr/angular',
+  message: 'Import from the @clr/angular entry points, e.g. @clr/angular/data/datagrid.',
+};
+
 module.exports = [
   // Base JS/recommended + globals
   {
@@ -83,7 +137,7 @@ module.exports = [
       },
     },
     plugins: {
-      import: importPlugin,
+      'import-x': importPlugin,
       'license-header': licenseHeader,
       json,
     },
@@ -117,7 +171,7 @@ module.exports = [
       'decorator-position': decoratorPosition,
       'ng-clarity-eslint-rules': ngClarityRules,
       'license-header': licenseHeader,
-      import: importPlugin,
+      'import-x': importPlugin,
     },
     rules: {
       // @typescript-eslint
@@ -127,7 +181,7 @@ module.exports = [
       '@typescript-eslint/no-non-null-assertion': 'error',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/no-useless-constructor': 'error',
-      '@typescript-eslint/no-var-requires': 'error',
+      '@typescript-eslint/no-require-imports': 'error',
       '@typescript-eslint/parameter-properties': ['error', { prefer: 'parameter-property' }],
 
       // General
@@ -137,10 +191,10 @@ module.exports = [
       'no-irregular-whitespace': ['error', { skipTemplates: true }],
 
       // import plugin
-      'import/no-absolute-path': 'error',
-      'import/no-useless-path-segments': 'error',
-      'import/no-duplicates': 'error',
-      'import/order': [
+      'import-x/no-absolute-path': 'error',
+      'import-x/no-useless-path-segments': 'error',
+      'import-x/no-duplicates': 'error',
+      'import-x/order': [
         'error',
         {
           alphabetize: { order: 'asc', caseInsensitive: true },
@@ -148,11 +202,14 @@ module.exports = [
             ['builtin', 'external'],
             ['parent', 'sibling'],
           ],
+          // Sibling (./) imports before parent (../) ones, with no blank line between them.
+          pathGroups: [{ pattern: './**', group: 'parent', position: 'before' }],
+          distinctGroup: false,
           'newlines-between': 'always',
         },
       ],
 
-      // Sorting (let import/order handle grouping; this one only sorts within groups)
+      // Sorting (let import-x/order handle grouping; this one only sorts within groups)
       'sort-imports': [
         'error',
         {
@@ -187,7 +244,26 @@ module.exports = [
   {
     files: ['projects/website/src/app/documentation/demos/**/*.ts'],
     rules: {
-      '@typescript-eslint/no-var-requires': 'off',
+      '@typescript-eslint/no-require-imports': 'off',
+    },
+  },
+
+  // @clr/angular root imports and ClarityModule are deprecated since v19. Import from the entry points instead.
+  // The library and addons must not use them either: they ship to consumers and break when the root is removed.
+  // Storybook is covered too; its story block below repeats NO_CLR_ROOT_IMPORT.
+  // The shared test helper still sets up specs with ClarityModule.
+  {
+    files: [
+      'projects/demo/**/*.ts',
+      'projects/website/**/*.ts',
+      'projects/angular/**/*.ts',
+      'projects/addons/**/*.ts',
+      '.storybook/**/*.ts',
+      '.storybook/**/*.js',
+    ],
+    ignores: ['projects/angular/utils/testing/helpers.ts'],
+    rules: {
+      'no-restricted-imports': ['error', { paths: [NO_CLR_ROOT_IMPORT] }],
     },
   },
 
@@ -224,6 +300,17 @@ module.exports = [
     },
   },
 
+  // The libraries' Angular code. The processor lints inline templates with the HTML template rules below.
+  {
+    files: ['projects/angular/**/*.ts', 'projects/addons/**/*.ts'],
+    ignores: ['**/*.spec.ts', 'projects/angular/schematics/**'],
+    plugins: {
+      '@angular-eslint': angularPlugin,
+    },
+    processor: angularTemplatePlugin.processors['extract-inline-html'],
+    rules: ANGULAR_RULES,
+  },
+
   // Storybook story files (see docs/CONTRIBUTING_STORYBOOK.md for the canonical story shape).
   // These are errors: every story file conforms, and the point is to keep it that way.
   {
@@ -236,10 +323,12 @@ module.exports = [
       ...storybookRecommendedStoryRules,
 
       // R4: no StoryFn. R9: helper imports go through the @storybook-helpers/* alias.
+      // NO_CLR_ROOT_IMPORT is repeated because this block replaces the root import block's options for story files.
       'no-restricted-imports': [
         'error',
         {
           paths: [
+            NO_CLR_ROOT_IMPORT,
             {
               name: '@storybook/angular',
               importNames: ['StoryFn'],
@@ -309,33 +398,46 @@ module.exports = [
     },
   },
 
-  // HTML files (license header validation)
+  // HTML files: Angular templates, and the inline templates of the libraries (see the processor above).
   {
     files: ['**/*.html'],
     languageOptions: {
-      parser: htmlParser,
+      parser: angularTemplateParser,
     },
+    rules: {
+      'license-header/header': 'off',
+    },
+  },
+  {
+    files: ['**/*.html'],
+    ignores: ['**/*inline-template-*.component.html'],
     plugins: {
       'ng-clarity-eslint-rules': ngClarityRules,
     },
     rules: {
-      'license-header/header': 'off',
       'ng-clarity-eslint-rules/html-license-header': ['error', './.license-header.html'],
     },
   },
-
   {
     files: ['projects/angular/**/*.html', 'projects/addons/**/*.html'],
     plugins: {
-      '@html-eslint': htmlPlugin,
+      '@angular-eslint/template': angularTemplatePlugin,
+      'ng-clarity-eslint-rules': ngClarityRules,
     },
     rules: {
-      '@html-eslint/no-inline-styles': 'error',
-      '@html-eslint/no-restricted-tags': ['error', { tagPatterns: ['^style$'], message: NO_INLINE_STYLES_MESSAGE }],
-      '@html-eslint/no-restricted-attrs': [
-        'error',
-        { tagPatterns: ['.*'], attrPatterns: ['^\\[attr\\.style\\]$'], message: NO_INLINE_STYLES_MESSAGE },
-      ],
+      ...ANGULAR_TEMPLATE_RULES,
+      '@angular-eslint/template/eqeqeq': ['error', { allowNullOrUndefined: true }],
+      // A static class next to a [class] binding is merged by Angular.
+      '@angular-eslint/template/no-duplicate-attributes': ['error', { allowStylePrecedenceDuplicates: true }],
+      '@angular-eslint/template/no-inline-styles': ['error', { allowNgStyle: true, allowBindToStyle: true }],
+      'ng-clarity-eslint-rules/html-no-style-element': ['error', NO_INLINE_STYLES_MESSAGE],
+    },
+  },
+  {
+    // The control flow migration is done in @clr/angular only.
+    files: ['projects/angular/**/*.html'],
+    rules: {
+      '@angular-eslint/template/prefer-control-flow': 'error',
     },
   },
 

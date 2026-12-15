@@ -9,7 +9,7 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { ClrFileInputModule } from '@clr/angular';
+import { ClrFileInputModule } from '@clr/angular/forms/file-input';
 
 import { FilePickerApiAngular } from './api/angular/file-picker-api-angular';
 import { FilePickerApi } from './api/file-picker-api';

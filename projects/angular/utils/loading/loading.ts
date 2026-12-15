@@ -21,18 +21,16 @@ export enum ClrLoadingState {
   standalone: false,
 })
 export class ClrLoading implements OnDestroy {
-  static ngAcceptInputType_loadingState: boolean | ClrLoadingState | null | string;
-
   private _loadingState: ClrLoadingState | string = ClrLoadingState.DEFAULT;
 
   // We find the first parent that handles something loading
   constructor(@Optional() private listener: LoadingListener) {}
 
   @Input('clrLoading')
-  get loadingState() {
+  get loadingState(): ClrLoadingState | string {
     return this._loadingState;
   }
-  set loadingState(value: boolean | string | ClrLoadingState) {
+  set loadingState(value: boolean | string | ClrLoadingState | null) {
     if (value === true) {
       value = ClrLoadingState.LOADING;
     } else if (!value) {
