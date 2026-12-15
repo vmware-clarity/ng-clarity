@@ -45,7 +45,7 @@ export class DateIOService {
     return this.localeDateFormat.placeholder;
   }
 
-  setMinDate(date: string): void {
+  setMinDate(date: string | null | undefined): void {
     // NOTE: I'm expecting consumers to pass one of four things here:
     //       A proper date string(2019-11-11), null, undefined or empty string (''),
     //       an empty value means the binding was removed: reset back to the beginning of time
@@ -54,7 +54,7 @@ export class DateIOService {
     this.minDateChange.next(minDate);
   }
 
-  setMaxDate(date: string): void {
+  setMaxDate(date: string | null | undefined): void {
     // NOTE: I'm expecting consumers to pass one of four things here:
     //       A proper date string(2019-11-11), null, undefined or empty string (''),
     //       an empty value means the binding was removed: reset forward to the end of time
