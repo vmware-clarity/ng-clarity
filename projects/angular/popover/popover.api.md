@@ -183,8 +183,6 @@ export class ClrDropdownTrigger {
 export class ClrIfOpen implements OnDestroy {
     constructor(popoverService: ClrPopoverService, template: TemplateRef<any>, container: ViewContainerRef);
     // (undocumented)
-    static ngAcceptInputType_open: boolean | '';
-    // (undocumented)
     ngOnDestroy(): void;
     get open(): boolean | string;
     set open(value: boolean | string);
@@ -472,8 +470,8 @@ export class ClrSignpost {
     // (undocumented)
     get showDefaultTrigger(): boolean;
     // (undocumented)
-    get signpostTriggerAriaLabel(): string | undefined;
-    set signpostTriggerAriaLabel(value: string | undefined);
+    get signpostTriggerAriaLabel(): string | null | undefined;
+    set signpostTriggerAriaLabel(value: string | null | undefined);
     get useCustomTrigger(): boolean;
     set useCustomTrigger(value: boolean);
     // (undocumented)
@@ -516,8 +514,8 @@ export class ClrSignpostContent implements OnDestroy, AfterViewInit {
     get position(): string | ClrPopoverPosition;
     set position(position: string | ClrPopoverPosition);
     // (undocumented)
-    get signpostCloseAriaLabel(): string | undefined;
-    set signpostCloseAriaLabel(value: string | undefined);
+    get signpostCloseAriaLabel(): string | null | undefined;
+    set signpostCloseAriaLabel(value: string | null | undefined);
     // (undocumented)
     signpostContentId: string;
     // (undocumented)
