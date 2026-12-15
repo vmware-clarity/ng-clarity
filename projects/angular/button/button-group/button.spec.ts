@@ -146,6 +146,18 @@ describe('Button Group Directives', () => {
         expect(componentInstance.button3.id).toBeTruthy();
       });
 
+      it('removes type and name when they are null', () => {
+        const button: ClrButton = componentInstance.button2;
+        button.type = 'submit';
+        button.name = 'test';
+
+        button.type = null;
+        button.name = null;
+
+        expect(button.type).toBeNull();
+        expect(button.name).toBeNull();
+      });
+
       it('supports a disabled input which is set to an empty string when the user passes a value', () => {
         expect(componentInstance.button1.disabled).toBeNull();
         expect(componentInstance.button2.disabled).toBeNull();

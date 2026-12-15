@@ -51,7 +51,7 @@ export class ClrButton implements LoadingListener {
   // The inputs are signals, so that writing them from code also renders under OnPush.
   private readonly _inMenu = signal(false);
   private readonly _loading = signal(false);
-  private readonly _routerLinkActiveClasses = signal<string | undefined>(undefined);
+  private readonly _routerLinkActiveClasses = signal<string | null | undefined>(undefined);
   private readonly _classNames = signal('btn');
   private readonly _name = signal<string | null>(null);
   private readonly _type = signal<string | null>(null);
@@ -61,10 +61,10 @@ export class ClrButton implements LoadingListener {
   constructor(@Optional() private readonly routerLinkActive: RouterLinkActive) {}
 
   @Input('routerLinkActive')
-  get routerLinkActiveClasses(): string | undefined {
+  get routerLinkActiveClasses(): string | null | undefined {
     return this._routerLinkActiveClasses();
   }
-  set routerLinkActiveClasses(value: string | undefined) {
+  set routerLinkActiveClasses(value: string | null | undefined) {
     this._routerLinkActiveClasses.set(value);
   }
 
@@ -106,20 +106,16 @@ export class ClrButton implements LoadingListener {
   get name(): string | null {
     return this._name();
   }
-  set name(value: string) {
-    if (typeof value === 'string') {
-      this._name.set(value);
-    }
+  set name(value: string | null | undefined) {
+    this._name.set(value ?? null);
   }
 
   @Input('type')
   get type(): string | null {
     return this._type();
   }
-  set type(value: string) {
-    if (typeof value === 'string') {
-      this._type.set(value);
-    }
+  set type(value: string | null | undefined) {
+    this._type.set(value ?? null);
   }
 
   @Input('id')

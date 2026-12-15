@@ -96,17 +96,9 @@ export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
     return this._menuPosition();
   }
   set menuPosition(pos: ClrPopoverPosition | string) {
-    if (!pos) {
-      return;
-    }
-
     const posIndex = DROPDOWN_POSITIONS.indexOf(pos as ClrPopoverPosition);
 
-    if (posIndex === -1) {
-      return;
-    }
-
-    this._menuPosition.set(DROPDOWN_POSITIONS[posIndex]);
+    this._menuPosition.set(pos && posIndex > -1 ? DROPDOWN_POSITIONS[posIndex] : ClrPopoverPosition.BOTTOM_LEFT);
   }
 
   get open() {
