@@ -24,8 +24,6 @@ import { ClrPopoverService } from './providers/popover.service';
   selector: '[clrIfOpen]',
 })
 export class ClrIfOpen implements OnDestroy {
-  static ngAcceptInputType_open: boolean | '';
-
   /**********
    * @property openChange
    *

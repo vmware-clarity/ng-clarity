@@ -31,7 +31,10 @@ import { Type as Type_2 } from '@angular/core';
 import { ViewContainerRef } from '@angular/core';
 
 // @public (undocumented)
-export const ALERT_TYPES: string[];
+export const ALERT_TYPES: AlertType[];
+
+// @public (undocumented)
+export type AlertType = 'info' | 'warning' | 'danger' | 'success' | 'neutral' | 'unknown' | 'loading';
 
 // @public (undocumented)
 export const CLR_ALERT_DIRECTIVES: Type_2<any>[];
@@ -47,8 +50,8 @@ export class ClrAlert {
     // (undocumented)
     set alertIconShape(value: string);
     // (undocumented)
-    get alertType(): string;
-    set alertType(val: string);
+    get alertType(): AlertType;
+    set alertType(val: AlertType | string);
     // (undocumented)
     get closable(): boolean;
     set closable(value: boolean);
@@ -63,8 +66,6 @@ export class ClrAlert {
     _closedChanged: EventEmitter<boolean>;
     get clrCloseButtonAriaLabel(): string;
     set clrCloseButtonAriaLabel(value: string);
-    // (undocumented)
-    configAlertType(val: string): void;
     // (undocumented)
     get hidden(): boolean;
     set hidden(value: boolean);
@@ -164,7 +165,7 @@ export class ClrAlerts implements AfterContentInit, OnDestroy {
     // (undocumented)
     currentAlertIndexChange: EventEmitter<number>;
     // (undocumented)
-    get currentAlertType(): string;
+    get currentAlertType(): AlertType | '';
     set _inputCurrentIndex(index: number);
     // (undocumented)
     multiAlertService: MultiAlertService;

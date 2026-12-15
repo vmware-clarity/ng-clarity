@@ -36,7 +36,7 @@ export class ClrSidePanel implements OnInit, OnDestroy {
   @Output('clrSidePanelOpenChange') openChange = new EventEmitter<boolean>(false);
   @Input('clrSidePanelCloseButtonAriaLabel') closeButtonAriaLabel = this.commonStrings.keys.close;
   @Input('clrSidePanelSkipAnimation') skipAnimation = false;
-  @Input('clrSidePanelLabelledById') labelledById?: string;
+  @Input('clrSidePanelLabelledById') labelledById?: string | null;
   @Input('clrSidePanelStaticBackdrop') staticBackdrop = false;
   @Input('clrSidePanelClosable') closable = true;
   @Input('clrSidePanelPreventClose') preventClose = false;

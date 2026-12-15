@@ -19,6 +19,7 @@ import { ClrCommonStringsService } from '@clr/angular/utils';
 
 import { AlertIconAndTypesService } from './providers/icon-and-types.service';
 import { MultiAlertService } from './providers/multi-alert.service';
+import { AlertType } from './utils/alert-types';
 
 @Component({
   selector: 'clr-alert',
@@ -93,17 +94,17 @@ export class ClrAlert {
   set isLightweight(val: boolean) {
     this.lightweight.set(val);
 
-    this.configAlertType(this._origAlertType);
+    this.iconService.alertType = this._origAlertType;
   }
 
   @Input('clrAlertType')
-  get alertType(): string {
+  get alertType(): AlertType {
     return this.iconService.alertType;
   }
-  set alertType(val: string) {
+  set alertType(val: AlertType | string) {
     this._origAlertType = val;
 
-    this.configAlertType(val);
+    this.iconService.alertType = val;
   }
 
   @Input('clrAlertIcon')
@@ -136,10 +137,6 @@ export class ClrAlert {
   }
   set hidden(value: boolean) {
     this.isHidden.set(value);
-  }
-
-  configAlertType(val: string) {
-    this.iconService.alertType = val;
   }
 
   open(): void {

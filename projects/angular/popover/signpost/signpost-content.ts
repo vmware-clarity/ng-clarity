@@ -67,7 +67,7 @@ import { SignpostIdService } from './providers/signpost-id.service';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrSignpostContent implements OnDestroy, AfterViewInit {
-  @Input('clrSignpostCloseAriaLabel') signpostCloseAriaLabel?: string;
+  @Input('clrSignpostCloseAriaLabel') signpostCloseAriaLabel?: string | null;
   @ViewChild('closeButton', { read: ElementRef }) closeButton!: ElementRef<HTMLButtonElement>;
 
   signpostContentId = uniqueIdFactory();
