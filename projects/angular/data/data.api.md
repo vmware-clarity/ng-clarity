@@ -63,6 +63,9 @@ import { ViewportRuler } from '@angular/cdk/scrolling';
 import { WritableSignal } from '@angular/core';
 
 // @public (undocumented)
+export type AsyncArray<T> = T[] | null | undefined | Promise<T[] | null | undefined> | Observable<T[] | null | undefined>;
+
+// @public (undocumented)
 export const CLR_DATAGRID_DIRECTIVES: Type<any>[];
 
 // @public (undocumented)
@@ -290,8 +293,8 @@ export class ClrDatagridActionOverflow implements OnDestroy {
     // Warning: (ae-forgotten-export) The symbol "ClrPopoverService" needs to be exported by the entry point clr-angular-data.d.ts
     constructor(rowActionService: RowActionService, commonStrings: ClrCommonStringsService, platformId: any, popoverService: ClrPopoverService);
     // (undocumented)
-    get buttonLabel(): string | undefined;
-    set buttonLabel(value: string | undefined);
+    get buttonLabel(): string | null | undefined;
+    set buttonLabel(value: string | null | undefined);
     // (undocumented)
     closeOverflowContent(event: Event): void;
     // (undocumented)
@@ -386,16 +389,16 @@ export class ClrDatagridColumn<T = any> extends DatagridFilterRegistrar<T, ClrDa
     disableUnsort: boolean;
     // (undocumented)
     get field(): string | undefined;
-    set field(field: string);
+    set field(field: string | null | undefined);
     // (undocumented)
-    get filterNumberMaxPlaceholder(): string | undefined;
-    set filterNumberMaxPlaceholder(value: string | undefined);
+    get filterNumberMaxPlaceholder(): string | null | undefined;
+    set filterNumberMaxPlaceholder(value: string | null | undefined);
     // (undocumented)
-    get filterNumberMinPlaceholder(): string | undefined;
-    set filterNumberMinPlaceholder(value: string | undefined);
+    get filterNumberMinPlaceholder(): string | null | undefined;
+    set filterNumberMinPlaceholder(value: string | null | undefined);
     // (undocumented)
-    get filterStringPlaceholder(): string | undefined;
-    set filterStringPlaceholder(value: string | undefined);
+    get filterStringPlaceholder(): string | null | undefined;
+    set filterStringPlaceholder(value: string | null | undefined);
     get filterValue(): any;
     set filterValue(newValue: any);
     // (undocumented)
@@ -436,12 +439,12 @@ export class ClrDatagridColumn<T = any> extends DatagridFilterRegistrar<T, ClrDa
     get sortable(): boolean;
     // (undocumented)
     get sortBy(): ClrDatagridComparatorInterface<T> | undefined;
-    set sortBy(comparator: ClrDatagridComparatorInterface<T> | string);
+    set sortBy(comparator: ClrDatagridComparatorInterface<T> | string | null | undefined);
     // (undocumented)
     get sortDirection(): 'up' | 'down' | null;
     // (undocumented)
     get sortOrder(): ClrDatagridSortOrder;
-    set sortOrder(value: ClrDatagridSortOrder);
+    set sortOrder(value: ClrDatagridSortOrder | null | undefined);
     // (undocumented)
     sortOrderChange: EventEmitter<ClrDatagridSortOrder>;
     // (undocumented)
@@ -450,7 +453,7 @@ export class ClrDatagridColumn<T = any> extends DatagridFilterRegistrar<T, ClrDa
     get treeToggle(): boolean;
     set treeToggle(value: boolean);
     // (undocumented)
-    set updateFilterValue(newValue: string | [number | null, number | null]);
+    set updateFilterValue(newValue: string | [number | null, number | null] | null | undefined);
     // (undocumented)
     get _view(): any;
     // (undocumented)
@@ -691,11 +694,11 @@ export interface ClrDatagridComparatorInterface<T> {
 export class ClrDatagridDetail {
     constructor(detailService: DetailService, commonStrings: ClrCommonStringsService);
     // (undocumented)
-    get ariaLabel(): string | undefined;
-    set ariaLabel(value: string | undefined);
+    get ariaLabel(): string | null | undefined;
+    set ariaLabel(value: string | null | undefined);
     // (undocumented)
-    get ariaLabelledBy(): string | undefined;
-    set ariaLabelledBy(value: string | undefined);
+    get ariaLabelledBy(): string | null | undefined;
+    set ariaLabelledBy(value: string | null | undefined);
     // (undocumented)
     close(): void;
     // (undocumented)
@@ -777,8 +780,6 @@ export class ClrDatagridFilter<T = any> extends DatagridFilterRegistrar<T, ClrDa
     protected columnActions: ColumnActionsService;
     // (undocumented)
     commonStrings: ClrCommonStringsService;
-    // Warning: (ae-forgotten-export) The symbol "RegisteredFilter" needs to be exported by the entry point clr-angular-data.d.ts
-    //
     // (undocumented)
     set customFilter(filter: ClrDatagridFilterInterface<T> | RegisteredFilter<T, ClrDatagridFilterInterface<T>>);
     // (undocumented)
@@ -1239,8 +1240,8 @@ export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, Af
     // (undocumented)
     get beginningOfExpandableContentAriaText(): string;
     // (undocumented)
-    get _beginningOfExpandableContentAriaText(): string | undefined;
-    set _beginningOfExpandableContentAriaText(value: string | undefined);
+    get _beginningOfExpandableContentAriaText(): string | null | undefined;
+    set _beginningOfExpandableContentAriaText(value: string | null | undefined);
     // (undocumented)
     cells: QueryList<ClrDatagridCell>;
     columnAligned: boolean;
@@ -1249,8 +1250,8 @@ export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, Af
     // (undocumented)
     get endOfExpandableContentAriaText(): string;
     // (undocumented)
-    get _endOfExpandableContentAriaText(): string | undefined;
-    set _endOfExpandableContentAriaText(value: string | undefined);
+    get _endOfExpandableContentAriaText(): string | null | undefined;
+    set _endOfExpandableContentAriaText(value: string | null | undefined);
     // (undocumented)
     expand: DatagridIfExpandService;
     // (undocumented)
@@ -1629,8 +1630,6 @@ export class ClrIfDetail implements OnInit, OnDestroy {
 export class ClrRecursiveForOf<T> implements OnChanges, OnDestroy {
     // Warning: (ae-forgotten-export) The symbol "TreeFeaturesService" needs to be exported by the entry point clr-angular-data.d.ts
     constructor(template: TemplateRef<ClrRecursiveForOfContext<T>>, featuresService: TreeFeaturesService<T>, cdr: ChangeDetectorRef);
-    // Warning: (ae-forgotten-export) The symbol "AsyncArray" needs to be exported by the entry point clr-angular-data.d.ts
-    //
     // (undocumented)
     getChildren: (node: T) => AsyncArray<T>;
     // (undocumented)
@@ -1680,7 +1679,7 @@ export class ClrStackBlock implements OnInit {
     // (undocumented)
     get ariaExpanded(): string | null;
     // Warning: (ae-forgotten-export) The symbol "HeadingLevel" needs to be exported by the entry point clr-angular-data.d.ts
-    ariaLevel?: HeadingLevel;
+    ariaLevel?: HeadingLevel | null;
     // (undocumented)
     get caretDirection(): string;
     // (undocumented)
@@ -1758,7 +1757,7 @@ export class ClrStackContentInput {
 // @public (undocumented)
 export class ClrStackHeader {
     constructor(stackView: ClrStackView);
-    ariaLevel?: HeadingLevel;
+    ariaLevel?: HeadingLevel | null;
     // (undocumented)
     stackView: ClrStackView;
     // (undocumented)
@@ -1855,7 +1854,7 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
     // @deprecated (undocumented)
     get childrenAnimationState(): string;
     // (undocumented)
-    set clrForTypeAhead(value: string);
+    set clrForTypeAhead(value: string | null | undefined);
     collapseDescendants(): void;
     // (undocumented)
     commonStrings: ClrCommonStringsService;
@@ -2067,8 +2066,8 @@ export class DatagridNumericFilter<T = any> extends DatagridFilterRegistrar<T, D
     // (undocumented)
     filterValueChange: EventEmitter<any>;
     // (undocumented)
-    get fromLabel(): string | undefined;
-    set fromLabel(value: string | undefined);
+    get fromLabel(): string | null | undefined;
+    set fromLabel(value: string | null | undefined);
     // (undocumented)
     get fromLabelValue(): string;
     // (undocumented)
@@ -2079,13 +2078,13 @@ export class DatagridNumericFilter<T = any> extends DatagridFilterRegistrar<T, D
     get low(): number | string | null;
     set low(low: number | string | null);
     // (undocumented)
-    get maxPlaceholder(): string | undefined;
-    set maxPlaceholder(value: string | undefined);
+    get maxPlaceholder(): string | null | undefined;
+    set maxPlaceholder(value: string | null | undefined);
     // (undocumented)
     get maxPlaceholderValue(): string;
     // (undocumented)
-    get minPlaceholder(): string | undefined;
-    set minPlaceholder(value: string | undefined);
+    get minPlaceholder(): string | null | undefined;
+    set minPlaceholder(value: string | null | undefined);
     // (undocumented)
     get minPlaceholderValue(): string;
     // (undocumented)
@@ -2094,8 +2093,8 @@ export class DatagridNumericFilter<T = any> extends DatagridFilterRegistrar<T, D
     ngOnDestroy(): void;
     open: boolean;
     // (undocumented)
-    get toLabel(): string | undefined;
-    set toLabel(value: string | undefined);
+    get toLabel(): string | null | undefined;
+    set toLabel(value: string | null | undefined);
     // (undocumented)
     get toLabelValue(): string;
     get value(): [number | null, number | null];
@@ -2207,8 +2206,8 @@ export class DatagridStringFilter<T = any> extends DatagridFilterRegistrar<T, Da
     filterValueChange: EventEmitter<any>;
     input: ElementRef<HTMLInputElement>;
     // (undocumented)
-    get label(): string | undefined;
-    set label(value: string | undefined);
+    get label(): string | null | undefined;
+    set label(value: string | null | undefined);
     // (undocumented)
     labelValue: string;
     // (undocumented)
@@ -2218,12 +2217,12 @@ export class DatagridStringFilter<T = any> extends DatagridFilterRegistrar<T, Da
     // (undocumented)
     ngOnDestroy(): void;
     open: boolean;
-    get placeholder(): string | undefined;
-    set placeholder(value: string | undefined);
+    get placeholder(): string | null | undefined;
+    set placeholder(value: string | null | undefined);
     // (undocumented)
     get placeholderValue(): string;
     get value(): string;
-    set value(value: string);
+    set value(value: string | null | undefined);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<DatagridStringFilter<any>, "clr-dg-string-filter", never, {
         "placeholder": {
@@ -2282,6 +2281,15 @@ export class RecursiveTreeNodeModel<T> extends TreeNodeModel<T> {
     model: T;
     // (undocumented)
     parent: RecursiveTreeNodeModel<T> | null;
+}
+
+// @public (undocumented)
+export class RegisteredFilter<T, F extends ClrDatagridFilterInterface<T>> {
+    constructor(filter: F, unregister: () => void);
+    // (undocumented)
+    filter: F;
+    // (undocumented)
+    unregister: () => void;
 }
 
 // @public (undocumented)
