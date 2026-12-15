@@ -63,13 +63,13 @@ import { ClrSidePanelModule } from './side-panel.module';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class SignalHost {
-  @ViewChild(ClrModal) modal: ClrModal;
-  @ViewChild(ClrSidePanel) panel: ClrSidePanel;
+  @ViewChild(ClrModal) modal!: ClrModal;
+  @ViewChild(ClrSidePanel) panel!: ClrSidePanel;
 
   readonly open = signal(false);
   readonly size = signal('md');
   readonly closable = signal(true);
-  readonly labelledBy = signal<string>(undefined);
+  readonly labelledBy = signal<string | undefined>(undefined);
   readonly panelOpen = signal(false);
   readonly backdrop = signal(true);
   readonly position = signal('right');
@@ -107,8 +107,8 @@ class SignalHost {
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class ZoneAppHost {
-  @ViewChild(ClrModal) modal: ClrModal;
-  @ViewChild(ClrSidePanel) panel: ClrSidePanel;
+  @ViewChild(ClrModal) modal!: ClrModal;
+  @ViewChild(ClrSidePanel) panel!: ClrSidePanel;
 
   open = false;
   size = 'md';
@@ -117,7 +117,7 @@ class ZoneAppHost {
   text = 'First';
 }
 
-function query<T extends Element = HTMLElement>(fixture: ComponentFixture<unknown>, selector: string): T | null {
+function query<T extends Element = HTMLElement>(fixture: ComponentFixture<unknown>, selector: string): T {
   return fixture.nativeElement.querySelector(selector);
 }
 
@@ -191,11 +191,11 @@ describe('Modal change detection: OnPush host driven by signals', () => {
     expect(dialog(fixture).classList).toContain('modal-xl');
     expect(dialog(fixture).getAttribute('aria-labelledby')).toBe('direct-title');
     expect(standalone.querySelector('.close')).toBeNull();
-    expect(standalone.querySelector('.modal-backdrop').classList).not.toContain('static');
+    expect(standalone.querySelector('.modal-backdrop')!.classList).not.toContain('static');
 
     host.modal.closable = true;
     await fixture.whenStable();
-    expect(standalone.querySelector('.close').getAttribute('aria-label')).toBe('Dismiss');
+    expect(standalone.querySelector('.close')!.getAttribute('aria-label')).toBe('Dismiss');
 
     host.panel.size = 'lg';
     host.panel.labelledById = 'panel-title';

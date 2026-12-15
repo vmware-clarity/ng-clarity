@@ -318,7 +318,7 @@ describe('Modal', () => {
   });
 
   it('should render a custom aria-labelledby attribute value written from code', () => {
-    expect(compiled.querySelector('.modal-dialog').getAttribute('aria-labelledby')).toBe(modal.modalId);
+    expect(compiled.querySelector('.modal-dialog')!.getAttribute('aria-labelledby')).toBe(modal.modalId);
 
     modal.labelledBy = 'custom-id';
     fixture.detectChanges();
