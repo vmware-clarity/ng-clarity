@@ -15,6 +15,7 @@ import {
   OnChanges,
   OnDestroy,
   OnInit,
+  reflectComponentType,
   ViewChild,
   ViewContainerRef,
 } from '@angular/core';
@@ -49,16 +50,24 @@ export class DatagridCellContainerComponent implements OnInit, OnDestroy, OnChan
   // `componentRef.changeDetectorRef` (the renderer's host view) reaches the view of an OnPush renderer.
   private columnRendererCdr: ChangeDetectorRef | null = null;
 
+  // Names of the renderer's declared inputs (`@Input()` or `input()`), which take values through `setInput`.
+  private rendererInputs = new Set<string>();
+
   ngOnChanges(): void {
     if (!this.instance) {
       return;
     }
-    if (typeof this.instance.onChange === 'function') {
-      this.instance.onChange(this.item || {}, this.column);
-    } else {
-      // Renderers without `onChange` bind the item in their template, so they need the new objects.
-      this.instance.item = this.item || {};
-      this.instance.column = this.column;
+    this.passToRenderer();
+    this.instance.onChange?.(this.item || {}, this.column);
+  }
+
+  private passToRenderer(): void {
+    for (const [name, value] of [['item', this.item || {}], ['column', this.column]] as const) {
+      if (this.rendererInputs.has(name)) {
+        this.componentRef!.setInput(name, value);
+      } else {
+        (this.instance as any)[name] = value;
+      }
     }
   }
 
@@ -72,8 +81,8 @@ export class DatagridCellContainerComponent implements OnInit, OnDestroy, OnChan
     if (this.column.columnRenderer) {
       this.componentRef = this.container.createComponent(this.column.columnRenderer);
       this.instance = <ColumnRenderer<any>>this.componentRef?.instance;
-      this.instance.item = this.item || {};
-      this.instance.column = this.column;
+      this.rendererInputs = new Set(reflectComponentType(this.column.columnRenderer)?.inputs.map(i => i.propName));
+      this.passToRenderer();
       this.columnRendererCdr = this.componentRef.injector.get(ChangeDetectorRef);
     }
   }
