@@ -9,7 +9,6 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { SignpostOpenAtPointDemo } from './signpost-open-at-point.demo';
 import { SignpostParagraphDemo } from './signpost-paragraph.demo';
@@ -27,7 +26,6 @@ import { ThemedImageComponent } from '../../../shared/themed-image/themed-image.
   imports: [
     CommonModule,
     FormsModule,
-    ClarityModule,
     RouterModule.forChild([{ path: '', component: SignpostDemo }]),
     DocTabsModule,
     StyleDocsComponent,

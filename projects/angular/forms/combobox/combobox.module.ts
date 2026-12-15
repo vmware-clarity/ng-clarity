@@ -17,7 +17,7 @@ import {
   successStandardIcon,
   windowCloseIcon,
 } from '@clr/angular/icon';
-import { ClrPopoverModuleNext } from '@clr/angular/popover/common';
+import { ClrPopoverCommonModule } from '@clr/angular/popover/common';
 import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
 import { ClrConditionalModule, ClrKeyFocusModule } from '@clr/angular/utils';
 
@@ -37,7 +37,7 @@ import { ClrOptions } from './options';
     ClrKeyFocusModule,
     ClrCommonFormsModule,
     ClrConditionalModule,
-    ClrPopoverModuleNext,
+    ClrPopoverCommonModule,
     ClrSpinnerModule,
   ],
   declarations: [

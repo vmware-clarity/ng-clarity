@@ -24,7 +24,7 @@ interface ClrDatagridStateInterface<T = any> {
 const serverDrivenTS = `
 import { CommonModule } from '@angular/common';
 import { Component, ChangeDetectorRef, inject } from '@angular/core';
-import { ClrDatagridModule, ClrDatagridStateInterface } from '@clr/angular';
+import { ClrDatagridModule, ClrDatagridStateInterface } from '@clr/angular/data/datagrid';
 import { FetchResult, Inventory } from './inventory/inventory';
 import { User } from './inventory/user';
 

@@ -8,7 +8,9 @@
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
 import { FormsModule, NgModel } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { ClrCommonFormsModule, ClrIcon, ClrIconModule, ClrPasswordModule } from '@clr/angular';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrPasswordModule } from '@clr/angular/forms/password';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
 
 import { DocTabComponent } from '../../../shared/doc-tabs/doc-tab.component';
 import { DocTabsComponent } from '../../../shared/doc-tabs/doc-tabs.component';
@@ -28,7 +30,7 @@ const UiHelper = require('raw-loader!./ui/helper.html');
 const code = `
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrPasswordModule } from '@clr/angular';
+import { ClrPasswordModule } from '@clr/angular/forms/password';
 
 @Component({
   selector: 'app-example',

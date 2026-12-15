@@ -9,7 +9,9 @@ import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ClarityModule, ClrPopoverModuleNext, ClrPopoverService } from '@clr/angular';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrSelectModule } from '@clr/angular/forms/select';
+import { ClrPopoverCommonModule, ClrPopoverService } from '@clr/angular/popover/common';
 
 import { DatagridContextMenuDemo } from './datagrid-context-menu.demo';
 import { DropdownContextMenuDemo } from './dropdown-context-menu.demo';
@@ -22,9 +24,10 @@ import { SignpostContextMenuDemo } from './signpost-context-menu.demo';
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
+    ClrCheckboxModule,
+    ClrSelectModule,
     CdkTrapFocus,
-    ClrPopoverModuleNext,
+    ClrPopoverCommonModule,
     ROUTING,
     FormsModule,
     ReactiveFormsModule,

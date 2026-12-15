@@ -7,14 +7,11 @@
 
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import {
-  ClrDatagridModule,
-  ClrIcon,
-  ClrIconModule,
-  ClrIfExpanded,
-  ClrLoadingModule,
-  ClrTreeViewModule,
-} from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
+import { ClarityIcons, ClrIcon, ClrIconModule, folderOpenIcon } from '@clr/angular/icon';
+import { ClrIfExpanded } from '@clr/angular/utils/conditional';
+import { ClrLoadingModule } from '@clr/angular/utils/loading';
 import { map, Observable, tap, timer } from 'rxjs';
 
 @Component({
@@ -31,6 +28,10 @@ export class TreeDataLoadingDemo {
   appService = {
     getApps: () => timer(1000).pipe(map(() => ['App', 'App2', 'App5'])),
   };
+
+  constructor() {
+    ClarityIcons.addIcons(folderOpenIcon);
+  }
 
   fetchApps() {
     this.loading = true;

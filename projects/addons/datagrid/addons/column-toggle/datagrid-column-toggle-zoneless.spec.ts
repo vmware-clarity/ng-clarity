@@ -11,7 +11,8 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrIcon } from '@clr/angular/icon';
 
 import { DatagridColumnToggleComponent } from './datagrid-column-toggle.component';
 import { DatagridStrings } from '../../i18n/datagrid-strings.service';
@@ -37,7 +38,7 @@ describe(`Column toggle (zoneless, OnPush host)`, () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
       declarations: [ToggleHost, DatagridColumnToggleComponent],
-      imports: [CommonModule, FormsModule, OverlayModule, A11yModule, ClarityModule],
+      imports: [CommonModule, FormsModule, OverlayModule, A11yModule, ClrCheckboxModule, ClrIcon],
       providers: [DatagridStrings],
     });
     fixture = TestBed.createComponent(ToggleHost);

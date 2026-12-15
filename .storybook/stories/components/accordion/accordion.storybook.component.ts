@@ -6,7 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { ClrAccordionModule, HeadingLevel } from '@clr/angular';
+import { ClrAccordionModule } from '@clr/angular/accordion';
+import { HeadingLevel } from '@clr/angular/utils';
 import { createArray } from '@storybook-helpers/common';
 
 @Component({

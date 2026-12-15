@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrAlert, ClrAlertModule } from '@clr/angular';
+import { ClrAlert, ClrAlertModule } from '@clr/angular/emphasis/alert';
 
 import { COLOR_STATUS } from './color-status';
 import { ColorExampleItemComponent } from '../../../../shared/color-example-item/color-example-item.component';
