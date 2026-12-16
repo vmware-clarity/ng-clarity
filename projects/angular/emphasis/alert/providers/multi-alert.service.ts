@@ -27,17 +27,18 @@ export class MultiAlertService {
       if (!previous) {
         return 0;
       }
-      const currentAlert = previous.source[previous.value];
-      if (!currentAlert) {
+      const { source: oldOpenAlerts, value: oldIndex } = previous;
+      const oldCurrentAlert = oldOpenAlerts[oldIndex];
+      if (!oldCurrentAlert) {
         // the index was set before its alert was projected, so keep it
-        return previous.value;
+        return oldIndex;
       }
-      if (openAlerts.includes(currentAlert)) {
-        return openAlerts.indexOf(currentAlert);
+      if (openAlerts.includes(oldCurrentAlert)) {
+        return openAlerts.indexOf(oldCurrentAlert);
       }
-      const alertBefore = Math.max(0, previous.value - 1);
-      const lastAlert = Math.max(0, openAlerts.length - 1);
-      return Math.min(alertBefore, lastAlert);
+      const indexBefore = Math.max(0, oldIndex - 1);
+      const lastIndex = Math.max(0, openAlerts.length - 1);
+      return Math.min(indexBefore, lastIndex);
     },
   });
 
