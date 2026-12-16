@@ -17,13 +17,20 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { AppfxPropertyViewModule, PropertyViewBuilder } from '@clr/addons/property-view';
 import { ClarityModule } from '@clr/angular';
 
+import { HeaderAcceptance } from './header-acceptance';
 import { OverlayAcceptance } from './overlay-acceptance';
 import { RuntimeAcceptance } from './runtime-acceptance';
-import { StackViewAcceptance } from './stack-view-acceptance';
 
 @Component({
   selector: 'consumer-app',
-  imports: [ClarityModule, FormsModule, AppfxPropertyViewModule, OverlayAcceptance, RuntimeAcceptance],
+  imports: [
+    ClarityModule,
+    FormsModule,
+    AppfxPropertyViewModule,
+    OverlayAcceptance,
+    RuntimeAcceptance,
+    HeaderAcceptance,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h1>Built package consumer</h1>
@@ -82,6 +89,7 @@ import { StackViewAcceptance } from './stack-view-acceptance';
     <appfx-property-view [data]="properties"></appfx-property-view>
     <overlay-acceptance />
     <runtime-acceptance />
+    <header-acceptance />
   `,
 })
 class ConsumerApp {
@@ -110,15 +118,10 @@ class ConsumerApp {
 }
 
 async function main() {
-  const params = new URLSearchParams(location.search);
-  const providers = [params.get('mode') === 'zone' ? provideZoneChangeDetection() : provideZonelessChangeDetection()];
-  await bootstrapApplication(ConsumerApp, { providers });
-
-  if (params.get('suite') === 'stack-view') {
-    // A second application whose root is Eager, like an application written for Zone.js.
-    document.body.append(document.createElement('stack-view-acceptance'));
-    await bootstrapApplication(StackViewAcceptance, { providers });
-  }
+  const useZone = new URLSearchParams(location.search).get('mode') === 'zone';
+  await bootstrapApplication(ConsumerApp, {
+    providers: [useZone ? provideZoneChangeDetection() : provideZonelessChangeDetection()],
+  });
 }
 
 main().catch(error => console.error(error));
