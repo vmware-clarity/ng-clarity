@@ -5526,11 +5526,13 @@ export class ClrModal implements OnChanges, OnDestroy {
     // (undocumented)
     bypassScrollService: boolean;
     // (undocumented)
-    closable: boolean;
+    get closable(): boolean;
+    set closable(closable: boolean);
     // (undocumented)
     close(): void;
     // (undocumented)
-    closeButtonAriaLabel: string;
+    get closeButtonAriaLabel(): string;
+    set closeButtonAriaLabel(label: string);
     // (undocumented)
     commonStrings: ClrCommonStringsService;
     protected get dialogEnterClass(): string;
@@ -5543,7 +5545,8 @@ export class ClrModal implements OnChanges, OnDestroy {
     set fadeMove(move: string);
     inOverlay: boolean | undefined;
     // (undocumented)
-    labelledBy?: string | null;
+    get labelledBy(): string | null | undefined;
+    set labelledBy(labelledBy: string | null | undefined);
     // (undocumented)
     protected readonly modalContentTemplate: TemplateRef<any>;
     // (undocumented)
@@ -5557,25 +5560,37 @@ export class ClrModal implements OnChanges, OnDestroy {
     // (undocumented)
     open(): void;
     // (undocumented)
-    _open: boolean;
+    get _open(): boolean;
+    set _open(open: boolean);
     // (undocumented)
     _openChanged: EventEmitter<boolean>;
     // (undocumented)
     scrollTop(): void;
     // (undocumented)
-    size: string;
+    get size(): string;
+    set size(size: string);
     // (undocumented)
-    skipAnimation: boolean;
+    get skipAnimation(): boolean;
+    set skipAnimation(skipAnimation: boolean);
     // (undocumented)
-    staticBackdrop: boolean;
+    get staticBackdrop(): boolean;
+    set staticBackdrop(staticBackdrop: boolean);
     // (undocumented)
     stopClose: boolean;
     // (undocumented)
     title: ElementRef<HTMLElement>;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrModal, "clr-modal", never, {
-        "_open": {
-            "alias": "clrModalOpen";
+        "stopClose": {
+            "alias": "clrModalPreventClose";
+            "required": false;
+        };
+        "bypassScrollService": {
+            "alias": "clrModalOverrideScrollService";
+            "required": false;
+        };
+        "inOverlay": {
+            "alias": "clrModalInOverlay";
             "required": false;
         };
         "closable": {
@@ -5598,20 +5613,12 @@ export class ClrModal implements OnChanges, OnDestroy {
             "alias": "clrModalSkipAnimation";
             "required": false;
         };
-        "stopClose": {
-            "alias": "clrModalPreventClose";
-            "required": false;
-        };
         "labelledBy": {
             "alias": "clrModalLabelledById";
             "required": false;
         };
-        "bypassScrollService": {
-            "alias": "clrModalOverrideScrollService";
-            "required": false;
-        };
-        "inOverlay": {
-            "alias": "clrModalInOverlay";
+        "_open": {
+            "alias": "clrModalOpen";
             "required": false;
         };
     }, {
@@ -5636,9 +5643,11 @@ export class ClrModalBody implements OnDestroy {
 // @public (undocumented)
 export class ClrModalConfigurationService {
     // (undocumented)
-    backdrop: boolean;
+    get backdrop(): boolean;
+    set backdrop(backdrop: boolean);
     // (undocumented)
-    fadeMove: string;
+    get fadeMove(): string;
+    set fadeMove(fadeMove: string);
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrModalConfigurationService, never>;
     // (undocumented)
@@ -6701,11 +6710,13 @@ export class ClrSidePanel implements OnInit, OnDestroy {
     // (undocumented)
     altClose: EventEmitter<boolean>;
     // (undocumented)
-    closable: boolean;
+    get closable(): boolean;
+    set closable(value: boolean);
     // (undocumented)
     close(): void;
     // (undocumented)
-    closeButtonAriaLabel: string;
+    get closeButtonAriaLabel(): string;
+    set closeButtonAriaLabel(value: string);
     // (undocumented)
     get clrSidePanelBackdrop(): boolean;
     set clrSidePanelBackdrop(backdrop: boolean);
@@ -6717,7 +6728,8 @@ export class ClrSidePanel implements OnInit, OnDestroy {
     // (undocumented)
     handleModalOpen(open: boolean): void;
     // (undocumented)
-    labelledById?: string | null;
+    get labelledById(): string | null | undefined;
+    set labelledById(value: string | null | undefined);
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
@@ -6736,14 +6748,17 @@ export class ClrSidePanel implements OnInit, OnDestroy {
     get position(): string;
     set position(position: string);
     // (undocumented)
-    preventClose: boolean;
+    get preventClose(): boolean;
+    set preventClose(value: boolean);
     // (undocumented)
     get size(): string;
     set size(value: string);
     // (undocumented)
-    skipAnimation: boolean;
+    get skipAnimation(): boolean;
+    set skipAnimation(value: boolean);
     // (undocumented)
-    staticBackdrop: boolean;
+    get staticBackdrop(): boolean;
+    set staticBackdrop(value: boolean);
     // (undocumented)
     togglePinned(): void;
     // (undocumented)

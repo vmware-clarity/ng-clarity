@@ -32,12 +32,7 @@
             <ng-content select=".modal-title"></ng-content>
           </div>
           @if (closable) {
-          <button
-            type="button"
-            [attr.aria-label]="closeButtonAriaLabel || commonStrings.keys.close"
-            class="close"
-            (click)="close()"
-          >
+          <button type="button" [attr.aria-label]="closeButtonAriaLabel" class="close" (click)="close()">
             <cds-icon shape="window-close"></cds-icon>
           </button>
           }
