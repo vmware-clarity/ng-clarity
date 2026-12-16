@@ -2,9 +2,9 @@
  * Generated bundle index. Do not edit.
  */
 import * as i0 from "@angular/core";
-import { AfterContentInit, AfterViewInit, ChangeDetectorRef, DoCheck, ElementRef, EventEmitter, Injector, IterableDiffers, NgZone, OnDestroy, OnInit, QueryList, Renderer2, RendererFactory2, TemplateRef, TrackByFunction, ViewContainerRef } from "@angular/core";
+import { AfterContentInit, AfterViewInit, ChangeDetectorRef, DoCheck, ElementRef, EventEmitter, Injector, IterableDiffers, NgZone, OnDestroy, OnInit, QueryList, Renderer2, RendererFactory2, Signal, TemplateRef, TrackByFunction, ViewContainerRef } from "@angular/core";
 import * as i9 from "@angular/forms";
-import { ControlValueAccessor, NgControl } from "@angular/forms";
+import { AbstractControl, ControlValueAccessor, NgControl } from "@angular/forms";
 import * as i12 from "@clr/angular/forms/common";
 import { ClrAbstractContainer, ControlClassService, LayoutService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
 import * as i1 from "@clr/angular/popover/common";
@@ -36,10 +36,14 @@ export declare class ClrComboboxContainer extends ClrAbstractContainer implement
 }
 export type ClrComboboxIdentityFunction<T> = (item: T) => any;
 export type ClrComboboxResolverFunction<T> = (input: string) => T;
-declare abstract class ComboboxModel<T> {
-  model: T | T[] | null | undefined;
+declare abstract class ComboboxModel<T, M = T | T[] | null | undefined> {
   displayField?: string;
-  identityFn: ClrComboboxIdentityFunction<T>;
+  private readonly _model;
+  private readonly _identityFn;
+  get model(): M;
+  set model(model: M);
+  get identityFn(): ClrComboboxIdentityFunction<T>;
+  set identityFn(identityFn: ClrComboboxIdentityFunction<T>);
   abstract containsItem(item: T): boolean;
   abstract select(item: T): void;
   abstract unselect(item: T): void;
@@ -64,18 +68,26 @@ export declare class ClrOptionSelected<T> {
   }, {}, never, never, false, never>;
 }
 declare class OptionSelectionService<T> {
-  loading: boolean;
-  editable: boolean;
-  showSelectAll: boolean;
-  selectionModel: ComboboxModel<T>;
   inputChanged: Observable<string>;
   showAllOptions: boolean;
-  private _currentInput;
-  private _displayField?;
+  private readonly _loading;
+  private readonly _editable;
+  private readonly _showSelectAll;
+  private readonly _selectionModel;
+  private readonly _currentInput;
+  private readonly _displayField;
   private _inputChanged;
   private _selectionChanged;
   private _selectAllRequested;
   constructor();
+  get loading(): boolean;
+  set loading(value: boolean);
+  get editable(): boolean;
+  set editable(value: boolean);
+  get showSelectAll(): boolean;
+  set showSelectAll(value: boolean);
+  get selectionModel(): ComboboxModel<T>;
+  set selectionModel(model: ComboboxModel<T>);
   get displayField(): string | undefined;
   set displayField(value: string | undefined);
   get currentInput(): string;
@@ -102,8 +114,7 @@ declare class OptionSelectionService<T> {
   static ɵfac: i0.ɵɵFactoryDeclaration<OptionSelectionService<any>, never>;
   static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
-declare class SingleSelectComboboxModel<T> extends ComboboxModel<T> {
-  model: T | null | undefined;
+declare class SingleSelectComboboxModel<T> extends ComboboxModel<T, T | null | undefined> {
   containsItem(item: T): boolean;
   select(item: T): void;
   unselect(item: T): void;
@@ -112,8 +123,6 @@ declare class SingleSelectComboboxModel<T> extends ComboboxModel<T> {
   toString(displayField?: string): string;
 }
 declare class PseudoFocusModel<T> extends SingleSelectComboboxModel<T> {
-  private _focusChanged;
-  get focusChanged(): Observable<T | null>;
   select(item: T): void;
 }
 declare class ComboboxFocusHandler<T> implements OnDestroy {
@@ -173,16 +182,14 @@ export declare class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContai
   private cdr;
   private zone;
   private container;
-  placeholder: string;
   clrInputChange: EventEmitter<string>;
   clrOpenChange: import("rxjs").Observable<boolean>;
   /**
    * This output should be used to set up a live region using aria-live and populate it with updates that reflect each combobox change.
    */
-  clrSelectionChange: import("rxjs").Observable<ComboboxModel<T>>;
+  clrSelectionChange: import("rxjs").Observable<ComboboxModel<T, T | T[] | null | undefined>>;
   textbox: ElementRef<HTMLInputElement>;
   trigger: ElementRef<HTMLButtonElement>;
-  optionSelected: ClrOptionSelected<T>;
   truncationButton: ElementRef;
   wrapper: ElementRef;
   calculationPills: QueryList<ElementRef<HTMLElement>>;
@@ -191,18 +198,25 @@ export declare class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContai
   protected index: number;
   protected popoverType: ClrPopoverType;
   protected containerWidth: number | null;
-  protected selectionExpanded: boolean;
-  protected calculatedLimit: number | undefined;
-  protected shouldCalculate: boolean;
-  protected isTotalSelection: boolean;
+  private readonly _selectionExpanded;
+  private readonly _calculatedLimit;
+  private readonly _shouldCalculate;
+  private readonly _isTotalSelection;
   private resizeObserver?;
   private readonly renderInjector;
   private containerWidthChange;
-  private options;
-  private _searchText;
+  private readonly options;
+  private readonly _optionSelected;
+  private readonly _placeholder;
+  private readonly _controlState;
+  private readonly _searchText;
   private onTouchedCallback?;
   private onChangeCallback?;
   constructor(vcr: ViewContainerRef, injector: Injector, control: NgControl, renderer: Renderer2, el: ElementRef<HTMLElement>, optionSelectionService: OptionSelectionService<T>, commonStrings: ClrCommonStringsService, popoverService: ClrPopoverService, containerService: ComboboxContainerService, platformId: any, focusHandler: ComboboxFocusHandler<T>, cdr: ChangeDetectorRef, zone: NgZone, container: ClrComboboxContainer);
+  get placeholder(): string;
+  set placeholder(placeholder: string);
+  get optionSelected(): ClrOptionSelected<T> | undefined;
+  set optionSelected(optionSelected: ClrOptionSelected<T> | undefined);
   get showSelectAll(): boolean;
   set showSelectAll(value: boolean);
   get editable(): boolean;
@@ -217,17 +231,30 @@ export declare class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContai
   set searchText(text: string);
   get openState(): boolean;
   get multiSelectModel(): T[] | null | undefined;
-  get ariaControls(): string;
-  get ariaOwns(): string;
+  get ariaControls(): string | undefined;
+  get ariaOwns(): string | undefined;
   get ariaDescribedBySelection(): string;
   get displayField(): string | undefined;
   get showAllText(): string;
   get allSelectedText(): string;
   get showIndividualPills(): boolean;
   get showTruncationToggle(): boolean;
+  protected get selectionExpanded(): boolean;
+  protected set selectionExpanded(value: boolean);
+  protected get calculatedLimit(): number | undefined;
+  protected set calculatedLimit(value: number | undefined);
+  protected get shouldCalculate(): boolean;
+  protected set shouldCalculate(value: boolean);
+  protected get isTotalSelection(): boolean;
+  protected set isTotalSelection(value: boolean);
+  /**
+   * The state of this element's own control, with or without a container.
+   */
+  protected get controlState(): Signal<Pick<AbstractControl, 'disabled' | 'invalid' | 'touched'>>;
   private get disabled();
   ngAfterContentInit(): void;
   ngAfterViewInit(): void;
+  ngDoCheck(): void;
   ngOnDestroy(): void;
   clearSelection(): void;
   onKeyUp(event: KeyboardEvent): void;
@@ -242,11 +269,12 @@ export declare class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContai
   writeValue(value: T | T[]): void;
   registerOnTouched(onTouched: any): void;
   registerOnChange(onChange: any): void;
-  getActiveDescendant(): string | null;
+  getActiveDescendant(): string | null | undefined;
   setDisabledState(): void;
   onWrapperClick(event: MouseEvent): void;
   toggleSelectionExpand(): void;
   private initialiseObserver;
+  private refreshControlState;
   private calculateLimit;
   private applyLimit;
   private updateTotalSelection;
@@ -292,7 +320,7 @@ export declare class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContai
     "clrInputChange": "clrInputChange";
     "clrOpenChange": "clrOpenChange";
     "clrSelectionChange": "clrSelectionChange";
-  }, ["optionSelected", "options"], ["*"], false, [{
+  }, ["options", "optionSelected"], ["*"], false, [{
     directive: typeof i1.ClrPopoverHostDirective;
     inputs: {};
     outputs: {};
@@ -305,8 +333,8 @@ export declare class ClrOption<T> implements OnInit {
   private focusHandler;
   private optionSelectionService;
   optionProxy: OptionData<T>;
-  private _id;
-  private _value;
+  private readonly _id;
+  private readonly _value;
   constructor(elRef: ElementRef<HTMLElement>, commonStrings: ClrCommonStringsService, focusHandler: ComboboxFocusHandler<T>, optionSelectionService: OptionSelectionService<T>);
   get optionId(): string;
   set optionId(id: string);
@@ -337,12 +365,15 @@ export declare class ClrOptions<T> implements AfterViewInit, LoadingListener, On
   private focusHandler;
   private popoverService;
   private document;
-  optionsId: string;
   loading: boolean;
   _items: QueryList<ClrOption<T>>;
   private subscriptions;
   private _selectAllOption;
+  private readonly options;
+  private readonly _optionsId;
   constructor(optionSelectionService: OptionSelectionService<T>, id: number, el: ElementRef<HTMLElement>, commonStrings: ClrCommonStringsService, focusHandler: ComboboxFocusHandler<T>, popoverService: ClrPopoverService, parentHost: ElementRef<HTMLElement>, document: any);
+  get optionsId(): string;
+  set optionsId(id: string);
   set selectAllBtn(value: ElementRef);
   get items(): QueryList<ClrOption<T>>;
   set items(items: QueryList<ClrOption<T>>);
@@ -407,9 +438,11 @@ export declare class ClrOptionItems<T> implements DoCheck, OnDestroy {
   }, {}, never, never, false, never>;
 }
 export declare class ClrOptionGroup<T> {
-  label: string;
   protected clrOptionItems: ClrOptionItems<T>;
   protected labelId: string;
+  private readonly _label;
+  get label(): string;
+  set label(label: string);
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrOptionGroup<any>, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrOptionGroup<any>, "clr-option-group", never, {
     "label": {

@@ -1,7 +1,7 @@
 import * as i1$1 from "@angular/common";
 import { CommonModule, NgForOf, isPlatformBrowser } from "@angular/common";
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChild, ContentChildren, DOCUMENT, Directive, ElementRef, EventEmitter, Host, HostBinding, HostListener, Inject, Injectable, Injector, Input, IterableDiffers, NgModule, NgZone, Optional, Output, PLATFORM_ID, Renderer2, RendererFactory2, Self, TemplateRef, ViewChild, ViewChildren, ViewContainerRef, afterNextRender, booleanAttribute, inject } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChild, ContentChildren, DOCUMENT, Directive, ElementRef, EventEmitter, Host, HostBinding, HostListener, Inject, Injectable, Injector, Input, IterableDiffers, NgModule, NgZone, Optional, Output, PLATFORM_ID, Renderer2, RendererFactory2, Self, TemplateRef, ViewChild, ViewChildren, ViewContainerRef, afterNextRender, booleanAttribute, contentChild, inject, signal } from "@angular/core";
 import * as i2 from "@angular/forms";
 import { FormsModule, NgControl } from "@angular/forms";
 import * as i2$1 from "@clr/angular/forms/common";
@@ -134,7 +134,7 @@ var ClrComboboxContainer = class ClrComboboxContainer extends ClrAbstractContain
 				selector: "label",
 				inputs: ["id", "for"]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -178,7 +178,7 @@ i0.ɵɵngDeclareClassMetadata({
 				ComboboxContainerService
 			],
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -198,7 +198,23 @@ i0.ɵɵngDeclareClassMetadata({
 });
 var ComboboxModel = class {
 	constructor() {
-		this.identityFn = (item) => item;
+		this._model = signal(void 0, {
+			...ngDevMode ? { debugName: "_model" } : /* istanbul ignore next */ {},
+			equal: () => false
+		});
+		this._identityFn = signal((item) => item, ...ngDevMode ? [{ debugName: "_identityFn" }] : /* istanbul ignore next */ []);
+	}
+	get model() {
+		return this._model();
+	}
+	set model(model) {
+		this._model.set(model);
+	}
+	get identityFn() {
+		return this._identityFn();
+	}
+	set identityFn(identityFn) {
+		this._identityFn.set(identityFn);
 	}
 };
 var MultiSelectComboboxModel = class extends ComboboxModel {
@@ -241,15 +257,16 @@ var MultiSelectComboboxModel = class extends ComboboxModel {
 	}
 	addItem(item) {
 		if (!this.containsItem(item)) {
-			this.model = this.model || [];
-			this.model.push(item);
+			const model = this.model || [];
+			model.push(item);
+			this.model = model;
 		}
 	}
 	removeItem(item) {
 		if (this.model === null || this.model === void 0) return;
 		const index = this.model.findIndex((m) => this.identityFn(m) === this.identityFn(item));
 		if (index > -1) this.model.splice(index, 1);
-		if (this.model.length === 0) this.model = null;
+		this.model = this.model.length ? this.model : null;
 	}
 };
 var SingleSelectComboboxModel = class extends ComboboxModel {
@@ -323,11 +340,13 @@ i0.ɵɵngDeclareClassMetadata({
 });
 var OptionSelectionService = class OptionSelectionService {
 	constructor() {
-		this.loading = false;
-		this.editable = false;
-		this.showSelectAll = false;
 		this.showAllOptions = true;
-		this._currentInput = "";
+		this._loading = signal(false, ...ngDevMode ? [{ debugName: "_loading" }] : /* istanbul ignore next */ []);
+		this._editable = signal(false, ...ngDevMode ? [{ debugName: "_editable" }] : /* istanbul ignore next */ []);
+		this._showSelectAll = signal(false, ...ngDevMode ? [{ debugName: "_showSelectAll" }] : /* istanbul ignore next */ []);
+		this._selectionModel = signal(void 0, ...ngDevMode ? [{ debugName: "_selectionModel" }] : /* istanbul ignore next */ []);
+		this._currentInput = signal("", ...ngDevMode ? [{ debugName: "_currentInput" }] : /* istanbul ignore next */ []);
+		this._displayField = signal(void 0, ...ngDevMode ? [{ debugName: "_displayField" }] : /* istanbul ignore next */ []);
 		this._inputChanged = new BehaviorSubject("");
 		this._selectionChanged = new ReplaySubject(1);
 		this._selectAllRequested = new Subject();
@@ -335,19 +354,43 @@ var OptionSelectionService = class OptionSelectionService {
 		this._identityFn = (item) => item;
 		this.inputChanged = this._inputChanged.asObservable();
 	}
+	get loading() {
+		return this._loading();
+	}
+	set loading(value) {
+		this._loading.set(value);
+	}
+	get editable() {
+		return this._editable();
+	}
+	set editable(value) {
+		this._editable.set(value);
+	}
+	get showSelectAll() {
+		return this._showSelectAll();
+	}
+	set showSelectAll(value) {
+		this._showSelectAll.set(value);
+	}
+	get selectionModel() {
+		return this._selectionModel();
+	}
+	set selectionModel(model) {
+		this._selectionModel.set(model);
+	}
 	get displayField() {
-		return this._displayField;
+		return this._displayField();
 	}
 	set displayField(value) {
-		this._displayField = value;
+		this._displayField.set(value);
 		if (this.selectionModel) this.selectionModel.displayField = value;
 	}
 	get currentInput() {
-		return this._currentInput;
+		return this._currentInput();
 	}
 	set currentInput(input) {
 		if (input === "" && !this.multiselectable) this.setSelectionValue(null);
-		this._currentInput = input;
+		this._currentInput.set(input);
 		this._inputChanged.next(input);
 	}
 	get selectionChanged() {
@@ -454,18 +497,8 @@ i0.ɵɵngDeclareClassMetadata({
 	ctorParameters: () => []
 });
 var PseudoFocusModel = class extends SingleSelectComboboxModel {
-	constructor() {
-		super(...arguments);
-		this._focusChanged = new BehaviorSubject(null);
-	}
-	get focusChanged() {
-		return this._focusChanged.asObservable();
-	}
 	select(item) {
-		if (this.model !== item) {
-			this.model = item;
-			this._focusChanged.next(item);
-		}
+		if (this.model !== item) this.model = item;
 	}
 };
 var ComboboxFocusHandler = class ComboboxFocusHandler {
@@ -673,20 +706,22 @@ var ClrOption = class ClrOption {
 		this.focusHandler = focusHandler;
 		this.optionSelectionService = optionSelectionService;
 		this.optionProxy = new OptionData(null, null);
+		this._id = signal("", ...ngDevMode ? [{ debugName: "_id" }] : /* istanbul ignore next */ []);
+		this._value = signal(void 0, ...ngDevMode ? [{ debugName: "_value" }] : /* istanbul ignore next */ []);
 		this.optionProxy.el = elRef.nativeElement;
 	}
 	get optionId() {
-		return this._id;
+		return this._id();
 	}
 	set optionId(id) {
-		this._id = id;
-		this.optionProxy.id = this._id;
+		this._id.set(id);
+		this.optionProxy.id = id;
 	}
 	get value() {
-		return this._value;
+		return this._value();
 	}
 	set value(value) {
-		this._value = value;
+		this._value.set(value);
 		this.optionProxy.value = value;
 	}
 	get selected() {
@@ -696,10 +731,7 @@ var ClrOption = class ClrOption {
 		return this.focusHandler.pseudoFocus.containsItem(this.optionProxy);
 	}
 	ngOnInit() {
-		if (!this._id) {
-			this._id = "clr-option-" + uniqueIdFactory();
-			this.optionProxy.id = this._id;
-		}
+		if (!this.optionId) this.optionId = "clr-option-" + uniqueIdFactory();
 	}
 	onClick(event) {
 		event.stopPropagation();
@@ -753,7 +785,7 @@ var ClrOption = class ClrOption {
     }
   `,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -779,7 +811,7 @@ i0.ɵɵngDeclareClassMetadata({
 				"[attr.id]": "optionId"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -822,11 +854,18 @@ var ClrOptions = class ClrOptions {
 		this.focusHandler = focusHandler;
 		this.popoverService = popoverService;
 		this.document = document;
-		this.optionsId = "clr-options-" + nbOptionsComponents++;
 		this.loading = false;
 		this.subscriptions = [];
 		this._selectAllOption = null;
+		this.options = signal([], ...ngDevMode ? [{ debugName: "options" }] : /* istanbul ignore next */ []);
+		this._optionsId = signal("clr-options-" + nbOptionsComponents++, ...ngDevMode ? [{ debugName: "_optionsId" }] : /* istanbul ignore next */ []);
 		if (!parentHost) throw new Error("clr-options should only be used inside of a clr-combobox");
+	}
+	get optionsId() {
+		return this._optionsId();
+	}
+	set optionsId(id) {
+		this._optionsId.set(id);
 	}
 	set selectAllBtn(value) {
 		if (value) {
@@ -840,10 +879,11 @@ var ClrOptions = class ClrOptions {
 	}
 	set items(items) {
 		this._items = items;
+		this.options.set(items.toArray());
 		this.updateFocusableItems();
 	}
 	get emptyOptions() {
-		return !this.optionSelectionService.loading && this.items.length === 0;
+		return !this.optionSelectionService.loading && this.options().length === 0;
 	}
 	get editable() {
 		return this.optionSelectionService.editable;
@@ -852,11 +892,11 @@ var ClrOptions = class ClrOptions {
 		return `${this.optionsId}-no-results`;
 	}
 	get showSelectAll() {
-		return this.optionSelectionService.showSelectAll && this.optionSelectionService.multiselectable && !this.optionSelectionService.loading && this.items.length > 0;
+		return this.optionSelectionService.showSelectAll && this.optionSelectionService.multiselectable && !this.optionSelectionService.loading && this.options().length > 0;
 	}
 	get allVisibleSelected() {
-		if (!this.items || this.items.length === 0) return false;
-		return this.optionSelectionService.containsAll(this.items.map((option) => option.value));
+		const options = this.options();
+		return options.length > 0 && this.optionSelectionService.containsAll(options.map((option) => option.value));
 	}
 	get isSelectAllFocused() {
 		return this.focusHandler.pseudoFocus.model?.id === SELECT_ALL_ID;
@@ -866,7 +906,7 @@ var ClrOptions = class ClrOptions {
 			event.stopPropagation();
 			this.focusHandler.focusInput();
 		}
-		const visibleValues = this.items.map((option) => option.value);
+		const visibleValues = this.options().map((option) => option.value);
 		if (this.allVisibleSelected) this.optionSelectionService.unselectMany(visibleValues);
 		else this.optionSelectionService.selectMany(visibleValues);
 	}
@@ -1001,7 +1041,7 @@ var ClrOptions = class ClrOptions {
 					"clrMedium"
 				]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -1065,7 +1105,7 @@ i0.ɵɵngDeclareClassMetadata({
 				"[id]": "optionsId"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -1111,6 +1151,11 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}
 });
+const NO_COMBOBOX_CONTROL_STATE = {
+	disabled: false,
+	invalid: false,
+	touched: false
+};
 var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 	constructor(vcr, injector, control, renderer, el, optionSelectionService, commonStrings, popoverService, containerService, platformId, focusHandler, cdr, zone, container) {
 		super(vcr, ClrComboboxContainer, injector, control, renderer, el);
@@ -1126,7 +1171,6 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 		this.cdr = cdr;
 		this.zone = zone;
 		this.container = container;
-		this.placeholder = "";
 		this.clrInputChange = new EventEmitter(false);
 		this.clrOpenChange = this.popoverService.openChange;
 		this.clrSelectionChange = this.optionSelectionService.selectionChanged;
@@ -1135,14 +1179,31 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 		this.index = 1;
 		this.popoverType = ClrPopoverType.DROPDOWN;
 		this.containerWidth = null;
-		this.selectionExpanded = false;
-		this.shouldCalculate = true;
-		this.isTotalSelection = false;
+		this._selectionExpanded = signal(false, ...ngDevMode ? [{ debugName: "_selectionExpanded" }] : /* istanbul ignore next */ []);
+		this._calculatedLimit = signal(void 0, ...ngDevMode ? [{ debugName: "_calculatedLimit" }] : /* istanbul ignore next */ []);
+		this._shouldCalculate = signal(true, ...ngDevMode ? [{ debugName: "_shouldCalculate" }] : /* istanbul ignore next */ []);
+		this._isTotalSelection = signal(false, ...ngDevMode ? [{ debugName: "_isTotalSelection" }] : /* istanbul ignore next */ []);
 		this.renderInjector = inject(Injector);
 		this.containerWidthChange = new Subject();
-		this._searchText = "";
+		this.options = contentChild(ClrOptions, ...ngDevMode ? [{ debugName: "options" }] : /* istanbul ignore next */ []);
+		this._optionSelected = signal(void 0, ...ngDevMode ? [{ debugName: "_optionSelected" }] : /* istanbul ignore next */ []);
+		this._placeholder = signal("", ...ngDevMode ? [{ debugName: "_placeholder" }] : /* istanbul ignore next */ []);
+		this._controlState = signal(NO_COMBOBOX_CONTROL_STATE, ...ngDevMode ? [{ debugName: "_controlState" }] : /* istanbul ignore next */ []);
+		this._searchText = signal("", ...ngDevMode ? [{ debugName: "_searchText" }] : /* istanbul ignore next */ []);
 		if (control) control.valueAccessor = this;
 		this.multiSelect = false;
+	}
+	get placeholder() {
+		return this._placeholder();
+	}
+	set placeholder(placeholder) {
+		this._placeholder.set(placeholder);
+	}
+	get optionSelected() {
+		return this._optionSelected();
+	}
+	set optionSelected(optionSelected) {
+		this._optionSelected.set(optionSelected);
 	}
 	get showSelectAll() {
 		return this.optionSelectionService.showSelectAll;
@@ -1178,12 +1239,12 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 		super.id = id;
 	}
 	get searchText() {
-		return this._searchText;
+		return this._searchText();
 	}
 	set searchText(text) {
-		if (text !== this._searchText) {
+		if (text !== this._searchText()) {
 			if (this.popoverService.open) this.optionSelectionService.showAllOptions = false;
-			this._searchText = text;
+			this._searchText.set(text);
 			this.clrInputChange.emit(this.searchText);
 		}
 		this.optionSelectionService.currentInput = this.searchText;
@@ -1196,10 +1257,10 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 		return this.optionSelectionService.selectionModel.model;
 	}
 	get ariaControls() {
-		return this.options?.optionsId;
+		return this.options()?.optionsId;
 	}
 	get ariaOwns() {
-		return this.options?.optionsId;
+		return this.options()?.optionsId;
 	}
 	get ariaDescribedBySelection() {
 		return "selection-" + this.id;
@@ -1219,6 +1280,33 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 	get showTruncationToggle() {
 		return this.selectionExpanded || this.isTotalSelection || this.calculatedLimit !== void 0 && this.calculatedLimit < (this.multiSelectModel?.length ?? 0);
 	}
+	get selectionExpanded() {
+		return this._selectionExpanded();
+	}
+	set selectionExpanded(value) {
+		this._selectionExpanded.set(value);
+	}
+	get calculatedLimit() {
+		return this._calculatedLimit();
+	}
+	set calculatedLimit(value) {
+		this._calculatedLimit.set(value);
+	}
+	get shouldCalculate() {
+		return this._shouldCalculate();
+	}
+	set shouldCalculate(value) {
+		this._shouldCalculate.set(value);
+	}
+	get isTotalSelection() {
+		return this._isTotalSelection();
+	}
+	set isTotalSelection(value) {
+		this._isTotalSelection.set(value);
+	}
+	get controlState() {
+		return this._controlState.asReadonly();
+	}
 	get disabled() {
 		return this.control?.disabled;
 	}
@@ -1235,6 +1323,10 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 			this.initialiseObserver();
 		}
 	}
+	ngDoCheck() {
+		super.ngDoCheck();
+		this.refreshControlState();
+	}
 	ngOnDestroy() {
 		super.ngOnDestroy();
 		if (this.resizeObserver) this.resizeObserver.disconnect();
@@ -1248,7 +1340,7 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 			const multiModel = this.optionSelectionService.selectionModel.model;
 			switch (event.key) {
 				case Keys.Backspace:
-					if (!this._searchText.length) {
+					if (!this.searchText.length) {
 						if (multiModel && multiModel.length > 0) {
 							const lastItem = multiModel[multiModel.length - 1];
 							this.control?.control?.markAsTouched();
@@ -1256,8 +1348,8 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 						}
 					}
 					break;
-				case Keys.Enter: if (this.editable && this._searchText.length > 0 && this.options.emptyOptions && this.optionSelectionService.editableResolver) {
-					const parsedInput = this.optionSelectionService.editableResolver(this._searchText);
+				case Keys.Enter: if (this.editable && this.searchText.length > 0 && this.options()?.emptyOptions && this.optionSelectionService.editableResolver) {
+					const parsedInput = this.optionSelectionService.editableResolver(this.searchText);
 					this.control?.control?.markAsTouched();
 					this.optionSelectionService.select(parsedInput);
 					this.searchText = "";
@@ -1279,7 +1371,7 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 		if (!this.disabled) this.optionSelectionService.unselect(item);
 	}
 	onBlur(event) {
-		if (!event.relatedTarget || !this.options.el?.nativeElement.contains(event.relatedTarget)) {
+		if (!event.relatedTarget || !this.options()?.el.nativeElement.contains(event.relatedTarget)) {
 			this.onTouchedCallback?.();
 			this.triggerValidation();
 			this.focused = false;
@@ -1290,8 +1382,8 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 		this.cdr.detectChanges();
 	}
 	onChange() {
-		if (this.editable && !this.multiSelect && this.options.emptyOptions && this.optionSelectionService.editableResolver) {
-			const parsedInput = this.optionSelectionService.editableResolver(this._searchText);
+		if (this.editable && !this.multiSelect && this.options()?.emptyOptions && this.optionSelectionService.editableResolver) {
+			const parsedInput = this.optionSelectionService.editableResolver(this.searchText);
 			this.optionSelectionService.setSelectionValue(parsedInput);
 		}
 	}
@@ -1314,7 +1406,7 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 	}
 	getActiveDescendant() {
 		const model = this.focusHandler.pseudoFocus.model;
-		return model ? model.id : this.options?.noResultsElementId;
+		return model ? model.id : this.options()?.noResultsElementId;
 	}
 	setDisabledState() {}
 	onWrapperClick(event) {
@@ -1323,7 +1415,7 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 		if (this.editable || !this.editable && this.trigger.nativeElement.contains(event.target)) this.popoverService.toggleWithEvent(event);
 	}
 	toggleSelectionExpand() {
-		this.selectionExpanded = !this.selectionExpanded;
+		this._selectionExpanded.update((expanded) => !expanded);
 		if (this.selectionExpanded) this.applyLimit(this.multiSelectModel?.length);
 		else this.containerWidthChange.next(this.containerWidth);
 	}
@@ -1350,8 +1442,18 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 		this.resizeObserver.observe(container);
 		this.resizeObserver.observe(this.wrapper.nativeElement);
 	}
+	refreshControlState() {
+		const control = this.control?.control;
+		if (!control) return;
+		const current = this._controlState();
+		if (current.disabled !== control.disabled || current.invalid !== control.invalid || current.touched !== control.touched) this._controlState.set({
+			disabled: control.disabled,
+			invalid: control.invalid,
+			touched: control.touched
+		});
+	}
 	calculateLimit() {
-		this.shouldCalculate = true;
+		this._shouldCalculate.set(true);
 		this.cdr.detectChanges();
 		if (!this.calculationPills || this.calculationPills.length === 0) {
 			this.applyLimit();
@@ -1375,26 +1477,25 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 	}
 	applyLimit(limit) {
 		this.zone.run(() => {
-			this.calculatedLimit = limit === 0 ? 1 : limit;
-			this.shouldCalculate = false;
-			this.cdr.markForCheck();
+			this._calculatedLimit.set(limit === 0 ? 1 : limit);
+			this._shouldCalculate.set(false);
 		});
 	}
 	updateTotalSelection() {
 		if (!this.multiSelect || !this.multiSelectModel?.length) {
-			this.isTotalSelection = false;
+			this._isTotalSelection.set(false);
 			return;
 		}
-		if (!this.options?.items?.length) return;
-		this.isTotalSelection = this.optionSelectionService.containsAll(this.options.items.map((option) => option.value));
+		const options = this.options()?.items;
+		if (!options?.length) return;
+		this._isTotalSelection.set(this.optionSelectionService.containsAll(options.map((option) => option.value)));
 	}
 	initializeSubscriptions() {
-		this.subscriptions.push(this.focusHandler.pseudoFocus.focusChanged.subscribe(() => this.cdr.markForCheck()));
 		this.subscriptions.push(this.optionSelectionService.selectionChanged.subscribe((newSelection) => {
 			this.updateInputValue(newSelection);
 			if (newSelection.isEmpty()) {
-				this.selectionExpanded = false;
-				this.isTotalSelection = false;
+				this._selectionExpanded.set(false);
+				this._isTotalSelection.set(false);
 			} else {
 				if (!this.multiSelect) this.popoverService.open = false;
 				this.updateTotalSelection();
@@ -1405,7 +1506,6 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 			if (this.multiSelect) afterNextRender(() => this.popoverService?.updatePosition(), { injector: this.renderInjector });
 		}));
 		this.subscriptions.push(this.popoverService.openChange.subscribe((open) => {
-			this.cdr.markForCheck();
 			if (this.editable && !this.multiSelect) {
 				if (this.searchText) {
 					this.optionSelectionService.showAllOptions = false;
@@ -1499,7 +1599,7 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 				listeners: { "keydown": "onKeyUp($event)" },
 				properties: {
 					"class.clr-combobox": "true",
-					"class.clr-combobox-disabled": "control?.disabled"
+					"class.clr-combobox-disabled": "controlState().disabled"
 				}
 			},
 			providers: [
@@ -1513,14 +1613,15 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 				COMBOBOX_FOCUS_HANDLER_PROVIDER
 			],
 			queries: [{
-				propertyName: "optionSelected",
-				first: true,
-				predicate: ClrOptionSelected,
-				descendants: true
-			}, {
 				propertyName: "options",
 				first: true,
 				predicate: ClrOptions,
+				descendants: true,
+				isSignal: true
+			}, {
+				propertyName: "optionSelected",
+				first: true,
+				predicate: ClrOptionSelected,
 				descendants: true
 			}],
 			viewQueries: [
@@ -1558,7 +1659,7 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 			usesInheritance: true,
 			hostDirectives: [{ directive: ClrPopoverHostDirective }],
 			ngImport: i0,
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<!-- The (click) handler is needed to auto-focus on input field which can not currently occupy the whole\nwidth of the component, after being wrapped to a new line -->\n<div\n  #wrapper\n  class=\"clr-combobox-wrapper\"\n  clrPopoverOrigin\n  (click)=\"onWrapperClick($event)\"\n  [class.multi]=\"multiSelect\"\n  [class.invalid]=\"(control?.control?.touched && control?.invalid)\"\n  [class.disabled]=\"control?.disabled\"\n>\n  @if (multiSelect && multiSelectModel && multiSelectModel.length > 0) {\n  <span\n    role=\"grid\"\n    clrRovingTabindex\n    [clrRovingTabindexDisabled]=\"!!control?.disabled\"\n    clrDirection=\"both\"\n    [attr.aria-label]=\"getSelectionAriaLabel()\"\n    [attr.aria-disabled]=\"control?.disabled? true: null\"\n    class=\"clr-combobox-pills\"\n  >\n    <ng-template #pillTemplate let-item let-i=\"index\">\n      <span class=\"label label-combobox-pill\" role=\"row\">\n        <span role=\"gridcell\">\n          <span class=\"clr-combobox-pill-content\" clrKeyFocusItem>\n            @if (optionSelected) {\n            <ng-container\n              [ngTemplateOutlet]=\"optionSelected.template\"\n              [ngTemplateOutletContext]=\"{$implicit: item}\"\n            ></ng-container>\n            }\n          </span>\n        </span>\n        <span role=\"gridcell\">\n          <button\n            clrKeyFocusItem\n            type=\"button\"\n            class=\"clr-combobox-remove-btn\"\n            [disabled]=\"control?.disabled ? true : null\"\n            [attr.aria-label]=\"commonStrings.keys.comboboxDelete + ' ' + optionSelectionService.selectionModel.toString(displayField, i)\"\n            (click)=\"unselect(item)\"\n          >\n            <cds-icon shape=\"window-close\" size=\"12\"></cds-icon>\n          </button>\n        </span>\n      </span>\n    </ng-template>\n\n    @if (showSelectAll) { @if (isTotalSelection && !selectionExpanded) {\n    <span class=\"label label-combobox-pill\" role=\"row\">\n      <span role=\"gridcell\">\n        <span class=\"clr-combobox-pill-content\" clrKeyFocusItem>{{ allSelectedText }}</span>\n      </span>\n      <span role=\"gridcell\">\n        <button\n          clrKeyFocusItem\n          type=\"button\"\n          class=\"clr-combobox-remove-btn\"\n          (click)=\"clearSelection()\"\n          [attr.aria-label]=\"commonStrings.keys.comboboxUnselectAll\"\n        >\n          <cds-icon shape=\"window-close\" size=\"12\"></cds-icon>\n        </button>\n      </span>\n    </span>\n    } @if (showIndividualPills) { @for (item of multiSelectModel | slice:0:calculatedLimit; track item; let i = $index)\n    {\n    <ng-container\n      [ngTemplateOutlet]=\"pillTemplate\"\n      [ngTemplateOutletContext]=\"{$implicit: item, index: i}\"\n    ></ng-container>\n    } } @if (showTruncationToggle) {\n    <span role=\"row\" class=\"label label-combobox-pill clr-combobox-truncation-row\">\n      <span role=\"gridcell\" class=\"clr-combobox-truncation-cell\">\n        <span class=\"clr-combobox-pill-content\">\n          <button\n            #truncationButton\n            clrKeyFocusItem\n            type=\"button\"\n            class=\"btn btn-link clr-combobox-show-more-btn\"\n            (click)=\"toggleSelectionExpand()\"\n            [attr.aria-expanded]=\"selectionExpanded\"\n            [attr.aria-controls]=\"'expanded-selection-' + id\"\n          >\n            @if (!selectionExpanded) { {{ showAllText }} } @else { {{ commonStrings.keys.comboboxShowLess }} }\n          </button>\n        </span>\n      </span>\n    </span>\n    } } @else { @for (item of multiSelectModel; track item; let i = $index) {\n    <ng-container\n      [ngTemplateOutlet]=\"pillTemplate\"\n      [ngTemplateOutletContext]=\"{$implicit: item, index: i}\"\n    ></ng-container>\n    } }\n  </span>\n\n  @if (showSelectAll && shouldCalculate) {\n  <span class=\"clr-combobox-pills-calculation\" aria-hidden=\"true\">\n    @for (item of multiSelectModel; track item) {\n    <span class=\"label label-combobox-pill\" #pill>\n      <span class=\"clr-combobox-pill-content\">\n        @if (optionSelected) {\n        <ng-container\n          [ngTemplateOutlet]=\"optionSelected.template\"\n          [ngTemplateOutletContext]=\"{$implicit: item}\"\n        ></ng-container>\n        }\n      </span>\n      <button type=\"button\" class=\"clr-combobox-remove-btn\" tabindex=\"-1\">\n        <cds-icon shape=\"window-close\" size=\"12\"></cds-icon>\n      </button>\n    </span>\n    }\n  </span>\n  } }\n\n  <input\n    #textboxInput\n    type=\"text\"\n    role=\"combobox\"\n    [id]=\"inputId()\"\n    class=\"clr-input clr-combobox-input\"\n    [(ngModel)]=\"searchText\"\n    (blur)=\"onBlur($event)\"\n    (focus)=\"onFocus()\"\n    (change)=\"onChange()\"\n    [attr.aria-expanded]=\"openState\"\n    [attr.aria-owns]=\"ariaOwns\"\n    aria-haspopup=\"listbox\"\n    aria-autocomplete=\"list\"\n    autocomplete=\"off\"\n    [attr.aria-invalid]=\"control?.invalid? true: null\"\n    [disabled]=\"!!control?.disabled\"\n    [attr.aria-activedescendant]=\"getActiveDescendant()\"\n    [attr.placeholder]=\"placeholder\"\n  />\n\n  <!-- No click handler, as it uses the handler on the .clr-combobox-wrapper -->\n  <button\n    #trigger\n    type=\"button\"\n    class=\"clr-combobox-trigger\"\n    tabindex=\"-1\"\n    [disabled]=\"control?.disabled || null\"\n    [attr.aria-label]=\"commonStrings.keys.comboboxOpen\"\n  >\n    <cds-icon shape=\"angle\" direction=\"down\"></cds-icon>\n  </button>\n\n  <div class=\"clr-focus-indicator\" [class.clr-focus]=\"focused\"></div>\n</div>\n\n<!-- Both close handlers are handled manually.\n'outsideClickToClose' has complex handling that's necessary\nto be manual due to the component architecture -->\n<div role=\"dialog\" *clrPopoverContent=\"openState; at popoverPosition; type: popoverType;\">\n  <ng-content></ng-content>\n</div>\n",
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<!-- The (click) handler is needed to auto-focus on input field which can not currently occupy the whole\nwidth of the component, after being wrapped to a new line -->\n<div\n  #wrapper\n  class=\"clr-combobox-wrapper\"\n  clrPopoverOrigin\n  (click)=\"onWrapperClick($event)\"\n  [class.multi]=\"multiSelect\"\n  [class.invalid]=\"controlState().touched && controlState().invalid\"\n  [class.disabled]=\"controlState().disabled\"\n>\n  @if (multiSelect && multiSelectModel && multiSelectModel.length > 0) {\n  <span\n    role=\"grid\"\n    clrRovingTabindex\n    [clrRovingTabindexDisabled]=\"controlState().disabled\"\n    clrDirection=\"both\"\n    [attr.aria-label]=\"getSelectionAriaLabel()\"\n    [attr.aria-disabled]=\"controlState().disabled ? true : null\"\n    class=\"clr-combobox-pills\"\n  >\n    <ng-template #pillTemplate let-item let-i=\"index\">\n      <span class=\"label label-combobox-pill\" role=\"row\">\n        <span role=\"gridcell\">\n          <span class=\"clr-combobox-pill-content\" clrKeyFocusItem>\n            @if (optionSelected) {\n            <ng-container\n              [ngTemplateOutlet]=\"optionSelected.template\"\n              [ngTemplateOutletContext]=\"{$implicit: item}\"\n            ></ng-container>\n            }\n          </span>\n        </span>\n        <span role=\"gridcell\">\n          <button\n            clrKeyFocusItem\n            type=\"button\"\n            class=\"clr-combobox-remove-btn\"\n            [disabled]=\"controlState().disabled\"\n            [attr.aria-label]=\"commonStrings.keys.comboboxDelete + ' ' + optionSelectionService.selectionModel.toString(displayField, i)\"\n            (click)=\"unselect(item)\"\n          >\n            <cds-icon shape=\"window-close\" size=\"12\"></cds-icon>\n          </button>\n        </span>\n      </span>\n    </ng-template>\n\n    @if (showSelectAll) { @if (isTotalSelection && !selectionExpanded) {\n    <span class=\"label label-combobox-pill\" role=\"row\">\n      <span role=\"gridcell\">\n        <span class=\"clr-combobox-pill-content\" clrKeyFocusItem>{{ allSelectedText }}</span>\n      </span>\n      <span role=\"gridcell\">\n        <button\n          clrKeyFocusItem\n          type=\"button\"\n          class=\"clr-combobox-remove-btn\"\n          (click)=\"clearSelection()\"\n          [attr.aria-label]=\"commonStrings.keys.comboboxUnselectAll\"\n        >\n          <cds-icon shape=\"window-close\" size=\"12\"></cds-icon>\n        </button>\n      </span>\n    </span>\n    } @if (showIndividualPills) { @for (item of multiSelectModel | slice:0:calculatedLimit; track item; let i = $index)\n    {\n    <ng-container\n      [ngTemplateOutlet]=\"pillTemplate\"\n      [ngTemplateOutletContext]=\"{$implicit: item, index: i}\"\n    ></ng-container>\n    } } @if (showTruncationToggle) {\n    <span role=\"row\" class=\"label label-combobox-pill clr-combobox-truncation-row\">\n      <span role=\"gridcell\" class=\"clr-combobox-truncation-cell\">\n        <span class=\"clr-combobox-pill-content\">\n          <button\n            #truncationButton\n            clrKeyFocusItem\n            type=\"button\"\n            class=\"btn btn-link clr-combobox-show-more-btn\"\n            (click)=\"toggleSelectionExpand()\"\n            [attr.aria-expanded]=\"selectionExpanded\"\n            [attr.aria-controls]=\"'expanded-selection-' + id\"\n          >\n            @if (!selectionExpanded) { {{ showAllText }} } @else { {{ commonStrings.keys.comboboxShowLess }} }\n          </button>\n        </span>\n      </span>\n    </span>\n    } } @else { @for (item of multiSelectModel; track item; let i = $index) {\n    <ng-container\n      [ngTemplateOutlet]=\"pillTemplate\"\n      [ngTemplateOutletContext]=\"{$implicit: item, index: i}\"\n    ></ng-container>\n    } }\n  </span>\n\n  @if (showSelectAll && shouldCalculate) {\n  <span class=\"clr-combobox-pills-calculation\" aria-hidden=\"true\">\n    @for (item of multiSelectModel; track item) {\n    <span class=\"label label-combobox-pill\" #pill>\n      <span class=\"clr-combobox-pill-content\">\n        @if (optionSelected) {\n        <ng-container\n          [ngTemplateOutlet]=\"optionSelected.template\"\n          [ngTemplateOutletContext]=\"{$implicit: item}\"\n        ></ng-container>\n        }\n      </span>\n      <button type=\"button\" class=\"clr-combobox-remove-btn\" tabindex=\"-1\">\n        <cds-icon shape=\"window-close\" size=\"12\"></cds-icon>\n      </button>\n    </span>\n    }\n  </span>\n  } }\n\n  <input\n    #textboxInput\n    type=\"text\"\n    role=\"combobox\"\n    [id]=\"inputId()\"\n    class=\"clr-input clr-combobox-input\"\n    [(ngModel)]=\"searchText\"\n    (blur)=\"onBlur($event)\"\n    (focus)=\"onFocus()\"\n    (change)=\"onChange()\"\n    [attr.aria-expanded]=\"openState\"\n    [attr.aria-owns]=\"ariaOwns\"\n    aria-haspopup=\"listbox\"\n    aria-autocomplete=\"list\"\n    autocomplete=\"off\"\n    [attr.aria-invalid]=\"controlState().invalid ? true : null\"\n    [disabled]=\"controlState().disabled\"\n    [attr.aria-activedescendant]=\"getActiveDescendant()\"\n    [attr.placeholder]=\"placeholder\"\n  />\n\n  <!-- No click handler, as it uses the handler on the .clr-combobox-wrapper -->\n  <button\n    #trigger\n    type=\"button\"\n    class=\"clr-combobox-trigger\"\n    tabindex=\"-1\"\n    [disabled]=\"controlState().disabled || null\"\n    [attr.aria-label]=\"commonStrings.keys.comboboxOpen\"\n  >\n    <cds-icon shape=\"angle\" direction=\"down\"></cds-icon>\n  </button>\n\n  <div class=\"clr-focus-indicator\" [class.clr-focus]=\"focused\"></div>\n</div>\n\n<!-- Both close handlers are handled manually.\n'outsideClickToClose' has complex handling that's necessary\nto be manual due to the component architecture -->\n<div role=\"dialog\" *clrPopoverContent=\"openState; at popoverPosition; type: popoverType;\">\n  <ng-content></ng-content>\n</div>\n",
 			dependencies: [
 				{
 					kind: "directive",
@@ -1645,7 +1746,7 @@ var ClrCombobox = class ClrCombobox extends WrappedFormControl {
 					name: "slice"
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -1671,11 +1772,11 @@ i0.ɵɵngDeclareClassMetadata({
 			hostDirectives: [ClrPopoverHostDirective],
 			host: {
 				"[class.clr-combobox]": "true",
-				"[class.clr-combobox-disabled]": "control?.disabled"
+				"[class.clr-combobox-disabled]": "controlState().disabled"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<!-- The (click) handler is needed to auto-focus on input field which can not currently occupy the whole\nwidth of the component, after being wrapped to a new line -->\n<div\n  #wrapper\n  class=\"clr-combobox-wrapper\"\n  clrPopoverOrigin\n  (click)=\"onWrapperClick($event)\"\n  [class.multi]=\"multiSelect\"\n  [class.invalid]=\"(control?.control?.touched && control?.invalid)\"\n  [class.disabled]=\"control?.disabled\"\n>\n  @if (multiSelect && multiSelectModel && multiSelectModel.length > 0) {\n  <span\n    role=\"grid\"\n    clrRovingTabindex\n    [clrRovingTabindexDisabled]=\"!!control?.disabled\"\n    clrDirection=\"both\"\n    [attr.aria-label]=\"getSelectionAriaLabel()\"\n    [attr.aria-disabled]=\"control?.disabled? true: null\"\n    class=\"clr-combobox-pills\"\n  >\n    <ng-template #pillTemplate let-item let-i=\"index\">\n      <span class=\"label label-combobox-pill\" role=\"row\">\n        <span role=\"gridcell\">\n          <span class=\"clr-combobox-pill-content\" clrKeyFocusItem>\n            @if (optionSelected) {\n            <ng-container\n              [ngTemplateOutlet]=\"optionSelected.template\"\n              [ngTemplateOutletContext]=\"{$implicit: item}\"\n            ></ng-container>\n            }\n          </span>\n        </span>\n        <span role=\"gridcell\">\n          <button\n            clrKeyFocusItem\n            type=\"button\"\n            class=\"clr-combobox-remove-btn\"\n            [disabled]=\"control?.disabled ? true : null\"\n            [attr.aria-label]=\"commonStrings.keys.comboboxDelete + ' ' + optionSelectionService.selectionModel.toString(displayField, i)\"\n            (click)=\"unselect(item)\"\n          >\n            <cds-icon shape=\"window-close\" size=\"12\"></cds-icon>\n          </button>\n        </span>\n      </span>\n    </ng-template>\n\n    @if (showSelectAll) { @if (isTotalSelection && !selectionExpanded) {\n    <span class=\"label label-combobox-pill\" role=\"row\">\n      <span role=\"gridcell\">\n        <span class=\"clr-combobox-pill-content\" clrKeyFocusItem>{{ allSelectedText }}</span>\n      </span>\n      <span role=\"gridcell\">\n        <button\n          clrKeyFocusItem\n          type=\"button\"\n          class=\"clr-combobox-remove-btn\"\n          (click)=\"clearSelection()\"\n          [attr.aria-label]=\"commonStrings.keys.comboboxUnselectAll\"\n        >\n          <cds-icon shape=\"window-close\" size=\"12\"></cds-icon>\n        </button>\n      </span>\n    </span>\n    } @if (showIndividualPills) { @for (item of multiSelectModel | slice:0:calculatedLimit; track item; let i = $index)\n    {\n    <ng-container\n      [ngTemplateOutlet]=\"pillTemplate\"\n      [ngTemplateOutletContext]=\"{$implicit: item, index: i}\"\n    ></ng-container>\n    } } @if (showTruncationToggle) {\n    <span role=\"row\" class=\"label label-combobox-pill clr-combobox-truncation-row\">\n      <span role=\"gridcell\" class=\"clr-combobox-truncation-cell\">\n        <span class=\"clr-combobox-pill-content\">\n          <button\n            #truncationButton\n            clrKeyFocusItem\n            type=\"button\"\n            class=\"btn btn-link clr-combobox-show-more-btn\"\n            (click)=\"toggleSelectionExpand()\"\n            [attr.aria-expanded]=\"selectionExpanded\"\n            [attr.aria-controls]=\"'expanded-selection-' + id\"\n          >\n            @if (!selectionExpanded) { {{ showAllText }} } @else { {{ commonStrings.keys.comboboxShowLess }} }\n          </button>\n        </span>\n      </span>\n    </span>\n    } } @else { @for (item of multiSelectModel; track item; let i = $index) {\n    <ng-container\n      [ngTemplateOutlet]=\"pillTemplate\"\n      [ngTemplateOutletContext]=\"{$implicit: item, index: i}\"\n    ></ng-container>\n    } }\n  </span>\n\n  @if (showSelectAll && shouldCalculate) {\n  <span class=\"clr-combobox-pills-calculation\" aria-hidden=\"true\">\n    @for (item of multiSelectModel; track item) {\n    <span class=\"label label-combobox-pill\" #pill>\n      <span class=\"clr-combobox-pill-content\">\n        @if (optionSelected) {\n        <ng-container\n          [ngTemplateOutlet]=\"optionSelected.template\"\n          [ngTemplateOutletContext]=\"{$implicit: item}\"\n        ></ng-container>\n        }\n      </span>\n      <button type=\"button\" class=\"clr-combobox-remove-btn\" tabindex=\"-1\">\n        <cds-icon shape=\"window-close\" size=\"12\"></cds-icon>\n      </button>\n    </span>\n    }\n  </span>\n  } }\n\n  <input\n    #textboxInput\n    type=\"text\"\n    role=\"combobox\"\n    [id]=\"inputId()\"\n    class=\"clr-input clr-combobox-input\"\n    [(ngModel)]=\"searchText\"\n    (blur)=\"onBlur($event)\"\n    (focus)=\"onFocus()\"\n    (change)=\"onChange()\"\n    [attr.aria-expanded]=\"openState\"\n    [attr.aria-owns]=\"ariaOwns\"\n    aria-haspopup=\"listbox\"\n    aria-autocomplete=\"list\"\n    autocomplete=\"off\"\n    [attr.aria-invalid]=\"control?.invalid? true: null\"\n    [disabled]=\"!!control?.disabled\"\n    [attr.aria-activedescendant]=\"getActiveDescendant()\"\n    [attr.placeholder]=\"placeholder\"\n  />\n\n  <!-- No click handler, as it uses the handler on the .clr-combobox-wrapper -->\n  <button\n    #trigger\n    type=\"button\"\n    class=\"clr-combobox-trigger\"\n    tabindex=\"-1\"\n    [disabled]=\"control?.disabled || null\"\n    [attr.aria-label]=\"commonStrings.keys.comboboxOpen\"\n  >\n    <cds-icon shape=\"angle\" direction=\"down\"></cds-icon>\n  </button>\n\n  <div class=\"clr-focus-indicator\" [class.clr-focus]=\"focused\"></div>\n</div>\n\n<!-- Both close handlers are handled manually.\n'outsideClickToClose' has complex handling that's necessary\nto be manual due to the component architecture -->\n<div role=\"dialog\" *clrPopoverContent=\"openState; at popoverPosition; type: popoverType;\">\n  <ng-content></ng-content>\n</div>\n"
+			changeDetection: ChangeDetectionStrategy.OnPush,
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<!-- The (click) handler is needed to auto-focus on input field which can not currently occupy the whole\nwidth of the component, after being wrapped to a new line -->\n<div\n  #wrapper\n  class=\"clr-combobox-wrapper\"\n  clrPopoverOrigin\n  (click)=\"onWrapperClick($event)\"\n  [class.multi]=\"multiSelect\"\n  [class.invalid]=\"controlState().touched && controlState().invalid\"\n  [class.disabled]=\"controlState().disabled\"\n>\n  @if (multiSelect && multiSelectModel && multiSelectModel.length > 0) {\n  <span\n    role=\"grid\"\n    clrRovingTabindex\n    [clrRovingTabindexDisabled]=\"controlState().disabled\"\n    clrDirection=\"both\"\n    [attr.aria-label]=\"getSelectionAriaLabel()\"\n    [attr.aria-disabled]=\"controlState().disabled ? true : null\"\n    class=\"clr-combobox-pills\"\n  >\n    <ng-template #pillTemplate let-item let-i=\"index\">\n      <span class=\"label label-combobox-pill\" role=\"row\">\n        <span role=\"gridcell\">\n          <span class=\"clr-combobox-pill-content\" clrKeyFocusItem>\n            @if (optionSelected) {\n            <ng-container\n              [ngTemplateOutlet]=\"optionSelected.template\"\n              [ngTemplateOutletContext]=\"{$implicit: item}\"\n            ></ng-container>\n            }\n          </span>\n        </span>\n        <span role=\"gridcell\">\n          <button\n            clrKeyFocusItem\n            type=\"button\"\n            class=\"clr-combobox-remove-btn\"\n            [disabled]=\"controlState().disabled\"\n            [attr.aria-label]=\"commonStrings.keys.comboboxDelete + ' ' + optionSelectionService.selectionModel.toString(displayField, i)\"\n            (click)=\"unselect(item)\"\n          >\n            <cds-icon shape=\"window-close\" size=\"12\"></cds-icon>\n          </button>\n        </span>\n      </span>\n    </ng-template>\n\n    @if (showSelectAll) { @if (isTotalSelection && !selectionExpanded) {\n    <span class=\"label label-combobox-pill\" role=\"row\">\n      <span role=\"gridcell\">\n        <span class=\"clr-combobox-pill-content\" clrKeyFocusItem>{{ allSelectedText }}</span>\n      </span>\n      <span role=\"gridcell\">\n        <button\n          clrKeyFocusItem\n          type=\"button\"\n          class=\"clr-combobox-remove-btn\"\n          (click)=\"clearSelection()\"\n          [attr.aria-label]=\"commonStrings.keys.comboboxUnselectAll\"\n        >\n          <cds-icon shape=\"window-close\" size=\"12\"></cds-icon>\n        </button>\n      </span>\n    </span>\n    } @if (showIndividualPills) { @for (item of multiSelectModel | slice:0:calculatedLimit; track item; let i = $index)\n    {\n    <ng-container\n      [ngTemplateOutlet]=\"pillTemplate\"\n      [ngTemplateOutletContext]=\"{$implicit: item, index: i}\"\n    ></ng-container>\n    } } @if (showTruncationToggle) {\n    <span role=\"row\" class=\"label label-combobox-pill clr-combobox-truncation-row\">\n      <span role=\"gridcell\" class=\"clr-combobox-truncation-cell\">\n        <span class=\"clr-combobox-pill-content\">\n          <button\n            #truncationButton\n            clrKeyFocusItem\n            type=\"button\"\n            class=\"btn btn-link clr-combobox-show-more-btn\"\n            (click)=\"toggleSelectionExpand()\"\n            [attr.aria-expanded]=\"selectionExpanded\"\n            [attr.aria-controls]=\"'expanded-selection-' + id\"\n          >\n            @if (!selectionExpanded) { {{ showAllText }} } @else { {{ commonStrings.keys.comboboxShowLess }} }\n          </button>\n        </span>\n      </span>\n    </span>\n    } } @else { @for (item of multiSelectModel; track item; let i = $index) {\n    <ng-container\n      [ngTemplateOutlet]=\"pillTemplate\"\n      [ngTemplateOutletContext]=\"{$implicit: item, index: i}\"\n    ></ng-container>\n    } }\n  </span>\n\n  @if (showSelectAll && shouldCalculate) {\n  <span class=\"clr-combobox-pills-calculation\" aria-hidden=\"true\">\n    @for (item of multiSelectModel; track item) {\n    <span class=\"label label-combobox-pill\" #pill>\n      <span class=\"clr-combobox-pill-content\">\n        @if (optionSelected) {\n        <ng-container\n          [ngTemplateOutlet]=\"optionSelected.template\"\n          [ngTemplateOutletContext]=\"{$implicit: item}\"\n        ></ng-container>\n        }\n      </span>\n      <button type=\"button\" class=\"clr-combobox-remove-btn\" tabindex=\"-1\">\n        <cds-icon shape=\"window-close\" size=\"12\"></cds-icon>\n      </button>\n    </span>\n    }\n  </span>\n  } }\n\n  <input\n    #textboxInput\n    type=\"text\"\n    role=\"combobox\"\n    [id]=\"inputId()\"\n    class=\"clr-input clr-combobox-input\"\n    [(ngModel)]=\"searchText\"\n    (blur)=\"onBlur($event)\"\n    (focus)=\"onFocus()\"\n    (change)=\"onChange()\"\n    [attr.aria-expanded]=\"openState\"\n    [attr.aria-owns]=\"ariaOwns\"\n    aria-haspopup=\"listbox\"\n    aria-autocomplete=\"list\"\n    autocomplete=\"off\"\n    [attr.aria-invalid]=\"controlState().invalid ? true : null\"\n    [disabled]=\"controlState().disabled\"\n    [attr.aria-activedescendant]=\"getActiveDescendant()\"\n    [attr.placeholder]=\"placeholder\"\n  />\n\n  <!-- No click handler, as it uses the handler on the .clr-combobox-wrapper -->\n  <button\n    #trigger\n    type=\"button\"\n    class=\"clr-combobox-trigger\"\n    tabindex=\"-1\"\n    [disabled]=\"controlState().disabled || null\"\n    [attr.aria-label]=\"commonStrings.keys.comboboxOpen\"\n  >\n    <cds-icon shape=\"angle\" direction=\"down\"></cds-icon>\n  </button>\n\n  <div class=\"clr-focus-indicator\" [class.clr-focus]=\"focused\"></div>\n</div>\n\n<!-- Both close handlers are handled manually.\n'outsideClickToClose' has complex handling that's necessary\nto be manual due to the component architecture -->\n<div role=\"dialog\" *clrPopoverContent=\"openState; at popoverPosition; type: popoverType;\">\n  <ng-content></ng-content>\n</div>\n"
 		}]
 	}],
 	ctorParameters: () => [
@@ -1710,10 +1811,6 @@ i0.ɵɵngDeclareClassMetadata({
 		}
 	],
 	propDecorators: {
-		placeholder: [{
-			type: Input,
-			args: ["placeholder"]
-		}],
 		clrInputChange: [{
 			type: Output,
 			args: ["clrInputChange"]
@@ -1734,10 +1831,6 @@ i0.ɵɵngDeclareClassMetadata({
 			type: ViewChild,
 			args: ["trigger"]
 		}],
-		optionSelected: [{
-			type: ContentChild,
-			args: [ClrOptionSelected]
-		}],
 		truncationButton: [{
 			type: ViewChild,
 			args: ["truncationButton"]
@@ -1751,8 +1844,16 @@ i0.ɵɵngDeclareClassMetadata({
 			args: ["pill"]
 		}],
 		options: [{
+			type: i0.ContentChild,
+			args: [i0.forwardRef(() => ClrOptions), { isSignal: true }]
+		}],
+		placeholder: [{
+			type: Input,
+			args: ["placeholder"]
+		}],
+		optionSelected: [{
 			type: ContentChild,
-			args: [ClrOptions]
+			args: [ClrOptionSelected]
 		}],
 		showSelectAll: [{
 			type: Input,
@@ -1907,6 +2008,13 @@ function normalizeValue(value) {
 var ClrOptionGroup = class ClrOptionGroup {
 	constructor() {
 		this.labelId = uniqueIdFactory();
+		this._label = signal("", ...ngDevMode ? [{ debugName: "_label" }] : /* istanbul ignore next */ []);
+	}
+	get label() {
+		return this._label();
+	}
+	set label(label) {
+		this._label.set(label);
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -1943,7 +2051,7 @@ var ClrOptionGroup = class ClrOptionGroup {
     <ng-content></ng-content>
   `,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -1966,17 +2074,17 @@ i0.ɵɵngDeclareClassMetadata({
     <ng-content></ng-content>
   `,
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	propDecorators: {
-		label: [{
-			type: Input,
-			args: ["clrOptionGroupLabel"]
-		}],
 		clrOptionItems: [{
 			type: ContentChild,
 			args: [ClrOptionItems]
+		}],
+		label: [{
+			type: Input,
+			args: ["clrOptionGroupLabel"]
 		}]
 	}
 });
