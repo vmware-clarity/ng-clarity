@@ -1,8 +1,9 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, ContentChild, Directive, ElementRef, HostListener, Injector, NgModule, Optional, Renderer2, Self, ViewContainerRef, forwardRef } from "@angular/core";
+import { ChangeDetectionStrategy, Component, ContentChild, Directive, ElementRef, HostListener, Injector, NgModule, Optional, Renderer2, Self, ViewContainerRef, forwardRef, signal } from "@angular/core";
 import { FormsModule, NgControl } from "@angular/forms";
 import * as i3 from "@clr/angular/forms/common";
 import { ClrAbstractContainer, ClrCommonFormsModule, ControlClassService, ControlIdService, FormsFocusService, LayoutService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import * as i1 from "@angular/common";
 import { CommonModule } from "@angular/common";
 import * as i2 from "@clr/angular/icon";
@@ -10,8 +11,14 @@ import { ClarityIcons, ClrIcon, errorStandardIcon, minusIcon, plusIcon, successS
 var ClrNumberInputContainer = class ClrNumberInputContainer extends ClrAbstractContainer {
 	constructor(controlClassService, layoutService, ngControlService, focusService) {
 		super(layoutService, controlClassService, ngControlService);
-		this.focus = false;
-		this.subscriptions.push(focusService.focusChange.subscribe((state) => this.focus = state));
+		this._focus = signal(false, ...ngDevMode ? [{ debugName: "_focus" }] : /* istanbul ignore next */ []);
+		focusService.focusChange.pipe(takeUntilDestroyed()).subscribe((state) => this.focus = state);
+	}
+	get focus() {
+		return this._focus();
+	}
+	set focus(state) {
+		this._focus.set(state);
 	}
 	focusOut() {
 		this.input.dispatchBlur();
@@ -133,7 +140,7 @@ var ClrNumberInputContainer = class ClrNumberInputContainer extends ClrAbstractC
 					inputs: ["id", "for"]
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -200,7 +207,7 @@ i0.ɵɵngDeclareClassMetadata({
 				ControlClassService
 			],
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [

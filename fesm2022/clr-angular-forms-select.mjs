@@ -13,11 +13,8 @@ var ClrSelectContainer = class ClrSelectContainer extends ClrAbstractContainer {
 		this.controlClassService = controlClassService;
 		this.ngControlService = ngControlService;
 	}
-	get multi() {
-		return this.control?.valueAccessor instanceof SelectMultipleControlValueAccessor;
-	}
 	wrapperClass() {
-		return this.multi ? "clr-multiselect-wrapper" : "clr-select-wrapper";
+		return this.multiple ? "clr-multiselect-wrapper" : "clr-select-wrapper";
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -93,7 +90,7 @@ var ClrSelectContainer = class ClrSelectContainer extends ClrAbstractContainer {
 				selector: "label",
 				inputs: ["id", "for"]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -137,7 +134,7 @@ i0.ɵɵngDeclareClassMetadata({
 				ControlClassService
 			],
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [

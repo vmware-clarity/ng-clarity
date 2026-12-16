@@ -30,7 +30,7 @@ export declare class ClrRadioContainer extends ClrAbstractContainer implements A
   role: string | null;
   ariaLabelledBy: string | null;
   radios: QueryList<ClrRadio>;
-  private inline;
+  private readonly inline;
   private _generatedId;
   constructor(layoutService: LayoutService, controlClassService: ControlClassService, ngControlService: NgControlService);
   get clrInline(): boolean | string;

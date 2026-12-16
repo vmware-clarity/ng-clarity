@@ -2,7 +2,7 @@
  * Generated bundle index. Do not edit.
  */
 import * as i0 from "@angular/core";
-import { ElementRef, InjectionToken, Injector, OnDestroy, OnInit, Renderer2, ViewContainerRef } from "@angular/core";
+import { AfterContentChecked, ElementRef, InjectionToken, Injector, OnDestroy, OnInit, Renderer2, ViewContainerRef } from "@angular/core";
 import * as i4 from "@angular/forms";
 import { NgControl } from "@angular/forms";
 import * as i6 from "@clr/angular/forms/common";
@@ -17,16 +17,20 @@ export declare const TOGGLE_SERVICE_PROVIDER: {
   provide: InjectionToken<BehaviorSubject<boolean>>;
   useFactory: typeof ToggleServiceFactory;
 };
-export declare class ClrPasswordContainer extends ClrAbstractContainer {
+export declare class ClrPasswordContainer extends ClrAbstractContainer implements AfterContentChecked {
   focusService: FormsFocusService;
   private toggleService;
   commonStrings: ClrCommonStringsService;
   show: boolean;
-  focus: boolean;
-  private _toggle;
+  protected readonly labelText: import("@angular/core").WritableSignal<string>;
+  private readonly _focus;
+  private readonly _toggle;
   constructor(layoutService: LayoutService, controlClassService: ControlClassService, ngControlService: NgControlService, focusService: FormsFocusService, toggleService: BehaviorSubject<boolean>, commonStrings: ClrCommonStringsService);
+  get focus(): boolean;
+  set focus(state: boolean);
   get clrToggle(): boolean;
   set clrToggle(state: boolean);
+  ngAfterContentChecked(): void;
   toggle(): void;
   showPasswordText(label: string): string;
   hidePasswordText(label: string): string;

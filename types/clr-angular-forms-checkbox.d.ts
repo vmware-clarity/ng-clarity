@@ -54,7 +54,7 @@ export declare class ClrCheckboxContainer extends ClrAbstractContainer implement
   role: string | null;
   ariaLabelledBy: string | null;
   checkboxes: QueryList<ClrCheckbox>;
-  private inline;
+  private readonly inline;
   private _generatedId;
   constructor(layoutService: LayoutService, controlClassService: ControlClassService, ngControlService: NgControlService);
   get clrInline(): boolean | string;

@@ -15,7 +15,6 @@ export declare class ClrSelectContainer extends ClrAbstractContainer {
   protected ngControlService: NgControlService;
   multiple: SelectMultipleControlValueAccessor;
   constructor(layoutService: LayoutService, controlClassService: ControlClassService, ngControlService: NgControlService);
-  private get multi();
   wrapperClass(): "clr-multiselect-wrapper" | "clr-select-wrapper";
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrSelectContainer, [{
     optional: true;

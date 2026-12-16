@@ -10,9 +10,11 @@ import { ClrAbstractContainer, ControlClassService, FormsFocusService, LayoutSer
 import * as i3 from "@angular/common";
 import * as i5 from "@clr/angular/icon";
 export declare class ClrNumberInputContainer extends ClrAbstractContainer {
-  focus: boolean;
   protected readonly input: ClrNumberInput;
+  private readonly _focus;
   constructor(controlClassService: ControlClassService, layoutService: LayoutService, ngControlService: NgControlService, focusService: FormsFocusService);
+  get focus(): boolean;
+  set focus(state: boolean);
   focusOut(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrNumberInputContainer, [null, {
     optional: true;

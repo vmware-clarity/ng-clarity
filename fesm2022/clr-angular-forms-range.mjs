@@ -1,45 +1,56 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, Directive, ElementRef, Injector, Input, NgModule, Optional, Renderer2, Self, ViewContainerRef } from "@angular/core";
+import { ChangeDetectionStrategy, Component, Directive, ElementRef, Injector, Input, NgModule, Optional, PLATFORM_ID, Renderer2, Self, ViewContainerRef, contentChild, effect, forwardRef, inject, signal } from "@angular/core";
 import { NgControl } from "@angular/forms";
 import * as i2 from "@clr/angular/forms/common";
 import { ClrAbstractContainer, ClrCommonFormsModule, ControlClassService, ControlIdService, LayoutService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
 import * as i1 from "@angular/common";
-import { CommonModule } from "@angular/common";
+import { CommonModule, isPlatformBrowser } from "@angular/common";
 import { ClarityIcons, ClrIcon, errorStandardIcon, successStandardIcon } from "@clr/angular/icon";
 import { ClrHostWrappingModule } from "@clr/angular/utils";
 var ClrRangeContainer = class ClrRangeContainer extends ClrAbstractContainer {
-	constructor(layoutService, controlClassService, ngControlService, renderer, idService) {
+	constructor(layoutService, controlClassService, ngControlService) {
 		super(layoutService, controlClassService, ngControlService);
-		this.renderer = renderer;
-		this.idService = idService;
-		this._hasProgress = false;
-		this.lastRangeProgressFillWidth = "";
+		this.progress = signal(false, ...ngDevMode ? [{ debugName: "progress" }] : /* istanbul ignore next */ []);
+		this.bounds = signal(null, {
+			...ngDevMode ? { debugName: "bounds" } : /* istanbul ignore next */ {},
+			equal: (a, b) => a?.min === b?.min && a?.max === b?.max
+		});
+		this.trackWidth = signal(0, ...ngDevMode ? [{ debugName: "trackWidth" }] : /* istanbul ignore next */ []);
+		this.value = signal(void 0, ...ngDevMode ? [{ debugName: "value" }] : /* istanbul ignore next */ []);
+		this.input = contentChild(forwardRef(() => ClrRange), {
+			...ngDevMode ? { debugName: "input" } : /* istanbul ignore next */ {},
+			read: ElementRef
+		});
+		this.inBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+		effect((onCleanup) => {
+			const input = this.input()?.nativeElement;
+			if (!this.inBrowser || !this.progress() || !input) return;
+			const observer = new ResizeObserver(() => this.trackWidth.set(input.offsetWidth));
+			observer.observe(input);
+			onCleanup(() => observer.disconnect());
+		});
 	}
 	get hasProgress() {
-		return this._hasProgress;
+		return this.progress();
 	}
 	set hasProgress(val) {
-		const valBool = !!val;
-		if (valBool !== this._hasProgress) this._hasProgress = valBool;
+		this.progress.set(!!val);
+	}
+	ngAfterContentChecked() {
+		const input = this.input()?.nativeElement;
+		if (input) this.bounds.set({
+			min: +input.min,
+			max: +input.max
+		});
+		this.value.set(this.control?.value);
 	}
 	getRangeProgressFillWidth() {
-		const input = this.selectRangeElement();
-		if (!input) return this.lastRangeProgressFillWidth;
-		const inputWidth = input.offsetWidth;
-		const inputMinValue = +input.min;
-		let inputMaxValue = +input.max;
-		if (inputMinValue === 0 && inputMaxValue === 0) inputMaxValue = 100;
-		const inputMiddle = (inputMinValue + inputMaxValue) / 2;
-		const valueAsPercent = ((!!this.control && this.control.value !== void 0 ? this.control.value : inputMiddle) - inputMinValue) * 100 / (inputMaxValue - inputMinValue);
-		this.lastRangeProgressFillWidth = valueAsPercent * inputWidth / 100 + "px";
-		return this.lastRangeProgressFillWidth;
+		const bounds = this.bounds();
+		return bounds ? this.fillWidth(bounds.min, bounds.max, this.trackWidth(), this.value()) : "";
 	}
-	selectRangeElement() {
-		try {
-			return this.renderer.selectRootElement("[clrRange]#" + this.idService.id);
-		} catch {
-			return;
-		}
+	fillWidth(min, max, width, value) {
+		if (min === 0 && max === 0) max = 100;
+		return ((value !== void 0 ? value : (min + max) / 2) - min) * 100 / (max - min) * width / 100 + "px";
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -53,9 +64,7 @@ var ClrRangeContainer = class ClrRangeContainer extends ClrAbstractContainer {
 					optional: true
 				},
 				{ token: ControlClassService },
-				{ token: NgControlService },
-				{ token: Renderer2 },
-				{ token: ControlIdService }
+				{ token: NgControlService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -78,6 +87,14 @@ var ClrRangeContainer = class ClrRangeContainer extends ClrAbstractContainer {
 				ControlIdService,
 				ControlClassService
 			],
+			queries: [{
+				propertyName: "input",
+				first: true,
+				predicate: i0.forwardRef(() => ClrRange),
+				descendants: true,
+				read: ElementRef,
+				isSignal: true
+			}],
 			usesInheritance: true,
 			ngImport: i0,
 			template: `
@@ -115,7 +132,7 @@ var ClrRangeContainer = class ClrRangeContainer extends ClrAbstractContainer {
 				selector: "label",
 				inputs: ["id", "for"]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -162,7 +179,7 @@ i0.ɵɵngDeclareClassMetadata({
 				ControlClassService
 			],
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -171,14 +188,21 @@ i0.ɵɵngDeclareClassMetadata({
 			decorators: [{ type: Optional }]
 		},
 		{ type: ControlClassService },
-		{ type: NgControlService },
-		{ type: Renderer2 },
-		{ type: ControlIdService }
+		{ type: NgControlService }
 	],
-	propDecorators: { hasProgress: [{
-		type: Input,
-		args: ["clrRangeHasProgress"]
-	}] }
+	propDecorators: {
+		input: [{
+			type: i0.ContentChild,
+			args: [forwardRef(() => ClrRange), {
+				read: ElementRef,
+				isSignal: true
+			}]
+		}],
+		hasProgress: [{
+			type: Input,
+			args: ["clrRangeHasProgress"]
+		}]
+	}
 });
 var ClrRange = class ClrRange extends WrappedFormControl {
 	constructor(vcr, injector, control, renderer, el) {

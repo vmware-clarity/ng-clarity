@@ -38,8 +38,10 @@ export declare class ClrDatalist implements AfterContentInit {
   }, {}, never, never, false, never>;
 }
 export declare class ClrDatalistContainer extends ClrAbstractContainer {
-  focus: boolean;
+  private readonly _focus;
   constructor(controlClassService: ControlClassService, layoutService: LayoutService, ngControlService: NgControlService, focusService: FormsFocusService);
+  get focus(): boolean;
+  set focus(state: boolean);
   showPicker(datalist: HTMLElement): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrDatalistContainer, [null, {
     optional: true;

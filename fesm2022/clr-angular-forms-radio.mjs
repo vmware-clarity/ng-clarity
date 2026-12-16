@@ -1,5 +1,5 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, ContentChild, ContentChildren, Directive, ElementRef, Injector, Input, NgModule, Optional, Renderer2, Self, ViewContainerRef } from "@angular/core";
+import { ChangeDetectionStrategy, Component, ContentChild, ContentChildren, Directive, ElementRef, Injector, Input, NgModule, Optional, Renderer2, Self, ViewContainerRef, signal } from "@angular/core";
 import { NgControl } from "@angular/forms";
 import * as i1$1 from "@clr/angular/forms/common";
 import { ClrAbstractContainer, ClrCommonFormsModule, ClrControlLabel, ContainerIdService, ControlClassService, ControlIdService, LayoutService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
@@ -52,7 +52,7 @@ var ClrRadioWrapper = class ClrRadioWrapper {
 				selector: "label",
 				inputs: ["id", "for"]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -75,7 +75,7 @@ i0.ɵɵngDeclareClassMetadata({
 			host: { "[class.clr-radio-wrapper]": "true" },
 			providers: [ControlIdService],
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	propDecorators: { label: [{
@@ -150,15 +150,15 @@ var ClrRadioContainer = class ClrRadioContainer extends ClrAbstractContainer {
 		this.ngControlService = ngControlService;
 		this.role = null;
 		this.ariaLabelledBy = null;
-		this.inline = false;
+		this.inline = signal(false, ...ngDevMode ? [{ debugName: "inline" }] : /* istanbul ignore next */ []);
 		this._generatedId = uniqueIdFactory();
 	}
 	get clrInline() {
-		return this.inline;
+		return this.inline();
 	}
 	set clrInline(value) {
-		if (typeof value === "string") this.inline = value === "false" ? false : true;
-		else this.inline = !!value;
+		if (typeof value === "string") this.inline.set(value === "false" ? false : true);
+		else this.inline.set(!!value);
 	}
 	ngAfterContentInit() {
 		this.setAriaRoles();
@@ -247,7 +247,7 @@ var ClrRadioContainer = class ClrRadioContainer extends ClrAbstractContainer {
 				selector: "label",
 				inputs: ["id", "for"]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -293,7 +293,7 @@ i0.ɵɵngDeclareClassMetadata({
 				ContainerIdService
 			],
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [

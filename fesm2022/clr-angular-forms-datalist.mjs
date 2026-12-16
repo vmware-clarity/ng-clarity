@@ -1,9 +1,10 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, Directive, ElementRef, HostListener, Injectable, Injector, Input, NgModule, Optional, Renderer2, Self, ViewContainerRef } from "@angular/core";
+import { ChangeDetectionStrategy, Component, Directive, ElementRef, HostListener, Injectable, Injector, Input, NgModule, Optional, Renderer2, Self, ViewContainerRef, signal } from "@angular/core";
 import { BehaviorSubject } from "rxjs";
 import { NgControl } from "@angular/forms";
 import * as i2 from "@clr/angular/forms/common";
 import { ClrAbstractContainer, ClrCommonFormsModule, ControlClassService, ControlIdService, FormsFocusService, LayoutService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import * as i1 from "@angular/common";
 import { CommonModule } from "@angular/common";
 import * as i3 from "@clr/angular/icon";
@@ -117,8 +118,14 @@ i0.ɵɵngDeclareClassMetadata({
 var ClrDatalistContainer = class ClrDatalistContainer extends ClrAbstractContainer {
 	constructor(controlClassService, layoutService, ngControlService, focusService) {
 		super(layoutService, controlClassService, ngControlService);
-		this.focus = false;
-		this.subscriptions.push(focusService.focusChange.subscribe((state) => this.focus = state));
+		this._focus = signal(false, ...ngDevMode ? [{ debugName: "_focus" }] : /* istanbul ignore next */ []);
+		focusService.focusChange.pipe(takeUntilDestroyed()).subscribe((state) => this.focus = state);
+	}
+	get focus() {
+		return this._focus();
+	}
+	set focus(state) {
+		this._focus.set(state);
 	}
 	showPicker(datalist) {
 		const datalistInput = datalist.querySelector("input[clrDatalistInput]");
@@ -221,7 +228,7 @@ var ClrDatalistContainer = class ClrDatalistContainer extends ClrAbstractContain
 					]
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -271,7 +278,7 @@ i0.ɵɵngDeclareClassMetadata({
 				DatalistIdService
 			],
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [

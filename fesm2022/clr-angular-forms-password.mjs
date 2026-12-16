@@ -1,9 +1,10 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, Directive, ElementRef, HostListener, Inject, InjectionToken, Injector, Input, NgModule, Optional, Renderer2, Self, ViewContainerRef } from "@angular/core";
+import { ChangeDetectionStrategy, Component, Directive, ElementRef, HostListener, Inject, InjectionToken, Injector, Input, NgModule, Optional, Renderer2, Self, ViewContainerRef, signal } from "@angular/core";
 import { FormsModule, NgControl } from "@angular/forms";
 import * as i3 from "@clr/angular/forms/common";
 import { ClrAbstractContainer, ClrCommonFormsModule, ControlClassService, ControlIdService, FormsFocusService, LayoutService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
 import { BehaviorSubject } from "rxjs";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { ClrCommonStringsService } from "@clr/angular/utils";
 import * as i1 from "@angular/common";
 import { CommonModule } from "@angular/common";
@@ -24,18 +25,26 @@ var ClrPasswordContainer = class ClrPasswordContainer extends ClrAbstractContain
 		this.toggleService = toggleService;
 		this.commonStrings = commonStrings;
 		this.show = false;
-		this.focus = false;
-		this._toggle = true;
-		this.subscriptions.push(focusService.focusChange.subscribe((state) => {
-			this.focus = state;
-		}));
+		this.labelText = signal("", ...ngDevMode ? [{ debugName: "labelText" }] : /* istanbul ignore next */ []);
+		this._focus = signal(false, ...ngDevMode ? [{ debugName: "_focus" }] : /* istanbul ignore next */ []);
+		this._toggle = signal(true, ...ngDevMode ? [{ debugName: "_toggle" }] : /* istanbul ignore next */ []);
+		focusService.focusChange.pipe(takeUntilDestroyed()).subscribe((state) => this.focus = state);
+	}
+	get focus() {
+		return this._focus();
+	}
+	set focus(state) {
+		this._focus.set(state);
 	}
 	get clrToggle() {
-		return this._toggle;
+		return this._toggle();
 	}
 	set clrToggle(state) {
-		this._toggle = state;
+		this._toggle.set(state);
 		if (!state) this.show = false;
+	}
+	ngAfterContentChecked() {
+		this.labelText.set(this.label?.labelText ?? "");
 	}
 	toggle() {
 		this.show = !this.show;
@@ -107,7 +116,7 @@ var ClrPasswordContainer = class ClrPasswordContainer extends ClrAbstractContain
             >
               <cds-icon class="clr-password-eye-icon" [shape]="show ? 'eye-hide' : 'eye'"></cds-icon>
               <span class="clr-sr-only">
-                {{ show ? hidePasswordText(label?.labelText ?? null) : showPasswordText(label?.labelText ?? null) }}
+                {{ show ? hidePasswordText(labelText()) : showPasswordText(labelText()) }}
               </span>
             </button>
           }
@@ -155,7 +164,7 @@ var ClrPasswordContainer = class ClrPasswordContainer extends ClrAbstractContain
 					inputs: ["id", "for"]
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -186,7 +195,7 @@ i0.ɵɵngDeclareClassMetadata({
             >
               <cds-icon class="clr-password-eye-icon" [shape]="show ? 'eye-hide' : 'eye'"></cds-icon>
               <span class="clr-sr-only">
-                {{ show ? hidePasswordText(label?.labelText ?? null) : showPasswordText(label?.labelText ?? null) }}
+                {{ show ? hidePasswordText(labelText()) : showPasswordText(labelText()) }}
               </span>
             </button>
           }
@@ -216,7 +225,7 @@ i0.ɵɵngDeclareClassMetadata({
 				TOGGLE_SERVICE_PROVIDER
 			],
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [

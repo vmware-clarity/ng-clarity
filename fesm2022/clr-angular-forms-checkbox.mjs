@@ -1,5 +1,5 @@
 import * as i0 from "@angular/core";
-import { Attribute, ChangeDetectionStrategy, Component, ContentChild, ContentChildren, Directive, ElementRef, Inject, InjectionToken, Injector, Input, NgModule, Optional, Renderer2, Self, ViewContainerRef, forwardRef } from "@angular/core";
+import { Attribute, ChangeDetectionStrategy, Component, ContentChild, ContentChildren, Directive, ElementRef, Inject, InjectionToken, Injector, Input, NgModule, Optional, Renderer2, Self, ViewContainerRef, forwardRef, signal } from "@angular/core";
 import { NgControl } from "@angular/forms";
 import * as i1$1 from "@clr/angular/forms/common";
 import { ClrAbstractContainer, ClrCommonFormsModule, ClrControlLabel, ContainerIdService, ControlClassService, ControlIdService, LayoutService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
@@ -81,7 +81,7 @@ var ClrCheckboxWrapper = class ClrCheckboxWrapper {
 				selector: "label",
 				inputs: ["id", "for"]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -108,7 +108,7 @@ i0.ɵɵngDeclareClassMetadata({
 			},
 			providers: [ControlIdService, IS_TOGGLE_PROVIDER],
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [{
@@ -219,18 +219,18 @@ var ClrCheckboxContainer = class ClrCheckboxContainer extends ClrAbstractContain
 		this.ngControlService = ngControlService;
 		this.role = null;
 		this.ariaLabelledBy = null;
-		this.inline = false;
+		this.inline = signal(false, ...ngDevMode ? [{ debugName: "inline" }] : /* istanbul ignore next */ []);
 		this._generatedId = uniqueIdFactory();
 	}
 	get clrInline() {
-		return this.inline;
+		return this.inline();
 	}
 	set clrInline(value) {
-		if (typeof value === "string") this.inline = value === "false" ? false : true;
-		else this.inline = !!value;
+		if (typeof value === "string") this.inline.set(value === "false" ? false : true);
+		else this.inline.set(!!value);
 	}
 	get allCheckboxesDisabled() {
-		if (!this.controls?.length) return false;
+		if (!this.controls.length) return false;
 		return this.controls.every((control) => control.disabled);
 	}
 	ngAfterContentInit() {
@@ -320,7 +320,7 @@ var ClrCheckboxContainer = class ClrCheckboxContainer extends ClrAbstractContain
 				selector: "label",
 				inputs: ["id", "for"]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -366,7 +366,7 @@ i0.ɵɵngDeclareClassMetadata({
 				ContainerIdService
 			],
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
