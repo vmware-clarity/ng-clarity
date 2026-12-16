@@ -1,5 +1,5 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, DestroyRef, ElementRef, EventEmitter, Injectable, Injector, Input, NgModule, Optional, Output, Renderer2, SkipSelf, ViewChild, afterNextRender, inject } from "@angular/core";
+import { ChangeDetectionStrategy, Component, ContentChildren, DestroyRef, ElementRef, EventEmitter, Injectable, Injector, Input, NgModule, Optional, Output, Renderer2, ViewChild, afterNextRender, computed, inject, signal } from "@angular/core";
 import * as i2 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, ellipsisHorizontalIcon } from "@clr/angular/icon";
 import * as i1 from "@angular/common";
@@ -8,107 +8,76 @@ import * as i3 from "@clr/angular/popover/common";
 import { ClrPopoverCommonModule, ClrPopoverHostDirective, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, DROPDOWN_POSITIONS } from "@clr/angular/popover/common";
 import { RouterLinkActive } from "@angular/router";
 import { ClrCommonStringsService, ClrDestroyService, ClrLoadingState, FOCUS_SERVICE_PROVIDER, FocusService, Linkers, LoadingListener, noopAnimations, uniqueIdFactory } from "@clr/angular/utils";
-import { Subject } from "rxjs";
 import { takeUntil } from "rxjs/operators";
-var ButtonInGroupService = class ButtonInGroupService {
-	constructor() {
-		this._changes = new Subject();
-	}
-	get changes() {
-		return this._changes.asObservable();
-	}
-	updateButtonGroup(button) {
-		this._changes.next(button);
-	}
-	static {
-		this.ɵfac = i0.ɵɵngDeclareFactory({
-			minVersion: "12.0.0",
-			version: "22.3.2",
-			ngImport: i0,
-			type: ButtonInGroupService,
-			deps: [],
-			target: i0.ɵɵFactoryTarget.Injectable
-		});
-	}
-	static {
-		this.ɵprov = i0.ɵɵngDeclareInjectable({
-			minVersion: "12.0.0",
-			version: "22.3.2",
-			ngImport: i0,
-			type: ButtonInGroupService
-		});
-	}
-};
-i0.ɵɵngDeclareClassMetadata({
-	minVersion: "12.0.0",
-	version: "22.3.2",
-	ngImport: i0,
-	type: ButtonInGroupService,
-	decorators: [{ type: Injectable }]
-});
 var ClrButton = class ClrButton {
-	constructor(routerLinkActive, buttonInGroupService) {
+	constructor(routerLinkActive) {
 		this.routerLinkActive = routerLinkActive;
-		this.buttonInGroupService = buttonInGroupService;
 		this._click = new EventEmitter(false);
-		this._inMenu = false;
-		this._enableService = false;
-		this._classNames = "btn";
-		this._name = null;
-		this._type = null;
-		this._disabled = null;
-		this._id = uniqueIdFactory();
+		this._inMenu = signal(false, ...ngDevMode ? [{ debugName: "_inMenu" }] : /* istanbul ignore next */ []);
+		this._loading = signal(false, ...ngDevMode ? [{ debugName: "_loading" }] : /* istanbul ignore next */ []);
+		this._routerLinkActiveClasses = signal(void 0, ...ngDevMode ? [{ debugName: "_routerLinkActiveClasses" }] : /* istanbul ignore next */ []);
+		this._classNames = signal("btn", ...ngDevMode ? [{ debugName: "_classNames" }] : /* istanbul ignore next */ []);
+		this._name = signal(null, ...ngDevMode ? [{ debugName: "_name" }] : /* istanbul ignore next */ []);
+		this._type = signal(null, ...ngDevMode ? [{ debugName: "_type" }] : /* istanbul ignore next */ []);
+		this._disabled = signal(null, ...ngDevMode ? [{ debugName: "_disabled" }] : /* istanbul ignore next */ []);
+		this._id = signal(uniqueIdFactory(), ...ngDevMode ? [{ debugName: "_id" }] : /* istanbul ignore next */ []);
+	}
+	get routerLinkActiveClasses() {
+		return this._routerLinkActiveClasses();
+	}
+	set routerLinkActiveClasses(value) {
+		this._routerLinkActiveClasses.set(value);
 	}
 	get inMenu() {
-		return this._inMenu;
+		return this._inMenu();
 	}
 	set inMenu(value) {
 		value = !!value;
-		if (this._inMenu !== value) {
-			this._inMenu = value;
-			if (this._enableService && this.buttonInGroupService) this.buttonInGroupService.updateButtonGroup(this);
-		}
+		if (this._inMenu() !== value) this._inMenu.set(value);
+	}
+	get loading() {
+		return this._loading();
+	}
+	set loading(value) {
+		this._loading.set(!!value);
 	}
 	get classNames() {
-		return this.routerLinkActive?.isActive ? `${this._classNames} ${this.routerLinkActiveClasses}` : this._classNames;
+		const classNames = this._classNames();
+		return this.routerLinkActive?.isActive ? `${classNames} ${this.routerLinkActiveClasses}` : classNames;
 	}
 	set classNames(value) {
 		if (typeof value === "string") {
 			const classNames = value.split(" ");
 			if (classNames.indexOf("btn") === -1) classNames.push("btn");
-			this._classNames = classNames.join(" ");
+			this._classNames.set(classNames.join(" "));
 		}
 	}
 	get name() {
-		return this._name;
+		return this._name();
 	}
 	set name(value) {
-		this._name = value ?? null;
+		this._name.set(value ?? null);
 	}
 	get type() {
-		return this._type;
+		return this._type();
 	}
 	set type(value) {
-		this._type = value ?? null;
+		this._type.set(value ?? null);
 	}
 	get id() {
-		return this._id;
+		return this._id();
 	}
 	set id(value) {
-		if (typeof value === "string") this._id = value;
+		if (typeof value === "string") this._id.set(value);
 	}
 	get disabled() {
-		return this._disabled;
+		return this._disabled();
 	}
 	set disabled(value) {
-		if (value !== null && value !== false) this._disabled = "";
-		else this._disabled = null;
+		this._disabled.set(value !== null && value !== false ? "" : null);
 	}
 	get role() {
 		return this.inMenu ? "menuitem" : null;
-	}
-	ngAfterViewInit() {
-		this._enableService = true;
 	}
 	loadingStateChange(state) {
 		this.loading = state === ClrLoadingState.LOADING;
@@ -125,10 +94,6 @@ var ClrButton = class ClrButton {
 			deps: [{
 				token: RouterLinkActive,
 				optional: true
-			}, {
-				token: ButtonInGroupService,
-				optional: true,
-				skipSelf: true
 			}],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -181,7 +146,7 @@ var ClrButton = class ClrButton {
     </ng-template>
   `,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -217,28 +182,25 @@ i0.ɵɵngDeclareClassMetadata({
 				useExisting: ClrButton
 			}],
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [{
 		type: RouterLinkActive,
 		decorators: [{ type: Optional }]
-	}, {
-		type: ButtonInGroupService,
-		decorators: [{ type: SkipSelf }, { type: Optional }]
 	}],
 	propDecorators: {
 		_click: [{
 			type: Output,
 			args: ["click"]
 		}],
-		routerLinkActiveClasses: [{
-			type: Input,
-			args: ["routerLinkActive"]
-		}],
 		templateRef: [{
 			type: ViewChild,
 			args: ["buttonProjectedRef", { static: true }]
+		}],
+		routerLinkActiveClasses: [{
+			type: Input,
+			args: ["routerLinkActive"]
 		}],
 		inMenu: [{
 			type: Input,
@@ -375,73 +337,60 @@ i0.ɵɵngDeclareClassMetadata({
 });
 const BUTTON_GROUP_FOCUS_HANDLER_PROVIDER = { provide: ButtonGroupFocusHandler };
 var ClrButtonGroup = class ClrButtonGroup {
-	constructor(buttonGroupNewService, popoverService, commonStrings, destroy$, focusHandler) {
-		this.buttonGroupNewService = buttonGroupNewService;
+	constructor(popoverService, commonStrings, destroy$, focusHandler) {
 		this.popoverService = popoverService;
 		this.commonStrings = commonStrings;
 		this.destroy$ = destroy$;
 		this.focusHandler = focusHandler;
-		this.clrToggleButtonAriaLabel = this.commonStrings.keys.rowActions;
 		this.popoverId = uniqueIdFactory();
 		this.InitialFocus = InitialFocus;
-		this.inlineButtons = [];
-		this.menuButtons = [];
 		this.popoverType = ClrPopoverType.DROPDOWN;
-		this._menuPosition = ClrPopoverPosition.BOTTOM_LEFT;
+		this._toggleButtonAriaLabel = signal(void 0, ...ngDevMode ? [{ debugName: "_toggleButtonAriaLabel" }] : /* istanbul ignore next */ []);
+		this.toggleButtonAriaLabelSet = signal(false, ...ngDevMode ? [{ debugName: "toggleButtonAriaLabelSet" }] : /* istanbul ignore next */ []);
+		this._menuPosition = signal(ClrPopoverPosition.BOTTOM_LEFT, ...ngDevMode ? [{ debugName: "_menuPosition" }] : /* istanbul ignore next */ []);
+		this.projectedButtons = signal([], ...ngDevMode ? [{ debugName: "projectedButtons" }] : /* istanbul ignore next */ []);
+		this._inlineButtons = computed(() => this.projectedButtons().filter((button) => !button.inMenu), ...ngDevMode ? [{ debugName: "_inlineButtons" }] : /* istanbul ignore next */ []);
+		this._menuButtons = computed(() => this.projectedButtons().filter((button) => button.inMenu), ...ngDevMode ? [{ debugName: "_menuButtons" }] : /* istanbul ignore next */ []);
+	}
+	get clrToggleButtonAriaLabel() {
+		return this.toggleButtonAriaLabelSet() ? this._toggleButtonAriaLabel() : this.commonStrings.keys.rowActions;
+	}
+	set clrToggleButtonAriaLabel(label) {
+		this._toggleButtonAriaLabel.set(label);
+		this.toggleButtonAriaLabelSet.set(true);
+	}
+	get inlineButtons() {
+		return this._inlineButtons();
+	}
+	get menuButtons() {
+		return this._menuButtons();
 	}
 	get menuPosition() {
-		return this._menuPosition;
+		return this._menuPosition();
 	}
 	set menuPosition(pos) {
 		const posIndex = DROPDOWN_POSITIONS.indexOf(pos);
-		this._menuPosition = pos && posIndex > -1 ? DROPDOWN_POSITIONS[posIndex] : ClrPopoverPosition.BOTTOM_LEFT;
+		this._menuPosition.set(pos && posIndex > -1 ? DROPDOWN_POSITIONS[posIndex] : ClrPopoverPosition.BOTTOM_LEFT);
 	}
 	get open() {
 		return this.popoverService.open;
 	}
 	ngAfterContentInit() {
 		this.initializeButtons();
-		this.buttonGroupNewService.changes.pipe(takeUntil(this.destroy$)).subscribe((button) => this.rearrangeButton(button));
-		this.buttons.changes.subscribe(() => {
-			this.initializeButtons();
-		});
+		this.buttons.changes.pipe(takeUntil(this.destroy$)).subscribe(() => this.initializeButtons());
 	}
 	ngAfterViewInit() {
 		this.handleFocusOnMenuOpen();
-	}
-	rearrangeButton(button) {
-		let fromView;
-		let toView;
-		if (button.inMenu) {
-			fromView = this.inlineButtons;
-			toView = this.menuButtons;
-		} else {
-			fromView = this.menuButtons;
-			toView = this.inlineButtons;
-		}
-		const index = fromView.indexOf(button);
-		if (index > -1) {
-			fromView.splice(index, 1);
-			const moveIndex = this.getMoveIndex(button);
-			if (moveIndex <= toView.length) toView.splice(moveIndex, 0, button);
-		}
-	}
-	openMenu(event, initialFocus) {
-		this.focusHandler.initialFocus = initialFocus;
-		if (!this.popoverService.open) this.popoverService.toggleWithEvent(event);
 	}
 	getMoveIndex(buttonToMove) {
 		return this.buttons.filter((button) => button.inMenu === buttonToMove.inMenu).indexOf(buttonToMove);
 	}
 	initializeButtons() {
-		const tempInlineButtons = [];
-		const tempInMenuButtons = [];
-		this.buttons.forEach((button) => {
-			if (button.inMenu) tempInMenuButtons.push(button);
-			else tempInlineButtons.push(button);
-		});
-		this.inlineButtons = tempInlineButtons;
-		this.menuButtons = tempInMenuButtons;
+		this.projectedButtons.set(this.buttons.toArray());
+	}
+	openMenu(event, initialFocus) {
+		this.focusHandler.initialFocus = initialFocus;
+		if (!this.popoverService.open) this.popoverService.toggleWithEvent(event);
 	}
 	handleFocusOnMenuOpen() {
 		this.popoverService.popoverVisible.pipe(takeUntil(this.destroy$)).subscribe((visible) => {
@@ -459,7 +408,6 @@ var ClrButtonGroup = class ClrButtonGroup {
 			ngImport: i0,
 			type: ClrButtonGroup,
 			deps: [
-				{ token: ButtonInGroupService },
 				{ token: ClrPopoverService },
 				{ token: ClrCommonStringsService },
 				{ token: ClrDestroyService },
@@ -481,7 +429,6 @@ var ClrButtonGroup = class ClrButtonGroup {
 			},
 			host: { properties: { "class.btn-group": "true" } },
 			providers: [
-				ButtonInGroupService,
 				ClrDestroyService,
 				BUTTON_GROUP_FOCUS_HANDLER_PROVIDER,
 				FOCUS_SERVICE_PROVIDER
@@ -563,7 +510,7 @@ var ClrButtonGroup = class ClrButtonGroup {
 					]
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -577,7 +524,6 @@ i0.ɵɵngDeclareClassMetadata({
 		args: [{
 			selector: "clr-button-group",
 			providers: [
-				ButtonInGroupService,
 				ClrDestroyService,
 				BUTTON_GROUP_FOCUS_HANDLER_PROVIDER,
 				FOCUS_SERVICE_PROVIDER
@@ -585,22 +531,17 @@ i0.ɵɵngDeclareClassMetadata({
 			hostDirectives: [ClrPopoverHostDirective],
 			host: { "[class.btn-group]": "true" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n@for (inlineButton of inlineButtons; track inlineButton) {\n<ng-template [ngTemplateOutlet]=\"inlineButton.templateRef\"></ng-template>\n} @if (menuButtons.length > 0) {\n<div class=\"btn-group-overflow open\" [ngClass]=\"menuPosition\">\n  <button\n    #menuToggle\n    class=\"btn dropdown-toggle\"\n    clrPopoverOrigin\n    clrPopoverOpenCloseButton\n    (keydown.arrowup)=\"openMenu($event, InitialFocus.LAST_ITEM)\"\n    (keydown.arrowdown)=\"openMenu($event, InitialFocus.FIRST_ITEM)\"\n    [attr.aria-controls]=\"popoverId\"\n    [attr.aria-expanded]=\"open\"\n    [attr.aria-label]=\"clrToggleButtonAriaLabel\"\n  >\n    <cds-icon shape=\"ellipsis-horizontal\" [attr.title]=\"commonStrings.keys.more\"></cds-icon>\n  </button>\n  <div\n    #menu\n    role=\"menu\"\n    class=\"dropdown-menu clr-button-group-menu\"\n    [id]=\"popoverId\"\n    [attr.aria-hidden]=\"!open\"\n    *clrPopoverContent=\"open; at menuPosition; type: popoverType; outsideClickToClose: true; scrollToClose: true\"\n  >\n    @for (menuButton of menuButtons; track menuButton) {\n    <ng-template [ngTemplateOutlet]=\"menuButton.templateRef\"></ng-template>\n    }\n  </div>\n</div>\n}\n"
 		}]
 	}],
 	ctorParameters: () => [
-		{ type: ButtonInGroupService },
 		{ type: ClrPopoverService },
 		{ type: ClrCommonStringsService },
 		{ type: ClrDestroyService },
 		{ type: ButtonGroupFocusHandler }
 	],
 	propDecorators: {
-		clrToggleButtonAriaLabel: [{
-			type: Input,
-			args: ["clrToggleButtonAriaLabel"]
-		}],
 		menuToggle: [{
 			type: ViewChild,
 			args: ["menuToggle"]
@@ -612,6 +553,10 @@ i0.ɵɵngDeclareClassMetadata({
 		buttons: [{
 			type: ContentChildren,
 			args: [ClrButton]
+		}],
+		clrToggleButtonAriaLabel: [{
+			type: Input,
+			args: ["clrToggleButtonAriaLabel"]
 		}],
 		menuPosition: [{
 			type: Input,
@@ -683,18 +628,29 @@ var ClrLoadingButton = class ClrLoadingButton {
 	constructor(el, renderer) {
 		this.el = el;
 		this.renderer = renderer;
-		this.disabled = false;
 		this.clrLoadingChange = new EventEmitter(false);
 		this.buttonState = ClrLoadingState;
-		this.state = ClrLoadingState.DEFAULT;
 		this.enterClass = "";
 		this.injector = inject(Injector);
-		this.cdr = inject(ChangeDetectorRef);
+		this._state = signal(ClrLoadingState.DEFAULT, ...ngDevMode ? [{ debugName: "_state" }] : /* istanbul ignore next */ []);
+		this._disabled = signal(false, ...ngDevMode ? [{ debugName: "_disabled" }] : /* istanbul ignore next */ []);
 		const noop = noopAnimations();
 		this.leaveClass = noop ? "" : "clr-loading-btn-leave";
 		this.checkMarkClass = noop ? "" : "clr-loading-btn-check";
 		if (!noop) afterNextRender(() => this.enterClass = "clr-loading-btn-enter");
 		inject(DestroyRef).onDestroy(() => this.checkMarkElement = void 0);
+	}
+	get disabled() {
+		return this._disabled();
+	}
+	set disabled(disabled) {
+		this._disabled.set(disabled);
+	}
+	get state() {
+		return this._state();
+	}
+	set state(value) {
+		this._state.set(value);
 	}
 	set checkMark(checkMark) {
 		const element = this.checkMarkElement = checkMark?.nativeElement;
@@ -705,7 +661,7 @@ var ClrLoadingButton = class ClrLoadingButton {
 	}
 	loadingStateChange(state) {
 		if (state === this.state) return;
-		this.state = state;
+		this._state.set(state);
 		switch (state) {
 			case ClrLoadingState.DEFAULT:
 				this.renderer.removeStyle(this.el.nativeElement, "width");
@@ -725,10 +681,7 @@ var ClrLoadingButton = class ClrLoadingButton {
 		this.clrLoadingChange.emit(state);
 	}
 	checkMarkDone(checkMark) {
-		if (checkMark === this.checkMarkElement && this.state === ClrLoadingState.SUCCESS) {
-			this.loadingStateChange(ClrLoadingState.DEFAULT);
-			this.cdr.markForCheck();
-		}
+		if (checkMark === this.checkMarkElement && this.state === ClrLoadingState.SUCCESS) this.loadingStateChange(ClrLoadingState.DEFAULT);
 	}
 	setExplicitButtonWidth() {
 		if (this.el.nativeElement && this.el.nativeElement.getBoundingClientRect) {
@@ -791,7 +744,7 @@ var ClrLoadingButton = class ClrLoadingButton {
     </span>
   `,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -832,18 +785,18 @@ i0.ɵɵngDeclareClassMetadata({
 			}],
 			host: { "[attr.disabled]": "disabled? '' : null" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [{ type: ElementRef }, { type: Renderer2 }],
 	propDecorators: {
-		disabled: [{
-			type: Input,
-			args: ["disabled"]
-		}],
 		clrLoadingChange: [{
 			type: Output,
 			args: ["clrLoadingChange"]
+		}],
+		disabled: [{
+			type: Input,
+			args: ["disabled"]
 		}],
 		checkMark: [{
 			type: ViewChild,
