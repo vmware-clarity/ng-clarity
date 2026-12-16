@@ -187,7 +187,7 @@ export class ClrStackBlock {
   }
 
   addChild(): void {
-    this._expandable.set(true);
+    this.expandable = true;
   }
 
   toggleExpand(event?: Event): void {
@@ -196,7 +196,7 @@ export class ClrStackBlock {
     }
 
     if (this.expandable) {
-      this._expanded.update(expanded => !expanded);
+      this.expanded = !this.expanded;
       this.expandedChange.emit(this.expanded);
     }
   }
@@ -213,6 +213,10 @@ export class ClrStackBlock {
     event.preventDefault();
   }
 
+  /**
+   * Adds the child to the changed children when `changed` is true, and removes it otherwise.
+   * A collapsed block shows itself as changed while any child is in that set.
+   */
   private setChildChanged(child: ClrStackBlock, changed: boolean): void {
     this.changedChildren.update(children => {
       if (children.has(child) === changed) {
