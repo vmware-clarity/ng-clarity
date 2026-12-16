@@ -105,17 +105,26 @@ export class MultiAlertService {
   }
 
   next() {
-    this.moveBy(1);
+    if (this.count === 0) {
+      return;
+    }
+    this.current = this.current === this.count - 1 ? 0 : this.current + 1;
   }
 
   previous() {
-    this.moveBy(-1);
+    if (this.count === 0) {
+      return;
+    }
+    this.current = this.current === 0 ? this.count - 1 : this.current - 1;
   }
 
   /**
    * Opening an alert does not change the current alert, unless the group had no open alert.
    */
   open() {
+    if (this.count === 0) {
+      return;
+    }
     this.reportIfChanged();
   }
 
@@ -124,8 +133,11 @@ export class MultiAlertService {
    * Closing another alert keeps the current alert, though its index can change.
    */
   close(isCurrentAlert: boolean) {
+    if (this.count === 0) {
+      return;
+    }
     if (isCurrentAlert) {
-      this.moveTo(this.currentAlert);
+      this.report(this.current);
     } else {
       this.reportIfChanged();
     }
@@ -135,30 +147,6 @@ export class MultiAlertService {
     if (this.subscription) {
       this.subscription.unsubscribe();
     }
-  }
-
-  private moveBy(offset: number) {
-    if (this.activeAlerts.length === 0) {
-      return;
-    }
-    const index = (this.current + offset + this.activeAlerts.length) % this.activeAlerts.length;
-    this.moveTo(this.activeAlerts[index]);
-  }
-
-  /**
-   * Unlike the `current` setter, this always notifies, even when the index stays the same,
-   * because closing an alert can change the alert at that index.
-   */
-  private moveTo(alert: ClrAlert | undefined) {
-    const open = this.activeAlerts;
-    if (open.length === 0) {
-      this.requestedIndex = 0;
-      return;
-    }
-    const target = alert && open.includes(alert) ? alert : open[0];
-    this.selectedAlert.set(target);
-    this.requestedIndex = open.indexOf(target);
-    this.report(this.requestedIndex);
   }
 
   private report(index: number) {
