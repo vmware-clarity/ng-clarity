@@ -60,7 +60,8 @@ export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
 
   protected popoverType = ClrPopoverType.DROPDOWN;
   // The inputs are signals, so that writing them from code also renders under OnPush.
-  private readonly _toggleButtonAriaLabel = signal<string | undefined>(undefined);
+  private readonly _toggleButtonAriaLabel = signal<string | null | undefined>(undefined);
+  private readonly toggleButtonAriaLabelSet = signal(false);
   private readonly _menuPosition = signal(ClrPopoverPosition.BOTTOM_LEFT);
   private readonly projectedButtons = signal<ClrButton[]>([]);
   // Both lists follow the projected buttons and their `clrInMenu` input, in the order of the buttons.
@@ -74,13 +75,17 @@ export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
     private focusHandler: ButtonGroupFocusHandler
   ) {}
 
-  /** Label of the overflow menu toggle. Defaults to the localized `rowActions` common string. */
+  /**
+   * Label of the overflow menu toggle. Until it is set, the localized `rowActions` common string.
+   * A `null` or `undefined` set by the application removes the label.
+   */
   @Input('clrToggleButtonAriaLabel')
-  get clrToggleButtonAriaLabel(): string {
-    return this._toggleButtonAriaLabel() ?? this.commonStrings.keys.rowActions;
+  get clrToggleButtonAriaLabel(): string | null | undefined {
+    return this.toggleButtonAriaLabelSet() ? this._toggleButtonAriaLabel() : this.commonStrings.keys.rowActions;
   }
-  set clrToggleButtonAriaLabel(label: string | undefined) {
+  set clrToggleButtonAriaLabel(label: string | null | undefined) {
     this._toggleButtonAriaLabel.set(label);
+    this.toggleButtonAriaLabelSet.set(true);
   }
 
   get inlineButtons(): ClrButton[] {

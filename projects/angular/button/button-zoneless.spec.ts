@@ -258,6 +258,18 @@ describe('Button group (zoneless, OnPush host)', () => {
     expect(toggle().getAttribute('aria-label')).toBe('Actions disponibles');
   });
 
+  it('keeps a toggle label set to null or undefined instead of the default', async () => {
+    const toggle = () => overflow().querySelector('.dropdown-toggle')!;
+    host.group().clrToggleButtonAriaLabel = null;
+    await fixture.whenStable();
+    expect(toggle().hasAttribute('aria-label')).toBe(false);
+
+    host.group().clrToggleButtonAriaLabel = undefined;
+    TestBed.inject(ClrCommonStringsService).localize({ rowActions: 'Actions disponibles' });
+    await fixture.whenStable();
+    expect(toggle().hasAttribute('aria-label')).toBe(false);
+  });
+
   it('closes the menu and removes its buttons when the group is destroyed', async () => {
     await openMenu();
     expect(menuLabels()).toEqual(['Fourth']);
