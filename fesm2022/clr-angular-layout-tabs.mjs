@@ -1,5 +1,5 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, ContentChild, ContentChildren, Directive, ElementRef, HostBinding, HostListener, Inject, Injectable, InjectionToken, Input, NgModule, Optional, ViewChild, ViewContainerRef } from "@angular/core";
+import { ChangeDetectionStrategy, Component, ContentChild, ContentChildren, Directive, ElementRef, HostBinding, HostListener, Inject, Injectable, InjectionToken, Input, NgModule, Optional, ViewChild, ViewContainerRef, computed, signal } from "@angular/core";
 import { ClrPopoverHostDirective, ClrPopoverService } from "@clr/angular/popover/common";
 import * as i3 from "@clr/angular/utils";
 import { ClrCommonStringsService, ClrConditionalModule, ClrKeyFocus, ClrKeyFocusModule, ClrTemplateRefModule, IF_ACTIVE_ID, IF_ACTIVE_ID_PROVIDER, IfActiveService, TemplateRefContainer } from "@clr/angular/utils";
@@ -15,27 +15,31 @@ var TabsLayout;
 })(TabsLayout || (TabsLayout = {}));
 var TabsService = class TabsService {
 	constructor() {
-		this.layout = TabsLayout.HORIZONTAL;
-		this._children = [];
+		this._layout = signal(TabsLayout.HORIZONTAL, ...ngDevMode ? [{ debugName: "_layout" }] : /* istanbul ignore next */ []);
+		this._children = signal([], ...ngDevMode ? [{ debugName: "_children" }] : /* istanbul ignore next */ []);
+		this._activeTab = computed(() => this.children.find((tab) => tab.active), ...ngDevMode ? [{ debugName: "_activeTab" }] : /* istanbul ignore next */ []);
+		this._overflowTabs = computed(() => this.layout === TabsLayout.VERTICAL ? [] : this.children.filter((tab) => tab.tabLink.inOverflow), ...ngDevMode ? [{ debugName: "_overflowTabs" }] : /* istanbul ignore next */ []);
+	}
+	get layout() {
+		return this._layout();
+	}
+	set layout(layout) {
+		this._layout.set(layout);
 	}
 	get children() {
-		return this._children;
+		return this._children();
 	}
 	get activeTab() {
-		return this.children.find((tab) => {
-			return tab.active;
-		});
+		return this._activeTab();
 	}
 	get overflowTabs() {
-		if (this.layout === TabsLayout.VERTICAL) return [];
-		else return this.children.filter((tab) => tab.tabLink.inOverflow === true);
+		return this._overflowTabs();
 	}
 	register(tab) {
-		this._children.push(tab);
+		this._children.update((children) => [...children, tab]);
 	}
 	unregister(tab) {
-		const index = this.children.indexOf(tab);
-		if (index > -1) this.children.splice(index, 1);
+		this._children.update((children) => children.filter((child) => child !== tab));
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -69,8 +73,14 @@ var ClrTabContent = class ClrTabContent {
 		this.ifActiveService = ifActiveService;
 		this.id = id;
 		this.tabsService = tabsService;
+		this._tabContentId = signal("clr-tab-content-" + nbTabContentComponents++, ...ngDevMode ? [{ debugName: "_tabContentId" }] : /* istanbul ignore next */ []);
 		if (!ifActiveService || !tabsService || id === null || id === void 0) throw new Error("clrTabLink and clr-tab-content should only be used inside of a clr-tabs");
-		this.tabContentId = "clr-tab-content-" + nbTabContentComponents++;
+	}
+	get tabContentId() {
+		return this._tabContentId();
+	}
+	set tabContentId(id) {
+		this._tabContentId.set(id);
 	}
 	get active() {
 		return this.ifActiveService.current === this.id;
@@ -140,7 +150,7 @@ var ClrTabContent = class ClrTabContent {
     </ng-template>
   `,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -169,7 +179,7 @@ i0.ɵɵngDeclareClassMetadata({
     </ng-template>
   `,
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -217,16 +227,22 @@ var ClrTabLink = class ClrTabLink {
 		this.el = el;
 		this.tabsService = tabsService;
 		this.tabsId = tabsId;
-		this._inOverflow = false;
+		this._tabLinkId = signal("clr-tab-link-" + nbTabLinkComponents++, ...ngDevMode ? [{ debugName: "_tabLinkId" }] : /* istanbul ignore next */ []);
+		this._inOverflow = signal(false, ...ngDevMode ? [{ debugName: "_inOverflow" }] : /* istanbul ignore next */ []);
 		if (!ifActiveService || !tabsService || id === null || id === void 0) throw new Error("clrTabLink and clr-tab-content should only be used inside of a clr-tabs");
-		this.tabLinkId = "clr-tab-link-" + nbTabLinkComponents++;
 		this.templateRefContainer = viewContainerRef.createComponent(TemplateRefContainer, { projectableNodes: [[el.nativeElement]] }).instance;
 	}
+	get tabLinkId() {
+		return this._tabLinkId();
+	}
+	set tabLinkId(id) {
+		this._tabLinkId.set(id);
+	}
 	get inOverflow() {
-		return this._inOverflow && this.tabsService.layout !== TabsLayout.VERTICAL;
+		return this._inOverflow() && this.tabsService.layout !== TabsLayout.VERTICAL;
 	}
 	set inOverflow(inOverflow) {
-		this._inOverflow = inOverflow;
+		this._inOverflow.set(inOverflow);
 	}
 	get addLinkClasses() {
 		return !this.inOverflow;
@@ -438,7 +454,7 @@ var ClrTab = class ClrTab {
 			ngImport: i0,
 			template: `<ng-content></ng-content>`,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -454,7 +470,7 @@ i0.ɵɵngDeclareClassMetadata({
 			template: `<ng-content></ng-content>`,
 			providers: [IF_ACTIVE_ID_PROVIDER],
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -538,7 +554,7 @@ var ClrTabOverflowContent = class ClrTabOverflowContent {
 			ngImport: i0,
 			template: `<ng-content></ng-content>`,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -554,7 +570,7 @@ i0.ɵɵngDeclareClassMetadata({
 			template: `<ng-content></ng-content>`,
 			host: { "[class.dropdown-menu]": "true" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}]
 });
@@ -565,10 +581,10 @@ var ClrTabs = class ClrTabs {
 		this.tabsService = tabsService;
 		this.tabsId = tabsId;
 		this.commonStrings = commonStrings;
-		this.tabLinkElements = [];
 		this._mousedown = false;
 		this.subscriptions = [];
-		this._tabLinkDirectives = [];
+		this._tabLinkDirectives = signal([], ...ngDevMode ? [{ debugName: "_tabLinkDirectives" }] : /* istanbul ignore next */ []);
+		this._tabLinkElements = signal([], ...ngDevMode ? [{ debugName: "_tabLinkElements" }] : /* istanbul ignore next */ []);
 	}
 	get layout() {
 		return this.tabsService.layout;
@@ -579,13 +595,19 @@ var ClrTabs = class ClrTabs {
 		}).indexOf(layout) >= 0) this.tabsService.layout = layout;
 	}
 	get tabLinkDirectives() {
-		return this._tabLinkDirectives;
+		return this._tabLinkDirectives();
+	}
+	get tabLinkElements() {
+		return this._tabLinkElements();
+	}
+	set tabLinkElements(elements) {
+		this._tabLinkElements.set(elements);
 	}
 	get activeTabInOverflow() {
 		return this.tabsService.overflowTabs.indexOf(this.tabsService.activeTab) > -1;
 	}
 	get activeTabPosition() {
-		return this._tabLinkDirectives.findIndex((link) => link.active);
+		return this.tabLinkDirectives.findIndex((link) => link.active);
 	}
 	get isCurrentInOverflow() {
 		return this.keyFocus.current >= this.overflowPosition;
@@ -598,7 +620,7 @@ var ClrTabs = class ClrTabs {
 		if (this.popoverService.open && value) this.keyFocus.focusCurrent();
 	}
 	get overflowPosition() {
-		return this._tabLinkDirectives.filter((link) => !link.inOverflow).length;
+		return this.tabLinkDirectives.filter((link) => !link.inOverflow).length;
 	}
 	set tabContentViewContainer(value) {
 		this.tabsService.tabContentViewContainer = value;
@@ -643,9 +665,9 @@ var ClrTabs = class ClrTabs {
 		if (!this._tabOverflowEl.contains(event.target) && this.isCurrentInOverflow) this.keyFocus.moveTo(this.overflowPosition - 1);
 	}
 	setTabLinkElements() {
-		this._tabLinkDirectives = this.tabs.map((tab) => tab.tabLink);
-		this.tabLinkElements = this._tabLinkDirectives.map((tab) => tab.el.nativeElement);
-		if (this.tabsActions && this.tabsActions) this.tabLinkElements.push(...this.tabsActions.map((action) => action.nativeElement));
+		const tabLinks = this.tabs.map((tab) => tab.tabLink);
+		this._tabLinkDirectives.set(tabLinks);
+		this._tabLinkElements.set([...tabLinks.map((tabLink) => tabLink.el.nativeElement), ...this.tabsActions.map((action) => action.nativeElement)]);
 	}
 	listenForTabLinkChanges() {
 		return this.tabs.changes.pipe(startWith(this.tabs.map((tab) => tab.tabLink))).subscribe(() => this.setTabLinkElements());
@@ -823,7 +845,7 @@ var ClrTabs = class ClrTabs {
 					selector: "clr-tab-overflow-content"
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -903,7 +925,7 @@ i0.ɵɵngDeclareClassMetadata({
 			],
 			hostDirectives: [ClrPopoverHostDirective],
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -958,7 +980,13 @@ i0.ɵɵngDeclareClassMetadata({
 });
 var ClrTabsActions = class ClrTabsActions {
 	constructor() {
-		this.position = "right";
+		this._position = signal("right", ...ngDevMode ? [{ debugName: "_position" }] : /* istanbul ignore next */ []);
+	}
+	get position() {
+		return this._position();
+	}
+	set position(position) {
+		this._position.set(position);
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -989,7 +1017,7 @@ var ClrTabsActions = class ClrTabsActions {
     </div>
   `,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -1009,7 +1037,7 @@ i0.ɵɵngDeclareClassMetadata({
   `,
 			host: { "[class.tabs-actions]": "true" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	propDecorators: { position: [{ type: Input }, {

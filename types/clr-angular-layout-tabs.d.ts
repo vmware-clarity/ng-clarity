@@ -17,9 +17,11 @@ export declare class ClrTabContent implements OnDestroy {
   ifActiveService: IfActiveService;
   id: number;
   private tabsService;
-  tabContentId: string;
+  private readonly _tabContentId;
   private viewRef;
   constructor(ifActiveService: IfActiveService, id: number, tabsService: TabsService);
+  get tabContentId(): string;
+  set tabContentId(id: string);
   get active(): boolean;
   get ariaLabelledBy(): string | undefined;
   private set templateRef(value);
@@ -44,10 +46,12 @@ export declare class ClrTabLink {
   el: ElementRef<HTMLElement>;
   private tabsService;
   tabsId: number;
-  tabLinkId: string;
   templateRefContainer: TemplateRefContainer;
-  private _inOverflow;
+  private readonly _tabLinkId;
+  private readonly _inOverflow;
   constructor(ifActiveService: IfActiveService, id: number, el: ElementRef<HTMLElement>, viewContainerRef: ViewContainerRef, tabsService: TabsService, tabsId: number);
+  get tabLinkId(): string;
+  set tabLinkId(id: string);
   get inOverflow(): boolean;
   set inOverflow(inOverflow: boolean);
   get addLinkClasses(): boolean;
@@ -88,9 +92,13 @@ export declare class ClrTab {
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrTab, "clr-tab", never, {}, {}, ["tabLink", "tabContent"], ["*"], false, never>;
 }
 declare class TabsService {
-  layout: TabsLayout | string;
   tabContentViewContainer: ViewContainerRef;
-  private _children;
+  private readonly _layout;
+  private readonly _children;
+  private readonly _activeTab;
+  private readonly _overflowTabs;
+  get layout(): TabsLayout | string;
+  set layout(layout: TabsLayout | string);
   get children(): ClrTab[];
   get activeTab(): ClrTab | undefined;
   get overflowTabs(): ClrTab[];
@@ -105,18 +113,20 @@ export declare class ClrTabs implements AfterContentInit, OnDestroy {
   tabsService: TabsService;
   tabsId: number;
   commonStrings: ClrCommonStringsService;
-  tabLinkElements: HTMLElement[];
   _mousedown: boolean;
   keyFocus: ClrKeyFocus;
   tabsActions: QueryList<ElementRef>;
   private tabs;
   private subscriptions;
   private _tabOverflowEl;
-  private _tabLinkDirectives;
+  private readonly _tabLinkDirectives;
+  private readonly _tabLinkElements;
   constructor(ifActiveService: IfActiveService, popoverService: ClrPopoverService, tabsService: TabsService, tabsId: number, commonStrings: ClrCommonStringsService);
   get layout(): TabsLayout | string;
   set layout(layout: TabsLayout | string);
   get tabLinkDirectives(): ClrTabLink[];
+  get tabLinkElements(): HTMLElement[];
+  set tabLinkElements(elements: HTMLElement[]);
   get activeTabInOverflow(): boolean;
   get activeTabPosition(): number;
   get isCurrentInOverflow(): boolean;
@@ -150,7 +160,9 @@ export declare class ClrTabs implements AfterContentInit, OnDestroy {
 }
 export type ClrTabsActionsPosition = 'left' | 'right';
 export declare class ClrTabsActions {
-  position: ClrTabsActionsPosition | string;
+  private readonly _position;
+  get position(): ClrTabsActionsPosition | string;
+  set position(position: ClrTabsActionsPosition | string);
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrTabsActions, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrTabsActions, "clr-tabs-actions", never, {
     "position": {
