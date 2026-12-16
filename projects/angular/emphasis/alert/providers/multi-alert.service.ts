@@ -90,12 +90,12 @@ export class MultiAlertService {
     this._change.next(this.current);
   }
 
-  close(closedIndex: number) {
+  close(index: number) {
     if (this.activeAlerts.length === 0) {
       return;
     }
 
-    if (closedIndex >= 0 && closedIndex <= this.current) {
+    if (index >= 0 && index <= this.current) {
       this._current.set(Math.max(0, this.current - 1));
     }
 
