@@ -27,9 +27,8 @@ describe('Alert Tests', () => {
       let queryList: QueryList<ClrAlert>;
 
       beforeEach(() => {
-        service = new MultiAlertService();
-
         TestBed.configureTestingModule({ imports: [ClrEmphasisModule] });
+        service = TestBed.runInInjectionContext(() => new MultiAlertService());
 
         const alertFixture = TestBed.createComponent(ClrAlert);
         testContext.alert = alertFixture.componentInstance;

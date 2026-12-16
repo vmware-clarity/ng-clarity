@@ -21,12 +21,11 @@ describe('Alert Tests', () => {
     let multiAlertService: MultiAlertService;
 
     beforeEach(function () {
-      multiAlertService = new MultiAlertService();
-
       TestBed.configureTestingModule({
         imports: [ClrEmphasisModule],
-        providers: [{ provide: MultiAlertService, useValue: multiAlertService }],
+        providers: [MultiAlertService],
       });
+      multiAlertService = TestBed.inject(MultiAlertService);
 
       alert = TestBed.createComponent(ClrAlert);
       anotherAlert = TestBed.createComponent(ClrAlert);
@@ -78,10 +77,11 @@ describe('Alert Tests', () => {
       expect(multiAlertService.current).toBe(0);
     });
 
-    it('keeps the current alert when an alert before it closes', async function () {
+    it('keeps the current alert when an alert before it closes', function () {
       queryList.reset([alert.componentInstance, anotherAlert.componentInstance, thirdAlert.componentInstance]);
       queryList.notifyOnChanges();
       multiAlertService.current = 2;
+      TestBed.tick();
       const indexes: number[] = [];
       multiAlertService.changes.subscribe(index => indexes.push(index));
 
@@ -89,15 +89,16 @@ describe('Alert Tests', () => {
 
       expect(multiAlertService.currentAlert).toBe(thirdAlert.componentInstance);
       expect(multiAlertService.current).toBe(1);
-      // other alerts closing can happen while a view is checked, so the new index is reported a microtask later
-      await Promise.resolve();
+      // changes are reported from an effect, after the change detection pass that caused them
+      TestBed.tick();
       expect(indexes).toEqual([1]);
       multiAlertService.next();
       expect(multiAlertService.currentAlert).toBe(anotherAlert.componentInstance);
     });
 
-    it('keeps the current alert when an alert is added before it', async function () {
+    it('keeps the current alert when an alert is added before it', function () {
       multiAlertService.current = 1;
+      TestBed.tick();
       const indexes: number[] = [];
       multiAlertService.changes.subscribe(index => indexes.push(index));
 
@@ -106,7 +107,7 @@ describe('Alert Tests', () => {
 
       expect(multiAlertService.currentAlert).toBe(anotherAlert.componentInstance);
       expect(multiAlertService.current).toBe(2);
-      await Promise.resolve();
+      TestBed.tick();
       expect(indexes).toEqual([2]);
     });
 
@@ -149,15 +150,18 @@ describe('Alert Tests', () => {
     });
 
     it('notifies of changes even when closing does not change index', function () {
+      TestBed.tick();
       let changesEmitted = false;
       multiAlertService.changes.subscribe(() => {
         changesEmitted = true;
       });
       alert.componentInstance.close();
+      TestBed.tick();
       expect(changesEmitted).toBe(true);
     });
 
     it('updates current alert when alerts programmatically closed', function () {
+      TestBed.tick();
       let changesEmitted = false;
       multiAlertService.changes.subscribe(() => {
         changesEmitted = true;
@@ -165,6 +169,7 @@ describe('Alert Tests', () => {
       alert.componentRef.setInput('clrAlertClosed', true);
       expect(multiAlertService.current).toBe(0);
       expect(multiAlertService.currentAlert).toBe(anotherAlert.componentInstance);
+      TestBed.tick();
       expect(changesEmitted).toBe(true);
     });
   });
