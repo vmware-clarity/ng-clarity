@@ -238,16 +238,16 @@ var DialogComponent = class DialogComponent {
 					type: i3$1.ClrModal,
 					selector: "clr-modal",
 					inputs: [
-						"clrModalOpen",
+						"clrModalPreventClose",
+						"clrModalOverrideScrollService",
+						"clrModalInOverlay",
 						"clrModalClosable",
 						"clrModalCloseButtonAriaLabel",
 						"clrModalSize",
 						"clrModalStaticBackdrop",
 						"clrModalSkipAnimation",
-						"clrModalPreventClose",
 						"clrModalLabelledById",
-						"clrModalOverrideScrollService",
-						"clrModalInOverlay"
+						"clrModalOpen"
 					],
 					outputs: ["clrModalOpenChange", "clrModalAlternateClose"]
 				},
