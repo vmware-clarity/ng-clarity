@@ -26,6 +26,7 @@ import * as i1 from '@angular/common';
 import * as i9 from '@angular/forms';
 import { InjectionToken } from '@angular/core';
 import { Injector } from '@angular/core';
+import { InputSignal } from '@angular/core';
 import { IterableDiffers } from '@angular/core';
 import { NgControl } from '@angular/forms';
 import { NgForOfContext } from '@angular/common';
@@ -983,8 +984,7 @@ export class ClrDay {
     // (undocumented)
     get dayString(): string;
     // Warning: (ae-forgotten-export) The symbol "DayViewModel" needs to be exported by the entry point clr-angular-forms.d.ts
-    get dayView(): DayViewModel;
-    set dayView(day: DayViewModel);
+    readonly dayView: InputSignal<DayViewModel>;
     hoverListener(): void;
     isInRange(): boolean;
     // (undocumented)
@@ -1000,7 +1000,8 @@ export class ClrDay {
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrDay, "clr-day", never, {
         "dayView": {
             "alias": "clrDayView";
-            "required": false;
+            "required": true;
+            "isSignal": true;
         };
     }, {
         "onSelectDay": "selectDay";

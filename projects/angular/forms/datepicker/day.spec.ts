@@ -156,13 +156,13 @@ describe('Datepicker', () => {
 
         it('sets the correct value for the aria-label attribute', () => {
           const dayBtn: HTMLButtonElement = context.clarityElement.children[0];
-          const dvm: DayViewModel = context.clarityDirective.dayView;
+          const dvm: DayViewModel = context.clarityDirective.dayView();
           expect(dayBtn.getAttribute('aria-label')).toEqual(dvm.dayModel.toDateString());
         });
 
         it('sets the correct value for the aria-label attribute when the date is selected', () => {
           const dayBtn: HTMLButtonElement = context.clarityElement.children[0];
-          const dvm: DayViewModel = context.clarityDirective.dayView;
+          const dvm: DayViewModel = context.clarityDirective.dayView();
 
           setSelectedDay(dvm.dayModel);
           expect(dayBtn.getAttribute('aria-label')).toEqual(`${dvm.dayModel.toDateString()} - Selected`);
@@ -190,13 +190,13 @@ describe('Datepicker', () => {
         it('supports an Input for DayViewModel', () => {
           expect(context.clarityDirective.dayView).not.toBeUndefined();
 
-          expect(context.clarityDirective.dayView.dayModel.date).toBe(1);
-          expect(context.clarityDirective.dayView.dayModel.month).toBe(0);
-          expect(context.clarityDirective.dayView.dayModel.year).toBe(2018);
-          expect(context.clarityDirective.dayView.isTodaysDate).toBe(false);
+          expect(context.clarityDirective.dayView().dayModel.date).toBe(1);
+          expect(context.clarityDirective.dayView().dayModel.month).toBe(0);
+          expect(context.clarityDirective.dayView().dayModel.year).toBe(2018);
+          expect(context.clarityDirective.dayView().isTodaysDate).toBe(false);
           expect(context.clarityDirective.isSelected).toBe(false);
-          expect(context.clarityDirective.dayView.isExcluded).toBe(false);
-          expect(context.clarityDirective.dayView.isFocusable).toBe(false);
+          expect(context.clarityDirective.dayView().isExcluded).toBe(false);
+          expect(context.clarityDirective.dayView().isFocusable).toBe(false);
         });
       });
 
@@ -208,7 +208,8 @@ describe('Datepicker', () => {
 
           expect(dateNavigationService.selectedDay).toBeUndefined();
 
-          context.clarityDirective.dayView = testDayView;
+          context.testComponent.dayView = testDayView;
+          context.detectChanges();
           context.clarityDirective.selectDay();
           context.detectChanges();
           expect(context.clarityDirective.onSelectDay.emit).toHaveBeenCalled();
@@ -220,7 +221,8 @@ describe('Datepicker', () => {
 
           const testDayView: DayViewModel = new DayViewModel(new DayModel(2018, 0, 1), false, false, false, false);
 
-          context.clarityDirective.dayView = testDayView;
+          context.testComponent.dayView = testDayView;
+          context.detectChanges();
           context.clarityDirective.selectDay();
           context.detectChanges();
 
@@ -233,7 +235,8 @@ describe('Datepicker', () => {
 
           expect(dateNavigationService.focusedDay).toBeUndefined();
 
-          context.clarityDirective.dayView = testDayView;
+          context.testComponent.dayView = testDayView;
+          context.detectChanges();
           context.clarityDirective.onDayViewFocus();
           context.detectChanges();
 
