@@ -460,6 +460,17 @@ describe('ClrAlerts (zoneless, OnPush host)', () => {
     expect(groupElement().classList).toContain('alert-warning');
   });
 
+  it('reports the new current alert when the current alert closes at the same index', async () => {
+    const reported: ClrAlert[] = [];
+    host.group.currentAlertChange.subscribe(alert => reported.push(alert));
+
+    host.alertList.first.close();
+    await fixture.whenStable();
+
+    expect(host.index()).toBe(0);
+    expect(reported).toEqual([host.alertList.last]);
+  });
+
   it('follows localize() in the pager and alert item labels', async () => {
     TestBed.inject(ClrCommonStringsService).localize({
       next: 'Suivant',

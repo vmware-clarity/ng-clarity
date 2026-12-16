@@ -28,7 +28,7 @@ describe('Alert Tests', () => {
 
       beforeEach(() => {
         service = new MultiAlertService();
-        component = new ClrAlertsPager(service, new ClrCommonStringsService());
+        component = TestBed.runInInjectionContext(() => new ClrAlertsPager(service, new ClrCommonStringsService()));
       });
 
       afterEach(() => {

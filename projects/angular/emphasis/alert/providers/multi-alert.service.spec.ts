@@ -93,24 +93,16 @@ describe('Alert Tests', () => {
       expect(multiAlertService.current).toBe(0);
     });
 
-    it('notifies of changes even when closing does not change index', function () {
-      let changesEmitted = false;
-      multiAlertService.changes.subscribe(() => {
-        changesEmitted = true;
-      });
+    it('shows the next alert at the same index when the current alert is closed', function () {
       alert.componentInstance.close();
-      expect(changesEmitted).toBe(true);
+      expect(multiAlertService.current).toBe(0);
+      expect(multiAlertService.currentAlert).toBe(anotherAlert.componentInstance);
     });
 
     it('updates current alert when alerts programmatically closed', function () {
-      let changesEmitted = false;
-      multiAlertService.changes.subscribe(() => {
-        changesEmitted = true;
-      });
       alert.componentRef.setInput('clrAlertClosed', true);
       expect(multiAlertService.current).toBe(0);
       expect(multiAlertService.currentAlert).toBe(anotherAlert.componentInstance);
-      expect(changesEmitted).toBe(true);
     });
   });
 });
