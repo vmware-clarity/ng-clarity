@@ -15,22 +15,17 @@ export class HeaderActionService {
   // this service communicates information about the presence/display of header actions
   // across the wizard
 
-  private _wizardHeaderActions!: QueryList<ClrWizardHeaderAction>;
-  private readonly headerActionCount = signal(0);
+  private readonly headerActions = signal<ClrWizardHeaderAction[]>([]);
 
   constructor(public navService: WizardNavigationService) {}
 
   // The wizard assigns the list again each time it changes, so the header refreshes.
-  get wizardHeaderActions(): QueryList<ClrWizardHeaderAction> {
-    return this._wizardHeaderActions;
-  }
   set wizardHeaderActions(headerActions: QueryList<ClrWizardHeaderAction>) {
-    this._wizardHeaderActions = headerActions;
-    this.headerActionCount.set(headerActions ? headerActions.length : 0);
+    this.headerActions.set(headerActions.toArray());
   }
 
   get wizardHasHeaderActions(): boolean {
-    return this.headerActionCount() > 0;
+    return this.headerActions().length > 0;
   }
 
   get currentPageHasHeaderActions(): boolean {
