@@ -2950,11 +2950,11 @@ var ManageFilterComponent = class ManageFilterComponent {
 					selector: "clr-label",
 					inputs: [
 						"clrColor",
-						"clrBadgeText",
-						"clrText",
 						"clrClickable",
 						"clrDisabled",
-						"clrType"
+						"clrType",
+						"clrBadgeText",
+						"clrText"
 					]
 				},
 				{
@@ -3547,11 +3547,11 @@ var CompositeFiltersComponent = class CompositeFiltersComponent {
 					selector: "clr-label",
 					inputs: [
 						"clrColor",
-						"clrBadgeText",
-						"clrText",
 						"clrClickable",
 						"clrDisabled",
-						"clrType"
+						"clrType",
+						"clrBadgeText",
+						"clrText"
 					]
 				},
 				{

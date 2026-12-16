@@ -1207,11 +1207,11 @@ var ThemeBuilderComponent = class ThemeBuilderComponent {
 					selector: "clr-label",
 					inputs: [
 						"clrColor",
-						"clrBadgeText",
-						"clrText",
 						"clrClickable",
 						"clrDisabled",
-						"clrType"
+						"clrType",
+						"clrBadgeText",
+						"clrText"
 					]
 				},
 				{
@@ -1223,9 +1223,9 @@ var ThemeBuilderComponent = class ThemeBuilderComponent {
 					type: i11.ClrProgressBar,
 					selector: "clr-progress-bar",
 					inputs: [
+						"clrColor",
 						"clrMax",
 						"clrDisplayval",
-						"clrColor",
 						"clrValue",
 						"id",
 						"clrCompact",
