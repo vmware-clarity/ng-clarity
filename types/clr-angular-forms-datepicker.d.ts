@@ -2,7 +2,7 @@
  * Generated bundle index. Do not edit.
  */
 import * as i0 from "@angular/core";
-import { AfterViewInit, ElementRef, EventEmitter, Injector, OnDestroy, OnInit, Renderer2, Type, ViewContainerRef } from "@angular/core";
+import { AfterViewInit, ElementRef, EventEmitter, Injector, OnDestroy, OnInit, Renderer2, Type, ViewContainerRef, WritableSignal } from "@angular/core";
 import { AbstractControl, NgControl, ValidationErrors, Validator } from "@angular/forms";
 import * as i17 from "@clr/angular/forms/common";
 import { ClrAbstractContainer, ControlClassService, FormsFocusService, LayoutService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
@@ -70,9 +70,11 @@ export interface DateRangeOption {
   value: Date[];
 }
 declare class DateFormControlService {
-  disabled: boolean;
+  private readonly _disabled;
   private _touchedChange;
   private _dirtyChange;
+  get disabled(): boolean;
+  set disabled(state: boolean);
   get touchedChange(): Observable<void>;
   get dirtyChange(): Observable<void>;
   markAsTouched(): void;
@@ -90,8 +92,8 @@ export interface ClrDayOfWeek {
  */
 declare class LocaleHelperService {
   locale: string;
-  private _firstDayOfWeek;
-  private _localeDays;
+  private readonly _firstDayOfWeek;
+  private readonly _localeDays;
   private _localeMonthsAbbreviated;
   private _localeMonthsWide;
   constructor(locale: string);
@@ -133,6 +135,8 @@ declare class LocaleHelperService {
   static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
 declare class DateIOService {
+  minDateChange: Subject<DayModel>;
+  maxDateChange: Subject<DayModel>;
   /**
    * This is the default range. It approximates the beginning of time to the end of time.
    * The disabled dates are the dates that are not allowed to be selected.
@@ -140,12 +144,11 @@ declare class DateIOService {
    * The max date is the latest date that can be selected.
    * Unless a minDate or maxDate is set with the native HTML5 api the range is all dates
    */
-  disabledDates: DateRange;
-  minDateChange: Subject<DayModel>;
-  maxDateChange: Subject<DayModel>;
-  private dateRangeOptions;
+  private readonly _disabledDates;
+  private readonly dateRangeOptions;
   private readonly localeDateFormat;
   constructor(localeHelperService: LocaleHelperService);
+  get disabledDates(): DateRange;
   get placeholderText(): string;
   setMinDate(date: string | null | undefined): void;
   setMaxDate(date: string | null | undefined): void;
@@ -153,6 +156,7 @@ declare class DateIOService {
   getRangeOptions(): DateRangeOption[];
   toLocaleDisplayFormatString(date: Date | null | undefined): string;
   getDateValueFromDateString(date: string): Date | null;
+  private toDayModel;
   private validateDateRangeOptions;
   static ɵfac: i0.ɵɵFactoryDeclaration<DateIOService, never>;
   static ɵprov: i0.ɵɵInjectableDeclaration<any>;
@@ -200,31 +204,39 @@ declare class CalendarModel {
 declare class DateNavigationService {
   persistedDate: DayModel | null | undefined;
   persistedEndDate: DayModel | null | undefined;
-  selectedDay: DayModel | null | undefined;
-  selectedEndDay: DayModel | null | undefined;
   focusedDay: DayModel | null | undefined;
-  hoveredDay: DayModel | undefined;
-  hoveredMonth: number | undefined;
-  hoveredYear: number | undefined;
-  isRangePicker: boolean;
-  hasActionButtons: boolean;
-  private _displayedCalendar;
+  private readonly _selectedDay;
+  private readonly _selectedEndDay;
+  private readonly _hoveredDay;
+  private readonly _hoveredMonth;
+  private readonly _hoveredYear;
+  private readonly _isRangePicker;
+  private readonly _hasActionButtons;
+  private readonly _displayedCalendar;
   private _todaysFullDate;
   private _today;
   private _selectedDayChange;
   private _selectedEndDayChange;
-  private _displayedCalendarChange;
   private _focusOnCalendarChange;
-  private _refreshCalendarView;
   private _focusedDayChange;
   get today(): DayModel;
   get displayedCalendar(): CalendarModel;
+  get selectedDay(): DayModel | null | undefined;
+  set selectedDay(day: DayModel | null | undefined);
+  get selectedEndDay(): DayModel | null | undefined;
+  set selectedEndDay(day: DayModel | null | undefined);
+  get hoveredDay(): DayModel | undefined;
+  set hoveredDay(day: DayModel | undefined);
+  get hoveredMonth(): number | undefined;
+  set hoveredMonth(month: number | undefined);
+  get hoveredYear(): number | undefined;
+  set hoveredYear(year: number | undefined);
+  get isRangePicker(): boolean;
+  set isRangePicker(value: boolean);
+  get hasActionButtons(): boolean;
+  set hasActionButtons(value: boolean);
   get selectedDayChange(): Observable<DayModel | null | undefined>;
   get selectedEndDayChange(): Observable<DayModel | null | undefined>;
-  /**
-   * This observable lets the subscriber know that the displayed calendar has changed.
-   */
-  get displayedCalendarChange(): Observable<void>;
   /**
    * This observable lets the subscriber know that the focus should be applied on the calendar.
    */
@@ -233,10 +245,6 @@ declare class DateNavigationService {
    * This observable lets the subscriber know that the focused day in the displayed calendar has changed.
    */
   get focusedDayChange(): Observable<DayModel>;
-  /**
-   * This observable lets the subscriber know that the displayed calendar has changed.
-   */
-  get refreshCalendarView(): Observable<void>;
   /**
    * Notifies that the selected day has changed so that the date can be emitted to the user.
    */
@@ -298,8 +306,10 @@ declare class DatepickerEnabledService {
  * This service manages which view is visible in the datepicker popover.
  */
 declare class ViewManagerService {
-  position: ClrPopoverPosition;
-  private _currentView;
+  private readonly _position;
+  private readonly _currentView;
+  get position(): ClrPopoverPosition;
+  set position(value: ClrPopoverPosition);
   get isDayView(): boolean;
   get isYearView(): boolean;
   get isMonthView(): boolean;
@@ -323,8 +333,8 @@ export declare class ClrDateContainer extends ClrAbstractContainer implements Af
   protected layoutService: LayoutService;
   protected ngControlService: NgControlService;
   private localeHelperService;
-  focus: boolean;
   protected popoverType: ClrPopoverType;
+  private readonly _focus;
   private toggleButton;
   constructor(renderer: Renderer2, elem: ElementRef, popoverService: ClrPopoverService, dateNavigationService: DateNavigationService, datepickerEnabledService: DatepickerEnabledService, dateFormControlService: DateFormControlService, dateIOService: DateIOService, commonStrings: ClrCommonStringsService, focusService: FormsFocusService, viewManagerService: ViewManagerService, controlClassService: ControlClassService, layoutService: LayoutService, ngControlService: NgControlService, localeHelperService: LocaleHelperService);
   /**
@@ -342,6 +352,8 @@ export declare class ClrDateContainer extends ClrAbstractContainer implements Af
   set min(dateString: string | null | undefined);
   set max(dateString: string | null | undefined);
   set actionButton(button: ElementRef<HTMLButtonElement>);
+  get focus(): boolean;
+  set focus(value: boolean);
   get popoverPosition(): ClrPopoverPosition;
   get open(): boolean;
   /**
@@ -779,7 +791,7 @@ export declare class ClrYearpicker implements AfterViewInit {
   /**
    * YearRangeModel which is used to build the YearPicker view.
    */
-  yearRangeModel: YearRangeModel;
+  readonly yearRangeModel: WritableSignal<YearRangeModel>;
   /**
    * Keeps track of the current focused year.
    */
@@ -846,11 +858,12 @@ declare class DayViewModel {
   isTodaysDate: boolean;
   isExcluded: boolean;
   isDisabled: boolean;
-  isSelected: boolean;
-  isFocusable: boolean;
   isRangeStartDay: boolean;
   isRangeEndDay: boolean;
-  constructor(dayModel: DayModel, isTodaysDate?: boolean, isExcluded?: boolean, isDisabled?: boolean, isSelected?: boolean, isFocusable?: boolean, isRangeStartDay?: boolean, isRangeEndDay?: boolean);
+  private readonly _isFocusable;
+  constructor(dayModel: DayModel, isTodaysDate?: boolean, isExcluded?: boolean, isDisabled?: boolean, isFocusable?: boolean, isRangeStartDay?: boolean, isRangeEndDay?: boolean);
+  get isFocusable(): boolean;
+  set isFocusable(value: boolean);
   /**
    * Gets the tab index based on the isFocusable flag.
    */
@@ -858,8 +871,8 @@ declare class DayViewModel {
 }
 declare class CalendarViewModel {
   calendar: CalendarModel;
-  selectedDay: DayModel | null | undefined;
-  selectedEndDay: DayModel | null | undefined;
+  private readonly selectedDay;
+  private readonly selectedEndDay;
   private focusableDay;
   private today;
   firstDayOfWeek: number;
@@ -875,14 +888,6 @@ declare class CalendarViewModel {
    * Updates the focusable day in the calendar.
    */
   updateFocusableDay(day: DayModel): void;
-  /**
-   * Updates the selected day in the calendar
-   */
-  updateSelectedDay(day: DayModel | null | undefined): void;
-  /**
-   * Updates the selected end day in the calendar
-   */
-  updateSelectedEndDay(day: DayModel | null | undefined): void;
   /**
    * Generates a 6x7 matrix of DayViewModel based on the Calendar.
    * The 6x7 matrix is structured according to the first day of the week.
@@ -914,17 +919,12 @@ declare class CalendarViewModel {
    */
   private generateCalendarView;
   /**
-   * Initialize the selected day if the day is in the calendar.
-   */
-  private initializeSelectedDay;
-  /**
    * Initializes the focusable day if the day is in the calendar. If focusable day is not set, then
    * we check for the selected day. If selected day is not set then check if today is in the current
    * calendar. If not then just set the 15th of the current calendar month.
    */
   private initializeFocusableDay;
   private setFocusableFlag;
-  private setSelectedDay;
 }
 export declare class ClrCalendar implements OnDestroy {
   private _localeHelperService;
@@ -934,12 +934,18 @@ export declare class ClrCalendar implements OnDestroy {
   private _elRef;
   private _dateFormControlService;
   private _popoverService;
+  private _subs;
+  /**
+   * Builds a new calendar view each time the displayed month, the first day of the week or the disabled dates change.
+   * Focus is read once here and kept up to date on the view by the subscription below.
+   */
+  private readonly _calendarViewModel;
+  constructor(_localeHelperService: LocaleHelperService, _dateNavigationService: DateNavigationService, _datepickerFocusService: DatepickerFocusService, _dateIOService: DateIOService, _elRef: ElementRef<HTMLElement>, _dateFormControlService: DateFormControlService, _popoverService: ClrPopoverService);
   /**
    * Calendar View Model to generate the Calendar.
    */
-  calendarViewModel: CalendarViewModel;
-  private _subs;
-  constructor(_localeHelperService: LocaleHelperService, _dateNavigationService: DateNavigationService, _datepickerFocusService: DatepickerFocusService, _dateIOService: DateIOService, _elRef: ElementRef<HTMLElement>, _dateFormControlService: DateFormControlService, _popoverService: ClrPopoverService);
+  get calendarViewModel(): CalendarViewModel;
+  set calendarViewModel(value: CalendarViewModel);
   /**
    * Gets the locale days according to the TranslationWidth.Narrow format.
    */
@@ -964,18 +970,16 @@ export declare class ClrCalendar implements OnDestroy {
   setSelectedDay(day: DayModel): void;
   /**
    * Initialize subscriptions to:
-   * 1. update the calendar view model.
-   * 2. update the focusable day in the calendar view model.
-   * 3. focus on the focusable day in the calendar.
+   * 1. update the focusable day in the calendar view model.
+   * 2. focus on the focusable day in the calendar.
    */
   private initializeSubscriptions;
   private validateAndCloseDatePicker;
-  private updateCalendarViewModal;
-  private refreshCalendarViewModal;
   /**
-   * Generates the Calendar View based on the calendar retrieved from the DateNavigationService.
+   * Returns the selection after the day is picked. In a range picker, the day ends the open range,
+   * or starts a new range when there is no open range or the day is before its start.
    */
-  private generateCalendarView;
+  private selectionWith;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrCalendar, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrCalendar, "clr-calendar", never, {}, {}, never, never, false, never>;
 }
@@ -983,13 +987,16 @@ export declare class ClrDay {
   private _dateNavigationService;
   private commonStrings;
   onSelectDay: EventEmitter<DayModel>;
-  private _dayView;
-  constructor(_dateNavigationService: DateNavigationService, commonStrings: ClrCommonStringsService);
   /**
    * DayViewModel input which is used to build the Day View.
    */
-  get dayView(): DayViewModel;
-  set dayView(day: DayViewModel);
+  readonly dayView: import("@angular/core").InputSignal<DayViewModel>;
+  constructor(_dateNavigationService: DateNavigationService, commonStrings: ClrCommonStringsService);
+  /**
+   * Whether this day is the selected day, or the start or end day of the selected range.
+   * Days shown from the previous and next months are never selected.
+   */
+  get isSelected(): boolean;
   get dayString(): string;
   get isRangeStartDay(): boolean;
   get isRangeEndDay(): boolean;
@@ -1014,7 +1021,8 @@ export declare class ClrDay {
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrDay, "clr-day", never, {
     "dayView": {
       "alias": "clrDayView";
-      "required": false;
+      "required": true;
+      "isSignal": true;
     };
   }, {
     "onSelectDay": "selectDay";

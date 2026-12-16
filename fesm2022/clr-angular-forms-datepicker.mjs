@@ -1,7 +1,7 @@
 import * as i1 from "@angular/common";
 import { CommonModule, FormStyle, FormatWidth, TranslationWidth, getLocaleDateFormat, getLocaleDayNames, getLocaleFirstDayOfWeek, getLocaleMonthNames, isPlatformBrowser } from "@angular/common";
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, DOCUMENT, Directive, ElementRef, EventEmitter, HostBinding, HostListener, Inject, Injectable, Injector, Input, LOCALE_ID, NgModule, Optional, Output, PLATFORM_ID, Renderer2, Self, ViewChild, ViewContainerRef, afterNextRender, forwardRef } from "@angular/core";
+import { ChangeDetectionStrategy, Component, DOCUMENT, Directive, ElementRef, EventEmitter, HostBinding, HostListener, Inject, Injectable, Injector, Input, LOCALE_ID, NgModule, Optional, Output, PLATFORM_ID, Renderer2, Self, ViewChild, ViewContainerRef, afterNextRender, forwardRef, input, linkedSignal, signal, untracked } from "@angular/core";
 import { NG_VALIDATORS, NgControl } from "@angular/forms";
 import * as i5 from "@clr/angular/forms/common";
 import { ClrAbstractContainer, ClrCommonFormsModule, ControlClassService, ControlIdService, FormsFocusService, LayoutService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
@@ -17,9 +17,15 @@ import * as i2$1 from "@clr/angular/layout/vertical-nav";
 import { ClrVerticalNavModule } from "@clr/angular/layout/vertical-nav";
 var DateFormControlService = class DateFormControlService {
 	constructor() {
-		this.disabled = false;
+		this._disabled = signal(false, ...ngDevMode ? [{ debugName: "_disabled" }] : /* istanbul ignore next */ []);
 		this._touchedChange = new Subject();
 		this._dirtyChange = new Subject();
+	}
+	get disabled() {
+		return this._disabled();
+	}
+	set disabled(state) {
+		this._disabled.set(state);
 	}
 	get touchedChange() {
 		return this._touchedChange.asObservable();
@@ -34,7 +40,7 @@ var DateFormControlService = class DateFormControlService {
 		this._dirtyChange.next();
 	}
 	setDisabled(state) {
-		this.disabled = state;
+		this._disabled.set(state);
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -75,17 +81,18 @@ var ClrWeekday;
 var LocaleHelperService = class LocaleHelperService {
 	constructor(locale) {
 		this.locale = locale;
-		this._firstDayOfWeek = ClrWeekday.Sunday;
+		this._firstDayOfWeek = signal(ClrWeekday.Sunday, ...ngDevMode ? [{ debugName: "_firstDayOfWeek" }] : /* istanbul ignore next */ []);
+		this._localeDays = signal([], ...ngDevMode ? [{ debugName: "_localeDays" }] : /* istanbul ignore next */ []);
 		this.initializeLocaleData();
 	}
 	get firstDayOfWeek() {
-		return this._firstDayOfWeek;
+		return this._firstDayOfWeek();
 	}
 	get localeDays() {
-		return this._localeDays;
+		return this._localeDays();
 	}
 	get localeDaysNarrow() {
-		return this._localeDays.map((day) => day.narrow);
+		return this.localeDays.map((day) => day.narrow);
 	}
 	get localeMonthsAbbreviated() {
 		return this._localeMonthsAbbreviated;
@@ -99,7 +106,7 @@ var LocaleHelperService = class LocaleHelperService {
 			this.initializeLocaleDays();
 			return;
 		}
-		this._firstDayOfWeek = day;
+		this._firstDayOfWeek.set(day);
 		this.initializeLocaleDays();
 	}
 	initializeLocaleData() {
@@ -120,7 +127,7 @@ var LocaleHelperService = class LocaleHelperService {
 			const prevDays = tempArr.splice(0, this.firstDayOfWeek);
 			tempArr.push(...prevDays);
 		}
-		this._localeDays = tempArr;
+		this._localeDays.set(tempArr);
 	}
 	initializeLocaleMonthsAbbreviated() {
 		this._localeMonthsAbbreviated = getLocaleMonthNames(this.locale, FormStyle.Standalone, TranslationWidth.Abbreviated).slice();
@@ -129,7 +136,7 @@ var LocaleHelperService = class LocaleHelperService {
 		this._localeMonthsWide = getLocaleMonthNames(this.locale, FormStyle.Standalone, TranslationWidth.Wide).slice();
 	}
 	initializeLocaleFirstDayOfWeek() {
-		this._firstDayOfWeek = getLocaleFirstDayOfWeek(this.locale);
+		this._firstDayOfWeek.set(getLocaleFirstDayOfWeek(this.locale));
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -320,46 +327,53 @@ var ClrLocaleDateFormat = class {
 };
 var DateIOService = class DateIOService {
 	constructor(localeHelperService) {
-		this.disabledDates = {
-			minDate: new DayModel(0, 0, 1),
-			maxDate: new DayModel(9999, 11, 31)
-		};
 		this.minDateChange = new Subject();
 		this.maxDateChange = new Subject();
-		this.dateRangeOptions = [];
+		this._disabledDates = signal({
+			minDate: new DayModel(0, 0, 1),
+			maxDate: new DayModel(9999, 11, 31)
+		}, ...ngDevMode ? [{ debugName: "_disabledDates" }] : /* istanbul ignore next */ []);
+		this.dateRangeOptions = signal([], ...ngDevMode ? [{ debugName: "dateRangeOptions" }] : /* istanbul ignore next */ []);
 		this.localeDateFormat = new ClrLocaleDateFormat(localeHelperService.locale);
+	}
+	get disabledDates() {
+		return this._disabledDates();
 	}
 	get placeholderText() {
 		return this.localeDateFormat.placeholder;
 	}
 	setMinDate(date) {
-		if (!date) this.disabledDates.minDate = new DayModel(0, 0, 1);
-		else {
-			const [year, month, day] = date.split("-").map((n) => parseInt(n, 10));
-			this.disabledDates.minDate = new DayModel(year, month - 1, day);
-		}
-		this.minDateChange.next(this.disabledDates.minDate);
+		const minDate = date ? this.toDayModel(date) : new DayModel(0, 0, 1);
+		this._disabledDates.update((dates) => ({
+			...dates,
+			minDate
+		}));
+		this.minDateChange.next(minDate);
 	}
 	setMaxDate(date) {
-		if (!date) this.disabledDates.maxDate = new DayModel(9999, 11, 31);
-		else {
-			const [year, month, day] = date.split("-").map((n) => parseInt(n, 10));
-			this.disabledDates.maxDate = new DayModel(year, month - 1, day);
-		}
-		this.maxDateChange.next(this.disabledDates.maxDate);
+		const maxDate = date ? this.toDayModel(date) : new DayModel(9999, 11, 31);
+		this._disabledDates.update((dates) => ({
+			...dates,
+			maxDate
+		}));
+		this.maxDateChange.next(maxDate);
 	}
 	setRangeOptions(rangeOptions) {
 		const validatedRangeOption = this.validateDateRangeOptions(rangeOptions);
-		this.dateRangeOptions = validatedRangeOption || [];
+		this.dateRangeOptions.set(validatedRangeOption || []);
 	}
 	getRangeOptions() {
-		return this.dateRangeOptions;
+		return this.dateRangeOptions();
 	}
 	toLocaleDisplayFormatString(date) {
 		return this.localeDateFormat.format(date);
 	}
 	getDateValueFromDateString(date) {
 		return this.localeDateFormat.parse(date);
+	}
+	toDayModel(date) {
+		const [year, month, day] = date.split("-").map((n) => parseInt(n, 10));
+		return new DayModel(year, month - 1, day);
 	}
 	validateDateRangeOptions(rangeOptions) {
 		const validOptions = [];
@@ -433,21 +447,67 @@ var CalendarModel = class CalendarModel {
 };
 var DateNavigationService = class DateNavigationService {
 	constructor() {
-		this.isRangePicker = false;
-		this.hasActionButtons = false;
+		this._selectedDay = signal(void 0, ...ngDevMode ? [{ debugName: "_selectedDay" }] : /* istanbul ignore next */ []);
+		this._selectedEndDay = signal(void 0, ...ngDevMode ? [{ debugName: "_selectedEndDay" }] : /* istanbul ignore next */ []);
+		this._hoveredDay = signal(void 0, ...ngDevMode ? [{ debugName: "_hoveredDay" }] : /* istanbul ignore next */ []);
+		this._hoveredMonth = signal(void 0, ...ngDevMode ? [{ debugName: "_hoveredMonth" }] : /* istanbul ignore next */ []);
+		this._hoveredYear = signal(void 0, ...ngDevMode ? [{ debugName: "_hoveredYear" }] : /* istanbul ignore next */ []);
+		this._isRangePicker = signal(false, ...ngDevMode ? [{ debugName: "_isRangePicker" }] : /* istanbul ignore next */ []);
+		this._hasActionButtons = signal(false, ...ngDevMode ? [{ debugName: "_hasActionButtons" }] : /* istanbul ignore next */ []);
+		this._displayedCalendar = signal(void 0, ...ngDevMode ? [{ debugName: "_displayedCalendar" }] : /* istanbul ignore next */ []);
 		this._todaysFullDate = /* @__PURE__ */ new Date();
 		this._selectedDayChange = new Subject();
 		this._selectedEndDayChange = new Subject();
-		this._displayedCalendarChange = new Subject();
 		this._focusOnCalendarChange = new Subject();
-		this._refreshCalendarView = new Subject();
 		this._focusedDayChange = new Subject();
 	}
 	get today() {
 		return this._today;
 	}
 	get displayedCalendar() {
-		return this._displayedCalendar;
+		return this._displayedCalendar();
+	}
+	get selectedDay() {
+		return this._selectedDay();
+	}
+	set selectedDay(day) {
+		this._selectedDay.set(day);
+	}
+	get selectedEndDay() {
+		return this._selectedEndDay();
+	}
+	set selectedEndDay(day) {
+		this._selectedEndDay.set(day);
+	}
+	get hoveredDay() {
+		return this._hoveredDay();
+	}
+	set hoveredDay(day) {
+		this._hoveredDay.set(day);
+	}
+	get hoveredMonth() {
+		return this._hoveredMonth();
+	}
+	set hoveredMonth(month) {
+		this._hoveredMonth.set(month);
+	}
+	get hoveredYear() {
+		return this._hoveredYear();
+	}
+	set hoveredYear(year) {
+		this._hoveredYear.set(year);
+	}
+	get isRangePicker() {
+		return this._isRangePicker();
+	}
+	set isRangePicker(value) {
+		this._isRangePicker.set(value);
+	}
+	get hasActionButtons() {
+		return this._hasActionButtons();
+	}
+	set hasActionButtons(value) {
+		this._hasActionButtons.set(value);
 	}
 	get selectedDayChange() {
 		return this._selectedDayChange.asObservable();
@@ -455,17 +515,11 @@ var DateNavigationService = class DateNavigationService {
 	get selectedEndDayChange() {
 		return this._selectedEndDayChange.asObservable();
 	}
-	get displayedCalendarChange() {
-		return this._displayedCalendarChange.asObservable();
-	}
 	get focusOnCalendarChange() {
 		return this._focusOnCalendarChange.asObservable();
 	}
 	get focusedDayChange() {
 		return this._focusedDayChange.asObservable().pipe(tap((day) => this.focusedDay = day));
-	}
-	get refreshCalendarView() {
-		return this._refreshCalendarView.asObservable();
 	}
 	notifySelectedDayChanged(dayObject, { emitEvent } = { emitEvent: true }) {
 		if (this.isRangePicker) {
@@ -481,31 +535,30 @@ var DateNavigationService = class DateNavigationService {
 			const day = dayObject;
 			this.setSelectedDay(day, emitEvent);
 		}
-		this._refreshCalendarView.next();
 	}
 	initializeCalendar() {
 		this.focusedDay = null;
 		this.initializeTodaysDate();
-		if (this.selectedDay) this._displayedCalendar = new CalendarModel(this.selectedDay.year, this.selectedDay.month);
-		else this._displayedCalendar = new CalendarModel(this.today.year, this.today.month);
+		const day = this.selectedDay || this.today;
+		this._displayedCalendar.set(new CalendarModel(day.year, day.month));
 	}
 	changeMonth(month) {
-		this.setDisplayedCalendar(new CalendarModel(this._displayedCalendar.year, month));
+		this.setDisplayedCalendar(new CalendarModel(this.displayedCalendar.year, month));
 	}
 	changeYear(year) {
-		this.setDisplayedCalendar(new CalendarModel(year, this._displayedCalendar.month));
+		this.setDisplayedCalendar(new CalendarModel(year, this.displayedCalendar.month));
 	}
 	moveToNextMonth() {
-		this.setDisplayedCalendar(this._displayedCalendar.nextMonth());
+		this.setDisplayedCalendar(this.displayedCalendar.nextMonth());
 	}
 	moveToPreviousMonth() {
-		this.setDisplayedCalendar(this._displayedCalendar.previousMonth());
+		this.setDisplayedCalendar(this.displayedCalendar.previousMonth());
 	}
 	moveToNextYear() {
-		this.setDisplayedCalendar(this._displayedCalendar.nextYear());
+		this.setDisplayedCalendar(this.displayedCalendar.nextYear());
 	}
 	moveToPreviousYear() {
-		this.setDisplayedCalendar(this._displayedCalendar.previousYear());
+		this.setDisplayedCalendar(this.displayedCalendar.previousYear());
 	}
 	moveToCurrentMonth() {
 		if (!this.displayedCalendar.isDayInCalendar(this.today)) this.setDisplayedCalendar(new CalendarModel(this.today.year, this.today.month));
@@ -517,7 +570,7 @@ var DateNavigationService = class DateNavigationService {
 	incrementFocusDay(value) {
 		if (!this.focusedDay) return;
 		this.hoveredDay = this.focusedDay = this.focusedDay.incrementBy(value);
-		if (this._displayedCalendar.isDayInCalendar(this.focusedDay)) this._focusedDayChange.next(this.focusedDay);
+		if (this.displayedCalendar.isDayInCalendar(this.focusedDay)) this._focusedDayChange.next(this.focusedDay);
 		else this.setDisplayedCalendar(new CalendarModel(this.focusedDay.year, this.focusedDay.month));
 		this._focusOnCalendarChange.next();
 	}
@@ -537,10 +590,7 @@ var DateNavigationService = class DateNavigationService {
 		if (emitEvent) this._selectedEndDayChange.next(dayModel);
 	}
 	setDisplayedCalendar(value) {
-		if (!this._displayedCalendar.isEqual(value)) {
-			this._displayedCalendar = value;
-			this._displayedCalendarChange.next();
-		}
+		if (!this.displayedCalendar.isEqual(value)) this._displayedCalendar.set(value);
 	}
 	initializeTodaysDate() {
 		this._todaysFullDate = /* @__PURE__ */ new Date();
@@ -623,26 +673,32 @@ i0.ɵɵngDeclareClassMetadata({
 });
 var ViewManagerService = class ViewManagerService {
 	constructor() {
-		this.position = ClrPopoverPosition.BOTTOM_LEFT;
-		this._currentView = "DAYVIEW";
+		this._position = signal(ClrPopoverPosition.BOTTOM_LEFT, ...ngDevMode ? [{ debugName: "_position" }] : /* istanbul ignore next */ []);
+		this._currentView = signal("DAYVIEW", ...ngDevMode ? [{ debugName: "_currentView" }] : /* istanbul ignore next */ []);
+	}
+	get position() {
+		return this._position();
+	}
+	set position(value) {
+		this._position.set(value);
 	}
 	get isDayView() {
-		return this._currentView === "DAYVIEW";
+		return this._currentView() === "DAYVIEW";
 	}
 	get isYearView() {
-		return this._currentView === "YEARVIEW";
+		return this._currentView() === "YEARVIEW";
 	}
 	get isMonthView() {
-		return this._currentView === "MONTHVIEW";
+		return this._currentView() === "MONTHVIEW";
 	}
 	changeToMonthView() {
-		this._currentView = "MONTHVIEW";
+		this._currentView.set("MONTHVIEW");
 	}
 	changeToYearView() {
-		this._currentView = "YEARVIEW";
+		this._currentView.set("YEARVIEW");
 	}
 	changeToDayView() {
-		this._currentView = "DAYVIEW";
+		this._currentView.set("DAYVIEW");
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -916,7 +972,7 @@ var ClrMonthpicker = class ClrMonthpicker {
 					"innerOffset"
 				]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -993,7 +1049,7 @@ i0.ɵɵngDeclareClassMetadata({
 				role: "application"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -1048,7 +1104,7 @@ var ClrYearpicker = class ClrYearpicker {
 		this._datepickerFocusService = _datepickerFocusService;
 		this._elRef = _elRef;
 		this.commonStrings = commonStrings;
-		this.yearRangeModel = new YearRangeModel(this.calendarYear);
+		this.yearRangeModel = signal(new YearRangeModel(this.calendarYear), ...ngDevMode ? [{ debugName: "yearRangeModel" }] : /* istanbul ignore next */ []);
 		this._focusedYear = this.calendarYear;
 	}
 	get selectedStartYear() {
@@ -1098,20 +1154,20 @@ var ClrYearpicker = class ClrYearpicker {
 		this._dateNavigationService.hoveredYear = year;
 	}
 	previousDecade() {
-		this.yearRangeModel = this.yearRangeModel.previousDecade();
+		this.yearRangeModel.update((model) => model.previousDecade());
 	}
 	currentDecade() {
-		if (!this.yearRangeModel.inRange(this._dateNavigationService.today.year)) this.yearRangeModel = this.yearRangeModel.currentDecade();
+		if (!this.yearRangeModel().inRange(this._dateNavigationService.today.year)) this.yearRangeModel.update((model) => model.currentDecade());
 		this._datepickerFocusService.focusCell(this._elRef);
 	}
 	nextDecade() {
-		this.yearRangeModel = this.yearRangeModel.nextDecade();
+		this.yearRangeModel.update((model) => model.nextDecade());
 	}
 	getTabIndex(year) {
-		if (!this.yearRangeModel.inRange(this._focusedYear)) {
-			if (this.yearRangeModel.inRange(this.calendarYear)) this._focusedYear = this.calendarYear;
-			else if (this.selectedEndYear !== void 0 && this.yearRangeModel.inRange(this.selectedEndYear)) this._focusedYear = this.selectedEndYear;
-			else this._focusedYear = this.yearRangeModel.middleYear;
+		if (!this.yearRangeModel().inRange(this._focusedYear)) {
+			if (this.yearRangeModel().inRange(this.calendarYear)) this._focusedYear = this.calendarYear;
+			else if (this.selectedEndYear !== void 0 && this.yearRangeModel().inRange(this.selectedEndYear)) this._focusedYear = this.selectedEndYear;
+			else this._focusedYear = this.yearRangeModel().middleYear;
 		}
 		return this._focusedYear === year ? 0 : -1;
 	}
@@ -1129,9 +1185,9 @@ var ClrYearpicker = class ClrYearpicker {
 	}
 	incrementFocusYearBy(value) {
 		this._focusedYear = this._focusedYear + value;
-		if (!this.yearRangeModel.inRange(this._focusedYear)) {
-			if (value > 0) this.yearRangeModel = this.yearRangeModel.nextDecade();
-			else this.yearRangeModel = this.yearRangeModel.previousDecade();
+		if (!this.yearRangeModel().inRange(this._focusedYear)) {
+			if (value > 0) this.yearRangeModel.update((model) => model.nextDecade());
+			else this.yearRangeModel.update((model) => model.previousDecade());
 		}
 		this._datepickerFocusService.focusCell(this._elRef);
 	}
@@ -1168,7 +1224,7 @@ var ClrYearpicker = class ClrYearpicker {
     <div class="calendar-header">
       <div class="calendar-pickers">
         <button class="calendar-btn yearpicker-trigger year-range" type="button" (click)="changeToDayView()">
-          {{ yearRangeModel.yearRange[0] }} - {{ yearRangeModel.yearRange[yearRangeModel.yearRange.length - 1] }}
+          {{ yearRangeModel().yearRange[0] }} - {{ yearRangeModel().yearRange[yearRangeModel().yearRange.length - 1] }}
         </button>
       </div>
       <div class="year-switchers">
@@ -1204,7 +1260,7 @@ var ClrYearpicker = class ClrYearpicker {
     </div>
 
     <div class="years">
-      @for (year of yearRangeModel.yearRange; track year) {
+      @for (year of yearRangeModel().yearRange; track year) {
         <button
           type="button"
           class="calendar-btn year"
@@ -1239,7 +1295,7 @@ var ClrYearpicker = class ClrYearpicker {
 					"innerOffset"
 				]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -1256,7 +1312,7 @@ i0.ɵɵngDeclareClassMetadata({
     <div class="calendar-header">
       <div class="calendar-pickers">
         <button class="calendar-btn yearpicker-trigger year-range" type="button" (click)="changeToDayView()">
-          {{ yearRangeModel.yearRange[0] }} - {{ yearRangeModel.yearRange[yearRangeModel.yearRange.length - 1] }}
+          {{ yearRangeModel().yearRange[0] }} - {{ yearRangeModel().yearRange[yearRangeModel().yearRange.length - 1] }}
         </button>
       </div>
       <div class="year-switchers">
@@ -1292,7 +1348,7 @@ i0.ɵɵngDeclareClassMetadata({
     </div>
 
     <div class="years">
-      @for (year of yearRangeModel.yearRange; track year) {
+      @for (year of yearRangeModel().yearRange; track year) {
         <button
           type="button"
           class="calendar-btn year"
@@ -1315,7 +1371,7 @@ i0.ɵɵngDeclareClassMetadata({
 				role: "application"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -1331,15 +1387,21 @@ i0.ɵɵngDeclareClassMetadata({
 	}] }
 });
 var DayViewModel = class {
-	constructor(dayModel, isTodaysDate = false, isExcluded = false, isDisabled = false, isSelected = false, isFocusable = false, isRangeStartDay = false, isRangeEndDay = false) {
+	constructor(dayModel, isTodaysDate = false, isExcluded = false, isDisabled = false, isFocusable = false, isRangeStartDay = false, isRangeEndDay = false) {
 		this.dayModel = dayModel;
 		this.isTodaysDate = isTodaysDate;
 		this.isExcluded = isExcluded;
 		this.isDisabled = isDisabled;
-		this.isSelected = isSelected;
-		this.isFocusable = isFocusable;
 		this.isRangeStartDay = isRangeStartDay;
 		this.isRangeEndDay = isRangeEndDay;
+		this._isFocusable = signal(false, ...ngDevMode ? [{ debugName: "_isFocusable" }] : /* istanbul ignore next */ []);
+		this.isFocusable = isFocusable;
+	}
+	get isFocusable() {
+		return this._isFocusable();
+	}
+	set isFocusable(value) {
+		this._isFocusable.set(value);
 	}
 	get tabIndex() {
 		return this.isFocusable ? 0 : -1;
@@ -1365,16 +1427,6 @@ var CalendarViewModel = class {
 		this.setFocusableFlag(day, true);
 		this.focusableDay = day;
 	}
-	updateSelectedDay(day) {
-		this.setSelectedDay(this.selectedDay, false);
-		this.selectedDay = day;
-		this.setSelectedDay(day, true);
-	}
-	updateSelectedEndDay(day) {
-		this.setSelectedDay(this.selectedEndDay, false);
-		this.selectedEndDay = day;
-		this.setSelectedDay(day, true);
-	}
 	initializeCalendarView() {
 		const prevMonthCalendar = this.calendar.previousMonth();
 		const nextMonthCalendar = this.calendar.nextMonth();
@@ -1386,7 +1438,6 @@ var CalendarViewModel = class {
 		this.currMonthDayViews = this.generateDayViewModels(this.calendar.days, false, true);
 		if (daysFromNextMonthInCalView > 0) nextMonthDayViews = this.generateDayViewModels(nextMonthCalendar.days.slice(0, daysFromNextMonthInCalView), true, false);
 		this._calendarView = this.generateCalendarView(prevMonthDayViews, this.currMonthDayViews, nextMonthDayViews);
-		this.initializeSelectedDay();
 		this.initializeFocusableDay();
 	}
 	isDateExcluded(date) {
@@ -1398,7 +1449,7 @@ var CalendarViewModel = class {
 	}
 	generateDayViewModels(days, isExcluded, isCurrentCalendar) {
 		const dayViews = days.map((day) => {
-			return new DayViewModel(day, false, isExcluded, this.isDateExcluded(day), false, false);
+			return new DayViewModel(day, false, isExcluded, this.isDateExcluded(day), false);
 		});
 		if (isCurrentCalendar && this.calendar.isDayInCalendar(this.today)) dayViews[this.today.date - 1].isTodaysDate = true;
 		return dayViews;
@@ -1422,10 +1473,6 @@ var CalendarViewModel = class {
 		for (let i = 0; i < 6; i++) calendarView[i] = combinationArr.slice(i * 7, (i + 1) * 7);
 		return calendarView;
 	}
-	initializeSelectedDay() {
-		this.setSelectedDay(this.selectedDay, true);
-		this.setSelectedDay(this.selectedEndDay, true);
-	}
 	initializeFocusableDay() {
 		if (this.focusableDay && this.isDayInCalendarView(this.focusableDay)) this.setFocusableFlag(this.focusableDay, true);
 		else if (this.selectedDay && this.isDayInCalendarView(this.selectedDay)) {
@@ -1445,46 +1492,46 @@ var CalendarViewModel = class {
 	setFocusableFlag(day, flag) {
 		if (day) this.currMonthDayViews[day.date - 1].isFocusable = flag;
 	}
-	setSelectedDay(day, flag) {
-		if (day && this.isDayInCalendarView(day)) this.currMonthDayViews[day?.date - 1].isSelected = flag;
-	}
 };
 var ClrDay = class ClrDay {
 	constructor(_dateNavigationService, commonStrings) {
 		this._dateNavigationService = _dateNavigationService;
 		this.commonStrings = commonStrings;
 		this.onSelectDay = new EventEmitter();
+		this.dayView = input.required({
+			...ngDevMode ? { debugName: "dayView" } : /* istanbul ignore next */ {},
+			alias: "clrDayView"
+		});
 	}
-	get dayView() {
-		return this._dayView;
-	}
-	set dayView(day) {
-		this._dayView = day;
+	get isSelected() {
+		const { dayModel, isExcluded } = this.dayView();
+		const { selectedDay, selectedEndDay } = this._dateNavigationService;
+		return !isExcluded && !!(selectedDay?.isEqual(dayModel) || selectedEndDay?.isEqual(dayModel));
 	}
 	get dayString() {
-		return this.dayView.isSelected ? this.commonStrings.parse(this.commonStrings.keys.datepickerSelectedLabel, { FULL_DATE: this._dayView.dayModel.toDateString() }) : this._dayView.dayModel.toDateString();
+		return this.isSelected ? this.commonStrings.parse(this.commonStrings.keys.datepickerSelectedLabel, { FULL_DATE: this.dayView().dayModel.toDateString() }) : this.dayView().dayModel.toDateString();
 	}
 	get isRangeStartDay() {
-		return this._dateNavigationService.isRangePicker && this.dayView?.dayModel?.toComparisonString() === this._dateNavigationService.selectedDay?.toComparisonString();
+		return this._dateNavigationService.isRangePicker && this.dayView().dayModel.toComparisonString() === this._dateNavigationService.selectedDay?.toComparisonString();
 	}
 	get isRangeEndDay() {
-		return this._dateNavigationService.isRangePicker && this.dayView?.dayModel?.toComparisonString() === this._dateNavigationService.selectedEndDay?.toComparisonString();
+		return this._dateNavigationService.isRangePicker && this.dayView().dayModel.toComparisonString() === this._dateNavigationService.selectedEndDay?.toComparisonString();
 	}
 	hoverListener() {
-		if (!this.dayView.isDisabled) this._dateNavigationService.hoveredDay = this.dayView.dayModel;
+		if (!this.dayView().isDisabled) this._dateNavigationService.hoveredDay = this.dayView().dayModel;
 	}
 	onDayViewFocus() {
-		this._dateNavigationService.focusedDay = this.dayView.dayModel;
+		this._dateNavigationService.focusedDay = this.dayView().dayModel;
 	}
 	selectDay() {
-		if (this.dayView.isDisabled) return;
-		const day = this.dayView.dayModel;
+		if (this.dayView().isDisabled) return;
+		const day = this.dayView().dayModel;
 		this.onSelectDay.emit(day);
 	}
 	isInRange() {
 		if (!this._dateNavigationService.isRangePicker) return false;
-		if (this._dateNavigationService.selectedDay && this._dateNavigationService.selectedEndDay) return this._dayView.dayModel?.isAfter(this._dateNavigationService.selectedDay) && this._dayView.dayModel?.isBefore(this._dateNavigationService.selectedEndDay);
-		else if (this._dateNavigationService.selectedDay && !this._dateNavigationService.selectedEndDay) return this._dayView.dayModel?.isAfter(this._dateNavigationService.selectedDay) && this._dayView.dayModel?.isBefore(this._dateNavigationService.hoveredDay, true);
+		if (this._dateNavigationService.selectedDay && this._dateNavigationService.selectedEndDay) return this.dayView().dayModel.isAfter(this._dateNavigationService.selectedDay) && this.dayView().dayModel.isBefore(this._dateNavigationService.selectedEndDay);
+		else if (this._dateNavigationService.selectedDay && !this._dateNavigationService.selectedEndDay) return this.dayView().dayModel.isAfter(this._dateNavigationService.selectedDay) && this.dayView().dayModel.isBefore(this._dateNavigationService.hoveredDay, true);
 		else return false;
 	}
 	static {
@@ -1499,12 +1546,18 @@ var ClrDay = class ClrDay {
 	}
 	static {
 		this.ɵcmp = i0.ɵɵngDeclareComponent({
-			minVersion: "14.0.0",
+			minVersion: "17.1.0",
 			version: "22.3.2",
 			type: ClrDay,
 			isStandalone: false,
 			selector: "clr-day",
-			inputs: { dayView: ["clrDayView", "dayView"] },
+			inputs: { dayView: {
+				classPropertyName: "dayView",
+				publicName: "clrDayView",
+				isSignal: true,
+				isRequired: true,
+				transformFunction: null
+			} },
 			outputs: { onSelectDay: "selectDay" },
 			host: {
 				listeners: { "mouseenter": "hoverListener()" },
@@ -1515,25 +1568,25 @@ var ClrDay = class ClrDay {
     <button
       class="day-btn"
       type="button"
-      [class.is-today]="dayView.isTodaysDate"
-      [class.is-excluded]="dayView.isExcluded"
-      [class.is-disabled]="dayView.isDisabled"
-      [class.is-selected]="dayView.isSelected"
+      [class.is-today]="dayView().isTodaysDate"
+      [class.is-excluded]="dayView().isExcluded"
+      [class.is-disabled]="dayView().isDisabled"
+      [class.is-selected]="isSelected"
       [class.in-range]="isInRange()"
       [class.is-start-range]="isRangeStartDay"
       [class.is-end-range]="isRangeEndDay"
-      [attr.tabindex]="dayView.tabIndex"
+      [attr.tabindex]="dayView().tabIndex"
       (click)="selectDay()"
       (focus)="onDayViewFocus()"
-      [attr.aria-current]="dayView.isTodaysDate ? 'date' : 'false'"
+      [attr.aria-current]="dayView().isTodaysDate ? 'date' : 'false'"
       [attr.aria-label]="dayString"
-      [attr.aria-selected]="dayView.isSelected"
+      [attr.aria-selected]="isSelected"
     >
-      {{ dayView.dayModel.date }}
+      {{ dayView().dayModel.date }}
     </button>
   `,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -1550,26 +1603,26 @@ i0.ɵɵngDeclareClassMetadata({
     <button
       class="day-btn"
       type="button"
-      [class.is-today]="dayView.isTodaysDate"
-      [class.is-excluded]="dayView.isExcluded"
-      [class.is-disabled]="dayView.isDisabled"
-      [class.is-selected]="dayView.isSelected"
+      [class.is-today]="dayView().isTodaysDate"
+      [class.is-excluded]="dayView().isExcluded"
+      [class.is-disabled]="dayView().isDisabled"
+      [class.is-selected]="isSelected"
       [class.in-range]="isInRange()"
       [class.is-start-range]="isRangeStartDay"
       [class.is-end-range]="isRangeEndDay"
-      [attr.tabindex]="dayView.tabIndex"
+      [attr.tabindex]="dayView().tabIndex"
       (click)="selectDay()"
       (focus)="onDayViewFocus()"
-      [attr.aria-current]="dayView.isTodaysDate ? 'date' : 'false'"
+      [attr.aria-current]="dayView().isTodaysDate ? 'date' : 'false'"
       [attr.aria-label]="dayString"
-      [attr.aria-selected]="dayView.isSelected"
+      [attr.aria-selected]="isSelected"
     >
-      {{ dayView.dayModel.date }}
+      {{ dayView().dayModel.date }}
     </button>
   `,
 			host: { "[class.day]": "true" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [{ type: DateNavigationService }, { type: ClrCommonStringsService }],
@@ -1579,8 +1632,12 @@ i0.ɵɵngDeclareClassMetadata({
 			args: ["selectDay"]
 		}],
 		dayView: [{
-			type: Input,
-			args: ["clrDayView"]
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "clrDayView",
+				required: true
+			}]
 		}],
 		hoverListener: [{
 			type: HostListener,
@@ -1598,8 +1655,19 @@ var ClrCalendar = class ClrCalendar {
 		this._dateFormControlService = _dateFormControlService;
 		this._popoverService = _popoverService;
 		this._subs = [];
-		this.generateCalendarView();
+		this._calendarViewModel = linkedSignal(() => {
+			const calendar = this._dateNavigationService.displayedCalendar;
+			const firstDayOfWeek = this._localeHelperService.firstDayOfWeek;
+			const disabledDates = this._dateIOService.disabledDates;
+			return untracked(() => new CalendarViewModel(calendar, this.selectedDay, this.selectedEndDay, this.focusedDay, this.today, firstDayOfWeek, disabledDates));
+		}, ...ngDevMode ? [{ debugName: "_calendarViewModel" }] : /* istanbul ignore next */ []);
 		this.initializeSubscriptions();
+	}
+	get calendarViewModel() {
+		return this._calendarViewModel();
+	}
+	set calendarViewModel(value) {
+		this._calendarViewModel.set(value);
 	}
 	get localeDays() {
 		return this._localeHelperService.localeDays;
@@ -1646,53 +1714,35 @@ var ClrCalendar = class ClrCalendar {
 	}
 	setSelectedDay(day) {
 		const hasActionButtons = this._dateNavigationService.hasActionButtons;
-		const selectedDates = this.updateCalendarViewModal(day);
-		this._dateNavigationService.notifySelectedDayChanged(selectedDates, { emitEvent: !hasActionButtons });
+		this._dateNavigationService.notifySelectedDayChanged(this.selectionWith(day), { emitEvent: !hasActionButtons });
 		if (!hasActionButtons) {
 			this._dateFormControlService.markAsDirty();
 			this.validateAndCloseDatePicker();
 		}
 	}
 	initializeSubscriptions() {
-		this._subs.push(this._dateNavigationService.displayedCalendarChange.subscribe(() => {
-			this.generateCalendarView();
-		}));
 		this._subs.push(this._dateNavigationService.focusedDayChange.subscribe((focusedDay) => {
 			this.calendarViewModel.updateFocusableDay(focusedDay);
 		}));
 		this._subs.push(this._dateNavigationService.focusOnCalendarChange.subscribe(() => {
 			this._datepickerFocusService.focusCell(this._elRef);
 		}));
-		this._subs.push(this._dateNavigationService.refreshCalendarView.subscribe(() => {
-			this.refreshCalendarViewModal();
-		}));
 	}
 	validateAndCloseDatePicker() {
 		if (this._dateNavigationService.isRangePicker && this._dateNavigationService.selectedDay && this._dateNavigationService.selectedEndDay || !this._dateNavigationService.isRangePicker && this._dateNavigationService.selectedDay) this._popoverService.open = false;
 	}
-	updateCalendarViewModal(day) {
-		const startDate = this.calendarViewModel.selectedDay || null, isRangePicker = this._dateNavigationService.isRangePicker;
-		let endDate = this.calendarViewModel.selectedEndDay || null;
-		if (isRangePicker) {
-			if (!startDate || !!startDate && !!endDate || !!startDate && day?.isBefore(startDate)) {
-				this.calendarViewModel.updateSelectedDay(day);
-				if (endDate) {
-					endDate = void 0;
-					this.calendarViewModel.updateSelectedEndDay(endDate);
-				}
-			} else this.calendarViewModel.updateSelectedEndDay(day);
-		} else this.calendarViewModel.updateSelectedDay(day);
-		return isRangePicker ? {
-			startDate: this.calendarViewModel.selectedDay,
-			endDate: this.calendarViewModel.selectedEndDay
-		} : this.calendarViewModel.selectedDay;
-	}
-	refreshCalendarViewModal() {
-		this.calendarViewModel.updateSelectedDay(this._dateNavigationService.selectedDay);
-		if (this._dateNavigationService.isRangePicker) this.calendarViewModel.updateSelectedEndDay(this._dateNavigationService.selectedEndDay);
-	}
-	generateCalendarView() {
-		this.calendarViewModel = new CalendarViewModel(this.calendar, this.selectedDay, this.selectedEndDay, this.focusedDay, this.today, this._localeHelperService.firstDayOfWeek, this._dateIOService.disabledDates);
+	selectionWith(day) {
+		if (!this._dateNavigationService.isRangePicker) return day;
+		const startDate = this.selectedDay;
+		const endDate = this.selectedEndDay;
+		if (startDate && !endDate && !day.isBefore(startDate)) return {
+			startDate,
+			endDate: day
+		};
+		return {
+			startDate: day,
+			endDate: endDate ? void 0 : endDate
+		};
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -1729,7 +1779,7 @@ var ClrCalendar = class ClrCalendar {
 				inputs: ["clrDayView"],
 				outputs: ["selectDay"]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -1743,7 +1793,7 @@ i0.ɵɵngDeclareClassMetadata({
 		args: [{
 			selector: "clr-calendar",
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<table class=\"calendar-table\" role=\"presentation\">\n  <tr class=\"calendar-row weekdays\">\n    @for (day of localeDays; track day) {\n    <th class=\"calendar-cell weekday\">\n      <span [attr.aria-label]=\"day.day\">{{day.narrow}}</span>\n    </th>\n    }\n  </tr>\n  @for (row of calendarViewModel.calendarView; track row) {\n  <tr class=\"calendar-row\">\n    @for (dayView of row; track dayView) {\n    <td class=\"calendar-cell\">\n      <clr-day [clrDayView]=\"dayView\" (selectDay)=\"setSelectedDay($event)\"></clr-day>\n    </td>\n    }\n  </tr>\n  }\n</table>\n"
 		}]
 	}],
@@ -1843,7 +1893,7 @@ var ClrDaypicker = class ClrDaypicker {
 				type: ClrCalendar,
 				selector: "clr-calendar"
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -1861,7 +1911,7 @@ i0.ɵɵngDeclareClassMetadata({
 				role: "application"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<div class=\"clr-sr-only\">{{commonStrings.keys.modalContentStart}}</div>\n<div class=\"calendar-header\">\n  <div class=\"calendar-pickers\">\n    <button\n      class=\"calendar-btn monthpicker-trigger\"\n      type=\"button\"\n      (click)=\"changeToMonthView()\"\n      [attr.aria-label]=\"monthAttrString\"\n      [attr.title]=\"monthAttrString\"\n    >\n      {{calendarMonth}}\n    </button>\n    <button\n      class=\"calendar-btn yearpicker-trigger\"\n      type=\"button\"\n      (click)=\"changeToYearView()\"\n      [attr.aria-label]=\"yearAttrString\"\n      [attr.title]=\"yearAttrString\"\n    >\n      {{calendarYear}}\n    </button>\n  </div>\n  <div class=\"calendar-switchers\">\n    <button\n      class=\"calendar-btn switcher\"\n      type=\"button\"\n      (click)=\"previousMonth()\"\n      [attr.aria-label]=\"commonStrings.keys.datepickerPreviousMonth\"\n    >\n      <cds-icon shape=\"angle\" direction=\"left\" [attr.title]=\"commonStrings.keys.datepickerPreviousMonth\"></cds-icon>\n    </button>\n    <button\n      class=\"calendar-btn switcher\"\n      type=\"button\"\n      (click)=\"currentMonth()\"\n      [attr.aria-label]=\"commonStrings.keys.datepickerCurrentMonth\"\n    >\n      <cds-icon shape=\"event\" [attr.title]=\"commonStrings.keys.datepickerCurrentMonth\"></cds-icon>\n    </button>\n    <button\n      class=\"calendar-btn switcher\"\n      type=\"button\"\n      (click)=\"nextMonth()\"\n      [attr.aria-label]=\"commonStrings.keys.datepickerNextMonth\"\n    >\n      <cds-icon shape=\"angle\" direction=\"right\" [attr.title]=\"commonStrings.keys.datepickerNextMonth\"></cds-icon>\n    </button>\n  </div>\n</div>\n<clr-calendar></clr-calendar>\n<div class=\"clr-sr-only\">{{commonStrings.keys.modalContentEnd}}</div>\n"
 		}]
 	}],
@@ -1925,7 +1975,7 @@ var ClrDatepickerActions = class ClrDatepickerActions {
     <button class="btn btn-primary" (click)="apply()">{{ commonStrings.keys.apply }}</button>
   `,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -1944,7 +1994,7 @@ i0.ɵɵngDeclareClassMetadata({
   `,
 			host: { "[class.datepicker-actions]": "true" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -2070,7 +2120,7 @@ var ClrDatepickerViewManager = class ClrDatepickerViewManager {
 					selector: "clr-datepicker-actions"
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -2093,7 +2143,7 @@ i0.ɵɵngDeclareClassMetadata({
 				role: "dialog"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n@if (hasRangeOptions) {\n<clr-vertical-nav class=\"clr-date-range-picker-nav\">\n  @for (option of dateRangeOptions; track option) {\n  <a\n    clrVerticalNavLink\n    href=\"#\"\n    [attr.aria-label]=\"option?.label\"\n    tabindex=\"0\"\n    (keyup.enter)=\"onRangeOptionSelect(option)\"\n    (click)=\"$event.preventDefault(); onRangeOptionSelect(option)\"\n  >\n    {{option.label}}\n  </a>\n  }\n</clr-vertical-nav>\n<ng-container *ngTemplateOutlet=\"calendarView\"></ng-container>\n} @else {\n<div class=\"datepicker-view-manager\">\n  @if (isMonthView) {\n  <clr-monthpicker></clr-monthpicker>\n  } @if (isYearView) {\n  <clr-yearpicker></clr-yearpicker>\n  } @if (isDayView) {\n  <clr-daypicker></clr-daypicker>\n  } @if (hasActionButtons) {\n  <clr-datepicker-actions></clr-datepicker-actions>\n  }\n</div>\n}\n\n<ng-template #calendarView>\n  <div class=\"datepicker-view-manager\">\n    @if (isMonthView) {\n    <clr-monthpicker></clr-monthpicker>\n    } @if (isYearView) {\n    <clr-yearpicker></clr-yearpicker>\n    } @if (isDayView) {\n    <clr-daypicker></clr-daypicker>\n    } @if (hasActionButtons) {\n    <clr-datepicker-actions></clr-datepicker-actions>\n    }\n  </div>\n</ng-template>\n"
 		}]
 	}],
@@ -2120,8 +2170,8 @@ var ClrDateContainer = class ClrDateContainer extends ClrAbstractContainer {
 		this.layoutService = layoutService;
 		this.ngControlService = ngControlService;
 		this.localeHelperService = localeHelperService;
-		this.focus = false;
 		this.popoverType = ClrPopoverType.DROPDOWN;
+		this._focus = signal(false, ...ngDevMode ? [{ debugName: "_focus" }] : /* istanbul ignore next */ []);
 		this.subscriptions.push(focusService.focusChange.subscribe((state) => {
 			this.focus = state;
 		}));
@@ -2154,6 +2204,12 @@ var ClrDateContainer = class ClrDateContainer extends ClrAbstractContainer {
 	}
 	set actionButton(button) {
 		this.toggleButton = button;
+	}
+	get focus() {
+		return this._focus();
+	}
+	set focus(value) {
+		this._focus.set(value);
 	}
 	get popoverPosition() {
 		return this.viewManagerService.position;
@@ -2395,7 +2451,7 @@ var ClrDateContainer = class ClrDateContainer extends ClrAbstractContainer {
 					selector: "clr-datepicker-view-manager"
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -2478,7 +2534,7 @@ i0.ɵɵngDeclareClassMetadata({
 				"[class.clr-row]": "addGrid()"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
