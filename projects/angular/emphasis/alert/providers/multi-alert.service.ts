@@ -17,49 +17,55 @@ export class MultiAlertService {
   private readonly alerts = signal<ClrAlert[]>([]);
   private readonly openAlerts = computed(() => this.alerts().filter(alert => !alert._closed));
   /**
-   * The index of the current alert among the open alerts. It follows the current alert when other alerts
-   * are added, removed, opened or closed. When the current alert closes or goes away, the open alert
-   * before it takes over, else the first one. An index set before its alert exists is kept.
+   * The index of the current alert among the open alerts.
+   * When other alerts are added, removed, opened or closed, it moves along with the current alert.
+   * When the current alert itself is closed or removed, the alert before it becomes current.
    */
-  private readonly index = linkedSignal<ClrAlert[], number>({
+  private readonly _current = linkedSignal<ClrAlert[], number>({
     source: this.openAlerts,
-    computation: (open, previous) => {
-      const alert = previous?.source[previous.value];
-      if (!alert) {
-        return previous?.value ?? 0;
+    computation: (openAlerts, previous) => {
+      if (!previous) {
+        return 0;
       }
-      if (open.includes(alert)) {
-        return open.indexOf(alert);
+      const currentAlert = previous.source[previous.value];
+      if (!currentAlert) {
+        // the index was set before its alert was projected, so keep it
+        return previous.value;
       }
-      const before = previous.source
-        .slice(0, previous.value)
-        .reverse()
-        .find(earlier => open.includes(earlier));
-      return before ? open.indexOf(before) : 0;
+      if (openAlerts.includes(currentAlert)) {
+        return openAlerts.indexOf(currentAlert);
+      }
+      const alertBefore = Math.max(0, previous.value - 1);
+      const lastAlert = Math.max(0, openAlerts.length - 1);
+      return Math.min(alertBefore, lastAlert);
     },
   });
-  private readonly position = computed(() => ({ index: this.current, alert: this.currentAlert }), {
-    equal: (a, b) => a.index === b.index && a.alert === b.alert,
-  });
 
-  private readonly positionChanges = toObservable(this.position).pipe(
+  /**
+   * Emits the index whenever the current alert or its index changes. It skips the value that
+   * toObservable replays to each new subscriber, so subscribers get only the changes.
+   */
+  private readonly _change = toObservable(
+    computed(() => ({ index: this.current, alert: this.currentAlert }), {
+      equal: (a, b) => a.index === b.index && a.alert === b.alert,
+    })
+  ).pipe(
     skip(1),
-    map(position => position.index)
+    map(({ index }) => index)
   );
 
   /**
-   * Emits the current index whenever the current alert or its index changes after subscribing.
-   * It emits from an effect, so after the change detection pass that caused the change.
+   * The Observable that lets other classes subscribe to changes
    */
   get changes(): Observable<number> {
-    return this.positionChanges;
+    return this._change;
   }
 
   get current(): number {
-    return this.index();
+    return this._current();
   }
   set current(index: number) {
-    this.index.set(index);
+    this._current.set(index);
   }
 
   get activeAlerts() {
