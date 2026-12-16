@@ -27,6 +27,7 @@ import * as i1 from '@angular/common';
 import * as i9 from '@angular/forms';
 import { InjectionToken } from '@angular/core';
 import { Injector } from '@angular/core';
+import { InputSignal } from '@angular/core';
 import { IterableDiffers } from '@angular/core';
 import { NgControl } from '@angular/forms';
 import { NgForOfContext } from '@angular/common';
@@ -54,6 +55,7 @@ import { Type } from '@angular/core';
 import { ValidationErrors } from '@angular/forms';
 import { Validator } from '@angular/forms';
 import { ViewContainerRef } from '@angular/core';
+import { WritableSignal } from '@angular/core';
 
 // @public (undocumented)
 export abstract class AbstractIfState {
@@ -162,7 +164,8 @@ export class ClrCalendar implements OnDestroy {
     // (undocumented)
     get calendar(): CalendarModel;
     // Warning: (ae-forgotten-export) The symbol "CalendarViewModel" needs to be exported by the entry point clr-angular-forms.d.ts
-    calendarViewModel: CalendarViewModel;
+    get calendarViewModel(): CalendarViewModel;
+    set calendarViewModel(value: CalendarViewModel);
     // (undocumented)
     get focusedDay(): DayModel | null | undefined;
     get localeDays(): ReadonlyArray<ClrDayOfWeek>;
@@ -284,13 +287,14 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     // (undocumented)
     get allSelectedText(): string;
     // (undocumented)
-    get ariaControls(): string;
+    get ariaControls(): string | undefined;
     // (undocumented)
     get ariaDescribedBySelection(): string;
     // (undocumented)
-    get ariaOwns(): string;
+    get ariaOwns(): string | undefined;
     // (undocumented)
-    protected calculatedLimit: number | undefined;
+    protected get calculatedLimit(): number | undefined;
+    protected set calculatedLimit(value: number | undefined);
     // (undocumented)
     calculationPills: QueryList<ElementRef<HTMLElement>>;
     // (undocumented)
@@ -300,7 +304,7 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     // (undocumented)
     clrOpenChange: Observable<boolean>;
     // Warning: (ae-forgotten-export) The symbol "ComboboxModel" needs to be exported by the entry point clr-angular-forms.d.ts
-    clrSelectionChange: Observable<ComboboxModel<T>>;
+    clrSelectionChange: Observable<ComboboxModel<T, T | T[] | null | undefined>>;
     // Warning: (ae-forgotten-export) The symbol "ClrCommonStringsService" needs to be exported by the entry point clr-angular-forms.d.ts
     //
     // (undocumented)
@@ -309,6 +313,7 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     protected containerWidth: number | null;
     // (undocumented)
     control: NgControl;
+    protected get controlState(): Signal<Pick<AbstractControl, 'disabled' | 'invalid' | 'touched'>>;
     // (undocumented)
     get displayField(): string | undefined;
     // (undocumented)
@@ -323,7 +328,7 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     // (undocumented)
     focusFirstActive(): void;
     // (undocumented)
-    getActiveDescendant(): string | null;
+    getActiveDescendant(): string | null | undefined;
     // (undocumented)
     getSelectionAriaLabel(): string;
     // (undocumented)
@@ -336,7 +341,8 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     // (undocumented)
     inputId(): string;
     // (undocumented)
-    protected isTotalSelection: boolean;
+    protected get isTotalSelection(): boolean;
+    protected set isTotalSelection(value: boolean);
     // Warning: (ae-forgotten-export) The symbol "ClrLoadingState" needs to be exported by the entry point clr-angular-forms.d.ts
     //
     // (undocumented)
@@ -353,6 +359,8 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     // (undocumented)
     ngAfterViewInit(): void;
     // (undocumented)
+    ngDoCheck(): void;
+    // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
     onBlur(event: FocusEvent): void;
@@ -367,13 +375,15 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     // (undocumented)
     get openState(): boolean;
     // (undocumented)
-    optionSelected: ClrOptionSelected<T>;
+    get optionSelected(): ClrOptionSelected<T> | undefined;
+    set optionSelected(optionSelected: ClrOptionSelected<T> | undefined);
     // Warning: (ae-forgotten-export) The symbol "OptionSelectionService" needs to be exported by the entry point clr-angular-forms.d.ts
     //
     // (undocumented)
     optionSelectionService: OptionSelectionService<T>;
     // (undocumented)
-    placeholder: string;
+    get placeholder(): string;
+    set placeholder(placeholder: string);
     // Warning: (ae-forgotten-export) The symbol "ClrPopoverPosition" needs to be exported by the entry point clr-angular-forms.d.ts
     //
     // (undocumented)
@@ -392,11 +402,13 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
     get searchText(): string;
     set searchText(text: string);
     // (undocumented)
-    protected selectionExpanded: boolean;
+    protected get selectionExpanded(): boolean;
+    protected set selectionExpanded(value: boolean);
     // (undocumented)
     setDisabledState(): void;
     // (undocumented)
-    protected shouldCalculate: boolean;
+    protected get shouldCalculate(): boolean;
+    protected set shouldCalculate(value: boolean);
     // (undocumented)
     get showAllText(): string;
     // (undocumented)
@@ -450,7 +462,7 @@ export class ClrCombobox<T> extends WrappedFormControl<ClrComboboxContainer> imp
         "clrInputChange": "clrInputChange";
         "clrOpenChange": "clrOpenChange";
         "clrSelectionChange": "clrSelectionChange";
-    }, ["optionSelected", "options"], ["*"], false, [{
+    }, ["options", "optionSelected"], ["*"], false, [{
         directive: typeof i1_2.ClrPopoverHostDirective;
         inputs: {};
         outputs: {};
@@ -665,7 +677,8 @@ export class ClrDatalist implements AfterContentInit {
 export class ClrDatalistContainer extends ClrAbstractContainer {
     constructor(controlClassService: ControlClassService, layoutService: LayoutService, ngControlService: NgControlService, focusService: FormsFocusService);
     // (undocumented)
-    focus: boolean;
+    get focus(): boolean;
+    set focus(state: boolean);
     // (undocumented)
     showPicker(datalist: HTMLElement): void;
     // (undocumented)
@@ -728,7 +741,8 @@ export class ClrDateContainer extends ClrAbstractContainer implements AfterViewI
     protected elem: ElementRef;
     set firstDayOfWeek(value: ClrWeekday | null);
     // (undocumented)
-    focus: boolean;
+    get focus(): boolean;
+    set focus(value: boolean);
     get isEnabled(): boolean;
     get isInputDateDisabled(): boolean;
     // (undocumented)
@@ -973,14 +987,14 @@ export class ClrDay {
     // (undocumented)
     get dayString(): string;
     // Warning: (ae-forgotten-export) The symbol "DayViewModel" needs to be exported by the entry point clr-angular-forms.d.ts
-    get dayView(): DayViewModel;
-    set dayView(day: DayViewModel);
+    readonly dayView: InputSignal<DayViewModel>;
     hoverListener(): void;
     isInRange(): boolean;
     // (undocumented)
     get isRangeEndDay(): boolean;
     // (undocumented)
     get isRangeStartDay(): boolean;
+    get isSelected(): boolean;
     onDayViewFocus(): void;
     // (undocumented)
     onSelectDay: EventEmitter<DayModel>;
@@ -989,7 +1003,8 @@ export class ClrDay {
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrDay, "clr-day", never, {
         "dayView": {
             "alias": "clrDayView";
-            "required": false;
+            "required": true;
+            "isSignal": true;
         };
     }, {
         "onSelectDay": "selectDay";
@@ -1530,7 +1545,8 @@ export class ClrNumberInput extends WrappedFormControl<ClrNumberInputContainer> 
 export class ClrNumberInputContainer extends ClrAbstractContainer {
     constructor(controlClassService: ControlClassService, layoutService: LayoutService, ngControlService: NgControlService, focusService: FormsFocusService);
     // (undocumented)
-    focus: boolean;
+    get focus(): boolean;
+    set focus(state: boolean);
     // (undocumented)
     focusOut(): void;
     // (undocumented)
@@ -1599,7 +1615,8 @@ export class ClrOptionGroup<T> {
     // (undocumented)
     protected clrOptionItems: ClrOptionItems<T>;
     // (undocumented)
-    label: string;
+    get label(): string;
+    set label(label: string);
     // (undocumented)
     protected labelId: string;
     // (undocumented)
@@ -1683,7 +1700,8 @@ export class ClrOptions<T> implements AfterViewInit, LoadingListener, OnDestroy 
     // (undocumented)
     optionSelectionService: OptionSelectionService<T>;
     // (undocumented)
-    optionsId: string;
+    get optionsId(): string;
+    set optionsId(id: string);
     // (undocumented)
     searchText(input: string): string;
     // (undocumented)
@@ -1750,7 +1768,7 @@ export class ClrPassword extends WrappedFormControl<ClrPasswordContainer> implem
 }
 
 // @public (undocumented)
-export class ClrPasswordContainer extends ClrAbstractContainer {
+export class ClrPasswordContainer extends ClrAbstractContainer implements AfterContentChecked {
     constructor(layoutService: LayoutService, controlClassService: ControlClassService, ngControlService: NgControlService, focusService: FormsFocusService, toggleService: BehaviorSubject<boolean>, commonStrings: ClrCommonStringsService);
     // (undocumented)
     get clrToggle(): boolean;
@@ -1758,11 +1776,16 @@ export class ClrPasswordContainer extends ClrAbstractContainer {
     // (undocumented)
     commonStrings: ClrCommonStringsService;
     // (undocumented)
-    focus: boolean;
+    get focus(): boolean;
+    set focus(state: boolean);
     // (undocumented)
     focusService: FormsFocusService;
     // (undocumented)
     hidePasswordText(label: string): string;
+    // (undocumented)
+    protected readonly labelText: WritableSignal<string>;
+    // (undocumented)
+    ngAfterContentChecked(): void;
     // (undocumented)
     show: boolean;
     // (undocumented)
@@ -1874,24 +1897,26 @@ export class ClrRange extends WrappedFormControl<ClrRangeContainer> {
 }
 
 // @public (undocumented)
-export class ClrRangeContainer extends ClrAbstractContainer {
-    constructor(layoutService: LayoutService, controlClassService: ControlClassService, ngControlService: NgControlService, renderer: Renderer2, idService: ControlIdService);
+export class ClrRangeContainer extends ClrAbstractContainer implements AfterContentChecked {
+    constructor(layoutService: LayoutService, controlClassService: ControlClassService, ngControlService: NgControlService);
     // (undocumented)
     getRangeProgressFillWidth(): string;
     // (undocumented)
     get hasProgress(): boolean;
     set hasProgress(val: boolean);
     // (undocumented)
+    ngAfterContentChecked(): void;
+    // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrRangeContainer, "clr-range-container", never, {
         "hasProgress": {
             "alias": "clrRangeHasProgress";
             "required": false;
         };
-    }, {}, never, ["label", "[clrRange]", "clr-control-helper", "clr-control-error", "clr-control-success"], false, never>;
+    }, {}, ["input"], ["label", "[clrRange]", "clr-control-helper", "clr-control-error", "clr-control-success"], false, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrRangeContainer, [{
         optional: true;
-    }, null, null, null, null]>;
+    }, null, null]>;
 }
 
 // @public (undocumented)
@@ -2088,7 +2113,7 @@ export class ClrYearpicker implements AfterViewInit {
     // (undocumented)
     get selectedStartYear(): number | undefined;
     // Warning: (ae-forgotten-export) The symbol "YearRangeModel" needs to be exported by the entry point clr-angular-forms.d.ts
-    yearRangeModel: YearRangeModel;
+    readonly yearRangeModel: WritableSignal<YearRangeModel>;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrYearpicker, "clr-yearpicker", never, {}, {}, never, never, false, never>;
     // (undocumented)
@@ -2324,7 +2349,7 @@ export class WrappedFormControl<W> implements OnInit, DoCheck, OnDestroy {
 
 // Warnings were encountered during analysis:
 //
-// dist/clr-angular/types/clr-angular-forms-combobox.d.ts:296:5 - (ae-forgotten-export) The symbol "i1_2" needs to be exported by the entry point clr-angular-forms.d.ts
+// dist/clr-angular/types/clr-angular-forms-combobox.d.ts:324:5 - (ae-forgotten-export) The symbol "i1_2" needs to be exported by the entry point clr-angular-forms.d.ts
 
 // (No @packageDocumentation comment for this package)
 

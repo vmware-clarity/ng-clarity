@@ -38,6 +38,7 @@ import { QueryList } from '@angular/core';
 import { Renderer2 } from '@angular/core';
 import { RouterLinkActive } from '@angular/router';
 import { SafeHtml } from '@angular/platform-browser';
+import { Signal } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
 import { Subscription } from 'rxjs';
@@ -110,11 +111,10 @@ export class ClrBreadcrumbs {
     // (undocumented)
     protected handleItemClick(breadcrumb: BreadcrumbItem): void;
     // (undocumented)
-    isExpanded: boolean;
-    // (undocumented)
-    items: BreadcrumbItem[];
-    // (undocumented)
-    protected limit: number;
+    get isExpanded(): boolean;
+    set isExpanded(value: boolean);
+    get items(): BreadcrumbItem[];
+    set items(value: BreadcrumbItem[]);
     // (undocumented)
     protected max: number;
     // (undocumented)
@@ -145,7 +145,7 @@ export class ClrBreadcrumbsModule {
 }
 
 // @public (undocumented)
-export class ClrHeader implements OnDestroy {
+export class ClrHeader {
     constructor(responsiveNavService: ResponsiveNavigationService, commonStrings: ClrCommonStringsService);
     // (undocumented)
     closeOpenNav(): void;
@@ -160,11 +160,9 @@ export class ClrHeader implements OnDestroy {
     get isNavLevel2OnPage(): boolean;
     set isNavLevel2OnPage(value: boolean);
     // (undocumented)
-    ngOnDestroy(): void;
-    // (undocumented)
     openNav(navLevel: number): void;
     // (undocumented)
-    openNavLevel: number | null;
+    get openNavLevel(): number | null;
     // (undocumented)
     resetNavTriggers(): void;
     // (undocumented)
@@ -244,13 +242,14 @@ export class ClrNavigationModule {
 // @public (undocumented)
 export class ClrNavLevel implements OnInit {
     // Warning: (ae-forgotten-export) The symbol "ClrStandaloneCdkTrapFocus" needs to be exported by the entry point clr-angular-layout.d.ts
-    constructor(platformId: any, cdkTrapFocus: ClrStandaloneCdkTrapFocus, responsiveNavService: ResponsiveNavigationService, elementRef: ElementRef<HTMLElement>, renderer: Renderer2, injector: Injector, environmentInjector: EnvironmentInjector, appRef: ApplicationRef);
+    constructor(platformId: any, cdkTrapFocus: ClrStandaloneCdkTrapFocus, responsiveNavService: ResponsiveNavigationService, elementRef: ElementRef<HTMLElement>, renderer: Renderer2, injector: Injector, environmentInjector: EnvironmentInjector, commonStrings: ClrCommonStringsService, appRef: ApplicationRef);
     // (undocumented)
     addNavClass(level: number): void;
     // (undocumented)
     close(): void;
     // (undocumented)
-    closeButtonAriaLabel: string;
+    get closeButtonAriaLabel(): string;
+    set closeButtonAriaLabel(value: string);
     // (undocumented)
     protected hideCloseButton(): void;
     // (undocumented)
@@ -344,7 +343,8 @@ export class ClrTabContent implements OnDestroy {
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
-    tabContentId: string;
+    get tabContentId(): string;
+    set tabContentId(id: string);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrTabContent, "clr-tab-content", never, {
         "tabContentId": {
@@ -385,7 +385,8 @@ export class ClrTabLink {
     // (undocumented)
     get tabindex(): 0 | -1;
     // (undocumented)
-    tabLinkId: string;
+    get tabLinkId(): string;
+    set tabLinkId(id: string);
     // (undocumented)
     tabsId: number;
     // Warning: (ae-forgotten-export) The symbol "TemplateRefContainer" needs to be exported by the entry point clr-angular-layout.d.ts
@@ -468,7 +469,8 @@ export class ClrTabs implements AfterContentInit, OnDestroy {
     // (undocumented)
     get tabLinkDirectives(): ClrTabLink[];
     // (undocumented)
-    tabLinkElements: HTMLElement[];
+    get tabLinkElements(): HTMLElement[];
+    set tabLinkElements(elements: HTMLElement[]);
     // (undocumented)
     set tabOverflowEl(value: ElementRef<HTMLElement>);
     // (undocumented)
@@ -499,7 +501,8 @@ export class ClrTabs implements AfterContentInit, OnDestroy {
 // @public (undocumented)
 export class ClrTabsActions {
     // (undocumented)
-    position: ClrTabsActionsPosition | string;
+    get position(): ClrTabsActionsPosition | string;
+    set position(position: ClrTabsActionsPosition | string);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrTabsActions, "clr-tabs-actions", never, {
         "position": {
@@ -710,6 +713,7 @@ export class ResponsiveNavigationService {
     isNavRegistered(navLevel: number): boolean;
     // (undocumented)
     get navControl(): Observable<ResponsiveNavControlMessage>;
+    get openNavLevel(): Signal<number | null>;
     // (undocumented)
     get registeredNavs(): Observable<number[]>;
     // (undocumented)
@@ -737,7 +741,7 @@ export enum TabsLayout {
 
 // Warnings were encountered during analysis:
 //
-// dist/clr-angular/types/clr-angular-layout-tabs.d.ts:146:5 - (ae-forgotten-export) The symbol "i1_3" needs to be exported by the entry point clr-angular-layout.d.ts
+// dist/clr-angular/types/clr-angular-layout-tabs.d.ts:156:5 - (ae-forgotten-export) The symbol "i1_3" needs to be exported by the entry point clr-angular-layout.d.ts
 
 // (No @packageDocumentation comment for this package)
 

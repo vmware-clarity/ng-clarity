@@ -17,7 +17,7 @@ import { CommonModules } from '@storybook-helpers/common';
  */
 type RadioContainerArgs = {
   clrInline: boolean;
-  label: string;
+  labelText: string;
   createArray: (n: number) => unknown[];
   optionCount: number;
 } & Pick<ClrRadioContainer, 'addGrid' | 'controlClass'>;
@@ -41,14 +41,14 @@ const meta = {
     // inputs
     clrInline: false,
     // story helpers
-    label: 'Options',
+    labelText: 'Options',
     createArray: n => new Array(n),
     optionCount: 3,
   },
   render: args => ({
     template: `
       <clr-radio-container [clrInline]="clrInline">
-        <label>{{ label }}</label>
+        <label>{{ labelText }}</label>
         @for (_ of createArray(optionCount); track $index; let i = $index) {
           <clr-radio-wrapper>
             <input type="radio" clrRadio name="options" value="i + 1" />

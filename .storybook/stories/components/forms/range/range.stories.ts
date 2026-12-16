@@ -15,8 +15,8 @@ import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
  */
 type RangeArgs = {
   clrRangeHasProgress: boolean;
-  label: string;
-  value: number;
+  labelText: string;
+  rangeValue: number;
   disabled: boolean;
 } & Pick<ClrRangeContainer, 'getRangeProgressFillWidth' | 'addGrid' | 'controlClass'>;
 
@@ -33,21 +33,21 @@ const meta = {
     getRangeProgressFillWidth: { control: { disabled: true }, table: { disable: true } },
     addGrid: { control: { disabled: true }, table: { disable: true } },
     controlClass: { control: { disabled: true }, table: { disable: true } },
-    value: { control: { type: 'number', min: 1, max: 100 } },
+    rangeValue: { control: { type: 'number', min: 1, max: 100 } },
   },
   args: {
     // inputs
     clrRangeHasProgress: false,
     // story helpers
-    label: 'Options',
-    value: 50,
+    labelText: 'Options',
+    rangeValue: 50,
     disabled: false,
   },
   render: args => ({
     template: `
       <clr-range-container [clrRangeHasProgress]="clrRangeHasProgress">
-        <label>{{ label }}</label>
-        <input type="range" clrRange [value]="value" [disabled]="disabled" />
+        <label>{{ labelText }}</label>
+        <input type="range" clrRange [value]="rangeValue" [disabled]="disabled" />
       </clr-range-container>
     `,
     props: args,
@@ -66,26 +66,26 @@ export const ShowcaseRange: Story = {
     template: `
       <h6>Default Range</h6>
       <clr-range-container [clrRangeHasProgress]="false">
-        <label>{{ label }}</label>
-        <input type="range" clrRange [value]="value" [disabled]="false" />
+        <label>{{ labelText }}</label>
+        <input type="range" clrRange [value]="rangeValue" [disabled]="false" />
       </clr-range-container>
 
       <h6>Disabled Range</h6>
       <clr-range-container [clrRangeHasProgress]="false">
-        <label>{{ label }}</label>
-        <input type="range" clrRange [value]="value" [disabled]="true" />
+        <label>{{ labelText }}</label>
+        <input type="range" clrRange [value]="rangeValue" [disabled]="true" />
       </clr-range-container>
 
       <h6>Range with Progress</h6>
       <clr-range-container [clrRangeHasProgress]="true">
-        <label>{{ label }}</label>
-        <input type="range" clrRange [value]="value" [disabled]="false" />
+        <label>{{ labelText }}</label>
+        <input type="range" clrRange [value]="rangeValue" [disabled]="false" />
       </clr-range-container>
 
       <h6>Disabled Range with Progress</h6>
       <clr-range-container class="compact" [clrRangeHasProgress]="true">
-        <label>{{ label }}</label>
-        <input type="range" clrRange [value]="value" [disabled]="true" />
+        <label>{{ labelText }}</label>
+        <input type="range" clrRange [value]="rangeValue" [disabled]="true" />
       </clr-range-container>
     `,
     props: args,
