@@ -8,8 +8,12 @@ import { ClrCommonStringsService, ScrollingService } from "@clr/angular/utils";
 import * as i4 from "@angular/common";
 import * as i6 from "@clr/angular/icon";
 export declare class ClrModalConfigurationService {
-  fadeMove: string;
-  backdrop: boolean;
+  private readonly fadeMoveState;
+  private readonly backdropState;
+  get fadeMove(): string;
+  set fadeMove(fadeMove: string);
+  get backdrop(): boolean;
+  set backdrop(backdrop: boolean);
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrModalConfigurationService, never>;
   static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
@@ -35,16 +39,9 @@ export declare class ClrModal implements OnChanges, OnDestroy {
   private configuration;
   modalId: string;
   title: ElementRef<HTMLElement>;
-  _open: boolean;
   _openChanged: EventEmitter<boolean>;
-  closable: boolean;
-  closeButtonAriaLabel: string;
-  size: string;
-  staticBackdrop: boolean;
-  skipAnimation: boolean;
   stopClose: boolean;
   altClose: EventEmitter<boolean>;
-  labelledBy?: string | null;
   bypassScrollService: boolean;
   /** Whether this modal participates in overlay Escape handling, independently of scroll locking. */
   inOverlay: boolean | undefined;
@@ -52,12 +49,34 @@ export declare class ClrModal implements OnChanges, OnDestroy {
   private readonly bodyElementRef;
   private readonly dialogElementRef;
   private readonly injector;
-  private readonly changeDetectorRef;
   private readonly noopAnimations;
+  /** Whether the modal is open: a signal, so that open() and close() also render when called from code. */
+  private readonly isOpen;
+  private readonly closableState;
+  /** A custom label; the default reads the common strings, so that it follows localize(). */
+  private readonly closeButtonAriaLabelState;
+  private readonly sizeState;
+  private readonly staticBackdropState;
+  private readonly skipAnimationState;
+  private readonly labelledByState;
   private destroyed;
   /** Set when the modal closes, until it opens again: identifies the closing to notify. */
   private closeRequest;
   constructor(_scrollingService: ScrollingService, commonStrings: ClrCommonStringsService, modalStackService: ModalStackService, configuration: ClrModalConfigurationService);
+  get closable(): boolean;
+  set closable(closable: boolean);
+  get closeButtonAriaLabel(): string;
+  set closeButtonAriaLabel(label: string);
+  get size(): string;
+  set size(size: string);
+  get staticBackdrop(): boolean;
+  set staticBackdrop(staticBackdrop: boolean);
+  get skipAnimation(): boolean;
+  set skipAnimation(skipAnimation: boolean);
+  get labelledBy(): string | null | undefined;
+  set labelledBy(labelledBy: string | null | undefined);
+  get _open(): boolean;
+  set _open(open: boolean);
   get fadeMove(): string;
   set fadeMove(move: string);
   get backdrop(): boolean;
@@ -86,8 +105,16 @@ export declare class ClrModal implements OnChanges, OnDestroy {
   private notifyClosing;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrModal, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrModal, "clr-modal", never, {
-    "_open": {
-      "alias": "clrModalOpen";
+    "stopClose": {
+      "alias": "clrModalPreventClose";
+      "required": false;
+    };
+    "bypassScrollService": {
+      "alias": "clrModalOverrideScrollService";
+      "required": false;
+    };
+    "inOverlay": {
+      "alias": "clrModalInOverlay";
       "required": false;
     };
     "closable": {
@@ -110,20 +137,12 @@ export declare class ClrModal implements OnChanges, OnDestroy {
       "alias": "clrModalSkipAnimation";
       "required": false;
     };
-    "stopClose": {
-      "alias": "clrModalPreventClose";
-      "required": false;
-    };
     "labelledBy": {
       "alias": "clrModalLabelledById";
       "required": false;
     };
-    "bypassScrollService": {
-      "alias": "clrModalOverrideScrollService";
-      "required": false;
-    };
-    "inOverlay": {
-      "alias": "clrModalInOverlay";
+    "_open": {
+      "alias": "clrModalOpen";
       "required": false;
     };
   }, {
@@ -167,21 +186,34 @@ export declare class ClrSidePanel implements OnInit, OnDestroy {
   private configuration;
   commonStrings: ClrCommonStringsService;
   openChange: EventEmitter<boolean>;
-  closeButtonAriaLabel: string;
-  skipAnimation: boolean;
-  labelledById?: string | null;
-  staticBackdrop: boolean;
-  closable: boolean;
-  preventClose: boolean;
   altClose: EventEmitter<boolean>;
-  private _pinnable;
-  private _pinned;
-  private originalStopClose;
-  private _position;
+  /** A custom label; the default reads the common strings, so that it follows localize(). */
+  private readonly closeButtonAriaLabelState;
+  private readonly skipAnimationState;
+  private readonly labelledByState;
+  private readonly staticBackdropState;
+  private readonly closableState;
+  private readonly preventCloseState;
+  private readonly isPinnable;
+  private readonly openState;
+  private readonly sizeState;
+  private readonly positionState;
+  /** Whether the panel is pinned: a signal, so that togglePinned() also renders when called from code. */
+  private readonly isPinned;
   private _modal;
-  private __open;
-  private _size;
   constructor(element: ElementRef<HTMLElement>, configuration: ClrModalConfigurationService, commonStrings: ClrCommonStringsService);
+  get closeButtonAriaLabel(): string;
+  set closeButtonAriaLabel(value: string);
+  get skipAnimation(): boolean;
+  set skipAnimation(value: boolean);
+  get labelledById(): string | null | undefined;
+  set labelledById(value: string | null | undefined);
+  get staticBackdrop(): boolean;
+  set staticBackdrop(value: boolean);
+  get closable(): boolean;
+  set closable(value: boolean);
+  get preventClose(): boolean;
+  set preventClose(value: boolean);
   get _open(): boolean;
   set _open(open: boolean);
   get size(): string;

@@ -2218,16 +2218,16 @@ var ClrWizard = class ClrWizard {
 					type: i3.ClrModal,
 					selector: "clr-modal",
 					inputs: [
-						"clrModalOpen",
+						"clrModalPreventClose",
+						"clrModalOverrideScrollService",
+						"clrModalInOverlay",
 						"clrModalClosable",
 						"clrModalCloseButtonAriaLabel",
 						"clrModalSize",
 						"clrModalStaticBackdrop",
 						"clrModalSkipAnimation",
-						"clrModalPreventClose",
 						"clrModalLabelledById",
-						"clrModalOverrideScrollService",
-						"clrModalInOverlay"
+						"clrModalOpen"
 					],
 					outputs: ["clrModalOpenChange", "clrModalAlternateClose"]
 				},

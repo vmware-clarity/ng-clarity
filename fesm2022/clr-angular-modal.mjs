@@ -1,5 +1,5 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChild, Directive, ElementRef, EventEmitter, HostBinding, HostListener, Inject, Injectable, Injector, Input, NgModule, NgZone, Output, PLATFORM_ID, Renderer2, ViewChild, afterNextRender, inject } from "@angular/core";
+import { ChangeDetectionStrategy, Component, ContentChild, Directive, ElementRef, EventEmitter, HostBinding, HostListener, Inject, Injectable, Injector, Input, NgModule, NgZone, Output, PLATFORM_ID, Renderer2, ViewChild, afterNextRender, inject, signal } from "@angular/core";
 import * as i2 from "@clr/angular/utils";
 import { CdkTrapFocusModule, ClrCommonStringsService, Keys, ScrollingService, noopAnimations, uniqueIdFactory } from "@clr/angular/utils";
 import * as i1 from "@angular/common";
@@ -8,8 +8,20 @@ import * as i3 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, pinIcon, unpinIcon, windowCloseIcon } from "@clr/angular/icon";
 var ClrModalConfigurationService = class ClrModalConfigurationService {
 	constructor() {
-		this.fadeMove = "fadeDown";
-		this.backdrop = true;
+		this.fadeMoveState = signal("fadeDown", ...ngDevMode ? [{ debugName: "fadeMoveState" }] : /* istanbul ignore next */ []);
+		this.backdropState = signal(true, ...ngDevMode ? [{ debugName: "backdropState" }] : /* istanbul ignore next */ []);
+	}
+	get fadeMove() {
+		return this.fadeMoveState();
+	}
+	set fadeMove(fadeMove) {
+		this.fadeMoveState.set(fadeMove);
+	}
+	get backdrop() {
+		return this.backdropState();
+	}
+	set backdrop(backdrop) {
+		this.backdropState.set(backdrop);
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -115,21 +127,63 @@ var ClrModal = class ClrModal {
 		this.modalStackService = modalStackService;
 		this.configuration = configuration;
 		this.modalId = uniqueIdFactory();
-		this._open = false;
 		this._openChanged = new EventEmitter(false);
-		this.closable = true;
-		this.closeButtonAriaLabel = this.commonStrings.keys.close;
-		this.size = "md";
-		this.staticBackdrop = true;
-		this.skipAnimation = false;
 		this.stopClose = false;
 		this.altClose = new EventEmitter(false);
 		this.bypassScrollService = false;
 		this.injector = inject(Injector);
-		this.changeDetectorRef = inject(ChangeDetectorRef);
 		this.noopAnimations = noopAnimations();
+		this.isOpen = signal(false, ...ngDevMode ? [{ debugName: "isOpen" }] : /* istanbul ignore next */ []);
+		this.closableState = signal(true, ...ngDevMode ? [{ debugName: "closableState" }] : /* istanbul ignore next */ []);
+		this.closeButtonAriaLabelState = signal(void 0, ...ngDevMode ? [{ debugName: "closeButtonAriaLabelState" }] : /* istanbul ignore next */ []);
+		this.sizeState = signal("md", ...ngDevMode ? [{ debugName: "sizeState" }] : /* istanbul ignore next */ []);
+		this.staticBackdropState = signal(true, ...ngDevMode ? [{ debugName: "staticBackdropState" }] : /* istanbul ignore next */ []);
+		this.skipAnimationState = signal(false, ...ngDevMode ? [{ debugName: "skipAnimationState" }] : /* istanbul ignore next */ []);
+		this.labelledByState = signal(void 0, ...ngDevMode ? [{ debugName: "labelledByState" }] : /* istanbul ignore next */ []);
 		this.destroyed = false;
 		this.closeRequest = null;
+	}
+	get closable() {
+		return this.closableState();
+	}
+	set closable(closable) {
+		this.closableState.set(closable);
+	}
+	get closeButtonAriaLabel() {
+		return this.closeButtonAriaLabelState() || this.commonStrings.keys.close;
+	}
+	set closeButtonAriaLabel(label) {
+		this.closeButtonAriaLabelState.set(label);
+	}
+	get size() {
+		return this.sizeState();
+	}
+	set size(size) {
+		this.sizeState.set(size);
+	}
+	get staticBackdrop() {
+		return this.staticBackdropState();
+	}
+	set staticBackdrop(staticBackdrop) {
+		this.staticBackdropState.set(staticBackdrop);
+	}
+	get skipAnimation() {
+		return this.skipAnimationState();
+	}
+	set skipAnimation(skipAnimation) {
+		this.skipAnimationState.set(skipAnimation);
+	}
+	get labelledBy() {
+		return this.labelledByState();
+	}
+	set labelledBy(labelledBy) {
+		this.labelledByState.set(labelledBy);
+	}
+	get _open() {
+		return this.isOpen();
+	}
+	set _open(open) {
+		this.isOpen.set(open);
 	}
 	get fadeMove() {
 		return this.skipAnimation ? "" : this.configuration.fadeMove;
@@ -163,7 +217,6 @@ var ClrModal = class ClrModal {
 		this._open = true;
 		this.closeRequest = null;
 		this.updateOverlayState();
-		this.changeDetectorRef.markForCheck();
 		this._openChanged.emit(true);
 	}
 	backdropClick() {
@@ -178,7 +231,6 @@ var ClrModal = class ClrModal {
 		}
 		if (!this.closable || !this._open) return;
 		this._open = false;
-		this.changeDetectorRef.markForCheck();
 		this._scrollingService.resumeScrolling();
 		this.notifyClosing();
 	}
@@ -229,16 +281,16 @@ var ClrModal = class ClrModal {
 			isStandalone: false,
 			selector: "clr-modal",
 			inputs: {
-				_open: ["clrModalOpen", "_open"],
+				stopClose: ["clrModalPreventClose", "stopClose"],
+				bypassScrollService: ["clrModalOverrideScrollService", "bypassScrollService"],
+				inOverlay: ["clrModalInOverlay", "inOverlay"],
 				closable: ["clrModalClosable", "closable"],
 				closeButtonAriaLabel: ["clrModalCloseButtonAriaLabel", "closeButtonAriaLabel"],
 				size: ["clrModalSize", "size"],
 				staticBackdrop: ["clrModalStaticBackdrop", "staticBackdrop"],
 				skipAnimation: ["clrModalSkipAnimation", "skipAnimation"],
-				stopClose: ["clrModalPreventClose", "stopClose"],
 				labelledBy: ["clrModalLabelledById", "labelledBy"],
-				bypassScrollService: ["clrModalOverrideScrollService", "bypassScrollService"],
-				inOverlay: ["clrModalInOverlay", "inOverlay"]
+				_open: ["clrModalOpen", "_open"]
 			},
 			outputs: {
 				_openChanged: "clrModalOpenChange",
@@ -273,7 +325,7 @@ var ClrModal = class ClrModal {
 			],
 			usesOnChanges: true,
 			ngImport: i0,
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n@if (_open) {\n<div class=\"modal\" [class.modal-full-screen]=\"size === 'full-screen'\">\n  <div\n    #dialog\n    cdkTrapFocus\n    [cdkTrapFocusAutoCapture]=\"true\"\n    [animate.enter]=\"dialogEnterClass\"\n    class=\"modal-dialog\"\n    [class.modal-sm]=\"size === 'sm'\"\n    [class.modal-lg]=\"size === 'lg'\"\n    [class.modal-xl]=\"size === 'xl'\"\n    role=\"dialog\"\n    aria-modal=\"true\"\n    [attr.aria-hidden]=\"!_open\"\n    [attr.aria-labelledby]=\"labelledBy || modalId\"\n  >\n    <div class=\"clr-sr-only\">{{commonStrings.keys.modalContentStart}}</div>\n    <!-- This wizard is tightly coupled to the modal styles, so changes here could require changes in the wizard. -->\n    @if (!modalContentTemplate) {\n    <div class=\"modal-content-wrapper\">\n      <div class=\"modal-content\">\n        <div class=\"modal-header--accessible\">\n          <ng-content select=\".leading-button\"></ng-content>\n          <div class=\"modal-title-wrapper\" #title [id]=\"modalId\" cdkFocusInitial tabindex=\"-1\">\n            <ng-content select=\".modal-title\"></ng-content>\n          </div>\n          @if (closable) {\n          <button\n            type=\"button\"\n            [attr.aria-label]=\"closeButtonAriaLabel || commonStrings.keys.close\"\n            class=\"close\"\n            (click)=\"close()\"\n          >\n            <cds-icon shape=\"window-close\"></cds-icon>\n          </button>\n          }\n        </div>\n        <div #body class=\"modal-body-wrapper\">\n          <ng-content select=\".modal-body\"></ng-content>\n        </div>\n        <ng-content select=\".modal-footer\"></ng-content>\n      </div>\n    </div>\n    } @else {\n    <ng-template [ngTemplateOutlet]=\"modalContentTemplate\"></ng-template>\n    }\n  </div>\n  <div class=\"clr-sr-only\">{{commonStrings.keys.modalContentEnd}}</div>\n  @if (backdrop) {\n  <div\n    [animate.enter]=\"backdropEnterClass\"\n    class=\"modal-backdrop\"\n    [class.static]=\"staticBackdrop\"\n    aria-hidden=\"true\"\n    (click)=\"backdropClick()\"\n  ></div>\n  }\n</div>\n}\n",
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n@if (_open) {\n<div class=\"modal\" [class.modal-full-screen]=\"size === 'full-screen'\">\n  <div\n    #dialog\n    cdkTrapFocus\n    [cdkTrapFocusAutoCapture]=\"true\"\n    [animate.enter]=\"dialogEnterClass\"\n    class=\"modal-dialog\"\n    [class.modal-sm]=\"size === 'sm'\"\n    [class.modal-lg]=\"size === 'lg'\"\n    [class.modal-xl]=\"size === 'xl'\"\n    role=\"dialog\"\n    aria-modal=\"true\"\n    [attr.aria-hidden]=\"!_open\"\n    [attr.aria-labelledby]=\"labelledBy || modalId\"\n  >\n    <div class=\"clr-sr-only\">{{commonStrings.keys.modalContentStart}}</div>\n    <!-- This wizard is tightly coupled to the modal styles, so changes here could require changes in the wizard. -->\n    @if (!modalContentTemplate) {\n    <div class=\"modal-content-wrapper\">\n      <div class=\"modal-content\">\n        <div class=\"modal-header--accessible\">\n          <ng-content select=\".leading-button\"></ng-content>\n          <div class=\"modal-title-wrapper\" #title [id]=\"modalId\" cdkFocusInitial tabindex=\"-1\">\n            <ng-content select=\".modal-title\"></ng-content>\n          </div>\n          @if (closable) {\n          <button type=\"button\" [attr.aria-label]=\"closeButtonAriaLabel\" class=\"close\" (click)=\"close()\">\n            <cds-icon shape=\"window-close\"></cds-icon>\n          </button>\n          }\n        </div>\n        <div #body class=\"modal-body-wrapper\">\n          <ng-content select=\".modal-body\"></ng-content>\n        </div>\n        <ng-content select=\".modal-footer\"></ng-content>\n      </div>\n    </div>\n    } @else {\n    <ng-template [ngTemplateOutlet]=\"modalContentTemplate\"></ng-template>\n    }\n  </div>\n  <div class=\"clr-sr-only\">{{commonStrings.keys.modalContentEnd}}</div>\n  @if (backdrop) {\n  <div\n    [animate.enter]=\"backdropEnterClass\"\n    class=\"modal-backdrop\"\n    [class.static]=\"staticBackdrop\"\n    aria-hidden=\"true\"\n    (click)=\"backdropClick()\"\n  ></div>\n  }\n</div>\n}\n",
 			styles: [":host{display:none}:host.open{display:inline}\n"],
 			dependencies: [
 				{
@@ -309,7 +361,7 @@ var ClrModal = class ClrModal {
 				}
 			],
 			viewProviders: [ScrollingService],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -324,8 +376,8 @@ i0.ɵɵngDeclareClassMetadata({
 			selector: "clr-modal",
 			viewProviders: [ScrollingService],
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n@if (_open) {\n<div class=\"modal\" [class.modal-full-screen]=\"size === 'full-screen'\">\n  <div\n    #dialog\n    cdkTrapFocus\n    [cdkTrapFocusAutoCapture]=\"true\"\n    [animate.enter]=\"dialogEnterClass\"\n    class=\"modal-dialog\"\n    [class.modal-sm]=\"size === 'sm'\"\n    [class.modal-lg]=\"size === 'lg'\"\n    [class.modal-xl]=\"size === 'xl'\"\n    role=\"dialog\"\n    aria-modal=\"true\"\n    [attr.aria-hidden]=\"!_open\"\n    [attr.aria-labelledby]=\"labelledBy || modalId\"\n  >\n    <div class=\"clr-sr-only\">{{commonStrings.keys.modalContentStart}}</div>\n    <!-- This wizard is tightly coupled to the modal styles, so changes here could require changes in the wizard. -->\n    @if (!modalContentTemplate) {\n    <div class=\"modal-content-wrapper\">\n      <div class=\"modal-content\">\n        <div class=\"modal-header--accessible\">\n          <ng-content select=\".leading-button\"></ng-content>\n          <div class=\"modal-title-wrapper\" #title [id]=\"modalId\" cdkFocusInitial tabindex=\"-1\">\n            <ng-content select=\".modal-title\"></ng-content>\n          </div>\n          @if (closable) {\n          <button\n            type=\"button\"\n            [attr.aria-label]=\"closeButtonAriaLabel || commonStrings.keys.close\"\n            class=\"close\"\n            (click)=\"close()\"\n          >\n            <cds-icon shape=\"window-close\"></cds-icon>\n          </button>\n          }\n        </div>\n        <div #body class=\"modal-body-wrapper\">\n          <ng-content select=\".modal-body\"></ng-content>\n        </div>\n        <ng-content select=\".modal-footer\"></ng-content>\n      </div>\n    </div>\n    } @else {\n    <ng-template [ngTemplateOutlet]=\"modalContentTemplate\"></ng-template>\n    }\n  </div>\n  <div class=\"clr-sr-only\">{{commonStrings.keys.modalContentEnd}}</div>\n  @if (backdrop) {\n  <div\n    [animate.enter]=\"backdropEnterClass\"\n    class=\"modal-backdrop\"\n    [class.static]=\"staticBackdrop\"\n    aria-hidden=\"true\"\n    (click)=\"backdropClick()\"\n  ></div>\n  }\n</div>\n}\n",
+			changeDetection: ChangeDetectionStrategy.OnPush,
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n@if (_open) {\n<div class=\"modal\" [class.modal-full-screen]=\"size === 'full-screen'\">\n  <div\n    #dialog\n    cdkTrapFocus\n    [cdkTrapFocusAutoCapture]=\"true\"\n    [animate.enter]=\"dialogEnterClass\"\n    class=\"modal-dialog\"\n    [class.modal-sm]=\"size === 'sm'\"\n    [class.modal-lg]=\"size === 'lg'\"\n    [class.modal-xl]=\"size === 'xl'\"\n    role=\"dialog\"\n    aria-modal=\"true\"\n    [attr.aria-hidden]=\"!_open\"\n    [attr.aria-labelledby]=\"labelledBy || modalId\"\n  >\n    <div class=\"clr-sr-only\">{{commonStrings.keys.modalContentStart}}</div>\n    <!-- This wizard is tightly coupled to the modal styles, so changes here could require changes in the wizard. -->\n    @if (!modalContentTemplate) {\n    <div class=\"modal-content-wrapper\">\n      <div class=\"modal-content\">\n        <div class=\"modal-header--accessible\">\n          <ng-content select=\".leading-button\"></ng-content>\n          <div class=\"modal-title-wrapper\" #title [id]=\"modalId\" cdkFocusInitial tabindex=\"-1\">\n            <ng-content select=\".modal-title\"></ng-content>\n          </div>\n          @if (closable) {\n          <button type=\"button\" [attr.aria-label]=\"closeButtonAriaLabel\" class=\"close\" (click)=\"close()\">\n            <cds-icon shape=\"window-close\"></cds-icon>\n          </button>\n          }\n        </div>\n        <div #body class=\"modal-body-wrapper\">\n          <ng-content select=\".modal-body\"></ng-content>\n        </div>\n        <ng-content select=\".modal-footer\"></ng-content>\n      </div>\n    </div>\n    } @else {\n    <ng-template [ngTemplateOutlet]=\"modalContentTemplate\"></ng-template>\n    }\n  </div>\n  <div class=\"clr-sr-only\">{{commonStrings.keys.modalContentEnd}}</div>\n  @if (backdrop) {\n  <div\n    [animate.enter]=\"backdropEnterClass\"\n    class=\"modal-backdrop\"\n    [class.static]=\"staticBackdrop\"\n    aria-hidden=\"true\"\n    (click)=\"backdropClick()\"\n  ></div>\n  }\n</div>\n}\n",
 			styles: [":host{display:none}:host.open{display:inline}\n"]
 		}]
 	}],
@@ -340,16 +392,37 @@ i0.ɵɵngDeclareClassMetadata({
 			type: ViewChild,
 			args: ["title"]
 		}],
-		_open: [{
-			type: Input,
-			args: ["clrModalOpen"]
-		}, {
-			type: HostBinding,
-			args: ["class.open"]
-		}],
 		_openChanged: [{
 			type: Output,
 			args: ["clrModalOpenChange"]
+		}],
+		stopClose: [{
+			type: Input,
+			args: ["clrModalPreventClose"]
+		}],
+		altClose: [{
+			type: Output,
+			args: ["clrModalAlternateClose"]
+		}],
+		bypassScrollService: [{
+			type: Input,
+			args: ["clrModalOverrideScrollService"]
+		}],
+		inOverlay: [{
+			type: Input,
+			args: ["clrModalInOverlay"]
+		}],
+		modalContentTemplate: [{
+			type: ContentChild,
+			args: ["clrInternalModalContentTemplate"]
+		}],
+		bodyElementRef: [{
+			type: ViewChild,
+			args: ["body"]
+		}],
+		dialogElementRef: [{
+			type: ViewChild,
+			args: ["dialog"]
 		}],
 		closable: [{
 			type: Input,
@@ -371,37 +444,16 @@ i0.ɵɵngDeclareClassMetadata({
 			type: Input,
 			args: ["clrModalSkipAnimation"]
 		}],
-		stopClose: [{
-			type: Input,
-			args: ["clrModalPreventClose"]
-		}],
-		altClose: [{
-			type: Output,
-			args: ["clrModalAlternateClose"]
-		}],
 		labelledBy: [{
 			type: Input,
 			args: ["clrModalLabelledById"]
 		}],
-		bypassScrollService: [{
+		_open: [{
 			type: Input,
-			args: ["clrModalOverrideScrollService"]
-		}],
-		inOverlay: [{
-			type: Input,
-			args: ["clrModalInOverlay"]
-		}],
-		modalContentTemplate: [{
-			type: ContentChild,
-			args: ["clrInternalModalContentTemplate"]
-		}],
-		bodyElementRef: [{
-			type: ViewChild,
-			args: ["body"]
-		}],
-		dialogElementRef: [{
-			type: ViewChild,
-			args: ["dialog"]
+			args: ["clrModalOpen"]
+		}, {
+			type: HostBinding,
+			args: ["class.open"]
 		}]
 	}
 });
@@ -508,7 +560,7 @@ var ClrModalHostComponent = class ClrModalHostComponent {
     </div>
   `,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -528,7 +580,7 @@ i0.ɵɵngDeclareClassMetadata({
     </div>
   `,
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}]
 });
@@ -614,52 +666,89 @@ var ClrSidePanel = class ClrSidePanel {
 		this.configuration = configuration;
 		this.commonStrings = commonStrings;
 		this.openChange = new EventEmitter(false);
-		this.closeButtonAriaLabel = this.commonStrings.keys.close;
-		this.skipAnimation = false;
-		this.staticBackdrop = false;
-		this.closable = true;
-		this.preventClose = false;
 		this.altClose = new EventEmitter(false);
-		this._pinnable = false;
-		this._pinned = false;
-		this._position = "right";
-		this.__open = false;
-		this._size = "md";
+		this.closeButtonAriaLabelState = signal(void 0, ...ngDevMode ? [{ debugName: "closeButtonAriaLabelState" }] : /* istanbul ignore next */ []);
+		this.skipAnimationState = signal(false, ...ngDevMode ? [{ debugName: "skipAnimationState" }] : /* istanbul ignore next */ []);
+		this.labelledByState = signal(void 0, ...ngDevMode ? [{ debugName: "labelledByState" }] : /* istanbul ignore next */ []);
+		this.staticBackdropState = signal(false, ...ngDevMode ? [{ debugName: "staticBackdropState" }] : /* istanbul ignore next */ []);
+		this.closableState = signal(true, ...ngDevMode ? [{ debugName: "closableState" }] : /* istanbul ignore next */ []);
+		this.preventCloseState = signal(false, ...ngDevMode ? [{ debugName: "preventCloseState" }] : /* istanbul ignore next */ []);
+		this.isPinnable = signal(false, ...ngDevMode ? [{ debugName: "isPinnable" }] : /* istanbul ignore next */ []);
+		this.openState = signal(false, ...ngDevMode ? [{ debugName: "openState" }] : /* istanbul ignore next */ []);
+		this.sizeState = signal("md", ...ngDevMode ? [{ debugName: "sizeState" }] : /* istanbul ignore next */ []);
+		this.positionState = signal("right", ...ngDevMode ? [{ debugName: "positionState" }] : /* istanbul ignore next */ []);
+		this.isPinned = signal(false, ...ngDevMode ? [{ debugName: "isPinned" }] : /* istanbul ignore next */ []);
+	}
+	get closeButtonAriaLabel() {
+		return this.closeButtonAriaLabelState() || this.commonStrings.keys.close;
+	}
+	set closeButtonAriaLabel(value) {
+		this.closeButtonAriaLabelState.set(value);
+	}
+	get skipAnimation() {
+		return this.skipAnimationState();
+	}
+	set skipAnimation(value) {
+		this.skipAnimationState.set(value);
+	}
+	get labelledById() {
+		return this.labelledByState();
+	}
+	set labelledById(value) {
+		this.labelledByState.set(value);
+	}
+	get staticBackdrop() {
+		return this.staticBackdropState();
+	}
+	set staticBackdrop(value) {
+		this.staticBackdropState.set(value);
+	}
+	get closable() {
+		return this.closableState();
+	}
+	set closable(value) {
+		this.closableState.set(value);
+	}
+	get preventClose() {
+		return this.preventCloseState();
+	}
+	set preventClose(value) {
+		this.preventCloseState.set(value);
 	}
 	get _open() {
-		return this.__open;
+		return this.openState();
 	}
 	set _open(open) {
-		if (open !== this.__open) {
-			this.__open = open;
+		if (open !== this.openState()) {
+			this.openState.set(open);
 			if (this.pinned) this.updateModalState();
 		}
 	}
 	get size() {
-		return this._size;
+		return this.sizeState();
 	}
 	set size(value) {
 		if (!value) value = "md";
-		if (this._size !== value) {
-			this._size = value;
+		if (this.sizeState() !== value) {
+			this.sizeState.set(value);
 			if (this.pinned) this.updateModalState();
 		}
 	}
 	get position() {
-		return this._position;
+		return this.positionState();
 	}
 	set position(position) {
-		if (position && position !== this._position) {
-			this._position = position;
-			if (this._position === "right") this.configuration.fadeMove = "fadeLeft";
-			else if (this._position === "bottom") this.configuration.fadeMove = "fadeUp";
+		if (position && position !== this.positionState()) {
+			this.positionState.set(position);
+			if (position === "right") this.configuration.fadeMove = "fadeLeft";
+			else if (position === "bottom") this.configuration.fadeMove = "fadeUp";
 		}
 	}
 	get pinned() {
-		return this._pinned;
+		return this.isPinned();
 	}
 	set pinned(pinned) {
-		this._pinned = pinned;
+		this.isPinned.set(pinned);
 		if (this.modal) this.updateModalState();
 	}
 	get clrSidePanelBackdrop() {
@@ -669,17 +758,16 @@ var ClrSidePanel = class ClrSidePanel {
 		if (backdrop !== void 0) this.configuration.backdrop = backdrop;
 	}
 	get clrSidePanelPinnable() {
-		return this._pinnable;
+		return this.isPinnable();
 	}
 	set clrSidePanelPinnable(pinnable) {
-		this._pinnable = pinnable;
+		this.isPinnable.set(pinnable);
 	}
 	get modal() {
 		return this._modal;
 	}
 	set modal(modal) {
 		this._modal = modal;
-		this.originalStopClose = this.modal.stopClose;
 		this.updateModalState();
 	}
 	get hostElement() {
@@ -715,12 +803,8 @@ var ClrSidePanel = class ClrSidePanel {
 	updateModalState() {
 		if (!this.modal) return;
 		if (this.pinned) {
-			this.modal.stopClose = true;
-			if (this.__open) this.updatePinnedClasses();
-		} else {
-			this.modal.stopClose = this.originalStopClose;
-			this.cleanupPinnedClasses();
-		}
+			if (this.openState()) this.updatePinnedClasses();
+		} else this.cleanupPinnedClasses();
 	}
 	cleanupPinnedClasses() {
 		[this.hostElement, document.body].forEach((host) => {
@@ -786,7 +870,7 @@ var ClrSidePanel = class ClrSidePanel {
 				descendants: true
 			}],
 			ngImport: i0,
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<clr-modal\n  [clrModalOpen]=\"_open\"\n  (clrModalOpenChange)=\"handleModalOpen($event)\"\n  [clrModalCloseButtonAriaLabel]=\"closeButtonAriaLabel\"\n  [clrModalSize]=\"size\"\n  [clrModalSkipAnimation]=\"skipAnimation\"\n  [clrModalStaticBackdrop]=\"staticBackdrop\"\n  [clrModalLabelledById]=\"labelledById\"\n  [clrModalPreventClose]=\"preventClose\"\n  [clrModalClosable]=\"closable\"\n  (clrModalAlternateClose)=\"altClose.emit($event)\"\n  [clrModalOverrideScrollService]=\"true\"\n  [clrModalInOverlay]=\"!pinned\"\n>\n  @if (clrSidePanelPinnable) {\n  <button\n    type=\"button\"\n    [attr.aria-label]=\"commonStrings.keys.sidePanelPin\"\n    class=\"leading-button pinnable\"\n    (click)=\"togglePinned()\"\n  >\n    <cds-icon [shape]=\"pinned ? 'unpin' : 'pin'\"></cds-icon>\n  </button>\n  }\n  <div class=\"modal-title\"><ng-content select=\".side-panel-title\"></ng-content></div>\n  <div class=\"modal-body\"><ng-content select=\".side-panel-body\"></ng-content></div>\n  <div class=\"modal-footer\"><ng-content select=\".side-panel-footer\"></ng-content></div>\n</clr-modal>\n",
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<clr-modal\n  [clrModalOpen]=\"_open\"\n  (clrModalOpenChange)=\"handleModalOpen($event)\"\n  [clrModalCloseButtonAriaLabel]=\"closeButtonAriaLabel\"\n  [clrModalSize]=\"size\"\n  [clrModalSkipAnimation]=\"skipAnimation\"\n  [clrModalStaticBackdrop]=\"staticBackdrop\"\n  [clrModalLabelledById]=\"labelledById\"\n  [clrModalPreventClose]=\"preventClose || pinned\"\n  [clrModalClosable]=\"closable\"\n  (clrModalAlternateClose)=\"altClose.emit($event)\"\n  [clrModalOverrideScrollService]=\"true\"\n  [clrModalInOverlay]=\"!pinned\"\n>\n  @if (clrSidePanelPinnable) {\n  <button\n    type=\"button\"\n    [attr.aria-label]=\"commonStrings.keys.sidePanelPin\"\n    class=\"leading-button pinnable\"\n    (click)=\"togglePinned()\"\n  >\n    <cds-icon [shape]=\"pinned ? 'unpin' : 'pin'\"></cds-icon>\n  </button>\n  }\n  <div class=\"modal-title\"><ng-content select=\".side-panel-title\"></ng-content></div>\n  <div class=\"modal-body\"><ng-content select=\".side-panel-body\"></ng-content></div>\n  <div class=\"modal-footer\"><ng-content select=\".side-panel-footer\"></ng-content></div>\n</clr-modal>\n",
 			dependencies: [
 				{
 					kind: "component",
@@ -809,16 +893,16 @@ var ClrSidePanel = class ClrSidePanel {
 					type: ClrModal,
 					selector: "clr-modal",
 					inputs: [
-						"clrModalOpen",
+						"clrModalPreventClose",
+						"clrModalOverrideScrollService",
+						"clrModalInOverlay",
 						"clrModalClosable",
 						"clrModalCloseButtonAriaLabel",
 						"clrModalSize",
 						"clrModalStaticBackdrop",
 						"clrModalSkipAnimation",
-						"clrModalPreventClose",
 						"clrModalLabelledById",
-						"clrModalOverrideScrollService",
-						"clrModalInOverlay"
+						"clrModalOpen"
 					],
 					outputs: ["clrModalOpenChange", "clrModalAlternateClose"]
 				},
@@ -828,7 +912,8 @@ var ClrSidePanel = class ClrSidePanel {
 					selector: ".modal-body"
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			viewProviders: [ClrModalConfigurationService],
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -842,9 +927,10 @@ i0.ɵɵngDeclareClassMetadata({
 		args: [{
 			selector: "clr-side-panel",
 			host: { "[class.side-panel]": "true" },
+			viewProviders: [ClrModalConfigurationService],
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<clr-modal\n  [clrModalOpen]=\"_open\"\n  (clrModalOpenChange)=\"handleModalOpen($event)\"\n  [clrModalCloseButtonAriaLabel]=\"closeButtonAriaLabel\"\n  [clrModalSize]=\"size\"\n  [clrModalSkipAnimation]=\"skipAnimation\"\n  [clrModalStaticBackdrop]=\"staticBackdrop\"\n  [clrModalLabelledById]=\"labelledById\"\n  [clrModalPreventClose]=\"preventClose\"\n  [clrModalClosable]=\"closable\"\n  (clrModalAlternateClose)=\"altClose.emit($event)\"\n  [clrModalOverrideScrollService]=\"true\"\n  [clrModalInOverlay]=\"!pinned\"\n>\n  @if (clrSidePanelPinnable) {\n  <button\n    type=\"button\"\n    [attr.aria-label]=\"commonStrings.keys.sidePanelPin\"\n    class=\"leading-button pinnable\"\n    (click)=\"togglePinned()\"\n  >\n    <cds-icon [shape]=\"pinned ? 'unpin' : 'pin'\"></cds-icon>\n  </button>\n  }\n  <div class=\"modal-title\"><ng-content select=\".side-panel-title\"></ng-content></div>\n  <div class=\"modal-body\"><ng-content select=\".side-panel-body\"></ng-content></div>\n  <div class=\"modal-footer\"><ng-content select=\".side-panel-footer\"></ng-content></div>\n</clr-modal>\n"
+			changeDetection: ChangeDetectionStrategy.OnPush,
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<clr-modal\n  [clrModalOpen]=\"_open\"\n  (clrModalOpenChange)=\"handleModalOpen($event)\"\n  [clrModalCloseButtonAriaLabel]=\"closeButtonAriaLabel\"\n  [clrModalSize]=\"size\"\n  [clrModalSkipAnimation]=\"skipAnimation\"\n  [clrModalStaticBackdrop]=\"staticBackdrop\"\n  [clrModalLabelledById]=\"labelledById\"\n  [clrModalPreventClose]=\"preventClose || pinned\"\n  [clrModalClosable]=\"closable\"\n  (clrModalAlternateClose)=\"altClose.emit($event)\"\n  [clrModalOverrideScrollService]=\"true\"\n  [clrModalInOverlay]=\"!pinned\"\n>\n  @if (clrSidePanelPinnable) {\n  <button\n    type=\"button\"\n    [attr.aria-label]=\"commonStrings.keys.sidePanelPin\"\n    class=\"leading-button pinnable\"\n    (click)=\"togglePinned()\"\n  >\n    <cds-icon [shape]=\"pinned ? 'unpin' : 'pin'\"></cds-icon>\n  </button>\n  }\n  <div class=\"modal-title\"><ng-content select=\".side-panel-title\"></ng-content></div>\n  <div class=\"modal-body\"><ng-content select=\".side-panel-body\"></ng-content></div>\n  <div class=\"modal-footer\"><ng-content select=\".side-panel-footer\"></ng-content></div>\n</clr-modal>\n"
 		}]
 	}],
 	ctorParameters: () => [
@@ -856,6 +942,10 @@ i0.ɵɵngDeclareClassMetadata({
 		openChange: [{
 			type: Output,
 			args: ["clrSidePanelOpenChange"]
+		}],
+		altClose: [{
+			type: Output,
+			args: ["clrSidePanelAlternateClose"]
 		}],
 		closeButtonAriaLabel: [{
 			type: Input,
@@ -880,10 +970,6 @@ i0.ɵɵngDeclareClassMetadata({
 		preventClose: [{
 			type: Input,
 			args: ["clrSidePanelPreventClose"]
-		}],
-		altClose: [{
-			type: Output,
-			args: ["clrSidePanelAlternateClose"]
 		}],
 		_open: [{
 			type: Input,
