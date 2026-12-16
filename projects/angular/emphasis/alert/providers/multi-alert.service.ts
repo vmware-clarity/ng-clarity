@@ -137,16 +137,12 @@ export class MultiAlertService {
     }
   }
 
-  /**
-   * Moves the given number of open alerts forward (or back, when negative), wrapping around at both ends.
-   */
   private moveBy(offset: number) {
-    const open = this.activeAlerts;
-    if (open.length === 0) {
+    if (this.activeAlerts.length === 0) {
       return;
     }
-    const index = (this.current + offset + open.length) % open.length;
-    this.moveTo(open[index]);
+    const index = (this.current + offset + this.activeAlerts.length) % this.activeAlerts.length;
+    this.moveTo(this.activeAlerts[index]);
   }
 
   /**
