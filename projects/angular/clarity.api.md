@@ -38,6 +38,7 @@ import * as i48 from '@angular/forms';
 import * as i6_4 from '@angular/router';
 import { InjectionToken } from '@angular/core';
 import { Injector } from '@angular/core';
+import { InputSignal } from '@angular/core';
 import { IterableDiffers } from '@angular/core';
 import { ListRange } from '@angular/cdk/collections';
 import { NgControl } from '@angular/forms';
@@ -1595,7 +1596,8 @@ export class ClrCalendar implements OnDestroy {
     // (undocumented)
     get calendar(): CalendarModel;
     // Warning: (ae-forgotten-export) The symbol "CalendarViewModel" needs to be exported by the entry point clr-angular.d.ts
-    calendarViewModel: CalendarViewModel;
+    get calendarViewModel(): CalendarViewModel;
+    set calendarViewModel(value: CalendarViewModel);
     // (undocumented)
     get focusedDay(): DayModel | null | undefined;
     get localeDays(): ReadonlyArray<ClrDayOfWeek>;
@@ -4011,7 +4013,8 @@ export class ClrDateContainer extends ClrAbstractContainer implements AfterViewI
     protected elem: ElementRef;
     set firstDayOfWeek(value: ClrWeekday | null);
     // (undocumented)
-    focus: boolean;
+    get focus(): boolean;
+    set focus(value: boolean);
     get isEnabled(): boolean;
     get isInputDateDisabled(): boolean;
     // (undocumented)
@@ -4256,14 +4259,14 @@ export class ClrDay {
     // (undocumented)
     get dayString(): string;
     // Warning: (ae-forgotten-export) The symbol "DayViewModel" needs to be exported by the entry point clr-angular.d.ts
-    get dayView(): DayViewModel;
-    set dayView(day: DayViewModel);
+    readonly dayView: InputSignal<DayViewModel>;
     hoverListener(): void;
     isInRange(): boolean;
     // (undocumented)
     get isRangeEndDay(): boolean;
     // (undocumented)
     get isRangeStartDay(): boolean;
+    get isSelected(): boolean;
     onDayViewFocus(): void;
     // (undocumented)
     onSelectDay: EventEmitter<DayModel>;
@@ -4272,7 +4275,8 @@ export class ClrDay {
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrDay, "clr-day", never, {
         "dayView": {
             "alias": "clrDayView";
-            "required": false;
+            "required": true;
+            "isSignal": true;
         };
     }, {
         "onSelectDay": "selectDay";
@@ -8723,7 +8727,7 @@ export class ClrYearpicker implements AfterViewInit {
     // (undocumented)
     get selectedStartYear(): number | undefined;
     // Warning: (ae-forgotten-export) The symbol "YearRangeModel" needs to be exported by the entry point clr-angular.d.ts
-    yearRangeModel: YearRangeModel;
+    readonly yearRangeModel: WritableSignal<YearRangeModel>;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrYearpicker, "clr-yearpicker", never, {}, {}, never, never, false, never>;
     // (undocumented)
