@@ -124,8 +124,8 @@ export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
     constructor(popoverService: ClrPopoverService, commonStrings: ClrCommonStringsService, destroy$: ClrDestroyService, focusHandler: ButtonGroupFocusHandler);
     // (undocumented)
     buttons: QueryList<ClrButton>;
-    get clrToggleButtonAriaLabel(): string;
-    set clrToggleButtonAriaLabel(label: string | undefined);
+    get clrToggleButtonAriaLabel(): string | null | undefined;
+    set clrToggleButtonAriaLabel(label: string | null | undefined);
     // Warning: (ae-forgotten-export) The symbol "ClrCommonStringsService" needs to be exported by the entry point clr-angular-button.d.ts
     //
     // (undocumented)
@@ -251,7 +251,7 @@ export class ClrLoadingButtonModule {
 
 // Warnings were encountered during analysis:
 //
-// dist/clr-angular/types/clr-angular-button.d.ts:199:5 - (ae-forgotten-export) The symbol "i1" needs to be exported by the entry point clr-angular-button.d.ts
+// dist/clr-angular/types/clr-angular-button.d.ts:203:5 - (ae-forgotten-export) The symbol "i1" needs to be exported by the entry point clr-angular-button.d.ts
 
 // (No @packageDocumentation comment for this package)
 

@@ -1497,8 +1497,8 @@ export class ClrButtonGroup implements AfterContentInit, AfterViewInit {
     constructor(popoverService: ClrPopoverService, commonStrings: ClrCommonStringsService, destroy$: ClrDestroyService, focusHandler: ButtonGroupFocusHandler);
     // (undocumented)
     buttons: QueryList<ClrButton>;
-    get clrToggleButtonAriaLabel(): string;
-    set clrToggleButtonAriaLabel(label: string | undefined);
+    get clrToggleButtonAriaLabel(): string | null | undefined;
+    set clrToggleButtonAriaLabel(label: string | null | undefined);
     // (undocumented)
     commonStrings: ClrCommonStringsService;
     getMoveIndex(buttonToMove: ClrButton): number;
