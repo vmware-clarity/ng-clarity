@@ -1387,11 +1387,10 @@ export class ClrBreadcrumbs {
     // (undocumented)
     protected handleItemClick(breadcrumb: BreadcrumbItem): void;
     // (undocumented)
-    isExpanded: boolean;
-    // (undocumented)
-    items: BreadcrumbItem[];
-    // (undocumented)
-    protected limit: number;
+    get isExpanded(): boolean;
+    set isExpanded(value: boolean);
+    get items(): BreadcrumbItem[];
+    set items(value: BreadcrumbItem[]);
     // (undocumented)
     protected max: number;
     // (undocumented)
@@ -5294,7 +5293,8 @@ export class ClrKeyFocusModule {
 export class ClrLabel {
     constructor(el: ElementRef<HTMLElement>);
     // (undocumented)
-    badgeText: string;
+    get badgeText(): string;
+    set badgeText(value: string);
     // (undocumented)
     clickable: boolean;
     // (undocumented)
@@ -5306,21 +5306,14 @@ export class ClrLabel {
     // (undocumented)
     get isSolid(): boolean;
     // (undocumented)
-    textContent: string;
+    get textContent(): string;
+    set textContent(value: string);
     // (undocumented)
     type: Type_2 | string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrLabel, "clr-label", never, {
         "color": {
             "alias": "clrColor";
-            "required": false;
-        };
-        "badgeText": {
-            "alias": "clrBadgeText";
-            "required": false;
-        };
-        "textContent": {
-            "alias": "clrText";
             "required": false;
         };
         "clickable": {
@@ -5333,6 +5326,14 @@ export class ClrLabel {
         };
         "type": {
             "alias": "clrType";
+            "required": false;
+        };
+        "badgeText": {
+            "alias": "clrBadgeText";
+            "required": false;
+        };
+        "textContent": {
+            "alias": "clrText";
             "required": false;
         };
     }, {}, never, ["*"], true, never>;
@@ -6388,7 +6389,8 @@ export class ClrProgressBar {
     get dangerClass(): boolean;
     displayStringValue(): boolean;
     // (undocumented)
-    displayval?: string | null;
+    get displayval(): string | null | undefined;
+    set displayval(value: string | null | undefined);
     get displayValue(): string;
     // (undocumented)
     externalId: string | null;
@@ -6402,27 +6404,29 @@ export class ClrProgressBar {
     // (undocumented)
     get loopClass(): boolean;
     // (undocumented)
-    max: number | string;
+    get max(): number | string;
+    set max(value: number | string);
     // (undocumented)
     get progressClass(): boolean;
     // (undocumented)
     get successClass(): boolean;
     // (undocumented)
-    value: number | string;
+    get value(): number | string;
+    set value(value: number | string);
     // (undocumented)
     get warningClass(): boolean;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrProgressBar, "clr-progress-bar", never, {
+        "color": {
+            "alias": "clrColor";
+            "required": false;
+        };
         "max": {
             "alias": "clrMax";
             "required": false;
         };
         "displayval": {
             "alias": "clrDisplayval";
-            "required": false;
-        };
-        "color": {
-            "alias": "clrColor";
             "required": false;
         };
         "value": {

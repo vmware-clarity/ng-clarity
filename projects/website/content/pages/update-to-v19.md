@@ -146,6 +146,18 @@ This affects:
 subclasses. `ClrHeader.openNavLevel` is read-only. Use `openNav(navLevel)` or `closeOpenNav()` to open or close a nav level.
 `ClrNavLevel.closeButtonAriaLabel` became an accessor, so a subclass can no longer redeclare it as a field.
 
+## OnPush breadcrumbs, label and progress bar
+
+`clr-breadcrumbs` no longer checks its `items` for changes made in place (`push`, `splice` or editing an item). Assign a
+new array, through the binding or the component instance, so the view updates. The protected `ClrBreadcrumbs.limit`
+field has been removed.
+
+These fields became accessors. This is source compatible unless a subclass redeclares one of them as a field:
+
+- `ClrBreadcrumbs`: `items` and `isExpanded`
+- `ClrLabel`: `badgeText` and `textContent`
+- `ClrProgressBar`: `max`, `displayval` and `value`
+
 ## Datagrid Filters (Addons)
 
 Three `DatagridFiltersStrings` keys from `@clr/addons/datagrid-filters` have been removed, because the filter bar no
