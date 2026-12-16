@@ -392,6 +392,39 @@ describe('ClrAlerts (zoneless, OnPush host)', () => {
     expect(groupElement().classList).toContain('alert-info');
   });
 
+  it('keeps the current alert when an alert before it is closed', async () => {
+    host.alerts.update(alerts => [...alerts, { type: 'success', text: 'Third' }]);
+    host.index.set(2);
+    await fixture.whenStable();
+
+    host.alertList.first.close();
+    await fixture.whenStable();
+
+    expect(hiddenStates()).toEqual([true, true, false]);
+    expect(pagerText()).toBe('2 / 2');
+    expect(host.index()).toBe(1);
+    expect(groupElement().classList).toContain('alert-success');
+
+    element.querySelector<HTMLButtonElement>('.alerts-page-up button')!.click();
+    await fixture.whenStable();
+    expect(hiddenStates()).toEqual([true, false, true]);
+    expect(pagerText()).toBe('1 / 2');
+    expect(host.index()).toBe(0);
+  });
+
+  it('keeps the current alert when the host closes an alert before it', async () => {
+    host.alerts.update(alerts => [...alerts, { type: 'success', text: 'Third' }]);
+    host.index.set(2);
+    await fixture.whenStable();
+
+    host.alerts.update(alerts => alerts.map((alert, i) => (i === 0 ? { ...alert, closed: true } : alert)));
+    await fixture.whenStable();
+
+    expect(hiddenStates()).toEqual([true, true, false]);
+    expect(pagerText()).toBe('2 / 2');
+    expect(host.index()).toBe(1);
+  });
+
   it('skips alerts that are closed at first render', async () => {
     fixture.destroy();
     fixture = TestBed.createComponent(AlertsHost);

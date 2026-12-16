@@ -151,10 +151,10 @@ export class ClrAlert {
     if (!this.closable) {
       return;
     }
-    const isCurrentAlert = this.multiAlertService?.currentAlert === this;
+    const index = this.multiAlertService?.activeAlerts.indexOf(this);
     this._closed = true;
-    if (this.multiAlertService?.activeAlerts) {
-      this.multiAlertService.close(isCurrentAlert);
+    if (this.multiAlertService) {
+      this.multiAlertService.close(index);
     }
     this._closedChanged.emit(true);
   }
