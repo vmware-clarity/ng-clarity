@@ -1,5 +1,5 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, ElementRef, HostListener, Input } from "@angular/core";
+import { ChangeDetectionStrategy, Component, ElementRef, HostListener, Input, signal } from "@angular/core";
 import { ClrBadge } from "@clr/angular/emphasis/badge";
 import { Type } from "@clr/angular/emphasis/common";
 var ClrLabelColors;
@@ -19,11 +19,11 @@ var ClrLabel = class ClrLabel {
 	constructor(el) {
 		this.el = el;
 		this.color = ClrLabelColors.None;
-		this.badgeText = "";
-		this.textContent = "";
 		this.clickable = false;
 		this.disabled = false;
 		this.type = Type.Outlined;
+		this._badgeText = signal("", ...ngDevMode ? [{ debugName: "_badgeText" }] : /* istanbul ignore next */ []);
+		this._textContent = signal("", ...ngDevMode ? [{ debugName: "_textContent" }] : /* istanbul ignore next */ []);
 		this.stopClickIfDisabled = ($event) => {
 			if (this.clickable && this.disabled) {
 				$event.preventDefault();
@@ -31,6 +31,18 @@ var ClrLabel = class ClrLabel {
 			}
 		};
 		el.nativeElement.addEventListener("click", this.stopClickIfDisabled, true);
+	}
+	get badgeText() {
+		return this._badgeText();
+	}
+	set badgeText(value) {
+		this._badgeText.set(value);
+	}
+	get textContent() {
+		return this._textContent();
+	}
+	set textContent(value) {
+		this._textContent.set(value);
 	}
 	get isSolid() {
 		return this.type === Type.Solid;
@@ -63,11 +75,11 @@ var ClrLabel = class ClrLabel {
 			selector: "clr-label",
 			inputs: {
 				color: ["clrColor", "color"],
-				badgeText: ["clrBadgeText", "badgeText"],
-				textContent: ["clrText", "textContent"],
 				clickable: ["clrClickable", "clickable"],
 				disabled: ["clrDisabled", "disabled"],
-				type: ["clrType", "type"]
+				type: ["clrType", "type"],
+				badgeText: ["clrBadgeText", "badgeText"],
+				textContent: ["clrText", "textContent"]
 			},
 			host: {
 				listeners: {
@@ -102,7 +114,7 @@ var ClrLabel = class ClrLabel {
 				selector: "clr-badge",
 				inputs: ["clrColor", "clrType"]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -135,7 +147,7 @@ i0.ɵɵngDeclareClassMetadata({
 				"[class]": "colorClass"
 			},
 			imports: [ClrBadge],
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [{ type: ElementRef }],
@@ -143,14 +155,6 @@ i0.ɵɵngDeclareClassMetadata({
 		color: [{
 			type: Input,
 			args: ["clrColor"]
-		}],
-		badgeText: [{
-			type: Input,
-			args: ["clrBadgeText"]
-		}],
-		textContent: [{
-			type: Input,
-			args: ["clrText"]
 		}],
 		clickable: [{
 			type: Input,
@@ -163,6 +167,14 @@ i0.ɵɵngDeclareClassMetadata({
 		type: [{
 			type: Input,
 			args: ["clrType"]
+		}],
+		badgeText: [{
+			type: Input,
+			args: ["clrBadgeText"]
+		}],
+		textContent: [{
+			type: Input,
+			args: ["clrText"]
 		}],
 		onActivationKeydown: [{
 			type: HostListener,

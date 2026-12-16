@@ -19,12 +19,18 @@ export interface BreadcrumbItem {
 }
 export declare class ClrBreadcrumbs {
   protected commonStrings: ClrCommonStringsService;
-  isExpanded: boolean;
-  items: BreadcrumbItem[];
   clrBreadcrumbItemClick: EventEmitter<BreadcrumbItem>;
-  protected limit: number;
   protected max: number;
+  private readonly _items;
+  private readonly expanded;
   constructor(commonStrings: ClrCommonStringsService);
+  /**
+   * Assign a new array to update the trail. Changes made in place (`push`, `splice`) are not rendered.
+   */
+  get items(): BreadcrumbItem[];
+  set items(value: BreadcrumbItem[]);
+  get isExpanded(): boolean;
+  set isExpanded(value: boolean);
   protected expand(): void;
   protected handleItemClick(breadcrumb: BreadcrumbItem): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrBreadcrumbs, never>;

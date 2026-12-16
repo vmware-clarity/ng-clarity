@@ -30,6 +30,7 @@ export declare enum ClrTimelineStepState {
   ERROR = "error"
 }
 declare class TimelineIconAttributeService {
+  private commonStrings;
   private attributeMap;
   constructor(commonStrings: ClrCommonStringsService);
   getAriaLabel(step: ClrTimelineStepState): string;

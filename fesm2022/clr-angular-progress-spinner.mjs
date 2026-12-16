@@ -71,7 +71,7 @@ var ClrSpinner = class ClrSpinner {
 			ngImport: i0,
 			template: `<ng-content></ng-content>`,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -87,7 +87,7 @@ i0.ɵɵngDeclareClassMetadata({
 			template: `<ng-content></ng-content>`,
 			host: { "[attr.aria-busy]": "true" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	propDecorators: {

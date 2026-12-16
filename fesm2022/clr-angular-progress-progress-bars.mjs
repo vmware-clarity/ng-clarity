@@ -1,22 +1,42 @@
 import { CommonModule } from "@angular/common";
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, HostBinding, Input, NgModule } from "@angular/core";
+import { ChangeDetectionStrategy, Component, HostBinding, Input, NgModule, signal } from "@angular/core";
 import { isBooleanAttributeSet } from "@clr/angular/utils";
 var ClrProgressBar = class ClrProgressBar {
 	constructor() {
-		this.max = 100;
-		this.value = 0;
 		this.externalId = "";
-		this._labeled = false;
+		this._max = signal(100, ...ngDevMode ? [{ debugName: "_max" }] : /* istanbul ignore next */ []);
+		this._displayval = signal(void 0, ...ngDevMode ? [{ debugName: "_displayval" }] : /* istanbul ignore next */ []);
+		this._value = signal(0, ...ngDevMode ? [{ debugName: "_value" }] : /* istanbul ignore next */ []);
+		this._ID = signal(void 0, ...ngDevMode ? [{ debugName: "_ID" }] : /* istanbul ignore next */ []);
+		this._labeled = signal(false, ...ngDevMode ? [{ debugName: "_labeled" }] : /* istanbul ignore next */ []);
 		this._fade = false;
 		this._loop = false;
 		this._compact = false;
 	}
+	get max() {
+		return this._max();
+	}
+	set max(value) {
+		this._max.set(value);
+	}
+	get displayval() {
+		return this._displayval();
+	}
+	set displayval(value) {
+		this._displayval.set(value);
+	}
+	get value() {
+		return this._value();
+	}
+	set value(value) {
+		this._value.set(value);
+	}
 	get id() {
-		return this._ID;
+		return this._ID();
 	}
 	set id(value) {
-		this._ID = value;
+		this._ID.set(value);
 		this.externalId = null;
 	}
 	get progressClass() {
@@ -29,10 +49,10 @@ var ClrProgressBar = class ClrProgressBar {
 		return this._compact;
 	}
 	set clrLabeled(value) {
-		this._labeled = isBooleanAttributeSet(value);
+		this._labeled.set(isBooleanAttributeSet(value));
 	}
 	get labeledClass() {
-		return this._labeled;
+		return this._labeled();
 	}
 	set clrFade(value) {
 		this._fade = isBooleanAttributeSet(value);
@@ -60,7 +80,7 @@ var ClrProgressBar = class ClrProgressBar {
 		return `${this.value || 0}%`;
 	}
 	displayStringValue() {
-		return this._labeled;
+		return this._labeled();
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -80,9 +100,9 @@ var ClrProgressBar = class ClrProgressBar {
 			isStandalone: false,
 			selector: "clr-progress-bar",
 			inputs: {
+				color: ["clrColor", "color"],
 				max: ["clrMax", "max"],
 				displayval: ["clrDisplayval", "displayval"],
-				color: ["clrColor", "color"],
 				value: ["clrValue", "value"],
 				id: "id",
 				clrCompact: "clrCompact",
@@ -109,7 +129,7 @@ var ClrProgressBar = class ClrProgressBar {
     }
   `,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -129,10 +149,18 @@ i0.ɵɵngDeclareClassMetadata({
     }
   `,
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	propDecorators: {
+		color: [{
+			type: Input,
+			args: ["clrColor"]
+		}],
+		externalId: [{
+			type: HostBinding,
+			args: ["attr.id"]
+		}],
 		max: [{
 			type: Input,
 			args: ["clrMax"]
@@ -141,17 +169,9 @@ i0.ɵɵngDeclareClassMetadata({
 			type: Input,
 			args: ["clrDisplayval"]
 		}],
-		color: [{
-			type: Input,
-			args: ["clrColor"]
-		}],
 		value: [{
 			type: Input,
 			args: ["clrValue"]
-		}],
-		externalId: [{
-			type: HostBinding,
-			args: ["attr.id"]
 		}],
 		id: [{ type: Input }],
 		progressClass: [{

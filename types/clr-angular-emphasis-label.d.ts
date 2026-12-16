@@ -19,12 +19,16 @@ export declare enum ClrLabelColors {
 export declare class ClrLabel {
   private el;
   color: ClrLabelColors | string;
-  badgeText: string;
-  textContent: string;
   clickable: boolean;
   disabled: boolean;
   type: Type | string;
+  private readonly _badgeText;
+  private readonly _textContent;
   constructor(el: ElementRef<HTMLElement>);
+  get badgeText(): string;
+  set badgeText(value: string);
+  get textContent(): string;
+  set textContent(value: string);
   get isSolid(): boolean;
   get colorClass(): string;
   private stopClickIfDisabled;
@@ -33,14 +37,6 @@ export declare class ClrLabel {
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrLabel, "clr-label", never, {
     "color": {
       "alias": "clrColor";
-      "required": false;
-    };
-    "badgeText": {
-      "alias": "clrBadgeText";
-      "required": false;
-    };
-    "textContent": {
-      "alias": "clrText";
       "required": false;
     };
     "clickable": {
@@ -53,6 +49,14 @@ export declare class ClrLabel {
     };
     "type": {
       "alias": "clrType";
+      "required": false;
+    };
+    "badgeText": {
+      "alias": "clrBadgeText";
+      "required": false;
+    };
+    "textContent": {
+      "alias": "clrText";
       "required": false;
     };
   }, {}, never, ["*"], true, never>;

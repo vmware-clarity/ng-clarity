@@ -5,16 +5,22 @@ import * as i0 from "@angular/core";
 import { Type } from "@angular/core";
 import * as i2 from "@angular/common";
 export declare class ClrProgressBar {
-  max: number | string;
-  displayval?: string | null;
   color?: string | null;
-  value: number | string;
   externalId: string | null;
-  private _ID;
-  private _labeled;
+  private readonly _max;
+  private readonly _displayval;
+  private readonly _value;
+  private readonly _ID;
+  private readonly _labeled;
   private _fade;
   private _loop;
   private _compact;
+  get max(): number | string;
+  set max(value: number | string);
+  get displayval(): string | null | undefined;
+  set displayval(value: string | null | undefined);
+  get value(): number | string;
+  set value(value: number | string);
   get id(): string | undefined;
   set id(value: string);
   get progressClass(): boolean;
@@ -40,16 +46,16 @@ export declare class ClrProgressBar {
   displayStringValue(): boolean;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrProgressBar, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrProgressBar, "clr-progress-bar", never, {
+    "color": {
+      "alias": "clrColor";
+      "required": false;
+    };
     "max": {
       "alias": "clrMax";
       "required": false;
     };
     "displayval": {
       "alias": "clrDisplayval";
-      "required": false;
-    };
-    "color": {
-      "alias": "clrColor";
       "required": false;
     };
     "value": {

@@ -56,7 +56,7 @@ var ClrBadge = class ClrBadge {
 			ngImport: i0,
 			template: `<ng-content></ng-content>`,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -75,7 +75,7 @@ i0.ɵɵngDeclareClassMetadata({
 				"[class.outlined]": "isOutlined",
 				"[class]": "colorClass"
 			},
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	propDecorators: {

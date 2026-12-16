@@ -21,36 +21,37 @@ var ClrTimelineStepState;
 })(ClrTimelineStepState || (ClrTimelineStepState = {}));
 var TimelineIconAttributeService = class TimelineIconAttributeService {
 	constructor(commonStrings) {
+		this.commonStrings = commonStrings;
 		this.attributeMap = {
 			[ClrTimelineStepState.NOT_STARTED]: {
 				iconShape: "circle",
 				iconStatus: null,
-				ariaLabel: commonStrings.keys.timelineStepNotStarted
+				ariaLabelKey: "timelineStepNotStarted"
 			},
 			[ClrTimelineStepState.CURRENT]: {
 				iconShape: "dot-circle",
 				iconStatus: null,
-				ariaLabel: commonStrings.keys.timelineStepCurrent
+				ariaLabelKey: "timelineStepCurrent"
 			},
 			[ClrTimelineStepState.PROCESSING]: {
 				iconShape: void 0,
 				iconStatus: null,
-				ariaLabel: commonStrings.keys.timelineStepProcessing
+				ariaLabelKey: "timelineStepProcessing"
 			},
 			[ClrTimelineStepState.SUCCESS]: {
 				iconShape: "success-standard",
 				iconStatus: "success",
-				ariaLabel: commonStrings.keys.timelineStepSuccess
+				ariaLabelKey: "timelineStepSuccess"
 			},
 			[ClrTimelineStepState.ERROR]: {
 				iconShape: "error-standard",
 				iconStatus: "danger",
-				ariaLabel: commonStrings.keys.timelineStepError
+				ariaLabelKey: "timelineStepError"
 			}
 		};
 	}
 	getAriaLabel(step) {
-		return this.attributeMap[step].ariaLabel;
+		return this.commonStrings.keys[this.attributeMap[step].ariaLabelKey];
 	}
 	getIconShape(step) {
 		return this.attributeMap[step].iconShape;
@@ -119,7 +120,7 @@ var ClrTimeline = class ClrTimeline {
 			ngImport: i0,
 			template: `<ng-content></ng-content>`,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -139,7 +140,7 @@ i0.ɵɵngDeclareClassMetadata({
 			},
 			providers: [TimelineIconAttributeService],
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	propDecorators: {
@@ -178,7 +179,7 @@ var ClrTimelineStepTitle = class ClrTimelineStepTitle {
 			ngImport: i0,
 			template: `<ng-content></ng-content>`,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -197,7 +198,7 @@ i0.ɵɵngDeclareClassMetadata({
 				"[attr.aria-hidden]": "true"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}]
 });
@@ -293,7 +294,7 @@ var ClrTimelineStep = class ClrTimelineStep {
 					"clrMedium"
 				]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -324,7 +325,7 @@ i0.ɵɵngDeclareClassMetadata({
 				"[attr.role]": "\"listitem\""
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [{ type: TimelineIconAttributeService }, {
@@ -367,7 +368,7 @@ var ClrTimelineStepDescription = class ClrTimelineStepDescription {
 			ngImport: i0,
 			template: `<ng-content></ng-content>`,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -383,7 +384,7 @@ i0.ɵɵngDeclareClassMetadata({
 			template: `<ng-content></ng-content>`,
 			host: { "[class.clr-timeline-step-description]": "true" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}]
 });
@@ -409,7 +410,7 @@ var ClrTimelineStepHeader = class ClrTimelineStepHeader {
 			ngImport: i0,
 			template: `<ng-content></ng-content>`,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -425,7 +426,7 @@ i0.ɵɵngDeclareClassMetadata({
 			template: `<ng-content></ng-content>`,
 			host: { "[class.clr-timeline-step-header]": "true" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}]
 });
