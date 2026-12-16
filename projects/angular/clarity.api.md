@@ -4870,7 +4870,7 @@ export class ClrFormsModule {
 }
 
 // @public (undocumented)
-export class ClrHeader implements OnDestroy {
+export class ClrHeader {
     constructor(responsiveNavService: ResponsiveNavigationService, commonStrings: ClrCommonStringsService);
     // (undocumented)
     closeOpenNav(): void;
@@ -4885,11 +4885,9 @@ export class ClrHeader implements OnDestroy {
     get isNavLevel2OnPage(): boolean;
     set isNavLevel2OnPage(value: boolean);
     // (undocumented)
-    ngOnDestroy(): void;
-    // (undocumented)
     openNav(navLevel: number): void;
     // (undocumented)
-    openNavLevel: number | null;
+    get openNavLevel(): number | null;
     // (undocumented)
     resetNavTriggers(): void;
     // (undocumented)
@@ -5724,13 +5722,14 @@ export class ClrNavigationModule {
 
 // @public (undocumented)
 export class ClrNavLevel implements OnInit {
-    constructor(platformId: any, cdkTrapFocus: ClrStandaloneCdkTrapFocus, responsiveNavService: ResponsiveNavigationService, elementRef: ElementRef<HTMLElement>, renderer: Renderer2, injector: Injector, environmentInjector: EnvironmentInjector, appRef: ApplicationRef);
+    constructor(platformId: any, cdkTrapFocus: ClrStandaloneCdkTrapFocus, responsiveNavService: ResponsiveNavigationService, elementRef: ElementRef<HTMLElement>, renderer: Renderer2, injector: Injector, environmentInjector: EnvironmentInjector, commonStrings: ClrCommonStringsService, appRef: ApplicationRef);
     // (undocumented)
     addNavClass(level: number): void;
     // (undocumented)
     close(): void;
     // (undocumented)
-    closeButtonAriaLabel: string;
+    get closeButtonAriaLabel(): string;
+    set closeButtonAriaLabel(value: string);
     // (undocumented)
     protected hideCloseButton(): void;
     // (undocumented)
@@ -11146,6 +11145,7 @@ export class ResponsiveNavigationService {
     isNavRegistered(navLevel: number): boolean;
     // (undocumented)
     get navControl(): Observable<ResponsiveNavControlMessage>;
+    get openNavLevel(): Signal<number | null>;
     // (undocumented)
     get registeredNavs(): Observable<number[]>;
     // (undocumented)
