@@ -60,17 +60,6 @@ export class ClrHeader {
   get openNavLevel(): number | null {
     return this.responsiveNavService.openNavLevel();
   }
-  /**
-   * @deprecated Use `openNav(navLevel)` or `closeOpenNav()`. Writing the open level opens that nav level, or closes
-   * every nav for `null`, so the header, the nav levels and `clr-main-container` stay in sync.
-   */
-  set openNavLevel(value: number | null) {
-    if (value === null) {
-      this.closeOpenNav();
-    } else {
-      this.openNav(value);
-    }
-  }
 
   get isNavLevel1OnPage(): boolean {
     return this.navTriggers().level1;

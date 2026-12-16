@@ -4873,7 +4873,6 @@ export class ClrHeader {
     openNav(navLevel: number): void;
     // (undocumented)
     get openNavLevel(): number | null;
-    set openNavLevel(value: number | null);
     // (undocumented)
     resetNavTriggers(): void;
     // (undocumented)
@@ -5708,7 +5707,7 @@ export class ClrNavigationModule {
 
 // @public (undocumented)
 export class ClrNavLevel implements OnInit {
-    constructor(platformId: any, cdkTrapFocus: ClrStandaloneCdkTrapFocus, responsiveNavService: ResponsiveNavigationService, elementRef: ElementRef<HTMLElement>, renderer: Renderer2, injector: Injector, environmentInjector: EnvironmentInjector, appRef: ApplicationRef);
+    constructor(platformId: any, cdkTrapFocus: ClrStandaloneCdkTrapFocus, responsiveNavService: ResponsiveNavigationService, elementRef: ElementRef<HTMLElement>, renderer: Renderer2, injector: Injector, environmentInjector: EnvironmentInjector, commonStrings: ClrCommonStringsService, appRef: ApplicationRef);
     // (undocumented)
     addNavClass(level: number): void;
     // (undocumented)

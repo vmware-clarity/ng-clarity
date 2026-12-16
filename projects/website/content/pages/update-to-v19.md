@@ -141,8 +141,8 @@ This affects:
 ## OnPush header
 
 `ClrHeader` no longer implements `OnDestroy`: it holds no subscription. Remove `super.ngOnDestroy()` calls from
-subclasses. `ClrHeader.openNavLevel` and `ClrNavLevel.closeButtonAriaLabel` became accessors. This is source compatible
-unless a subclass redeclares one of them as a field.
+subclasses. `ClrHeader.openNavLevel` is read-only. Use `openNav(navLevel)` or `closeOpenNav()` to open or close a nav level.
+`ClrNavLevel.closeButtonAriaLabel` became an accessor, so a subclass can no longer redeclare it as a field.
 
 ## Datagrid Filters (Addons)
 

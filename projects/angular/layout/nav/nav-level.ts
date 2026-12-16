@@ -18,7 +18,6 @@ import {
   EnvironmentInjector,
   HostListener,
   Inject,
-  inject,
   Injector,
   Input,
   OnInit,
@@ -45,10 +44,9 @@ export class ClrNavLevel implements OnInit {
   private _document!: Document;
   private _subscription: Subscription;
   private closeIcon?: ComponentRef<ClrIcon>;
-  private readonly commonStrings = inject(ClrCommonStringsService);
   private readonly closeLabelInput = signal<string | undefined>(undefined);
   // Follows `localize()` until a label is given.
-  private readonly closeLabel = computed(
+  private readonly _closeButtonAriaLabel = computed(
     () =>
       this.closeLabelInput() ||
       (this._level === ResponsiveNavCodes.NAV_LEVEL_1
@@ -64,6 +62,7 @@ export class ClrNavLevel implements OnInit {
     private renderer: Renderer2,
     private injector: Injector,
     private environmentInjector: EnvironmentInjector,
+    private commonStrings: ClrCommonStringsService,
     private appRef: ApplicationRef
   ) {
     if (isPlatformBrowser(platformId)) {
@@ -97,7 +96,7 @@ export class ClrNavLevel implements OnInit {
 
   @Input('closeAriaLabel')
   get closeButtonAriaLabel(): string {
-    return this.closeLabel();
+    return this._closeButtonAriaLabel();
   }
   set closeButtonAriaLabel(value: string) {
     this.closeLabelInput.set(value);
@@ -129,7 +128,6 @@ export class ClrNavLevel implements OnInit {
 
   ngAfterViewInit() {
     const closeButton = this.createCloseButton();
-    effect(() => this.renderer.setAttribute(closeButton, 'aria-label', this.closeLabel()), { injector: this.injector });
     this.renderer.listen(closeButton, 'click', this.close.bind(this));
     this.renderer.insertBefore(this.elementRef.nativeElement, closeButton, this.elementRef.nativeElement.firstChild);
 
@@ -237,6 +235,9 @@ export class ClrNavLevel implements OnInit {
     ClarityIcons.addIcons(timesIcon);
 
     const closeButton = this._document.createElement('button');
+    effect(() => this.renderer.setAttribute(closeButton, 'aria-label', this._closeButtonAriaLabel()), {
+      injector: this.injector,
+    });
     closeButton.setAttribute('aria-hidden', 'true');
     closeButton.setAttribute('hidden', 'true');
     closeButton.className = 'clr-nav-close';

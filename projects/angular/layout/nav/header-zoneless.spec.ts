@@ -251,13 +251,6 @@ describe('ClrHeader (zoneless, OnPush host)', () => {
       expect(labels()).toEqual({ hamburger: 'Menü schließen', overflow: 'Überlaufmenü öffnen' });
     });
 
-    it('keeps openNavLevel writable', async () => {
-      header.openNavLevel = NAV_LEVEL_2;
-      await fixture.whenStable();
-      expect(labels()).toEqual({ ...closed, overflow: 'Close navigation overflow menu' });
-      expect(openLevelText()).toBe(`${NAV_LEVEL_2}`);
-    });
-
     it('shares the open nav level between headers through the root service', async () => {
       const otherFixture = TestBed.createComponent(ClrHeader);
       const other = otherFixture.componentInstance;
@@ -330,19 +323,6 @@ describe('ClrHeader (zoneless, OnPush host)', () => {
       await fixture.whenStable();
       expect(closeButtonLabel(NAV_LEVEL_2)).toBe('Close actions');
       expect(navLevel(NAV_LEVEL_2).closeButtonAriaLabel).toBe('Close actions');
-    });
-
-    it('opens and closes the nav levels through the deprecated openNavLevel setter', async () => {
-      header.openNavLevel = NAV_LEVEL_1;
-      await fixture.whenStable();
-      expect(navLevel(NAV_LEVEL_1).isOpen).toBe(true);
-      expect(mainContainerOpen()).toEqual({ hamburger: true, overflow: false });
-
-      header.openNavLevel = null;
-      await fixture.whenStable();
-      expect(navLevel(NAV_LEVEL_1).isOpen).toBe(false);
-      expect(labels()).toEqual(closed);
-      expect(mainContainerOpen()).toEqual({ hamburger: false, overflow: false });
     });
 
     it('renders the close icon of each nav level', () => {

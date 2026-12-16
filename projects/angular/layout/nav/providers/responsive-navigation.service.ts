@@ -83,25 +83,23 @@ export class ResponsiveNavigationService {
   }
 
   sendControlMessage(controlCode: string, navLevel: number) {
-    this._openNavLevel.update(openNavLevel => openNavLevelAfter(openNavLevel, controlCode, navLevel));
+    this._openNavLevel.update(openNavLevel => {
+      switch (controlCode) {
+        case ResponsiveNavCodes.NAV_OPEN:
+          return navLevel;
+        case ResponsiveNavCodes.NAV_CLOSE:
+          return openNavLevel === navLevel ? null : openNavLevel;
+        case ResponsiveNavCodes.NAV_CLOSE_ALL:
+          return null;
+        // NAV_TOGGLE only toggles the clr-main-container class; nav levels ignore it, so the open level does too.
+        default:
+          return openNavLevel;
+      }
+    });
     this.controlNavSubject.next(new ResponsiveNavControlMessage(controlCode, navLevel));
   }
 
   closeAllNavs() {
     this.sendControlMessage(ResponsiveNavCodes.NAV_CLOSE_ALL, -999);
-  }
-}
-
-function openNavLevelAfter(openNavLevel: number | null, controlCode: string, navLevel: number): number | null {
-  switch (controlCode) {
-    case ResponsiveNavCodes.NAV_OPEN:
-      return navLevel;
-    case ResponsiveNavCodes.NAV_CLOSE:
-      return openNavLevel === navLevel ? null : openNavLevel;
-    case ResponsiveNavCodes.NAV_CLOSE_ALL:
-      return null;
-    // NAV_TOGGLE only toggles the clr-main-container class; nav levels ignore it, so the open level does too.
-    default:
-      return openNavLevel;
   }
 }
