@@ -27,7 +27,7 @@ describe('Alert Tests', () => {
       let service: MultiAlertService;
 
       beforeEach(() => {
-        service = TestBed.runInInjectionContext(() => new MultiAlertService());
+        service = new MultiAlertService();
         component = new ClrAlertsPager(service, new ClrCommonStringsService());
       });
 
@@ -55,15 +55,15 @@ describe('Alert Tests', () => {
 
     describe('Template API', () => {
       beforeEach(() => {
+        const service = new MultiAlertService();
         const queryList = new QueryList<ClrAlert>();
 
         testContext.create = <T>(componentType: Type<T>) => {
           TestBed.configureTestingModule({
             imports: [ClrEmphasisModule],
             declarations: [componentType],
-            providers: [MultiAlertService],
+            providers: [{ provide: MultiAlertService, useValue: service }],
           });
-          const service = TestBed.inject(MultiAlertService);
           testContext.fixture = TestBed.createComponent(componentType);
 
           testContext.alertFixture = TestBed.createComponent(ClrAlert);
@@ -112,15 +112,15 @@ describe('Alert Tests', () => {
       let pagerInstance: ClrAlertsPager;
 
       beforeEach(() => {
+        const service = new MultiAlertService();
         const queryList = new QueryList<ClrAlert>();
         TestBed.configureTestingModule({
           imports: [ClrEmphasisModule],
           declarations: [TestBasics],
-          providers: [MultiAlertService],
+          providers: [{ provide: MultiAlertService, useValue: service }],
         });
-        const service = TestBed.inject(MultiAlertService);
         fixture = TestBed.createComponent(TestBasics);
-        queryList.reset(Array.from({ length: 4 }, () => TestBed.createComponent(ClrAlert).componentInstance));
+        queryList.reset(Array(4).fill(TestBed.createComponent(ClrAlert).componentInstance));
         service.manage(queryList);
         renderFixture(fixture);
         pagerInstance = fixture.componentInstance.pagerInstance;

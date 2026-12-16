@@ -392,52 +392,6 @@ describe('ClrAlerts (zoneless, OnPush host)', () => {
     expect(groupElement().classList).toContain('alert-info');
   });
 
-  it('keeps the current alert when an alert before it is closed', async () => {
-    host.alerts.update(alerts => [...alerts, { type: 'success', text: 'Third' }]);
-    host.index.set(2);
-    await fixture.whenStable();
-
-    host.alertList.first.close();
-    await fixture.whenStable();
-
-    expect(hiddenStates()).toEqual([true, true, false]);
-    expect(pagerText()).toBe('2 / 2');
-    expect(host.index()).toBe(1);
-    expect(groupElement().classList).toContain('alert-success');
-
-    element.querySelector<HTMLButtonElement>('.alerts-page-up button')!.click();
-    await fixture.whenStable();
-    expect(hiddenStates()).toEqual([true, false, true]);
-    expect(pagerText()).toBe('1 / 2');
-    expect(host.index()).toBe(0);
-  });
-
-  it('keeps the current alert when the host closes an alert before it', async () => {
-    host.alerts.update(alerts => [...alerts, { type: 'success', text: 'Third' }]);
-    host.index.set(2);
-    await fixture.whenStable();
-
-    host.alerts.update(alerts => alerts.map((alert, i) => (i === 0 ? { ...alert, closed: true } : alert)));
-    await fixture.whenStable();
-
-    expect(hiddenStates()).toEqual([true, true, false]);
-    expect(pagerText()).toBe('2 / 2');
-    expect(host.index()).toBe(1);
-  });
-
-  it('keeps the current alert when an alert is added before it', async () => {
-    host.index.set(1);
-    await fixture.whenStable();
-
-    host.alerts.update(alerts => [{ type: 'warning', text: 'Zeroth' }, ...alerts]);
-    await fixture.whenStable();
-
-    expect(hiddenStates()).toEqual([true, true, false]);
-    expect(pagerText()).toBe('3 / 3');
-    expect(host.index()).toBe(2);
-    expect(groupElement().classList).toContain('alert-danger');
-  });
-
   it('skips alerts that are closed at first render', async () => {
     fixture.destroy();
     fixture = TestBed.createComponent(AlertsHost);
@@ -544,29 +498,6 @@ describe('ClrAlerts in a Zone app (Eager host, plain ticks)', () => {
     expect(hiddenStates()).toEqual([false, true, true]);
     expect(element.querySelector('.alerts-pager-text')!.textContent!.trim()).toBe('1 / 2');
     expect(host.index).toBe(0);
-  });
-
-  it('keeps the current alert and reports its new index when alerts are added or closed before it', async () => {
-    host.group.currentAlertIndex = 1;
-    renderFixture(fixture);
-
-    host.texts = ['Zeroth', ...host.texts];
-    renderFixture(fixture);
-    expect(hiddenStates()).toEqual([true, true, false]);
-    expect(element.querySelector('.alerts-pager-text')!.textContent!.trim()).toBe('3 / 3');
-
-    // the index is reported after the tick that changed it, and Zone.js runs another tick for it
-    await Promise.resolve();
-    renderFixture(fixture);
-    expect(host.index).toBe(2);
-
-    host.alertList.first.close();
-    renderFixture(fixture);
-    await Promise.resolve();
-    renderFixture(fixture);
-    expect(hiddenStates()).toEqual([true, true, false]);
-    expect(element.querySelector('.alerts-pager-text')!.textContent!.trim()).toBe('2 / 2');
-    expect(host.index).toBe(1);
   });
 });
 

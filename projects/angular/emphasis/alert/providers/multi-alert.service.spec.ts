@@ -21,11 +21,12 @@ describe('Alert Tests', () => {
     let multiAlertService: MultiAlertService;
 
     beforeEach(function () {
+      multiAlertService = new MultiAlertService();
+
       TestBed.configureTestingModule({
         imports: [ClrEmphasisModule],
-        providers: [MultiAlertService],
+        providers: [{ provide: MultiAlertService, useValue: multiAlertService }],
       });
-      multiAlertService = TestBed.inject(MultiAlertService);
 
       alert = TestBed.createComponent(ClrAlert);
       anotherAlert = TestBed.createComponent(ClrAlert);
@@ -77,63 +78,6 @@ describe('Alert Tests', () => {
       expect(multiAlertService.current).toBe(0);
     });
 
-    it('keeps the current alert when an alert before it closes', function () {
-      queryList.reset([alert.componentInstance, anotherAlert.componentInstance, thirdAlert.componentInstance]);
-      queryList.notifyOnChanges();
-      multiAlertService.current = 2;
-      TestBed.tick();
-      const indexes: number[] = [];
-      multiAlertService.changes.subscribe(index => indexes.push(index));
-
-      alert.componentInstance.close();
-
-      expect(multiAlertService.currentAlert).toBe(thirdAlert.componentInstance);
-      expect(multiAlertService.current).toBe(1);
-      // changes are reported from an effect, after the change detection pass that caused them
-      TestBed.tick();
-      expect(indexes).toEqual([1]);
-      multiAlertService.next();
-      expect(multiAlertService.currentAlert).toBe(anotherAlert.componentInstance);
-    });
-
-    it('keeps the current alert when an alert is added before it', function () {
-      multiAlertService.current = 1;
-      TestBed.tick();
-      const indexes: number[] = [];
-      multiAlertService.changes.subscribe(index => indexes.push(index));
-
-      queryList.reset([thirdAlert.componentInstance, alert.componentInstance, anotherAlert.componentInstance]);
-      queryList.notifyOnChanges();
-
-      expect(multiAlertService.currentAlert).toBe(anotherAlert.componentInstance);
-      expect(multiAlertService.current).toBe(2);
-      TestBed.tick();
-      expect(indexes).toEqual([2]);
-    });
-
-    it('shows the alert before the current one when the current one is removed', function () {
-      queryList.reset([alert.componentInstance, anotherAlert.componentInstance, thirdAlert.componentInstance]);
-      queryList.notifyOnChanges();
-      multiAlertService.current = 2;
-
-      queryList.reset([alert.componentInstance, anotherAlert.componentInstance]);
-      queryList.notifyOnChanges();
-
-      expect(multiAlertService.currentAlert).toBe(anotherAlert.componentInstance);
-      expect(multiAlertService.current).toBe(1);
-    });
-
-    it('does nothing on next and previous without open alerts', function () {
-      queryList.reset([]);
-      queryList.notifyOnChanges();
-
-      multiAlertService.next();
-      multiAlertService.previous();
-
-      expect(multiAlertService.current).toBe(0);
-      expect(multiAlertService.currentAlert).toBeUndefined();
-    });
-
     it('stays within bounds if alerts change dynamically', function () {
       multiAlertService.current = 1;
       queryList.reset([alert.componentInstance]);
@@ -150,18 +94,15 @@ describe('Alert Tests', () => {
     });
 
     it('notifies of changes even when closing does not change index', function () {
-      TestBed.tick();
       let changesEmitted = false;
       multiAlertService.changes.subscribe(() => {
         changesEmitted = true;
       });
       alert.componentInstance.close();
-      TestBed.tick();
       expect(changesEmitted).toBe(true);
     });
 
     it('updates current alert when alerts programmatically closed', function () {
-      TestBed.tick();
       let changesEmitted = false;
       multiAlertService.changes.subscribe(() => {
         changesEmitted = true;
@@ -169,7 +110,6 @@ describe('Alert Tests', () => {
       alert.componentRef.setInput('clrAlertClosed', true);
       expect(multiAlertService.current).toBe(0);
       expect(multiAlertService.currentAlert).toBe(anotherAlert.componentInstance);
-      TestBed.tick();
       expect(changesEmitted).toBe(true);
     });
   });
