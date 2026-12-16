@@ -249,7 +249,9 @@ export class ClrDateContainer extends ClrAbstractContainer implements AfterViewI
    */
   get isInputDateDisabled(): boolean {
     /* clrForm wrapper or without clrForm */
-    return !!this.control?.disabled || this.dateFormControlService.disabled;
+    return (
+      (this.control && this.control.disabled) || (this.dateFormControlService && this.dateFormControlService.disabled)
+    );
   }
 
   protected get isRangePicker(): boolean {
