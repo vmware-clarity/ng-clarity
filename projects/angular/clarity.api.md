@@ -8713,8 +8713,7 @@ export class ClrYearpicker implements AfterViewInit {
     // (undocumented)
     get selectedStartYear(): number | undefined;
     // Warning: (ae-forgotten-export) The symbol "YearRangeModel" needs to be exported by the entry point clr-angular.d.ts
-    get yearRangeModel(): YearRangeModel;
-    set yearRangeModel(value: YearRangeModel);
+    readonly yearRangeModel: WritableSignal<YearRangeModel>;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrYearpicker, "clr-yearpicker", never, {}, {}, never, never, false, never>;
     // (undocumented)
