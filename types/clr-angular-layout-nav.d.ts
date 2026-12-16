@@ -1,10 +1,10 @@
 /**
  * Generated bundle index. Do not edit.
  */
-import * as i0 from "@angular/core";
-import { ApplicationRef, ElementRef, EnvironmentInjector, Injector, OnDestroy, OnInit, Renderer2, Type } from "@angular/core";
 import * as i1 from "@clr/angular/utils";
 import { ClrCommonStringsService, ClrStandaloneCdkTrapFocus } from "@clr/angular/utils";
+import * as i0 from "@angular/core";
+import { ApplicationRef, ElementRef, EnvironmentInjector, Injector, OnDestroy, OnInit, Renderer2, Signal, Type } from "@angular/core";
 import { Observable } from "rxjs";
 import { RouterLinkActive } from "@angular/router";
 import * as i4 from "@angular/common";
@@ -19,11 +19,17 @@ export declare class ResponsiveNavControlMessage {
 }
 export declare class ResponsiveNavigationService {
   private readonly _responsiveNavList;
+  private readonly _openNavLevel;
   private registerNavSubject;
   private controlNavSubject;
   constructor();
   get responsiveNavList(): number[];
   set responsiveNavList(value: number[]);
+  /**
+   * The nav level that is open, or `null` when none is. Every control message updates it, so the header triggers,
+   * the nav levels and any consumer reading it share one value. Open and close navs with `sendControlMessage()`.
+   */
+  get openNavLevel(): Signal<number | null>;
   get registeredNavs(): Observable<number[]>;
   get navControl(): Observable<ResponsiveNavControlMessage>;
   registerNav(navLevel: number): void;
@@ -48,15 +54,14 @@ export declare class ResponsiveNavCodes {
   static NAV_CLASS_LEVEL_1: string;
   static NAV_CLASS_LEVEL_2: string;
 }
-export declare class ClrHeader implements OnDestroy {
+export declare class ClrHeader {
   private responsiveNavService;
   commonStrings: ClrCommonStringsService;
   role: string | null | undefined;
-  openNavLevel: number | null;
   responsiveNavCodes: typeof ResponsiveNavCodes;
-  private _subscription;
   private readonly navTriggers;
   constructor(responsiveNavService: ResponsiveNavigationService, commonStrings: ClrCommonStringsService);
+  get openNavLevel(): number | null;
   get isNavLevel1OnPage(): boolean;
   set isNavLevel1OnPage(value: boolean);
   get isNavLevel2OnPage(): boolean;
@@ -67,7 +72,6 @@ export declare class ClrHeader implements OnDestroy {
   initializeNavTriggers(navList: number[]): void;
   closeOpenNav(): void;
   openNav(navLevel: number): void;
-  ngOnDestroy(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrHeader, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrHeader, "clr-header", never, {
     "role": {
@@ -83,13 +87,18 @@ export declare class ClrNavLevel implements OnInit {
   private renderer;
   private injector;
   private environmentInjector;
+  private commonStrings;
   private appRef;
   _level: number;
-  closeButtonAriaLabel: string;
   private _isOpen;
   private _document;
   private _subscription;
-  constructor(platformId: any, cdkTrapFocus: ClrStandaloneCdkTrapFocus, responsiveNavService: ResponsiveNavigationService, elementRef: ElementRef<HTMLElement>, renderer: Renderer2, injector: Injector, environmentInjector: EnvironmentInjector, appRef: ApplicationRef);
+  private closeIcon?;
+  private readonly closeLabelInput;
+  private readonly _closeButtonAriaLabel;
+  constructor(platformId: any, cdkTrapFocus: ClrStandaloneCdkTrapFocus, responsiveNavService: ResponsiveNavigationService, elementRef: ElementRef<HTMLElement>, renderer: Renderer2, injector: Injector, environmentInjector: EnvironmentInjector, commonStrings: ClrCommonStringsService, appRef: ApplicationRef);
+  get closeButtonAriaLabel(): string;
+  set closeButtonAriaLabel(value: string);
   get level(): number;
   get responsiveNavCodes(): ResponsiveNavCodes;
   get isOpen(): boolean;

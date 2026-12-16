@@ -1,10 +1,10 @@
 import * as i0 from "@angular/core";
-import { ApplicationRef, ChangeDetectionStrategy, Component, DOCUMENT, Directive, ElementRef, EnvironmentInjector, HostBinding, HostListener, Inject, Injectable, Injector, Input, NgModule, PLATFORM_ID, Renderer2, createComponent, linkedSignal, signal } from "@angular/core";
-import { ClrCommonStringsService, ClrStandaloneCdkTrapFocus, LARGE_BREAKPOINT, commonStringsDefault } from "@clr/angular/utils";
-import { filter } from "rxjs/operators";
+import { ApplicationRef, ChangeDetectionStrategy, Component, DOCUMENT, Directive, ElementRef, EnvironmentInjector, HostBinding, HostListener, Inject, Injectable, Injector, Input, NgModule, PLATFORM_ID, Renderer2, computed, createComponent, effect, linkedSignal, signal } from "@angular/core";
+import { ClrCommonStringsService, ClrStandaloneCdkTrapFocus, LARGE_BREAKPOINT } from "@clr/angular/utils";
 import { ReplaySubject, Subject } from "rxjs";
 import { CommonModule, isPlatformBrowser } from "@angular/common";
 import { ClarityIcons, ClrIcon, timesIcon } from "@clr/angular/icon";
+import { filter } from "rxjs/operators";
 import { RouterLinkActive } from "@angular/router";
 import { ClrDropdownModule } from "@clr/angular/popover/dropdown";
 var ResponsiveNavCodes = class {
@@ -63,6 +63,7 @@ var ResponsiveNavigationService = class ResponsiveNavigationService {
 			...ngDevMode ? { debugName: "_responsiveNavList" } : /* istanbul ignore next */ {},
 			equal: () => false
 		});
+		this._openNavLevel = signal(null, ...ngDevMode ? [{ debugName: "_openNavLevel" }] : /* istanbul ignore next */ []);
 		this.registerNavSubject = new ReplaySubject();
 		this.controlNavSubject = new Subject();
 		this.closeAllNavs();
@@ -72,6 +73,9 @@ var ResponsiveNavigationService = class ResponsiveNavigationService {
 	}
 	set responsiveNavList(value) {
 		this._responsiveNavList.set(value);
+	}
+	get openNavLevel() {
+		return this._openNavLevel.asReadonly();
 	}
 	get registeredNavs() {
 		return this.registerNavSubject.asObservable();
@@ -104,12 +108,18 @@ var ResponsiveNavigationService = class ResponsiveNavigationService {
 		}
 	}
 	sendControlMessage(controlCode, navLevel) {
-		const message = new ResponsiveNavControlMessage(controlCode, navLevel);
-		this.controlNavSubject.next(message);
+		this._openNavLevel.update((openNavLevel) => {
+			switch (controlCode) {
+				case ResponsiveNavCodes.NAV_OPEN: return navLevel;
+				case ResponsiveNavCodes.NAV_CLOSE: return openNavLevel === navLevel ? null : openNavLevel;
+				case ResponsiveNavCodes.NAV_CLOSE_ALL: return null;
+				default: return openNavLevel;
+			}
+		});
+		this.controlNavSubject.next(new ResponsiveNavControlMessage(controlCode, navLevel));
 	}
 	closeAllNavs() {
-		const message = new ResponsiveNavControlMessage(ResponsiveNavCodes.NAV_CLOSE_ALL, -999);
-		this.controlNavSubject.next(message);
+		this.sendControlMessage(ResponsiveNavCodes.NAV_CLOSE_ALL, -999);
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -147,12 +157,11 @@ var ClrHeader = class ClrHeader {
 		this.responsiveNavService = responsiveNavService;
 		this.commonStrings = commonStrings;
 		this.role = "banner";
-		this.openNavLevel = null;
 		this.responsiveNavCodes = ResponsiveNavCodes;
 		this.navTriggers = linkedSignal(() => getNavTriggers(this.responsiveNavService.responsiveNavList), ...ngDevMode ? [{ debugName: "navTriggers" }] : /* istanbul ignore next */ []);
-		this._subscription = responsiveNavService.navControl.pipe(filter(({ controlCode }) => controlCode === ResponsiveNavCodes.NAV_CLOSE || controlCode === ResponsiveNavCodes.NAV_CLOSE_ALL)).subscribe(() => {
-			this.openNavLevel = null;
-		});
+	}
+	get openNavLevel() {
+		return this.responsiveNavService.openNavLevel();
 	}
 	get isNavLevel1OnPage() {
 		return this.navTriggers().level1;
@@ -196,11 +205,7 @@ var ClrHeader = class ClrHeader {
 		this.responsiveNavService.closeAllNavs();
 	}
 	openNav(navLevel) {
-		this.openNavLevel = navLevel;
 		this.responsiveNavService.sendControlMessage(ResponsiveNavCodes.NAV_OPEN, navLevel);
-	}
-	ngOnDestroy() {
-		this._subscription.unsubscribe();
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -250,7 +255,7 @@ var ClrHeader = class ClrHeader {
     <div class="header-backdrop" (click)="closeOpenNav()"></div>
   `,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -289,7 +294,7 @@ i0.ɵɵngDeclareClassMetadata({
   `,
 			host: { "[class.header]": "true" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [{ type: ResponsiveNavigationService }, { type: ClrCommonStringsService }],
@@ -309,15 +314,18 @@ function getNavTriggers(navList) {
 	};
 }
 var ClrNavLevel = class ClrNavLevel {
-	constructor(platformId, cdkTrapFocus, responsiveNavService, elementRef, renderer, injector, environmentInjector, appRef) {
+	constructor(platformId, cdkTrapFocus, responsiveNavService, elementRef, renderer, injector, environmentInjector, commonStrings, appRef) {
 		this.cdkTrapFocus = cdkTrapFocus;
 		this.responsiveNavService = responsiveNavService;
 		this.elementRef = elementRef;
 		this.renderer = renderer;
 		this.injector = injector;
 		this.environmentInjector = environmentInjector;
+		this.commonStrings = commonStrings;
 		this.appRef = appRef;
 		this._isOpen = false;
+		this.closeLabelInput = signal(void 0, ...ngDevMode ? [{ debugName: "closeLabelInput" }] : /* istanbul ignore next */ []);
+		this._closeButtonAriaLabel = computed(() => this.closeLabelInput() || (this._level === ResponsiveNavCodes.NAV_LEVEL_1 ? this.commonStrings.keys.responsiveNavToggleClose : this.commonStrings.keys.responsiveNavOverflowClose), ...ngDevMode ? [{ debugName: "_closeButtonAriaLabel" }] : /* istanbul ignore next */ []);
 		if (isPlatformBrowser(platformId)) this._document = injector.get(DOCUMENT);
 		this._subscription = responsiveNavService.navControl.pipe(filter((x) => x.navLevel === this.level), filter(({ controlCode }) => controlCode === ResponsiveNavCodes.NAV_OPEN && !this.isOpen || controlCode === ResponsiveNavCodes.NAV_CLOSE && this.isOpen)).subscribe(({ controlCode }) => {
 			if (controlCode === ResponsiveNavCodes.NAV_OPEN) {
@@ -327,6 +335,12 @@ var ClrNavLevel = class ClrNavLevel {
 			this.close();
 		});
 		this._subscription.add(responsiveNavService.navControl.pipe(filter(({ controlCode }) => controlCode === ResponsiveNavCodes.NAV_CLOSE_ALL)).subscribe(() => this.close()));
+	}
+	get closeButtonAriaLabel() {
+		return this._closeButtonAriaLabel();
+	}
+	set closeButtonAriaLabel(value) {
+		this.closeLabelInput.set(value);
 	}
 	get level() {
 		return this._level;
@@ -339,7 +353,6 @@ var ClrNavLevel = class ClrNavLevel {
 	}
 	ngOnInit() {
 		this.cdkTrapFocus.enabled = false;
-		if (!this.closeButtonAriaLabel) this.closeButtonAriaLabel = this._level === ResponsiveNavCodes.NAV_LEVEL_1 ? commonStringsDefault.responsiveNavToggleClose : commonStringsDefault.responsiveNavOverflowClose;
 		if (this.level !== ResponsiveNavCodes.NAV_LEVEL_1 && this.level !== ResponsiveNavCodes.NAV_LEVEL_2) {
 			console.error("Nav Level can only be 1 or 2");
 			return;
@@ -354,8 +367,10 @@ var ClrNavLevel = class ClrNavLevel {
 		if (this._document.body.clientWidth < LARGE_BREAKPOINT) this.close();
 	}
 	ngOnDestroy() {
+		if (this.isOpen) this.close();
 		this.responsiveNavService.unregisterNav(this.level);
 		this._subscription.unsubscribe();
+		this.closeIcon?.destroy();
 	}
 	onResize(event) {
 		if (event.target.innerWidth < LARGE_BREAKPOINT && this.isOpen) {
@@ -414,19 +429,19 @@ var ClrNavLevel = class ClrNavLevel {
 	createCloseButton() {
 		ClarityIcons.addIcons(timesIcon);
 		const closeButton = this._document.createElement("button");
-		closeButton.setAttribute("aria-label", this.closeButtonAriaLabel);
+		effect(() => this.renderer.setAttribute(closeButton, "aria-label", this._closeButtonAriaLabel()), { injector: this.injector });
 		closeButton.setAttribute("aria-hidden", "true");
 		closeButton.setAttribute("hidden", "true");
 		closeButton.className = "clr-nav-close";
-		const iconRef = createComponent(ClrIcon, {
+		this.closeIcon = createComponent(ClrIcon, {
 			hostElement: this._document.createElement("cds-icon"),
 			environmentInjector: this.environmentInjector,
 			elementInjector: this.injector
 		});
-		iconRef.instance.shape = "times";
-		iconRef.instance.size = "32";
-		this.appRef.attachView(iconRef.hostView);
-		closeButton.appendChild(iconRef.location.nativeElement);
+		this.closeIcon.instance.shape = "times";
+		this.closeIcon.instance.size = "32";
+		this.appRef.attachView(this.closeIcon.hostView);
+		closeButton.appendChild(this.closeIcon.location.nativeElement);
 		return closeButton;
 	}
 	static {
@@ -443,6 +458,7 @@ var ClrNavLevel = class ClrNavLevel {
 				{ token: Renderer2 },
 				{ token: Injector },
 				{ token: EnvironmentInjector },
+				{ token: ClrCommonStringsService },
 				{ token: ApplicationRef }
 			],
 			target: i0.ɵɵFactoryTarget.Directive
@@ -495,6 +511,7 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: Renderer2 },
 		{ type: Injector },
 		{ type: EnvironmentInjector },
+		{ type: ClrCommonStringsService },
 		{ type: ApplicationRef }
 	],
 	propDecorators: {
