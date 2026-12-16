@@ -74,7 +74,8 @@ describe('Datepicker', () => {
       ): void {
         const calViewModel: CalendarViewModel = new CalendarViewModel(
           new CalendarModel(year, month),
-          { selectedDay: null, selectedEndDay: null },
+          null,
+          null,
           null,
           todaysDateInCal,
           0,
@@ -111,7 +112,8 @@ describe('Datepicker', () => {
         // Note that dateRange is defined above for use in multiple places
         const calendar = new CalendarViewModel(
           new CalendarModel(year, month),
-          { selectedDay: null, selectedEndDay: null },
+          null,
+          null,
           null,
           todaysDateInCal,
           0,
@@ -138,7 +140,8 @@ describe('Datepicker', () => {
       it('generates a CalendarViewModel with the CalendarView of 6x7', () => {
         const testJan2018: CalendarViewModel = new CalendarViewModel(
           calJan2018,
-          { selectedDay: null, selectedEndDay: null },
+          null,
+          null,
           null,
           todaysDateInCal,
           0,
@@ -168,7 +171,8 @@ describe('Datepicker', () => {
       it('generates the calendar with the correct month, year and excluded values', () => {
         const testJan2018: CalendarViewModel = new CalendarViewModel(
           calJan2018,
-          { selectedDay: null, selectedEndDay: null },
+          null,
+          null,
           null,
           todaysDateInCal,
           0,
@@ -206,7 +210,8 @@ describe('Datepicker', () => {
       it('generates a CalendarView w.r.t to the first day of the week', () => {
         const testJan2018US: CalendarViewModel = new CalendarViewModel(
           calJan2018,
-          { selectedDay: null, selectedEndDay: null },
+          null,
+          null,
           null,
           todaysDateInCal,
           0,
@@ -221,14 +226,7 @@ describe('Datepicker', () => {
           .map((_e, i) => i + 1);
         testCalendarViewDates(prevUS, currUS, nextUS, testJan2018US);
 
-        const testJan2018Fr = new CalendarViewModel(
-          calJan2018,
-          { selectedDay: null, selectedEndDay: null },
-          null,
-          todaysDateInCal,
-          1,
-          dateRange
-        );
+        const testJan2018Fr = new CalendarViewModel(calJan2018, null, null, null, todaysDateInCal, 1, dateRange);
         const prevFr: number[] = [];
         const currFr: number[] = Array(31)
           .fill(0)
@@ -238,14 +236,7 @@ describe('Datepicker', () => {
           .map((_e, i) => i + 1);
         testCalendarViewDates(prevFr, currFr, nextFr, testJan2018Fr);
 
-        const testJan2018Random = new CalendarViewModel(
-          calJan2018,
-          { selectedDay: null, selectedEndDay: null },
-          null,
-          todaysDateInCal,
-          5,
-          dateRange
-        );
+        const testJan2018Random = new CalendarViewModel(calJan2018, null, null, null, todaysDateInCal, 5, dateRange);
         const prevRandom: number[] = [29, 30, 31];
         const currRandom: number[] = Array(31)
           .fill(0)
@@ -262,7 +253,8 @@ describe('Datepicker', () => {
         () => {
           const testJan2018US: CalendarViewModel = new CalendarViewModel(
             calJan2018,
-            { selectedDay: null, selectedEndDay: null },
+            null,
+            null,
             null,
             todaysDateInCal,
             0,
@@ -280,7 +272,8 @@ describe('Datepicker', () => {
         () => {
           const testJan2018US: CalendarViewModel = new CalendarViewModel(
             calJan2018,
-            { selectedDay: null, selectedEndDay: null },
+            null,
+            null,
             null,
             todaysDateNotInCal,
             0,
@@ -296,7 +289,8 @@ describe('Datepicker', () => {
         const dayModel: DayModel = new DayModel(2018, 0, 5);
         const testJan2018US: CalendarViewModel = new CalendarViewModel(
           calJan2018,
-          { selectedDay: dayModel, selectedEndDay: dayModel },
+          dayModel,
+          dayModel,
           null,
           todaysDateInCal,
           0,
@@ -311,7 +305,8 @@ describe('Datepicker', () => {
         const dayModel: DayModel = new DayModel(2018, 0, 5);
         const testJan2018US: CalendarViewModel = new CalendarViewModel(
           calJan2018,
-          { selectedDay: null, selectedEndDay: null },
+          null,
+          null,
           dayModel,
           todaysDateInCal,
           0,
@@ -326,7 +321,8 @@ describe('Datepicker', () => {
         let dayModel: DayModel = new DayModel(2018, 0, 5);
         const testJan2018US: CalendarViewModel = new CalendarViewModel(
           calJan2018,
-          { selectedDay: null, selectedEndDay: null },
+          null,
+          null,
           dayModel,
           todaysDateInCal,
           0,
