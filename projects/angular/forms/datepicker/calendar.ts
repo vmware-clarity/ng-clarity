@@ -51,8 +51,7 @@ export class ClrCalendar implements OnDestroy {
       () =>
         new CalendarViewModel(
           calendar,
-          this.selectedDay,
-          this.selectedEndDay,
+          this._dateNavigationService,
           this.focusedDay,
           this.today,
           firstDayOfWeek,

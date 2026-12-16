@@ -12,20 +12,35 @@ import { DateRange } from '../interfaces/date-range.interface';
 import { NO_OF_DAYS_IN_A_WEEK, NO_OF_ROWS_IN_CALENDAR_VIEW, TOTAL_DAYS_IN_DAYS_VIEW } from '../utils/constants';
 import { getDay } from '../utils/date-utils';
 
+/**
+ * The selection the calendar shows. DateNavigationService provides it, so the values are always current.
+ */
+export interface CalendarSelection {
+  readonly selectedDay: DayModel | null | undefined;
+  readonly selectedEndDay: DayModel | null | undefined;
+}
+
 export class CalendarViewModel {
   private currMonthDayViews: DayViewModel[] = [];
   private _calendarView!: DayViewModel[][];
 
   constructor(
     public calendar: CalendarModel,
-    private readonly selectedDay: DayModel | null | undefined,
-    private readonly selectedEndDay: DayModel | null | undefined,
+    private readonly selection: CalendarSelection,
     private focusableDay: DayModel | null | undefined,
     private today: DayModel,
     public firstDayOfWeek: number,
     private excludedDates: DateRange
   ) {
     this.initializeCalendarView();
+  }
+
+  get selectedDay(): DayModel | null | undefined {
+    return this.selection.selectedDay;
+  }
+
+  get selectedEndDay(): DayModel | null | undefined {
+    return this.selection.selectedEndDay;
   }
 
   /**

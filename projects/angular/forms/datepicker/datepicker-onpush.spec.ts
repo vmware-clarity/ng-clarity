@@ -258,6 +258,23 @@ describe('Datepicker OnPush views', () => {
       expect(dayButton(20).getAttribute('aria-selected')).toBe('true');
     });
 
+    it('keeps the selection on ClrCalendar.calendarViewModel current', async () => {
+      const calendar: ClrCalendar = fixture.debugElement.query(By.directive(ClrCalendar)).componentInstance;
+      expect(calendar.calendarViewModel.selectedDay!.date).toBe(15);
+
+      fixture.componentInstance.date.set('10/20/2026');
+      await fixture.whenStable();
+      expect(calendar.calendarViewModel.selectedDay!.date).toBe(20);
+
+      dayButton(22).click();
+      await fixture.whenStable();
+      fixture.nativeElement.querySelector('.clr-input-group-icon-action').click();
+      await fixture.whenStable();
+      const reopened: ClrCalendar = fixture.debugElement.query(By.directive(ClrCalendar)).componentInstance;
+      expect(reopened.calendarViewModel.selectedDay!.date).toBe(22);
+      expect(reopened.calendarViewModel.selectedEndDay).toBeUndefined();
+    });
+
     it('disables the days before a min date the host sets while open', async () => {
       expect(dayButton(9).classList).not.toContain('is-disabled');
 
@@ -577,8 +594,7 @@ describe('Datepicker OnPush views', () => {
 
       const replacement = new CalendarViewModel(
         new CalendarModel(2020, 0),
-        undefined,
-        undefined,
+        { selectedDay: undefined, selectedEndDay: undefined },
         undefined,
         new DayModel(2020, 0, 1),
         ClrWeekday.Sunday,
