@@ -82,14 +82,14 @@ export class ClrDay {
   get isRangeStartDay(): boolean {
     return (
       this._dateNavigationService.isRangePicker &&
-      this.dayView?.dayModel?.toComparisonString() === this._dateNavigationService.selectedDay?.toComparisonString()
+      this.dayView.dayModel.toComparisonString() === this._dateNavigationService.selectedDay?.toComparisonString()
     );
   }
 
   get isRangeEndDay(): boolean {
     return (
       this._dateNavigationService.isRangePicker &&
-      this.dayView?.dayModel?.toComparisonString() === this._dateNavigationService.selectedEndDay?.toComparisonString()
+      this.dayView.dayModel.toComparisonString() === this._dateNavigationService.selectedEndDay?.toComparisonString()
     );
   }
 
@@ -131,13 +131,13 @@ export class ClrDay {
     }
     if (this._dateNavigationService.selectedDay && this._dateNavigationService.selectedEndDay) {
       return (
-        this.dayView.dayModel?.isAfter(this._dateNavigationService.selectedDay) &&
-        this.dayView.dayModel?.isBefore(this._dateNavigationService.selectedEndDay)
+        this.dayView.dayModel.isAfter(this._dateNavigationService.selectedDay) &&
+        this.dayView.dayModel.isBefore(this._dateNavigationService.selectedEndDay)
       );
     } else if (this._dateNavigationService.selectedDay && !this._dateNavigationService.selectedEndDay) {
       return (
-        this.dayView.dayModel?.isAfter(this._dateNavigationService.selectedDay) &&
-        this.dayView.dayModel?.isBefore(this._dateNavigationService.hoveredDay, true)
+        this.dayView.dayModel.isAfter(this._dateNavigationService.selectedDay) &&
+        this.dayView.dayModel.isBefore(this._dateNavigationService.hoveredDay, true)
       );
     } else {
       return false;
