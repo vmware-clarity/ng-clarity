@@ -40,6 +40,7 @@ import { PipeTransform } from '@angular/core';
 import { QueryList } from '@angular/core';
 import { Renderer2 } from '@angular/core';
 import { SafeHtml } from '@angular/platform-browser';
+import { Signal } from '@angular/core';
 import { SimpleChange } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
@@ -122,7 +123,7 @@ export class WizardComponent implements OnInit, OnDestroy, AfterViewInit, AfterC
     //
     // (undocumented)
     currentZoomLevel?: ZoomLevel;
-    footer?: WizardFooterConfig;
+    footer: WizardFooterConfig;
     // (undocumented)
     footerComponentInputs?: Record<string, unknown>;
     // (undocumented)

@@ -28,7 +28,7 @@ import { ClrDatagridStateInterface } from '@clr/angular/data/datagrid';
 })
 ```
 
-Components are NgModule-declared (not standalone). Optional app-level: `AppfxDatagridModule.forRoot(MyErrorNotifiableService)`. Filter definitions from `@clr/addons/datagrid-filters` are plain classes; the filter UI is rendered inside `appfx-datagrid`.
+Components are NgModule-declared (not standalone). Optional app-level set-up goes in the application providers: `provideAppfxDatagrid({ errorNotifiable: MyErrorNotifier, strings: MyDatagridStrings })` (there is no `AppfxDatagridModule.forRoot()`). In a lazy route's providers it applies only to that route. Filter definitions from `@clr/addons/datagrid-filters` are plain classes; the filter UI is rendered inside `appfx-datagrid`.
 
 ## Client-side
 

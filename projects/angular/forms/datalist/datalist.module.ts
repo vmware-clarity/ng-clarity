@@ -7,6 +7,7 @@
 
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
 import { ClrInputModule } from '@clr/angular/forms/input';
 import { angleIcon, ClarityIcons, ClrIcon, errorStandardIcon, successStandardIcon } from '@clr/angular/icon';
 
@@ -17,7 +18,7 @@ import { ClrDatalistInput } from './datalist-input';
 @NgModule({
   imports: [CommonModule, ClrInputModule, ClrIcon],
   declarations: [ClrDatalist, ClrDatalistInput, ClrDatalistContainer],
-  exports: [ClrDatalist, ClrDatalistInput, ClrDatalistContainer],
+  exports: [ClrCommonFormsModule, ClrDatalist, ClrDatalistInput, ClrDatalistContainer],
 })
 export class ClrDatalistModule {
   constructor() {

@@ -4,12 +4,23 @@
   ~ This software is released under MIT license.
   ~ The full license information can be found in LICENSE in the root directory of this project.
   -->
-<appfx-wizard
-  [title]="'New Virtual Machine'"
-  [pages]="pages"
-  [wizardModel]="wizardModel"
-  [size]="wizardSize"
-  [closeHandler]="closeHandler"
-  [footer]="footer"
-  (onModelChange)="onModelChange($event)"
-></appfx-wizard>
+@if (useCustomFooter) {
+  <appfx-wizard
+    [title]="'New Virtual Machine'"
+    [pages]="pages"
+    [wizardModel]="wizardModel"
+    [size]="wizardSize"
+    [closeHandler]="closeHandler"
+    [footer]="customFooter"
+    (onModelChange)="onModelChange($event)"
+  ></appfx-wizard>
+} @else {
+  <appfx-wizard
+    [title]="'New Virtual Machine'"
+    [pages]="pages"
+    [wizardModel]="wizardModel"
+    [size]="wizardSize"
+    [closeHandler]="closeHandler"
+    (onModelChange)="onModelChange($event)"
+  ></appfx-wizard>
+}

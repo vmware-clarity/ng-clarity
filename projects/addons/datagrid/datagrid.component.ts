@@ -157,6 +157,9 @@ export interface GridFooterModel {
    * passing the specific {@link ActionDefinition} and the current datagrid
    * selection (single or multiple items) as context.
    *
+   * Set `tooltip` for the title of an enabled action. Use `tooltipWhenDisabled` to explain why
+   * a footer action is unavailable. The disabled tooltip opens on hover or keyboard focus.
+   *
    * Note on Styling:
    * Unlike ActionBar actions, footer actions ignore the 'class' property and
    * apply a consistent style to maintain visual harmony with
@@ -227,7 +230,7 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
    * Defines the selectable page size options displayed in the grid footer.
    * Users can choose from these options to control the number of items shown per page.
    */
-  @Input() pageSizeOptions?: number[];
+  @Input() pageSizeOptions!: number[];
 
   /**
    * The totalItems should be provided when the grid is server driven datagrid
@@ -715,7 +718,7 @@ export class DatagridComponent<T> implements OnInit, OnDestroy, AfterViewInit, O
   get selectedItems(): T[] {
     return this.#selectedItems;
   }
-  set selectedItems(items: T[] | null | undefined) {
+  set selectedItems(items: T[]) {
     this.#selectedItems = Array.isArray(items) ? items.filter((item: T) => item !== undefined) : [];
 
     this.cdr.detectChanges();

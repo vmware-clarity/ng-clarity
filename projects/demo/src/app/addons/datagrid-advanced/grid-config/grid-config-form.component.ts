@@ -25,6 +25,8 @@ export interface GridConfigDemoOptions {
   disabled: boolean;
   loading: boolean;
   enableExport?: boolean;
+  /** Makes every export fail, to show the error notifier given to provideAppfxDatagrid(). */
+  simulateExportFailure?: boolean;
   showFilter?: boolean;
 }
 

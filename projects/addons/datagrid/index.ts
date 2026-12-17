@@ -26,6 +26,7 @@ export { FieldComparator, ListComparator } from './comparators/field-list.compar
 export { SimpleNumericComparator } from './comparators/simple-numeric-comparator';
 export { DatagridComponent, GridFooterModel, GridLayoutModel } from './datagrid.component';
 export { AppfxDatagridModule } from './datagrid.module';
+export { AppfxDatagridOptions, provideAppfxDatagrid } from './provide-appfx-datagrid';
 export { DatagridFeatureStates } from './datagrid-feature-states.service';
 export { DatagridFilterComponent } from './filters/datagrid-filter.component';
 export { CaseInsensitiveContainsStringFilter } from './filters/string-filters';

@@ -24,17 +24,17 @@ export class ClrDateInput extends ClrDateInputBase {
   @Output('clrDateChange') override dateChange = new EventEmitter<Date | null>(false);
 
   @Input('clrDate')
-  set date(date: Date | string) {
+  set date(date: Date | string | null | undefined) {
     this.setDate(date);
   }
 
   @Input()
-  set min(dateString: string) {
+  set min(dateString: string | null | undefined) {
     this.dateIOService.setMinDate(dateString);
   }
 
   @Input()
-  set max(dateString: string) {
+  set max(dateString: string | null | undefined) {
     this.dateIOService.setMaxDate(dateString);
   }
 
