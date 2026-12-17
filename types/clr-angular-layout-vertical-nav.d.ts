@@ -2,7 +2,7 @@
  * Generated bundle index. Do not edit.
  */
 import * as i0 from "@angular/core";
-import { AfterContentInit, ChangeDetectorRef, ElementRef, EventEmitter, OnDestroy, Type } from "@angular/core";
+import { AfterContentInit, ElementRef, EventEmitter, OnDestroy, Type } from "@angular/core";
 import * as i8 from "@clr/angular/utils";
 import { ClrCommonStringsService, IfExpandService } from "@clr/angular/utils";
 import { Observable } from "rxjs";
@@ -13,7 +13,8 @@ export declare class ClrVerticalNavGroupChildren {
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrVerticalNavGroupChildren, "clr-vertical-nav-group-children", never, {}, {}, never, ["*"], false, never>;
 }
 declare class VerticalNavGroupRegistrationService {
-  navGroupCount: number;
+  private readonly _navGroupCount;
+  get navGroupCount(): number;
   registerNavGroup(): void;
   unregisterNavGroup(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<VerticalNavGroupRegistrationService, never>;
@@ -29,8 +30,8 @@ declare class VerticalNavGroupService {
 declare class VerticalNavService {
   private _animateOnCollapsed;
   private _collapsedChanged;
-  private _collapsed;
-  private _collapsible;
+  private readonly _collapsed;
+  private readonly _collapsible;
   get animateOnCollapsed(): Observable<boolean>;
   get collapsedChanged(): Observable<boolean>;
   get collapsed(): boolean;
@@ -57,7 +58,6 @@ export declare class ClrVerticalNavGroup implements AfterContentInit, OnDestroy 
   private _subscriptions;
   private _expandAnimationState;
   private readonly injector;
-  private readonly cdr;
   private children;
   constructor(_itemExpand: IfExpandService, _navGroupRegistrationService: VerticalNavGroupRegistrationService, navGroupService: VerticalNavGroupService, _navService: VerticalNavService, commonStrings: ClrCommonStringsService);
   get expanded(): boolean;
@@ -88,7 +88,7 @@ export declare class ClrVerticalNavGroup implements AfterContentInit, OnDestroy 
   }, never, ["[clrVerticalNavLink]", "[clrVerticalNavIcon]", "*", "[clrIfExpanded], clr-vertical-nav-group-children"], false, never>;
 }
 declare class VerticalNavIconService {
-  private _icons;
+  private readonly _icons;
   get hasIcons(): boolean;
   registerIcon(): void;
   unregisterIcon(): void;
@@ -100,11 +100,13 @@ export declare class ClrVerticalNav implements OnDestroy {
   private _navIconService;
   private _navGroupRegistrationService;
   commonStrings: ClrCommonStringsService;
-  toggleLabel?: string | null;
   contentId: string;
   private _collapsedChanged;
   private _sub;
+  private readonly _toggleLabel;
   constructor(_navService: VerticalNavService, _navIconService: VerticalNavIconService, _navGroupRegistrationService: VerticalNavGroupRegistrationService, commonStrings: ClrCommonStringsService);
+  get toggleLabel(): string | null | undefined;
+  set toggleLabel(value: string | null | undefined);
   get collapsible(): boolean | string;
   set collapsible(value: boolean | string);
   get collapsed(): boolean | string;
@@ -134,9 +136,9 @@ export declare class ClrVerticalNav implements OnDestroy {
 }
 export declare class ClrVerticalNavLink implements OnDestroy {
   private destroy$;
-  constructor(host: ElementRef<HTMLElement>, ref: ChangeDetectorRef, navGroupService: VerticalNavGroupService | null);
+  constructor(host: ElementRef<HTMLElement>, navGroupService: VerticalNavGroupService | null);
   ngOnDestroy(): void;
-  static ɵfac: i0.ɵɵFactoryDeclaration<ClrVerticalNavLink, [null, null, {
+  static ɵfac: i0.ɵɵFactoryDeclaration<ClrVerticalNavLink, [null, {
     optional: true;
   }]>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrVerticalNavLink, "[clrVerticalNavLink]", never, {}, {}, never, ["[clrVerticalNavIcon]", "*"], false, never>;

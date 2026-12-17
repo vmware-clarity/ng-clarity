@@ -1,5 +1,5 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Directive, ElementRef, EventEmitter, HostBinding, Inject, Injectable, Injector, Input, NgModule, Optional, Output, ViewChild, afterNextRender, inject } from "@angular/core";
+import { ChangeDetectionStrategy, Component, Directive, ElementRef, EventEmitter, HostBinding, Inject, Injectable, Injector, Input, NgModule, Optional, Output, ViewChild, afterNextRender, inject, signal } from "@angular/core";
 import { ClrCommonStringsService, ClrConditionalModule, ClrFocusOnViewInitModule, IfExpandService, animateHeight, measureHeight, noopAnimations, uniqueIdFactory } from "@clr/angular/utils";
 import { Subject, fromEvent } from "rxjs";
 import * as i1 from "@clr/angular/icon";
@@ -27,7 +27,7 @@ var ClrVerticalNavGroupChildren = class ClrVerticalNavGroupChildren {
 			ngImport: i0,
 			template: `<ng-content></ng-content>`,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -42,19 +42,22 @@ i0.ɵɵngDeclareClassMetadata({
 			selector: "clr-vertical-nav-group-children",
 			template: `<ng-content></ng-content>`,
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}]
 });
 var VerticalNavGroupRegistrationService = class VerticalNavGroupRegistrationService {
 	constructor() {
-		this.navGroupCount = 0;
+		this._navGroupCount = signal(0, ...ngDevMode ? [{ debugName: "_navGroupCount" }] : /* istanbul ignore next */ []);
+	}
+	get navGroupCount() {
+		return this._navGroupCount();
 	}
 	registerNavGroup() {
-		this.navGroupCount++;
+		this._navGroupCount.update((count) => count + 1);
 	}
 	unregisterNavGroup() {
-		this.navGroupCount--;
+		this._navGroupCount.update((count) => count - 1);
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -122,8 +125,8 @@ var VerticalNavService = class VerticalNavService {
 	constructor() {
 		this._animateOnCollapsed = new Subject();
 		this._collapsedChanged = new Subject();
-		this._collapsed = false;
-		this._collapsible = false;
+		this._collapsed = signal(false, ...ngDevMode ? [{ debugName: "_collapsed" }] : /* istanbul ignore next */ []);
+		this._collapsible = signal(false, ...ngDevMode ? [{ debugName: "_collapsible" }] : /* istanbul ignore next */ []);
 	}
 	get animateOnCollapsed() {
 		return this._animateOnCollapsed.asObservable();
@@ -132,25 +135,25 @@ var VerticalNavService = class VerticalNavService {
 		return this._collapsedChanged.asObservable();
 	}
 	get collapsed() {
-		return this._collapsed;
+		return this._collapsed();
 	}
 	set collapsed(value) {
 		value = !!value;
-		if (this.collapsible && this._collapsed !== value) this.updateCollapseBehavior(value);
+		if (this.collapsible && this.collapsed !== value) this.updateCollapseBehavior(value);
 	}
 	get collapsible() {
-		return this._collapsible;
+		return this._collapsible();
 	}
 	set collapsible(value) {
 		value = !!value;
-		if (this._collapsible !== value) {
+		if (this.collapsible !== value) {
 			if (!value && this.collapsed) this.updateCollapseBehavior(false);
-			this._collapsible = value;
+			this._collapsible.set(value);
 		}
 	}
 	updateCollapseBehavior(value) {
 		this._animateOnCollapsed.next(value);
-		this._collapsed = value;
+		this._collapsed.set(value);
 		this._collapsedChanged.next(value);
 	}
 	static {
@@ -194,7 +197,6 @@ var ClrVerticalNavGroup = class ClrVerticalNavGroup {
 		this._subscriptions = [];
 		this._expandAnimationState = COLLAPSED_STATE;
 		this.injector = inject(Injector);
-		this.cdr = inject(ChangeDetectorRef);
 		_navGroupRegistrationService.registerNavGroup();
 		this._subscriptions.push(_itemExpand.expandChange.subscribe((value) => {
 			if (value && this.expandAnimationState === COLLAPSED_STATE) {
@@ -275,10 +277,7 @@ var ClrVerticalNavGroup = class ClrVerticalNavGroup {
 		afterNextRender({ read: () => this.expandAnimationState === EXPANDED_STATE && animateHeight(children, { from }) }, { injector: this.injector });
 	}
 	closeGroup() {
-		if (this.expandAnimationState === COLLAPSED_STATE) {
-			this.expanded = false;
-			this.cdr.markForCheck();
-		}
+		if (this.expandAnimationState === COLLAPSED_STATE) this.expanded = false;
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -335,7 +334,7 @@ var ClrVerticalNavGroup = class ClrVerticalNavGroup {
 					"innerOffset"
 				]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -351,7 +350,7 @@ i0.ɵɵngDeclareClassMetadata({
 			providers: [IfExpandService, VerticalNavGroupService],
 			host: { class: "nav-group" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<div class=\"nav-group-content\">\n  <ng-content select=\"[clrVerticalNavLink]\"></ng-content>\n  <button class=\"nav-group-trigger\" type=\"button\" [attr.aria-expanded]=\"expanded\" (click)=\"toggleExpand()\">\n    <ng-content select=\"[clrVerticalNavIcon]\"></ng-content>\n    <div class=\"nav-group-text\">\n      <ng-content></ng-content>\n    </div>\n    <cds-icon shape=\"angle\" class=\"nav-group-trigger-icon\" [direction]=\"expanded ? 'down' : 'right'\"></cds-icon>\n  </button>\n</div>\n<div\n  #children\n  class=\"nav-group-children\"\n  [class.is-expanded]=\"expanded\"\n  (animate.enter)=\"animatesChildren = !noopAnimations\"\n>\n  <ng-content select=\"[clrIfExpanded], clr-vertical-nav-group-children\"></ng-content>\n</div>\n"
 		}]
 	}],
@@ -383,16 +382,16 @@ i0.ɵɵngDeclareClassMetadata({
 });
 var VerticalNavIconService = class VerticalNavIconService {
 	constructor() {
-		this._icons = 0;
+		this._icons = signal(0, ...ngDevMode ? [{ debugName: "_icons" }] : /* istanbul ignore next */ []);
 	}
 	get hasIcons() {
-		return this._icons > 0;
+		return this._icons() > 0;
 	}
 	registerIcon() {
-		this._icons++;
+		this._icons.update((count) => count + 1);
 	}
 	unregisterIcon() {
-		this._icons--;
+		this._icons.update((count) => count - 1);
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -428,9 +427,16 @@ var ClrVerticalNav = class ClrVerticalNav {
 		this.commonStrings = commonStrings;
 		this.contentId = uniqueIdFactory();
 		this._collapsedChanged = new EventEmitter(true);
+		this._toggleLabel = signal(void 0, ...ngDevMode ? [{ debugName: "_toggleLabel" }] : /* istanbul ignore next */ []);
 		this._sub = _navService.collapsedChanged.subscribe((value) => {
 			this._collapsedChanged.emit(value);
 		});
+	}
+	get toggleLabel() {
+		return this._toggleLabel();
+	}
+	set toggleLabel(value) {
+		this._toggleLabel.set(value);
 	}
 	get collapsible() {
 		return this._navService.collapsible;
@@ -519,7 +525,7 @@ var ClrVerticalNav = class ClrVerticalNav {
 					"innerOffset"
 				]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -544,7 +550,7 @@ i0.ɵɵngDeclareClassMetadata({
 				"[class.has-icons]": "hasIcons"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n@if (collapsible) {\n<button\n  type=\"button\"\n  class=\"nav-trigger\"\n  [class.on-collapse]=\"collapsed\"\n  [attr.aria-controls]=\"contentId\"\n  [attr.aria-expanded]=\"ariaExpanded\"\n  [attr.aria-label]=\"toggleLabel || commonStrings.keys.verticalNavToggle\"\n  (click)=\"toggleByButton()\"\n>\n  <cds-icon shape=\"angle-double\" class=\"nav-trigger-icon\" [direction]=\"(collapsed) ? 'right' : 'left'\"></cds-icon>\n</button>\n}\n<div [id]=\"contentId\" class=\"nav-content\">\n  <ng-content></ng-content>\n  @if (collapsible && collapsed) {\n  <button\n    type=\"button\"\n    (click)=\"collapsed = false\"\n    class=\"nav-btn\"\n    aria-hidden=\"true\"\n    tabindex=\"-1\"\n    [attr.aria-controls]=\"contentId\"\n    [attr.aria-label]=\"toggleLabel || commonStrings.keys.verticalNavToggle\"\n  ></button>\n  }\n</div>\n"
 		}]
 	}],
@@ -555,13 +561,13 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: ClrCommonStringsService }
 	],
 	propDecorators: {
-		toggleLabel: [{
-			type: Input,
-			args: ["clrVerticalNavToggleLabel"]
-		}],
 		_collapsedChanged: [{
 			type: Output,
 			args: ["clrVerticalNavCollapsedChange"]
+		}],
+		toggleLabel: [{
+			type: Input,
+			args: ["clrVerticalNavToggleLabel"]
 		}],
 		collapsible: [{
 			type: Input,
@@ -574,12 +580,9 @@ i0.ɵɵngDeclareClassMetadata({
 	}
 });
 var ClrVerticalNavLink = class ClrVerticalNavLink {
-	constructor(host, ref, navGroupService) {
+	constructor(host, navGroupService) {
 		this.destroy$ = new Subject();
-		navGroupService && fromEvent(host.nativeElement, "click").pipe(takeUntil(this.destroy$)).subscribe(() => {
-			navGroupService.expand();
-			ref.markForCheck();
-		});
+		navGroupService && fromEvent(host.nativeElement, "click").pipe(takeUntil(this.destroy$)).subscribe(() => navGroupService.expand());
 	}
 	ngOnDestroy() {
 		this.destroy$.next();
@@ -590,14 +593,10 @@ var ClrVerticalNavLink = class ClrVerticalNavLink {
 			version: "22.3.2",
 			ngImport: i0,
 			type: ClrVerticalNavLink,
-			deps: [
-				{ token: ElementRef },
-				{ token: ChangeDetectorRef },
-				{
-					token: VerticalNavGroupService,
-					optional: true
-				}
-			],
+			deps: [{ token: ElementRef }, {
+				token: VerticalNavGroupService,
+				optional: true
+			}],
 			target: i0.ɵɵFactoryTarget.Component
 		});
 	}
@@ -617,7 +616,7 @@ var ClrVerticalNavLink = class ClrVerticalNavLink {
     </span>
   `,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -638,20 +637,16 @@ i0.ɵɵngDeclareClassMetadata({
   `,
 			host: { class: "nav-link" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
-	ctorParameters: () => [
-		{ type: ElementRef },
-		{ type: ChangeDetectorRef },
-		{
-			type: VerticalNavGroupService,
-			decorators: [{ type: Optional }, {
-				type: Inject,
-				args: [VerticalNavGroupService]
-			}]
-		}
-	]
+	ctorParameters: () => [{ type: ElementRef }, {
+		type: VerticalNavGroupService,
+		decorators: [{ type: Optional }, {
+			type: Inject,
+			args: [VerticalNavGroupService]
+		}]
+	}]
 });
 var ClrVerticalNavIcon = class ClrVerticalNavIcon {
 	constructor(_verticalNavIconService) {
