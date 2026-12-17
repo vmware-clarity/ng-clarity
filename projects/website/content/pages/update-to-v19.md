@@ -172,6 +172,12 @@ accessors, which is source compatible unless a subclass redeclares one of them a
 - `ClrButtonGroup.clrToggleButtonAriaLabel`
 - `ClrLoadingButton`: `disabled` and `state`
 
+## OnPush vertical nav
+
+The `ClrVerticalNavLink` constructor no longer takes the unused `ChangeDetectorRef` argument. A subclass passes only the
+host `ElementRef` and the `VerticalNavGroupService` to `super()`. `ClrVerticalNav.toggleLabel` became an accessor. This
+is source compatible unless a subclass redeclares it as a field.
+
 ## Datagrid Filters (Addons)
 
 Three `DatagridFiltersStrings` keys from `@clr/addons/datagrid-filters` have been removed, because the filter bar no
