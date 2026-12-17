@@ -525,26 +525,18 @@ describe('New Wizard Tests', () => {
       });
 
       describe('Pages', () => {
-        it('sets pageCollection.pages', () => {
-          const wizpages = wizard.pages;
-          const pagecollection = wizard.pageCollection.pages;
-          const expected = wizpages === pagecollection;
-          expect(expected).toBe(true);
+        it('sets the pages of the page collection', () => {
+          expect(wizard.pageCollection.pagesAsArray).toEqual(wizard.pages.toArray());
         });
 
-        it('pageCollection.pages updates when Wizard.pages does', () => {
-          const wizpages = wizard.pages;
-          const pagecollection = wizard.pageCollection.pages;
-          let expected = wizpages === pagecollection;
-          const origPageCount = wizard.pageCollection.pagesCount + 0;
+        it('updates the pages of the page collection when Wizard.pages changes', () => {
+          const origPageCount = wizard.pageCollection.pagesCount;
 
-          expect(expected, 'inits as the same').toBe(true);
           context.testComponent.showExtraPage = true;
           context.detectChanges();
 
-          expected = wizpages === pagecollection;
-          expect(wizard.pageCollection.pagesCount).not.toEqual(origPageCount);
-          expect(expected, 'updates as expected').toBe(true);
+          expect(wizard.pageCollection.pagesCount).toBe(origPageCount + 1);
+          expect(wizard.pageCollection.pagesAsArray).toEqual(wizard.pages.toArray());
         });
       });
 

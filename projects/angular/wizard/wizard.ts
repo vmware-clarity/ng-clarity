@@ -386,10 +386,10 @@ export class ClrWizard implements OnDestroy, AfterContentInit {
   }
 
   ngAfterContentInit(): void {
-    this.pageCollection.pages = this.pages;
+    this.pageCollection.setPages(this.pages.toArray());
     this.subscriptions.push(
-      this.pages.changes.subscribe(pages => {
-        this.pageCollection.pages = pages;
+      this.pages.changes.subscribe(() => {
+        this.pageCollection.setPages(this.pages.toArray());
         this.navService.updateNavigation();
       }),
       this.headerActions.changes

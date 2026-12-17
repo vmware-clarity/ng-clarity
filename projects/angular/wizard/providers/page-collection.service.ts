@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { Injectable, QueryList, signal } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 
 import { ClrWizardPage } from '../wizard-page';
@@ -28,38 +28,19 @@ import { ClrWizardPage } from '../wizard-page';
  *   ...
  * }
  *
- * The heart of the page collection is the query list of pages, which it is assigned as a
- * reference to the Wizard.pages QueryList when the wizard is created.
+ * The heart of the page collection is the list of pages, which the wizard sets from its
+ * Wizard.pages QueryList when the wizard is created and each time that list changes.
  *
  */
 @Injectable()
 export class PageCollectionService {
   private _pagesReset = new Subject<boolean>();
 
-  private _pages!: QueryList<ClrWizardPage>;
-
   // The pages in order. A signal, so the stepnav and buttons refresh when pages are added or removed.
   private readonly pageList = signal<ClrWizardPage[]>([]);
 
   /**
-   * A reference to the Wizard.pages QueryList.
-   *
-   * Populated when the wizard is created, and assigned again by the wizard each time the list changes.
-   *
-   * @memberof PageCollectionService
-   */
-  get pages(): QueryList<ClrWizardPage> {
-    return this._pages;
-  }
-  set pages(pages: QueryList<ClrWizardPage>) {
-    this._pages = pages;
-    this.pageList.set(pages ? pages.toArray() : []);
-  }
-
-  /**
-   * Converts the PageCollectionService.pages QueryList to an array and returns it.
-   *
-   * Useful for many instances when you would prefer a QueryList to act like an array.
+   * Returns the pages of the wizard as an array.
    *
    * @memberof PageCollectionService
    */
@@ -133,6 +114,16 @@ export class PageCollectionService {
    */
   get pagesReset(): Observable<boolean> {
     return this._pagesReset.asObservable();
+  }
+
+  /**
+   * Generally only used internally. The wizard sets its pages when it is created and each
+   * time they change.
+   *
+   * @memberof PageCollectionService
+   */
+  setPages(pages: ClrWizardPage[]): void {
+    this.pageList.set(pages);
   }
 
   /**

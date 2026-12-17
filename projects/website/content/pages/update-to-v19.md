@@ -159,6 +159,9 @@ These fields became accessors. This is source compatible unless a subclass redec
 navigation when its pages change. `ClrWizardStepnav` no longer implements `AfterViewInit`. A subclass that calls
 `super.ngDoCheck()`, `super.ngAfterViewInit()` or passes `IterableDiffers` to `super()` needs to drop it.
 
+`wizard.pageCollection.pages` is removed. Use `wizard.pages` for the `QueryList` of the pages, or
+`wizard.pageCollection.pagesAsArray` for an array.
+
 The default `clrWizardStepnavAriaLabel` now follows `ClrCommonStringsService.localize()`, and a runtime change of
 `[clrWizardStepnavLayout]` now also updates the steps.
 
