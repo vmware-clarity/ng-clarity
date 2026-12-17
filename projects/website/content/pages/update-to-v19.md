@@ -146,6 +146,10 @@ The `ClrAlert` constructor no longer takes the unused `ChangeDetectorRef`, `Rend
 calls. `closable`, `_closed`, `clrCloseButtonAriaLabel`, `isAppLevel` and `isSmall` became accessors. This is source
 compatible unless a subclass redeclares one of them as a field.
 
+`ClrAlerts` no longer implements `AfterContentInit`, and `ClrAlertsPager` no longer implements `OnInit` and
+`OnDestroy`; a subclass drops the matching `super` calls. Their `clrCurrentAlertChange` and `clrCurrentAlertIndexChange`
+outputs now emit after change detection instead of synchronously.
+
 ## Datagrid Filters (Addons)
 
 Three `DatagridFiltersStrings` keys from `@clr/addons/datagrid-filters` have been removed, because the filter bar no

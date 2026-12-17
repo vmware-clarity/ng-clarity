@@ -6,17 +6,16 @@
  */
 
 import {
-  AfterContentInit,
   ChangeDetectionStrategy,
   Component,
   ContentChildren,
+  effect,
   EventEmitter,
   Input,
   OnDestroy,
   Output,
   QueryList,
 } from '@angular/core';
-import { Subscription } from 'rxjs';
 
 import { ClrAlert } from './alert';
 import { MultiAlertService } from './providers/multi-alert.service';
@@ -38,13 +37,16 @@ import { AlertType } from './utils/alert-types';
   standalone: false,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ClrAlerts implements AfterContentInit, OnDestroy {
+export class ClrAlerts implements OnDestroy {
   @Output('clrCurrentAlertChange') currentAlertChange = new EventEmitter<ClrAlert>(false);
   @Output('clrCurrentAlertIndexChange') currentAlertIndexChange = new EventEmitter<number>(false);
 
-  private subscriptions: Subscription[] = [];
-
-  constructor(public multiAlertService: MultiAlertService) {}
+  constructor(public multiAlertService: MultiAlertService) {
+    effect(() => {
+      this.currentAlertIndexChange.emit(multiAlertService.current);
+      this.currentAlertChange.emit(multiAlertService.currentAlert);
+    });
+  }
 
   @ContentChildren(ClrAlert)
   set allAlerts(value: QueryList<ClrAlert>) {
@@ -95,17 +97,7 @@ export class ClrAlerts implements AfterContentInit, OnDestroy {
     return '';
   }
 
-  ngAfterContentInit() {
-    this.subscriptions.push(
-      this.multiAlertService.changes.subscribe(index => {
-        this.currentAlertIndexChange.emit(index);
-        this.currentAlertChange.emit(this.multiAlertService.currentAlert);
-      })
-    );
-  }
-
   ngOnDestroy(): void {
-    this.subscriptions.forEach(sub => sub.unsubscribe());
     this.multiAlertService.destroy();
   }
 }

@@ -6,7 +6,7 @@
  */
 
 import { Injectable, QueryList, signal } from '@angular/core';
-import { Observable, Subject, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
 
 import { ClrAlert } from '../alert';
 
@@ -14,24 +14,13 @@ import { ClrAlert } from '../alert';
 export class MultiAlertService {
   private subscription: Subscription | undefined;
   private allAlerts = signal<ClrAlert[]>([]);
-  private _change = new Subject<number>();
   private _current = signal(0);
-
-  /**
-   * The Observable that lets other classes subscribe to changes
-   */
-  get changes(): Observable<number> {
-    return this._change.asObservable();
-  }
 
   get current() {
     return this._current();
   }
   set current(index: number) {
-    if (index !== this._current()) {
-      this._current.set(index);
-      this._change.next(index);
-    }
+    this._current.set(index);
   }
 
   get activeAlerts() {
@@ -54,8 +43,6 @@ export class MultiAlertService {
       this.subscription.unsubscribe();
     }
     this.allAlerts.set(alerts.toArray());
-    // we have to also broadcast that initial index
-    this._change.next(this.current);
 
     this.subscription = alerts.changes.subscribe(() => {
       this.allAlerts.set(alerts.toArray());
@@ -67,7 +54,6 @@ export class MultiAlertService {
 
   next() {
     this._current.set(this.current === this.activeAlerts.length - 1 ? 0 : this.current + 1);
-    this._change.next(this.current);
   }
 
   previous() {
@@ -75,7 +61,6 @@ export class MultiAlertService {
       return;
     }
     this._current.set(this.current === 0 ? this.activeAlerts.length - 1 : this.current - 1);
-    this._change.next(this.current);
   }
 
   open() {
@@ -86,8 +71,6 @@ export class MultiAlertService {
     if (!this.currentAlert) {
       this._current.set(0);
     }
-
-    this._change.next(this.current);
   }
 
   close(index: number) {
@@ -98,8 +81,6 @@ export class MultiAlertService {
     if (index >= 0 && index <= this.current) {
       this._current.set(Math.max(0, this.current - 1));
     }
-
-    this._change.next(this.current);
   }
 
   destroy() {
