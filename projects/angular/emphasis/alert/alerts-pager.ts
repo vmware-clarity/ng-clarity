@@ -5,9 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, EventEmitter, Input, Output } from '@angular/core';
 import { ClrCommonStringsService } from '@clr/angular/utils';
-import { Subscription } from 'rxjs';
 
 import { ClrAlert } from './alert';
 import { MultiAlertService } from './providers/multi-alert.service';
@@ -17,18 +16,21 @@ import { MultiAlertService } from './providers/multi-alert.service';
   templateUrl: './alerts-pager.html',
   host: { '[class.alerts-pager]': 'true' },
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ClrAlertsPager implements OnInit, OnDestroy {
+export class ClrAlertsPager {
   @Output('clrCurrentAlertChange') currentAlertChange = new EventEmitter<ClrAlert>(false);
   @Output('clrCurrentAlertIndexChange') currentAlertIndexChange = new EventEmitter<number>();
-
-  private multiAlertServiceChanges!: Subscription;
 
   constructor(
     public multiAlertService: MultiAlertService,
     public commonStrings: ClrCommonStringsService
-  ) {}
+  ) {
+    effect(() => {
+      this.currentAlertIndexChange.emit(multiAlertService.current);
+      this.currentAlertChange.emit(multiAlertService.currentAlert);
+    });
+  }
 
   /**
    * Input/Output to support two way binding on current alert instance
@@ -68,17 +70,6 @@ export class ClrAlertsPager implements OnInit, OnDestroy {
       CURRENT: (CURRENT === this.multiAlertService.count ? 1 : CURRENT + 1).toString(),
       COUNT: this.multiAlertService.count.toString(),
     });
-  }
-
-  ngOnInit() {
-    this.multiAlertServiceChanges = this.multiAlertService.changes.subscribe(index => {
-      this.currentAlertIndexChange.emit(index);
-      this.currentAlertChange.emit(this.multiAlertService.activeAlerts[index]);
-    });
-  }
-
-  ngOnDestroy() {
-    this.multiAlertServiceChanges.unsubscribe();
   }
 
   pageUp() {

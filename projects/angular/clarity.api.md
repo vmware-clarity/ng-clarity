@@ -1100,10 +1100,10 @@ export class ClrAccordionTitle {
 }
 
 // @public (undocumented)
-export class ClrAlert implements OnInit, OnDestroy {
+export class ClrAlert {
     // Warning: (ae-forgotten-export) The symbol "AlertIconAndTypesService" needs to be exported by the entry point clr-angular.d.ts
     // Warning: (ae-forgotten-export) The symbol "MultiAlertService" needs to be exported by the entry point clr-angular.d.ts
-    constructor(iconService: AlertIconAndTypesService, cdr: ChangeDetectorRef, multiAlertService: MultiAlertService, commonStrings: ClrCommonStringsService, renderer: Renderer2, hostElement: ElementRef<HTMLElement>);
+    constructor(iconService: AlertIconAndTypesService, multiAlertService: MultiAlertService, commonStrings: ClrCommonStringsService);
     // (undocumented)
     get alertClass(): string;
     // (undocumented)
@@ -1112,31 +1112,31 @@ export class ClrAlert implements OnInit, OnDestroy {
     get alertType(): AlertType;
     set alertType(val: AlertType | string);
     // (undocumented)
-    closable: boolean;
+    get closable(): boolean;
+    set closable(value: boolean);
     // (undocumented)
     close(): void;
     // (undocumented)
     set closed(value: boolean);
     // (undocumented)
-    _closed: boolean;
+    get _closed(): boolean;
+    set _closed(value: boolean);
     // (undocumented)
     _closedChanged: EventEmitter<boolean>;
-    // (undocumented)
-    clrCloseButtonAriaLabel: string;
+    get clrCloseButtonAriaLabel(): string;
+    set clrCloseButtonAriaLabel(value: string);
     // (undocumented)
     get hidden(): boolean;
     set hidden(value: boolean);
     // (undocumented)
-    isAppLevel: boolean;
+    get isAppLevel(): boolean;
+    set isAppLevel(value: boolean);
     // (undocumented)
     get isLightweight(): boolean;
     set isLightweight(val: boolean);
     // (undocumented)
-    isSmall: boolean;
-    // (undocumented)
-    ngOnDestroy(): void;
-    // (undocumented)
-    ngOnInit(): void;
+    get isSmall(): boolean;
+    set isSmall(value: boolean);
     // (undocumented)
     open(): void;
     // (undocumented)
@@ -1177,9 +1177,9 @@ export class ClrAlert implements OnInit, OnDestroy {
         "_closedChanged": "clrAlertClosedChange";
     }, never, ["*"], false, never>;
     // (undocumented)
-    static ɵfac: i0.ɵɵFactoryDeclaration<ClrAlert, [null, null, {
+    static ɵfac: i0.ɵɵFactoryDeclaration<ClrAlert, [null, {
         optional: true;
-    }, null, null, null]>;
+    }, null]>;
 }
 
 // @public (undocumented)
@@ -1207,7 +1207,7 @@ export class ClrAlertModule {
 }
 
 // @public (undocumented)
-export class ClrAlerts implements AfterContentInit, OnDestroy {
+export class ClrAlerts implements OnDestroy {
     constructor(multiAlertService: MultiAlertService);
     get alerts(): ClrAlert[];
     // (undocumented)
@@ -1226,8 +1226,6 @@ export class ClrAlerts implements AfterContentInit, OnDestroy {
     set _inputCurrentIndex(index: number);
     // (undocumented)
     multiAlertService: MultiAlertService;
-    // (undocumented)
-    ngAfterContentInit(): void;
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
@@ -1249,7 +1247,7 @@ export class ClrAlerts implements AfterContentInit, OnDestroy {
 }
 
 // @public (undocumented)
-export class ClrAlertsPager implements OnInit, OnDestroy {
+export class ClrAlertsPager {
     constructor(multiAlertService: MultiAlertService, commonStrings: ClrCommonStringsService);
     // (undocumented)
     commonStrings: ClrCommonStringsService;
@@ -1265,10 +1263,6 @@ export class ClrAlertsPager implements OnInit, OnDestroy {
     multiAlertService: MultiAlertService;
     // (undocumented)
     protected get nextAlertAriaLabel(): string;
-    // (undocumented)
-    ngOnDestroy(): void;
-    // (undocumented)
-    ngOnInit(): void;
     // (undocumented)
     pageDown(): void;
     // (undocumented)
@@ -7017,7 +7011,7 @@ export class ClrSpinnerModule {
 }
 
 // @public (undocumented)
-export class ClrStackBlock implements OnInit {
+export class ClrStackBlock {
     constructor(parent: ClrStackBlock, commonStrings: ClrCommonStringsService);
     // (undocumented)
     addChild(): void;
@@ -7029,9 +7023,11 @@ export class ClrStackBlock implements OnInit {
     // (undocumented)
     commonStrings: ClrCommonStringsService;
     // (undocumented)
-    expandable: boolean;
+    get expandable(): boolean;
+    set expandable(value: boolean);
     // (undocumented)
-    expanded: boolean;
+    get expanded(): boolean;
+    set expanded(value: boolean);
     // (undocumented)
     expandedChange: EventEmitter<boolean>;
     // (undocumented)
@@ -7043,8 +7039,6 @@ export class ClrStackBlock implements OnInit {
     // (undocumented)
     get labelledById(): any;
     // (undocumented)
-    ngOnInit(): void;
-    // (undocumented)
     get onStackLabelFocus(): boolean;
     // (undocumented)
     protected preventDefaultIfNotInputEvent(event: Event): void;
@@ -7053,7 +7047,8 @@ export class ClrStackBlock implements OnInit {
     // (undocumented)
     set setChangedValue(value: boolean);
     // (undocumented)
-    stackBlockTitle: any;
+    get stackBlockTitle(): any;
+    set stackBlockTitle(value: any);
     // (undocumented)
     get tabIndex(): string | null;
     // (undocumented)
@@ -7062,6 +7057,10 @@ export class ClrStackBlock implements OnInit {
     uniqueId: string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrStackBlock, "clr-stack-block", never, {
+        "ariaLevel": {
+            "alias": "clrStackViewLevel";
+            "required": false;
+        };
         "expanded": {
             "alias": "clrSbExpanded";
             "required": false;
@@ -7070,17 +7069,13 @@ export class ClrStackBlock implements OnInit {
             "alias": "clrSbExpandable";
             "required": false;
         };
-        "ariaLevel": {
-            "alias": "clrStackViewLevel";
-            "required": false;
-        };
         "setChangedValue": {
             "alias": "clrSbNotifyChange";
             "required": false;
         };
     }, {
         "expandedChange": "clrSbExpandedChange";
-    }, ["stackBlockTitle"], ["clr-stack-label", "*", "clr-stack-block"], false, never>;
+    }, ["stackLabel"], ["clr-stack-label", "*", "clr-stack-block"], false, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrStackBlock, [{
         optional: true;
@@ -7132,12 +7127,9 @@ export class ClrStackViewCustomTags {
 }
 
 // @public (undocumented)
-export class ClrStackViewLabel implements OnInit {
-    // (undocumented)
-    get id(): string | null;
-    set id(val: string);
-    // (undocumented)
-    ngOnInit(): void;
+export class ClrStackViewLabel {
+    get id(): string;
+    set id(value: string | null | undefined);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrStackViewLabel, "clr-stack-label", never, {
         "id": {
