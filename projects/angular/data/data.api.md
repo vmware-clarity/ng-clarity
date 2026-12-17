@@ -1241,7 +1241,7 @@ export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, Af
     get _beginningOfExpandableContentAriaText(): string | null | undefined;
     set _beginningOfExpandableContentAriaText(value: string | null | undefined);
     // (undocumented)
-    cells: QueryList<ClrDatagridCell>;
+    readonly cells: Signal<readonly ClrDatagridCell[]>;
     columnAligned: boolean;
     // (undocumented)
     commonStrings: ClrCommonStringsService;
@@ -1254,7 +1254,6 @@ export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, Af
     expand: DatagridIfExpandService;
     // (undocumented)
     expandableRows: ExpandableRowsCount;
-    protected readonly hasCells: WritableSignal<boolean>;
     // (undocumented)
     ngAfterContentInit(): void;
     // (undocumented)
