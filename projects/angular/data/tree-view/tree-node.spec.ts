@@ -354,19 +354,16 @@ describe('Tree View', () => {
           expect(testContext.clarityElement.querySelector('.clr-treenode-spinner')).not.toBeNull();
         });
 
-        it('shows a spinner when isModelLoading is written, without changing the model', () => {
+        it('sets the model loading state when isModelLoading is written', () => {
           const model = testContext.clarityDirective._model;
           testContext.clarityDirective.isModelLoading = true;
-          expect(model.loading).toBe(false);
+          expect(model.loading).toBe(true);
           testContext.detectChanges();
           expect(testContext.clarityElement.querySelector('.clr-treenode-spinner')).not.toBeNull();
           testContext.clarityDirective.isModelLoading = false;
+          expect(model.loading).toBe(false);
           testContext.detectChanges();
           expect(testContext.clarityElement.querySelector('.clr-treenode-spinner')).toBeNull();
-          // The model's own loading state wins again once it changes.
-          model.loading = true;
-          expect(testContext.clarityDirective.isModelLoading).toBe(true);
-          model.loading = false;
         });
 
         it('replaces the caret with a spinner when the model is loading', () => {

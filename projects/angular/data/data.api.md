@@ -2371,6 +2371,14 @@ export abstract class TreeNodeModel<T> {
 }
 
 // @public (undocumented)
+export interface TreeRecursion<T> {
+    // (undocumented)
+    root: RecursiveTreeNodeModel<T>[];
+    // (undocumented)
+    template: TemplateRef<ClrRecursiveForOfContext<T>>;
+}
+
+// @public (undocumented)
 export class WrappedCell implements AfterViewInit, OnDestroy {
     // (undocumented)
     cellView: EmbeddedViewRef<null>;

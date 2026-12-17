@@ -11775,6 +11775,14 @@ export abstract class TreeNodeModel<T> {
 }
 
 // @public (undocumented)
+export interface TreeRecursion<T> {
+    // (undocumented)
+    root: RecursiveTreeNodeModel<T>[];
+    // (undocumented)
+    template: TemplateRef<ClrRecursiveForOfContext<T>>;
+}
+
+// @public (undocumented)
 export const treeViewIcon: IconShapeTuple;
 
 // @public (undocumented)

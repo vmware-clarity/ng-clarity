@@ -10,7 +10,7 @@ import { Injectable, Optional, signal, SkipSelf, TemplateRef } from '@angular/co
 import { RecursiveTreeNodeModel } from './models/recursive-tree-node.model';
 import { ClrRecursiveForOfContext } from './recursive-for-of';
 
-interface TreeRecursion<T> {
+export interface TreeRecursion<T> {
   template: TemplateRef<ClrRecursiveForOfContext<T>>;
   root: RecursiveTreeNodeModel<T>[];
 }
