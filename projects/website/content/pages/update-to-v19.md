@@ -202,6 +202,21 @@ compatible unless a subclass redeclares one of them as a field.
 `TreeNodeModel.loading$` is removed, use `loading`. `clrSelectedChange` no longer emits the current state when a node
 is created.
 
+## OnPush dropdown, signpost and tooltip
+
+The `ClrDropdown` constructor no longer takes the unused `ChangeDetectorRef` argument: a subclass passes `parent`,
+`popoverService`, `focusHandler` and `dropdownService` to `super()`. `ClrTooltipTrigger` no longer implements
+`OnDestroy`: remove `super.ngOnDestroy()` calls from subclasses.
+
+`ClrSignpostTrigger` no longer has `ariaControl`, `ariaExpanded` and `isOpen`, and `ClrTooltipTrigger` no longer has
+`ariaDescribedBy`. They only copied the open state and the content id for the host bindings, which now read them
+directly. Read the trigger's `aria-expanded`, `aria-controls` or `aria-describedby` attribute instead.
+
+These fields became accessors. This is source compatible unless a subclass redeclares one of them as a field:
+
+- `ClrSignpost`: `hideTrigger`, `signpostTriggerAriaLabel` and `useCustomTrigger`
+- `ClrSignpostContent.signpostCloseAriaLabel`
+
 ## Datagrid Filters (Addons)
 
 Three `DatagridFiltersStrings` keys from `@clr/addons/datagrid-filters` have been removed, because the filter bar no
