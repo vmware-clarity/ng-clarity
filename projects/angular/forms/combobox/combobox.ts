@@ -14,6 +14,7 @@ import {
   ChangeDetectorRef,
   Component,
   ContentChild,
+  contentChild,
   ElementRef,
   EventEmitter,
   Host,
@@ -29,11 +30,13 @@ import {
   QueryList,
   Renderer2,
   Self,
+  Signal,
+  signal,
   ViewChild,
   ViewChildren,
   ViewContainerRef,
 } from '@angular/core';
-import { ControlValueAccessor, NgControl } from '@angular/forms';
+import { AbstractControl, ControlValueAccessor, NgControl } from '@angular/forms';
 import { WrappedFormControl } from '@clr/angular/forms/common';
 import {
   ClrPopoverHostDirective,
@@ -61,6 +64,12 @@ import { ComboboxContainerService } from './providers/combobox-container.service
 import { COMBOBOX_FOCUS_HANDLER_PROVIDER, ComboboxFocusHandler } from './providers/combobox-focus-handler.service';
 import { OptionSelectionService } from './providers/option-selection.service';
 
+const NO_COMBOBOX_CONTROL_STATE: Pick<AbstractControl, 'disabled' | 'invalid' | 'touched'> = {
+  disabled: false,
+  invalid: false,
+  touched: false,
+};
+
 @Component({
   selector: 'clr-combobox',
   templateUrl: './combobox.html',
@@ -74,17 +83,15 @@ import { OptionSelectionService } from './providers/option-selection.service';
   hostDirectives: [ClrPopoverHostDirective],
   host: {
     '[class.clr-combobox]': 'true',
-    '[class.clr-combobox-disabled]': 'control?.disabled',
+    '[class.clr-combobox-disabled]': 'controlState().disabled',
   },
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrCombobox<T>
   extends WrappedFormControl<ClrComboboxContainer>
   implements ControlValueAccessor, LoadingListener, AfterContentInit
 {
-  @Input('placeholder') placeholder = '';
-
   @Output('clrInputChange') clrInputChange = new EventEmitter<string>(false);
   @Output('clrOpenChange') clrOpenChange = this.popoverService.openChange;
 
@@ -95,7 +102,6 @@ export class ClrCombobox<T>
 
   @ViewChild('textboxInput') textbox!: ElementRef<HTMLInputElement>;
   @ViewChild('trigger') trigger!: ElementRef<HTMLButtonElement>;
-  @ContentChild(ClrOptionSelected) optionSelected!: ClrOptionSelected<T>;
 
   @ViewChild('truncationButton') truncationButton!: ElementRef;
   @ViewChild('wrapper', { static: true }) wrapper!: ElementRef;
@@ -110,17 +116,23 @@ export class ClrCombobox<T>
   protected popoverType = ClrPopoverType.DROPDOWN;
 
   protected containerWidth: number | null = null;
-  protected selectionExpanded = false;
-  protected calculatedLimit: number | undefined;
-  protected shouldCalculate = true;
-  protected isTotalSelection = false;
+  // Backed by signals so the OnPush view follows them; the plain accessors keep the pre-signal member shapes.
+  private readonly _selectionExpanded = signal(false);
+  private readonly _calculatedLimit = signal<number | undefined>(undefined);
+  private readonly _shouldCalculate = signal(true);
+  private readonly _isTotalSelection = signal(false);
 
   private resizeObserver?: ResizeObserver;
   private readonly renderInjector = inject(Injector);
   private containerWidthChange = new Subject();
-  @ContentChild(ClrOptions) private options!: ClrOptions<T>;
+  // Signal queries, so this OnPush view follows projected content that is added or removed later.
+  private readonly options = contentChild<ClrOptions<T>>(ClrOptions);
+  private readonly _optionSelected = signal<ClrOptionSelected<T> | undefined>(undefined);
+  private readonly _placeholder = signal('');
 
-  private _searchText = '';
+  private readonly _controlState = signal(NO_COMBOBOX_CONTROL_STATE);
+
+  private readonly _searchText = signal('');
   private onTouchedCallback?: () => any;
   private onChangeCallback?: (model: T | T[] | null | undefined) => any;
 
@@ -149,6 +161,22 @@ export class ClrCombobox<T>
 
     // default to SingleSelectComboboxModel, in case the optional input [ClrMulti] isn't used
     this.multiSelect = false;
+  }
+
+  @Input('placeholder')
+  get placeholder(): string {
+    return this._placeholder();
+  }
+  set placeholder(placeholder: string) {
+    this._placeholder.set(placeholder);
+  }
+
+  @ContentChild(ClrOptionSelected)
+  get optionSelected(): ClrOptionSelected<T> | undefined {
+    return this._optionSelected();
+  }
+  set optionSelected(optionSelected: ClrOptionSelected<T> | undefined) {
+    this._optionSelected.set(optionSelected);
   }
 
   @Input({ alias: 'showSelectAll', transform: booleanAttribute })
@@ -203,15 +231,15 @@ export class ClrCombobox<T>
   }
 
   get searchText(): string {
-    return this._searchText;
+    return this._searchText();
   }
   set searchText(text: string) {
     // if input text has changed since last time, fire a change event so application can react to it
-    if (text !== this._searchText) {
+    if (text !== this._searchText()) {
       if (this.popoverService.open) {
         this.optionSelectionService.showAllOptions = false;
       }
-      this._searchText = text;
+      this._searchText.set(text);
       this.clrInputChange.emit(this.searchText);
     }
     // We need to trigger this even if unchanged, so the option-items directive will update its list
@@ -231,12 +259,12 @@ export class ClrCombobox<T>
     return (this.optionSelectionService.selectionModel as MultiSelectComboboxModel<T>).model;
   }
 
-  get ariaControls(): string {
-    return this.options?.optionsId;
+  get ariaControls(): string | undefined {
+    return this.options()?.optionsId;
   }
 
-  get ariaOwns(): string {
-    return this.options?.optionsId;
+  get ariaOwns(): string | undefined {
+    return this.options()?.optionsId;
   }
 
   get ariaDescribedBySelection(): string {
@@ -271,6 +299,41 @@ export class ClrCombobox<T>
     );
   }
 
+  protected get selectionExpanded(): boolean {
+    return this._selectionExpanded();
+  }
+  protected set selectionExpanded(value: boolean) {
+    this._selectionExpanded.set(value);
+  }
+
+  protected get calculatedLimit(): number | undefined {
+    return this._calculatedLimit();
+  }
+  protected set calculatedLimit(value: number | undefined) {
+    this._calculatedLimit.set(value);
+  }
+
+  protected get shouldCalculate(): boolean {
+    return this._shouldCalculate();
+  }
+  protected set shouldCalculate(value: boolean) {
+    this._shouldCalculate.set(value);
+  }
+
+  protected get isTotalSelection(): boolean {
+    return this._isTotalSelection();
+  }
+  protected set isTotalSelection(value: boolean) {
+    this._isTotalSelection.set(value);
+  }
+
+  /**
+   * The state of this element's own control, with or without a container.
+   */
+  protected get controlState(): Signal<Pick<AbstractControl, 'disabled' | 'invalid' | 'touched'>> {
+    return this._controlState.asReadonly();
+  }
+
   private get disabled() {
     return this.control?.disabled;
   }
@@ -301,6 +364,13 @@ export class ClrCombobox<T>
     }
   }
 
+  override ngDoCheck() {
+    super.ngDoCheck();
+    // Angular keeps the control's status and touched state in signals that NgControlStatus binds on this element,
+    // so every change to them, `emitEvent: false` included, refreshes the host view and runs this check.
+    this.refreshControlState();
+  }
+
   override ngOnDestroy(): void {
     super.ngOnDestroy();
     if (this.resizeObserver) {
@@ -321,7 +391,7 @@ export class ClrCombobox<T>
       const multiModel: T[] = this.optionSelectionService.selectionModel.model as T[];
       switch (event.key) {
         case Keys.Backspace:
-          if (!this._searchText.length) {
+          if (!this.searchText.length) {
             if (multiModel && multiModel.length > 0) {
               const lastItem: T = multiModel[multiModel.length - 1];
               this.control?.control?.markAsTouched();
@@ -332,11 +402,11 @@ export class ClrCombobox<T>
         case Keys.Enter:
           if (
             this.editable &&
-            this._searchText.length > 0 &&
-            this.options.emptyOptions &&
+            this.searchText.length > 0 &&
+            this.options()?.emptyOptions &&
             this.optionSelectionService.editableResolver
           ) {
-            const parsedInput = this.optionSelectionService.editableResolver(this._searchText);
+            const parsedInput = this.optionSelectionService.editableResolver(this.searchText);
             this.control?.control?.markAsTouched();
             this.optionSelectionService.select(parsedInput);
             this.searchText = '';
@@ -366,7 +436,7 @@ export class ClrCombobox<T>
   }
 
   onBlur(event: FocusEvent) {
-    if (!event.relatedTarget || !this.options.el?.nativeElement.contains(event.relatedTarget as Node)) {
+    if (!event.relatedTarget || !this.options()?.el.nativeElement.contains(event.relatedTarget as Node)) {
       this.onTouchedCallback?.();
       this.triggerValidation();
       this.focused = false;
@@ -385,10 +455,10 @@ export class ClrCombobox<T>
     if (
       this.editable &&
       !this.multiSelect &&
-      this.options.emptyOptions &&
+      this.options()?.emptyOptions &&
       this.optionSelectionService.editableResolver
     ) {
-      const parsedInput = this.optionSelectionService.editableResolver(this._searchText);
+      const parsedInput = this.optionSelectionService.editableResolver(this.searchText);
       this.optionSelectionService.setSelectionValue(parsedInput);
     }
   }
@@ -419,7 +489,7 @@ export class ClrCombobox<T>
 
   getActiveDescendant() {
     const model = this.focusHandler.pseudoFocus.model;
-    return model ? model.id : this.options?.noResultsElementId;
+    return model ? model.id : this.options()?.noResultsElementId;
   }
 
   setDisabledState(): void {
@@ -437,7 +507,7 @@ export class ClrCombobox<T>
   }
 
   toggleSelectionExpand() {
-    this.selectionExpanded = !this.selectionExpanded;
+    this._selectionExpanded.update(expanded => !expanded);
     if (this.selectionExpanded) {
       this.applyLimit(this.multiSelectModel?.length);
     } else {
@@ -474,8 +544,23 @@ export class ClrCombobox<T>
     this.resizeObserver.observe(this.wrapper.nativeElement);
   }
 
+  private refreshControlState() {
+    const control = this.control?.control;
+    if (!control) {
+      return;
+    }
+    const current = this._controlState();
+    if (
+      current.disabled !== control.disabled ||
+      current.invalid !== control.invalid ||
+      current.touched !== control.touched
+    ) {
+      this._controlState.set({ disabled: control.disabled, invalid: control.invalid, touched: control.touched });
+    }
+  }
+
   private calculateLimit() {
-    this.shouldCalculate = true;
+    this._shouldCalculate.set(true);
     this.cdr.detectChanges();
     if (!this.calculationPills || this.calculationPills.length === 0) {
       this.applyLimit();
@@ -505,34 +590,32 @@ export class ClrCombobox<T>
 
   private applyLimit(limit?: number) {
     this.zone.run(() => {
-      this.calculatedLimit = limit === 0 ? 1 : limit;
-      this.shouldCalculate = false;
-      this.cdr.markForCheck();
+      this._calculatedLimit.set(limit === 0 ? 1 : limit);
+      this._shouldCalculate.set(false);
     });
   }
 
   private updateTotalSelection() {
     if (!this.multiSelect || !this.multiSelectModel?.length) {
-      this.isTotalSelection = false;
+      this._isTotalSelection.set(false);
       return;
     }
     // Skip recalculation when items are filtered to zero (e.g. "no results")
     // to prevent pills from flashing while typing in the search input.
-    if (!this.options?.items?.length) {
+    const options = this.options()?.items;
+    if (!options?.length) {
       return;
     }
-    this.isTotalSelection = this.optionSelectionService.containsAll(this.options.items.map(option => option.value));
+    this._isTotalSelection.set(this.optionSelectionService.containsAll(options.map(option => option.value)));
   }
 
   private initializeSubscriptions(): void {
-    this.subscriptions.push(this.focusHandler.pseudoFocus.focusChanged.subscribe(() => this.cdr.markForCheck()));
-
     this.subscriptions.push(
       this.optionSelectionService.selectionChanged.subscribe((newSelection: ComboboxModel<T>) => {
         this.updateInputValue(newSelection);
         if (newSelection.isEmpty()) {
-          this.selectionExpanded = false;
-          this.isTotalSelection = false;
+          this._selectionExpanded.set(false);
+          this._isTotalSelection.set(false);
         } else {
           if (!this.multiSelect) {
             this.popoverService.open = false;
@@ -555,7 +638,6 @@ export class ClrCombobox<T>
 
     this.subscriptions.push(
       this.popoverService.openChange.subscribe(open => {
-        this.cdr.markForCheck();
         if (this.editable && !this.multiSelect) {
           if (this.searchText) {
             this.optionSelectionService.showAllOptions = false;
