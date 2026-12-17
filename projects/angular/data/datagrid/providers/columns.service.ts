@@ -8,7 +8,7 @@
 import { computed, Injectable, signal } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
-import { ALL_COLUMN_CHANGES } from '../enums/column-changes.enum';
+import { ALL_COLUMN_CHANGES, DatagridColumnChanges } from '../enums/column-changes.enum';
 import { ColumnState, ColumnStateDiff } from '../interfaces/column-state.interface';
 
 @Injectable()
@@ -25,25 +25,8 @@ export class ColumnsService {
   /** The state of every column, for the views that show it. */
   private readonly states = signal<ColumnState[]>([]);
 
-  /**
-   * Which column is where, and whether it is hidden and pinned. Unlike the states, it doesn't change when a column is
-   * resized.
-   */
-  private readonly layout = computed(
-    () =>
-      this.states().map((state, index) => ({
-        column: this.columns[index],
-        hidden: !!state.hidden,
-        pinned: !!state.pinned,
-      })),
-    {
-      equal: (a, b) =>
-        a.length === b.length &&
-        a.every(
-          (entry, i) => entry.column === b[i].column && entry.hidden === b[i].hidden && entry.pinned === b[i].pinned
-        ),
-    }
-  );
+  /** Changes when a column is added, removed, moved, pinned or hidden, but not when one is resized. */
+  private readonly layoutChange = signal(0);
 
   private readonly _hasHideableColumns = computed(() => this.states().some(state => state.hideable));
 
@@ -60,7 +43,8 @@ export class ColumnsService {
   }
 
   get hasPinnedColumns(): boolean {
-    return this.layout().some(column => column.pinned);
+    this.layoutChange();
+    return this.columns.some(column => column.value.pinned);
   }
 
   /**
@@ -69,16 +53,19 @@ export class ColumnsService {
    * row detail use to decide which views belong in the static container.
    */
   isPinned(columnIndex: number): boolean {
-    return !!this.layout()[columnIndex]?.pinned;
+    this.layoutChange();
+    return !!this.columns[columnIndex]?.value.pinned;
   }
 
   isHidden(columnIndex: number): boolean {
-    return !!this.layout()[columnIndex]?.hidden;
+    this.layoutChange();
+    return !!this.columns[columnIndex]?.value.hidden;
   }
 
   /** The column at the given index, for the views that have to follow when the columns are reordered. */
   columnAt(columnIndex: number): BehaviorSubject<ColumnState> | undefined {
-    return this.layout()[columnIndex]?.column;
+    this.layoutChange();
+    return this.columns[columnIndex];
   }
 
   setColumn(index: number, column: BehaviorSubject<ColumnState>) {
@@ -126,11 +113,14 @@ export class ColumnsService {
   emitStateChange(column: BehaviorSubject<ColumnState>, diff: ColumnStateDiff) {
     const changedState = { ...column.value, ...diff };
     column.next(changedState);
-    this.publish();
+    this.publish(diff.changes?.every(change => change === DatagridColumnChanges.WIDTH));
     this.columnsStateChange.next(changedState);
   }
 
-  private publish() {
+  private publish(resizeOnly = false) {
     this.states.set(this.columns.map(column => column.value));
+    if (!resizeOnly) {
+      this.layoutChange.update(count => count + 1);
+    }
   }
 }
