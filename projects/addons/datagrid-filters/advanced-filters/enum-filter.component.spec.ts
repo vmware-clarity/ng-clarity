@@ -239,7 +239,7 @@ describe('EnumFilterComponent', () => {
       expect(component.filteredOptions[0].data.value).toBe('Alert');
     });
 
-    it('should filter options by key', async () => {
+    it('shows and highlights a key that matches when its label does not', async () => {
       enterSearch('gree'); // matches 'green'
 
       await vi.advanceTimersByTimeAsync(200);
@@ -247,10 +247,77 @@ describe('EnumFilterComponent', () => {
 
       expect(component.filteredOptions.length).toBe(1);
       expect(component.filteredOptions[0].data.key).toBe('green');
+      renderFixture(fixture);
+      const mark: HTMLElement = fixture.nativeElement.querySelector('.enum-options mark');
+      expect(mark.textContent).toBe('gree');
+      expect(mark.closest('label')?.textContent?.trim()).toBe('Normal (green)');
+    });
+
+    it('shows label matches ahead of key-only matches and keeps their original selection indexes', async () => {
+      const values = new Map([
+        ['red', 'Alert'],
+        ['infrared', 'Infrared'],
+        ['color', 'Dark red'],
+      ]);
+      fixture.componentRef.setInput(
+        'filterProperty',
+        new EnumPropertyDefinition(propertyDisplayName, property, values, false, true)
+      );
+      renderFixture(fixture);
+
+      enterSearch('red');
+      await vi.advanceTimersByTimeAsync(250);
+      renderFixture(fixture);
+
+      const host: HTMLElement = fixture.nativeElement;
+      const labels = Array.from(host.querySelectorAll<HTMLLabelElement>('.enum-options clr-checkbox-wrapper label'));
+      const optionLabels = labels.slice(1);
+      expect(optionLabels.map(label => label.textContent?.trim())).toEqual(['Infrared', 'Dark red', 'Alert (red)']);
+      expect(optionLabels.map(label => label.querySelector('mark')?.textContent)).toEqual(['red', 'red', 'red']);
+      optionLabels[0].control?.click();
+      expect(component.optionsFormArray.at(1).value).toBe(true);
+    });
+
+    it('highlights every literal match in a checkbox label and preserves its original text', async () => {
+      const label = 'Alert.VM and Info.vm';
+      const values = new Map([
+        ['event', label],
+        ['other', 'AlertXVM'],
+      ]);
+      fixture.componentRef.setInput(
+        'filterProperty',
+        new EnumPropertyDefinition(propertyDisplayName, property, values, false, true)
+      );
+      renderFixture(fixture);
+
+      enterSearch('.vM');
+      await vi.advanceTimersByTimeAsync(250);
+      renderFixture(fixture);
+
+      const host: HTMLElement = fixture.nativeElement;
+      const matches = Array.from(host.querySelectorAll('clr-checkbox-wrapper label mark'));
+      expect(matches.map(mark => mark.textContent)).toEqual(['.VM', '.vm']);
+      expect(matches[0].closest('label')?.textContent?.trim()).toBe(label);
+    });
+
+    it('highlights the original characters in a radio label after a case expansion', async () => {
+      fixture.componentRef.setInput(
+        'filterProperty',
+        new EnumPropertyDefinition(propertyDisplayName, property, new Map([['city', 'İstanbul']]), true, true)
+      );
+      renderFixture(fixture);
+
+      enterSearch('STAN');
+      await vi.advanceTimersByTimeAsync(250);
+      renderFixture(fixture);
+
+      const mark: HTMLElement = fixture.nativeElement.querySelector('clr-radio-wrapper label mark');
+      expect(mark.textContent).toBe('stan');
+      expect(mark.closest('label')?.textContent?.trim()).toBe('İstanbul');
     });
 
     it('should clear search and restore full list', async () => {
-      enterSearch('alert');
+      enterSearch('gree');
       await vi.advanceTimersByTimeAsync(250);
       expect(component.filteredOptions.length).toBe(1);
 
@@ -260,6 +327,9 @@ describe('EnumFilterComponent', () => {
 
       expect(component.enumFilterForm.get('searchTerm')?.value).toBe('');
       expect(component.filteredOptions.length).toBe(3);
+      renderFixture(fixture);
+      expect(fixture.nativeElement.querySelector('.enum-options mark')).toBeNull();
+      expect(fixture.nativeElement.textContent).not.toContain('Normal (green)');
     });
   });
 

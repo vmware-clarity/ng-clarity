@@ -10,6 +10,12 @@
   text-align: left;
 }
 
+mark {
+  background-color: var(--cds-global-color-yellow-100);
+  color: var(--cds-global-color-gray-900);
+  border-radius: var(--cds-alias-object-border-radius-100);
+}
+
 .enum-filter-wrapper {
   display: flex;
   flex-direction: column;

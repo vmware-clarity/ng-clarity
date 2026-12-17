@@ -27,6 +27,12 @@ import {
   PropertyPredicate,
 } from '../model/datagrid-filters.interfaces';
 
+interface EnumFilterOption {
+  data: EnumPropertyData;
+  index: number;
+  labelParts: { text: string; match: boolean }[];
+}
+
 /**
  * Enum filter component collects filtering criteria for enum based properties
  *
@@ -57,7 +63,7 @@ export class EnumFilterComponent implements OnInit, OnChanges {
 
   enumFilterForm!: FormGroup;
   optionsData: EnumPropertyData[] = [];
-  filteredOptions: { data: EnumPropertyData; index: number }[] = [];
+  filteredOptions: EnumFilterOption[] = [];
   enumOperators = [ComparisonOperator.DoesNotEqual, ComparisonOperator.Equals];
   isProcessing = false;
   searchResultsLen = 0;
@@ -82,7 +88,7 @@ export class EnumFilterComponent implements OnInit, OnChanges {
     return this.enumFilterForm?.controls.options as FormArray;
   }
 
-  trackByFilteredOption(_index: number, item: { data: EnumPropertyData; index: number }): number {
+  trackByFilteredOption(_index: number, item: EnumFilterOption): number {
     return item.index;
   }
 
@@ -224,19 +230,78 @@ export class EnumFilterComponent implements OnInit, OnChanges {
 
   private performSearch(term = ''): void {
     const normalizedTerm = term.toLowerCase();
+    const labelMatches: { data: EnumPropertyData; index: number }[] = [];
+    const keyMatches: typeof labelMatches = [];
 
-    const allMatches = this.optionsData
-      .map((data, index) => ({ data, index }))
-      .filter(
-        item =>
-          !normalizedTerm ||
-          item.data.value.toLowerCase().includes(normalizedTerm) ||
-          item.data.key.toLowerCase().includes(normalizedTerm)
-      );
+    for (const [index, data] of this.optionsData.entries()) {
+      if (!normalizedTerm || data.value.toLowerCase().includes(normalizedTerm)) {
+        labelMatches.push({ data, index });
+      } else if (data.key.toLowerCase().includes(normalizedTerm)) {
+        keyMatches.push({ data, index });
+      }
+    }
 
-    this.searchResultsLen = allMatches.length;
-    this.filteredOptions = allMatches.slice(0, this.#maxShownItems);
+    this.searchResultsLen = labelMatches.length + keyMatches.length;
+    const visibleLabels = labelMatches.slice(0, this.#maxShownItems);
+    const visibleKeys = keyMatches.slice(0, this.#maxShownItems - visibleLabels.length);
+    this.filteredOptions = [
+      ...visibleLabels.map(item => ({
+        ...item,
+        labelParts: this.getLabelParts(item.data.value, normalizedTerm),
+      })),
+      ...visibleKeys.map(item => ({
+        ...item,
+        labelParts: [
+          { text: `${item.data.value} (`, match: false },
+          ...this.getLabelParts(item.data.key, normalizedTerm),
+          { text: ')', match: false },
+        ],
+      })),
+    ];
     this.cdr.markForCheck();
+  }
+
+  private getLabelParts(text: string, searchTerm: string): EnumFilterOption['labelParts'] {
+    const normalizedText = text.toLowerCase();
+    let matchIndex = searchTerm ? normalizedText.indexOf(searchTerm) : -1;
+    if (matchIndex === -1) {
+      return [{ text, match: false }];
+    }
+
+    // Lowercasing can expand a character (for example, İ to i + combining dot).
+    // Map normalized indexes back to the original text when its length changes.
+    const offsets: { start: number; end: number }[] = [];
+    if (normalizedText.length !== text.length) {
+      let start = 0;
+      for (const character of text) {
+        const end = start + character.length;
+        const normalizedLength = character.toLowerCase().length;
+        for (let i = 0; i < normalizedLength; i++) {
+          offsets.push({ start, end });
+        }
+        start = end;
+      }
+    }
+
+    const parts: EnumFilterOption['labelParts'] = [];
+    let cursor = 0;
+    while (matchIndex !== -1) {
+      const matchEnd = matchIndex + searchTerm.length;
+      const start = offsets[matchIndex]?.start ?? matchIndex;
+      const end = offsets[matchEnd - 1]?.end ?? matchEnd;
+      if (start > cursor) {
+        parts.push({ text: text.slice(cursor, start), match: false });
+      }
+      if (end > cursor) {
+        parts.push({ text: text.slice(Math.max(start, cursor), end), match: true });
+        cursor = end;
+      }
+      matchIndex = normalizedText.indexOf(searchTerm, matchEnd);
+    }
+    if (cursor < text.length) {
+      parts.push({ text: text.slice(cursor), match: false });
+    }
+    return parts;
   }
 
   private updateSelectedCount(): void {
