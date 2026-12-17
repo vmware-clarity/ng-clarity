@@ -1651,7 +1651,7 @@ export enum ClrSelectedState {
 }
 
 // @public (undocumented)
-export class ClrStackBlock implements OnInit {
+export class ClrStackBlock {
     constructor(parent: ClrStackBlock, commonStrings: ClrCommonStringsService);
     // (undocumented)
     addChild(): void;
@@ -1664,9 +1664,11 @@ export class ClrStackBlock implements OnInit {
     // (undocumented)
     commonStrings: ClrCommonStringsService;
     // (undocumented)
-    expandable: boolean;
+    get expandable(): boolean;
+    set expandable(value: boolean);
     // (undocumented)
-    expanded: boolean;
+    get expanded(): boolean;
+    set expanded(value: boolean);
     // (undocumented)
     expandedChange: EventEmitter<boolean>;
     // (undocumented)
@@ -1678,8 +1680,6 @@ export class ClrStackBlock implements OnInit {
     // (undocumented)
     get labelledById(): any;
     // (undocumented)
-    ngOnInit(): void;
-    // (undocumented)
     get onStackLabelFocus(): boolean;
     // (undocumented)
     protected preventDefaultIfNotInputEvent(event: Event): void;
@@ -1688,7 +1688,8 @@ export class ClrStackBlock implements OnInit {
     // (undocumented)
     set setChangedValue(value: boolean);
     // (undocumented)
-    stackBlockTitle: any;
+    get stackBlockTitle(): any;
+    set stackBlockTitle(value: any);
     // (undocumented)
     get tabIndex(): string | null;
     // (undocumented)
@@ -1697,6 +1698,10 @@ export class ClrStackBlock implements OnInit {
     uniqueId: string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrStackBlock, "clr-stack-block", never, {
+        "ariaLevel": {
+            "alias": "clrStackViewLevel";
+            "required": false;
+        };
         "expanded": {
             "alias": "clrSbExpanded";
             "required": false;
@@ -1705,17 +1710,13 @@ export class ClrStackBlock implements OnInit {
             "alias": "clrSbExpandable";
             "required": false;
         };
-        "ariaLevel": {
-            "alias": "clrStackViewLevel";
-            "required": false;
-        };
         "setChangedValue": {
             "alias": "clrSbNotifyChange";
             "required": false;
         };
     }, {
         "expandedChange": "clrSbExpandedChange";
-    }, ["stackBlockTitle"], ["clr-stack-label", "*", "clr-stack-block"], false, never>;
+    }, ["stackLabel"], ["clr-stack-label", "*", "clr-stack-block"], false, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrStackBlock, [{
         optional: true;
@@ -1767,12 +1768,9 @@ export class ClrStackViewCustomTags {
 }
 
 // @public (undocumented)
-export class ClrStackViewLabel implements OnInit {
-    // (undocumented)
-    get id(): string | null;
-    set id(val: string);
-    // (undocumented)
-    ngOnInit(): void;
+export class ClrStackViewLabel {
+    get id(): string;
+    set id(value: string | null | undefined);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrStackViewLabel, "clr-stack-label", never, {
         "id": {

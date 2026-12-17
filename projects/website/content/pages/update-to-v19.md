@@ -137,6 +137,58 @@ This affects:
 - `ClrHeader.toggleNav(navLevel)` has been removed. Use `openNav(navLevel)` to open a navigation level,
   and `ResponsiveNavigationService` to close it (for example `closeAllNavs()`).
 - `clr-combobox` no longer adds the `aria-required` class on its host. It had no styles.
+- `ClrRangeContainer` no longer takes the `renderer` and `idService` constructor parameters.
+  Subclasses pass the first three parameters to `super()`.
+
+## OnPush header
+
+`ClrHeader` no longer implements `OnDestroy`: it holds no subscription. Remove `super.ngOnDestroy()` calls from
+subclasses. `ClrHeader.openNavLevel` is read-only. Use `openNav(navLevel)` or `closeOpenNav()` to open or close a nav level.
+`ClrNavLevel.closeButtonAriaLabel` became an accessor, so a subclass can no longer redeclare it as a field.
+
+## OnPush breadcrumbs, label and progress bar
+
+`clr-breadcrumbs` no longer checks its `items` for changes made in place (`push`, `splice` or editing an item). Assign a
+new array, through the binding or the component instance, so the view updates. The protected `ClrBreadcrumbs.limit`
+field has been removed.
+
+These fields became accessors. This is source compatible unless a subclass redeclares one of them as a field:
+
+- `ClrBreadcrumbs`: `items` and `isExpanded`
+- `ClrLabel`: `badgeText` and `textContent`
+- `ClrProgressBar`: `max`, `displayval` and `value`
+
+## OnPush button group and loading button
+
+The button group arranges its buttons from their `clrInMenu` input, so the following members have been removed:
+
+- `ClrButtonGroup.rearrangeButton()` and the `buttonGroupNewService` constructor argument and property
+- The `buttonInGroupService` constructor argument and property of `ClrButton`, and `ClrButton.ngAfterViewInit()`
+
+`ClrButtonGroup.inlineButtons` and `menuButtons` are read-only: they follow the projected buttons. These fields became
+accessors, which is source compatible unless a subclass redeclares one of them as a field:
+
+- `ClrButton`: `loading` and `routerLinkActiveClasses`
+- `ClrButtonGroup.clrToggleButtonAriaLabel`
+- `ClrLoadingButton`: `disabled` and `state`
+
+## OnPush vertical nav
+
+The `ClrVerticalNavLink` constructor no longer takes the unused `ChangeDetectorRef` argument. A subclass passes only the
+host `ElementRef` and the `VerticalNavGroupService` to `super()`. `ClrVerticalNav.toggleLabel` became an accessor. This
+is source compatible unless a subclass redeclares it as a field.
+
+## OnPush alert
+
+The `ClrAlert` constructor no longer takes the unused `ChangeDetectorRef`, `Renderer2` and `ElementRef` arguments, and
+`ClrAlert` no longer implements `OnInit` and `OnDestroy`. A subclass passes only `AlertIconAndTypesService`,
+`MultiAlertService` and `ClrCommonStringsService` to `super()`, and drops `super.ngOnInit()` and `super.ngOnDestroy()`
+calls. `closable`, `_closed`, `clrCloseButtonAriaLabel`, `isAppLevel` and `isSmall` became accessors. This is source
+compatible unless a subclass redeclares one of them as a field.
+
+`ClrAlerts` no longer implements `AfterContentInit`, and `ClrAlertsPager` no longer implements `OnInit` and
+`OnDestroy`; a subclass drops the matching `super` calls. Their `clrCurrentAlertChange` and `clrCurrentAlertIndexChange`
+outputs now emit after change detection instead of synchronously.
 
 ## OnPush tree view
 
