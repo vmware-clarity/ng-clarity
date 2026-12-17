@@ -272,12 +272,28 @@ export class ClrWizardPage implements OnInit {
    */
   @ContentChild(ClrWizardPageHeaderActions, { static: true }) _headerActions!: ClrWizardPageHeaderActions;
 
-  // The stepnav and the buttons show these, so they are signals.
   private readonly pageId = signal<any>((wizardPageIndex++).toString());
+
+  /**
+   *
+   * @memberof WizardPage
+   *
+   */
   private readonly _nextStepDisabled = signal(false);
+
+  /**
+   *
+   * @memberof WizardPage
+   *
+   */
   private readonly _previousStepDisabled = signal(false);
+
+  /**
+   *
+   * @memberof WizardPage
+   *
+   */
   private readonly _hasError = signal(false);
-  private readonly _complete = signal(false);
 
   /**
    *
@@ -292,6 +308,13 @@ export class ClrWizardPage implements OnInit {
    *
    */
   private _stopNext = false;
+
+  /**
+   *
+   * @memberof WizardPage
+   *
+   */
+  private readonly _complete = signal(false);
 
   /**
    * Creates an instance of ClrWizardPage.

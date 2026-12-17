@@ -131,6 +131,9 @@ export class WizardNavigationService implements OnDestroy {
   wizardHasAltNext = false;
 
   // Views read these, so they are signals: a change refreshes the OnPush views that show it.
+  /**
+   * @memberof WizardNavigationService
+   */
   private readonly _currentPage = signal<ClrWizardPage | null>(null);
   private readonly _stopNavigation = signal(false);
   private readonly _disableStepnav = signal(false);

@@ -9,17 +9,10 @@ import { signal } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 
 export class PageCollectionMock {
-  private readonly previousCompleted = signal(true);
+  readonly _previousPageIsCompleted = signal(true);
 
   private _pagesReset = new Subject<boolean>();
   private _stepItemIdWasCalled = false;
-
-  get _previousPageIsCompleted(): boolean {
-    return this.previousCompleted();
-  }
-  set _previousPageIsCompleted(value: boolean) {
-    this.previousCompleted.set(value);
-  }
 
   get pagesReset(): Observable<boolean> {
     return this._pagesReset.asObservable();
@@ -35,6 +28,6 @@ export class PageCollectionMock {
   }
 
   previousPageIsCompleted(_page: any = null): boolean {
-    return this._previousPageIsCompleted;
+    return this._previousPageIsCompleted();
   }
 }

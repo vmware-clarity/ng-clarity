@@ -14,7 +14,6 @@ import {
   OnDestroy,
   QueryList,
   signal,
-  untracked,
   ViewChildren,
 } from '@angular/core';
 import { startWith, Subscription } from 'rxjs';
@@ -89,8 +88,11 @@ export class ClrWizardStepnav implements OnDestroy {
   ) {
     // Runs after render in the browser, and again when the layout changes.
     afterRenderEffect(() => {
-      const horizontal = this.stepnavLayout === ClrWizardStepnavLayout.HORIZONTAL;
-      untracked(() => (horizontal ? this.observeScrolling() : this.stopObservingScrolling()));
+      if (this.stepnavLayout === ClrWizardStepnavLayout.HORIZONTAL) {
+        this.observeScrolling();
+      } else {
+        this.stopObservingScrolling();
+      }
     });
   }
 

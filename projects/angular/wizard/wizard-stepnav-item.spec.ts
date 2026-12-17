@@ -242,7 +242,7 @@ describe('New Wizard Tests', () => {
         it('should update false/true when previous page is updated', () => {
           // default in the mock returns true
           expect(testItemComponent.canNavigate, 'inits as true').toBe(true);
-          pageCollection._previousPageIsCompleted = false;
+          pageCollection._previousPageIsCompleted.set(false);
           expect(testItemComponent.canNavigate, 'changed to false, returns false').toBe(false);
         });
 

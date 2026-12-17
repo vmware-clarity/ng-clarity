@@ -128,6 +128,7 @@ class LatePagesInPageHost {
 }
 
 @Component({
+  selector: 'late-pages-modal-host',
   template: latePagesTemplate(false),
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: false,

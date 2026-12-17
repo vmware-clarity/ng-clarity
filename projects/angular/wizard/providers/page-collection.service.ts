@@ -34,12 +34,14 @@ import { ClrWizardPage } from '../wizard-page';
  */
 @Injectable()
 export class PageCollectionService {
+  // The wizard assigns the same QueryList again when it changes, so every set must notify.
+  private readonly _pages = signal<QueryList<ClrWizardPage> | undefined>(undefined, { equal: () => false });
+
+  /**
+   *
+   * @memberof PageCollectionService
+   */
   private _pagesReset = new Subject<boolean>();
-
-  private _pages!: QueryList<ClrWizardPage>;
-
-  // The pages in order. A signal, so the stepnav and buttons refresh when pages are added or removed.
-  private readonly pageList = signal<ClrWizardPage[]>([]);
 
   /**
    * A reference to the Wizard.pages QueryList.
@@ -49,11 +51,10 @@ export class PageCollectionService {
    * @memberof PageCollectionService
    */
   get pages(): QueryList<ClrWizardPage> {
-    return this._pages;
+    return this._pages() as QueryList<ClrWizardPage>;
   }
   set pages(pages: QueryList<ClrWizardPage>) {
-    this._pages = pages;
-    this.pageList.set(pages ? pages.toArray() : []);
+    this._pages.set(pages);
   }
 
   /**
@@ -64,8 +65,7 @@ export class PageCollectionService {
    * @memberof PageCollectionService
    */
   get pagesAsArray(): ClrWizardPage[] {
-    // a copy, so a consumer mutating the result cannot corrupt the shared snapshot
-    return [...this.pageList()];
+    return this.pages ? this.pages.toArray() : [];
   }
 
   /**
@@ -74,7 +74,7 @@ export class PageCollectionService {
    * @memberof PageCollectionService
    */
   get pagesCount(): number {
-    return this.pageList().length;
+    return this.pages ? this.pages.length : 0;
   }
 
   /**
