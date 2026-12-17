@@ -27,9 +27,9 @@ import { SignpostIdService } from './providers/signpost-id.service';
   selector: '[clrSignpostTrigger]',
   host: {
     class: 'signpost-trigger',
-    '[attr.aria-expanded]': 'ariaExpanded',
+    '[attr.aria-expanded]': 'popoverService.open',
     '[attr.aria-controls]': 'ariaControl',
-    '[class.active]': 'isOpen',
+    '[class.active]': 'popoverService.open',
   },
   standalone: false,
 })
@@ -42,17 +42,15 @@ import { SignpostIdService } from './providers/signpost-id.service';
  *
  */
 export class ClrSignpostTrigger implements OnDestroy {
-  // Writable like the plain fields they replace. Each follows its source signal and keeps a value
-  // that is assigned directly until the source changes again.
-  private readonly isOpenState = linkedSignal(() => this.popoverService.open);
-  private readonly ariaExpandedState = linkedSignal(() => this.popoverService.open);
+  // Writable like the plain field it replaces: follows the content id and keeps a value
+  // that is assigned directly until the id changes again.
   private readonly ariaControlState = linkedSignal<string | undefined>(() => this.signpostIdService.id());
 
   private document: Document;
   private subscription: Subscription | undefined;
 
   constructor(
-    private popoverService: ClrPopoverService,
+    protected popoverService: ClrPopoverService,
     private el: ElementRef<HTMLElement>,
     private signpostIdService: SignpostIdService,
     private signpostFocusManager: SignpostFocusManager,
@@ -60,20 +58,6 @@ export class ClrSignpostTrigger implements OnDestroy {
     @Inject(PLATFORM_ID) private platformId: any
   ) {
     this.document = document;
-  }
-
-  get isOpen(): boolean {
-    return this.isOpenState();
-  }
-  set isOpen(value: boolean) {
-    this.isOpenState.set(value);
-  }
-
-  get ariaExpanded(): boolean {
-    return this.ariaExpandedState();
-  }
-  set ariaExpanded(value: boolean) {
-    this.ariaExpandedState.set(value);
   }
 
   /**

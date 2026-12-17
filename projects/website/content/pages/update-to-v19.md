@@ -142,13 +142,15 @@ This affects:
 
 The `ClrDropdown` constructor no longer takes the unused `ChangeDetectorRef` argument: a subclass passes `parent`,
 `popoverService`, `focusHandler` and `dropdownService` to `super()`. `ClrTooltipTrigger` no longer implements
-`OnDestroy`: remove `super.ngOnDestroy()` calls from subclasses.
+`OnDestroy`: remove `super.ngOnDestroy()` calls from subclasses. `ClrSignpostTrigger.ariaExpanded` and `isOpen` were
+removed: the trigger binds `aria-expanded` and the `active` class to the popover open state directly, so read the
+`aria-expanded` attribute instead, or `this.popoverService.open` in a subclass.
 
 These fields became accessors. This is source compatible unless a subclass redeclares one of them as a field:
 
 - `ClrSignpost`: `hideTrigger`, `signpostTriggerAriaLabel` and `useCustomTrigger`
 - `ClrSignpostContent.signpostCloseAriaLabel`
-- `ClrSignpostTrigger`: `ariaControl`, `ariaExpanded` and `isOpen`
+- `ClrSignpostTrigger.ariaControl`
 - `ClrTooltipTrigger.ariaDescribedBy`
 
 ## Datagrid Filters (Addons)

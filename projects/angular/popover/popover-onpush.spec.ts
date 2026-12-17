@@ -606,11 +606,7 @@ describe('Popover triggers under a Default host', () => {
     const signpostTrigger = fixture.debugElement
       .query(By.directive(ClrSignpostTrigger))
       .injector.get(ClrSignpostTrigger);
-    signpostTrigger.isOpen = true;
-    signpostTrigger.ariaExpanded = true;
     signpostTrigger.ariaControl = 'custom-id';
-    expect(signpostTrigger.isOpen).toBe(true);
-    expect(signpostTrigger.ariaExpanded).toBe(true);
     expect(signpostTrigger.ariaControl).toBe('custom-id');
 
     const tooltipTrigger = fixture.debugElement.query(By.directive(ClrTooltipTrigger)).injector.get(ClrTooltipTrigger);
