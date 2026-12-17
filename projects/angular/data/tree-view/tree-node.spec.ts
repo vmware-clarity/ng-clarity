@@ -171,7 +171,7 @@ describe('Tree View', () => {
 
         it('is selected if the model is selected', () => {
           expect(testContext.node.selected).toBe(ClrSelectedState.UNSELECTED);
-          testContext.node._model.selected.next(ClrSelectedState.SELECTED);
+          testContext.node._model.selected.set(ClrSelectedState.SELECTED);
           expect(testContext.node.selected).toBe(ClrSelectedState.SELECTED);
         });
 
@@ -195,9 +195,9 @@ describe('Tree View', () => {
 
         it('gracefully handles boolean selection', () => {
           testContext.node.selected = true;
-          expect(testContext.node._model.selected.value).toBe(ClrSelectedState.SELECTED);
+          expect(testContext.node._model.selected()).toBe(ClrSelectedState.SELECTED);
           testContext.node.selected = false;
-          expect(testContext.node._model.selected.value).toBe(ClrSelectedState.UNSELECTED);
+          expect(testContext.node._model.selected()).toBe(ClrSelectedState.UNSELECTED);
         });
 
         it('makes the tree selectable if selection is set', () => {
@@ -236,12 +236,7 @@ describe('Tree View', () => {
         });
 
         it('is expandable and does not fetch children if overriden to be expandable', () => {
-          const recursiveModel = new RecursiveTreeNodeModel<void>(
-            undefined,
-            null,
-            () => undefined,
-            testContext.featureService
-          );
+          const recursiveModel = new RecursiveTreeNodeModel<void>(undefined, null, () => undefined);
           const spy = vi.spyOn(recursiveModel, 'children', 'get').mockImplementation(() => []);
           testContext.node._model = recursiveModel;
           testContext.node.expandable = true;
@@ -250,12 +245,7 @@ describe('Tree View', () => {
         });
 
         it('is not expandable and does not fetch children if overriden not to be expandable', () => {
-          const recursiveModel = new RecursiveTreeNodeModel<void>(
-            undefined,
-            null,
-            () => undefined,
-            testContext.featureService
-          );
+          const recursiveModel = new RecursiveTreeNodeModel<void>(undefined, null, () => undefined);
           const spy = vi.spyOn(recursiveModel, 'children', 'get').mockImplementation(() => []);
           testContext.node._model = recursiveModel;
           testContext.node.expandable = false;
@@ -364,22 +354,23 @@ describe('Tree View', () => {
           expect(testContext.clarityElement.querySelector('.clr-treenode-spinner')).not.toBeNull();
         });
 
-        it('replaces the caret with a spinner when the model is loading', () => {
+        it('sets the model loading state when isModelLoading is written', () => {
+          const model = testContext.clarityDirective._model;
           testContext.clarityDirective.isModelLoading = true;
+          expect(model.loading).toBe(true);
           testContext.detectChanges();
-          expect(testContext.clarityElement.querySelector('.clr-treenode-caret')).toBeNull();
           expect(testContext.clarityElement.querySelector('.clr-treenode-spinner')).not.toBeNull();
+          testContext.clarityDirective.isModelLoading = false;
+          expect(model.loading).toBe(false);
+          testContext.detectChanges();
+          expect(testContext.clarityElement.querySelector('.clr-treenode-spinner')).toBeNull();
         });
 
-        it('shows the spinner once the model starts loading, in a microtask', async () => {
-          vi.useFakeTimers();
-          // The loading state can flip in the middle of a change detection pass, so it is not applied synchronously.
+        it('replaces the caret with a spinner when the model is loading', () => {
           testContext.clarityDirective._model.loading = true;
-          expect(testContext.clarityDirective.isModelLoading).toBe(false);
-          // A microtask is enough: no timer per node when a large tree gets created.
-          await Promise.resolve();
           expect(testContext.clarityDirective.isModelLoading).toBe(true);
           testContext.detectChanges();
+          expect(testContext.clarityElement.querySelector('.clr-treenode-caret')).toBeNull();
           expect(testContext.clarityElement.querySelector('.clr-treenode-spinner')).not.toBeNull();
         });
 

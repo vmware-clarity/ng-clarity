@@ -178,6 +178,30 @@ The `ClrVerticalNavLink` constructor no longer takes the unused `ChangeDetectorR
 host `ElementRef` and the `VerticalNavGroupService` to `super()`. `ClrVerticalNav.toggleLabel` became an accessor. This
 is source compatible unless a subclass redeclares it as a field.
 
+## OnPush alert
+
+The `ClrAlert` constructor no longer takes the unused `ChangeDetectorRef`, `Renderer2` and `ElementRef` arguments, and
+`ClrAlert` no longer implements `OnInit` and `OnDestroy`. A subclass passes only `AlertIconAndTypesService`,
+`MultiAlertService` and `ClrCommonStringsService` to `super()`, and drops `super.ngOnInit()` and `super.ngOnDestroy()`
+calls. `closable`, `_closed`, `clrCloseButtonAriaLabel`, `isAppLevel` and `isSmall` became accessors. This is source
+compatible unless a subclass redeclares one of them as a field.
+
+`ClrAlerts` no longer implements `AfterContentInit`, and `ClrAlertsPager` no longer implements `OnInit` and
+`OnDestroy`; a subclass drops the matching `super` calls. Their `clrCurrentAlertChange` and `clrCurrentAlertIndexChange`
+outputs now emit after change detection instead of synchronously.
+
+## OnPush tree view
+
+The `ClrRecursiveForOf` constructor no longer takes the unused `ChangeDetectorRef` argument, and `ClrRecursiveForOf` no
+longer implements `OnDestroy`. The `RecursiveTreeNodeModel` constructor no longer takes the unused `TreeFeaturesService`
+argument. `ClrTreeNode.isModelLoading` and `DeclarativeTreeNodeModel.children` became accessors. This is source
+compatible unless a subclass redeclares one of them as a field.
+
+`TreeNodeModel.selected` is a signal instead of a `BehaviorSubject`: read it with `selected()` instead of
+`selected.value`, and listen to `(clrSelectedChange)` on `clr-tree-node` instead of subscribing to it.
+`TreeNodeModel.loading$` is removed, use `loading`. `clrSelectedChange` no longer emits the current state when a node
+is created.
+
 ## OnPush dropdown, signpost and tooltip
 
 The `ClrDropdown` constructor no longer takes the unused `ChangeDetectorRef` argument: a subclass passes `parent`,
