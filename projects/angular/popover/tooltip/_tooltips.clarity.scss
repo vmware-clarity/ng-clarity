@@ -7,7 +7,6 @@
 
 @use 'sass:meta';
 @use '../../styles/mixins';
-@use '../../styles/core/tokens/variables.tokens' as tokens;
 @use '../../button/variables.buttons' as button-variables;
 @use 'variables.tooltip' as tooltip-variables;
 @use 'mixins.tooltip' as tooltip-mixins;
@@ -44,8 +43,7 @@
     }
 
     &:focus > :first-child {
-      outline-offset: tokens.$cds-alias-object-interaction-outline-offset;
-      outline: tokens.$cds-alias-object-interaction-outline;
+      @include mixins.include-outline-style-form-fields();
     }
 
     //Tooltip directions

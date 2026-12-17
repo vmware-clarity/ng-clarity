@@ -73,6 +73,16 @@
       }
     }
 
+    // Buttons in a group touch their neighbours, so the focused one is raised to keep its ring on top of them.
+    // Checkbox and radio buttons clip their label, so the ring goes on the button itself.
+    .btn:focus-visible,
+    .btn:has(> input:focus-visible) {
+      @include mixins.include-outline-style-form-fields();
+
+      position: relative;
+      z-index: 1;
+    }
+
     .btn {
       &:not(:first-child) {
         @include button-mixins.square-off-btngroup-btns(left);

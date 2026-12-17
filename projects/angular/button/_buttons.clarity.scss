@@ -241,6 +241,9 @@
   .btn.btn-inverse,
   .btn-inverse .btn {
     @include button-mixins.populateButtonProperties(inverse);
+
+    // Inverse buttons sit on a dark surface, so their focus ring follows their light text colour.
+    --cds-alias-object-interaction-focus-color: currentColor;
   }
 
   .btn.btn-sm,

@@ -53,6 +53,12 @@
     [role='tab'] {
       margin-left: 0;
       margin-right: 0;
+
+      // The secondary tabs touch like a button group, so the focused one is raised to keep its ring on top of them.
+      &:focus-visible {
+        position: relative;
+        z-index: 1;
+      }
     }
   }
 

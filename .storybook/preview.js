@@ -115,6 +115,19 @@ export const globalTypes = {
       ],
     },
   },
+  focus: {
+    name: 'Focus',
+    description: 'Focus ring style',
+    defaultValue: '',
+    toolbar: {
+      icon: 'eye',
+      showName: true,
+      items: [
+        { value: '', title: 'Default focus' },
+        { value: 'strong', title: 'Strong focus' },
+      ],
+    },
+  },
 };
 
 const themeDecorator = (story, { globals }) => {
@@ -141,9 +154,21 @@ const densityDecorator = (story, { globals }) => {
   return story();
 };
 
+// Opt-in strong focus ring (cds-focus="strong").
+const focusDecorator = (story, { globals }) => {
+  if (globals.focus) {
+    document.body.setAttribute('cds-focus', globals.focus);
+  } else {
+    document.body.removeAttribute('cds-focus');
+  }
+
+  return story();
+};
+
 export const decorators = [
   themeDecorator,
   densityDecorator,
+  focusDecorator,
   applicationConfig({
     providers: [
       provideZonelessChangeDetection(),

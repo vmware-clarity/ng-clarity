@@ -34,14 +34,9 @@
 
     @include mixins.generate-typography-token('SECONDARY-13-RG-STD');
 
+    // The focus ring comes from the global default; the border keeps its focus colour.
     &.clr-focus,
     &:focus {
-      // TODO(CDE-863) - Remove outline mixin and convert this component to just use border-color to avoid the white
-      // outline in addition to the intended color on focus
-
-      @include mixins.include-slim-outline-style-form-fields();
-
-      outline-color: forms-variables.$clr-forms-focused-color;
       border-color: forms-variables.$clr-forms-focused-color;
     }
 
@@ -55,12 +50,10 @@
 
   .clr-success .clr-textarea {
     border-color: forms-variables.$clr-forms-valid-color;
-    outline-color: forms-variables.$clr-forms-valid-color;
   }
 
   .clr-error .clr-textarea {
     border-color: forms-variables.$clr-forms-invalid-color;
-    outline-color: forms-variables.$clr-forms-invalid-color;
   }
 
   .clr-control-container textarea {

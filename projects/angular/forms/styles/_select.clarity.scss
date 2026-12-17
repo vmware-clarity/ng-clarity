@@ -30,7 +30,7 @@
       }
 
       &[multiple]:focus {
-        @include mixins.include-slim-outline-style-form-fields();
+        border-color: forms-variables.$clr-forms-focused-color;
       }
 
       position: relative;

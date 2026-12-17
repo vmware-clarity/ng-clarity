@@ -63,6 +63,7 @@
   --cds-alias-object-shadow-300: 0 #{tokens.$cds-global-space-1} #{tokens.$cds-global-space-2} 0
     #{tokens.$cds-alias-object-opacity-100};
   --cds-alias-object-interaction-color: #{tokens.$cds-global-color-construction-200};
+  --cds-alias-object-interaction-focus-color-strong: #{tokens.$cds-global-color-azure-300};
   --cds-alias-object-interaction-color-hover: #{tokens.$cds-global-color-construction-50};
   --cds-alias-object-interaction-color-active: #{tokens.$cds-global-color-construction-100};
   --cds-alias-object-interaction-color-selected: #{tokens.$cds-global-color-construction-200};
