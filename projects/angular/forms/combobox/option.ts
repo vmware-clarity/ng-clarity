@@ -13,6 +13,7 @@ import {
   HostListener,
   Input,
   OnInit,
+  signal,
 } from '@angular/core';
 import { ClrCommonStringsService, uniqueIdFactory } from '@clr/angular/utils';
 
@@ -34,14 +35,14 @@ import { OptionSelectionService } from './providers/option-selection.service';
     '[attr.id]': 'optionId',
   },
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrOption<T> implements OnInit {
   // A proxy with only the necessary data to be used for a11y and the focus handler service.
   optionProxy: OptionProxy<T> = new OptionProxy<T>(null, null);
 
-  private _id!: string;
-  private _value!: T;
+  private readonly _id = signal('');
+  private readonly _value = signal<T | undefined>(undefined);
 
   constructor(
     public elRef: ElementRef<HTMLElement>,
@@ -54,19 +55,19 @@ export class ClrOption<T> implements OnInit {
 
   @Input('id')
   get optionId() {
-    return this._id;
+    return this._id();
   }
   set optionId(id: string) {
-    this._id = id;
-    this.optionProxy.id = this._id;
+    this._id.set(id);
+    this.optionProxy.id = id;
   }
 
   @Input('clrValue')
   get value(): T {
-    return this._value;
+    return this._value() as T;
   }
   set value(value: T) {
-    this._value = value;
+    this._value.set(value);
     this.optionProxy.value = value;
   }
 
@@ -83,9 +84,8 @@ export class ClrOption<T> implements OnInit {
   }
 
   ngOnInit() {
-    if (!this._id) {
-      this._id = 'clr-option-' + uniqueIdFactory();
-      this.optionProxy.id = this._id;
+    if (!this.optionId) {
+      this.optionId = 'clr-option-' + uniqueIdFactory();
     }
   }
 

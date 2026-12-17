@@ -13,40 +13,39 @@ import { IconAttributes } from '../interface/icon-attribute.interface';
 
 @Injectable()
 export class TimelineIconAttributeService {
-  private attributeMap: Record<ClrTimelineStepState, IconAttributes>;
+  private attributeMap: Record<ClrTimelineStepState, IconAttributes> = {
+    [ClrTimelineStepState.NOT_STARTED]: {
+      iconShape: 'circle',
+      iconStatus: null,
+      ariaLabelKey: 'timelineStepNotStarted',
+    },
+    [ClrTimelineStepState.CURRENT]: {
+      iconShape: 'dot-circle',
+      iconStatus: null,
+      ariaLabelKey: 'timelineStepCurrent',
+    },
+    [ClrTimelineStepState.PROCESSING]: {
+      iconShape: undefined,
+      iconStatus: null,
+      ariaLabelKey: 'timelineStepProcessing',
+    },
+    [ClrTimelineStepState.SUCCESS]: {
+      iconShape: 'success-standard',
+      iconStatus: 'success',
+      ariaLabelKey: 'timelineStepSuccess',
+    },
+    [ClrTimelineStepState.ERROR]: {
+      iconShape: 'error-standard',
+      iconStatus: 'danger',
+      ariaLabelKey: 'timelineStepError',
+    },
+  };
 
-  constructor(commonStrings: ClrCommonStringsService) {
-    this.attributeMap = {
-      [ClrTimelineStepState.NOT_STARTED]: {
-        iconShape: 'circle',
-        iconStatus: null,
-        ariaLabel: commonStrings.keys.timelineStepNotStarted,
-      },
-      [ClrTimelineStepState.CURRENT]: {
-        iconShape: 'dot-circle',
-        iconStatus: null,
-        ariaLabel: commonStrings.keys.timelineStepCurrent,
-      },
-      [ClrTimelineStepState.PROCESSING]: {
-        iconShape: undefined,
-        iconStatus: null,
-        ariaLabel: commonStrings.keys.timelineStepProcessing,
-      },
-      [ClrTimelineStepState.SUCCESS]: {
-        iconShape: 'success-standard',
-        iconStatus: 'success',
-        ariaLabel: commonStrings.keys.timelineStepSuccess,
-      },
-      [ClrTimelineStepState.ERROR]: {
-        iconShape: 'error-standard',
-        iconStatus: 'danger',
-        ariaLabel: commonStrings.keys.timelineStepError,
-      },
-    };
-  }
+  constructor(private commonStrings: ClrCommonStringsService) {}
 
+  // Read the label on each call, so strings changed with `localize()` after the first render are used.
   getAriaLabel(step: ClrTimelineStepState): string {
-    return this.attributeMap[step].ariaLabel;
+    return this.commonStrings.keys[this.attributeMap[step].ariaLabelKey];
   }
 
   getIconShape(step: ClrTimelineStepState): string | undefined {
