@@ -7,8 +7,10 @@
 
 import {
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
   ComponentRef,
+  DoCheck,
   Input,
   OnChanges,
   OnDestroy,
@@ -29,9 +31,12 @@ import { ColumnDefinition, ColumnRenderer } from './shared/column/column-definit
     <ng-template #cellContainer></ng-template>
   `,
   styles: [':host { width: 100%; }'],
+  // Eager on purpose: the cell shows fields of the application's row items, which apps may change in place,
+  // and it hosts the application's renderer. Both must refresh whenever the row does, as in Zone apps today.
+  // The renderer may be OnPush (the Angular default), so `ngDoCheck` marks its view on every check of the row.
   changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class DatagridCellContainerComponent implements OnInit, OnDestroy, OnChanges {
+export class DatagridCellContainerComponent implements OnInit, OnDestroy, OnChanges, DoCheck {
   @ViewChild('cellContainer', { read: ViewContainerRef, static: true }) container!: ViewContainerRef;
 
   @Input() column!: ColumnDefinition<any>;
@@ -40,11 +45,27 @@ export class DatagridCellContainerComponent implements OnInit, OnDestroy, OnChan
 
   private componentRef: ComponentRef<any> | null = null;
   private instance: ColumnRenderer<any> | null = null;
+  // The column renderer component's own ChangeDetectorRef. Neither this container's ChangeDetectorRef nor
+  // `componentRef.changeDetectorRef` (the renderer's host view) reaches the view of an OnPush renderer.
+  private columnRendererCdr: ChangeDetectorRef | null = null;
 
   ngOnChanges(): void {
-    if (this.instance && typeof this.instance.onChange === 'function') {
-      this.instance.onChange(this.item || {}, this.column);
+    if (!this.instance) {
+      return;
     }
+    if (typeof this.instance.onChange === 'function') {
+      this.instance.onChange(this.item || {}, this.column);
+    } else {
+      // Renderers without `onChange` bind the item in their template, so they need the new objects.
+      this.instance.item = this.item || {};
+      this.instance.column = this.column;
+    }
+  }
+
+  ngDoCheck(): void {
+    // Item objects belong to the application, which may change them in place. An OnPush renderer would
+    // otherwise keep showing old values, so it refreshes whenever the row does, like an Eager renderer.
+    this.columnRendererCdr?.markForCheck();
   }
 
   ngOnInit(): void {
@@ -53,6 +74,7 @@ export class DatagridCellContainerComponent implements OnInit, OnDestroy, OnChan
       this.instance = <ColumnRenderer<any>>this.componentRef?.instance;
       this.instance.item = this.item || {};
       this.instance.column = this.column;
+      this.columnRendererCdr = this.componentRef.injector.get(ChangeDetectorRef);
     }
   }
 
@@ -61,6 +83,7 @@ export class DatagridCellContainerComponent implements OnInit, OnDestroy, OnChan
       this.componentRef.destroy();
       this.instance = null;
       this.componentRef = null;
+      this.columnRendererCdr = null;
     }
   }
 }
