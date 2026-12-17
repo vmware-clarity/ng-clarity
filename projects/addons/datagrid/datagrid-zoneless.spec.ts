@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnInit, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ClrDatagridFilter } from '@clr/angular/data/datagrid';
@@ -386,5 +386,135 @@ describe('appfx-datagrid string filter in an OnPush host (zoneless)', () => {
     await vi.advanceTimersByTimeAsync(0);
 
     expect(focus).not.toHaveBeenCalled();
+  });
+});
+
+/** Eager renderer of the app with state of its own, e.g. changed by a timer in a Zone.js app. */
+@Component({
+  selector: 'counter-renderer',
+  template: `<span class="rendered">{{ item.name }} {{ count }}</span>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
+})
+class CounterRenderer implements ColumnRenderer<Vm> {
+  static instances: CounterRenderer[] = [];
+  item!: Vm;
+  count = 0;
+
+  constructor() {
+    CounterRenderer.instances.push(this);
+  }
+}
+
+const PLAIN_HOST_TEMPLATE = `
+  <appfx-datagrid
+    [gridItems]="items"
+    [columns]="columns"
+    [actionBarActions]="actions"
+    trackByGridItemProperty="id"
+  ></appfx-datagrid>
+`;
+
+/** App with plain fields that it changes in place, the way most Zone.js applications are written. */
+abstract class PlainGridHost {
+  readonly items: Vm[] = [
+    { id: 1, name: 'vm-1' },
+    { id: 2, name: 'vm-2' },
+  ];
+  readonly columns: ColumnDefinition<Vm>[] = [
+    { displayName: 'Name', field: 'name', uid: 'name' },
+    { displayName: 'Bound', field: 'name', uid: 'bound', columnRenderer: ItemRenderer },
+    { displayName: 'Counter', field: 'name', uid: 'counter', columnRenderer: CounterRenderer },
+  ];
+  readonly actions: ActionDefinition[] = [{ id: 'power-on', label: 'Power on', enabled: false }];
+  readonly cdr = inject(ChangeDetectorRef);
+}
+
+@Component({ template: PLAIN_HOST_TEMPLATE, changeDetection: ChangeDetectionStrategy.Eager, standalone: false })
+class EagerPlainGridHost extends PlainGridHost {}
+
+@Component({ template: PLAIN_HOST_TEMPLATE, changeDetection: ChangeDetectionStrategy.OnPush, standalone: false })
+class OnPushPlainGridHost extends PlainGridHost {}
+
+/*
+ * The grid creates the app's renderers and shows app objects, so it is Eager: what the app changes in place shows
+ * whenever the app's view is checked, as for content the app declares in its own template.
+ */
+describe('appfx-datagrid with app objects changed in place', () => {
+  let fixture: ComponentFixture<PlainGridHost>;
+
+  function cellTexts(columnIndex: number): string[] {
+    return Array.from<HTMLElement>(fixture.nativeElement.querySelectorAll('clr-dg-row')).map(row =>
+      row.querySelectorAll('clr-dg-cell appfx-dg-cell-container')[columnIndex].textContent.trim()
+    );
+  }
+
+  function actionButton(): HTMLButtonElement {
+    return fixture.nativeElement.querySelector('appfx-datagrid-action-bar [data-test-id="power-on"]');
+  }
+
+  function firstHeader(): string {
+    return fixture.nativeElement.querySelector('clr-dg-column .datagrid-column-title').textContent.trim();
+  }
+
+  async function create(hostType: typeof EagerPlainGridHost | typeof OnPushPlainGridHost) {
+    CounterRenderer.instances = [];
+    TestBed.configureTestingModule({
+      imports: [AppfxDatagridModule],
+      declarations: [hostType, ItemRenderer, CounterRenderer],
+    });
+    fixture = TestBed.createComponent(hostType);
+    // Let the grid finish its own first-render work, so that only the app's change is pending.
+    for (let i = 0; i < 2; i++) {
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      await fixture.whenStable();
+    }
+  }
+
+  /** Zone.js checks from the root after every task: the root view is marked, nothing in the app or the grid. */
+  async function zoneTick() {
+    fixture.changeDetectorRef.markForCheck();
+    await fixture.whenStable();
+  }
+
+  describe('in an Eager host checked like a Zone.js app', () => {
+    beforeEach(() => create(EagerPlainGridHost));
+
+    it('shows item fields changed in place in cells and renderers', async () => {
+      fixture.componentInstance.items[0].name = 'vm-1 renamed';
+      await zoneTick();
+
+      expect(cellTexts(0)).toEqual(['vm-1 renamed', 'vm-2']);
+      expect(cellTexts(1)).toEqual(['vm-1 renamed', 'vm-2']);
+    });
+
+    it('shows an action and a column name changed in place', async () => {
+      fixture.componentInstance.actions[0].enabled = true;
+      fixture.componentInstance.columns[0].displayName = 'VM';
+      await zoneTick();
+
+      expect(actionButton().disabled).toBe(false);
+      expect(firstHeader()).toBe('VM');
+    });
+
+    it('refreshes an Eager renderer whose own state changed', async () => {
+      CounterRenderer.instances.forEach(renderer => renderer.count++);
+      await zoneTick();
+
+      expect(cellTexts(2)).toEqual(['vm-1 1', 'vm-2 1']);
+    });
+  });
+
+  describe('in an OnPush host', () => {
+    beforeEach(() => create(OnPushPlainGridHost));
+
+    it('shows item fields changed in place once the host marks itself', async () => {
+      fixture.componentInstance.items[0].name = 'vm-1 renamed';
+      fixture.componentInstance.cdr.markForCheck();
+      await fixture.whenStable();
+
+      expect(cellTexts(0)).toEqual(['vm-1 renamed', 'vm-2']);
+      expect(cellTexts(1)).toEqual(['vm-1 renamed', 'vm-2']);
+    });
   });
 });

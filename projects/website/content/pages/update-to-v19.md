@@ -149,6 +149,10 @@ The following members have been removed:
 Inputs and fields that the datagrid renders became accessors, so values written from code render under OnPush. This is
 source compatible unless a subclass redeclares one of them as a field.
 
+`appfx-datagrid` from `@clr/addons/datagrid` is now Eager. Item fields, column definitions and actions that the app
+changes in place show the next time the app's view is checked, also in the renderers and filters the grid creates.
+Before, they only showed after a new `gridItems` array or another input change.
+
 ## Datagrid Filters (Addons)
 
 Three `DatagridFiltersStrings` keys from `@clr/addons/datagrid-filters` have been removed, because the filter bar no
