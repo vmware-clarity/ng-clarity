@@ -1,5 +1,5 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, ContentChild, Directive, ElementRef, HostListener, InjectionToken, Injector, Input, NgModule, Optional, Renderer2, Self, TemplateRef, ViewChild, ViewContainerRef, forwardRef, inject } from "@angular/core";
+import { ChangeDetectionStrategy, Component, Directive, ElementRef, HostListener, InjectionToken, Injector, Input, NgModule, Optional, Renderer2, Self, TemplateRef, ViewChild, ViewContainerRef, contentChild, effect, forwardRef, inject, linkedSignal, signal } from "@angular/core";
 import { NG_VALIDATORS, NG_VALUE_ACCESSOR, NgControl } from "@angular/forms";
 import * as i3 from "@clr/angular/forms/common";
 import { ClrAbstractContainer, ClrCommonFormsModule, ControlClassService, ControlIdService, NgControlService, WrappedFormControl } from "@clr/angular/forms/common";
@@ -54,7 +54,7 @@ var ClrFileInfo = class ClrFileInfo {
     </span>
   `,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -74,7 +74,7 @@ i0.ɵɵngDeclareClassMetadata({
   `,
 			host: { "[class.clr-subtext-wrapper]": "true" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}]
 });
@@ -130,7 +130,7 @@ var ClrFileSuccess = class ClrFileSuccess {
 					"innerOffset"
 				]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -157,7 +157,7 @@ i0.ɵɵngDeclareClassMetadata({
 				"[class.success]": "true"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}]
 });
@@ -207,7 +207,7 @@ var ClrFileError = class ClrFileError {
 					"innerOffset"
 				]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -231,7 +231,7 @@ i0.ɵɵngDeclareClassMetadata({
 				"[class.error]": "true"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}]
 });
@@ -278,6 +278,7 @@ i0.ɵɵngDeclareClassMetadata({
 });
 var ClrFileList = class ClrFileList {
 	constructor() {
+		this.fileMessagesTemplate = contentChild(ClrFileMessagesTemplate, ...ngDevMode ? [{ debugName: "fileMessagesTemplate" }] : /* istanbul ignore next */ []);
 		this.injectorCache = /* @__PURE__ */ new Map();
 		this.contextCache = /* @__PURE__ */ new Map();
 		this.injector = inject(Injector);
@@ -289,9 +290,7 @@ var ClrFileList = class ClrFileList {
 		this.fileInputContainer = fileInputContainer;
 	}
 	get files() {
-		if (!this.fileInputContainer.fileInput) return [];
-		const fileInputElement = this.fileInputContainer.fileInput.elementRef.nativeElement;
-		return Array.from(fileInputElement.files ?? []).sort((a, b) => a.name.localeCompare(b.name));
+		return [...this.fileInputContainer.fileInput?.files ?? []].sort((a, b) => a.name.localeCompare(b.name));
 	}
 	getClearFileLabel(filename) {
 		return this.commonStrings.parse(this.commonStrings.keys.clearFile, { FILE: filename });
@@ -303,7 +302,7 @@ var ClrFileList = class ClrFileList {
 		this.fileInputContainer.focusBrowseButton();
 	}
 	createFileMessagesTemplateContext(file) {
-		const fileInputErrors = this.ngControlService.controls[0].errors || {};
+		const fileInputErrors = this.ngControlService.controls[0]?.errors || {};
 		const errors = {
 			accept: fileInputErrors.accept?.find((error) => error.name === file.name),
 			minFileSize: fileInputErrors.minFileSize?.find((error) => error.name === file.name),
@@ -359,7 +358,8 @@ var ClrFileList = class ClrFileList {
 				propertyName: "fileMessagesTemplate",
 				first: true,
 				predicate: ClrFileMessagesTemplate,
-				descendants: true
+				descendants: true,
+				isSignal: true
 			}],
 			ngImport: i0,
 			template: `
@@ -385,7 +385,7 @@ var ClrFileList = class ClrFileList {
               </button>
             </span>
           </div>
-          @if (fileMessagesTemplate) {
+          @if (fileMessagesTemplate(); as fileMessagesTemplate) {
             <ng-container
               [ngTemplateOutlet]="fileMessagesTemplate.templateRef"
               [ngTemplateOutletContext]="fileMessagesTemplateContext"
@@ -431,7 +431,7 @@ var ClrFileList = class ClrFileList {
 					]
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -467,7 +467,7 @@ i0.ɵɵngDeclareClassMetadata({
               </button>
             </span>
           </div>
-          @if (fileMessagesTemplate) {
+          @if (fileMessagesTemplate(); as fileMessagesTemplate) {
             <ng-container
               [ngTemplateOutlet]="fileMessagesTemplate.templateRef"
               [ngTemplateOutletContext]="fileMessagesTemplateContext"
@@ -483,46 +483,75 @@ i0.ɵɵngDeclareClassMetadata({
 				"[class.clr-file-list]": "true"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [],
 	propDecorators: { fileMessagesTemplate: [{
-		type: ContentChild,
-		args: [ClrFileMessagesTemplate]
+		type: i0.ContentChild,
+		args: [i0.forwardRef(() => ClrFileMessagesTemplate), { isSignal: true }]
 	}] }
 });
 var ClrFileInputContainer = class ClrFileInputContainer extends ClrAbstractContainer {
 	constructor() {
 		super(...arguments);
+		this.fileList = contentChild(forwardRef(() => ClrFileList), ...ngDevMode ? [{ debugName: "fileList" }] : /* istanbul ignore next */ []);
+		this.fileInputQuery = contentChild(forwardRef(() => ClrFileInput), ...ngDevMode ? [{ debugName: "fileInputQuery" }] : /* istanbul ignore next */ []);
+		this.fileSuccessComponent = contentChild(ClrFileSuccess, ...ngDevMode ? [{ debugName: "fileSuccessComponent" }] : /* istanbul ignore next */ []);
+		this.fileErrorComponent = contentChild(ClrFileError, ...ngDevMode ? [{ debugName: "fileErrorComponent" }] : /* istanbul ignore next */ []);
+		this.inputAttributes = signal({
+			accept: "",
+			multiple: false,
+			disabled: false
+		}, {
+			...ngDevMode ? { debugName: "inputAttributes" } : /* istanbul ignore next */ {},
+			equal: (a, b) => a.accept === b.accept && a.multiple === b.multiple && a.disabled === b.disabled
+		});
 		this.commonStrings = inject(ClrCommonStringsService);
+		this.inputAttributesObserver = effect((onCleanup) => {
+			const input = this.fileInputQuery()?.elementRef.nativeElement;
+			if (!input) return;
+			const observer = new MutationObserver(() => this.readInputAttributes());
+			observer.observe(input, { attributeFilter: [
+				"accept",
+				"multiple",
+				"disabled"
+			] });
+			onCleanup(() => observer.disconnect());
+		}, ...ngDevMode ? [{ debugName: "inputAttributesObserver" }] : /* istanbul ignore next */ []);
+	}
+	get fileInput() {
+		return this.fileInputQuery();
 	}
 	get accept() {
-		return this.fileInput.elementRef.nativeElement.accept;
+		return this.inputAttributes().accept;
 	}
 	get multiple() {
-		return this.fileInput.elementRef.nativeElement.multiple;
+		return this.inputAttributes().multiple;
 	}
 	get disabled() {
-		return this.control ? this.control.disabled : this.fileInput.elementRef.nativeElement.disabled;
+		return this.control ? this.control.disabled : this.inputAttributes().disabled;
 	}
 	get browseButtonText() {
-		return (this.fileList ? void 0 : this.fileInput?.selection?.buttonLabel) || this.customButtonLabel || this.commonStrings.keys.browse;
+		return (this.fileList() ? void 0 : this.fileInput?.selection?.buttonLabel) || this.customButtonLabel || this.commonStrings.keys.browse;
 	}
 	get browseButtonDescribedBy() {
 		return `${this.label?.forAttr} ${this.fileInput.elementRef.nativeElement.getAttribute("aria-describedby")}`;
 	}
 	get successMessagePresent() {
-		return super.successMessagePresent || !!this.fileSuccessComponent;
+		return super.successMessagePresent || !!this.fileSuccessComponent();
 	}
 	get errorMessagePresent() {
-		return super.errorMessagePresent || !!this.fileErrorComponent;
+		return super.errorMessagePresent || !!this.fileErrorComponent();
+	}
+	ngAfterContentChecked() {
+		this.readInputAttributes();
 	}
 	focusBrowseButton() {
 		this.browseButtonElementRef.nativeElement.focus();
 	}
 	browse() {
-		(this.fileList && this.multiple ? this.fileListFileInputElementRef : this.fileInput.elementRef).nativeElement.click();
+		(this.fileList() && this.multiple ? this.fileListFileInputElementRef : this.fileInput.elementRef).nativeElement.click();
 	}
 	clearSelectedFiles() {
 		this.fileInput.elementRef.nativeElement.value = "";
@@ -537,6 +566,14 @@ var ClrFileInputContainer = class ClrFileInputContainer extends ClrAbstractConta
 		const mergedFiles = [...newFiles];
 		for (const existingFile of this.fileInput.elementRef.nativeElement.files ?? []) if (!mergedFiles.some((file) => file.name === existingFile.name)) mergedFiles.push(existingFile);
 		selectFiles(this.fileInput.elementRef.nativeElement, mergedFiles);
+	}
+	readInputAttributes() {
+		const input = this.fileInput?.elementRef.nativeElement;
+		if (input) this.inputAttributes.set({
+			accept: input.accept,
+			multiple: input.multiple,
+			disabled: input.disabled
+		});
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -568,28 +605,32 @@ var ClrFileInputContainer = class ClrFileInputContainer extends ClrAbstractConta
 			],
 			queries: [
 				{
-					propertyName: "fileInput",
-					first: true,
-					predicate: i0.forwardRef(() => ClrFileInput),
-					descendants: true
-				},
-				{
 					propertyName: "fileList",
 					first: true,
 					predicate: i0.forwardRef(() => ClrFileList),
-					descendants: true
+					descendants: true,
+					isSignal: true
+				},
+				{
+					propertyName: "fileInputQuery",
+					first: true,
+					predicate: i0.forwardRef(() => ClrFileInput),
+					descendants: true,
+					isSignal: true
 				},
 				{
 					propertyName: "fileSuccessComponent",
 					first: true,
 					predicate: ClrFileSuccess,
-					descendants: true
+					descendants: true,
+					isSignal: true
 				},
 				{
 					propertyName: "fileErrorComponent",
 					first: true,
 					predicate: ClrFileError,
-					descendants: true
+					descendants: true,
+					isSignal: true
 				}
 			],
 			viewQueries: [{
@@ -615,7 +656,7 @@ var ClrFileInputContainer = class ClrFileInputContainer extends ClrAbstractConta
         <ng-content select="[clrFileInput]"></ng-content>
 
         <!-- file input to handle adding new files to selection when file list is present (prevent replacing selected files on the main file input) -->
-        @if (fileList) {
+        @if (fileList()) {
           <input
             #fileListFileInput
             type="file"
@@ -640,7 +681,7 @@ var ClrFileInputContainer = class ClrFileInputContainer extends ClrAbstractConta
           <cds-icon shape="folder-open"></cds-icon>
           <span class="clr-file-input-browse-button-text">{{ browseButtonText }}</span>
         </button>
-        @if (!fileList && fileInput?.selection?.fileCount) {
+        @if (!fileList() && fileInput?.selection?.fileCount) {
           <button
             type="button"
             class="btn btn-sm clr-file-input-clear-button"
@@ -699,7 +740,7 @@ var ClrFileInputContainer = class ClrFileInputContainer extends ClrAbstractConta
 					inputs: ["id", "for"]
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -722,7 +763,7 @@ i0.ɵɵngDeclareClassMetadata({
         <ng-content select="[clrFileInput]"></ng-content>
 
         <!-- file input to handle adding new files to selection when file list is present (prevent replacing selected files on the main file input) -->
-        @if (fileList) {
+        @if (fileList()) {
           <input
             #fileListFileInput
             type="file"
@@ -747,7 +788,7 @@ i0.ɵɵngDeclareClassMetadata({
           <cds-icon shape="folder-open"></cds-icon>
           <span class="clr-file-input-browse-button-text">{{ browseButtonText }}</span>
         </button>
-        @if (!fileList && fileInput?.selection?.fileCount) {
+        @if (!fileList() && fileInput?.selection?.fileCount) {
           <button
             type="button"
             class="btn btn-sm clr-file-input-clear-button"
@@ -786,7 +827,7 @@ i0.ɵɵngDeclareClassMetadata({
 				ControlClassService
 			],
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	propDecorators: {
@@ -794,13 +835,13 @@ i0.ɵɵngDeclareClassMetadata({
 			type: Input,
 			args: ["clrButtonLabel"]
 		}],
-		fileInput: [{
-			type: ContentChild,
-			args: [forwardRef(() => ClrFileInput)]
-		}],
 		fileList: [{
-			type: ContentChild,
-			args: [forwardRef(() => ClrFileList)]
+			type: i0.ContentChild,
+			args: [forwardRef(() => ClrFileList), { isSignal: true }]
+		}],
+		fileInputQuery: [{
+			type: i0.ContentChild,
+			args: [forwardRef(() => ClrFileInput), { isSignal: true }]
 		}],
 		browseButtonElementRef: [{
 			type: ViewChild,
@@ -811,12 +852,12 @@ i0.ɵɵngDeclareClassMetadata({
 			args: ["fileListFileInput"]
 		}],
 		fileSuccessComponent: [{
-			type: ContentChild,
-			args: [ClrFileSuccess]
+			type: i0.ContentChild,
+			args: [i0.forwardRef(() => ClrFileSuccess), { isSignal: true }]
 		}],
 		fileErrorComponent: [{
-			type: ContentChild,
-			args: [ClrFileError]
+			type: i0.ContentChild,
+			args: [i0.forwardRef(() => ClrFileError), { isSignal: true }]
 		}]
 	}
 });
@@ -826,13 +867,40 @@ var ClrFileInput = class ClrFileInput extends WrappedFormControl {
 		this.elementRef = elementRef;
 		this.control = control;
 		this.commonStrings = commonStrings;
-		this.selection = void 0;
+		this.selectedFiles = signal(void 0, ...ngDevMode ? [{ debugName: "selectedFiles" }] : /* istanbul ignore next */ []);
+		this.currentSelection = linkedSignal(() => this.summarize(this.selectedFiles()), ...ngDevMode ? [{ debugName: "currentSelection" }] : /* istanbul ignore next */ []);
+	}
+	get files() {
+		return this.selectedFiles() ?? [];
+	}
+	get selection() {
+		return this.currentSelection();
+	}
+	set selection(value) {
+		this.currentSelection.set(value);
+	}
+	ngOnInit() {
+		super.ngOnInit();
+		const form = this.elementRef.nativeElement.form;
+		if (form) this.removeResetListener = this.renderer.listen(form, "reset", (event) => {
+			queueMicrotask(() => {
+				if (!event.defaultPrevented) this.updateSelection();
+			});
+		});
+	}
+	ngOnDestroy() {
+		super.ngOnDestroy();
+		this.removeResetListener?.();
 	}
 	handleChange() {
 		this.updateSelection();
 	}
 	updateSelection() {
 		const files = this.elementRef.nativeElement.files;
+		if (!files) return;
+		this.selectedFiles.set(Array.from(files));
+	}
+	summarize(files) {
 		if (!files) return;
 		let selectionButtonLabel = "";
 		let clearFilesButtonLabel = "";
@@ -845,7 +913,7 @@ var ClrFileInput = class ClrFileInput extends WrappedFormControl {
 			selectionButtonLabel = this.commonStrings.parse(this.commonStrings.keys.fileCount, { COUNT: fileCount });
 			clearFilesButtonLabel = this.commonStrings.parse(this.commonStrings.keys.clearFiles, { COUNT: fileCount });
 		}
-		this.selection = {
+		return {
 			fileCount: files.length,
 			buttonLabel: selectionButtonLabel,
 			clearFilesButtonLabel

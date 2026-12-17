@@ -2,7 +2,7 @@
  * Generated bundle index. Do not edit.
  */
 import * as i0 from "@angular/core";
-import { ElementRef, InjectionToken, Injector, Renderer2, TemplateRef, ViewContainerRef } from "@angular/core";
+import { AfterContentChecked, ElementRef, InjectionToken, Injector, OnDestroy, OnInit, Renderer2, TemplateRef, ViewContainerRef } from "@angular/core";
 import { AbstractControl, ControlValueAccessor, NgControl, ValidationErrors, Validator } from "@angular/forms";
 import * as i10 from "@clr/angular/forms/common";
 import { ClrAbstractContainer, WrappedFormControl } from "@clr/angular/forms/common";
@@ -78,7 +78,7 @@ export declare class ClrFileMessagesTemplate {
   static ɵdir: i0.ɵɵDirectiveDeclaration<ClrFileMessagesTemplate, "ng-template[clr-file-messages]", never, {}, {}, never, never, false, never>;
 }
 export declare class ClrFileList {
-  protected readonly fileMessagesTemplate: ClrFileMessagesTemplate;
+  protected readonly fileMessagesTemplate: import("@angular/core").Signal<ClrFileMessagesTemplate | undefined>;
   protected injectorCache: Map<File, Injector>;
   private contextCache;
   private readonly injector;
@@ -95,15 +95,18 @@ export declare class ClrFileList {
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrFileList, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrFileList, "clr-file-list", never, {}, {}, ["fileMessagesTemplate"], never, false, never>;
 }
-export declare class ClrFileInputContainer extends ClrAbstractContainer {
+export declare class ClrFileInputContainer extends ClrAbstractContainer implements AfterContentChecked {
   customButtonLabel?: string | null;
-  readonly fileInput: ClrFileInput;
-  protected readonly fileList: ClrFileList;
+  protected readonly fileList: import("@angular/core").Signal<ClrFileList | undefined>;
+  private readonly fileInputQuery;
   private browseButtonElementRef;
   private fileListFileInputElementRef;
   private readonly fileSuccessComponent;
   private readonly fileErrorComponent;
+  private readonly inputAttributes;
   private readonly commonStrings;
+  private readonly inputAttributesObserver;
+  get fileInput(): ClrFileInput;
   protected get accept(): string;
   protected get multiple(): boolean;
   protected get disabled(): boolean | null;
@@ -111,31 +114,42 @@ export declare class ClrFileInputContainer extends ClrAbstractContainer {
   protected get browseButtonDescribedBy(): string;
   protected get successMessagePresent(): boolean;
   protected get errorMessagePresent(): boolean;
+  ngAfterContentChecked(): void;
   focusBrowseButton(): void;
   protected browse(): void;
   protected clearSelectedFiles(): void;
   protected addFilesToSelection(newFiles: FileList | null): void;
+  private readInputAttributes;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrFileInputContainer, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrFileInputContainer, "clr-file-input-container", never, {
     "customButtonLabel": {
       "alias": "clrButtonLabel";
       "required": false;
     };
-  }, {}, ["fileInput", "fileList", "fileSuccessComponent", "fileErrorComponent"], ["label", "[clrFileInput]", "clr-control-helper", "clr-control-error", "clr-control-success", "clr-file-list"], false, never>;
+  }, {}, ["fileList", "fileInputQuery", "fileSuccessComponent", "fileErrorComponent"], ["label", "[clrFileInput]", "clr-control-helper", "clr-control-error", "clr-control-success", "clr-file-list"], false, never>;
 }
 export interface ClrFileInputSelection {
   fileCount: number;
   buttonLabel: string;
   clearFilesButtonLabel: string;
 }
-export declare class ClrFileInput extends WrappedFormControl<ClrFileInputContainer> {
+export declare class ClrFileInput extends WrappedFormControl<ClrFileInputContainer> implements OnInit, OnDestroy {
   readonly elementRef: ElementRef<HTMLInputElement>;
   private readonly control;
   private readonly commonStrings;
-  selection: ClrFileInputSelection | undefined;
+  private readonly selectedFiles;
+  private readonly currentSelection;
+  private removeResetListener?;
   constructor(injector: Injector, renderer: Renderer2, viewContainerRef: ViewContainerRef, elementRef: ElementRef<HTMLInputElement>, control: NgControl, commonStrings: ClrCommonStringsService);
+  /** The selected files, in the order of the native input. */
+  get files(): readonly File[];
+  get selection(): ClrFileInputSelection | undefined;
+  set selection(value: ClrFileInputSelection | undefined);
+  ngOnInit(): void;
+  ngOnDestroy(): void;
   private handleChange;
   private updateSelection;
+  private summarize;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrFileInput, [null, null, null, null, {
     optional: true;
     self: true;
