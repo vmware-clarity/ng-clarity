@@ -178,6 +178,18 @@ The `ClrVerticalNavLink` constructor no longer takes the unused `ChangeDetectorR
 host `ElementRef` and the `VerticalNavGroupService` to `super()`. `ClrVerticalNav.toggleLabel` became an accessor. This
 is source compatible unless a subclass redeclares it as a field.
 
+## OnPush alert
+
+The `ClrAlert` constructor no longer takes the unused `ChangeDetectorRef`, `Renderer2` and `ElementRef` arguments, and
+`ClrAlert` no longer implements `OnInit` and `OnDestroy`. A subclass passes only `AlertIconAndTypesService`,
+`MultiAlertService` and `ClrCommonStringsService` to `super()`, and drops `super.ngOnInit()` and `super.ngOnDestroy()`
+calls. `closable`, `_closed`, `clrCloseButtonAriaLabel`, `isAppLevel` and `isSmall` became accessors. This is source
+compatible unless a subclass redeclares one of them as a field.
+
+`ClrAlerts` no longer implements `AfterContentInit`, and `ClrAlertsPager` no longer implements `OnInit` and
+`OnDestroy`; a subclass drops the matching `super` calls. Their `clrCurrentAlertChange` and `clrCurrentAlertIndexChange`
+outputs now emit after change detection instead of synchronously.
+
 ## Datagrid Filters (Addons)
 
 Three `DatagridFiltersStrings` keys from `@clr/addons/datagrid-filters` have been removed, because the filter bar no

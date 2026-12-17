@@ -40,7 +40,7 @@ describe('Alert Tests', () => {
         queryList = new QueryList<ClrAlert>();
         queryList.reset([testContext.alert, testContext.anotherAlert]);
         service.manage(queryList);
-        component = new ClrAlerts(service);
+        component = TestBed.runInInjectionContext(() => new ClrAlerts(service));
       });
 
       it('knows the current alert', () => {
