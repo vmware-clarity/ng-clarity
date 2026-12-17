@@ -2,8 +2,8 @@
  * Generated bundle index. Do not edit.
  */
 import * as i0 from "@angular/core";
-import { AfterContentInit, AfterViewInit, ChangeDetectorRef, ElementRef, EventEmitter, Injector, NgZone, OnChanges, OnDestroy, OnInit, Renderer2, TemplateRef, Type } from "@angular/core";
-import { BehaviorSubject, Observable, Subject, Subscription } from "rxjs";
+import { AfterContentChecked, AfterContentInit, AfterViewInit, ElementRef, EventEmitter, Injector, NgZone, OnChanges, OnDestroy, OnInit, Renderer2, TemplateRef, Type } from "@angular/core";
+import { Observable, Subscription } from "rxjs";
 import * as i8 from "@clr/angular/utils";
 import { ClrCommonStringsService, IfExpandService } from "@clr/angular/utils";
 import * as i6 from "@angular/common";
@@ -43,12 +43,15 @@ declare class TreeFocusManagerService<T> {
   static ɵfac: i0.ɵɵFactoryDeclaration<TreeFocusManagerService<any>, never>;
   static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
-export declare class ClrTreeNodeLink {
+export declare class ClrTreeNodeLink implements AfterContentChecked {
   private el;
   tabindex: number;
+  private readonly _active;
   constructor(el: ElementRef<HTMLElement>);
   get active(): boolean;
+  ngAfterContentChecked(): void;
   activate(): void;
+  private updateActive;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrTreeNodeLink, never>;
   static ɵdir: i0.ɵɵDirectiveDeclaration<ClrTreeNodeLink, ".clr-treenode-link", never, {}, {}, never, never, false, never>;
 }
@@ -64,7 +67,6 @@ export declare class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterVi
   selectedChange: EventEmitter<ClrSelectedState>;
   expandedChange: EventEmitter<boolean>;
   STATES: typeof ClrSelectedState;
-  isModelLoading: boolean;
   nodeId: string;
   contentContainerTabindex: number;
   _model: TreeNodeModel<T>;
@@ -83,10 +85,9 @@ export declare class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterVi
   private typeAheadKeyBuffer;
   private typeAheadKeyEvent;
   private subscriptions;
-  private readonly changeDetectorRef;
   private contentContainer;
   private children;
-  private treeNodeLinkList;
+  private readonly treeNodeLinks;
   constructor(platformId: any, parent: ClrTreeNode<T>, featuresService: TreeFeaturesService<T>, expandService: IfExpandService, commonStrings: ClrCommonStringsService, focusManager: TreeFocusManagerService<T>, elementRef: ElementRef<HTMLElement>, injector: Injector);
   get disabled(): boolean;
   set disabled(value: boolean);
@@ -97,9 +98,12 @@ export declare class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterVi
   set clrForTypeAhead(value: string | null | undefined);
   get ariaSelected(): boolean | null;
   get treeNodeLink(): ClrTreeNodeLink;
+  get isModelLoading(): boolean;
+  set isModelLoading(value: boolean);
   /** @deprecated No longer used: the children animate without Angular animations. To be removed in a future major version. */
   get childrenAnimationState(): string;
   private get isParent();
+  _selectedStateChange(state: ClrSelectedState): void;
   ngOnInit(): void;
   ngAfterContentInit(): void;
   ngAfterViewInit(): void;
@@ -158,7 +162,7 @@ export declare class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterVi
   }, {
     "selectedChange": "clrSelectedChange";
     "expandedChange": "clrExpandedChange";
-  }, ["treeNodeLinkList"], ["*", "clr-tree-node", "[clrIfExpanded]"], false, never>;
+  }, ["treeNodeLinks"], ["*", "clr-tree-node", "[clrIfExpanded]"], false, never>;
 }
 export declare abstract class TreeNodeModel<T> {
   nodeId: string;
@@ -167,10 +171,9 @@ export declare abstract class TreeNodeModel<T> {
   _node: ClrTreeNode<T> | null;
   model: T | null;
   textContent: string;
-  loading$: BehaviorSubject<boolean>;
-  selected: BehaviorSubject<ClrSelectedState>;
-  private _loading;
-  private _disabled;
+  readonly selected: import("@angular/core").WritableSignal<ClrSelectedState>;
+  private readonly _loading;
+  private readonly _disabled;
   abstract parent: TreeNodeModel<T> | null;
   abstract children: TreeNodeModel<T>[];
   get loading(): boolean;
@@ -185,18 +188,18 @@ export declare abstract class TreeNodeModel<T> {
   toggleSelection(propagate: boolean): void;
   _clearExpandedSubtree(): void;
   _updateSelectionFromChildren(): void;
+  private setSelectedState;
   private computeSelectionStateFromChildren;
 }
 export declare class RecursiveTreeNodeModel<T> extends TreeNodeModel<T> {
   private getChildren;
-  private featuresService;
   model: T;
   parent: RecursiveTreeNodeModel<T> | null;
   private subscription?;
   private childrenFetched;
   private destroyed;
-  private _children;
-  constructor(model: T, parent: RecursiveTreeNodeModel<T> | null, getChildren: (node: T) => AsyncArray<T> | undefined, featuresService: TreeFeaturesService<T> | undefined);
+  private readonly _children;
+  constructor(model: T, parent: RecursiveTreeNodeModel<T> | null, getChildren: (node: T) => AsyncArray<T> | undefined);
   get children(): RecursiveTreeNodeModel<T>[];
   set children(value: RecursiveTreeNodeModel<T>[]);
   get _loadedChildren(): RecursiveTreeNodeModel<T>[];
@@ -209,16 +212,18 @@ export interface ClrRecursiveForOfContext<T> {
   $implicit: T;
   clrModel: TreeNodeModel<T>;
 }
-export declare class ClrRecursiveForOf<T> implements OnChanges, OnDestroy {
+export declare class ClrRecursiveForOf<T> implements OnChanges {
   private template;
   private featuresService;
-  private cdr;
   nodes: T | T[];
+  /**
+   * Called to get the children of a node. The children of a node are fetched once, when the node first reads them,
+   * and again only after the node is collapsed (lazy trees) or new root nodes are set. The function is not tracked:
+   * a signal that it reads does not refresh the tree, so set new `clrRecursiveForOf` nodes to refetch.
+   */
   getChildren: (node: T) => AsyncArray<T>;
-  private childrenFetchSubscription?;
-  constructor(template: TemplateRef<ClrRecursiveForOfContext<T>>, featuresService: TreeFeaturesService<T>, cdr: ChangeDetectorRef);
+  constructor(template: TemplateRef<ClrRecursiveForOfContext<T>>, featuresService: TreeFeaturesService<T>);
   ngOnChanges(): void;
-  ngOnDestroy(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrRecursiveForOf<any>, never>;
   static ɵdir: i0.ɵɵDirectiveDeclaration<ClrRecursiveForOf<any>, "[clrRecursiveFor][clrRecursiveForOf]", never, {
     "nodes": {
@@ -231,15 +236,21 @@ export declare class ClrRecursiveForOf<T> implements OnChanges, OnDestroy {
     };
   }, {}, never, never, false, never>;
 }
+interface TreeRecursion<T> {
+  template: TemplateRef<ClrRecursiveForOfContext<T>>;
+  root: RecursiveTreeNodeModel<T>[];
+}
 declare class TreeFeaturesService<T> {
-  selectable: boolean;
-  eager: boolean;
-  recursion?: {
-    template: TemplateRef<ClrRecursiveForOfContext<T>>;
-    root: RecursiveTreeNodeModel<T>[];
-  };
-  childrenFetched: Subject<void>;
   _allExpanded: boolean;
+  private readonly _selectable;
+  private readonly _eager;
+  private readonly _recursion;
+  get selectable(): boolean;
+  set selectable(value: boolean);
+  get eager(): boolean;
+  set eager(value: boolean);
+  get recursion(): TreeRecursion<T> | undefined;
+  set recursion(value: TreeRecursion<T> | undefined);
   static ɵfac: i0.ɵɵFactoryDeclaration<TreeFeaturesService<any>, never>;
   static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
@@ -315,10 +326,12 @@ export declare class ClrTreeViewModule {
 }
 export declare class DeclarativeTreeNodeModel<T> extends TreeNodeModel<T> {
   parent: DeclarativeTreeNodeModel<T> | null;
-  children: DeclarativeTreeNodeModel<T>[];
+  private readonly _children;
   constructor(parent: DeclarativeTreeNodeModel<T> | null);
+  get children(): DeclarativeTreeNodeModel<T>[];
+  set children(value: DeclarativeTreeNodeModel<T>[]);
   destroy(): void;
   _addChild(child: DeclarativeTreeNodeModel<T>): void;
   _removeChild(child: DeclarativeTreeNodeModel<T>): void;
 }
-export type { AsyncArray };
+export type { AsyncArray, TreeRecursion };

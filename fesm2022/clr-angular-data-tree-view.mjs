@@ -1,10 +1,10 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, Directive, ElementRef, EventEmitter, HostBinding, Inject, Injectable, Injector, Input, NgModule, NgZone, Optional, Output, PLATFORM_ID, Renderer2, SkipSelf, TemplateRef, ViewChild, afterNextRender, inject } from "@angular/core";
-import { BehaviorSubject, Subject, asapScheduler, fromEvent, isObservable } from "rxjs";
+import { ChangeDetectionStrategy, Component, ContentChildren, Directive, ElementRef, EventEmitter, HostBinding, Inject, Injectable, Injector, Input, NgModule, NgZone, Optional, Output, PLATFORM_ID, Renderer2, SkipSelf, TemplateRef, ViewChild, afterNextRender, contentChildren, signal, untracked } from "@angular/core";
+import { Subject, fromEvent, isObservable } from "rxjs";
 import * as i1 from "@angular/common";
 import { CommonModule, isPlatformBrowser } from "@angular/common";
 import { ClrCommonStringsService, ClrLoadingModule, IfExpandService, Keys, LoadingListener, animateHeight, isKeyEitherLetterOrNumber, measureHeight, noopAnimations, preventArrowKeyScroll, uniqueIdFactory } from "@clr/angular/utils";
-import { debounceTime, filter, skip } from "rxjs/operators";
+import { debounceTime } from "rxjs/operators";
 import * as i2 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, angleIcon } from "@clr/angular/icon";
 var ClrSelectedState;
@@ -15,10 +15,28 @@ var ClrSelectedState;
 })(ClrSelectedState || (ClrSelectedState = {}));
 var TreeFeaturesService = class TreeFeaturesService {
 	constructor() {
-		this.selectable = false;
-		this.eager = true;
-		this.childrenFetched = new Subject();
 		this._allExpanded = false;
+		this._selectable = signal(false, ...ngDevMode ? [{ debugName: "_selectable" }] : /* istanbul ignore next */ []);
+		this._eager = signal(true, ...ngDevMode ? [{ debugName: "_eager" }] : /* istanbul ignore next */ []);
+		this._recursion = signal(void 0, ...ngDevMode ? [{ debugName: "_recursion" }] : /* istanbul ignore next */ []);
+	}
+	get selectable() {
+		return this._selectable();
+	}
+	set selectable(value) {
+		this._selectable.set(value);
+	}
+	get eager() {
+		return this._eager();
+	}
+	set eager(value) {
+		this._eager.set(value);
+	}
+	get recursion() {
+		return this._recursion();
+	}
+	set recursion(value) {
+		this._recursion.set(value);
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -207,30 +225,27 @@ var TreeNodeModel = class {
 		this._descendantsExpanded = false;
 		this._node = null;
 		this.model = null;
-		this.loading$ = new BehaviorSubject(false);
-		this.selected = new BehaviorSubject(ClrSelectedState.UNSELECTED);
-		this._loading = false;
-		this._disabled = false;
+		this.selected = signal(ClrSelectedState.UNSELECTED, ...ngDevMode ? [{ debugName: "selected" }] : /* istanbul ignore next */ []);
+		this._loading = signal(false, ...ngDevMode ? [{ debugName: "_loading" }] : /* istanbul ignore next */ []);
+		this._disabled = signal(false, ...ngDevMode ? [{ debugName: "_disabled" }] : /* istanbul ignore next */ []);
 	}
 	get loading() {
-		return this._loading;
+		return this._loading();
 	}
 	set loading(isLoading) {
-		this._loading = isLoading;
-		this.loading$.next(isLoading);
+		this._loading.set(isLoading);
 	}
 	get _loadedChildren() {
 		return this.children;
 	}
 	get disabled() {
-		return !!(this._disabled || this.parent?.disabled);
+		return !!(this._disabled() || this.parent?.disabled);
 	}
 	set disabled(value) {
-		this._disabled = value;
+		this._disabled.set(!!value);
 	}
 	destroy() {
 		this._node = null;
-		this.selected.complete();
 	}
 	_setExpandedRecursive(expanded) {
 		if (this.disabled) return;
@@ -243,8 +258,8 @@ var TreeNodeModel = class {
 		return false;
 	}
 	setSelected(state, propagateUp, propagateDown) {
-		if (state === this.selected.value) return;
-		this.selected.next(state);
+		if (state === this.selected()) return;
+		this.setSelectedState(state);
 		if (propagateDown && state !== ClrSelectedState.INDETERMINATE && this.children) this.children.forEach((child) => {
 			if (!child.disabled) child.setSelected(state, false, true);
 		});
@@ -252,7 +267,7 @@ var TreeNodeModel = class {
 	}
 	toggleSelection(propagate) {
 		if (this.disabled) return;
-		const newState = this.selected.value === ClrSelectedState.SELECTED ? ClrSelectedState.UNSELECTED : ClrSelectedState.SELECTED;
+		const newState = this.selected() === ClrSelectedState.SELECTED ? ClrSelectedState.UNSELECTED : ClrSelectedState.SELECTED;
 		this.setSelected(newState, true, propagate);
 	}
 	_clearExpandedSubtree() {
@@ -260,14 +275,18 @@ var TreeNodeModel = class {
 	}
 	_updateSelectionFromChildren() {
 		const newState = this.computeSelectionStateFromChildren();
-		if (newState === this.selected.value) return;
-		this.selected.next(newState);
+		if (newState === this.selected()) return;
+		this.setSelectedState(newState);
 		if (this.parent) this.parent._updateSelectionFromChildren();
+	}
+	setSelectedState(state) {
+		this.selected.set(state);
+		this._node?._selectedStateChange(state);
 	}
 	computeSelectionStateFromChildren() {
 		let oneSelected = false;
 		let oneUnselected = false;
-		for (const child of this.children) switch (child.selected.value) {
+		for (const child of this.children) switch (child.selected()) {
 			case ClrSelectedState.INDETERMINATE:
 				if (child.disabled) continue;
 				return ClrSelectedState.INDETERMINATE;
@@ -288,32 +307,56 @@ var TreeNodeModel = class {
 var DeclarativeTreeNodeModel = class extends TreeNodeModel {
 	constructor(parent) {
 		super();
+		this._children = signal([], {
+			...ngDevMode ? { debugName: "_children" } : /* istanbul ignore next */ {},
+			equal: () => false
+		});
 		this.parent = parent;
 		if (parent) parent._addChild(this);
-		this.children = [];
+	}
+	get children() {
+		return this._children();
+	}
+	set children(value) {
+		this._children.set(value);
 	}
 	destroy() {
 		if (this.parent) this.parent._removeChild(this);
 		super.destroy();
 	}
 	_addChild(child) {
-		this.children.push(child);
+		this._children.update((children) => {
+			children.push(child);
+			return children;
+		});
 	}
 	_removeChild(child) {
-		const index = this.children.indexOf(child);
-		if (index > -1) this.children.splice(index, 1);
+		const children = untracked(this._children);
+		const index = children.indexOf(child);
+		if (index > -1) {
+			children.splice(index, 1);
+			this._children.set(children);
+		}
 	}
 };
 var ClrTreeNodeLink = class ClrTreeNodeLink {
 	constructor(el) {
 		this.el = el;
 		this.tabindex = -1;
+		this._active = signal(false, ...ngDevMode ? [{ debugName: "_active" }] : /* istanbul ignore next */ []);
+		this.updateActive();
 	}
 	get active() {
-		return this.el.nativeElement.classList.contains("active");
+		return this._active();
+	}
+	ngAfterContentChecked() {
+		this.updateActive();
 	}
 	activate() {
 		if (this.el.nativeElement && this.el.nativeElement.click) this.el.nativeElement.click();
+	}
+	updateActive() {
+		this._active.set(this.el.nativeElement.classList.contains("active"));
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -436,7 +479,7 @@ var RecursiveChildren = class RecursiveChildren {
 					"ngTemplateOutletInjector"
 				]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -460,7 +503,7 @@ i0.ɵɵngDeclareClassMetadata({
   `,
 			host: { "[attr.role]": "role" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [{ type: TreeFeaturesService }, {
@@ -492,7 +535,6 @@ var ClrTreeNode = class ClrTreeNode {
 		this.selectedChange = new EventEmitter(false);
 		this.expandedChange = new EventEmitter();
 		this.STATES = ClrSelectedState;
-		this.isModelLoading = false;
 		this.nodeId = uniqueIdFactory();
 		this.contentContainerTabindex = -1;
 		this.animatesChildren = false;
@@ -503,7 +545,10 @@ var ClrTreeNode = class ClrTreeNode {
 		this.typeAheadKeyBuffer = "";
 		this.typeAheadKeyEvent = new Subject();
 		this.subscriptions = [];
-		this.changeDetectorRef = inject(ChangeDetectorRef);
+		this.treeNodeLinks = contentChildren(ClrTreeNodeLink, {
+			...ngDevMode ? { debugName: "treeNodeLinks" } : /* istanbul ignore next */ {},
+			descendants: false
+		});
 		if (featuresService.recursion) {
 			if (injector.view) this._model = injector.view.context.clrModel;
 			else this._model = injector._lView[LVIEW_CONTEXT_INDEX].clrModel;
@@ -518,7 +563,7 @@ var ClrTreeNode = class ClrTreeNode {
 		this._model.disabled = value;
 	}
 	get selected() {
-		return this._model.selected.value;
+		return this._model.selected();
 	}
 	set selected(value) {
 		this.featuresService.selectable = true;
@@ -538,12 +583,18 @@ var ClrTreeNode = class ClrTreeNode {
 		this._model.textContent = trimAndLowerCase(value || this.elementRef.nativeElement.textContent);
 	}
 	get ariaSelected() {
-		if (this.isSelectable()) return this._model.selected.value === ClrSelectedState.SELECTED;
+		if (this.isSelectable()) return this._model.selected() === ClrSelectedState.SELECTED;
 		else if (this.treeNodeLink?.active) return true;
 		else return null;
 	}
 	get treeNodeLink() {
-		return this.treeNodeLinkList && this.treeNodeLinkList.first;
+		return this.treeNodeLinks()[0];
+	}
+	get isModelLoading() {
+		return this._model.loading;
+	}
+	set isModelLoading(value) {
+		this._model.loading = value;
 	}
 	get childrenAnimationState() {
 		if (this.expandService.expanded) return this.skipAnimation ? "expandedInstant" : "expanded";
@@ -552,12 +603,11 @@ var ClrTreeNode = class ClrTreeNode {
 	get isParent() {
 		return this._model.children && this._model.children.length > 0;
 	}
+	_selectedStateChange(state) {
+		if (!this.skipEmitChange) this.selectedChange.emit(state);
+	}
 	ngOnInit() {
 		this._model.expanded = this.expanded;
-		this._model.disabled = this.disabled;
-		this.subscriptions.push(this._model.selected.pipe(filter(() => !this.skipEmitChange)).subscribe((value) => {
-			this.selectedChange.emit(value);
-		}));
 		this.subscriptions.push(this.expandService.expandChange.subscribe((value) => {
 			this.skipAnimation = this.bulkChange;
 			if (this.animatesChildren) this.animateChildrenHeight();
@@ -572,11 +622,6 @@ var ClrTreeNode = class ClrTreeNode {
 			if (this.nodeId === nodeId) this.focusTreeNode();
 		}), this.focusManager.focusChange.subscribe((nodeId) => {
 			this.checkTabIndex(nodeId);
-		}));
-		this.isModelLoading = this._model.loading;
-		this.subscriptions.push(this._model.loading$.pipe(skip(1), debounceTime(0, asapScheduler)).subscribe((isLoading) => {
-			this.isModelLoading = isLoading;
-			this.changeDetectorRef.markForCheck();
 		}));
 	}
 	ngAfterContentInit() {
@@ -778,8 +823,9 @@ var ClrTreeNode = class ClrTreeNode {
 				}
 			],
 			queries: [{
-				propertyName: "treeNodeLinkList",
-				predicate: ClrTreeNodeLink
+				propertyName: "treeNodeLinks",
+				predicate: ClrTreeNodeLink,
+				isSignal: true
 			}],
 			viewQueries: [{
 				propertyName: "contentContainer",
@@ -796,7 +842,7 @@ var ClrTreeNode = class ClrTreeNode {
 				static: true
 			}],
 			ngImport: i0,
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<div\n  #contentContainer\n  role=\"treeitem\"\n  class=\"clr-tree-node-content-container\"\n  tabindex=\"-1\"\n  [class.clr-form-control-disabled]=\"disabled\"\n  [attr.aria-disabled]=\"disabled\"\n  [attr.aria-expanded]=\"isExpandable() ? expanded : null\"\n  [attr.aria-selected]=\"ariaSelected\"\n  (keydown)=\"onKeyDown($event)\"\n  (focus)=\"broadcastFocusOnContainer()\"\n>\n  @if (isExpandable() && !isModelLoading && !expandService.loading) {\n  <button\n    aria-hidden=\"true\"\n    type=\"button\"\n    tabindex=\"-1\"\n    class=\"clr-treenode-caret\"\n    (click)=\"expandService.toggle();\"\n    (focus)=\"focusTreeNode()\"\n    [disabled]=\"disabled\"\n  >\n    <cds-icon\n      class=\"clr-treenode-caret-icon\"\n      shape=\"angle\"\n      [direction]=\"expandService.expanded ? 'down' : 'right'\"\n    ></cds-icon>\n  </button>\n  } @if (expandService.loading || isModelLoading) {\n  <div class=\"clr-treenode-spinner-container\">\n    <span class=\"clr-treenode-spinner spinner\"></span>\n  </div>\n  } @if (featuresService.selectable) {\n  <div class=\"clr-checkbox-wrapper clr-treenode-checkbox\">\n    <input\n      aria-hidden=\"true\"\n      type=\"checkbox\"\n      [id]=\"nodeId + '-check'\"\n      class=\"clr-checkbox\"\n      [disabled]=\"disabled\"\n      [checked]=\"_model.selected.value === STATES.SELECTED\"\n      [indeterminate]=\"_model.selected.value === STATES.INDETERMINATE\"\n      (change)=\"_model.toggleSelection(featuresService.eager)\"\n      (focus)=\"focusTreeNode()\"\n      tabindex=\"-1\"\n    />\n    <label [for]=\"nodeId + '-check'\" class=\"clr-control-label\">\n      <ng-container [ngTemplateOutlet]=\"treenodeContent\"></ng-container>\n    </label>\n  </div>\n  } @else {\n  <div class=\"clr-treenode-content\" (mouseup)=\"focusTreeNode()\">\n    <ng-container [ngTemplateOutlet]=\"treenodeContent\"></ng-container>\n  </div>\n  }\n\n  <ng-template #treenodeContent>\n    <ng-content></ng-content>\n    @if (featuresService.selectable || ariaSelected) {\n    <div class=\"clr-sr-only\">\n      <span> {{ariaSelected ? commonStrings.keys.selectedTreeNode : commonStrings.keys.unselectedTreeNode}}</span>\n    </div>\n    }\n  </ng-template>\n</div>\n<div\n  #children\n  class=\"clr-treenode-children\"\n  [class.is-expanded]=\"expandService.expanded\"\n  (animate.enter)=\"animatesChildren = !noopAnimations\"\n  [attr.role]=\"isExpandable() && !featuresService.recursion ? 'group' : null\"\n  [attr.inert]=\"expandService.expanded ? null : ''\"\n>\n  <ng-content select=\"clr-tree-node\"></ng-content>\n  <ng-content select=\"[clrIfExpanded]\"></ng-content>\n  <clr-recursive-children [parent]=\"_model\"></clr-recursive-children>\n</div>\n",
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<div\n  #contentContainer\n  role=\"treeitem\"\n  class=\"clr-tree-node-content-container\"\n  tabindex=\"-1\"\n  [class.clr-form-control-disabled]=\"disabled\"\n  [attr.aria-disabled]=\"disabled\"\n  [attr.aria-expanded]=\"isExpandable() ? expanded : null\"\n  [attr.aria-selected]=\"ariaSelected\"\n  (keydown)=\"onKeyDown($event)\"\n  (focus)=\"broadcastFocusOnContainer()\"\n>\n  @if (isExpandable() && !isModelLoading && !expandService.loading) {\n  <button\n    aria-hidden=\"true\"\n    type=\"button\"\n    tabindex=\"-1\"\n    class=\"clr-treenode-caret\"\n    (click)=\"expandService.toggle();\"\n    (focus)=\"focusTreeNode()\"\n    [disabled]=\"disabled\"\n  >\n    <cds-icon\n      class=\"clr-treenode-caret-icon\"\n      shape=\"angle\"\n      [direction]=\"expandService.expanded ? 'down' : 'right'\"\n    ></cds-icon>\n  </button>\n  } @if (expandService.loading || isModelLoading) {\n  <div class=\"clr-treenode-spinner-container\">\n    <span class=\"clr-treenode-spinner spinner\"></span>\n  </div>\n  } @if (featuresService.selectable) {\n  <div class=\"clr-checkbox-wrapper clr-treenode-checkbox\">\n    <input\n      aria-hidden=\"true\"\n      type=\"checkbox\"\n      [id]=\"nodeId + '-check'\"\n      class=\"clr-checkbox\"\n      [disabled]=\"disabled\"\n      [checked]=\"_model.selected() === STATES.SELECTED\"\n      [indeterminate]=\"_model.selected() === STATES.INDETERMINATE\"\n      (change)=\"_model.toggleSelection(featuresService.eager)\"\n      (focus)=\"focusTreeNode()\"\n      tabindex=\"-1\"\n    />\n    <label [for]=\"nodeId + '-check'\" class=\"clr-control-label\">\n      <ng-container [ngTemplateOutlet]=\"treenodeContent\"></ng-container>\n    </label>\n  </div>\n  } @else {\n  <div class=\"clr-treenode-content\" (mouseup)=\"focusTreeNode()\">\n    <ng-container [ngTemplateOutlet]=\"treenodeContent\"></ng-container>\n  </div>\n  }\n\n  <ng-template #treenodeContent>\n    <ng-content></ng-content>\n    @if (featuresService.selectable || ariaSelected) {\n    <div class=\"clr-sr-only\">\n      <span> {{ariaSelected ? commonStrings.keys.selectedTreeNode : commonStrings.keys.unselectedTreeNode}}</span>\n    </div>\n    }\n  </ng-template>\n</div>\n<div\n  #children\n  class=\"clr-treenode-children\"\n  [class.is-expanded]=\"expandService.expanded\"\n  (animate.enter)=\"animatesChildren = !noopAnimations\"\n  [attr.role]=\"isExpandable() && !featuresService.recursion ? 'group' : null\"\n  [attr.inert]=\"expandService.expanded ? null : ''\"\n>\n  <ng-content select=\"clr-tree-node\"></ng-content>\n  <ng-content select=\"[clrIfExpanded]\"></ng-content>\n  <clr-recursive-children [parent]=\"_model\"></clr-recursive-children>\n</div>\n",
 			dependencies: [
 				{
 					kind: "directive",
@@ -831,7 +877,7 @@ var ClrTreeNode = class ClrTreeNode {
 					inputs: ["parent", "children"]
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -857,8 +903,8 @@ i0.ɵɵngDeclareClassMetadata({
 				"[class.disabled]": "this._model.disabled"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<div\n  #contentContainer\n  role=\"treeitem\"\n  class=\"clr-tree-node-content-container\"\n  tabindex=\"-1\"\n  [class.clr-form-control-disabled]=\"disabled\"\n  [attr.aria-disabled]=\"disabled\"\n  [attr.aria-expanded]=\"isExpandable() ? expanded : null\"\n  [attr.aria-selected]=\"ariaSelected\"\n  (keydown)=\"onKeyDown($event)\"\n  (focus)=\"broadcastFocusOnContainer()\"\n>\n  @if (isExpandable() && !isModelLoading && !expandService.loading) {\n  <button\n    aria-hidden=\"true\"\n    type=\"button\"\n    tabindex=\"-1\"\n    class=\"clr-treenode-caret\"\n    (click)=\"expandService.toggle();\"\n    (focus)=\"focusTreeNode()\"\n    [disabled]=\"disabled\"\n  >\n    <cds-icon\n      class=\"clr-treenode-caret-icon\"\n      shape=\"angle\"\n      [direction]=\"expandService.expanded ? 'down' : 'right'\"\n    ></cds-icon>\n  </button>\n  } @if (expandService.loading || isModelLoading) {\n  <div class=\"clr-treenode-spinner-container\">\n    <span class=\"clr-treenode-spinner spinner\"></span>\n  </div>\n  } @if (featuresService.selectable) {\n  <div class=\"clr-checkbox-wrapper clr-treenode-checkbox\">\n    <input\n      aria-hidden=\"true\"\n      type=\"checkbox\"\n      [id]=\"nodeId + '-check'\"\n      class=\"clr-checkbox\"\n      [disabled]=\"disabled\"\n      [checked]=\"_model.selected.value === STATES.SELECTED\"\n      [indeterminate]=\"_model.selected.value === STATES.INDETERMINATE\"\n      (change)=\"_model.toggleSelection(featuresService.eager)\"\n      (focus)=\"focusTreeNode()\"\n      tabindex=\"-1\"\n    />\n    <label [for]=\"nodeId + '-check'\" class=\"clr-control-label\">\n      <ng-container [ngTemplateOutlet]=\"treenodeContent\"></ng-container>\n    </label>\n  </div>\n  } @else {\n  <div class=\"clr-treenode-content\" (mouseup)=\"focusTreeNode()\">\n    <ng-container [ngTemplateOutlet]=\"treenodeContent\"></ng-container>\n  </div>\n  }\n\n  <ng-template #treenodeContent>\n    <ng-content></ng-content>\n    @if (featuresService.selectable || ariaSelected) {\n    <div class=\"clr-sr-only\">\n      <span> {{ariaSelected ? commonStrings.keys.selectedTreeNode : commonStrings.keys.unselectedTreeNode}}</span>\n    </div>\n    }\n  </ng-template>\n</div>\n<div\n  #children\n  class=\"clr-treenode-children\"\n  [class.is-expanded]=\"expandService.expanded\"\n  (animate.enter)=\"animatesChildren = !noopAnimations\"\n  [attr.role]=\"isExpandable() && !featuresService.recursion ? 'group' : null\"\n  [attr.inert]=\"expandService.expanded ? null : ''\"\n>\n  <ng-content select=\"clr-tree-node\"></ng-content>\n  <ng-content select=\"[clrIfExpanded]\"></ng-content>\n  <clr-recursive-children [parent]=\"_model\"></clr-recursive-children>\n</div>\n"
+			changeDetection: ChangeDetectionStrategy.OnPush,
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<div\n  #contentContainer\n  role=\"treeitem\"\n  class=\"clr-tree-node-content-container\"\n  tabindex=\"-1\"\n  [class.clr-form-control-disabled]=\"disabled\"\n  [attr.aria-disabled]=\"disabled\"\n  [attr.aria-expanded]=\"isExpandable() ? expanded : null\"\n  [attr.aria-selected]=\"ariaSelected\"\n  (keydown)=\"onKeyDown($event)\"\n  (focus)=\"broadcastFocusOnContainer()\"\n>\n  @if (isExpandable() && !isModelLoading && !expandService.loading) {\n  <button\n    aria-hidden=\"true\"\n    type=\"button\"\n    tabindex=\"-1\"\n    class=\"clr-treenode-caret\"\n    (click)=\"expandService.toggle();\"\n    (focus)=\"focusTreeNode()\"\n    [disabled]=\"disabled\"\n  >\n    <cds-icon\n      class=\"clr-treenode-caret-icon\"\n      shape=\"angle\"\n      [direction]=\"expandService.expanded ? 'down' : 'right'\"\n    ></cds-icon>\n  </button>\n  } @if (expandService.loading || isModelLoading) {\n  <div class=\"clr-treenode-spinner-container\">\n    <span class=\"clr-treenode-spinner spinner\"></span>\n  </div>\n  } @if (featuresService.selectable) {\n  <div class=\"clr-checkbox-wrapper clr-treenode-checkbox\">\n    <input\n      aria-hidden=\"true\"\n      type=\"checkbox\"\n      [id]=\"nodeId + '-check'\"\n      class=\"clr-checkbox\"\n      [disabled]=\"disabled\"\n      [checked]=\"_model.selected() === STATES.SELECTED\"\n      [indeterminate]=\"_model.selected() === STATES.INDETERMINATE\"\n      (change)=\"_model.toggleSelection(featuresService.eager)\"\n      (focus)=\"focusTreeNode()\"\n      tabindex=\"-1\"\n    />\n    <label [for]=\"nodeId + '-check'\" class=\"clr-control-label\">\n      <ng-container [ngTemplateOutlet]=\"treenodeContent\"></ng-container>\n    </label>\n  </div>\n  } @else {\n  <div class=\"clr-treenode-content\" (mouseup)=\"focusTreeNode()\">\n    <ng-container [ngTemplateOutlet]=\"treenodeContent\"></ng-container>\n  </div>\n  }\n\n  <ng-template #treenodeContent>\n    <ng-content></ng-content>\n    @if (featuresService.selectable || ariaSelected) {\n    <div class=\"clr-sr-only\">\n      <span> {{ariaSelected ? commonStrings.keys.selectedTreeNode : commonStrings.keys.unselectedTreeNode}}</span>\n    </div>\n    }\n  </ng-template>\n</div>\n<div\n  #children\n  class=\"clr-treenode-children\"\n  [class.is-expanded]=\"expandService.expanded\"\n  (animate.enter)=\"animatesChildren = !noopAnimations\"\n  [attr.role]=\"isExpandable() && !featuresService.recursion ? 'group' : null\"\n  [attr.inert]=\"expandService.expanded ? null : ''\"\n>\n  <ng-content select=\"clr-tree-node\"></ng-content>\n  <ng-content select=\"[clrIfExpanded]\"></ng-content>\n  <clr-recursive-children [parent]=\"_model\"></clr-recursive-children>\n</div>\n"
 		}]
 	}],
 	ctorParameters: () => [
@@ -904,9 +950,12 @@ i0.ɵɵngDeclareClassMetadata({
 			type: ViewChild,
 			args: ["children", { static: true }]
 		}],
-		treeNodeLinkList: [{
-			type: ContentChildren,
-			args: [ClrTreeNodeLink, { descendants: false }]
+		treeNodeLinks: [{
+			type: i0.ContentChildren,
+			args: [i0.forwardRef(() => ClrTreeNodeLink), {
+				descendants: false,
+				isSignal: true
+			}]
 		}],
 		disabled: [{
 			type: Input,
@@ -1039,7 +1088,7 @@ var ClrTree = class ClrTree {
 				selector: "clr-recursive-children",
 				inputs: ["parent", "children"]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -1064,7 +1113,7 @@ i0.ɵɵngDeclareClassMetadata({
 				"[attr.role]": "\"tree\""
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -1089,25 +1138,24 @@ function isPromise(o) {
 	return !!o && typeof o.then === "function";
 }
 var RecursiveTreeNodeModel = class RecursiveTreeNodeModel extends TreeNodeModel {
-	constructor(model, parent, getChildren, featuresService) {
+	constructor(model, parent, getChildren) {
 		super();
 		this.getChildren = getChildren;
-		this.featuresService = featuresService;
 		this.childrenFetched = false;
 		this.destroyed = false;
-		this._children = [];
+		this._children = signal([], ...ngDevMode ? [{ debugName: "_children" }] : /* istanbul ignore next */ []);
 		this.model = model;
 		this.parent = parent;
 	}
 	get children() {
-		this.fetchChildren();
-		return this._children;
+		untracked(() => this.fetchChildren());
+		return this._children();
 	}
 	set children(value) {
-		this._children = value;
+		this._children.set(value);
 	}
 	get _loadedChildren() {
-		return this._children || [];
+		return this._children();
 	}
 	destroy() {
 		this.destroyed = true;
@@ -1115,8 +1163,8 @@ var RecursiveTreeNodeModel = class RecursiveTreeNodeModel extends TreeNodeModel 
 		super.destroy();
 	}
 	clearChildren() {
-		this._children.forEach((child) => child.destroy());
-		this._children = [];
+		this._children().forEach((child) => child.destroy());
+		this._children.set([]);
 		this.childrenFetched = false;
 	}
 	fetchChildren() {
@@ -1126,44 +1174,34 @@ var RecursiveTreeNodeModel = class RecursiveTreeNodeModel extends TreeNodeModel 
 			this.loading = true;
 			asyncChildren.then((raw) => {
 				if (this.destroyed) return;
-				this._children = this.wrapChildren(raw);
+				this._children.set(this.wrapChildren(raw));
 				this.loading = false;
 			});
 		} else if (isObservable(asyncChildren)) {
 			this.loading = true;
 			this.subscription = asyncChildren.subscribe((raw) => {
-				this._children = this.wrapChildren(raw);
+				this._children.set(this.wrapChildren(raw));
 				this.loading = false;
 			});
-		} else if (asyncChildren) this._children = this.wrapChildren(asyncChildren);
-		else this._children = [];
+		} else if (asyncChildren) this._children.set(this.wrapChildren(asyncChildren));
+		else this._children.set([]);
 		this.childrenFetched = true;
-		if (this.featuresService) this.featuresService.childrenFetched.next();
 	}
 	wrapChildren(rawModels) {
-		return (rawModels || []).map((m) => new RecursiveTreeNodeModel(m, this, this.getChildren, this.featuresService));
+		return (rawModels || []).map((m) => new RecursiveTreeNodeModel(m, this, this.getChildren));
 	}
 };
 var ClrRecursiveForOf = class ClrRecursiveForOf {
-	constructor(template, featuresService, cdr) {
+	constructor(template, featuresService) {
 		this.template = template;
 		this.featuresService = featuresService;
-		this.cdr = cdr;
 	}
 	ngOnChanges() {
-		let wrapped;
-		if (Array.isArray(this.nodes)) wrapped = this.nodes.map((node) => new RecursiveTreeNodeModel(node, null, this.getChildren, this.featuresService));
-		else wrapped = [new RecursiveTreeNodeModel(this.nodes, null, this.getChildren, this.featuresService)];
-		if (!this.childrenFetchSubscription) this.childrenFetchSubscription = this.featuresService.childrenFetched.pipe(debounceTime(0, asapScheduler)).subscribe(() => {
-			this.cdr.detectChanges();
-		});
+		const wrapped = Array.isArray(this.nodes) ? this.nodes.map((node) => new RecursiveTreeNodeModel(node, null, this.getChildren)) : [new RecursiveTreeNodeModel(this.nodes, null, this.getChildren)];
 		this.featuresService.recursion = {
 			template: this.template,
 			root: wrapped
 		};
-	}
-	ngOnDestroy() {
-		if (this.childrenFetchSubscription) this.childrenFetchSubscription.unsubscribe();
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -1171,11 +1209,7 @@ var ClrRecursiveForOf = class ClrRecursiveForOf {
 			version: "22.3.2",
 			ngImport: i0,
 			type: ClrRecursiveForOf,
-			deps: [
-				{ token: TemplateRef },
-				{ token: TreeFeaturesService },
-				{ token: ChangeDetectorRef }
-			],
+			deps: [{ token: TemplateRef }, { token: TreeFeaturesService }],
 			target: i0.ɵɵFactoryTarget.Directive
 		});
 	}
@@ -1207,11 +1241,7 @@ i0.ɵɵngDeclareClassMetadata({
 			standalone: false
 		}]
 	}],
-	ctorParameters: () => [
-		{ type: TemplateRef },
-		{ type: TreeFeaturesService },
-		{ type: ChangeDetectorRef }
-	],
+	ctorParameters: () => [{ type: TemplateRef }, { type: TreeFeaturesService }],
 	propDecorators: {
 		nodes: [{
 			type: Input,
