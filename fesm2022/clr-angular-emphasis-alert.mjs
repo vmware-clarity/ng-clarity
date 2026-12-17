@@ -1,7 +1,6 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, Directive, ElementRef, EventEmitter, Injectable, Input, NgModule, Optional, Output, Renderer2 } from "@angular/core";
+import { ChangeDetectionStrategy, Component, ContentChildren, Directive, EventEmitter, Injectable, Input, NgModule, Optional, Output, effect, linkedSignal, signal } from "@angular/core";
 import { ClrCommonStringsService } from "@clr/angular/utils";
-import { Subject } from "rxjs";
 import * as i1 from "@angular/common";
 import { CommonModule } from "@angular/common";
 import * as i2$1 from "@clr/angular/icon";
@@ -22,25 +21,23 @@ var AlertIconAndTypesService = class AlertIconAndTypesService {
 	constructor(commonStrings) {
 		this.commonStrings = commonStrings;
 		this.defaultIconShape = "info-standard";
-		this._alertIconShape = "";
-		this._alertType = "info";
+		this.iconShape = signal("", ...ngDevMode ? [{ debugName: "iconShape" }] : /* istanbul ignore next */ []);
+		this.type = signal("info", ...ngDevMode ? [{ debugName: "type" }] : /* istanbul ignore next */ []);
 	}
 	get alertType() {
-		return this._alertType;
+		return this.type();
 	}
 	set alertType(val) {
-		if (ALERT_TYPES.includes(val)) this._alertType = val;
+		if (ALERT_TYPES.includes(val)) this.type.set(val);
 	}
 	get alertIconShape() {
-		if ("" === this._alertIconShape) return this.iconInfoFromType(this._alertType).shape;
-		return this._alertIconShape;
+		return this.iconShape() || this.iconInfoFromType(this.alertType).shape;
 	}
 	set alertIconShape(val) {
-		if (!val) this._alertIconShape = "";
-		else if (val !== this._alertIconShape) this._alertIconShape = val;
+		this.iconShape.set(val || "");
 	}
 	get alertIconTitle() {
-		return this.iconInfoFromType(this._alertType).title;
+		return this.iconInfoFromType(this.alertType).title;
 	}
 	iconInfoFromType(type) {
 		const returnObj = {
@@ -115,59 +112,49 @@ i0.ɵɵngDeclareClassMetadata({
 });
 var MultiAlertService = class MultiAlertService {
 	constructor() {
-		this._change = new Subject();
-	}
-	get changes() {
-		return this._change.asObservable();
+		this.allAlerts = signal([], ...ngDevMode ? [{ debugName: "allAlerts" }] : /* istanbul ignore next */ []);
+		this._current = signal(0, ...ngDevMode ? [{ debugName: "_current" }] : /* istanbul ignore next */ []);
 	}
 	get current() {
-		return this._current;
+		return this._current();
 	}
 	set current(index) {
-		if (index !== this._current) {
-			this._current = index;
-			this._change.next(index);
-		}
+		this._current.set(index);
 	}
 	get activeAlerts() {
-		return this.allAlerts && this.allAlerts.filter((alert) => !alert._closed);
+		return this.allAlerts().filter((alert) => !alert._closed);
 	}
 	get currentAlert() {
-		return this.activeAlerts && this.activeAlerts[this.current];
+		return this.activeAlerts[this.current];
 	}
 	set currentAlert(alert) {
 		this.current = this.activeAlerts.indexOf(alert);
 	}
 	get count() {
-		return this.activeAlerts && this.activeAlerts.length || 0;
+		return this.activeAlerts.length;
 	}
 	manage(alerts) {
 		if (this.subscription) this.subscription.unsubscribe();
-		this.allAlerts = alerts;
-		this.current = typeof this._current === "number" ? this._current : 0;
-		this._change.next(this.current);
-		this.subscription = this.allAlerts.changes.subscribe(() => {
-			if (this.current >= this.allAlerts.length) this.current = Math.max(0, this.allAlerts.length - 1);
+		this.allAlerts.set(alerts.toArray());
+		this.subscription = alerts.changes.subscribe(() => {
+			this.allAlerts.set(alerts.toArray());
+			if (this.current >= this.allAlerts().length) this.current = Math.max(0, this.allAlerts().length - 1);
 		});
 	}
 	next() {
-		this._current = this.current === this.activeAlerts.length - 1 ? 0 : this.current + 1;
-		this._change.next(this._current);
+		this._current.set(this.current === this.activeAlerts.length - 1 ? 0 : this.current + 1);
 	}
 	previous() {
 		if (this.activeAlerts.length === 0) return;
-		this._current = this.current === 0 ? this.activeAlerts.length - 1 : this.current - 1;
-		this._change.next(this._current);
+		this._current.set(this.current === 0 ? this.activeAlerts.length - 1 : this.current - 1);
 	}
 	open() {
 		if (this.activeAlerts.length === 0) return;
-		if (!this.currentAlert) this._current = 0;
-		this._change.next(this._current);
+		if (!this.currentAlert) this._current.set(0);
 	}
-	close(isCurrentAlert) {
+	close(index) {
 		if (this.activeAlerts.length === 0) return;
-		if (isCurrentAlert) this._current = Math.max(0, this.current - 1);
-		this._change.next(this._current);
+		if (index >= 0 && index <= this.current) this._current.set(Math.max(0, this.current - 1));
 	}
 	destroy() {
 		if (this.subscription) this.subscription.unsubscribe();
@@ -199,29 +186,49 @@ i0.ɵɵngDeclareClassMetadata({
 	decorators: [{ type: Injectable }]
 });
 var ClrAlert = class ClrAlert {
-	constructor(iconService, cdr, multiAlertService, commonStrings, renderer, hostElement) {
+	constructor(iconService, multiAlertService, commonStrings) {
 		this.iconService = iconService;
-		this.cdr = cdr;
 		this.multiAlertService = multiAlertService;
 		this.commonStrings = commonStrings;
-		this.renderer = renderer;
-		this.hostElement = hostElement;
-		this.isSmall = false;
-		this.closable = true;
-		this.isAppLevel = false;
-		this.clrCloseButtonAriaLabel = this.commonStrings.keys.alertCloseButtonAriaLabel;
 		this._closedChanged = new EventEmitter(false);
-		this._closed = false;
-		this._hidden = false;
-		this.subscriptions = [];
-		this._isLightweight = false;
+		this.small = signal(false, ...ngDevMode ? [{ debugName: "small" }] : /* istanbul ignore next */ []);
+		this.isClosable = signal(true, ...ngDevMode ? [{ debugName: "isClosable" }] : /* istanbul ignore next */ []);
+		this.appLevel = signal(false, ...ngDevMode ? [{ debugName: "appLevel" }] : /* istanbul ignore next */ []);
+		this.lightweight = signal(false, ...ngDevMode ? [{ debugName: "lightweight" }] : /* istanbul ignore next */ []);
+		this.closeButtonAriaLabel = signal(void 0, ...ngDevMode ? [{ debugName: "closeButtonAriaLabel" }] : /* istanbul ignore next */ []);
+		this.isClosed = signal(false, ...ngDevMode ? [{ debugName: "isClosed" }] : /* istanbul ignore next */ []);
+		this.isHidden = linkedSignal(() => !!this.multiAlertService && this.multiAlertService.currentAlert !== this, ...ngDevMode ? [{ debugName: "isHidden" }] : /* istanbul ignore next */ []);
 		this._origAlertType = "";
 	}
+	get isSmall() {
+		return this.small();
+	}
+	set isSmall(value) {
+		this.small.set(value);
+	}
+	get closable() {
+		return this.isClosable();
+	}
+	set closable(value) {
+		this.isClosable.set(value);
+	}
+	get isAppLevel() {
+		return this.appLevel();
+	}
+	set isAppLevel(value) {
+		this.appLevel.set(value);
+	}
+	get clrCloseButtonAriaLabel() {
+		return this.closeButtonAriaLabel() ?? this.commonStrings.keys.alertCloseButtonAriaLabel;
+	}
+	set clrCloseButtonAriaLabel(value) {
+		this.closeButtonAriaLabel.set(value);
+	}
 	get isLightweight() {
-		return this._isLightweight;
+		return this.lightweight();
 	}
 	set isLightweight(val) {
-		this._isLightweight = val;
+		this.lightweight.set(val);
 		this.iconService.alertType = this._origAlertType;
 	}
 	get alertType() {
@@ -238,27 +245,20 @@ var ClrAlert = class ClrAlert {
 		if (value && !this._closed) this.close();
 		else if (!value && this._closed) this.open();
 	}
+	get _closed() {
+		return this.isClosed();
+	}
+	set _closed(value) {
+		this.isClosed.set(value);
+	}
 	get alertClass() {
 		return this.iconService.iconInfoFromType(this.iconService.alertType).cssClass;
 	}
 	get hidden() {
-		return this._hidden;
+		return this.isHidden();
 	}
 	set hidden(value) {
-		if (value !== this._hidden) {
-			this._hidden = value;
-			if (this._hidden) this.renderer.addClass(this.hostElement.nativeElement, "alert-hidden");
-			else this.renderer.removeClass(this.hostElement.nativeElement, "alert-hidden");
-			this.cdr.detectChanges();
-		}
-	}
-	ngOnInit() {
-		if (this.multiAlertService) this.subscriptions.push(this.multiAlertService.changes.subscribe(() => {
-			this.hidden = this.multiAlertService.currentAlert !== this;
-		}));
-	}
-	ngOnDestroy() {
-		this.subscriptions.forEach((sub) => sub.unsubscribe());
+		this.isHidden.set(value);
 	}
 	open() {
 		this._closed = false;
@@ -267,9 +267,9 @@ var ClrAlert = class ClrAlert {
 	}
 	close() {
 		if (!this.closable) return;
-		const isCurrentAlert = this.multiAlertService?.currentAlert === this;
+		const index = this.multiAlertService?.activeAlerts.indexOf(this);
 		this._closed = true;
-		if (this.multiAlertService?.activeAlerts) this.multiAlertService.close(isCurrentAlert);
+		if (this.multiAlertService) this.multiAlertService.close(index);
 		this._closedChanged.emit(true);
 	}
 	static {
@@ -280,14 +280,11 @@ var ClrAlert = class ClrAlert {
 			type: ClrAlert,
 			deps: [
 				{ token: AlertIconAndTypesService },
-				{ token: ChangeDetectorRef },
 				{
 					token: MultiAlertService,
 					optional: true
 				},
-				{ token: ClrCommonStringsService },
-				{ token: Renderer2 },
-				{ token: ElementRef }
+				{ token: ClrCommonStringsService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -310,6 +307,7 @@ var ClrAlert = class ClrAlert {
 				closed: ["clrAlertClosed", "closed"]
 			},
 			outputs: { _closedChanged: "clrAlertClosedChange" },
+			host: { properties: { "class.alert-hidden": "hidden" } },
 			providers: [AlertIconAndTypesService],
 			ngImport: i0,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n@if (!_closed) {\n<div\n  class=\"alert\"\n  [ngClass]=\"alertClass\"\n  [class.alert-sm]=\"isSmall\"\n  [class.alert-lightweight]=\"isLightweight\"\n  [class.alert-app-level]=\"isAppLevel\"\n>\n  <div class=\"alert-items\">\n    <ng-content></ng-content>\n  </div>\n  @if (closable) {\n  <button type=\"button\" class=\"close\" (click)=\"close()\" [attr.aria-label]=\"clrCloseButtonAriaLabel\">\n    <cds-icon shape=\"times\"></cds-icon>\n  </button>\n  }\n</div>\n}\n",
@@ -334,7 +332,7 @@ var ClrAlert = class ClrAlert {
 					"innerOffset"
 				]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -348,23 +346,25 @@ i0.ɵɵngDeclareClassMetadata({
 		args: [{
 			selector: "clr-alert",
 			providers: [AlertIconAndTypesService],
+			host: { "[class.alert-hidden]": "hidden" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n@if (!_closed) {\n<div\n  class=\"alert\"\n  [ngClass]=\"alertClass\"\n  [class.alert-sm]=\"isSmall\"\n  [class.alert-lightweight]=\"isLightweight\"\n  [class.alert-app-level]=\"isAppLevel\"\n>\n  <div class=\"alert-items\">\n    <ng-content></ng-content>\n  </div>\n  @if (closable) {\n  <button type=\"button\" class=\"close\" (click)=\"close()\" [attr.aria-label]=\"clrCloseButtonAriaLabel\">\n    <cds-icon shape=\"times\"></cds-icon>\n  </button>\n  }\n</div>\n}\n"
 		}]
 	}],
 	ctorParameters: () => [
 		{ type: AlertIconAndTypesService },
-		{ type: ChangeDetectorRef },
 		{
 			type: MultiAlertService,
 			decorators: [{ type: Optional }]
 		},
-		{ type: ClrCommonStringsService },
-		{ type: Renderer2 },
-		{ type: ElementRef }
+		{ type: ClrCommonStringsService }
 	],
 	propDecorators: {
+		_closedChanged: [{
+			type: Output,
+			args: ["clrAlertClosedChange"]
+		}],
 		isSmall: [{
 			type: Input,
 			args: ["clrAlertSizeSmall"]
@@ -378,10 +378,6 @@ i0.ɵɵngDeclareClassMetadata({
 			args: ["clrAlertAppLevel"]
 		}],
 		clrCloseButtonAriaLabel: [{ type: Input }],
-		_closedChanged: [{
-			type: Output,
-			args: ["clrAlertClosedChange"]
-		}],
 		isLightweight: [{
 			type: Input,
 			args: ["clrAlertLightweight"]
@@ -465,7 +461,7 @@ var ClrAlertItem = class ClrAlertItem {
 					"clrMedium"
 				]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -495,7 +491,7 @@ i0.ɵɵngDeclareClassMetadata({
   `,
 			host: { class: "alert-item" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [{ type: AlertIconAndTypesService }]
@@ -541,6 +537,10 @@ var ClrAlertsPager = class ClrAlertsPager {
 		this.commonStrings = commonStrings;
 		this.currentAlertChange = new EventEmitter(false);
 		this.currentAlertIndexChange = new EventEmitter();
+		effect(() => {
+			this.currentAlertIndexChange.emit(multiAlertService.current);
+			this.currentAlertChange.emit(multiAlertService.currentAlert);
+		});
 	}
 	get currentAlert() {
 		return this.multiAlertService.currentAlert;
@@ -567,15 +567,6 @@ var ClrAlertsPager = class ClrAlertsPager {
 			CURRENT: (CURRENT === this.multiAlertService.count ? 1 : CURRENT + 1).toString(),
 			COUNT: this.multiAlertService.count.toString()
 		});
-	}
-	ngOnInit() {
-		this.multiAlertServiceChanges = this.multiAlertService.changes.subscribe((index) => {
-			this.currentAlertIndexChange.emit(index);
-			this.currentAlertChange.emit(this.multiAlertService.activeAlerts[index]);
-		});
-	}
-	ngOnDestroy() {
-		this.multiAlertServiceChanges.unsubscribe();
 	}
 	pageUp() {
 		this.multiAlertService.next();
@@ -627,7 +618,7 @@ var ClrAlertsPager = class ClrAlertsPager {
 					"innerOffset"
 				]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -642,7 +633,7 @@ i0.ɵɵngDeclareClassMetadata({
 			selector: "clr-alerts-pager",
 			host: { "[class.alerts-pager]": "true" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<div class=\"alerts-pager-control\">\n  <div class=\"alerts-page-down\">\n    <button class=\"alerts-pager-button\" type=\"button\" (click)=\"pageDown()\" [attr.aria-label]=\"previousAlertAriaLabel\">\n      <cds-icon shape=\"angle\" direction=\"left\" [attr.title]=\"commonStrings.keys.previous\"></cds-icon>\n    </button>\n  </div>\n  <div class=\"alerts-pager-text\">{{multiAlertService.current+1}} / {{multiAlertService.count}}</div>\n  <div class=\"alerts-page-up\">\n    <button class=\"alerts-pager-button\" type=\"button\" (click)=\"pageUp()\" [attr.aria-label]=\"nextAlertAriaLabel\">\n      <cds-icon shape=\"angle\" direction=\"right\" [attr.title]=\"commonStrings.keys.next\"></cds-icon>\n    </button>\n  </div>\n</div>\n"
 		}]
 	}],
@@ -671,7 +662,10 @@ var ClrAlerts = class ClrAlerts {
 		this.multiAlertService = multiAlertService;
 		this.currentAlertChange = new EventEmitter(false);
 		this.currentAlertIndexChange = new EventEmitter(false);
-		this.subscriptions = [];
+		effect(() => {
+			this.currentAlertIndexChange.emit(multiAlertService.current);
+			this.currentAlertChange.emit(multiAlertService.currentAlert);
+		});
 	}
 	set allAlerts(value) {
 		this.multiAlertService.manage(value);
@@ -692,22 +686,13 @@ var ClrAlerts = class ClrAlerts {
 		if (alert) this.multiAlertService.currentAlert = alert;
 	}
 	get alerts() {
-		return this.allAlerts.filter((alert) => {
-			return alert.hidden === false;
-		});
+		return [...this.multiAlertService.activeAlerts];
 	}
 	get currentAlertType() {
 		if (this.multiAlertService.currentAlert) return this.multiAlertService.currentAlert.alertType;
 		return "";
 	}
-	ngAfterContentInit() {
-		this.subscriptions.push(this.multiAlertService.changes.subscribe((index) => {
-			this.currentAlertIndexChange.emit(index);
-			this.currentAlertChange.emit(this.multiAlertService.currentAlert);
-		}));
-	}
 	ngOnDestroy() {
-		this.subscriptions.forEach((sub) => sub.unsubscribe());
 		this.multiAlertService.destroy();
 	}
 	static {
@@ -758,7 +743,7 @@ var ClrAlerts = class ClrAlerts {
 				inputs: ["clrCurrentAlert", "clrCurrentAlertIndex"],
 				outputs: ["clrCurrentAlertChange", "clrCurrentAlertIndexChange"]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -781,7 +766,7 @@ i0.ɵɵngDeclareClassMetadata({
 				"[class.alert-neutral]": "this.currentAlertType == 'neutral'"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<div class=\"alerts-wrapper\">\n  @if (multiAlertService.count > 1) {\n  <clr-alerts-pager [clrCurrentAlertIndex]=\"currentAlertIndex\"></clr-alerts-pager>\n  }\n  <ng-content select=\"clr-alert\"></ng-content>\n</div>\n",
 			styles: [":host{display:block}\n"]
 		}]

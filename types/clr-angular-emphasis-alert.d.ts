@@ -2,9 +2,8 @@
  * Generated bundle index. Do not edit.
  */
 import * as i0 from "@angular/core";
-import { AfterContentInit, ChangeDetectorRef, ElementRef, EventEmitter, OnDestroy, OnInit, QueryList, Renderer2, Type } from "@angular/core";
+import { EventEmitter, OnDestroy, QueryList, Type } from "@angular/core";
 import { ClrCommonStringsService } from "@clr/angular/utils";
-import { Observable } from "rxjs";
 import * as i6 from "@angular/common";
 import * as i7 from "@clr/angular/icon";
 import * as i8 from "@clr/angular/popover/dropdown";
@@ -19,8 +18,8 @@ export declare const ALERT_TYPES: AlertType[];
 declare class AlertIconAndTypesService {
   private commonStrings;
   private defaultIconShape;
-  private _alertIconShape;
-  private _alertType;
+  private readonly iconShape;
+  private readonly type;
   constructor(commonStrings: ClrCommonStringsService);
   get alertType(): AlertType;
   set alertType(val: AlertType | string);
@@ -34,12 +33,7 @@ declare class AlertIconAndTypesService {
 declare class MultiAlertService {
   private subscription;
   private allAlerts;
-  private _change;
   private _current;
-  /**
-   * The Observable that lets other classes subscribe to changes
-   */
-  get changes(): Observable<number>;
   get current(): number;
   set current(index: number);
   get activeAlerts(): ClrAlert[];
@@ -50,45 +44,55 @@ declare class MultiAlertService {
   next(): void;
   previous(): void;
   open(): void;
-  close(isCurrentAlert: boolean): void;
+  close(index: number): void;
   destroy(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<MultiAlertService, never>;
   static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
-export declare class ClrAlert implements OnInit, OnDestroy {
+export declare class ClrAlert {
   private iconService;
-  private cdr;
   private multiAlertService;
   private commonStrings;
-  private renderer;
-  private hostElement;
-  isSmall: boolean;
-  closable: boolean;
-  isAppLevel: boolean;
-  clrCloseButtonAriaLabel: string;
   _closedChanged: EventEmitter<boolean>;
-  _closed: boolean;
-  private _hidden;
-  private subscriptions;
-  private _isLightweight;
+  private readonly small;
+  private readonly isClosable;
+  private readonly appLevel;
+  private readonly lightweight;
+  private readonly closeButtonAriaLabel;
+  private readonly isClosed;
+  /**
+   * In a `clr-alerts` group, every alert except the current one is hidden.
+   */
+  private readonly isHidden;
   private _origAlertType;
-  constructor(iconService: AlertIconAndTypesService, cdr: ChangeDetectorRef, multiAlertService: MultiAlertService, commonStrings: ClrCommonStringsService, renderer: Renderer2, hostElement: ElementRef<HTMLElement>);
+  constructor(iconService: AlertIconAndTypesService, multiAlertService: MultiAlertService, commonStrings: ClrCommonStringsService);
+  get isSmall(): boolean;
+  set isSmall(value: boolean);
+  get closable(): boolean;
+  set closable(value: boolean);
+  get isAppLevel(): boolean;
+  set isAppLevel(value: boolean);
+  /**
+   * Defaults to the localized `alertCloseButtonAriaLabel` string.
+   */
+  get clrCloseButtonAriaLabel(): string;
+  set clrCloseButtonAriaLabel(value: string);
   get isLightweight(): boolean;
   set isLightweight(val: boolean);
   get alertType(): AlertType;
   set alertType(val: AlertType | string);
   set alertIconShape(value: string);
   set closed(value: boolean);
+  get _closed(): boolean;
+  set _closed(value: boolean);
   get alertClass(): string;
   get hidden(): boolean;
   set hidden(value: boolean);
-  ngOnInit(): void;
-  ngOnDestroy(): void;
   open(): void;
   close(): void;
-  static ɵfac: i0.ɵɵFactoryDeclaration<ClrAlert, [null, null, {
+  static ɵfac: i0.ɵɵFactoryDeclaration<ClrAlert, [null, {
     optional: true;
-  }, null, null, null]>;
+  }, null]>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrAlert, "clr-alert", never, {
     "isSmall": {
       "alias": "clrAlertSizeSmall";
@@ -140,11 +144,10 @@ export declare class ClrAlertText {
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrAlertText, never>;
   static ɵdir: i0.ɵɵDirectiveDeclaration<ClrAlertText, ".alert-text", never, {}, {}, never, never, false, never>;
 }
-export declare class ClrAlerts implements AfterContentInit, OnDestroy {
+export declare class ClrAlerts implements OnDestroy {
   multiAlertService: MultiAlertService;
   currentAlertChange: EventEmitter<ClrAlert>;
   currentAlertIndexChange: EventEmitter<number>;
-  private subscriptions;
   constructor(multiAlertService: MultiAlertService);
   set allAlerts(value: QueryList<ClrAlert>);
   /**
@@ -159,11 +162,10 @@ export declare class ClrAlerts implements AfterContentInit, OnDestroy {
   get currentAlert(): ClrAlert;
   set currentAlert(alert: ClrAlert);
   /**
-   * Ensure we are only dealing with alerts that have not been closed yet
+   * The alerts in the group that have not been closed
    */
   get alerts(): ClrAlert[];
   get currentAlertType(): AlertType | '';
-  ngAfterContentInit(): void;
   ngOnDestroy(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrAlerts, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrAlerts, "clr-alerts", never, {
@@ -180,12 +182,11 @@ export declare class ClrAlerts implements AfterContentInit, OnDestroy {
     "currentAlertIndexChange": "clrCurrentAlertIndexChange";
   }, ["allAlerts"], ["clr-alert"], false, never>;
 }
-export declare class ClrAlertsPager implements OnInit, OnDestroy {
+export declare class ClrAlertsPager {
   multiAlertService: MultiAlertService;
   commonStrings: ClrCommonStringsService;
   currentAlertChange: EventEmitter<ClrAlert>;
   currentAlertIndexChange: EventEmitter<number>;
-  private multiAlertServiceChanges;
   constructor(multiAlertService: MultiAlertService, commonStrings: ClrCommonStringsService);
   /**
    * Input/Output to support two way binding on current alert instance
@@ -199,8 +200,6 @@ export declare class ClrAlertsPager implements OnInit, OnDestroy {
   set currentAlertIndex(index: number);
   protected get previousAlertAriaLabel(): string;
   protected get nextAlertAriaLabel(): string;
-  ngOnInit(): void;
-  ngOnDestroy(): void;
   pageUp(): void;
   pageDown(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrAlertsPager, never>;
