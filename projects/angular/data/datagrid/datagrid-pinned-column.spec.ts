@@ -624,7 +624,7 @@ describe('Datagrid', () => {
           context.testComponent.pinFirst = true;
           context.detectChanges();
 
-          expect(columnsService.columns[0].value.pinned).toBe(true);
+          expect(columnsService.columns()[0].value.pinned).toBe(true);
           expect(columnsService.isPinned(0)).toBe(true);
           expect(columnsService.isPinned(1)).toBe(false);
           expect(columnsService.hasPinnedColumns).toBe(true);

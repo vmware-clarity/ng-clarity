@@ -56,6 +56,6 @@ export class ClrDatagridColumnToggleButton {
   }
 
   private hideableColumns(): BehaviorSubject<ColumnState>[] {
-    return this.columnsService.columns.filter(column => column.value.hideable);
+    return this.columnsService.columns().filter(column => column.value.hideable);
   }
 }

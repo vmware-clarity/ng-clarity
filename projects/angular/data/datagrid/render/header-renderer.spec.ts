@@ -93,11 +93,11 @@ describe('Datagrid', () => {
         organizer = context.getClarityProvider(DatagridRenderOrganizer) as MockDatagridRenderOrganizer;
         columnsService = context.getClarityProvider(ColumnsService);
         context.clarityDirective.setColumnState(0);
-        stateSub = columnsService.columns[0];
+        stateSub = columnsService.columns()[0];
       });
 
       it('sets its state in columns service at given index', () => {
-        expect(columnsService.columns.length).toBe(1);
+        expect(columnsService.columns().length).toBe(1);
         expect(stateSub).not.toBeUndefined();
       });
 

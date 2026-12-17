@@ -37,21 +37,21 @@ describe('ColumnsService provider', function () {
   });
 
   it('can emitStateChange to a column directly', () => {
-    subscription = provider.columns[0].subscribe(value => (state = value));
+    subscription = provider.columns()[0].subscribe(value => (state = value));
     const diff = { changes: [DatagridColumnChanges.HIDDEN], hidden: true };
-    provider.emitStateChange(provider.columns[0], diff);
+    provider.emitStateChange(provider.columns()[0], diff);
     expect(state).toEqual({ ...col1, ...diff });
   });
 
   it('can emitStateChange by column index', () => {
-    subscription = provider.columns[0].subscribe(value => (state = value));
+    subscription = provider.columns()[0].subscribe(value => (state = value));
     const diff = { changes: [DatagridColumnChanges.HIDDEN], hidden: true };
     provider.emitStateChangeAt(0, diff);
     expect(state).toEqual({ ...col1, ...diff });
   });
 
   it('tells the views that match cells to columns when the columns are reordered, but not when one is resized', () => {
-    const [first, second] = provider.columns;
+    const [first, second] = provider.columns();
     let runs = 0;
     const firstColumn = computed(() => {
       runs++;
@@ -75,20 +75,20 @@ describe('ColumnsService provider', function () {
   });
 
   it('can cache the state, and reset to all columns', () => {
-    subscription = provider.columns[0].subscribe(value => (state = value));
+    subscription = provider.columns()[0].subscribe(value => (state = value));
     provider.cache();
     const diff = { changes: [DatagridColumnChanges.HIDDEN], hidden: true };
     provider.emitStateChangeAt(0, diff);
-    expect(provider.columns[0].value).toEqual({ ...col1, ...diff });
+    expect(provider.columns()[0].value).toEqual({ ...col1, ...diff });
     provider.resetToLastCache();
-    expect(provider.columns[0].value).toEqual({ ...col1, changes: ALL_COLUMN_CHANGES });
+    expect(provider.columns()[0].value).toEqual({ ...col1, changes: ALL_COLUMN_CHANGES });
     expect(provider.hasCache()).toBe(false);
   });
 
   it('does not emit a reset if there is no cache', () => {
-    vi.spyOn(provider.columns[0], 'next').mockImplementation(() => undefined);
+    vi.spyOn(provider.columns()[0], 'next').mockImplementation(() => undefined);
     provider.resetToLastCache();
-    expect(provider.columns[0].next).not.toHaveBeenCalled();
+    expect(provider.columns()[0].next).not.toHaveBeenCalled();
   });
 
   it('can detect if there is a cache', () => {

@@ -65,8 +65,8 @@ describe('Datagrid', () => {
       });
 
       it('sets the widths of the cells when created after the widths have been computed', () => {
-        columnsService.columns[0].next({ width: 42, strictWidth: 0, changes: [DatagridColumnChanges.WIDTH] });
-        columnsService.columns[1].next({ width: 24, strictWidth: 24, changes: [DatagridColumnChanges.WIDTH] });
+        columnsService.columns()[0].next({ width: 42, strictWidth: 0, changes: [DatagridColumnChanges.WIDTH] });
+        columnsService.columns()[1].next({ width: 24, strictWidth: 24, changes: [DatagridColumnChanges.WIDTH] });
         context.clarityDirective.setCellsState();
         cells = context.fixture.debugElement.queryAll(By.directive(DatagridCellRenderer));
         expect(cells.length).toBe(2);

@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { computed, Injectable, signal } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
 import { ALL_COLUMN_CHANGES, DatagridColumnChanges } from '../enums/column-changes.enum';
@@ -14,28 +14,20 @@ import { ColumnState, ColumnStateDiff } from '../interfaces/column-state.interfa
 @Injectable()
 export class ColumnsService {
   /**
-   * One subject per column, which the renderers of that column listen to. Changed through this service only, so
-   * that `columnStates` follows.
+   * One subject per column, which the renderers of that column listen to. Set again when a column is added, removed,
+   * moved, pinned or hidden, but not when one is resized, for the views that follow those changes.
    */
-  columns: BehaviorSubject<ColumnState>[] = [];
+  readonly columns = signal<BehaviorSubject<ColumnState>[]>([], { equal: () => false });
   columnsStateChange = new BehaviorSubject<ColumnState | null>(null);
 
   private _cache: ColumnState[] = [];
 
-  /** The state of every column, for the views that show it. */
-  private readonly states = signal<ColumnState[]>([]);
-
-  /** Changes when a column is added, removed, moved, pinned or hidden, but not when one is resized. */
-  private readonly layoutChange = signal(0);
-
-  private readonly _hasHideableColumns = computed(() => this.states().some(state => state.hideable));
-
   get columnStates(): ColumnState[] {
-    return this.states();
+    return this.columns().map(column => column.value);
   }
 
   get hasHideableColumns(): boolean {
-    return this._hasHideableColumns();
+    return this.columnStates.some(state => state.hideable);
   }
 
   get visibleColumns(): ColumnState[] {
@@ -43,8 +35,7 @@ export class ColumnsService {
   }
 
   get hasPinnedColumns(): boolean {
-    this.layoutChange();
-    return this.columns.some(column => column.value.pinned);
+    return this.columnStates.some(state => state.pinned);
   }
 
   /**
@@ -53,34 +44,35 @@ export class ColumnsService {
    * row detail use to decide which views belong in the static container.
    */
   isPinned(columnIndex: number): boolean {
-    this.layoutChange();
-    return !!this.columns[columnIndex]?.value.pinned;
+    return !!this.columns()[columnIndex]?.value.pinned;
   }
 
   isHidden(columnIndex: number): boolean {
-    this.layoutChange();
-    return !!this.columns[columnIndex]?.value.hidden;
+    return !!this.columns()[columnIndex]?.value.hidden;
   }
 
   /** The column at the given index, for the views that have to follow when the columns are reordered. */
   columnAt(columnIndex: number): BehaviorSubject<ColumnState> | undefined {
-    this.layoutChange();
-    return this.columns[columnIndex];
+    return this.columns()[columnIndex];
   }
 
   setColumn(index: number, column: BehaviorSubject<ColumnState>) {
-    this.columns[index] = column;
-    this.publish();
+    this.columns.update(columns => {
+      columns[index] = column;
+      return columns;
+    });
   }
 
   /** Drops the columns from `length` on. */
   trim(length: number) {
-    this.columns.splice(length);
-    this.publish();
+    this.columns.update(columns => {
+      columns.splice(length);
+      return columns;
+    });
   }
 
   cache() {
-    this._cache = this.columns.map(subject => {
+    this._cache = this.columns().map(subject => {
       const value = { ...subject.value };
       delete value.changes;
       return value;
@@ -95,8 +87,8 @@ export class ColumnsService {
     this._cache.forEach((state, index) => {
       // Just emit the exact value from the cache
       const cachedState = { ...state, changes: ALL_COLUMN_CHANGES };
-      this.columns[index].next(cachedState);
-      this.publish();
+      this.columns()[index].next(cachedState);
+      this.columns.update(columns => columns);
       this.columnsStateChange.next(cachedState);
     });
     this._cache = [];
@@ -104,23 +96,18 @@ export class ColumnsService {
 
   // Helper method to emit a change to a column only when there is an actual diff to process for that column
   emitStateChangeAt(columnIndex: number | undefined, diff: ColumnStateDiff) {
-    if (columnIndex === undefined || !this.columns[columnIndex]) {
+    if (columnIndex === undefined || !this.columns()[columnIndex]) {
       return;
     }
-    this.emitStateChange(this.columns[columnIndex], diff);
+    this.emitStateChange(this.columns()[columnIndex], diff);
   }
 
   emitStateChange(column: BehaviorSubject<ColumnState>, diff: ColumnStateDiff) {
     const changedState = { ...column.value, ...diff };
     column.next(changedState);
-    this.publish(diff.changes?.every(change => change === DatagridColumnChanges.WIDTH));
-    this.columnsStateChange.next(changedState);
-  }
-
-  private publish(resizeOnly = false) {
-    this.states.set(this.columns.map(column => column.value));
-    if (!resizeOnly) {
-      this.layoutChange.update(count => count + 1);
+    if (!diff.changes?.every(change => change === DatagridColumnChanges.WIDTH)) {
+      this.columns.update(columns => columns);
     }
+    this.columnsStateChange.next(changedState);
   }
 }

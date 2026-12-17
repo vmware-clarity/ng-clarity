@@ -130,7 +130,7 @@ export class ClrDatagridColumnToggle {
   }
 
   get hasOnlyOneVisibleColumn(): boolean {
-    const nbNonHideableColumns = this.columnsService.columns.length - this.hideableColumnStates.length;
+    const nbNonHideableColumns = this.columnsService.columns().length - this.hideableColumnStates.length;
     // this should only return true when there is no non-hideable columns.
     return (
       nbNonHideableColumns === 0 && this.hideableColumnStates.filter(columnState => !columnState.hidden).length === 1
@@ -138,7 +138,7 @@ export class ClrDatagridColumnToggle {
   }
 
   toggleColumnState(columnState: ColumnState, event: boolean) {
-    const columnToToggle = this.columnsService.columns.filter(column => column.value === columnState)[0];
+    const columnToToggle = this.columnsService.columns().filter(column => column.value === columnState)[0];
     this.columnsService.emitStateChange(columnToToggle, {
       hidden: event,
       changes: [DatagridColumnChanges.HIDDEN],
