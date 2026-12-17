@@ -980,9 +980,9 @@ var ErrorComponent = class ErrorComponent {
 					type: i2.ClrStackBlock,
 					selector: "clr-stack-block",
 					inputs: [
+						"clrStackViewLevel",
 						"clrSbExpanded",
 						"clrSbExpandable",
-						"clrStackViewLevel",
 						"clrSbNotifyChange"
 					],
 					outputs: ["clrSbExpandedChange"]

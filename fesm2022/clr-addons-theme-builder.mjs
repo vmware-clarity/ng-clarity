@@ -1274,9 +1274,9 @@ var ThemeBuilderComponent = class ThemeBuilderComponent {
 					type: i13.ClrStackBlock,
 					selector: "clr-stack-block",
 					inputs: [
+						"clrStackViewLevel",
 						"clrSbExpanded",
 						"clrSbExpandable",
-						"clrStackViewLevel",
 						"clrSbNotifyChange"
 					],
 					outputs: ["clrSbExpandedChange"]
