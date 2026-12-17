@@ -215,8 +215,7 @@ export class Selection<T = any> {
   }
 
   get currentSingle(): T | undefined {
-    const current = this._current();
-    return current.length ? current[0] : undefined;
+    return this.current.length ? this.current[0] : undefined;
   }
 
   // We do not want to expose the Subject itself, but the Observable which is read-only
@@ -232,8 +231,7 @@ export class Selection<T = any> {
    * Picks up the changes the application made to the selection array in place, e.g. `clrDgSelected.push(item)`.
    */
   checkForChanges(): void {
-    const current = this._current();
-    const changes = this._differ.diff(current);
+    const changes = this._differ.diff(this.current);
     // @TODO move the identifyBy from items to selection as it's used only here and is not needed in items
     if (this.identifyBy !== this._items.identifyBy) {
       this.identifyBy = this._items.identifyBy;
@@ -241,7 +239,7 @@ export class Selection<T = any> {
     if (changes) {
       this.updateCurrentSelectionRefs();
       // The array is the same, so it is set again to tell the views that show it.
-      this._current.set(current);
+      this._current.set(this.current);
     }
   }
 
@@ -324,8 +322,7 @@ export class Selection<T = any> {
     if (nbDisplayed < 1) {
       return false;
     }
-    const selectedRefs = this.selectedRefs();
-    const temp: T[] = displayedItems.filter(item => selectedRefs.includes(this._items.identifyBy(item)));
+    const temp: T[] = displayedItems.filter(item => this.selectedRefs().includes(this._items.identifyBy(item)));
     return temp.length === displayedItems.length;
   }
 
