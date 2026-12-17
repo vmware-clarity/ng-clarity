@@ -40,12 +40,9 @@ export class ClrRecursiveForOf<T> implements OnChanges {
 
   // I'm using OnChanges instead of OnInit to easily keep up to date with dynamic trees. Maybe optimizable later.
   ngOnChanges() {
-    let wrapped: RecursiveTreeNodeModel<T>[];
-    if (Array.isArray(this.nodes)) {
-      wrapped = this.nodes.map(node => new RecursiveTreeNodeModel(node, null, this.getChildren));
-    } else {
-      wrapped = [new RecursiveTreeNodeModel(this.nodes, null, this.getChildren)];
-    }
+    const wrapped = Array.isArray(this.nodes)
+      ? this.nodes.map(node => new RecursiveTreeNodeModel(node, null, this.getChildren))
+      : [new RecursiveTreeNodeModel(this.nodes, null, this.getChildren)];
     this.featuresService.recursion = {
       template: this.template,
       root: wrapped,
