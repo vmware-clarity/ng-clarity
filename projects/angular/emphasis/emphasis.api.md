@@ -313,7 +313,8 @@ export class ClrEmphasisModule {
 export class ClrLabel {
     constructor(el: ElementRef<HTMLElement>);
     // (undocumented)
-    badgeText: string;
+    get badgeText(): string;
+    set badgeText(value: string);
     // (undocumented)
     clickable: boolean;
     // (undocumented)
@@ -325,21 +326,14 @@ export class ClrLabel {
     // (undocumented)
     get isSolid(): boolean;
     // (undocumented)
-    textContent: string;
+    get textContent(): string;
+    set textContent(value: string);
     // (undocumented)
     type: Type | string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrLabel, "clr-label", never, {
         "color": {
             "alias": "clrColor";
-            "required": false;
-        };
-        "badgeText": {
-            "alias": "clrBadgeText";
-            "required": false;
-        };
-        "textContent": {
-            "alias": "clrText";
             "required": false;
         };
         "clickable": {
@@ -352,6 +346,14 @@ export class ClrLabel {
         };
         "type": {
             "alias": "clrType";
+            "required": false;
+        };
+        "badgeText": {
+            "alias": "clrBadgeText";
+            "required": false;
+        };
+        "textContent": {
+            "alias": "clrText";
             "required": false;
         };
     }, {}, never, ["*"], true, never>;
