@@ -15,3 +15,4 @@ export * from './models/tree-node.model';
 export * from './models/declarative-tree-node.model';
 export * from './models/recursive-tree-node.model';
 export type { AsyncArray } from './models/async-array';
+export type { TreeRecursion } from './tree-features.service';
