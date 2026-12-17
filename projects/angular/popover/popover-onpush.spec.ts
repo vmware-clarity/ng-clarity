@@ -11,7 +11,7 @@ import { By } from '@angular/platform-browser';
 import { ClrPopoverService } from '@clr/angular/popover/common';
 import { ClrDropdown, ClrDropdownModule } from '@clr/angular/popover/dropdown';
 import { ClrSignpost, ClrSignpostContent, ClrSignpostModule, ClrSignpostTrigger } from '@clr/angular/popover/signpost';
-import { ClrTooltipContent, ClrTooltipModule, ClrTooltipTrigger } from '@clr/angular/popover/tooltip';
+import { ClrTooltipContent, ClrTooltipModule } from '@clr/angular/popover/tooltip';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
 // These hosts are OnPush and change only through signals or through code that notifies nothing,
@@ -600,21 +600,5 @@ describe('Popover triggers under a Default host', () => {
     fixture.componentInstance.contentId.set('default-tooltip-2');
     await fixture.whenStable();
     expect(trigger.getAttribute('aria-describedby')).toBe('default-tooltip-2');
-  });
-
-  it('keeps the trigger members writable', async () => {
-    const signpostTrigger = fixture.debugElement
-      .query(By.directive(ClrSignpostTrigger))
-      .injector.get(ClrSignpostTrigger);
-    signpostTrigger.isOpen = true;
-    signpostTrigger.ariaExpanded = true;
-    signpostTrigger.ariaControl = 'custom-id';
-    expect(signpostTrigger.isOpen).toBe(true);
-    expect(signpostTrigger.ariaExpanded).toBe(true);
-    expect(signpostTrigger.ariaControl).toBe('custom-id');
-
-    const tooltipTrigger = fixture.debugElement.query(By.directive(ClrTooltipTrigger)).injector.get(ClrTooltipTrigger);
-    tooltipTrigger.ariaDescribedBy = 'custom-description';
-    expect(tooltipTrigger.ariaDescribedBy).toBe('custom-description');
   });
 });

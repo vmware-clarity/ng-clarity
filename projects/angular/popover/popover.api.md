@@ -563,19 +563,15 @@ export class ClrSignpostTitle {
 // @public (undocumented)
 export class ClrSignpostTrigger implements OnDestroy {
     constructor(popoverService: ClrPopoverService, el: ElementRef<HTMLElement>, signpostIdService: SignpostIdService, signpostFocusManager: SignpostFocusManager, document: any, platformId: any);
-    get ariaControl(): string | undefined;
-    set ariaControl(value: string | undefined);
-    // (undocumented)
-    get ariaExpanded(): boolean;
-    set ariaExpanded(value: boolean);
-    // (undocumented)
-    get isOpen(): boolean;
-    set isOpen(value: boolean);
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
     ngOnInit(): void;
     onSignpostTriggerClick(event: Event): void;
+    // (undocumented)
+    protected popoverService: ClrPopoverService;
+    // (undocumented)
+    protected signpostIdService: SignpostIdService;
     // (undocumented)
     static ɵdir: i0.ɵɵDirectiveDeclaration<ClrSignpostTrigger, "[clrSignpostTrigger]", never, {}, {}, never, never, false, never>;
     // (undocumented)
@@ -667,12 +663,12 @@ export class ClrTooltipModule {
 // @public (undocumented)
 export class ClrTooltipTrigger {
     constructor(popoverService: ClrPopoverService, tooltipIdService: TooltipIdService, tooltipMouseService: TooltipMouseService, element: ElementRef);
-    get ariaDescribedBy(): string | undefined;
-    set ariaDescribedBy(value: string | undefined);
     // (undocumented)
     hideTooltip(): void;
     // (undocumented)
     showTooltip(): void;
+    // (undocumented)
+    protected tooltipIdService: TooltipIdService;
     // (undocumented)
     static ɵdir: i0.ɵɵDirectiveDeclaration<ClrTooltipTrigger, "[clrTooltipTrigger]", never, {}, {}, never, never, false, never>;
     // (undocumented)

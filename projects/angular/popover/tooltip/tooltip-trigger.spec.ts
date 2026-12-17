@@ -62,7 +62,6 @@ describe('Tooltip', () => {
 
         untypedContext.tooltipIdService.id.set('clr-id-99');
         untypedContext.detectChanges();
-        expect(untypedContext.clarityDirective.ariaDescribedBy).toEqual('clr-id-99');
         expect(untypedContext.clarityElement.getAttribute('aria-describedby')).toEqual('clr-id-99');
       });
     });

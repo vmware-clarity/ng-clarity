@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { Directive, ElementRef, HostListener, linkedSignal } from '@angular/core';
+import { Directive, ElementRef, HostListener } from '@angular/core';
 import { ClrPopoverService } from '@clr/angular/popover/common';
 
 import { TooltipIdService } from './providers/tooltip-id.service';
@@ -16,32 +16,19 @@ import { TooltipMouseService } from './providers/tooltip-mouse.service';
   host: {
     tabindex: '0',
     '[class.tooltip-trigger]': 'true',
-    '[attr.aria-describedby]': 'ariaDescribedBy',
+    '[attr.aria-describedby]': 'tooltipIdService.id()',
     '[attr.role]': '"button"',
   },
   standalone: false,
 })
 export class ClrTooltipTrigger {
-  // Writable like the plain field it replaces: follows the content id until assigned directly.
-  private readonly ariaDescribedByState = linkedSignal<string | undefined>(() => this.tooltipIdService.id());
-
   constructor(
     private popoverService: ClrPopoverService,
-    private tooltipIdService: TooltipIdService,
+    protected tooltipIdService: TooltipIdService,
     private tooltipMouseService: TooltipMouseService,
     element: ElementRef
   ) {
     popoverService.origin = element;
-  }
-
-  /**
-   * The id of the tooltip content, which describes the trigger.
-   */
-  get ariaDescribedBy(): string | undefined {
-    return this.ariaDescribedByState();
-  }
-  set ariaDescribedBy(value: string | undefined) {
-    this.ariaDescribedByState.set(value);
   }
 
   @HostListener('focus')
