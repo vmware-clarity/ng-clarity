@@ -171,7 +171,7 @@ describe('Tree View', () => {
 
         it('is selected if the model is selected', () => {
           expect(testContext.node.selected).toBe(ClrSelectedState.UNSELECTED);
-          testContext.node._model.selected.next(ClrSelectedState.SELECTED);
+          testContext.node._model.selected.set(ClrSelectedState.SELECTED);
           expect(testContext.node.selected).toBe(ClrSelectedState.SELECTED);
         });
 
@@ -195,9 +195,9 @@ describe('Tree View', () => {
 
         it('gracefully handles boolean selection', () => {
           testContext.node.selected = true;
-          expect(testContext.node._model.selected.value).toBe(ClrSelectedState.SELECTED);
+          expect(testContext.node._model.selected()).toBe(ClrSelectedState.SELECTED);
           testContext.node.selected = false;
-          expect(testContext.node._model.selected.value).toBe(ClrSelectedState.UNSELECTED);
+          expect(testContext.node._model.selected()).toBe(ClrSelectedState.UNSELECTED);
         });
 
         it('makes the tree selectable if selection is set', () => {

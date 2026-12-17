@@ -1887,6 +1887,8 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
     // (undocumented)
     selectedChange: EventEmitter<ClrSelectedState>;
     // (undocumented)
+    _selectedStateChange(state: ClrSelectedState): void;
+    // (undocumented)
     _setExpandedInBulk(expanded: boolean): void;
     // (undocumented)
     STATES: typeof ClrSelectedState;
@@ -2344,8 +2346,6 @@ export abstract class TreeNodeModel<T> {
     // (undocumented)
     get _loadedChildren(): TreeNodeModel<T>[];
     // (undocumented)
-    loading$: BehaviorSubject<boolean>;
-    // (undocumented)
     get loading(): boolean;
     set loading(isLoading: boolean);
     // (undocumented)
@@ -2357,7 +2357,7 @@ export abstract class TreeNodeModel<T> {
     // (undocumented)
     abstract parent: TreeNodeModel<T> | null;
     // (undocumented)
-    selected: BehaviorSubject<ClrSelectedState>;
+    readonly selected: WritableSignal<ClrSelectedState>;
     // (undocumented)
     _setExpandedRecursive(expanded: boolean): void;
     // (undocumented)

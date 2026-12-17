@@ -6,10 +6,8 @@
  */
 
 import { signal } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
 
 import { ClrSelectedState } from './selected-state.enum';
-import { SignalBehaviorSubject } from './signal-behavior-subject';
 import type { ClrTreeNode } from '../tree-node';
 
 export abstract class TreeNodeModel<T> {
@@ -31,10 +29,8 @@ export abstract class TreeNodeModel<T> {
   textContent!: string;
   // The state that the node templates read is held in signals, so that a node is refreshed when another node
   // changes it: selection propagating up and down the tree, a parent getting disabled, children loading.
-  loading$: BehaviorSubject<boolean> = new SignalBehaviorSubject<boolean>(false);
-  selected: BehaviorSubject<ClrSelectedState> = new SignalBehaviorSubject<ClrSelectedState>(
-    ClrSelectedState.UNSELECTED
-  );
+  readonly selected = signal(ClrSelectedState.UNSELECTED);
+  private readonly _loading = signal(false);
 
   /*
    * Being able to push this down to the RecursiveTreeNodeModel would require too much work on the angular components
@@ -54,10 +50,10 @@ export abstract class TreeNodeModel<T> {
   abstract children: TreeNodeModel<T>[];
 
   get loading() {
-    return this.loading$.value;
+    return this._loading();
   }
   set loading(isLoading: boolean) {
-    this.loading$.next(isLoading);
+    this._loading.set(isLoading);
   }
 
   /*
@@ -77,8 +73,6 @@ export abstract class TreeNodeModel<T> {
 
   destroy() {
     this._node = null;
-    // Just to be safe
-    this.selected.complete();
   }
 
   /*
@@ -112,10 +106,10 @@ export abstract class TreeNodeModel<T> {
 
   // Propagate by default when eager, don't propagate in the lazy-loaded tree.
   setSelected(state: ClrSelectedState, propagateUp: boolean, propagateDown: boolean) {
-    if (state === this.selected.value) {
+    if (state === this.selected()) {
       return;
     }
-    this.selected.next(state);
+    this.setSelectedState(state);
     if (propagateDown && state !== ClrSelectedState.INDETERMINATE && this.children) {
       this.children.forEach(child => {
         if (!child.disabled) {
@@ -135,7 +129,7 @@ export abstract class TreeNodeModel<T> {
 
     // Both unselected and indeterminate toggle to selected
     const newState =
-      this.selected.value === ClrSelectedState.SELECTED ? ClrSelectedState.UNSELECTED : ClrSelectedState.SELECTED;
+      this.selected() === ClrSelectedState.SELECTED ? ClrSelectedState.UNSELECTED : ClrSelectedState.SELECTED;
     // NOTE: we always propagate selection up in this method because it is only called when the user takes an action.
     // It should never be called from lifecycle hooks or app-provided inputs.
     this.setSelected(newState, true, propagate);
@@ -156,13 +150,18 @@ export abstract class TreeNodeModel<T> {
    */
   _updateSelectionFromChildren() {
     const newState = this.computeSelectionStateFromChildren();
-    if (newState === this.selected.value) {
+    if (newState === this.selected()) {
       return;
     }
-    this.selected.next(newState);
+    this.setSelectedState(newState);
     if (this.parent) {
       this.parent._updateSelectionFromChildren();
     }
+  }
+
+  private setSelectedState(state: ClrSelectedState) {
+    this.selected.set(state);
+    this._node?._selectedStateChange(state);
   }
 
   private computeSelectionStateFromChildren() {
@@ -170,7 +169,7 @@ export abstract class TreeNodeModel<T> {
     let oneUnselected = false;
     // Using a good old for loop to exit as soon as we can tell, for better performance on large trees.
     for (const child of this.children) {
-      switch (child.selected.value) {
+      switch (child.selected()) {
         case ClrSelectedState.INDETERMINATE:
           if (child.disabled) {
             continue;

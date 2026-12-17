@@ -39,7 +39,7 @@ import {
   uniqueIdFactory,
 } from '@clr/angular/utils';
 import { Subject, Subscription } from 'rxjs';
-import { debounceTime, filter } from 'rxjs/operators';
+import { debounceTime } from 'rxjs/operators';
 
 import { DeclarativeTreeNodeModel } from './models/declarative-tree-node.model';
 import { ClrSelectedState } from './models/selected-state.enum';
@@ -142,7 +142,7 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
 
   @Input('clrSelected')
   get selected(): ClrSelectedState | boolean {
-    return this._model.selected.value;
+    return this._model.selected();
   }
   set selected(value: ClrSelectedState | boolean) {
     this.featuresService.selectable = true;
@@ -180,7 +180,7 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
 
   get ariaSelected(): boolean | null {
     if (this.isSelectable()) {
-      return this._model.selected.value === ClrSelectedState.SELECTED;
+      return this._model.selected() === ClrSelectedState.SELECTED;
     } else if (this.treeNodeLink?.active) {
       return true;
     } else {
@@ -211,13 +211,17 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
     return this._model.children && this._model.children.length > 0;
   }
 
+  /*
+   * Internal, called by the model when its selected state changes.
+   */
+  _selectedStateChange(state: ClrSelectedState) {
+    if (!this.skipEmitChange) {
+      this.selectedChange.emit(state);
+    }
+  }
+
   ngOnInit() {
     this._model.expanded = this.expanded;
-    this.subscriptions.push(
-      this._model.selected.pipe(filter(() => !this.skipEmitChange)).subscribe(value => {
-        this.selectedChange.emit(value);
-      })
-    );
     this.subscriptions.push(
       this.expandService.expandChange.subscribe(value => {
         // Bulk operations (expand all, expand descendants) do not animate hundreds of nested nodes at once.
