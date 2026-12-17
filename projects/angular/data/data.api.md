@@ -1930,7 +1930,7 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
 }
 
 // @public (undocumented)
-export class ClrTreeNodeLink implements AfterContentChecked, OnDestroy {
+export class ClrTreeNodeLink implements AfterContentChecked {
     constructor(el: ElementRef<HTMLElement>);
     // (undocumented)
     activate(): void;
@@ -1938,8 +1938,6 @@ export class ClrTreeNodeLink implements AfterContentChecked, OnDestroy {
     get active(): boolean;
     // (undocumented)
     ngAfterContentChecked(): void;
-    // (undocumented)
-    ngOnDestroy(): void;
     // (undocumented)
     tabindex: number;
     // (undocumented)

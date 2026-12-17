@@ -273,13 +273,6 @@ for (const { name, type, zoneTicks } of HOSTS) {
     });
 
     describe('link nodes', () => {
-      // A class set by code outside change detection reaches the link from a mutation observer, in a microtask. Under
-      // Zone.js that microtask can come after the zone's own ones, so the test waits for the next task.
-      async function renderClassChange() {
-        await new Promise(resolve => setTimeout(resolve));
-        await render();
-      }
-
       it('shows a link as selected when the app marks it active, in the same change detection', () => {
         expect(content('#linked').hasAttribute('aria-selected')).toBe(false);
 
@@ -292,12 +285,6 @@ for (const { name, type, zoneTicks } of HOSTS) {
         expect(content('#linked').hasAttribute('aria-selected')).toBe(false);
       });
 
-      it('shows a link as selected when its class is set on the element, as routerLinkActive does', async () => {
-        query('#linked .clr-treenode-link').classList.add('active');
-        await renderClassChange();
-        expect(content('#linked').getAttribute('aria-selected')).toBe('true');
-      });
-
       it('follows a link added after the node was rendered', async () => {
         host.showLink.set(false);
         await render();
@@ -305,14 +292,6 @@ for (const { name, type, zoneTicks } of HOSTS) {
         host.showLink.set(true);
         await render();
         expect(content('#linked').getAttribute('aria-selected')).toBe('true');
-      });
-
-      it('stops observing the link when it is removed', async () => {
-        const disconnect = vi.spyOn(MutationObserver.prototype, 'disconnect');
-        host.showLink.set(false);
-        await render();
-        expect(disconnect).toHaveBeenCalledTimes(1);
-        expect(content('#linked').hasAttribute('aria-selected')).toBe(false);
       });
     });
 
