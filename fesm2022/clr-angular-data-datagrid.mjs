@@ -7299,7 +7299,7 @@ i0.ɵɵngDeclareClassMetadata({
 });
 var ClrDatagridColumnActions = class ClrDatagridColumnActions extends ClrDropdown {
 	constructor(column, commonStrings, columnActions, columnPopover, changeDetectorRef, injector, filters, parent, popoverService, focusHandler, dropdownService) {
-		super(parent, popoverService, focusHandler, changeDetectorRef, dropdownService);
+		super(parent, popoverService, focusHandler, dropdownService);
 		this.column = column;
 		this.commonStrings = commonStrings;
 		this.columnActions = columnActions;

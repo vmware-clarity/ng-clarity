@@ -7,7 +7,6 @@ import * as i7 from "@clr/angular/utils";
 import { ClrCommonStringsService } from "@clr/angular/utils";
 import * as i0 from "@angular/core";
 import { AfterViewInit, ElementRef, OnDestroy, Type } from "@angular/core";
-import { Observable } from "rxjs";
 import * as i5 from "@angular/common";
 import * as i6 from "@clr/angular/icon";
 declare class SignpostFocusManager {
@@ -18,24 +17,18 @@ declare class SignpostFocusManager {
   static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
 declare class SignpostIdService {
-  private _id;
-  get id(): Observable<string>;
-  setId(id: string): void;
+  readonly id: import("@angular/core").WritableSignal<string | undefined>;
   static ɵfac: i0.ɵɵFactoryDeclaration<SignpostIdService, never>;
   static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
 export declare class ClrSignpostTrigger implements OnDestroy {
-  private popoverService;
+  protected popoverService: ClrPopoverService;
   private el;
-  private signpostIdService;
+  protected signpostIdService: SignpostIdService;
   private signpostFocusManager;
   private platformId;
-  ariaExpanded: boolean;
-  ariaControl?: string;
-  isOpen: boolean;
-  private readonly cdr;
   private document;
-  private subscriptions;
+  private subscription;
   constructor(popoverService: ClrPopoverService, el: ElementRef<HTMLElement>, signpostIdService: SignpostIdService, signpostFocusManager: SignpostFocusManager, document: any, platformId: any);
   ngOnInit(): void;
   ngOnDestroy(): void;
@@ -52,6 +45,18 @@ export declare class ClrSignpostTrigger implements OnDestroy {
 export declare class ClrSignpost {
   commonStrings: ClrCommonStringsService;
   private popoverService;
+  private readonly _signpostTriggerAriaLabel;
+  private readonly _hideTrigger;
+  private readonly _useCustomTrigger;
+  constructor(commonStrings: ClrCommonStringsService, popoverService: ClrPopoverService);
+  get signpostTriggerAriaLabel(): string | null | undefined;
+  set signpostTriggerAriaLabel(value: string | null | undefined);
+  /**
+   * Hides the default trigger button. Use when the signpost is opened
+   * programmatically via `openAtPoint()` and no trigger icon is needed.
+   */
+  get hideTrigger(): boolean;
+  set hideTrigger(value: boolean);
   /**********
    * @property useCustomTrigger
    *
@@ -59,14 +64,8 @@ export declare class ClrSignpost {
    * Flag used to determine if we need to use the default trigger or a user supplied trigger element.
    *
    */
-  useCustomTrigger: boolean;
-  signpostTriggerAriaLabel?: string | null;
-  /**
-   * Hides the default trigger button. Use when the signpost is opened
-   * programmatically via `openAtPoint()` and no trigger icon is needed.
-   */
-  hideTrigger: boolean;
-  constructor(commonStrings: ClrCommonStringsService, popoverService: ClrPopoverService);
+  get useCustomTrigger(): boolean;
+  set useCustomTrigger(value: boolean);
   /**********
    * @property signPostTrigger
    *
@@ -96,16 +95,19 @@ export declare class ClrSignpost {
 export declare class ClrSignpostContent implements OnDestroy, AfterViewInit {
   private element;
   commonStrings: ClrCommonStringsService;
+  private signpostIdService;
   private signpostFocusManager;
   private platformId;
   private document;
   private popoverService;
   private popoverContent;
-  signpostCloseAriaLabel?: string | null;
   closeButton: ElementRef<HTMLButtonElement>;
   signpostContentId: string;
+  private readonly _signpostCloseAriaLabel;
   private _position;
   constructor(parentHost: ElementRef<HTMLElement>, element: ElementRef, commonStrings: ClrCommonStringsService, signpostIdService: SignpostIdService, signpostFocusManager: SignpostFocusManager, platformId: any, document: Document, popoverService: ClrPopoverService, popoverContent: ClrPopoverContent);
+  get signpostCloseAriaLabel(): string | null | undefined;
+  set signpostCloseAriaLabel(value: string | null | undefined);
   /*********
    *
    * @description

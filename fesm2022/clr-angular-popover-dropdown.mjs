@@ -1,5 +1,5 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, Directive, ElementRef, HostBinding, HostListener, Inject, Injectable, Input, NgModule, Optional, PLATFORM_ID, Renderer2, SkipSelf } from "@angular/core";
+import { ChangeDetectionStrategy, Component, ContentChildren, Directive, ElementRef, HostBinding, HostListener, Inject, Injectable, Input, NgModule, Optional, PLATFORM_ID, Renderer2, SkipSelf } from "@angular/core";
 import { ClrIfOpen, ClrPopoverContent, ClrPopoverHostDirective, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, DROPDOWN_POSITIONS, POPOVER_HOST_ORIGIN } from "@clr/angular/popover/common";
 import { ArrowKeyDirection, BASIC_FOCUSABLE_ITEM_PROVIDER, FOCUS_SERVICE_PROVIDER, FocusService, FocusableItem, Linkers, customFocusableItemProvider, uniqueIdFactory, wrapObservable } from "@clr/angular/utils";
 import { CommonModule, isPlatformBrowser } from "@angular/common";
@@ -190,14 +190,13 @@ const ROOT_DROPDOWN_PROVIDER = {
 	]]
 };
 var ClrDropdown = class ClrDropdown {
-	constructor(parent, popoverService, focusHandler, cdr, dropdownService) {
+	constructor(parent, popoverService, focusHandler, dropdownService) {
 		this.parent = parent;
 		this.popoverService = popoverService;
 		this.focusHandler = focusHandler;
 		this.isMenuClosable = true;
 		this.subscriptions = [];
 		this.subscriptions.push(dropdownService.changes.subscribe((value) => popoverService.open = value));
-		this.subscriptions.push(popoverService.openChange.subscribe(() => cdr.markForCheck()));
 	}
 	openAtPoint(point, targetElement) {
 		this.popoverService.openAtPoint(point, targetElement);
@@ -219,7 +218,6 @@ var ClrDropdown = class ClrDropdown {
 				},
 				{ token: ClrPopoverService },
 				{ token: DropdownFocusHandler },
-				{ token: ChangeDetectorRef },
 				{ token: RootDropdownService }
 			],
 			target: i0.ɵɵFactoryTarget.Component
@@ -246,7 +244,7 @@ var ClrDropdown = class ClrDropdown {
 			ngImport: i0,
 			template: `<ng-content></ng-content>`,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -271,7 +269,7 @@ i0.ɵɵngDeclareClassMetadata({
 			],
 			hostDirectives: [ClrPopoverHostDirective],
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -281,7 +279,6 @@ i0.ɵɵngDeclareClassMetadata({
 		},
 		{ type: ClrPopoverService },
 		{ type: DropdownFocusHandler },
-		{ type: ChangeDetectorRef },
 		{ type: RootDropdownService }
 	],
 	propDecorators: { isMenuClosable: [{
@@ -362,7 +359,7 @@ var ClrDropdownMenu = class ClrDropdownMenu {
 			ngImport: i0,
 			template: `<ng-content></ng-content>`,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -382,7 +379,7 @@ i0.ɵɵngDeclareClassMetadata({
 			},
 			standalone: false,
 			hostDirectives: [ClrPopoverContent],
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [

@@ -1,9 +1,9 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChild, DOCUMENT, Directive, ElementRef, HostBinding, HostListener, Inject, Injectable, Input, NgModule, Optional, PLATFORM_ID, ViewChild, inject } from "@angular/core";
+import { ChangeDetectionStrategy, Component, ContentChild, DOCUMENT, Directive, ElementRef, HostBinding, HostListener, Inject, Injectable, Input, NgModule, Optional, PLATFORM_ID, ViewChild, signal } from "@angular/core";
 import { ClrIfOpen, ClrPopoverCommonModule, ClrPopoverContent, ClrPopoverHostDirective, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, POPOVER_HOST_ORIGIN, SIGNPOST_POSITIONS } from "@clr/angular/popover/common";
 import { ClrCommonStringsService, ClrFocusOnViewInitModule, uniqueIdFactory } from "@clr/angular/utils";
-import { Subject } from "rxjs";
 import { CommonModule, isPlatformBrowser } from "@angular/common";
+import { filter } from "rxjs/operators";
 import * as i1 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, infoCircleIcon, windowCloseIcon } from "@clr/angular/icon";
 var SignpostFocusManager = class SignpostFocusManager {
@@ -41,13 +41,7 @@ i0.ɵɵngDeclareClassMetadata({
 });
 var SignpostIdService = class SignpostIdService {
 	constructor() {
-		this._id = new Subject();
-	}
-	get id() {
-		return this._id.asObservable();
-	}
-	setId(id) {
-		this._id.next(id);
+		this.id = signal(void 0, ...ngDevMode ? [{ debugName: "id" }] : /* istanbul ignore next */ []);
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -82,35 +76,22 @@ var ClrSignpostTrigger = class ClrSignpostTrigger {
 		this.signpostIdService = signpostIdService;
 		this.signpostFocusManager = signpostFocusManager;
 		this.platformId = platformId;
-		this.ariaExpanded = false;
-		this.isOpen = false;
-		this.cdr = inject(ChangeDetectorRef);
-		this.subscriptions = [];
 		this.document = document;
 	}
 	ngOnInit() {
 		this.popoverService.origin = this.el;
 		this.signpostFocusManager.triggerEl = this.el.nativeElement;
-		this.subscriptions.push(this.popoverService.openChange.subscribe((isOpen) => {
-			this.ariaExpanded = isOpen;
-			this.cdr.markForCheck();
-			const prevIsOpen = this.isOpen;
-			this.isOpen = isOpen;
-			if (!this.isOpen && prevIsOpen) this.focusOnClose();
-		}), this.signpostIdService.id.subscribe((idChange) => {
-			this.ariaControl = idChange;
-			this.cdr.markForCheck();
-		}));
+		this.subscription = this.popoverService.openChange.pipe(filter((open) => !open)).subscribe(() => this.focusOnClose());
 	}
 	ngOnDestroy() {
-		this.subscriptions.forEach((sub) => sub.unsubscribe());
+		this.subscription?.unsubscribe();
 	}
 	onSignpostTriggerClick(event) {
 		this.popoverService.toggleWithEvent(event);
 	}
 	focusOnClose() {
 		if (!isPlatformBrowser(this.platformId)) return;
-		if (!this.isOpen && this.document.activeElement === this.document.body) this.signpostFocusManager.focusTrigger();
+		if (this.document.activeElement === this.document.body) this.signpostFocusManager.focusTrigger();
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -139,9 +120,9 @@ var ClrSignpostTrigger = class ClrSignpostTrigger {
 			host: {
 				listeners: { "click": "onSignpostTriggerClick($event)" },
 				properties: {
-					"attr.aria-expanded": "ariaExpanded",
-					"attr.aria-controls": "ariaControl",
-					"class.active": "isOpen"
+					"attr.aria-expanded": "popoverService.open",
+					"attr.aria-controls": "signpostIdService.id()",
+					"class.active": "popoverService.open"
 				},
 				classAttribute: "signpost-trigger"
 			},
@@ -160,9 +141,9 @@ i0.ɵɵngDeclareClassMetadata({
 			selector: "[clrSignpostTrigger]",
 			host: {
 				class: "signpost-trigger",
-				"[attr.aria-expanded]": "ariaExpanded",
-				"[attr.aria-controls]": "ariaControl",
-				"[class.active]": "isOpen"
+				"[attr.aria-expanded]": "popoverService.open",
+				"[attr.aria-controls]": "signpostIdService.id()",
+				"[class.active]": "popoverService.open"
 			},
 			standalone: false
 		}]
@@ -196,8 +177,27 @@ var ClrSignpost = class ClrSignpost {
 	constructor(commonStrings, popoverService) {
 		this.commonStrings = commonStrings;
 		this.popoverService = popoverService;
-		this.useCustomTrigger = false;
-		this.hideTrigger = false;
+		this._signpostTriggerAriaLabel = signal(void 0, ...ngDevMode ? [{ debugName: "_signpostTriggerAriaLabel" }] : /* istanbul ignore next */ []);
+		this._hideTrigger = signal(false, ...ngDevMode ? [{ debugName: "_hideTrigger" }] : /* istanbul ignore next */ []);
+		this._useCustomTrigger = signal(false, ...ngDevMode ? [{ debugName: "_useCustomTrigger" }] : /* istanbul ignore next */ []);
+	}
+	get signpostTriggerAriaLabel() {
+		return this._signpostTriggerAriaLabel();
+	}
+	set signpostTriggerAriaLabel(value) {
+		this._signpostTriggerAriaLabel.set(value);
+	}
+	get hideTrigger() {
+		return this._hideTrigger();
+	}
+	set hideTrigger(value) {
+		this._hideTrigger.set(value);
+	}
+	get useCustomTrigger() {
+		return this._useCustomTrigger();
+	}
+	set useCustomTrigger(value) {
+		this._useCustomTrigger.set(value);
 	}
 	set customTrigger(trigger) {
 		this.useCustomTrigger = !!trigger;
@@ -274,7 +274,7 @@ var ClrSignpost = class ClrSignpost {
 				type: ClrSignpostTrigger,
 				selector: "[clrSignpostTrigger]"
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -305,7 +305,7 @@ i0.ɵɵngDeclareClassMetadata({
 			providers: [SignpostFocusManager, SignpostIdService],
 			hostDirectives: [ClrPopoverHostDirective],
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [{ type: ClrCommonStringsService }, { type: ClrPopoverService }],
@@ -328,18 +328,26 @@ var ClrSignpostContent = class ClrSignpostContent {
 	constructor(parentHost, element, commonStrings, signpostIdService, signpostFocusManager, platformId, document, popoverService, popoverContent) {
 		this.element = element;
 		this.commonStrings = commonStrings;
+		this.signpostIdService = signpostIdService;
 		this.signpostFocusManager = signpostFocusManager;
 		this.platformId = platformId;
 		this.document = document;
 		this.popoverService = popoverService;
 		this.popoverContent = popoverContent;
 		this.signpostContentId = uniqueIdFactory();
+		this._signpostCloseAriaLabel = signal(void 0, ...ngDevMode ? [{ debugName: "_signpostCloseAriaLabel" }] : /* istanbul ignore next */ []);
 		this._position = ClrPopoverPosition.RIGHT_MIDDLE;
 		if (!parentHost) throw new Error("clr-signpost-content should only be used inside of a clr-signpost");
-		signpostIdService.setId(this.signpostContentId);
+		signpostIdService.id.set(this.signpostContentId);
 		popoverService.panelClass.push("clr-signpost-container");
 		popoverContent.contentType = ClrPopoverType.SIGNPOST;
 		popoverContent.contentAt = this._position;
+	}
+	get signpostCloseAriaLabel() {
+		return this._signpostCloseAriaLabel();
+	}
+	set signpostCloseAriaLabel(value) {
+		this._signpostCloseAriaLabel.set(value);
 	}
 	get position() {
 		return this._position;
@@ -370,6 +378,7 @@ var ClrSignpostContent = class ClrSignpostContent {
 		}
 	}
 	ngOnDestroy() {
+		if (this.signpostIdService.id() === this.signpostContentId) this.signpostIdService.id.set(void 0);
 		if (isPlatformBrowser(this.platformId) && this.element.nativeElement.contains(this.document.activeElement)) this.signpostFocusManager.focusTrigger();
 	}
 	getFocusableElements(element) {
@@ -465,7 +474,7 @@ var ClrSignpostContent = class ClrSignpostContent {
 					"innerOffset"
 				]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -506,7 +515,7 @@ i0.ɵɵngDeclareClassMetadata({
 			},
 			standalone: false,
 			hostDirectives: [ClrPopoverContent],
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -539,13 +548,13 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: ClrPopoverContent }
 	],
 	propDecorators: {
-		signpostCloseAriaLabel: [{
-			type: Input,
-			args: ["clrSignpostCloseAriaLabel"]
-		}],
 		closeButton: [{
 			type: ViewChild,
 			args: ["closeButton", { read: ElementRef }]
+		}],
+		signpostCloseAriaLabel: [{
+			type: Input,
+			args: ["clrSignpostCloseAriaLabel"]
 		}],
 		position: [{
 			type: Input,
@@ -583,7 +592,7 @@ var ClrSignpostTitle = class ClrSignpostTitle {
 			ngImport: i0,
 			template: `<ng-content></ng-content>`,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -599,7 +608,7 @@ i0.ɵɵngDeclareClassMetadata({
 			template: `<ng-content></ng-content>`,
 			host: { "[class.signpost-title]": "true" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}]
 });

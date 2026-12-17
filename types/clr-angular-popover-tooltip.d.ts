@@ -2,10 +2,9 @@
  * Generated bundle index. Do not edit.
  */
 import * as i0 from "@angular/core";
-import { ElementRef, OnInit, Renderer2, Type } from "@angular/core";
+import { ElementRef, OnDestroy, OnInit, Renderer2, Type } from "@angular/core";
 import * as i1 from "@clr/angular/popover/common";
 import { ClrPopoverContent, ClrPopoverPosition, ClrPopoverService } from "@clr/angular/popover/common";
-import { Observable } from "rxjs";
 import * as i4 from "@angular/common";
 import * as i5 from "@clr/angular/icon";
 export declare class ClrTooltip {
@@ -17,9 +16,7 @@ export declare class ClrTooltip {
   }]>;
 }
 declare class TooltipIdService {
-  private _id;
-  get id(): Observable<string>;
-  updateId(id: string): void;
+  readonly id: import("@angular/core").WritableSignal<string | undefined>;
   static ɵfac: i0.ɵɵFactoryDeclaration<TooltipIdService, never>;
   static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
@@ -39,11 +36,9 @@ declare class TooltipMouseService {
 }
 export declare class ClrTooltipTrigger {
   private popoverService;
+  protected tooltipIdService: TooltipIdService;
   private tooltipMouseService;
-  ariaDescribedBy?: string;
-  private subs;
   constructor(popoverService: ClrPopoverService, tooltipIdService: TooltipIdService, tooltipMouseService: TooltipMouseService, element: ElementRef);
-  ngOnDestroy(): void;
   showTooltip(): void;
   hideTooltip(): void;
   private onMouseEnter;
@@ -51,13 +46,13 @@ export declare class ClrTooltipTrigger {
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrTooltipTrigger, never>;
   static ɵdir: i0.ɵɵDirectiveDeclaration<ClrTooltipTrigger, "[clrTooltipTrigger]", never, {}, {}, never, never, false, never>;
 }
-export declare class ClrTooltipContent implements OnInit {
+export declare class ClrTooltipContent implements OnInit, OnDestroy {
   private tooltipIdService;
   el: ElementRef;
   private renderer;
   private tooltipMouseService;
   private popoverContent;
-  private _id;
+  private readonly _id;
   private _position;
   private _size;
   constructor(parentHost: ElementRef<HTMLElement>, tooltipIdService: TooltipIdService, el: ElementRef, renderer: Renderer2, popoverService: ClrPopoverService, tooltipMouseService: TooltipMouseService, popoverContent: ClrPopoverContent);
@@ -68,6 +63,7 @@ export declare class ClrTooltipContent implements OnInit {
   get size(): string;
   set size(value: string);
   ngOnInit(): void;
+  ngOnDestroy(): void;
   private onMouseEnter;
   private onMouseLeave;
   private updateCssClass;

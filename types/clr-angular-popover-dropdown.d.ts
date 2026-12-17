@@ -2,7 +2,7 @@
  * Generated bundle index. Do not edit.
  */
 import * as i0 from "@angular/core";
-import { AfterContentInit, ChangeDetectorRef, ElementRef, OnDestroy, Optional, QueryList, Renderer2, Type } from "@angular/core";
+import { AfterContentInit, ElementRef, OnDestroy, Optional, QueryList, Renderer2, Type } from "@angular/core";
 import * as i1 from "@clr/angular/popover/common";
 import { ClrPopoverContent, ClrPopoverPoint, ClrPopoverPosition, ClrPopoverService } from "@clr/angular/popover/common";
 import { FocusService, FocusableItem } from "@clr/angular/utils";
@@ -80,13 +80,13 @@ export declare class ClrDropdown implements OnDestroy {
   focusHandler: DropdownFocusHandler;
   isMenuClosable: boolean;
   private subscriptions;
-  constructor(parent: ClrDropdown, popoverService: ClrPopoverService, focusHandler: DropdownFocusHandler, cdr: ChangeDetectorRef, dropdownService: RootDropdownService);
+  constructor(parent: ClrDropdown, popoverService: ClrPopoverService, focusHandler: DropdownFocusHandler, dropdownService: RootDropdownService);
   openAtPoint(point: ClrPopoverPoint, targetElement?: HTMLElement): void;
   ngOnDestroy(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrDropdown, [{
     optional: true;
     skipSelf: true;
-  }, null, null, null, null]>;
+  }, null, null, null]>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrDropdown, "clr-dropdown", never, {
     "isMenuClosable": {
       "alias": "clrCloseMenuOnItemClick";

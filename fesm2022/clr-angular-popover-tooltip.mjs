@@ -1,19 +1,12 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, Directive, ElementRef, HostListener, Inject, Injectable, Input, NgModule, Optional, Renderer2 } from "@angular/core";
+import { ChangeDetectionStrategy, Component, Directive, ElementRef, HostListener, Inject, Injectable, Input, NgModule, Optional, Renderer2, signal } from "@angular/core";
 import { ClrIfOpen, ClrPopoverCommonModule, ClrPopoverContent, ClrPopoverHostDirective, ClrPopoverPosition, ClrPopoverService, ClrPopoverType, POPOVER_HOST_ORIGIN, TOOLTIP_POSITIONS } from "@clr/angular/popover/common";
-import { Subject } from "rxjs";
 import { uniqueIdFactory } from "@clr/angular/utils";
 import { CommonModule } from "@angular/common";
 import { ClrIcon } from "@clr/angular/icon";
 var TooltipIdService = class TooltipIdService {
 	constructor() {
-		this._id = new Subject();
-	}
-	get id() {
-		return this._id.asObservable();
-	}
-	updateId(id) {
-		this._id.next(id);
+		this.id = signal(void 0, ...ngDevMode ? [{ debugName: "id" }] : /* istanbul ignore next */ []);
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -119,7 +112,7 @@ var ClrTooltip = class ClrTooltip {
 			ngImport: i0,
 			template: `<ng-content></ng-content>`,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -137,20 +130,16 @@ i0.ɵɵngDeclareClassMetadata({
 			providers: [TooltipIdService, TooltipMouseService],
 			hostDirectives: [ClrPopoverHostDirective],
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}]
 });
 var ClrTooltipTrigger = class ClrTooltipTrigger {
 	constructor(popoverService, tooltipIdService, tooltipMouseService, element) {
 		this.popoverService = popoverService;
+		this.tooltipIdService = tooltipIdService;
 		this.tooltipMouseService = tooltipMouseService;
-		this.subs = [];
-		this.subs.push(tooltipIdService.id.subscribe((tooltipId) => this.ariaDescribedBy = tooltipId));
 		popoverService.origin = element;
-	}
-	ngOnDestroy() {
-		this.subs.forEach((sub) => sub.unsubscribe());
 	}
 	showTooltip() {
 		this.popoverService.open = true;
@@ -196,7 +185,7 @@ var ClrTooltipTrigger = class ClrTooltipTrigger {
 				},
 				properties: {
 					"class.tooltip-trigger": "true",
-					"attr.aria-describedby": "ariaDescribedBy",
+					"attr.aria-describedby": "tooltipIdService.id()",
 					"attr.role": "\"button\""
 				}
 			},
@@ -216,7 +205,7 @@ i0.ɵɵngDeclareClassMetadata({
 			host: {
 				tabindex: "0",
 				"[class.tooltip-trigger]": "true",
-				"[attr.aria-describedby]": "ariaDescribedBy",
+				"[attr.aria-describedby]": "tooltipIdService.id()",
 				"[attr.role]": "\"button\""
 			},
 			standalone: false
@@ -262,6 +251,7 @@ var ClrTooltipContent = class ClrTooltipContent {
 		this.renderer = renderer;
 		this.tooltipMouseService = tooltipMouseService;
 		this.popoverContent = popoverContent;
+		this._id = signal("", ...ngDevMode ? [{ debugName: "_id" }] : /* istanbul ignore next */ []);
 		popoverService.panelClass.push("clr-tooltip-container");
 		popoverContent.contentType = ClrPopoverType.TOOLTIP;
 		popoverContent.scrollToClose = true;
@@ -269,12 +259,12 @@ var ClrTooltipContent = class ClrTooltipContent {
 		this.id = uniqueIdFactory();
 	}
 	get id() {
-		return this._id;
+		return this._id();
 	}
 	set id(value) {
 		const id = value || "";
-		this._id = id;
-		this.tooltipIdService.updateId(id);
+		this._id.set(id);
+		this.tooltipIdService.id.set(id);
 	}
 	get position() {
 		return this._position;
@@ -299,6 +289,9 @@ var ClrTooltipContent = class ClrTooltipContent {
 	ngOnInit() {
 		this.size = this.size || defaultSize;
 		this.position = this.position || defaultPosition;
+	}
+	ngOnDestroy() {
+		if (this.tooltipIdService.id() === this.id) this.tooltipIdService.id.set(void 0);
 	}
 	onMouseEnter() {
 		this.tooltipMouseService.onMouseEnterContent();
@@ -359,7 +352,7 @@ var ClrTooltipContent = class ClrTooltipContent {
 			ngImport: i0,
 			template: `<ng-content></ng-content>`,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -381,7 +374,7 @@ i0.ɵɵngDeclareClassMetadata({
 			},
 			standalone: false,
 			hostDirectives: [ClrPopoverContent],
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
