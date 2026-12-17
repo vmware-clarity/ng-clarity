@@ -1,5 +1,5 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, Component, ContentChild, Directive, EventEmitter, HostBinding, Input, NgModule, Optional, Output, SkipSelf } from "@angular/core";
+import { ChangeDetectionStrategy, Component, DestroyRef, Directive, EventEmitter, HostBinding, Input, NgModule, Optional, Output, SkipSelf, contentChild, inject, signal } from "@angular/core";
 import * as i2 from "@clr/angular/utils";
 import { ClrCommonStringsService, ClrExpandableAnimationModule, uniqueIdFactory } from "@clr/angular/utils";
 import * as i1 from "@clr/angular/icon";
@@ -31,7 +31,7 @@ var ClrStackView = class ClrStackView {
   `,
 			isInline: true,
 			styles: [":host{display:block}\n"],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -49,7 +49,7 @@ i0.ɵɵngDeclareClassMetadata({
     <div class="stack-view"><ng-content></ng-content></div>
   `,
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			styles: [":host{display:block}\n"]
 		}]
 	}]
@@ -94,7 +94,7 @@ var ClrStackHeader = class ClrStackHeader {
   `,
 			isInline: true,
 			styles: [":host{display:block}\n"],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -123,7 +123,7 @@ i0.ɵɵngDeclareClassMetadata({
     </div>
   `,
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			styles: [":host{display:block}\n"]
 		}]
 	}],
@@ -170,19 +170,14 @@ i0.ɵɵngDeclareClassMetadata({
 });
 var ClrStackViewLabel = class ClrStackViewLabel {
 	constructor() {
-		this._generatedId = null;
-		this._id = null;
+		this.generatedId = "clr-stack-label-" + uniqueIdFactory();
+		this.inputId = signal(null, ...ngDevMode ? [{ debugName: "inputId" }] : /* istanbul ignore next */ []);
 	}
 	get id() {
-		return this._id;
+		return this.inputId() || this.generatedId;
 	}
-	set id(val) {
-		if (typeof val === "string" && val !== "") this._id = val;
-		else this._id = this._generatedId + "";
-	}
-	ngOnInit() {
-		this._generatedId = "clr-stack-label-" + uniqueIdFactory();
-		if (!this.id) this._id = this._generatedId + "";
+	set id(value) {
+		this.inputId.set(value);
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -206,7 +201,7 @@ var ClrStackViewLabel = class ClrStackViewLabel {
 			ngImport: i0,
 			template: "<ng-content></ng-content>",
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -222,7 +217,7 @@ i0.ɵɵngDeclareClassMetadata({
 			template: "<ng-content></ng-content>",
 			host: { "[attr.id]": "id" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	propDecorators: { id: [{ type: Input }] }
@@ -231,28 +226,47 @@ var ClrStackBlock = class ClrStackBlock {
 	constructor(parent, commonStrings) {
 		this.parent = parent;
 		this.commonStrings = commonStrings;
-		this.expanded = false;
-		this.expandable = false;
 		this.expandedChange = new EventEmitter(false);
 		this.focused = false;
 		this.uniqueId = uniqueIdFactory();
-		this._changedChildren = 0;
-		this._fullyInitialized = false;
-		this._changed = false;
-		if (parent) parent.addChild();
-	}
-	set setChangedValue(value) {
-		this._changed = value;
-		if (this.parent && this._fullyInitialized) {
-			if (value) this.parent._changedChildren++;
-			else this.parent._changedChildren--;
+		this._expanded = signal(false, ...ngDevMode ? [{ debugName: "_expanded" }] : /* istanbul ignore next */ []);
+		this._expandable = signal(false, ...ngDevMode ? [{ debugName: "_expandable" }] : /* istanbul ignore next */ []);
+		this.changed = signal(false, ...ngDevMode ? [{ debugName: "changed" }] : /* istanbul ignore next */ []);
+		this.changedChildren = signal(/* @__PURE__ */ new Set(), ...ngDevMode ? [{ debugName: "changedChildren" }] : /* istanbul ignore next */ []);
+		this._stackBlockTitleOverride = signal(void 0, ...ngDevMode ? [{ debugName: "_stackBlockTitleOverride" }] : /* istanbul ignore next */ []);
+		this.stackLabel = contentChild(ClrStackViewLabel, ...ngDevMode ? [{ debugName: "stackLabel" }] : /* istanbul ignore next */ []);
+		if (parent) {
+			parent.addChild();
+			inject(DestroyRef).onDestroy(() => parent.setChildChanged(this, false));
 		}
 	}
+	get expanded() {
+		return this._expanded();
+	}
+	set expanded(value) {
+		this._expanded.set(value);
+	}
+	get expandable() {
+		return this._expandable();
+	}
+	set expandable(value) {
+		this._expandable.set(value);
+	}
+	set setChangedValue(value) {
+		this.changed.set(value);
+		this.parent?.setChildChanged(this, value);
+	}
 	get getChangedValue() {
-		return this._changed || this._changedChildren > 0 && !this.expanded;
+		return this.changed() || this.changedChildren().size > 0 && !this.expanded;
 	}
 	get onStackLabelFocus() {
 		return this.expandable && !this.expanded && this.focused;
+	}
+	get stackBlockTitle() {
+		return this._stackBlockTitleOverride() ?? this.stackLabel();
+	}
+	set stackBlockTitle(value) {
+		this._stackBlockTitleOverride.set(value);
 	}
 	get labelledById() {
 		return this.stackBlockTitle.id;
@@ -270,9 +284,6 @@ var ClrStackBlock = class ClrStackBlock {
 		if (!this.expandable) return null;
 		else return this.expanded ? "true" : "false";
 	}
-	ngOnInit() {
-		this._fullyInitialized = true;
-	}
 	addChild() {
 		this.expandable = true;
 	}
@@ -289,6 +300,15 @@ var ClrStackBlock = class ClrStackBlock {
 	preventDefaultIfNotInputEvent(event) {
 		if (eventIsInputEvent(event)) return;
 		event.preventDefault();
+	}
+	setChildChanged(child, changed) {
+		this.changedChildren.update((children) => {
+			if (children.has(child) === changed) return children;
+			const next = new Set(children);
+			if (changed) next.add(child);
+			else next.delete(child);
+			return next;
+		});
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -312,9 +332,9 @@ var ClrStackBlock = class ClrStackBlock {
 			isStandalone: false,
 			selector: "clr-stack-block",
 			inputs: {
+				ariaLevel: ["clrStackViewLevel", "ariaLevel"],
 				expanded: ["clrSbExpanded", "expanded"],
 				expandable: ["clrSbExpandable", "expandable"],
-				ariaLevel: ["clrStackViewLevel", "ariaLevel"],
 				setChangedValue: ["clrSbNotifyChange", "setChangedValue"]
 			},
 			outputs: { expandedChange: "clrSbExpandedChange" },
@@ -328,10 +348,11 @@ var ClrStackBlock = class ClrStackBlock {
 				"class.on-focus": "this.onStackLabelFocus"
 			} },
 			queries: [{
-				propertyName: "stackBlockTitle",
+				propertyName: "stackLabel",
 				first: true,
 				predicate: ClrStackViewLabel,
-				descendants: true
+				descendants: true,
+				isSignal: true
 			}],
 			ngImport: i0,
 			template: `
@@ -401,7 +422,7 @@ var ClrStackBlock = class ClrStackBlock {
 				selector: "clr-expandable-animation",
 				inputs: ["clrExpandTrigger"]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -464,7 +485,7 @@ i0.ɵɵngDeclareClassMetadata({
 				"[attr.aria-level]": "ariaLevel ? ariaLevel : null"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			styles: [":host{display:block}\n"]
 		}]
 	}],
@@ -473,6 +494,18 @@ i0.ɵɵngDeclareClassMetadata({
 		decorators: [{ type: SkipSelf }, { type: Optional }]
 	}, { type: ClrCommonStringsService }],
 	propDecorators: {
+		ariaLevel: [{
+			type: Input,
+			args: ["clrStackViewLevel"]
+		}],
+		expandedChange: [{
+			type: Output,
+			args: ["clrSbExpandedChange"]
+		}],
+		stackLabel: [{
+			type: i0.ContentChild,
+			args: [i0.forwardRef(() => ClrStackViewLabel), { isSignal: true }]
+		}],
 		expanded: [{
 			type: Input,
 			args: ["clrSbExpanded"]
@@ -486,18 +519,6 @@ i0.ɵɵngDeclareClassMetadata({
 		}, {
 			type: HostBinding,
 			args: ["class.stack-block-expandable"]
-		}],
-		ariaLevel: [{
-			type: Input,
-			args: ["clrStackViewLevel"]
-		}],
-		expandedChange: [{
-			type: Output,
-			args: ["clrSbExpandedChange"]
-		}],
-		stackBlockTitle: [{
-			type: ContentChild,
-			args: [ClrStackViewLabel]
 		}],
 		setChangedValue: [{
 			type: Input,
