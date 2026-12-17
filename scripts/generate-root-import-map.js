@@ -7,16 +7,19 @@
 
 // Writes projects/angular/schematics/migration-v19/root-import-map.generated.ts: for every symbol the
 // '@clr/angular' root exports, the entry point that owns it, e.g. { ClrDatagridModule: '@clr/angular/data/datagrid' }.
-// The v19 migration uses it to move root imports to entry points. It runs before the schematics are built and
-// tested, so the map can't go stale.
+// The v19 migration uses it to move root imports to entry points. The map is committed and kept current like the
+// API reports:
+//   npm run public-api:check    — fails when the committed map differs from the source
+//   npm run public-api:update   (--local) — writes the map
 
-const { existsSync, writeFileSync } = require('node:fs');
+const { existsSync, readFileSync, writeFileSync } = require('node:fs');
 const { dirname, join, relative, resolve } = require('node:path');
 const ts = require('typescript');
 
 const repoRoot = resolve(__dirname, '..');
 const angularRoot = join(repoRoot, 'projects/angular');
 const outFile = join(angularRoot, 'schematics/migration-v19/root-import-map.generated.ts');
+const IS_LOCAL_MODE = process.argv.includes('--local');
 
 const program = ts.createProgram([join(angularRoot, 'index.ts')], {
   baseUrl: repoRoot,
@@ -56,9 +59,7 @@ if (!entries.length) {
   throw new Error('No symbols found in the @clr/angular root.');
 }
 
-writeFileSync(
-  outFile,
-  `/*
+const content = `/*
  * Copyright (c) 2016-2026 Broadcom. All Rights Reserved.
  * The term "Broadcom" refers to Broadcom Inc. and/or its subsidiaries.
  * This software is released under MIT license.
@@ -69,6 +70,18 @@ writeFileSync(
 export const ROOT_IMPORT_MAP: Readonly<Record<string, string>> = {
 ${entries.map(([name, entryPoint]) => `  ${name}: '${entryPoint}',`).join('\n')}
 };
-`
-);
+`;
+
+if (IS_LOCAL_MODE) {
+  writeFileSync(outFile, content);
+} else {
+  // Line endings are ignored, so that a checkout with CRLF line endings matches.
+  const committed = existsSync(outFile) ? readFileSync(outFile, 'utf8').replace(/\r\n/g, '\n') : '';
+  if (committed !== content) {
+    console.error(
+      `Root import map is out of date: ${relative(repoRoot, outFile).split('\\').join('/')}. Run npm run public-api:update.`
+    );
+    process.exit(1);
+  }
+}
 console.log(`root-import-map: ${entries.length} symbols, ${new Set(Object.values(map)).size} entry points`);

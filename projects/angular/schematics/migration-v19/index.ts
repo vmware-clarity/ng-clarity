@@ -7,7 +7,7 @@
 
 import { Rule, SchematicContext, Tree } from '@angular-devkit/schematics';
 
-import { migrateRootImports } from './root-imports';
+import { hasRootReference, migrateRootImports } from './root-imports';
 import { visitFiles } from '../ng-update/utils/file-visitor';
 import { wordBoundaryRegex } from '../ng-update/utils/regexp-utils';
 
@@ -53,7 +53,8 @@ export function transformV19(text: string): string {
  * Migrates @clr/angular v18 to v19:
  * - renames `ClrPopoverModuleNext` to `ClrPopoverCommonModule`,
  * - moves imports from the deprecated '@clr/angular' root to the entry points that own the symbols,
- * - adds a TODO above imports of the deprecated `ClarityModule`.
+ * - adds a TODO above imports of the deprecated `ClarityModule`,
+ * - warns about files that still import from the root, e.g. through `export * from '@clr/angular'`.
  */
 export function migrate(): Rule {
   return (tree: Tree, context: SchematicContext) => {
@@ -71,6 +72,12 @@ export function migrate(): Rule {
         tree.overwrite(filePath, updated);
         updateCount++;
         context.logger.info(`    UPDATE ${filePath}`);
+      }
+
+      if (hasRootReference(updated)) {
+        context.logger.warn(
+          `    ${filePath} still imports from the deprecated '@clr/angular' root. Update it by hand.`
+        );
       }
     });
 

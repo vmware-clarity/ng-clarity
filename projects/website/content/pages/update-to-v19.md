@@ -82,7 +82,9 @@ TypeScript files, it:
   example `import { ClrModalModule } from '@clr/angular'` becomes
   `import { ClrModalModule } from '@clr/angular/modal'`. `ClarityModule` stays on the root,
 - adds a TODO comment above `import * as ... from '@clr/angular'`, which it can't split,
-- adds a TODO comment above the `@clr/angular` import in files that use `ClarityModule`.
+- adds a TODO comment above the `@clr/angular` import in files that use `ClarityModule`,
+- lists the files that still import from the root, for example through `export * from '@clr/angular'` or
+  `import('@clr/angular')`, so that you can update them by hand.
 
 TypeScript does not report root imports as deprecated. To find any that are left, add this rule to your ESLint
 config:

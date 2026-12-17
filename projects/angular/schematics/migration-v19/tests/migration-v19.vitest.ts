@@ -131,6 +131,24 @@ import { MyClarityModule } from './my-clarity.module';`;
       expect(tree.readText('/src/untouched.ts')).toBe(`export const a = 1;`);
     });
 
+    it('should warn about files that still reference the root after the migration', () => {
+      const tree = new HostTree();
+      tree.create('/src/re-export.ts', `export * from '@clr/angular';`);
+      tree.create('/src/lazy.ts', `const clr = import('@clr/angular');`);
+      tree.create('/src/moved.ts', `import { ClrModalModule } from '@clr/angular';`);
+      tree.create('/src/clarity.ts', `import { ClarityModule } from '@clr/angular';`);
+      const logger = new logging.Logger('test');
+      const warnings: string[] = [];
+      logger.subscribe(entry => entry.level === 'warn' && warnings.push(entry.message));
+
+      migrate()(tree, { logger } as unknown as SchematicContext);
+
+      expect(warnings).toHaveLength(2);
+      expect(warnings).toEqual(
+        expect.arrayContaining([expect.stringContaining('/src/re-export.ts'), expect.stringContaining('/src/lazy.ts')])
+      );
+    });
+
     it('should be registered in the collection as the 19.0.0 migration', () => {
       const collection = JSON.parse(readFileSync(join(__dirname, '../../collection.json'), 'utf-8'));
 
