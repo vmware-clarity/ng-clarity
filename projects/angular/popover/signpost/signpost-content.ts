@@ -73,7 +73,7 @@ export class ClrSignpostContent implements OnDestroy, AfterViewInit {
   signpostContentId = uniqueIdFactory();
 
   // A signal, so that the template also renders a value written from code.
-  private readonly closeAriaLabelState = signal<string | null | undefined>(undefined);
+  private readonly _signpostCloseAriaLabel = signal<string | null | undefined>(undefined);
   private _position = ClrPopoverPosition.RIGHT_MIDDLE;
 
   constructor(
@@ -102,10 +102,10 @@ export class ClrSignpostContent implements OnDestroy, AfterViewInit {
 
   @Input('clrSignpostCloseAriaLabel')
   get signpostCloseAriaLabel(): string | null | undefined {
-    return this.closeAriaLabelState();
+    return this._signpostCloseAriaLabel();
   }
   set signpostCloseAriaLabel(value: string | null | undefined) {
-    this.closeAriaLabelState.set(value);
+    this._signpostCloseAriaLabel.set(value);
   }
 
   /*********

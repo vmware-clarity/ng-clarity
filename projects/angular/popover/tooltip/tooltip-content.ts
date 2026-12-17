@@ -51,7 +51,7 @@ const defaultSize = 'sm';
 })
 export class ClrTooltipContent implements OnInit, OnDestroy {
   // A signal, so that the [id] host binding also renders a value written from code.
-  private readonly idState = signal('');
+  private readonly _id = signal('');
   private _position!: ClrPopoverPosition;
   private _size!: string;
 
@@ -81,12 +81,12 @@ export class ClrTooltipContent implements OnInit, OnDestroy {
 
   @Input()
   get id(): string {
-    return this.idState();
+    return this._id();
   }
   set id(value: string) {
     const id = value || '';
 
-    this.idState.set(id);
+    this._id.set(id);
     this.tooltipIdService.id.set(id);
   }
 
