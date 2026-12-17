@@ -52,6 +52,7 @@ import { ReplaySubject } from 'rxjs';
 import { SafeHtml } from '@angular/platform-browser';
 import { ScrollDispatcher } from '@angular/cdk/scrolling';
 import { SelectMultipleControlValueAccessor } from '@angular/forms';
+import { Signal } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
 import { Subscription } from 'rxjs';
@@ -168,8 +169,7 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
     ngDoCheck(): void;
     // (undocumented)
     ngOnDestroy(): void;
-    get placeholder(): ClrDatagridPlaceholder<T>;
-    set placeholder(placeholder: ClrDatagridPlaceholder<T>);
+    readonly placeholder: Signal<ClrDatagridPlaceholder<T> | undefined>;
     // (undocumented)
     _projectedCalculationColumns: ViewContainerRef;
     // (undocumented)
@@ -216,7 +216,7 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
     updateDetailState(): void;
     // (undocumented)
     get virtualScroll(): ClrDatagridVirtualScrollDirective<any> | undefined;
-    _virtualScroll: QueryList<ClrDatagridVirtualScrollDirective<any>>;
+    readonly _virtualScroll: Signal<readonly ClrDatagridVirtualScrollDirective<any>[]>;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrDatagrid<any>, "clr-datagrid", never, {
         "clrDgDisablePageFocus": {
@@ -275,7 +275,7 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
         "selectedChanged": "clrDgSelectedChange";
         "refresh": "clrDgRefresh";
         "customSelectAll": "clrDgCustomSelectAll";
-    }, ["iterator", "placeholder", "_virtualScroll", "columns", "rows"], ["clr-dg-action-bar", "clr-dg-placeholder", "clr-dg-footer", "[clrIfDetail],clr-dg-detail"], false, never>;
+    }, ["_virtualScroll", "placeholder", "iterator", "columns", "rows"], ["clr-dg-action-bar", "clr-dg-placeholder", "clr-dg-footer", "[clrIfDetail],clr-dg-detail"], false, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrDatagrid<any>, never>;
 }
@@ -709,8 +709,7 @@ export class ClrDatagridDetail {
     get detailWidth(): number;
     set detailWidth(value: number | null | undefined);
     // (undocumented)
-    get header(): ClrDatagridDetailHeader;
-    set header(header: ClrDatagridDetailHeader);
+    readonly header: Signal<ClrDatagridDetailHeader | undefined>;
     // (undocumented)
     get isCustomWidth(): boolean;
     // (undocumented)
@@ -1002,8 +1001,7 @@ export class ClrDatagridPagination implements OnDestroy, OnInit {
     // (undocumented)
     get pageSize(): number;
     set pageSize(size: number);
-    get _pageSizeComponent(): ClrDatagridPageSize;
-    set _pageSizeComponent(pageSize: ClrDatagridPageSize);
+    readonly pageSizeComponent: Signal<ClrDatagridPageSize | undefined>;
     previous(): void;
     get totalItems(): number;
     set totalItems(total: number);
@@ -1034,7 +1032,7 @@ export class ClrDatagridPagination implements OnDestroy, OnInit {
         };
     }, {
         "currentChanged": "clrDgPageChange";
-    }, ["_pageSizeComponent"], ["clr-dg-page-size", "*"], false, never>;
+    }, ["pageSizeComponent"], ["clr-dg-page-size", "*"], false, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrDatagridPagination, never>;
 }
@@ -2441,7 +2439,7 @@ export class WrappedRow implements AfterViewInit, OnDestroy {
 
 // Warnings were encountered during analysis:
 //
-// dist/clr-angular/types/clr-angular-data-datagrid.d.ts:1885:5 - (ae-forgotten-export) The symbol "i1_2" needs to be exported by the entry point clr-angular-data.d.ts
+// dist/clr-angular/types/clr-angular-data-datagrid.d.ts:1882:5 - (ae-forgotten-export) The symbol "i1_2" needs to be exported by the entry point clr-angular-data.d.ts
 
 // (No @packageDocumentation comment for this package)
 

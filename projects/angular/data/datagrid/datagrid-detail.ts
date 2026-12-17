@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, ContentChild, Input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, contentChild, Input, signal } from '@angular/core';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
 import { ClrDatagridDetailHeader } from './datagrid-detail-header';
@@ -24,7 +24,7 @@ import { DEFAULT_DETAIL_WIDTH, DetailService, MAX_DETAIL_WIDTH, MIN_DETAIL_WIDTH
     @if (detailService.isOpen) {
       <div
         cdkTrapFocus
-        [cdkTrapFocusAutoCapture]="!header"
+        [cdkTrapFocusAutoCapture]="!header()"
         class="datagrid-detail-pane-content"
         role="dialog"
         [id]="detailService.id"
@@ -42,8 +42,7 @@ import { DEFAULT_DETAIL_WIDTH, DetailService, MAX_DETAIL_WIDTH, MIN_DETAIL_WIDTH
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrDatagridDetail {
-  // A query the template reads, so it is held in a signal for a header added later.
-  private readonly _header = signal<ClrDatagridDetailHeader | undefined>(undefined);
+  readonly header = contentChild(ClrDatagridDetailHeader);
 
   private readonly _ariaLabelledBy = signal<string | null | undefined>(undefined);
   private readonly _ariaLabel = signal<string | null | undefined>(undefined);
@@ -52,14 +51,6 @@ export class ClrDatagridDetail {
     public detailService: DetailService,
     public commonStrings: ClrCommonStringsService
   ) {}
-
-  @ContentChild(ClrDatagridDetailHeader)
-  get header(): ClrDatagridDetailHeader {
-    return this._header() as ClrDatagridDetailHeader;
-  }
-  set header(header: ClrDatagridDetailHeader) {
-    this._header.set(header);
-  }
 
   @Input('clrDetailAriaLabelledBy')
   get ariaLabelledBy(): string | null | undefined {
@@ -112,12 +103,13 @@ export class ClrDatagridDetail {
 
   get labelledBy(): string | null {
     if (this.ariaLabelledBy) {
-      return this.header ? `${this.header.titleId} ${this.ariaLabelledBy}` : this.ariaLabelledBy;
+      const header = this.header();
+      return header ? `${header.titleId} ${this.ariaLabelledBy}` : this.ariaLabelledBy;
     } else if (this.ariaLabel) {
       // If aria-label is set by the end user, do not set aria-labelledby
       return null;
     } else {
-      return this.header?.titleId || '';
+      return this.header()?.titleId || '';
     }
   }
 

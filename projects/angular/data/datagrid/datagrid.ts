@@ -7,11 +7,14 @@
 
 import {
   AfterContentInit,
+  afterRenderEffect,
   AfterViewInit,
   ChangeDetectionStrategy,
   Component,
   ContentChild,
+  contentChild,
   ContentChildren,
+  contentChildren,
   DoCheck,
   DOCUMENT,
   ElementRef,
@@ -111,13 +114,18 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
   /**
    * Expose virtual scroll directive for applications to access its public methods
    */
-  @ContentChildren(forwardRef(() => ClrDatagridVirtualScrollDirective)) _virtualScroll!: QueryList<
-    ClrDatagridVirtualScrollDirective<any>
-  >;
+  readonly _virtualScroll = contentChildren<ClrDatagridVirtualScrollDirective<any>>(
+    forwardRef(() => ClrDatagridVirtualScrollDirective)
+  );
   /**
    * We grab the smart iterator from projected content
    */
   @ContentChild(ClrDatagridItems) iterator!: ClrDatagridItems<T>;
+
+  /**
+   * Custom placeholder detection
+   */
+  readonly placeholder = contentChild<ClrDatagridPlaceholder<T>>(ClrDatagridPlaceholder);
 
   /**
    * Hideable Column data source / detection.
@@ -171,9 +179,6 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
    */
   private fixedColumnViews: EmbeddedViewRef<void>[] = [];
 
-  // Content the template reads, held in signals so that it is shown when it is added later.
-  private readonly _placeholder = signal<ClrDatagridPlaceholder<T> | undefined>(undefined);
-  private readonly virtualScrollDirective = signal<ClrDatagridVirtualScrollDirective<any> | undefined>(undefined);
   // Inputs that code can also write directly: signals, so that the datagrid renders those writes.
   private readonly _loadingMoreItems = signal(false);
   private readonly _singleSelectionAriaLabel = signal<string | undefined>(undefined);
@@ -218,17 +223,9 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
 
     this.selectAllId = 'clr-dg-select-all-' + datagridId;
     detailService.id = datagridId;
-  }
 
-  /**
-   * Custom placeholder detection
-   */
-  @ContentChild(ClrDatagridPlaceholder)
-  get placeholder(): ClrDatagridPlaceholder<T> {
-    return this._placeholder() as ClrDatagridPlaceholder<T>;
-  }
-  set placeholder(placeholder: ClrDatagridPlaceholder<T>) {
-    this._placeholder.set(placeholder);
+    // After each render that adds or removes the virtual scroll directive, start or stop its listeners.
+    afterRenderEffect(() => this.toggleVirtualScrollSubscriptions());
   }
 
   /**
@@ -364,7 +361,7 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
   }
 
   get virtualScroll(): ClrDatagridVirtualScrollDirective<any> | undefined {
-    return this.virtualScrollDirective();
+    return this._virtualScroll()[0];
   }
 
   protected get isDetailOverlay(): boolean {
@@ -372,7 +369,6 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
   }
 
   ngAfterContentInit() {
-    this.virtualScrollDirective.set(this._virtualScroll.first);
     if (!this.items.smart) {
       this.items.all = this.rows.map((row: ClrDatagridRow<T>) => row.item);
     }
@@ -393,10 +389,6 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
         if (!this.items.smart) {
           this.items.all = all;
         }
-      }),
-      this._virtualScroll.changes.subscribe(() => {
-        this.virtualScrollDirective.set(this._virtualScroll.first);
-        this.toggleVirtualScrollSubscriptions();
       }),
       this.rows.changes.subscribe(() => {
         // Remove any projected rows from the displayedRows container
@@ -549,10 +541,6 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
         }
       })
     );
-
-    if (this.virtualScroll) {
-      this.toggleVirtualScrollSubscriptions();
-    }
 
     // We need to preserve shift state, so it can be used on selection change, regardless of the input event
     // that triggered the change. This helps us to easily resolve the k/b only case together with the mouse selection case.

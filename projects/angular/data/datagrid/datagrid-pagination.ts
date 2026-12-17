@@ -8,7 +8,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ContentChild,
+  contentChild,
   ElementRef,
   EventEmitter,
   Input,
@@ -29,7 +29,7 @@ import { Page } from './providers/page';
   selector: 'clr-dg-pagination',
   template: `
     @if (!detailService.isOpen) {
-      @if (_pageSizeComponent) {
+      @if (pageSizeComponent()) {
         <div class="pagination-size">
           <ng-content select="clr-dg-page-size"></ng-content>
         </div>
@@ -137,11 +137,14 @@ export class ClrDatagridPagination implements OnDestroy, OnInit {
   @ViewChild('currentPageInput') currentPageInputRef!: ElementRef<HTMLInputElement>;
 
   /**
+   * Page size
+   */
+  readonly pageSizeComponent = contentChild(ClrDatagridPageSize);
+
+  /**
    * Subscription to the page service changes
    */
   private _pageSubscription?: Subscription;
-  // A query the template reads, so it is held in a signal for a page size added later.
-  private readonly pageSizeComponent = signal<ClrDatagridPageSize | undefined>(undefined);
 
   private readonly _disableCurrentPageInput = signal<boolean>(false);
 
@@ -159,17 +162,6 @@ export class ClrDatagridPagination implements OnDestroy, OnInit {
   }
   set disableCurrentPageInput(value: boolean) {
     this._disableCurrentPageInput.set(value);
-  }
-
-  /**
-   * Page size
-   */
-  @ContentChild(ClrDatagridPageSize)
-  get _pageSizeComponent(): ClrDatagridPageSize {
-    return this.pageSizeComponent() as ClrDatagridPageSize;
-  }
-  set _pageSizeComponent(pageSize: ClrDatagridPageSize) {
-    this.pageSizeComponent.set(pageSize);
   }
 
   @Input('clrDgPageSize')

@@ -145,6 +145,11 @@ The following members have been removed:
 - The unused `Renderer2` argument of the `ClrDatagridRow` constructor, and `ClrDatagridRow.ngDoCheck()`. Remove
   `super.ngDoCheck()` calls from subclasses.
 - `ClrDatagridColumnToggle.ngOnDestroy()`. Remove `super.ngOnDestroy()` calls from subclasses.
+- `ClrDatagridPagination._pageSizeComponent`. Read the `pageSizeComponent` signal instead.
+
+`ClrDatagrid.placeholder`, `ClrDatagrid._virtualScroll` and `ClrDatagridDetail.header` are now content query signals
+(`contentChild()`, `contentChildren()`): call them to read the projected content. `ClrDatagrid.virtualScroll` still
+returns the virtual scroll directive.
 
 Inputs and fields that the datagrid renders became accessors, so values written from code render under OnPush. This is
 source compatible unless a subclass redeclares one of them as a field.

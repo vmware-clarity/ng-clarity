@@ -6,6 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 import { createTestHelpers, TestContext } from '@clr/angular/testing';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
@@ -25,7 +26,9 @@ describe('Datagrid', () => {
 
         beforeEach(() => {
           pageService = new Page(new StateDebouncer());
-          component = new ClrDatagridPagination(pageService, new ClrCommonStringsService(), null!);
+          component = TestBed.runInInjectionContext(
+            () => new ClrDatagridPagination(pageService, new ClrCommonStringsService(), null!)
+          );
           component.ngOnInit(); // For the subscription that will get destroyed.
         });
 
