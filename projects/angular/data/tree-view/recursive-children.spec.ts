@@ -73,8 +73,7 @@ describe('Tree View', () => {
             ],
           },
           null,
-          getChildren,
-          testContext.featuresService
+          getChildren
         );
         testContext.featuresService.recursion = {
           template: testContext.testComponent.template,
@@ -105,7 +104,7 @@ describe('Tree View', () => {
       });
 
       it('does not render anything if the tree is not recursive', () => {
-        delete testContext.featuresService.recursion;
+        testContext.featuresService.recursion = undefined;
         testContext.detectChanges();
         expect(testContext.clarityElement.textContent.trim()).toBe('');
       });

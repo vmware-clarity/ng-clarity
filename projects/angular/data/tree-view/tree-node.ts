@@ -11,12 +11,10 @@ import {
   afterNextRender,
   AfterViewInit,
   ChangeDetectionStrategy,
-  ChangeDetectorRef,
   Component,
-  ContentChildren,
+  contentChildren,
   ElementRef,
   EventEmitter,
-  inject,
   Inject,
   Injector,
   Input,
@@ -25,7 +23,6 @@ import {
   Optional,
   Output,
   PLATFORM_ID,
-  QueryList,
   SkipSelf,
   ViewChild,
 } from '@angular/core';
@@ -41,8 +38,8 @@ import {
   preventArrowKeyScroll,
   uniqueIdFactory,
 } from '@clr/angular/utils';
-import { asapScheduler, Subject, Subscription } from 'rxjs';
-import { debounceTime, filter, skip } from 'rxjs/operators';
+import { Subject, Subscription } from 'rxjs';
+import { debounceTime } from 'rxjs/operators';
 
 import { DeclarativeTreeNodeModel } from './models/declarative-tree-node.model';
 import { ClrSelectedState } from './models/selected-state.enum';
@@ -66,7 +63,7 @@ const TREE_TYPE_AHEAD_TIMEOUT = 200;
     '[class.disabled]': 'this._model.disabled',
   },
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, OnDestroy {
   // Allows the consumer to override our logic deciding if a node is expandable.
@@ -77,7 +74,6 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
   @Output('clrExpandedChange') expandedChange = new EventEmitter<boolean>();
 
   STATES = ClrSelectedState;
-  isModelLoading = false;
   nodeId = uniqueIdFactory();
   contentContainerTabindex = -1;
   _model: TreeNodeModel<T>;
@@ -98,14 +94,12 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
   private typeAheadKeyBuffer = '';
   private typeAheadKeyEvent = new Subject<string>();
   private subscriptions: Subscription[] = [];
-  private readonly changeDetectorRef = inject(ChangeDetectorRef);
 
   @ViewChild('contentContainer', { read: ElementRef, static: true }) private contentContainer!: ElementRef<HTMLElement>;
   @ViewChild('children', { static: true }) private children!: ElementRef<HTMLElement>;
 
-  // @ContentChild would have been more succinct
-  // but it doesn't offer a way to query only an immediate child
-  @ContentChildren(ClrTreeNodeLink, { descendants: false }) private treeNodeLinkList!: QueryList<ClrTreeNodeLink>;
+  // Only the links of this node, not the ones of nested nodes. A signal query, so that a link added later is rendered.
+  private readonly treeNodeLinks = contentChildren(ClrTreeNodeLink, { descendants: false });
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: any,
@@ -148,7 +142,7 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
 
   @Input('clrSelected')
   get selected(): ClrSelectedState | boolean {
-    return this._model.selected.value;
+    return this._model.selected();
   }
   set selected(value: ClrSelectedState | boolean) {
     this.featuresService.selectable = true;
@@ -186,7 +180,7 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
 
   get ariaSelected(): boolean | null {
     if (this.isSelectable()) {
-      return this._model.selected.value === ClrSelectedState.SELECTED;
+      return this._model.selected() === ClrSelectedState.SELECTED;
     } else if (this.treeNodeLink?.active) {
       return true;
     } else {
@@ -194,8 +188,15 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
     }
   }
 
-  get treeNodeLink() {
-    return this.treeNodeLinkList && this.treeNodeLinkList.first;
+  get treeNodeLink(): ClrTreeNodeLink {
+    return this.treeNodeLinks()[0];
+  }
+
+  get isModelLoading(): boolean {
+    return this._model.loading;
+  }
+  set isModelLoading(value: boolean) {
+    this._model.loading = value;
   }
 
   /** @deprecated No longer used: the children animate without Angular animations. To be removed in a future major version. */
@@ -210,14 +211,17 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
     return this._model.children && this._model.children.length > 0;
   }
 
+  /*
+   * Internal, called by the model when its selected state changes.
+   */
+  _selectedStateChange(state: ClrSelectedState) {
+    if (!this.skipEmitChange) {
+      this.selectedChange.emit(state);
+    }
+  }
+
   ngOnInit() {
     this._model.expanded = this.expanded;
-    this._model.disabled = this.disabled;
-    this.subscriptions.push(
-      this._model.selected.pipe(filter(() => !this.skipEmitChange)).subscribe(value => {
-        this.selectedChange.emit(value);
-      })
-    );
     this.subscriptions.push(
       this.expandService.expandChange.subscribe(value => {
         // Bulk operations (expand all, expand descendants) do not animate hundreds of nested nodes at once.
@@ -243,18 +247,6 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
       }),
       this.focusManager.focusChange.subscribe(nodeId => {
         this.checkTabIndex(nodeId);
-      })
-    );
-
-    // The loading state can flip in the middle of a change detection pass (a lazy fetch starts when the template
-    // reads the children), so it is applied in a microtask rather than synchronously. Using a macrotask timer here
-    // would schedule one timer per node when a large tree gets created, and one extra change detection pass per
-    // fetched node in lazy trees. The current value is read directly instead of debouncing the replayed initial one.
-    this.isModelLoading = this._model.loading;
-    this.subscriptions.push(
-      this._model.loading$.pipe(skip(1), debounceTime(0, asapScheduler)).subscribe(isLoading => {
-        this.isModelLoading = isLoading;
-        this.changeDetectorRef.markForCheck();
       })
     );
   }

@@ -5,27 +5,42 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { Directive, ElementRef, HostBinding } from '@angular/core';
+import { AfterContentChecked, Directive, ElementRef, HostBinding, signal } from '@angular/core';
 
 @Directive({
   selector: '.clr-treenode-link',
   standalone: false,
 })
-export class ClrTreeNodeLink {
+export class ClrTreeNodeLink implements AfterContentChecked {
   // The tree node's content container owns the roving tabindex for the whole treeitem, so
   // the link itself must be removed from the natural tab sequence to avoid a double Tab stop.
   // It remains mouse-clickable and can still be activated programmatically via .click().
   @HostBinding('attr.tabindex') tabindex = -1;
 
-  constructor(private el: ElementRef<HTMLElement>) {}
+  // The app marks the link active with the `active` class (`routerLinkActive`, a class binding). The class is read
+  // into a signal after each check of the app's view, which is where bindings and `routerLinkActive` change it, so
+  // that the tree node reading `active` is refreshed when it changes.
+  private readonly _active = signal(false);
+
+  constructor(private el: ElementRef<HTMLElement>) {
+    this.updateActive();
+  }
 
   get active() {
-    return this.el.nativeElement.classList.contains('active');
+    return this._active();
+  }
+
+  ngAfterContentChecked() {
+    this.updateActive();
   }
 
   activate() {
     if (this.el.nativeElement && this.el.nativeElement.click) {
       this.el.nativeElement.click();
     }
+  }
+
+  private updateActive() {
+    this._active.set(this.el.nativeElement.classList.contains('active'));
   }
 }
