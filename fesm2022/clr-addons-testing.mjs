@@ -1308,7 +1308,7 @@ var GridRowTestHelper = class {
 		return this.rowElement.querySelectorAll(".datagrid-expandable-caret > button.datagrid-expandable-caret-button").length > 0;
 	}
 	getSingleRowActionMenuButton() {
-		return this.rowElement.querySelector(".datagrid-action-toggle > cds-icon");
+		return this.rowElement.querySelector(".datagrid-action-toggle > clr-icon");
 	}
 	openSingleRowActionMenu() {
 		const menuItems = this.rowElement.querySelectorAll("clr-dg-action-overflow  button.datagrid-action-toggle");
@@ -2203,7 +2203,7 @@ var TabsHelper = class {
 	}
 	findLinkIcon(linkIndex) {
 		const tabLinkElement = this.findLink(linkIndex);
-		return tabLinkElement && tabLinkElement.query(By.css("cds-icon")) || void 0;
+		return tabLinkElement && tabLinkElement.query(By.css("clr-icon")) || void 0;
 	}
 	findContentView(childTabContentQuery) {
 		const panel = this.tabs.query(By.css(`section.active`));
