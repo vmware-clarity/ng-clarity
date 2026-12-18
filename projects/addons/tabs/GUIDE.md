@@ -95,6 +95,9 @@ save() {
 - Mutate `Var.value`, keep the `Var` instance; properties match by name (or `Mappings`).
 - Pass translated `Step.title`; built-in strings come from the workflow library.
 - `appfx-tab-links` is used internally for the zoomed tab list; prefer the `showTabLinks` input.
+- Assign new message lists (`validationState.errors = [...]`) rather than `push()`, so OnPush and zoneless hosts show them.
+- Steps render inside Eager workflow components, so in a Zone app whose ancestors are all Eager a step's own field changes (`this.text = ...`, `model.loading`, `model.readyToComplete`) render without extra code. Inside an OnPush host or in a zoneless app, call `ChangeDetectorRef.markForCheck()` in the step component after such a change, or keep that state in signals.
+- `loading` shows your own loading state; the tabs never change it. `isLoading` also covers the tabs' own loading.
 
 ## References
 
