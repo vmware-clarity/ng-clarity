@@ -1524,8 +1524,8 @@ var ThemeBuilderComponent = class ThemeBuilderComponent {
 					type: i21.ClrWizardPage,
 					selector: "clr-wizard-page",
 					inputs: [
-						"id",
 						"clrWizardPagePreventDefault",
+						"id",
 						"clrWizardPageNextDisabled",
 						"clrWizardPagePreviousDisabled",
 						"clrWizardPageHasError",

@@ -505,8 +505,8 @@ var WizardComponent = class WizardComponent {
 					type: i2.ClrWizardPage,
 					selector: "clr-wizard-page",
 					inputs: [
-						"id",
 						"clrWizardPagePreventDefault",
+						"id",
 						"clrWizardPageNextDisabled",
 						"clrWizardPagePreviousDisabled",
 						"clrWizardPageHasError",
