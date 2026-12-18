@@ -12,11 +12,11 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
-  ContentChildren,
+  contentChildren,
   inject,
   Input,
   OnDestroy,
-  QueryList,
+  signal,
   ViewChild,
   ViewContainerRef,
 } from '@angular/core';
@@ -52,7 +52,7 @@ import { Selection } from './providers/selection';
       <ng-container #pinnedCells></ng-container>
     </div>
     <ng-container #scrollableCells></ng-container>
-    @if (this.cells?.length > 0) {
+    @if (cells().length > 0) {
       <ng-container [ngTemplateOutlet]="noCells"></ng-container>
       <!--
         Where the cells go back to when the detail stops being column aligned, because a column was
@@ -60,8 +60,7 @@ import { Selection } from './providers/selection';
         projection it came from, so it needs a container of its own in the same place.
       -->
       <ng-container #plainCells></ng-container>
-    }
-    @if (this.cells?.length === 0) {
+    } @else {
       <clr-dg-cell class="datagrid-container">
         <ng-container [ngTemplateOutlet]="noCells"></ng-container>
       </clr-dg-cell>
@@ -79,14 +78,9 @@ import { Selection } from './providers/selection';
     role: 'row',
   },
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, AfterViewChecked, OnDestroy {
-  @Input('clrRowDetailBeginningAriaText') _beginningOfExpandableContentAriaText?: string | null;
-  @Input('clrRowDetailEndAriaText') _endOfExpandableContentAriaText?: string | null;
-
-  replacedRow = false;
-
   /**
    * Whether the detail lays its cells out in the same columns as the row, which it does when it
    * holds one cell per column and at least one of those columns is pinned. The cells of the pinned
@@ -94,10 +88,12 @@ export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, Af
    */
   columnAligned = false;
 
+  replacedRow = false;
+
   /* reference to the enum so that template can access it */
   SELECTION_TYPE = SelectionType;
 
-  @ContentChildren(ClrDatagridCell) cells!: QueryList<ClrDatagridCell>;
+  readonly cells = contentChildren(ClrDatagridCell);
 
   @ViewChild('pinnedCells', { read: ViewContainerRef }) private _pinnedCells!: ViewContainerRef;
   @ViewChild('scrollableCells', { read: ViewContainerRef }) private _scrollableCells!: ViewContainerRef;
@@ -106,8 +102,11 @@ export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, Af
   private subscriptions: Subscription[] = [];
   private cellsMoved = false;
   private lastLayout?: string;
-  private hadCells = false;
+  private lastCells?: readonly ClrDatagridCell[];
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
+
+  private readonly beginningAriaText = signal<string | null | undefined>(undefined);
+  private readonly endAriaText = signal<string | null | undefined>(undefined);
 
   constructor(
     public selection: Selection,
@@ -122,6 +121,22 @@ export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, Af
   @Input('clrDgReplace')
   set replace(value: boolean) {
     this.expand.setReplace(!!value);
+  }
+
+  @Input('clrRowDetailBeginningAriaText')
+  get _beginningOfExpandableContentAriaText(): string | null | undefined {
+    return this.beginningAriaText();
+  }
+  set _beginningOfExpandableContentAriaText(value: string | null | undefined) {
+    this.beginningAriaText.set(value);
+  }
+
+  @Input('clrRowDetailEndAriaText')
+  get _endOfExpandableContentAriaText(): string | null | undefined {
+    return this.endAriaText();
+  }
+  set _endOfExpandableContentAriaText(value: string | null | undefined) {
+    this.endAriaText.set(value);
   }
 
   get beginningOfExpandableContentAriaText() {
@@ -140,11 +155,7 @@ export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, Af
 
   ngAfterContentInit() {
     this.subscriptions.push(
-      this.expand.replace.subscribe(replaceChange => {
-        this.replacedRow = replaceChange;
-      }),
-      // New cells have to be moved even when the columns did not change.
-      this.cells.changes.subscribe(() => this.syncColumnAlignment(true)),
+      this.expand.replace.subscribe(replaceChange => (this.replacedRow = replaceChange)),
       // Content behind a `clrLoading` template is created whenever it has loaded, which nothing tells
       // Angular about. Its cells are only found once the view declaring the detail is checked again.
       this.expand.animate.subscribe(() => this.changeDetectorRef.markForCheck())
@@ -157,8 +168,6 @@ export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, Af
       // Both land as a new render cycle, which is where the cells are moved.
       this.displayMode.view.subscribe(() => this.syncColumnAlignment())
     );
-    this.syncColumnAlignment(true);
-    this.hadCells = this.cells?.length > 0;
   }
 
   ngAfterViewChecked() {
@@ -166,10 +175,10 @@ export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, Af
     // of its own, and creating either of them projects the content into it - which takes the cells
     // back out of the containers they were moved into. That happens when a detail turns up with no
     // cells and receives them later, as it does when its content is behind a `clrLoading` template.
-    // By this point the swap has happened, so the move can be repeated for good.
-    const hasCells = this.cells?.length > 0;
-    if (hasCells !== this.hadCells) {
-      this.hadCells = hasCells;
+    // By this point the swap has happened, so new cells are moved here, even when the columns did not change.
+    const cells = this.cells();
+    if (cells !== this.lastCells) {
+      this.lastCells = cells;
       this.syncColumnAlignment(true);
     }
   }
@@ -187,7 +196,7 @@ export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, Af
       return;
     }
     const columns = this.columnsService.columnStates;
-    const cells = this.cells ? this.cells.toArray() : [];
+    const cells = this.cells();
     // One cell per column is what makes the two comparable. Pinning is what makes the split worth
     // doing at all: with nothing pinned there is nothing to line up with, and the detail is left
     // exactly as it was authored.

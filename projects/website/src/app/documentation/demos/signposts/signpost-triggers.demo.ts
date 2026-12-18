@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 import {
   ClrIfOpen,
   ClrPopoverContent,
@@ -74,7 +74,6 @@ const html = `
     ClrPopoverHostDirective,
     ClrSignpostModule,
     ClrIcon,
-    ClrIconModule,
     ClrIfOpen,
     ClrPopoverContent,
     StackblitzExampleComponent,

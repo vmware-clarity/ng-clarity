@@ -29,7 +29,7 @@
           >+{{ additionalConditions }}</clr-badge
         >
       }
-      <cds-icon shape="angle" direction="down" size="16" aria-hidden="true"></cds-icon>
+      <clr-icon shape="angle" direction="down" size="16" aria-hidden="true"></clr-icon>
     </button>
     @if (!open) {
       <!-- Visual only: the pill's aria-label already holds the full filter. The empty id removes the trigger's
@@ -47,7 +47,7 @@
       [attr.aria-label]="filterStrings.removeFilterText + ' ' + managedProperty.displayName"
       (click)="filterRemoved.emit()"
     >
-      <cds-icon shape="window-close" size="16" aria-hidden="true"></cds-icon>
+      <clr-icon shape="window-close" size="16" aria-hidden="true"></clr-icon>
     </button>
   }
 </clr-label>

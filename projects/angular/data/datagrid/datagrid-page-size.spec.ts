@@ -109,6 +109,20 @@ describe('Datagrid', () => {
             }
           });
 
+          it('shows an option the app pushed into the pageSizeOptions array', () => {
+            context.testComponent.pageSizeOptions = [10, 20];
+            context.detectChanges();
+
+            context.testComponent.pageSizeOptions.push(50);
+            context.detectChanges();
+
+            const options = Array.from<HTMLOptionElement, string>(
+              context.clarityElement.querySelectorAll('option'),
+              option => option.innerText
+            );
+            expect(options).toEqual(['10', '20', '50']);
+          });
+
           it('updates the page size upon pageSizeOption selection', () => {
             pageProvider.size = 10;
             pageProvider.totalItems = 100;

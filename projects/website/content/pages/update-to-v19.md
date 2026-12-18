@@ -241,6 +241,24 @@ navigation when its pages change. `ClrWizardStepnav` no longer implements `After
 The default `clrWizardStepnavAriaLabel` now follows `ClrCommonStringsService.localize()`, and a runtime change of
 `[clrWizardStepnavLayout]` now also updates the steps.
 
+## OnPush datagrid
+
+The following members have been removed:
+
+- The unused `Renderer2` argument of the `ClrDatagridRow` constructor, and `ClrDatagridRow.ngDoCheck()`. Remove
+  `super.ngDoCheck()` calls from subclasses.
+- `ClrDatagridColumnToggle.ngOnDestroy()`. Remove `super.ngOnDestroy()` calls from subclasses.
+- `ClrDatagridPagination._pageSizeComponent`. Read the `pageSizeComponent` signal instead.
+- `DatagridFilterComponent.ngAfterViewInit()` from `@clr/addons/datagrid`. Remove `super.ngAfterViewInit()` calls from
+  subclasses.
+
+`ClrDatagrid.placeholder`, `ClrDatagrid._virtualScroll`, `ClrDatagridDetail.header` and `ClrDatagridRowDetail.cells`
+are now content query signals (`contentChild()`, `contentChildren()`): call them to read the projected content.
+`ClrDatagrid.virtualScroll` still returns the virtual scroll directive.
+
+Inputs and fields that the datagrid renders became accessors, so values written from code render under OnPush. This is
+source compatible unless a subclass redeclares one of them as a field.
+
 ## Datagrid Filters (Addons)
 
 Three `DatagridFiltersStrings` keys from `@clr/addons/datagrid-filters` have been removed, because the filter bar no
@@ -423,3 +441,24 @@ use `@angular/animations` themselves keep it as their own dependency.
 `@clr/addons/testing` no longer imports `NoopAnimationsModule`; it turns Clarity's animations off through the
 `ANIMATION_MODULE_TYPE` token instead. Tests that relied on it to import `NoopAnimationsModule` for their own
 `@angular/animations` animations must import it themselves.
+
+## Removed `cds-icon` selector and `ClrIconModule`
+
+The `ClrIcon` component no longer matches the `cds-icon` selector, and `@clr/ui` no longer styles `cds-icon`
+elements. Replace every `<cds-icon>` tag with `<clr-icon>`, and update CSS selectors and queries (for example
+`querySelector('cds-icon')`) that target the old tag. The inputs are the same.
+
+`ng update @clr/angular` makes these changes for you. It renames `<cds-icon>` tags in templates and inline templates,
+`cds-icon` element selectors in style files and in TypeScript strings such as DOM queries, and replaces the removed
+symbols below with `ClrIcon`. To run it again later, use `ng generate @clr/angular:migrate-v19`.
+
+```html
+<!-- Before -->
+<cds-icon shape="user" size="24"></cds-icon>
+
+<!-- After -->
+<clr-icon shape="user" size="24"></clr-icon>
+```
+
+The deprecated `ClrIconModule`, `ClrIconCustomTag`, `CdsIconCustomTag` and `CLR_ICON_DIRECTIVES` have been removed.
+Import the standalone `ClrIcon` component instead. `ClarityModule` still exports `ClrIcon`.

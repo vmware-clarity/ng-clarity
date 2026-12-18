@@ -95,10 +95,10 @@ describe('Datagrid', () => {
         });
 
         it('toggles hidden state in hideable column', () => {
-          columnToggle.toggleColumnState(columnsService.columns[1].value, true);
-          expect(columnsService.columns[1].value.hidden).toBeTruthy();
-          columnToggle.toggleColumnState(columnsService.columns[1].value, false);
-          expect(columnsService.columns[1].value.hidden).toBeFalsy();
+          columnToggle.toggleColumnState(columnsService.columns()[1].value, true);
+          expect(columnsService.columns()[1].value.hidden).toBeTruthy();
+          columnToggle.toggleColumnState(columnsService.columns()[1].value, false);
+          expect(columnsService.columns()[1].value.hidden).toBeFalsy();
         });
       });
 
@@ -195,7 +195,7 @@ describe('Datagrid', () => {
           expect(testInput.checked).toBeFalsy();
           testInput.click();
           context.detectChanges();
-          expect(spyToggleColumnState).toHaveBeenCalledWith(columnsService.columns[1].value, false);
+          expect(spyToggleColumnState).toHaveBeenCalledWith(columnsService.columns()[1].value, false);
           expect(testInput.checked).toBeTruthy();
         });
 

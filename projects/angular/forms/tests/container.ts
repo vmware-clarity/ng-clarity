@@ -194,7 +194,7 @@ function fullSpec(
       setValid(true);
       getFormControl().updateValueAndValidity();
       renderFixture(fixture);
-      const icon = containerEl.querySelector<HTMLElement>('cds-icon[shape=success-standard]');
+      const icon = containerEl.querySelector<HTMLElement>('clr-icon[shape=success-standard]');
       expect(icon).toBeTruthy();
     });
 

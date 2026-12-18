@@ -26,12 +26,12 @@ import { DetailService } from './providers/detail.service';
         (click)="detailService.close()"
         [attr.aria-label]="commonStrings.keys.close"
       >
-        <cds-icon shape="times"></cds-icon>
+        <clr-icon shape="times"></clr-icon>
       </button>
     </div>
   `,
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrDatagridDetailHeader implements AfterViewInit {
   @ViewChild('title') title!: ElementRef<HTMLElement>;

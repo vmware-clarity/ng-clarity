@@ -9,7 +9,7 @@ import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ClrDatagridModule } from '@clr/angular/data/datagrid';
 import { ClrAlertModule } from '@clr/angular/emphasis/alert';
-import { ClarityIcons, ClrIcon, ClrIconModule, exclamationTriangleIcon } from '@clr/angular/icon';
+import { ClarityIcons, ClrIcon, exclamationTriangleIcon } from '@clr/angular/icon';
 import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
 
 import { StackblitzExampleComponent } from '../../../../shared/stackblitz-example/stackblitz-example.component';
@@ -53,7 +53,6 @@ const EXAMPLE_HTML = `
     ClrPopoverHostDirective,
     StackblitzExampleComponent,
     ClrIcon,
-    ClrIconModule,
     ClrAlertModule,
     DatePipe,
   ],

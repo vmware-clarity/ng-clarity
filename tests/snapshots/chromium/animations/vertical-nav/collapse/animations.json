@@ -46,7 +46,7 @@
     ]
   },
   {
-    "target": "cds-icon.nav-trigger-icon",
+    "target": "clr-icon.nav-trigger-icon",
     "name": "transform",
     "startedAt": 0,
     "duration": 200,

@@ -10,7 +10,7 @@ import { FormsModule, NgModel } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
 import { ClrPasswordModule } from '@clr/angular/forms/password';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 
 import { DocTabComponent } from '../../../shared/doc-tabs/doc-tab.component';
 import { DocTabsComponent } from '../../../shared/doc-tabs/doc-tabs.component';
@@ -62,7 +62,6 @@ export class ExampleComponent {
     FormsModule,
     StackblitzExampleComponent,
     ClrIcon,
-    ClrIconModule,
     NestingTableComponent,
   ],
 })

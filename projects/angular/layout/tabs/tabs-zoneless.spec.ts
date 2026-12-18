@@ -469,7 +469,7 @@ describe('ClrTabs (zoneless, OnPush host): overflow, layout and late children', 
     await fixture.whenStable();
 
     expect(overflowTrigger().getAttribute('title')).toBe('Mehr');
-    expect(overflowTrigger().querySelector('cds-icon')!.getAttribute('title')).toBe('Mehr');
+    expect(overflowTrigger().querySelector('clr-icon')!.getAttribute('title')).toBe('Mehr');
   });
 
   it('keeps the link and content ARIA references in sync when their ids change', async () => {

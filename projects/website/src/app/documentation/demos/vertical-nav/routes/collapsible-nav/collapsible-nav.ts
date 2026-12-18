@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 
 import { StackblitzExampleComponent } from '../../../../../shared/stackblitz-example/stackblitz-example.component';
@@ -104,15 +104,7 @@ const additionalFiles = {
   templateUrl: './collapsible-nav.html',
   styleUrl: '../../vertical-nav.demo.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [
-    ClrIcon,
-    ClrIconModule,
-    ClrVerticalNavModule,
-    RouterLink,
-    RouterLinkActive,
-    RouterOutlet,
-    StackblitzExampleComponent,
-  ],
+  imports: [ClrIcon, ClrVerticalNavModule, RouterLink, RouterLinkActive, RouterOutlet, StackblitzExampleComponent],
 })
 export class CollapsibleNavDemo {
   htmlExampleTop = HTML_EXAMPLE;

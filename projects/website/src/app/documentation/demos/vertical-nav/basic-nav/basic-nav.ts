@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 
 @Component({
@@ -14,6 +14,6 @@ import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
   templateUrl: './basic-nav.html',
   styleUrl: '../vertical-nav.demo.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrIcon, ClrIconModule, ClrVerticalNavModule],
+  imports: [ClrIcon, ClrVerticalNavModule],
 })
 export class BasicNavDemo {}

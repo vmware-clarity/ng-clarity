@@ -256,7 +256,7 @@ for (const { name, type, zoneTicks } of HOSTS) {
         parent.expanded = true;
         await render();
         expect(content('#parent').getAttribute('aria-expanded')).toBe('true');
-        expect(caret('#parent').querySelector('cds-icon')!.getAttribute('direction')).toBe('down');
+        expect(caret('#parent').querySelector('clr-icon')!.getAttribute('direction')).toBe('down');
       });
 
       it('renders strings localized after the tree was rendered', async () => {

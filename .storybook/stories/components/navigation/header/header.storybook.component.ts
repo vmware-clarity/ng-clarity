@@ -20,7 +20,7 @@ import { ClrNavigationModule } from '@clr/angular/layout/nav';
       <clr-header [role]="role">
         <div class="branding">
           <a href="javascript://" class="nav-link">
-            <cds-icon shape="vm-bug"></cds-icon>
+            <clr-icon shape="vm-bug"></clr-icon>
             <span class="title">Project Clarity</span>
           </a>
         </div>
@@ -31,7 +31,7 @@ import { ClrNavigationModule } from '@clr/angular/layout/nav';
         </div>
         <div class="header-actions">
           <a href="javascript://" class="nav-link">
-            <cds-icon shape="cog"></cds-icon>
+            <clr-icon shape="cog"></clr-icon>
           </a>
         </div>
       </clr-header>
