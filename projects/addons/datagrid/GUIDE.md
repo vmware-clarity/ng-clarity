@@ -219,7 +219,7 @@ treeConfig: DatagridTreeConfig<Vm> = {
 
 ## Rules
 
-- The component is Eager: item fields, column definitions and actions changed in place show the next time the host view is checked (every Zone.js tick in an Eager host; in an OnPush or zoneless host, after its `markForCheck()` or a signal change). Assign new references for `gridItems`, `selectedItems`, `layoutModel` and `footerModel` to add, remove or replace them.
+- The component is Eager: item fields, column names (`displayName`) and action fields (`enabled`, `label`) changed in place show the next time the host view is checked (every Zone.js tick in an Eager host; in an OnPush or zoneless host, after its `markForCheck()` or a signal change). Assign new references for `gridItems`, `columns`, `selectedItems`, `layoutModel` and `footerModel` to add, remove, hide or replace them: `hidden` on a column definition only sets its initial state.
 - Bind `layoutModel` / `footerModel` to stable fields (not inline object literals) when values change, to avoid needless re-renders.
 - `rowSelectionMode` defaults to `true` (clicking a row selects it). Set `false` when rows open a detail pane or have interactive content.
 - Defaults: `selectionType` = `Single`, `layoutModel.compact` = `true`, `disableUnsort` = `true`, column header menu is opt-in (`enableColumnActions`).

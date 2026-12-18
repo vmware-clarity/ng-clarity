@@ -251,21 +251,6 @@ describe('appfx-datagrid in an OnPush host (zoneless)', () => {
     expect(fixture.nativeElement.querySelector('.column-toggle-action').getAttribute('aria-expanded')).toBe('false');
   });
 
-  it('shows a column hidden in place while the column toggle is open', async () => {
-    fixture.nativeElement.querySelector('.column-toggle-action').click();
-    await fixture.whenStable();
-
-    const checkboxes = Array.from<HTMLInputElement>(document.querySelectorAll('.column-switch input[type=checkbox]'));
-    expect(checkboxes.map(checkbox => checkbox.checked)).toEqual([true, true, true, true]);
-
-    // Apps change the column definition in place, then let the grid check (here through a new items array).
-    host.columns()[2].hidden = true;
-    host.items.set([...host.items()]);
-    await fixture.whenStable();
-
-    expect(checkboxes.map(checkbox => checkbox.checked)).toEqual([true, true, false, true]);
-  });
-
   it('shows the export dropdown with counts and reports the chosen export type', async () => {
     host.selected.set([host.items()[0]]);
     await fixture.whenStable();
