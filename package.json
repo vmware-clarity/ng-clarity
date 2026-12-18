@@ -22,9 +22,16 @@
     "migrations": "./schematics/collection.json"
   },
   "peerDependencies": {
-    "@angular/cdk": ">= 21.1.0",
-    "@angular/common": ">= 21.1.0",
-    "@angular/core": ">= 21.1.0"
+    "@angular/cdk": "^22.0.0",
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/forms": "^22.0.0",
+    "@angular/platform-browser": "^22.0.0",
+    "@angular/router": "^22.0.0",
+    "rxjs": "^7.8.0"
+  },
+  "dependencies": {
+    "tslib": "^2.8.1"
   },
   "module": "fesm2022/clr-angular.mjs",
   "typings": "types/clr-angular.d.ts",
@@ -43,6 +50,10 @@
     "./button": {
       "types": "./types/clr-angular-button.d.ts",
       "default": "./fesm2022/clr-angular-button.mjs"
+    },
+    "./card": {
+      "types": "./types/clr-angular-card.d.ts",
+      "default": "./fesm2022/clr-angular-card.mjs"
     },
     "./collapsible-panel": {
       "types": "./types/clr-angular-collapsible-panel.d.ts",
@@ -227,8 +238,5 @@
   },
   "sideEffects": false,
   "type": "module",
-  "dependencies": {
-    "tslib": "^2.3.0"
-  },
-  "version": "0.0.0-preview.312a9dc"
+  "version": "0.0.0-preview.12452b1"
 }

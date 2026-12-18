@@ -22,6 +22,7 @@ exports.SYMBOL_REPLACEMENTS = [
     // #2207 - Accordion/Stepper decoupling
     { old: 'AccordionPanelModel', new: 'CollapsiblePanelModel', context: 'accordion-stepper-decoupling' },
     { old: 'AccordionStatus', new: 'StepperPanelStatus', context: 'accordion-stepper-decoupling' },
+    // collapsiblePanelAnimation is removed in v19 (CDE-3250); its v19 removal is tracked for the v19 migration (CDE-3257).
     { old: 'panelAnimation', new: 'collapsiblePanelAnimation', context: 'accordion-stepper-decoupling' },
     { old: 'getAccordionContentId', new: 'getContentId', context: 'accordion-stepper-decoupling' },
     { old: 'getAccordionHeaderId', new: 'getHeaderId', context: 'accordion-stepper-decoupling' },
@@ -38,6 +39,8 @@ exports.SYMBOL_REPLACEMENTS = [
     { old: 'ÇlrClrPopoverModuleNext', new: 'ClrPopoverModuleNext', context: 'c-prefix-rename' },
     { old: 'ÇlrClrPopoverCloseButton', new: 'ClrPopoverCloseButton', context: 'c-prefix-rename' },
     { old: 'ÇlrClrPopoverOpenCloseButton', new: 'ClrPopoverOpenCloseButton', context: 'c-prefix-rename' },
+    // The Chocolate-derived targets below (AccordionWillyWonka ... ExpandableOompaLoompa) are
+    // removed in v19 (CDE-3271); their v19 removal is tracked for the v19 migration (CDE-3257).
     { old: 'ÇlrAccordionWillyWonka', new: 'AccordionWillyWonka', context: 'c-prefix-rename' },
     { old: 'ÇlrAccordionOompaLoompa', new: 'AccordionOompaLoompa', context: 'c-prefix-rename' },
     { old: 'ÇlrStepperWillyWonka', new: 'StepperWillyWonka', context: 'c-prefix-rename' },
