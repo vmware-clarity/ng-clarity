@@ -12,10 +12,6 @@ Clarity v19 upgrades its build toolchain to Angular 22 and TypeScript 6.
 Before updating to Clarity v19, use a Node.js version supported by Angular 22 (`^22.22.3 || ^24.15.0 || >=26.0.0`).
 See the [Angular 22 Node.js requirements](https://angular.dev/reference/versions).
 
-Clarity contributors need Node.js `^24.15.0 || >=26.0.0` and npm 11.0.0 or later to work on the repository. Its
-`.nvmrc` file pins Node.js 24.15.0 for local development and CI. Run `nvm install` and `nvm use` from the repository
-root to select that version.
-
 ## Angular and package requirements
 
 Clarity v19 requires Angular 22. Angular 21 applications must upgrade Angular before installing Clarity v19.
@@ -35,6 +31,47 @@ its workflow input and output mappings. These runtime dependencies are installed
 The certificate viewer in `@clr/addons` needs `asn1js` `^3.0.6` and `pkijs` `^3.2.5`. They are optional peer
 dependencies of `@clr/addons`, so install them only if your application uses the certificate viewer.
 
+## Update steps
+
+Update Angular to v22 first. Then update the Clarity packages in one command, because `ng update @clr/angular` does not
+update `@clr/ui` and `@clr/addons` with it. Leave out `@clr/addons` if your application doesn't use it:
+
+```bash
+ng update @clr/ui@19 @clr/angular@19 @clr/addons@19
+```
+
+`ng update` runs the v19 migration of `@clr/angular`, described in the sections below. The other changes on this page
+are manual.
+
+## Angular 22 template changes
+
+Two Angular 22 compiler defaults change how your own templates compile. See the
+[Angular update guide](https://angular.dev/update-guide) for details.
+
+- `strictTemplates` is on by default. `ng update @angular/core` adds `strictTemplates: false` to projects that did not
+  set it. With it on, templates that compiled before can report type errors, for example a `string | null` value bound
+  to an input typed `string`.
+- `?.` in templates returns `undefined` instead of `null` when the value before it is `null` or `undefined`, as in
+  TypeScript. `ng update @angular/core` wraps the expressions whose result depends on it in
+  `$safeNavigationMigration(...)`, which keeps the old `null` result. Remove the wrapper once your code handles
+  `undefined`.
+
+## Change detection
+
+Most Clarity components now use `ChangeDetectionStrategy.OnPush` and keep their state in signals. They work in
+zoneless applications (`provideZonelessChangeDetection()`) as well as with Zone.js. A few components that render
+objects your application changes in place keep eager change detection, for example the datagrid page size and the
+`@clr/addons` wizard, stepper and tabs.
+
+What this means for your code:
+
+- Set inputs through template bindings or the component's public properties. Many public fields became accessors so
+  that values written from code still update the view. This is source compatible, but a subclass that redeclares one
+  of them as a field fails to compile (TS2610). The sections below list them per component.
+- Where a section below says so, assign a new array or object instead of changing it in place.
+- `ChangeDetectorRef` arguments and lifecycle methods that the components no longer need have been removed. Remove the
+  matching `super(...)` arguments and `super.ngOnInit()`, `super.ngOnDestroy()` or similar calls from subclasses.
+
 ## CDK constructor changes
 
 Clarity v19 uses CDK 22 constructor signatures. Since v18.4.0, the exported `CdkDragModule_CdkDrag`,
@@ -50,13 +87,7 @@ Custom CDK focus-trap implementations also need to match CDK 22: `FocusTrap` tak
 sixth constructor argument, after `deferAnchors`, and `ConfigurableFocusTrap` takes an `Injector` after
 its configuration argument. `ConfigurableFocusTrapFactory` has a zero-argument constructor; obtain it
 through Angular dependency injection and call `create(element, config)` instead of passing dependencies
-to the factory constructor. Clarity's website focus-trap override has been adapted to the new signature.
-
-## Enum declarations
-
-The exported `Reason` enum in `@clr/addons/wizard` is now a regular enum rather than a const enum, so
-applications using `isolatedModules` can reference its members. Its `finish` and `cancel` string values
-are unchanged. Internal icon size and certificate algorithm enums also use regular enum declarations.
+to the factory constructor.
 
 ## Entry point imports
 
@@ -134,7 +165,7 @@ The following public symbols have been removed: `WillyWonka`, `OompaLoompa`, `Ac
 `ExpandableOompaLoompa`. They were internal helpers that forced extra change detection cycles. Component
 state now flows through signals, so no replacement is needed; remove any imports of these symbols.
 
-`clr-header` can now be used outside `clr-main-container`. The other components retain their parent-placement errors.
+`clr-header` can now be used outside `clr-main-container`.
 
 Some fields became accessors: `IfExpandService.expandable`, `hasExpandTemplate`, and the protected `_expanded` and `_loading`,
 `ResponsiveNavigationService.responsiveNavList`, and `ClrHeader.isNavLevel1OnPage` and
@@ -144,7 +175,7 @@ When upgrading through v18, remove any `*WillyWonka` / `*OompaLoompa` imports le
 
 ## Icons
 
-The icon registry no longer lives on the `window.CDS` global. It belongs to `ClarityIcons` in `@clr/angular`, and
+The icon registry no longer lives on the `window.CDS` global. It belongs to `ClarityIcons` in `@clr/angular/icon`, and
 importing the icons no longer touches `window` or `document`, so they can be imported during server-side rendering.
 
 This affects:
@@ -158,22 +189,52 @@ This affects:
 - **Code that used `window.CDS` directly**, such as reading `window.CDS._state.iconRegistry`, calling
   `window.CDS.getDetails()` or `window.CDS.logDetails()`, listening to the `CDS_STATE_UPDATE` event, or resetting
   `window.CDS` between tests. Use `ClarityIcons.registry` or `ClarityIcons.getIconShape(name)` to read shapes, and
-  subscribe to `ClarityIcons.updates` instead of `CDS_STATE_UPDATE`. It emits no value after icons or aliases are added.
-  The registry cannot be reset. In tests, register the shapes a test needs instead of clearing the registry.
+  subscribe to `ClarityIcons.updates` instead of `CDS_STATE_UPDATE`. It emits, with no value, after icons or aliases
+  are added. The registry cannot be reset. In tests, register the shapes a test needs instead of clearing the registry.
+
+`ClrIcon` no longer implements `AfterViewInit`. Remove `super.ngAfterViewInit()` calls from subclasses.
 
 ## Removed component deprecations
 
 - `ClrHeader.toggleNav(navLevel)` has been removed. Use `openNav(navLevel)` to open a navigation level,
   and `ResponsiveNavigationService` to close it (for example `closeAllNavs()`).
 - `clr-combobox` no longer adds the `aria-required` class on its host. It had no styles.
+- The `clrFlash` and `clrFlashDanger` inputs of `clr-progress-bar` have been removed. Show completion or failure with a
+  text label or an alert next to the bar.
 - `ClrRangeContainer` no longer takes the `renderer` and `idService` constructor parameters.
   Subclasses pass the first three parameters to `super()`.
+
+## Removed styles and tokens
+
+These deprecated styles and tokens have been removed from `@clr/ui`:
+
+| Removed                                                                                     | Use instead                                      |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| `--cds-alias-object-interaction-*-click` tokens and `$cds-alias-object-interaction-*-click` | The `-active` tokens, which have the same values |
+| `--cds-alias-typography-heading-*` tokens and their Sass variables                          | The `headline` or `title` typography tokens      |
+| `--clr-base-typography-font-size-heading` and `$clr-base-typography-font-size-heading`      | The `headline` or `title` typography tokens      |
+| The `sub-nav` class                                                                         | `subnav`                                         |
+| The `settings` class in `clr-header`                                                        | `header-actions`                                 |
+| The `clr-icon` and `logo` classes in the responsive nav                                     | A `clr-icon` element, which has the same styles  |
+| The `flash` and `flash-danger` progress bar classes                                         | A text label or an alert next to the bar         |
+| The legacy file input classes `clr-file-wrapper` and `clr-file`                             | `clr-file-input-container`                       |
+
+The `*-click` tokens existed for `info`, `success`, `warning`, `danger`, `neutral` and `inverse`.
+
+Some leftover browser reset rules have been removed. If your application relied on them, add them to your own styles:
+
+- `touch-action: manipulation` on `a`, `area`, `button`, `[role='button']`, `input`, `label`, `select`, `summary` and
+  `textarea`
+- `cursor: pointer` on `[role='button']`
+- `appearance: auto` on date, time, `datetime-local` and month inputs
 
 ## OnPush header
 
 `ClrHeader` no longer implements `OnDestroy`: it holds no subscription. Remove `super.ngOnDestroy()` calls from
 subclasses. `ClrHeader.openNavLevel` is read-only. Use `openNav(navLevel)` or `closeOpenNav()` to open or close a nav level.
-`ClrNavLevel.closeButtonAriaLabel` became an accessor, so a subclass can no longer redeclare it as a field.
+`ClrNavLevel.closeButtonAriaLabel` became an accessor, so a subclass can no longer redeclare it as a field. The
+`ClrNavLevel` constructor takes a `ClrCommonStringsService` argument before the `ApplicationRef`; a subclass passes it
+to `super()`.
 
 ## OnPush breadcrumbs, label and progress bar
 
@@ -214,6 +275,8 @@ The `ClrAlert` constructor no longer takes the unused `ChangeDetectorRef`, `Rend
 `MultiAlertService` and `ClrCommonStringsService` to `super()`, and drops `super.ngOnInit()` and `super.ngOnDestroy()`
 calls. `closable`, `_closed`, `clrCloseButtonAriaLabel`, `isAppLevel` and `isSmall` became accessors. This is source
 compatible unless a subclass redeclares one of them as a field.
+
+`ClrAlert.configAlertType()` has been removed. Set `alertType` instead.
 
 `ClrAlerts` no longer implements `AfterContentInit`, and `ClrAlertsPager` no longer implements `OnInit` and
 `OnDestroy`; a subclass drops the matching `super` calls. Their `clrCurrentAlertChange` and `clrCurrentAlertIndexChange`
@@ -270,12 +333,38 @@ navigation when its pages change. `ClrWizardStepnav` no longer implements `After
 The default `clrWizardStepnavAriaLabel` now follows `ClrCommonStringsService.localize()`, and a runtime change of
 `[clrWizardStepnavLayout]` now also updates the steps.
 
+## OnPush stack view, tabs, datepicker and forms
+
+- `ClrStackBlock` and `ClrStackViewLabel` no longer implement `OnInit`. Remove `super.ngOnInit()` calls from subclasses.
+- `DayViewModel.isSelected` and `CalendarViewModel.updateSelectedDay()` and `updateSelectedEndDay()` have been removed,
+  and `CalendarViewModel.selectedDay` and `selectedEndDay` are private.
+- `ClrYearpicker.yearRangeModel` is a signal: read it with `yearRangeModel()`.
+- `ClrAbstractContainer.controls`, `label`, `controlSuccessComponent`, `controlErrorComponent` and
+  `controlHelperComponent` are read-only.
+
+These fields became accessors. This is source compatible unless a subclass redeclares one of them as a field:
+
+- `ClrStackBlock`: `expanded`, `expandable` and `stackBlockTitle`
+- `ClrTabLink.tabLinkId`, `ClrTabContent.tabContentId`, `ClrTabsActions.position` and `ClrTabs.tabLinkElements`
+- `ClrCalendar.calendarViewModel` and `ClrDateContainer.focus`
+- `focus` of `ClrPasswordContainer`, `ClrNumberInputContainer` and `ClrDatalistContainer`
+- `ClrControlLabel`: `idAttr` and `forAttr`; `LayoutService.layout`
+- `ClrCombobox`: `placeholder` and `optionSelected`; `ClrOptions.optionsId`; `ClrOptionGroup.label`
+- `ClrFileInput.selection`
+
+## Scroll lock
+
+`ScrollingService.resumeScrolling()` from `@clr/angular/utils` now releases only the lock that the same service
+instance took with `stopScrolling()`, and the page scrolls again once no instance holds a lock. Code that called
+`resumeScrolling()` on its own instance to unlock the page under an open modal or side panel no longer does that.
+
 ## OnPush datagrid
 
 The following members have been removed:
 
 - The unused `Renderer2` argument of the `ClrDatagridRow` constructor, and `ClrDatagridRow.ngDoCheck()`. Remove
   `super.ngDoCheck()` calls from subclasses.
+- The `FiltersProvider` argument of the `ClrDatagridColumnActions` constructor.
 - `ClrDatagridColumnToggle.ngOnDestroy()`. Remove `super.ngOnDestroy()` calls from subclasses.
 - `ClrDatagridPagination._pageSizeComponent`. Read the `pageSizeComponent` signal instead.
 - `DatagridFilterComponent.ngAfterViewInit()` from `@clr/addons/datagrid`. Remove `super.ngAfterViewInit()` calls from
@@ -285,10 +374,32 @@ The following members have been removed:
 are now content query signals (`contentChild()`, `contentChildren()`): call them to read the projected content.
 `ClrDatagrid.virtualScroll` still returns the virtual scroll directive.
 
-Inputs and fields that the datagrid renders became accessors, so values written from code render under OnPush. This is
-source compatible unless a subclass redeclares one of them as a field.
+These fields became accessors, so values written from code render under OnPush. This is source compatible unless a
+subclass redeclares one of them as a field:
 
-## Datagrid Filters (Addons)
+- `ClrDatagrid`: `clrDetailExpandableAriaLabel`, `clrDgSingleActionableAriaLabel`, `clrDgSingleSelectionAriaLabel`,
+  `customSelectAllEnabled`, `loadingMoreItems` and `selectAllDisabled`
+- `ClrDatagridActionOverflow.buttonLabel`
+- `ClrDatagridColumn`: `filterNumberMaxPlaceholder`, `filterNumberMinPlaceholder`, `filterStringPlaceholder` and
+  `pinnable`
+- `ClrDatagridColumnToggle.openState`
+- `ClrDatagridDetail`: `ariaLabel` and `ariaLabelledBy`
+- `ClrDatagridFilter.ariaExpanded`
+- `ClrDatagridPageSize`: `pageSizeOptions` and `pageSizeOptionsId`
+- `ClrDatagridPagination.disableCurrentPageInput`
+- `ClrDatagridRow`: `detailDisabled`, `detailHidden`, `expandAnimationTrigger`, `replaced` and `skeletonLoading`
+- `ClrDatagridRowDetail`: `_beginningOfExpandableContentAriaText` and `_endOfExpandableContentAriaText`
+- `DatagridNumericFilter`: `fromLabel`, `maxPlaceholder`, `minPlaceholder` and `toLabel`
+- `DatagridStringFilter`: `label` and `placeholder`
+- `rowSelectionMode` of the datagrid's `selection`
+- `DatagridFilterComponent.value` from `@clr/addons/datagrid`
+
+A custom filter (`ClrDatagridFilterInterface`) must emit `changes` whenever the result of `isActive()` or `accepts()`
+changes. The datagrid reads them again only then, so without it the rows and the column's filter icon stay stale.
+
+`DatagridFilterComponent.value` from `@clr/addons/datagrid` now starts as `''` instead of `undefined`.
+
+## Datagrid filters (Addons)
 
 Three `DatagridFiltersStrings` keys from `@clr/addons/datagrid-filters` have been removed, because the filter bar no
 longer uses them:
@@ -394,6 +505,29 @@ Smaller behaviour changes:
   `clrPopoverContentAt`: an empty or invalid value sets the default position instead of keeping the previous
   one. A string `clrPopoverContentAt` set after a `ConnectedPosition` now replaces it.
 
+## Removed deprecated APIs (Addons)
+
+These deprecated `@clr/addons` aliases have been removed. Use the new names, which are exported from the same entry
+points:
+
+| Entry point          | Removed                                                         | Use instead                                                                         |
+| -------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `a11y`               | `A11yModule`                                                    | `AppfxA11yModule`                                                                   |
+| `certificate-viewer` | `CertificateViewerModule`                                       | `AppfxCertificateViewerModule`                                                      |
+| `datagrid-filters`   | `DatagridFiltersModule`                                         | `AppfxDatagridFiltersModule`                                                        |
+| `dialog`             | `Dialog`, `DialogHeader`, `Toggle`                              | `DialogComponent`, `DialogHeaderComponent`, `ToggleComponent`                       |
+| `tabs`               | `IfTabActive`, `TabLinks`, `Tabs`                               | `IfTabActiveDirective`, `TabLinksComponent`, `TabsComponent`                        |
+| `translate`          | `TranslateModule`, `TranslateService`, `Translations`, `Locale` | `AppfxTranslateModule`, `AppfxTranslateService`, `AppfxTranslations`, `AppfxLocale` |
+| `wizard`             | `Wizard`                                                        | `WizardComponent`                                                                   |
+
+In `@clr/addons/var`, `StepComponent` has been removed: implement `StepModelHolder`, `OnStepActivate` and
+`OnStepValidate` instead. Step models whose `@Out()` property is an `Observable` now throw an error when the step loads,
+where v18 still used them and logged a deprecation warning. Use `Var.from()` instead. This compiles, so check your step
+models before you release.
+
+The `listItemsCount` input of `appfx-datagrid` has been removed. The export count comes from
+`footerModel.clientSideExportConfig.allItemsCount`, or from `gridItems.length` when that is not set.
+
 ## Datagrid set-up (Addons)
 
 `AppfxDatagridModule.forRoot()` has been removed. Set up `appfx-datagrid` with `provideAppfxDatagrid()` from
@@ -436,9 +570,8 @@ Clarity animates with CSS and the Web Animations API and does not use `@angular/
 animation helpers it kept for compatibility, deprecated in v18.5.0, have been removed:
 
 - From `@clr/angular/utils`: `fade`, `fadeSlide`, `slide`, `collapse`, `defaultAnimationTiming`,
-  `defaultExpandAnimation`, the `animationStyle`, `animationAnimate`, `animationState`, `animationTransition`,
-  `animationReference` and `animationTrigger` functions, and the `ClrAnimation*` metadata types
-  (`ClrAnimationMetadata`, `ClrAnimationTriggerMetadata`, `ClrAnimationStyles`, ...).
+  `defaultExpandAnimation` and the `ClrAnimation*` metadata types (`ClrAnimationMetadata`,
+  `ClrAnimationTriggerMetadata`, `ClrAnimationStyles`, ...).
 - From `@clr/angular/collapsible-panel`: `collapsiblePanelAnimation`, `collapsiblePanelExpandAnimation`,
   `skipInitialRenderTrigger`, `panelExpandTransition` and `panelCollapseTransition`.
 - From `CollapsiblePanel`: the `collapsePanelOnAnimationDone` method, which was called on `@toggle.done`. The panel
@@ -497,6 +630,9 @@ elements. Replace every `<cds-icon>` tag with `<clr-icon>`, and update CSS selec
 `ng update @clr/angular` makes these changes for you. It renames `<cds-icon>` tags in templates and inline templates,
 `cds-icon` element selectors in style files and in TypeScript strings such as DOM queries, and replaces the removed
 symbols below with `ClrIcon`. To run it again later, use `ng generate @clr/angular:migrate-v19`.
+
+The migration renames every `cds-icon` tag and selector, including those of `@cds/core` icons in applications that also
+load `@cds/core`. Review the changes in such applications and restore the `cds-icon` tags that are `@cds/core` icons.
 
 ```html
 <!-- Before -->
