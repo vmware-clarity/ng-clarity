@@ -33,9 +33,13 @@ export const websiteScreenshotOptions: ScreenshotOptions = {
     // shell, observed consistently on the CI runners (issue #2680). Re-enable once fixed.
     exclude: true,
   },
-  'contextual-engine-code': {
-    // The playground snapshots the guide page itself, so its output changes with the guide text.
-    maskSelectors: ['clr-context-playground'],
+  'ai-overview': {
+    // The AI section shows only with the ?ai=true feature flag; without it the page is not found.
+    exclude: true,
+  },
+  'contextual-engine': {
+    // The AI section shows only with the ?ai=true feature flag; without it the page is not found.
+    exclude: true,
   },
   'datagrid-code-full': {
     // The full demo populates its rows through a simulated-latency fetch after the page has
