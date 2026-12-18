@@ -196,6 +196,57 @@ compatible unless a subclass redeclares one of them as a field.
 `OnDestroy`; a subclass drops the matching `super` calls. Their `clrCurrentAlertChange` and `clrCurrentAlertIndexChange`
 outputs now emit after change detection instead of synchronously.
 
+## OnPush tree view
+
+The `ClrRecursiveForOf` constructor no longer takes the unused `ChangeDetectorRef` argument, and `ClrRecursiveForOf` no
+longer implements `OnDestroy`. The `RecursiveTreeNodeModel` constructor no longer takes the unused `TreeFeaturesService`
+argument. `ClrTreeNode.isModelLoading` and `DeclarativeTreeNodeModel.children` became accessors. This is source
+compatible unless a subclass redeclares one of them as a field.
+
+`TreeNodeModel.selected` is a signal instead of a `BehaviorSubject`: read it with `selected()` instead of
+`selected.value`, and listen to `(clrSelectedChange)` on `clr-tree-node` instead of subscribing to it.
+`TreeNodeModel.loading$` is removed, use `loading`. `clrSelectedChange` no longer emits the current state when a node
+is created.
+
+## OnPush dropdown, signpost and tooltip
+
+The `ClrDropdown` constructor no longer takes the unused `ChangeDetectorRef` argument: a subclass passes `parent`,
+`popoverService`, `focusHandler` and `dropdownService` to `super()`. `ClrTooltipTrigger` no longer implements
+`OnDestroy`: remove `super.ngOnDestroy()` calls from subclasses.
+
+`ClrSignpostTrigger` no longer has `ariaControl`, `ariaExpanded` and `isOpen`, and `ClrTooltipTrigger` no longer has
+`ariaDescribedBy`. They only copied the open state and the content id for the host bindings, which now read them
+directly. Read the trigger's `aria-expanded`, `aria-controls` or `aria-describedby` attribute instead.
+
+These fields became accessors. This is source compatible unless a subclass redeclares one of them as a field:
+
+- `ClrSignpost`: `hideTrigger`, `signpostTriggerAriaLabel` and `useCustomTrigger`
+- `ClrSignpostContent.signpostCloseAriaLabel`
+
+## OnPush wizard
+
+The wizard components (`clr-wizard`, `clr-wizard-page`, `clr-wizard-stepnav`, `clr-wizard-button` and
+`clr-wizard-header-action`) use `ChangeDetectionStrategy.OnPush`. Their state is held in signals, so the view stays up
+to date in Zone.js and zoneless applications when you call the wizard methods (`open()`, `next()`, `previous()`,
+`goTo()`, `reset()`), set `wizard.navService.currentPage = page`, change page state such as `ClrWizardPage.completed`,
+or write an input directly on a component instance, for example `wizardButton.disabled = true` through a `@ViewChild`.
+
+These fields became accessors. This is source compatible unless a subclass redeclares one of them as a field:
+
+- `ClrWizard`: `stepnavAriaLabel`, `stepnavLayout`, `size`, `inPage`, `inPageFillContentArea`, `hideFooter`,
+  `_footerAlign`, `closable`, `_stopModalAnimations` and `_open`
+- `ClrWizardPage._id`, `ClrWizardTitle.headingLevel` and `ClrWizardPageTitle.headingLevel`
+- `ClrWizardButton`: `type`, `disabled` and `hidden`
+- `ClrWizardHeaderAction`: `title`, `_id` and `disabled`
+- `ClrWizardStepnav.label`
+
+`ClrWizard` no longer implements `DoCheck` and its constructor no longer takes `IterableDiffers`: it updates the
+navigation when its pages change. `ClrWizardStepnav` no longer implements `AfterViewInit`. A subclass that calls
+`super.ngDoCheck()`, `super.ngAfterViewInit()` or passes `IterableDiffers` to `super()` needs to drop it.
+
+The default `clrWizardStepnavAriaLabel` now follows `ClrCommonStringsService.localize()`, and a runtime change of
+`[clrWizardStepnavLayout]` now also updates the steps.
+
 ## Datagrid Filters (Addons)
 
 Three `DatagridFiltersStrings` keys from `@clr/addons/datagrid-filters` have been removed, because the filter bar no

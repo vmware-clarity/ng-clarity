@@ -5,15 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import {
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  Input,
-  OnDestroy,
-  Optional,
-  SkipSelf,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnDestroy, Optional, SkipSelf } from '@angular/core';
 import { ClrPopoverHostDirective, ClrPopoverPoint, ClrPopoverService } from '@clr/angular/popover/common';
 import { FOCUS_SERVICE_PROVIDER } from '@clr/angular/utils';
 import { Subscription } from 'rxjs';
@@ -31,7 +23,7 @@ import { ROOT_DROPDOWN_PROVIDER, RootDropdownService } from './providers/dropdow
   providers: [ROOT_DROPDOWN_PROVIDER, FOCUS_SERVICE_PROVIDER, DROPDOWN_FOCUS_HANDLER_PROVIDER],
   hostDirectives: [ClrPopoverHostDirective],
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrDropdown implements OnDestroy {
   @Input('clrCloseMenuOnItemClick') isMenuClosable = true;
@@ -44,11 +36,9 @@ export class ClrDropdown implements OnDestroy {
     public parent: ClrDropdown,
     public popoverService: ClrPopoverService,
     public focusHandler: DropdownFocusHandler,
-    cdr: ChangeDetectorRef,
     dropdownService: RootDropdownService
   ) {
     this.subscriptions.push(dropdownService.changes.subscribe(value => (popoverService.open = value)));
-    this.subscriptions.push(popoverService.openChange.subscribe(() => cdr.markForCheck()));
   }
 
   openAtPoint(point: ClrPopoverPoint, targetElement?: HTMLElement) {

@@ -83,9 +83,7 @@ describe('New Wizard Tests', () => {
     describe('Typescript API', () => {
       describe('id', () => {
         it('should call page collection service for step item id', () => {
-          const pageCollectionSpy = vi
-            .spyOn(testItemComponent.pageCollection, 'getStepItemIdForPage')
-            .mockImplementation(() => undefined!);
+          const pageCollectionSpy = vi.spyOn(testItemComponent.pageCollection, 'getStepItemIdForPage');
           testItemComponent.page._id = 'try-a-different-id';
           renderFixture(fixture);
           expect(pageCollectionSpy).toHaveBeenCalledWith(testItemComponent.page);
@@ -244,7 +242,7 @@ describe('New Wizard Tests', () => {
         it('should update false/true when previous page is updated', () => {
           // default in the mock returns true
           expect(testItemComponent.canNavigate, 'inits as true').toBe(true);
-          pageCollection._previousPageIsCompleted = false;
+          pageCollection._previousPageIsCompleted.set(false);
           expect(testItemComponent.canNavigate, 'changed to false, returns false').toBe(false);
         });
 
