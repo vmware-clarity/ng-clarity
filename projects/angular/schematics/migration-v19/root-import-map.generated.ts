@@ -1230,6 +1230,7 @@ export const ROOT_IMPORT_MAP: Readonly<Record<string, string>> = {
   treeIcon: '@clr/angular/icon',
   treeIconName: '@clr/angular/icon',
   TreeNodeModel: '@clr/angular/data/tree-view',
+  TreeRecursion: '@clr/angular/data/tree-view',
   treeViewIcon: '@clr/angular/icon',
   treeViewIconName: '@clr/angular/icon',
   triggerAllFormControlValidation: '@clr/angular/utils',
