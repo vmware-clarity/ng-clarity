@@ -243,5 +243,5 @@
   "typings": "types/clr-angular.d.ts",
   "sideEffects": false,
   "type": "module",
-  "version": "0.0.0-preview.24e0583"
+  "version": "0.0.0-preview.a4f4f48"
 }
