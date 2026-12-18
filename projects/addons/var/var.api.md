@@ -176,8 +176,8 @@ export class RelevanceService {
     checkComplete$(): Observable<Step[]>;
     // (undocumented)
     destroy(): void;
-    // (undocumented)
-    loading: boolean;
+    get loading(): boolean;
+    set loading(loading: boolean);
     onStepRelevanceChange$(): Observable<StepInternal>;
     set steps(steps: Step[]);
     // (undocumented)
@@ -317,7 +317,7 @@ export interface StepModelHolder {
     model: StepModel;
 }
 
-// @public (undocumented)
+// @public
 export class StepValidationState {
     constructor(errors?: string[], warnings?: string[], infos?: string[]);
     // (undocumented)
