@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { arrowIcon, ClarityIcons, ClrIcon, ClrIconModule, pinIcon, unpinIcon } from '@clr/angular/icon';
+import { arrowIcon, ClarityIcons, ClrIcon, pinIcon, unpinIcon } from '@clr/angular/icon';
 import { ClrModalModule, ClrSidePanelModule } from '@clr/angular/modal';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
@@ -66,7 +66,7 @@ export class ExampleComponent {
   selector: 'clr-side-panel-angular-pinnable-demo',
   templateUrl: './side-panel-angular-pinnable-demo.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrModalModule, ClrSidePanelModule, ClrIcon, ClrIconModule, StackblitzExampleComponent],
+  imports: [ClrModalModule, ClrSidePanelModule, ClrIcon, StackblitzExampleComponent],
 })
 export class SidePanelAngularPinnableDemo {
   readonly showCode = input(true);

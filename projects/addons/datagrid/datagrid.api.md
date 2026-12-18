@@ -763,7 +763,7 @@ export class DatagridFeatureStates {
 }
 
 // @public (undocumented)
-export class DatagridFilterComponent implements ClrDatagridFilterInterface<any>, OnInit, AfterViewInit {
+export class DatagridFilterComponent implements ClrDatagridFilterInterface<any>, OnInit {
     // Warning: (ae-forgotten-export) The symbol "ClrPopoverService" needs to be exported by the entry point clr-addons-datagrid.d.ts
     constructor(dgStrings: DatagridStrings, popoverService: ClrPopoverService);
     // (undocumented)
@@ -783,15 +783,14 @@ export class DatagridFilterComponent implements ClrDatagridFilterInterface<any>,
     // (undocumented)
     isActive(): boolean;
     // (undocumented)
-    ngAfterViewInit(): void;
-    // (undocumented)
     ngOnInit(): void;
     // (undocumented)
     onKey(event: any): void;
     // (undocumented)
     stringFilterType?: ClrDatagridStringFilterInterface<any>;
     // (undocumented)
-    value: string;
+    get value(): string;
+    set value(value: string);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<DatagridFilterComponent, "appfx-datagrid-filter", never, {
         "filterValue": {

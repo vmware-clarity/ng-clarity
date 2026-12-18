@@ -7,16 +7,7 @@
 
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { ClrAlertModule } from '@clr/angular/emphasis/alert';
-import {
-  ClarityIcons,
-  cloudIcon,
-  ClrIcon,
-  ClrIconModule,
-  folderIcon,
-  infoCircleIcon,
-  timesIcon,
-  vmBugIcon,
-} from '@clr/angular/icon';
+import { ClarityIcons, cloudIcon, ClrIcon, folderIcon, infoCircleIcon, timesIcon, vmBugIcon } from '@clr/angular/icon';
 import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
@@ -104,7 +95,7 @@ const HTML_EXAMPLE = `
   templateUrl: './layout-all.html',
   styleUrl: './layout.demo.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrIcon, ClrIconModule, ClrAlertModule, ClrVerticalNavModule, StackblitzExampleComponent],
+  imports: [ClrIcon, ClrAlertModule, ClrVerticalNavModule, StackblitzExampleComponent],
 })
 export class LayoutAllDemo {
   readonly showCode = input(false);

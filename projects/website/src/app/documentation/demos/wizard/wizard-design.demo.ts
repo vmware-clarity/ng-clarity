@@ -17,7 +17,6 @@ import {
   ClarityIcons,
   cloudIcon,
   ClrIcon,
-  ClrIconModule,
   dashboardIcon,
   flameIcon,
   happyFaceIcon,
@@ -150,7 +149,6 @@ const defaultModel = {
     ClrSelectModule,
     ClrAlertModule,
     ClrIcon,
-    ClrIconModule,
     WizardBasic,
   ],
 })

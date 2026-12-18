@@ -7,14 +7,14 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 
 @Component({
   selector: 'app-highlighting-nodes-tree-demo',
   styleUrl: '../tree-view.demo.scss',
   templateUrl: './highlighting-nodes-tree.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrTreeViewModule, ClrIcon, ClrIconModule],
+  imports: [ClrTreeViewModule, ClrIcon],
 })
 export class HighlightNodesTreeDemo {
   rootDirectory = [

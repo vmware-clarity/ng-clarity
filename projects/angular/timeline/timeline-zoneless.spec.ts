@@ -83,7 +83,7 @@ describe('ClrTimeline (zoneless, OnPush host)', () => {
   }
 
   function icon(step: HTMLElement): HTMLElement {
-    return step.querySelector('cds-icon')!;
+    return step.querySelector('clr-icon')!;
   }
 
   function srText(step: HTMLElement): string {
@@ -183,7 +183,7 @@ describe('ClrTimeline (Eager host, Zone tick)', () => {
     fixture.componentInstance.description = 'Done';
     zoneTick(fixture);
 
-    expect(fixture.nativeElement.querySelector('cds-icon').getAttribute('shape')).toBe('success-standard');
+    expect(fixture.nativeElement.querySelector('clr-icon').getAttribute('shape')).toBe('success-standard');
     expect(fixture.nativeElement.querySelector('clr-timeline-step-description').textContent).toBe('Done');
   });
 });

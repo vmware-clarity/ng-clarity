@@ -9,7 +9,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { ClrDatagridModule } from '@clr/angular/data/datagrid';
 import { ClrAlertModule } from '@clr/angular/emphasis/alert';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 import { ClrIfExpanded } from '@clr/angular/utils/conditional';
 
@@ -85,7 +85,6 @@ const additionalFiles = {
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ClrIcon,
-    ClrIconModule,
     ClrVerticalNavModule,
     RouterLinkActive,
     RouterLink,

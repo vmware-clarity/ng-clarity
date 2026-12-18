@@ -28,12 +28,12 @@ export class MockColumnsService extends ColumnsService {
 
   mockColumns(columnNumber: number) {
     for (let i = 0; i < columnNumber; i++) {
-      this.columns.push(columnStateFactory());
+      this.setColumnAt(this.columns().length, columnStateFactory());
     }
   }
 
   mockHideableAt(index: number, hidden = false) {
-    this.emitStateChange(this.columns[index], {
+    this.emitStateChange(this.columns()[index], {
       hideable: true,
       titleTemplateRef: this.templateRef || new MockHideableColumnTemplateRef(),
       hidden: hidden,
@@ -42,11 +42,11 @@ export class MockColumnsService extends ColumnsService {
   }
 
   mockAllHideable(hidden = false) {
-    this.columns.forEach((_column, index) => this.mockHideableAt(index, hidden));
+    this.columns().forEach((_column, index) => this.mockHideableAt(index, hidden));
   }
 
   mockPartialHideable(from: number, to: number, hidden = false) {
-    this.columns.forEach((_column, index) => {
+    this.columns().forEach((_column, index) => {
       if (index >= from && index <= to) {
         this.mockHideableAt(index, hidden);
       }

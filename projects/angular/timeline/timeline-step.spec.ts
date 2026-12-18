@@ -170,7 +170,7 @@ describe('Timeline', () => {
           testComponent.state = stepState;
           renderFixture(fixture);
 
-          const icon = debugElement.query(By.css('cds-icon'));
+          const icon = debugElement.query(By.css('clr-icon'));
           const spinner = debugElement.query(By.css('clr-spinner'));
 
           expect(icon).not.toBeNull();
@@ -182,7 +182,7 @@ describe('Timeline', () => {
         testComponent.state = ClrTimelineStepState.PROCESSING;
         renderFixture(fixture);
 
-        const icon = debugElement.query(By.css('cds-icon'));
+        const icon = debugElement.query(By.css('clr-icon'));
         const spinner = debugElement.query(By.css('clr-spinner'));
 
         expect(icon).toBeNull();

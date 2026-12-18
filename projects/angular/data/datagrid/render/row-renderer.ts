@@ -66,10 +66,10 @@ export class DatagridRowRenderer implements AfterContentInit, OnDestroy {
     //    In this case, the method will be called in this class.
     // 4. When rows load after switching pages.
     //    In this case, the method will be called in this class (Basically, same as the case 3).
-    if (this.cells.length === this.columnsService.columns.length) {
+    if (this.cells.length === this.columnsService.columns().length) {
       this.cells.forEach((cell, index) => {
-        if (this.columnsService.columns[index]) {
-          cell.resetState(this.columnsService.columns[index].value);
+        if (this.columnsService.columns()[index]) {
+          cell.resetState(this.columnsService.columns()[index].value);
         }
       });
     }

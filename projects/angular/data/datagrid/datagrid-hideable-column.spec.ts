@@ -92,20 +92,20 @@ describe('Datagrid', () => {
           testSugaredComponent.hideFirst = true;
 
           renderFixture(fixture);
-          expect(columnsService.columns[0].value.titleTemplateRef).not.toBeUndefined();
-          expect(columnsService.columns[0].value.hidden).toBeTruthy();
-          expect(columnsService.columns[1].value.titleTemplateRef).not.toBeUndefined();
-          expect(columnsService.columns[1].value.hidden).toBeFalsy();
-          expect(columnsService.columns[2].value.titleTemplateRef).toBeUndefined();
+          expect(columnsService.columns()[0].value.titleTemplateRef).not.toBeUndefined();
+          expect(columnsService.columns()[0].value.hidden).toBeTruthy();
+          expect(columnsService.columns()[1].value.titleTemplateRef).not.toBeUndefined();
+          expect(columnsService.columns()[1].value.hidden).toBeFalsy();
+          expect(columnsService.columns()[2].value.titleTemplateRef).toBeUndefined();
         });
 
         it('set hidden state through clrDgHideableColumn input', function () {
           testSugaredComponent.hideFirst = true;
           renderFixture(fixture);
-          expect(columnsService.columns[0].value.hidden).toBeTruthy();
+          expect(columnsService.columns()[0].value.hidden).toBeTruthy();
           testSugaredComponent.hideFirst = false;
           renderFixture(fixture);
-          expect(columnsService.columns[0].value.hidden).toBeFalsy();
+          expect(columnsService.columns()[0].value.hidden).toBeFalsy();
         });
       });
 
@@ -136,17 +136,17 @@ describe('Datagrid', () => {
           testDesugaredComponent.hideSecond = true;
 
           renderFixture(fixture);
-          expect(columnsService.columns[0].value.titleTemplateRef).not.toBeUndefined();
-          expect(columnsService.columns[0].value.hidden, 'Defaults to false if given no input value.').toBeFalsy();
-          expect(columnsService.columns[1].value.titleTemplateRef).not.toBeUndefined();
-          expect(columnsService.columns[1].value.hidden).toBeTruthy();
+          expect(columnsService.columns()[0].value.titleTemplateRef).not.toBeUndefined();
+          expect(columnsService.columns()[0].value.hidden, 'Defaults to false if given no input value.').toBeFalsy();
+          expect(columnsService.columns()[1].value.titleTemplateRef).not.toBeUndefined();
+          expect(columnsService.columns()[1].value.hidden).toBeTruthy();
         });
 
         it('can emit its state from desuraged template', function () {
           testDesugaredComponent.hideSecond = true;
           renderFixture(fixture);
-          expect(columnsService.columns[1].value.titleTemplateRef).not.toBeUndefined();
-          expect(columnsService.columns[1].value.hidden).toBeTruthy();
+          expect(columnsService.columns()[1].value.titleTemplateRef).not.toBeUndefined();
+          expect(columnsService.columns()[1].value.hidden).toBeTruthy();
           columnsService.emitStateChangeAt(1, { hidden: false, changes: [DatagridColumnChanges.HIDDEN] });
           renderFixture(fixture);
           expect(testDesugaredComponent.hideSecond).toBeFalsy();
@@ -158,10 +158,10 @@ describe('Datagrid', () => {
         it('set hidden state through clrDgHidden input', function () {
           testDesugaredComponent.hideSecond = true;
           renderFixture(fixture);
-          expect(columnsService.columns[1].value.hidden).toBeTruthy();
+          expect(columnsService.columns()[1].value.hidden).toBeTruthy();
           testDesugaredComponent.hideSecond = false;
           renderFixture(fixture);
-          expect(columnsService.columns[1].value.hidden).toBeFalsy();
+          expect(columnsService.columns()[1].value.hidden).toBeFalsy();
         });
       });
     });
