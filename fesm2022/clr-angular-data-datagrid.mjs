@@ -8173,19 +8173,12 @@ var ClrDatagridColumnToggle = class ClrDatagridColumnToggle {
 		this.popoverPosition = ClrPopoverPosition.TOP_LEFT;
 		this.popoverType = ClrPopoverType.DROPDOWN;
 		this.trackByFn = columnToggleTrackByFn;
-		this._allColumnsVisible = false;
 	}
 	get openState() {
 		return this.popoverService.open;
 	}
 	set openState(open) {
 		this.popoverService.open = open;
-	}
-	get allColumnsVisible() {
-		return this._allColumnsVisible;
-	}
-	set allColumnsVisible(value) {
-		this._allColumnsVisible = value;
 	}
 	get hideableColumnStates() {
 		return this.columnsService.columnStates.filter((state) => state.hideable);

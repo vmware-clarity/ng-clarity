@@ -2067,13 +2067,10 @@ export declare class ClrDatagridColumnToggle {
   popoverPosition: ClrPopoverPosition;
   popoverType: ClrPopoverType;
   readonly trackByFn: import("@angular/core").TrackByFunction<ColumnState>;
-  private _allColumnsVisible;
   private allSelectedElement;
   constructor(commonStrings: ClrCommonStringsService, columnsService: ColumnsService, popoverService: ClrPopoverService);
   get openState(): boolean;
   set openState(open: boolean);
-  get allColumnsVisible(): boolean;
-  set allColumnsVisible(value: boolean);
   get hideableColumnStates(): ColumnState[];
   get hasOnlyOneVisibleColumn(): boolean;
   toggleColumnState(columnState: ColumnState, event: boolean): void;
