@@ -147,10 +147,11 @@
 
 <h3 id="ClrContextRedact" cds-text="section" class="clr-mt-32px"><code cds-text="code">clrContextRedact</code></h3>
 <p class="clr-mt-16px" cds-text="body">
-  The field, or every field inside the element, is still described (its label and type), but its value and the text it
-  shows are never read. Bind <code cds-text="code">false</code> to lift it, such as
-  <code cds-text="code">[clrContextRedact]="row.private"</code>. It sets the
-  <code cds-text="code">data-clr-context-redact</code> attribute, which also works in plain markup.
+  The field, or every field inside the element, is still described (its label, type and state such as
+  <code cds-text="code">required</code> or <code cds-text="code">invalid</code>), but its value, the text it shows, its
+  <code cds-text="code">title</code>, placeholder, description and error message are never read. Bind
+  <code cds-text="code">false</code> to lift it, such as <code cds-text="code">[clrContextRedact]="row.private"</code>.
+  It sets the <code cds-text="code">data-clr-context-redact</code> attribute, which also works in plain markup.
 </p>
 <p class="clr-mt-16px" cds-text="body">
   Password and file inputs (a <code cds-text="code">clrPassword</code> input too, while the user shows the password),
