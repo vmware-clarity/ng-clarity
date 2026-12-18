@@ -16,7 +16,7 @@
       "factory": "./migration-v19/index#migrate"
     },
     "migrate-v19": {
-      "description": "Applies automated @clr/angular v18→v19 source migrations (ClrPopoverModuleNext rename, root imports to entry points, ClarityModule TODO, cds-icon → clr-icon, ClrIconModule → ClrIcon). Run with: ng generate @clr/angular:migrate-v19",
+      "description": "Applies automated @clr/angular v18→v19 source migrations (ClrPopoverModuleNext rename, root imports to entry points, ClarityModule TODO, removed constructor arguments and lifecycle calls, removed helpers, clrFlash, removed classes and tokens, cds-icon → clr-icon, ClrIconModule → ClrIcon). Run with: ng generate @clr/angular:migrate-v19",
       "factory": "./migration-v19/index#migrate"
     }
   }

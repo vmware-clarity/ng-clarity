@@ -9,7 +9,9 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.CLARITY_MODULE_TODO = void 0;
 exports.transformV19 = transformV19;
 exports.migrate = migrate;
+const api_migration_1 = require("./api-migration");
 const icon_migration_1 = require("./icon-migration");
+const resource_migration_1 = require("./resource-migration");
 const root_imports_1 = require("./root-imports");
 const file_visitor_1 = require("../ng-update/utils/file-visitor");
 const regexp_utils_1 = require("../ng-update/utils/regexp-utils");
@@ -45,14 +47,28 @@ function transformV19(text) {
  * - renames `ClrPopoverModuleNext` to `ClrPopoverCommonModule`,
  * - moves imports from the deprecated '@clr/angular' root to the entry points that own the symbols,
  * - adds a TODO above imports of the deprecated `ClarityModule`,
+ * - updates the removed and changed TypeScript APIs (see `migrateApi`),
+ * - updates templates and styles for the removed inputs, classes and tokens (see `migrateResources`),
  * - renames `cds-icon` to `clr-icon` and replaces the removed icon symbols with `ClrIcon`,
  * - warns about files that still import from the root, e.g. through `export * from '@clr/angular'`.
  */
 function migrate() {
     return (tree, context) => {
         context.logger.info('Running @clr/angular v19 migration...');
-        // First, so that the ClrIcon it puts in place of the removed icon symbols is then moved off the root.
-        (0, icon_migration_1.migrateIcons)()(tree, context);
+        // The rules are synchronous, so the tree is up to date for the next rule when one returns.
+        // - migrateIcons first, so that the ClrIcon it puts in place of the removed icon symbols is then moved off the
+        //   root.
+        // - migrateApi before the root imports, so that the removed helpers it deletes from root imports are not
+        //   reported as root imports left to update by hand.
+        for (const rule of [(0, icon_migration_1.migrateIcons)(), (0, api_migration_1.migrateApi)(), migrateRootAndRenames(), (0, resource_migration_1.migrateResources)()]) {
+            rule(tree, context);
+        }
+    };
+}
+/** Renames `ClrPopoverModuleNext`, moves root imports, adds the `ClarityModule` TODO and warns about root imports left. */
+function migrateRootAndRenames() {
+    return (tree, context) => {
+        context.logger.info('  Migrating root imports, ClrPopoverModuleNext and ClarityModule');
         let updateCount = 0;
         (0, file_visitor_1.visitFiles)(tree, '**/*.ts', filePath => {
             const original = tree.read(filePath)?.toString('utf-8');
