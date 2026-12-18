@@ -35,6 +35,34 @@ its workflow input and output mappings. These runtime dependencies are installed
 The certificate viewer in `@clr/addons` needs `asn1js` `^3.0.6` and `pkijs` `^3.2.5`. They are optional peer
 dependencies of `@clr/addons`, so install them only if your application uses the certificate viewer.
 
+## Angular 22 template changes
+
+Two Angular 22 compiler defaults change how your own templates compile. See the
+[Angular update guide](https://angular.dev/update-guide) for details.
+
+- `strictTemplates` is on by default. Templates that compiled before can now report type errors, for example a
+  `string | null` value bound to an input typed `string`. Fix the types, or set `strictTemplates: false` in
+  `angularCompilerOptions` while you migrate.
+- `?.` in templates returns `undefined` instead of `null` when the value before it is `null` or `undefined`, as in
+  TypeScript. Code that checks the result with `=== null` needs updating. To keep the old behaviour while you migrate,
+  set `legacyOptionalChaining: true` in `angularCompilerOptions`.
+
+## Change detection
+
+Most Clarity components now use `ChangeDetectionStrategy.OnPush` and keep their state in signals. They work in
+zoneless applications (`provideZonelessChangeDetection()`) as well as with Zone.js. A few components that render
+objects your application changes in place keep eager change detection, for example the datagrid page size and the
+`@clr/addons` wizard, stepper and tabs.
+
+What this means for your code:
+
+- Set inputs through template bindings or the component's public properties. Many public fields became accessors so
+  that values written from code still update the view. This is source compatible, but a subclass that redeclares one
+  of them as a field fails to compile (TS2610). The sections below list them per component.
+- Where a section below says so, assign a new array or object instead of changing it in place.
+- `ChangeDetectorRef` arguments and lifecycle methods that the components no longer need have been removed. Remove the
+  matching `super(...)` arguments and `super.ngOnInit()`, `super.ngOnDestroy()` or similar calls from subclasses.
+
 ## CDK constructor changes
 
 Clarity v19 uses CDK 22 constructor signatures. Since v18.4.0, the exported `CdkDragModule_CdkDrag`,
@@ -143,8 +171,34 @@ This affects:
 - `ClrHeader.toggleNav(navLevel)` has been removed. Use `openNav(navLevel)` to open a navigation level,
   and `ResponsiveNavigationService` to close it (for example `closeAllNavs()`).
 - `clr-combobox` no longer adds the `aria-required` class on its host. It had no styles.
+- The `clrFlash` and `clrFlashDanger` inputs of `clr-progress-bar` have been removed. Show completion or failure with a
+  text label or an alert next to the bar.
 - `ClrRangeContainer` no longer takes the `renderer` and `idService` constructor parameters.
   Subclasses pass the first three parameters to `super()`.
+
+## Removed styles and tokens
+
+These deprecated styles and tokens have been removed from `@clr/ui`:
+
+| Removed                                                                                     | Use instead                                      |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| `--cds-alias-object-interaction-*-click` tokens and `$cds-alias-object-interaction-*-click` | The `-active` tokens, which have the same values |
+| `--cds-alias-typography-heading-*` tokens and their Sass variables                          | The `headline` or `title` typography tokens      |
+| `--clr-base-typography-font-size-heading` and `$clr-base-typography-font-size-heading`      | The `headline` or `title` typography tokens      |
+| The `sub-nav` class                                                                         | `subnav`                                         |
+| The `settings` class in `clr-header`                                                        | `header-actions`                                 |
+| The `clr-icon` and `logo` classes in the responsive nav                                     | No replacement                                   |
+| The `flash` and `flash-danger` progress bar classes                                         | A text label or an alert next to the bar         |
+| The legacy file input classes `clr-file-wrapper` and `clr-file`                             | `clr-file-input-container`                       |
+
+The `*-click` tokens existed for `info`, `success`, `warning`, `danger`, `neutral` and `inverse`.
+
+Some leftover browser reset rules have been removed. If your application relied on them, add them to your own styles:
+
+- `touch-action: manipulation` on `a`, `area`, `button`, `[role='button']`, `input`, `label`, `select`, `summary` and
+  `textarea`
+- `cursor: pointer` on `[role='button']`
+- `appearance: auto` on date, time, `datetime-local` and month inputs
 
 ## OnPush header
 
