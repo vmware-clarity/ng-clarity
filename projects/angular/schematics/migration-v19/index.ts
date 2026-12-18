@@ -8,6 +8,7 @@
 import { Rule, SchematicContext, Tree } from '@angular-devkit/schematics';
 
 import { migrateIcons } from './icon-migration';
+import { hasRootReference, migrateRootImports } from './root-imports';
 import { visitFiles } from '../ng-update/utils/file-visitor';
 import { wordBoundaryRegex } from '../ng-update/utils/regexp-utils';
 
@@ -30,7 +31,7 @@ const CANDIDATES = ['ClarityModule', ...SYMBOL_RENAMES.map(r => r.old)];
 
 /** Applies the v19 changes to the text of one TypeScript file. */
 export function transformV19(text: string): string {
-  if (!CANDIDATES.some(c => text.includes(c))) {
+  if (!text.includes('@clr/angular') && !CANDIDATES.some(c => text.includes(c))) {
     return text;
   }
 
@@ -38,6 +39,9 @@ export function transformV19(text: string): string {
     rename.regex.lastIndex = 0;
     text = text.replace(rename.regex, rename.new);
   }
+
+  // After the renames, so that renamed symbols are looked up by their new names.
+  text = migrateRootImports(text);
 
   if (!text.includes(CLARITY_MODULE_TODO) && CLARITY_MODULE_USAGE_REGEX.test(text)) {
     text = text.replace(ROOT_IMPORT_REGEX, (match, indent: string) => `${indent}${CLARITY_MODULE_TODO}\n${match}`);
@@ -49,12 +53,17 @@ export function transformV19(text: string): string {
 /**
  * Migrates @clr/angular v18 to v19:
  * - renames `ClrPopoverModuleNext` to `ClrPopoverCommonModule`,
+ * - moves imports from the deprecated '@clr/angular' root to the entry points that own the symbols,
  * - adds a TODO above imports of the deprecated `ClarityModule`,
- * - renames `cds-icon` to `clr-icon` and replaces the removed icon symbols with `ClrIcon`.
+ * - renames `cds-icon` to `clr-icon` and replaces the removed icon symbols with `ClrIcon`,
+ * - warns about files that still import from the root, e.g. through `export * from '@clr/angular'`.
  */
 export function migrate(): Rule {
   return (tree: Tree, context: SchematicContext) => {
     context.logger.info('Running @clr/angular v19 migration...');
+
+    // First, so that the ClrIcon it puts in place of the removed icon symbols is then moved off the root.
+    migrateIcons()(tree, context);
 
     let updateCount = 0;
     visitFiles(tree, '**/*.ts', filePath => {
@@ -69,10 +78,14 @@ export function migrate(): Rule {
         updateCount++;
         context.logger.info(`    UPDATE ${filePath}`);
       }
+
+      if (hasRootReference(updated)) {
+        context.logger.warn(
+          `    ${filePath} still imports from the deprecated '@clr/angular' root. Update it by hand.`
+        );
+      }
     });
 
     context.logger.info(`  ${updateCount} file(s) updated.`);
-
-    return migrateIcons()(tree, context);
   };
 }
