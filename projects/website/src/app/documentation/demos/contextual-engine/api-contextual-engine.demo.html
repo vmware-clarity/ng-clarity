@@ -456,7 +456,11 @@
           ><code cds-text="code">ClrComponentContext</code></a
         ><code cds-text="code">[]</code>
       </td>
-      <td class="left">Optional. What it contains. A dialog's buttons are among its children.</td>
+      <td class="left">
+        Optional. What it contains. A dialog's buttons are among its children. An annotation's children replace the ones
+        the DOM gives the node, and each needs a <code cds-text="code">type</code>; data that is not on the page goes in
+        <code cds-text="code">state</code>.
+      </td>
     </tr>
   </tbody>
 </table>

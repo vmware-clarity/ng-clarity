@@ -22,7 +22,10 @@ export interface ClrComponentContext {
   label?: string;
   /** Current state that is relevant right now, e.g. `{ open: true }` or `{ checked: true }`. */
   state?: Record<string, unknown>;
-  /** Nested contexts. */
+  /**
+   * Nested contexts, each a node with its own `type`. In an annotation, they replace the children the DOM gives the
+   * node; put data that is not a node on the page in `state`.
+   */
   children?: ClrComponentContext[];
 }
 

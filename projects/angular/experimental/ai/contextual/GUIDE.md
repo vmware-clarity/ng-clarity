@@ -62,6 +62,7 @@ export class Firewall {
 
 - `[clrContext]` takes a property binding only. Static text (`clrContext="..."`) would be readable in the DOM, so it is a type error and throws in dev mode. The annotation is kept off the element, so other scripts on the page can neither read nor plant it.
 - Keep the annotation's `state` small: it is serialised into every snapshot.
+- An annotation's `children` replace the children the DOM gives the node (`children: []` leaves them out), and each one is a node: give it a `type` such as `listitem`, or the snapshot fails the schema. Data about the component that is not on the page, such as a list of pending tasks, goes in `state`.
 - Labels and string values, the annotation's included, are cut to 100 characters. An annotation function that throws counts as no annotation.
 - A walk reads at most 25,000 elements; past that, the snapshot sets `truncated: true`. Narrow `root` to read the part that matters.
 - `[clrContext]` is reported on the node of the element it sits on (on an `<ng-container>`, the element around it), merged over what the DOM says about it; the annotation's values win. It is not merged on an element whose values are withheld (`clrContextRedact`, or an always-withheld field).
