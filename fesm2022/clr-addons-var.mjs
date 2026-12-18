@@ -1181,37 +1181,37 @@ i0.ɵɵngDeclareClassMetadata({
 	}
 });
 var StepValidationState = class {
-	#errors;
-	#warnings;
-	#infos;
+	#errors = signal([], ...ngDevMode ? [{ debugName: "#errors" }] : /* istanbul ignore next */ []);
+	#warnings = signal([], ...ngDevMode ? [{ debugName: "#warnings" }] : /* istanbul ignore next */ []);
+	#infos = signal([], ...ngDevMode ? [{ debugName: "#infos" }] : /* istanbul ignore next */ []);
 	constructor(errors = [], warnings = [], infos = []) {
-		this.#errors = errors;
-		this.#warnings = warnings;
-		this.#infos = infos;
+		this.errors = errors;
+		this.warnings = warnings;
+		this.infos = infos;
 	}
 	get errors() {
-		return this.#errors || [];
+		return this.#errors() || [];
 	}
 	set errors(messages) {
-		this.#errors = messages;
+		this.#errors.set(messages);
 	}
 	get warnings() {
-		return this.#warnings || [];
+		return this.#warnings() || [];
 	}
 	set warnings(messages) {
-		this.#warnings = messages;
+		this.#warnings.set(messages);
 	}
 	get infos() {
-		return this.#infos || [];
+		return this.#infos() || [];
 	}
 	set infos(messages) {
-		this.#infos = messages;
+		this.#infos.set(messages);
 	}
 	isEmpty() {
 		return this.errors.length === 0 && this.warnings.length === 0 && this.infos.length === 0;
 	}
 	isValid() {
-		return !this.#errors || this.#errors.length === 0;
+		return this.errors.length === 0;
 	}
 };
 var ValidationBannerInternalComponent = class ValidationBannerInternalComponent {
@@ -1523,9 +1523,9 @@ var StepContainerComponent = class StepContainerComponent {
 	loadErrorComponent(error) {
 		this.componentContainer.clear();
 		const cr = this.componentContainer.createComponent(ErrorComponent);
+		cr.instance.error = error;
 		this.pageComponent = cr.instance;
-		this.pageComponent.error = error;
-		this.retrySubscription = this.pageComponent.onRetry.pipe(take(1)).subscribe(() => this.onRetry.emit(this.step));
+		this.retrySubscription = cr.instance.onRetry.pipe(take(1)).subscribe(() => this.onRetry.emit(this.step));
 	}
 	unsubscribeRetry() {
 		if (this.retrySubscription && !this.retrySubscription.closed) this.retrySubscription.unsubscribe();
@@ -1796,12 +1796,19 @@ var Mappings = class {
 };
 var RelevanceService = class RelevanceService {
 	constructor() {
-		this.loading = false;
 		this.isRelevantSubs = [];
 		this.stepRelevanceChange$ = new Subject();
 		this.#steps = [];
+		this.#loading = signal(false, ...ngDevMode ? [{ debugName: "#loading" }] : /* istanbul ignore next */ []);
 	}
 	#steps;
+	#loading;
+	get loading() {
+		return this.#loading();
+	}
+	set loading(loading) {
+		this.#loading.set(loading);
+	}
 	set steps(steps) {
 		this.#steps = steps || [];
 		this.unbindIsRelevantListeners();
@@ -1811,9 +1818,9 @@ var RelevanceService = class RelevanceService {
 		const relevantVarValues = this.#steps.filter((step) => step.isRelevant instanceof ComputedVar && step.isRelevant.areDependenciesSatisfied).map((step) => step.isRelevant.value$);
 		let stepsObservable;
 		if (relevantVarValues.length) {
-			this.loading = true;
+			this.#loading.set(true);
 			stepsObservable = combineLatest(relevantVarValues).pipe(map(() => {
-				this.loading = false;
+				this.#loading.set(false);
 				return this.#steps;
 			}));
 		} else stepsObservable = of(this.#steps);

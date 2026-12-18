@@ -37,12 +37,10 @@ export declare class WizardComponent implements OnInit, OnDestroy, AfterViewInit
   private relevanceService;
   configService: WorkflowConfigurationService;
   workflowStrings: WorkflowStrings;
-  private zoomLevelService?;
   /**
    * The wizard title. It's mandatory.
    */
   title: string;
-  loading: boolean;
   /**
    * Object containing callback methods that will be invoked when the Wizard is Finished or Cancelled.
    * onSubmit is invoked when the user clicks the Finish button.
@@ -81,36 +79,41 @@ export declare class WizardComponent implements OnInit, OnDestroy, AfterViewInit
    * or the cancel button or the finish button)
    */
   onClose: EventEmitter<Reason>;
-  footerComponentInputs?: Record<string, unknown>;
-  currentZoomLevel?: ZoomLevel;
   ZoomLevel: typeof ZoomLevel;
   showNav: boolean;
-  activeStepIndex: number;
   protected closeHandlerValidationState: StepValidationState;
   private wizard;
   private debugPopup?;
   private pagesContainers;
-  private activeStep;
-  private activePage;
   private awaitingWizardPageOnLoad$;
   private componentAfterViewInit$;
   private subscriptions;
   private retrySubscription?;
-  private errorActivatingStep;
   private summaryStep?;
-  constructor(cdr: ChangeDetectorRef, modelMgr: WorkflowModelManager, relevanceService: RelevanceService, configService: WorkflowConfigurationService, workflowStrings: WorkflowStrings, zoomLevelService?: ZoomLevelService | undefined,
+  private readonly managerLoading;
+  private readonly zoomLevel;
+  constructor(cdr: ChangeDetectorRef, modelMgr: WorkflowModelManager, relevanceService: RelevanceService, configService: WorkflowConfigurationService, workflowStrings: WorkflowStrings, zoomLevelService?: ZoomLevelService,
   /**
    * openModalComponent = undefined - Wizard is used without ModalService
    * openModalComponent = true  - opened using ModalService.openModalComponent API
    * openModalComponent = false - opened using ModalService.openModal API
    */
   openModalComponent?: boolean);
+  /** Shows the loading indicator while true. The component never changes it; `isLoading` also covers its own loading. */
+  get loading(): boolean;
+  set loading(loading: boolean);
   /**
    * The descriptions of the pages that are visualized.
    */
   get pages(): Step[];
   set pages(value: Step[]);
+  get currentZoomLevel(): ZoomLevel | undefined;
   get pagesInternal(): StepInternal[];
+  /** Inputs of the footer component. Assign a new object: changing it in place does not render. */
+  get footerComponentInputs(): Record<string, unknown>;
+  set footerComponentInputs(inputs: Record<string, unknown>);
+  get activeStepIndex(): number;
+  set activeStepIndex(index: number);
   /**
    * You can supply here any structure you like. As long as it has the
    * needed properties to inject to the page models and eject back from
@@ -157,7 +160,7 @@ export declare class WizardComponent implements OnInit, OnDestroy, AfterViewInit
   private invalidateNextSteps;
   private unsubscribeRetry;
   private patchWizardNavigationService;
-  private setActiveStepIndex;
+  private visiblePageIndex;
   /**
    * Reset the wizard. This means:
    * - recreate the page components
@@ -178,10 +181,6 @@ export declare class WizardComponent implements OnInit, OnDestroy, AfterViewInit
       "alias": "title";
       "required": false;
     };
-    "loading": {
-      "alias": "loading";
-      "required": false;
-    };
     "closeHandler": {
       "alias": "closeHandler";
       "required": false;
@@ -192,6 +191,10 @@ export declare class WizardComponent implements OnInit, OnDestroy, AfterViewInit
     };
     "size": {
       "alias": "size";
+      "required": false;
+    };
+    "loading": {
+      "alias": "loading";
       "required": false;
     };
     "pages": {

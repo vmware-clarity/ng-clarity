@@ -1,12 +1,13 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Directive, ElementRef, EventEmitter, Host, HostBinding, Input, NgModule, Optional, Output, Renderer2, Self, ViewChildren } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Directive, ElementRef, EventEmitter, Host, HostBinding, Input, NgModule, Optional, Output, Renderer2, Self, ViewChildren, signal } from "@angular/core";
 import * as i3 from "@clr/angular/layout/tabs";
 import { ClrTab, ClrTabLink, ClrTabsModule } from "@clr/angular/layout/tabs";
 import * as i2 from "@clr/addons/a11y";
-import { AppfxA11yModule, ZoomLevel, ZoomLevelService } from "@clr/addons/a11y";
+import { AppfxA11yModule, ZoomLevel, ZoomLevelService, zoomLevelOf } from "@clr/addons/a11y";
 import { WorkflowStrings } from "@clr/addons/workflow/strings";
 import * as i1$1 from "@clr/angular/icon";
 import { ClrIcon } from "@clr/angular/icon";
+import { toSignal } from "@angular/core/rxjs-interop";
 import * as i1 from "@clr/addons/var";
 import { AppfxWorkflowCoreModule, RelevanceService, StepContainer, TabLayout, WorkflowConfigurationService, WorkflowModelManager } from "@clr/addons/var";
 import { ReplaySubject, Subject, Subscription, combineLatest, of } from "rxjs";
@@ -93,17 +94,30 @@ i0.ɵɵngDeclareClassMetadata({
 	}
 });
 var TabLinksComponent = class TabLinksComponent {
-	constructor(workflowStrings, cdr) {
+	#opened;
+	#title;
+	constructor(workflowStrings) {
 		this.workflowStrings = workflowStrings;
-		this.cdr = cdr;
-		this.opened = false;
 		this.openedChange = new EventEmitter();
 		this.currentZoomLevel = ZoomLevel.none;
+		this.#opened = signal(false, ...ngDevMode ? [{ debugName: "#opened" }] : /* istanbul ignore next */ []);
+		this.#title = signal(void 0, ...ngDevMode ? [{ debugName: "#title" }] : /* istanbul ignore next */ []);
+	}
+	get opened() {
+		return this.#opened();
+	}
+	set opened(opened) {
+		this.#opened.set(opened);
+	}
+	get title() {
+		return this.#title();
+	}
+	set title(title) {
+		this.#title.set(title);
 	}
 	changeOpened(opened) {
 		this.opened = opened;
 		this.openedChange.emit(this.opened);
-		this.cdr.detectChanges();
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -111,7 +125,7 @@ var TabLinksComponent = class TabLinksComponent {
 			version: "22.3.2",
 			ngImport: i0,
 			type: TabLinksComponent,
-			deps: [{ token: WorkflowStrings }, { token: ChangeDetectorRef }],
+			deps: [{ token: WorkflowStrings }],
 			target: i0.ɵɵFactoryTarget.Component
 		});
 	}
@@ -147,7 +161,7 @@ var TabLinksComponent = class TabLinksComponent {
 					"innerOffset"
 				]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -159,21 +173,21 @@ i0.ɵɵngDeclareClassMetadata({
 	decorators: [{
 		type: Component,
 		args: [{
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			selector: "appfx-tab-links",
 			standalone: false,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<button class=\"btn-close-tabs\" [attr.aria-label]=\"workflowStrings.closeStepNavAriaLabel\" (click)=\"changeOpened(false)\">\n  <clr-icon direction=\"left\" shape=\"angle\" class=\"tabs-close\"></clr-icon>\n</button>\n\n<div class=\"nav-step-title-wrapper\">\n  <button class=\"btn-show-tabs\" [attr.aria-label]=\"workflowStrings.openStepNavAriaLabel\" (click)=\"changeOpened(true)\">\n    <clr-icon shape=\"bars\"></clr-icon>\n  </button>\n  <h3 class=\"nav-step-title\" [textContent]=\"title\"></h3>\n</div>\n",
 			styles: [":host .btn-show-tabs{cursor:pointer;display:inline-flex;border:0;background:transparent;padding-left:0;padding-top:0}:host .btn-show-tabs clr-icon{height:1.2rem;width:1rem;fill:var(--cds-alias-typography-color-400)}:host .btn-close-tabs{cursor:pointer;display:none;border:0;background:transparent;padding-left:0;margin-top:-.1rem}:host .btn-close-tabs clr-icon{height:1.2rem;width:1rem;fill:var(--cds-alias-typography-color-400)}:host .nav-step-title-wrapper{display:inline-flex}:host .nav-step-title-wrapper .nav-step-title{margin:0;padding:0 .15rem}:host.opened .btn-show-tabs{display:none}:host.opened .btn-close-tabs{display:inline-block}:host.opened .nav-step-title-wrapper{display:none}\n"]
 		}]
 	}],
-	ctorParameters: () => [{ type: WorkflowStrings }, { type: ChangeDetectorRef }],
+	ctorParameters: () => [{ type: WorkflowStrings }],
 	propDecorators: {
+		openedChange: [{ type: Output }],
 		opened: [{ type: Input }, {
 			type: HostBinding,
 			args: ["class.opened"]
 		}],
-		title: [{ type: Input }],
-		openedChange: [{ type: Output }]
+		title: [{ type: Input }]
 	}
 });
 const resources = { clarity: { tabLinkNavigationClasses: ["nav-link", "btn-link"] } };
@@ -253,15 +267,19 @@ i0.ɵɵngDeclareClassMetadata({
 	propDecorators: { renderAsButton: [{ type: Input }] }
 });
 var TabsComponent = class TabsComponent {
+	#loading;
+	#steps;
+	#activeTabStep;
+	#errorIconVisibleList;
+	#errorActivatingStep;
+	#validating;
 	constructor(modelMgr, relevanceService, cdr, workflowStrings, configService, zoomLevelService) {
 		this.modelMgr = modelMgr;
 		this.relevanceService = relevanceService;
 		this.cdr = cdr;
 		this.workflowStrings = workflowStrings;
 		this.configService = configService;
-		this.zoomLevelService = zoomLevelService;
 		this.disableTabsContent = false;
-		this.loading = false;
 		this.tabLayout = TabLayout.horizontal;
 		this.showLoadingIndicator = true;
 		this.autoCollapseTabLinks = true;
@@ -269,29 +287,42 @@ var TabsComponent = class TabsComponent {
 		this.onModelChange = new EventEmitter();
 		this.tabLinksOpenedChange = new EventEmitter();
 		this.activeTabChange = new EventEmitter();
-		this.errorIconVisibleList = [];
 		this.TabLayout = TabLayout;
-		this.currentZoomLevel = ZoomLevel.none;
 		this.ZoomLevel = ZoomLevel;
 		this.tabLinksOpened = false;
-		this.activeTabStep = {};
 		this.awaitingActivePageOnLoad$ = new ReplaySubject(1);
 		this.componentAfterViewInit$ = new Subject();
 		this.subscriptions = new Subscription();
-		this.errorActivatingStep = false;
 		this.stepsValidationMap = /* @__PURE__ */ new Map();
-		this.subscriptions.add(modelMgr.loading$.pipe(debounceTime(10)).subscribe((loading) => this.loading = loading));
+		this.#loading = signal(false, ...ngDevMode ? [{ debugName: "#loading" }] : /* istanbul ignore next */ []);
+		this.#steps = signal([], {
+			...ngDevMode ? { debugName: "#steps" } : /* istanbul ignore next */ {},
+			equal: () => false
+		});
+		this.#activeTabStep = signal({}, ...ngDevMode ? [{ debugName: "#activeTabStep" }] : /* istanbul ignore next */ []);
+		this.#errorIconVisibleList = signal([], ...ngDevMode ? [{ debugName: "#errorIconVisibleList" }] : /* istanbul ignore next */ []);
+		this.#errorActivatingStep = signal(false, ...ngDevMode ? [{ debugName: "#errorActivatingStep" }] : /* istanbul ignore next */ []);
+		this.#validating = signal(false, ...ngDevMode ? [{ debugName: "#validating" }] : /* istanbul ignore next */ []);
+		this.managerLoading = toSignal(modelMgr.loading$.pipe(debounceTime(10)), { initialValue: false });
+		this.zoomLevel = zoomLevelOf(zoomLevelService);
+		this.subscriptions.add(relevanceService.onStepRelevanceChange$().subscribe(() => this.#steps.set(this.#steps())));
 		this.subscriptions.add(modelMgr.onModelChange$.subscribe((changes) => {
 			this.onModelChange.emit(changes);
 		}));
 	}
+	get loading() {
+		return this.#loading();
+	}
+	set loading(loading) {
+		this.#loading.set(loading);
+	}
 	get tabs() {
-		return this.steps;
+		return this.#steps();
 	}
 	set tabs(steps) {
 		this.relevanceService.steps = steps;
 		this.relevanceService.checkComplete$().pipe(take(1)).subscribe((checkedSteps) => {
-			this.steps = checkedSteps;
+			this.#steps.set(checkedSteps);
 			this.activateFirstTab();
 			this.modelMgr.steps = checkedSteps;
 			this.onStepsOrModelChange();
@@ -306,13 +337,28 @@ var TabsComponent = class TabsComponent {
 		this.onStepsOrModelChange();
 	}
 	get tabsInternal() {
-		return this.steps;
+		return this.#steps();
+	}
+	get activeTabStep() {
+		return this.#activeTabStep();
+	}
+	set activeTabStep(step) {
+		this.#activeTabStep.set(step);
+	}
+	get errorIconVisibleList() {
+		return this.#errorIconVisibleList();
+	}
+	set errorIconVisibleList(list) {
+		this.#errorIconVisibleList.set(list);
 	}
 	get isLoading() {
-		return this.loading || this.relevanceService.loading || !!this.pagesContainers && this.pagesContainers.some((value) => !!value.step.modelInstance && !!value.step.modelInstance.loading);
+		return this.busy || this.relevanceService.loading || !!this.pagesContainers && this.pagesContainers.some((value) => !!value.step.modelInstance && !!value.step.modelInstance.loading);
 	}
 	get showTabNav() {
 		return this.showTabLinks && (this.showAppfxTabLinks ? this.tabLinksOpened : true);
+	}
+	get currentZoomLevel() {
+		return this.zoomLevel() ?? ZoomLevel.none;
 	}
 	get showTabContent() {
 		return !this.tabLinksOpened;
@@ -323,13 +369,10 @@ var TabsComponent = class TabsComponent {
 	get isReady() {
 		let hasIncompletePage = false;
 		if (this.pagesContainers) hasIncompletePage = this.pagesContainers.some((p) => !p.readyToComplete);
-		return !(hasIncompletePage || this.isLoading || this.errorActivatingStep);
+		return !(hasIncompletePage || this.isLoading || this.#errorActivatingStep());
 	}
-	ngOnInit() {
-		if (this.zoomLevelService) this.subscriptions.add(this.zoomLevelService.onChange.subscribe((level) => {
-			this.currentZoomLevel = level;
-			this.cdr.detectChanges();
-		}));
+	get busy() {
+		return this.loading || this.#validating() || this.managerLoading();
 	}
 	ngOnChanges(changes) {
 		if (changes.tabLayout) {
@@ -346,7 +389,7 @@ var TabsComponent = class TabsComponent {
 	}
 	ngAfterContentInit() {
 		this.subscriptions.add(combineLatest([this.componentAfterViewInit$, this.awaitingActivePageOnLoad$]).pipe(filter(() => !!this.pagesContainers), switchMap(([, pendingStep]) => this.modelMgr.injectPropertiesToPendingStep(pendingStep))).subscribe((result) => {
-			this.errorActivatingStep = !!result.error;
+			this.#errorActivatingStep.set(!!result.error);
 			this.activateStep(result);
 		}));
 	}
@@ -365,44 +408,42 @@ var TabsComponent = class TabsComponent {
 		this.tabLinksOpenedChange.emit(this.tabLinksOpened);
 		if (isStepActive) {
 			this.activeTabChange.emit(step);
-			const previousStep = this.activeTabStep;
+			const previousStep = this.#activeTabStep();
 			this.validateStep(previousStep).pipe(tap(() => this.modelMgr.ejectPropertiesFromCurrentStep(previousStep)), take(1)).subscribe(() => {
-				this.activeTabStep = step;
-				this.awaitingActivePageOnLoad$.next(this.activeTabStep);
+				this.#activeTabStep.set(step);
+				this.awaitingActivePageOnLoad$.next(step);
 			});
 		}
 	}
 	validateActiveTab$() {
-		return this.validateStep(this.activeTabStep).pipe(tap(() => this.modelMgr.ejectPropertiesFromCurrentStep(this.activeTabStep)), switchMap((validationResult) => {
+		return this.validateStep(this.#activeTabStep()).pipe(tap(() => this.modelMgr.ejectPropertiesFromCurrentStep(this.#activeTabStep())), switchMap((validationResult) => {
 			return this.disableTabsContent ? of(true) : of(validationResult);
 		}));
 	}
 	validate$() {
 		return this.validateActiveTab$().pipe(switchMap(() => {
 			const stepsValidate$ = this.disableTabsContent ? [of(true)] : Array.from(this.stepsValidationMap.values());
-			this.loading = this.showLoadingIndicator;
+			this.#validating.set(this.showLoadingIndicator);
 			return combineLatest(stepsValidate$).pipe(map((values) => {
 				if (this.disableTabsContent) return true;
 				return values.every((value) => value);
 			}), tap((isValid) => {
-				this.loading = false;
+				this.#validating.set(false);
 				if (!isValid) this.navigateToTabWithErrors();
 			}));
 		}));
 	}
 	activateFirstTab() {
-		if (this.steps?.length) {
-			const firstNotSkippedStepIndex = this.steps.findIndex((item) => !item.isSkipped);
-			if (firstNotSkippedStepIndex !== -1) {
-				this.steps[firstNotSkippedStepIndex].instantiateLazy = false;
-				this.activeTabStep = this.steps[firstNotSkippedStepIndex];
-				this.activeTabChange.emit(this.activeTabStep);
-			}
+		const firstTab = this.#steps().find((item) => !item.isSkipped);
+		if (firstTab) {
+			firstTab.instantiateLazy = false;
+			this.#activeTabStep.set(firstTab);
+			this.activeTabChange.emit(firstTab);
 		}
 	}
 	navigateToTabWithErrors() {
 		if (!this.pagesContainers) return;
-		const activeStepIndex = this.tabs.indexOf(this.activeTabStep);
+		const activeStepIndex = this.tabs.indexOf(this.#activeTabStep());
 		if (activeStepIndex !== -1 && this.errorIconVisibleList[activeStepIndex]) return;
 		const firstStepWithErrorsIndex = this.errorIconVisibleList.findIndex((value) => value);
 		if (firstStepWithErrorsIndex === -1) return;
@@ -429,17 +470,17 @@ var TabsComponent = class TabsComponent {
 			const pageIndex = this.tabs.indexOf(step);
 			const validate$ = pageToValidate.onCommit().pipe(shareReplay(1));
 			this.stepsValidationMap.set(step, validate$);
-			this.loading = true;
+			this.#validating.set(true);
 			return validate$.pipe(tap((success) => {
-				this.errorIconVisibleList[pageIndex] = !success;
-				this.loading = false;
+				this.#errorIconVisibleList.update((list) => Object.assign([...list], { [pageIndex]: !success }));
+				this.#validating.set(false);
 			}));
 		}
 		return of(true);
 	}
 	onStepsOrModelChange() {
-		if (!this.activeTabStep || !this.model) return;
-		this.awaitingActivePageOnLoad$.next(this.activeTabStep);
+		if (!this.#activeTabStep() || !this.model) return;
+		this.awaitingActivePageOnLoad$.next(this.#activeTabStep());
 	}
 	unsubscribeRetry() {
 		if (this.retrySubscription && !this.retrySubscription.closed) this.retrySubscription.unsubscribe();
@@ -476,11 +517,11 @@ var TabsComponent = class TabsComponent {
 			selector: "appfx-tabs",
 			inputs: {
 				disableTabsContent: "disableTabsContent",
-				loading: "loading",
 				tabLayout: "tabLayout",
 				showLoadingIndicator: "showLoadingIndicator",
 				autoCollapseTabLinks: "autoCollapseTabLinks",
 				showTabLinks: "showTabLinks",
+				loading: "loading",
 				tabs: "tabs",
 				model: "model"
 			},
@@ -489,7 +530,7 @@ var TabsComponent = class TabsComponent {
 				tabLinksOpenedChange: "tabLinksOpenedChange",
 				activeTabChange: "activeTabChange"
 			},
-			host: { properties: { "class.loading": "this.loading" } },
+			host: { properties: { "class.loading": "this.busy" } },
 			providers: [RelevanceService, WorkflowModelManager],
 			viewQueries: [{
 				propertyName: "pagesContainers",
@@ -502,7 +543,7 @@ var TabsComponent = class TabsComponent {
 			}],
 			usesOnChanges: true,
 			ngImport: i0,
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<div\n  class=\"appfx-tabs\"\n  [class.div-disabled]=\"isLoading\"\n  [ngClass]=\"tabLayout\"\n  [class.show-tab-nav]=\"showTabNav\"\n  [class.show-tab-content]=\"!tabLinksOpened\"\n>\n  <appfx-tab-links\n    #appfxTabLinks\n    *ngIf=\"showAppfxTabLinks\"\n    [(opened)]=\"tabLinksOpened\"\n    (openedChange)=\"tabLinksOpenedChange.emit($event)\"\n    [title]=\"activeTabStep.title\"\n  >\n  </appfx-tab-links>\n  <appfx-spinner\n    *ngIf=\"showLoadingIndicator && isLoading\"\n    [message]=\"workflowStrings.loading\"\n    [isModal]=\"false\"\n  ></appfx-spinner>\n  <clr-tabs\n    *ngIf=\"tabs\"\n    [clrLayout]=\"clrTabsLayout\"\n    appfxOverflowTabs\n    [ngClass]=\"{\n      'appfx-secondary-tabs': isSecondaryLayout,\n    }\"\n  >\n    <ng-container *ngFor=\"let step of tabsInternal; let stepIndex = index\">\n      <clr-tab\n        *ngIf=\"!step.isSkipped\"\n        appfxIfTabActive\n        [activeClass]=\"'activeTab'\"\n        [activateTab]=\"isTabActive(step)\"\n        (appfxIfTabActiveChange)=\"onStepActiveChange(step, $event)\"\n      >\n        <button\n          clrTabLink\n          [renderAsButton]=\"isSecondaryLayout\"\n          [ngClass]=\"{\n            'btn-primary': isSecondaryLayout && isTabActive(step),\n            'btn-sm appfx-tab-button': isSecondaryLayout,\n          }\"\n        >\n          {{ step.title }}\n          <clr-icon\n            *ngIf=\"errorIconVisibleList[stepIndex]\"\n            class=\"alert-icon\"\n            shape=\"exclamation-circle\"\n            status=\"danger\"\n            size=\"md\"\n          >\n          </clr-icon>\n        </button>\n        <clr-tab-content>\n          <appfx-step-container\n            [step]=\"step\"\n            [class.div-disabled]=\"disableTabsContent\"\n            class=\"content-container clr-flex-column\"\n          >\n          </appfx-step-container>\n        </clr-tab-content>\n      </clr-tab>\n    </ng-container>\n  </clr-tabs>\n</div>\n",
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<div\n  class=\"appfx-tabs\"\n  [class.div-disabled]=\"isLoading\"\n  [ngClass]=\"tabLayout\"\n  [class.show-tab-nav]=\"showTabNav\"\n  [class.show-tab-content]=\"!tabLinksOpened\"\n>\n  <appfx-tab-links\n    #appfxTabLinks\n    *ngIf=\"showAppfxTabLinks\"\n    [(opened)]=\"tabLinksOpened\"\n    (openedChange)=\"tabLinksOpenedChange.emit($event)\"\n    [title]=\"activeTabStep.title\"\n  >\n  </appfx-tab-links>\n  <appfx-spinner\n    *ngIf=\"showLoadingIndicator && isLoading\"\n    [message]=\"workflowStrings.loading\"\n    [isModal]=\"false\"\n  ></appfx-spinner>\n  <clr-tabs\n    *ngIf=\"tabs.length\"\n    [clrLayout]=\"clrTabsLayout\"\n    appfxOverflowTabs\n    [ngClass]=\"{\n      'appfx-secondary-tabs': isSecondaryLayout,\n    }\"\n  >\n    <ng-container *ngFor=\"let step of tabsInternal; let stepIndex = index\">\n      <clr-tab\n        *ngIf=\"!step.isSkipped\"\n        appfxIfTabActive\n        [activeClass]=\"'activeTab'\"\n        [activateTab]=\"isTabActive(step)\"\n        (appfxIfTabActiveChange)=\"onStepActiveChange(step, $event)\"\n      >\n        <button\n          clrTabLink\n          [renderAsButton]=\"isSecondaryLayout\"\n          [ngClass]=\"{\n            'btn-primary': isSecondaryLayout && isTabActive(step),\n            'btn-sm appfx-tab-button': isSecondaryLayout,\n          }\"\n        >\n          {{ step.title }}\n          <clr-icon\n            *ngIf=\"errorIconVisibleList[stepIndex]\"\n            class=\"alert-icon\"\n            shape=\"exclamation-circle\"\n            status=\"danger\"\n            size=\"md\"\n          >\n          </clr-icon>\n        </button>\n        <clr-tab-content>\n          <appfx-step-container\n            [step]=\"step\"\n            [class.div-disabled]=\"disableTabsContent\"\n            class=\"content-container clr-flex-column\"\n          >\n          </appfx-step-container>\n        </clr-tab-content>\n      </clr-tab>\n    </ng-container>\n  </clr-tabs>\n</div>\n",
 			styles: [".div-disabled{left:0;top:0;z-index:10;pointer-events:none;opacity:.5}:host{min-height:inherit;display:block}:host.loading{position:relative}:host ::ng-deep .tab-content{width:100%}:host ::ng-deep clr-tabs.appfx-secondary-tabs>ul.nav{gap:0;box-shadow:none}:host ::ng-deep clr-tabs.appfx-secondary-tabs>ul.nav li[role=presentation]:not(:first-of-type) button{border-top-left-radius:0;border-bottom-left-radius:0}:host ::ng-deep clr-tabs.appfx-secondary-tabs>ul.nav li[role=presentation]:not(:last-of-type) button{border-top-right-radius:0;border-bottom-right-radius:0}:host ::ng-deep clr-tabs.appfx-secondary-tabs>ul.nav [role=tab]{margin-left:0;margin-right:0}:host .appfx-tabs.show-tab-nav ::ng-deep .nav{display:flex}:host .appfx-tabs:not(.show-tab-nav) ::ng-deep .nav{display:none}:host .appfx-tabs appfx-step-container.content-container{width:100%}:host .appfx-tabs clr-tabs.tabs-vertical ::ng-deep>ul.nav button{white-space:normal;height:auto;line-height:1.2rem;min-height:1.8rem;border:none!important}\n", ":host .appfx-tabs.show-tab-content ::ng-deep .tab-content{display:flex}:host .appfx-tabs:not(.show-tab-content) ::ng-deep .tab-content{display:none}\n"],
 			dependencies: [
 				{
@@ -633,7 +674,7 @@ i0.ɵɵngDeclareClassMetadata({
 			changeDetection: ChangeDetectionStrategy.Eager,
 			standalone: false,
 			providers: [RelevanceService, WorkflowModelManager],
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<div\n  class=\"appfx-tabs\"\n  [class.div-disabled]=\"isLoading\"\n  [ngClass]=\"tabLayout\"\n  [class.show-tab-nav]=\"showTabNav\"\n  [class.show-tab-content]=\"!tabLinksOpened\"\n>\n  <appfx-tab-links\n    #appfxTabLinks\n    *ngIf=\"showAppfxTabLinks\"\n    [(opened)]=\"tabLinksOpened\"\n    (openedChange)=\"tabLinksOpenedChange.emit($event)\"\n    [title]=\"activeTabStep.title\"\n  >\n  </appfx-tab-links>\n  <appfx-spinner\n    *ngIf=\"showLoadingIndicator && isLoading\"\n    [message]=\"workflowStrings.loading\"\n    [isModal]=\"false\"\n  ></appfx-spinner>\n  <clr-tabs\n    *ngIf=\"tabs\"\n    [clrLayout]=\"clrTabsLayout\"\n    appfxOverflowTabs\n    [ngClass]=\"{\n      'appfx-secondary-tabs': isSecondaryLayout,\n    }\"\n  >\n    <ng-container *ngFor=\"let step of tabsInternal; let stepIndex = index\">\n      <clr-tab\n        *ngIf=\"!step.isSkipped\"\n        appfxIfTabActive\n        [activeClass]=\"'activeTab'\"\n        [activateTab]=\"isTabActive(step)\"\n        (appfxIfTabActiveChange)=\"onStepActiveChange(step, $event)\"\n      >\n        <button\n          clrTabLink\n          [renderAsButton]=\"isSecondaryLayout\"\n          [ngClass]=\"{\n            'btn-primary': isSecondaryLayout && isTabActive(step),\n            'btn-sm appfx-tab-button': isSecondaryLayout,\n          }\"\n        >\n          {{ step.title }}\n          <clr-icon\n            *ngIf=\"errorIconVisibleList[stepIndex]\"\n            class=\"alert-icon\"\n            shape=\"exclamation-circle\"\n            status=\"danger\"\n            size=\"md\"\n          >\n          </clr-icon>\n        </button>\n        <clr-tab-content>\n          <appfx-step-container\n            [step]=\"step\"\n            [class.div-disabled]=\"disableTabsContent\"\n            class=\"content-container clr-flex-column\"\n          >\n          </appfx-step-container>\n        </clr-tab-content>\n      </clr-tab>\n    </ng-container>\n  </clr-tabs>\n</div>\n",
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<div\n  class=\"appfx-tabs\"\n  [class.div-disabled]=\"isLoading\"\n  [ngClass]=\"tabLayout\"\n  [class.show-tab-nav]=\"showTabNav\"\n  [class.show-tab-content]=\"!tabLinksOpened\"\n>\n  <appfx-tab-links\n    #appfxTabLinks\n    *ngIf=\"showAppfxTabLinks\"\n    [(opened)]=\"tabLinksOpened\"\n    (openedChange)=\"tabLinksOpenedChange.emit($event)\"\n    [title]=\"activeTabStep.title\"\n  >\n  </appfx-tab-links>\n  <appfx-spinner\n    *ngIf=\"showLoadingIndicator && isLoading\"\n    [message]=\"workflowStrings.loading\"\n    [isModal]=\"false\"\n  ></appfx-spinner>\n  <clr-tabs\n    *ngIf=\"tabs.length\"\n    [clrLayout]=\"clrTabsLayout\"\n    appfxOverflowTabs\n    [ngClass]=\"{\n      'appfx-secondary-tabs': isSecondaryLayout,\n    }\"\n  >\n    <ng-container *ngFor=\"let step of tabsInternal; let stepIndex = index\">\n      <clr-tab\n        *ngIf=\"!step.isSkipped\"\n        appfxIfTabActive\n        [activeClass]=\"'activeTab'\"\n        [activateTab]=\"isTabActive(step)\"\n        (appfxIfTabActiveChange)=\"onStepActiveChange(step, $event)\"\n      >\n        <button\n          clrTabLink\n          [renderAsButton]=\"isSecondaryLayout\"\n          [ngClass]=\"{\n            'btn-primary': isSecondaryLayout && isTabActive(step),\n            'btn-sm appfx-tab-button': isSecondaryLayout,\n          }\"\n        >\n          {{ step.title }}\n          <clr-icon\n            *ngIf=\"errorIconVisibleList[stepIndex]\"\n            class=\"alert-icon\"\n            shape=\"exclamation-circle\"\n            status=\"danger\"\n            size=\"md\"\n          >\n          </clr-icon>\n        </button>\n        <clr-tab-content>\n          <appfx-step-container\n            [step]=\"step\"\n            [class.div-disabled]=\"disableTabsContent\"\n            class=\"content-container clr-flex-column\"\n          >\n          </appfx-step-container>\n        </clr-tab-content>\n      </clr-tab>\n    </ng-container>\n  </clr-tabs>\n</div>\n",
 			styles: [".div-disabled{left:0;top:0;z-index:10;pointer-events:none;opacity:.5}:host{min-height:inherit;display:block}:host.loading{position:relative}:host ::ng-deep .tab-content{width:100%}:host ::ng-deep clr-tabs.appfx-secondary-tabs>ul.nav{gap:0;box-shadow:none}:host ::ng-deep clr-tabs.appfx-secondary-tabs>ul.nav li[role=presentation]:not(:first-of-type) button{border-top-left-radius:0;border-bottom-left-radius:0}:host ::ng-deep clr-tabs.appfx-secondary-tabs>ul.nav li[role=presentation]:not(:last-of-type) button{border-top-right-radius:0;border-bottom-right-radius:0}:host ::ng-deep clr-tabs.appfx-secondary-tabs>ul.nav [role=tab]{margin-left:0;margin-right:0}:host .appfx-tabs.show-tab-nav ::ng-deep .nav{display:flex}:host .appfx-tabs:not(.show-tab-nav) ::ng-deep .nav{display:none}:host .appfx-tabs appfx-step-container.content-container{width:100%}:host .appfx-tabs clr-tabs.tabs-vertical ::ng-deep>ul.nav button{white-space:normal;height:auto;line-height:1.2rem;min-height:1.8rem;border:none!important}\n", ":host .appfx-tabs.show-tab-content ::ng-deep .tab-content{display:flex}:host .appfx-tabs:not(.show-tab-content) ::ng-deep .tab-content{display:none}\n"]
 		}]
 	}],
@@ -650,10 +691,6 @@ i0.ɵɵngDeclareClassMetadata({
 	],
 	propDecorators: {
 		disableTabsContent: [{ type: Input }],
-		loading: [{ type: Input }, {
-			type: HostBinding,
-			args: ["class.loading"]
-		}],
 		tabLayout: [{ type: Input }],
 		showLoadingIndicator: [{ type: Input }],
 		autoCollapseTabLinks: [{ type: Input }],
@@ -669,8 +706,13 @@ i0.ɵɵngDeclareClassMetadata({
 			type: ViewChildren,
 			args: [ClrTabLink]
 		}],
+		loading: [{ type: Input }],
 		tabs: [{ type: Input }],
-		model: [{ type: Input }]
+		model: [{ type: Input }],
+		busy: [{
+			type: HostBinding,
+			args: ["class.loading"]
+		}]
 	}
 });
 const components = [

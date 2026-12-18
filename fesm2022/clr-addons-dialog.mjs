@@ -186,11 +186,11 @@ var DialogComponent = class DialogComponent {
 					selector: "appfx-tabs",
 					inputs: [
 						"disableTabsContent",
-						"loading",
 						"tabLayout",
 						"showLoadingIndicator",
 						"autoCollapseTabLinks",
 						"showTabLinks",
+						"loading",
 						"tabs",
 						"model"
 					],

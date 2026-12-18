@@ -29,6 +29,9 @@ export declare class WorkflowConfigurationService {
   static ɵfac: i0.ɵɵFactoryDeclaration<WorkflowConfigurationService, never>;
   static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
+/**
+ * Errors, warnings and infos of a step. Assigning a new list notifies the views that show it.
+ */
 export declare class StepValidationState {
   #private;
   constructor(errors?: string[], warnings?: string[], infos?: string[]);
@@ -923,9 +926,13 @@ export interface CloseHandler {
 }
 export declare class RelevanceService {
   #private;
-  loading: boolean;
   private isRelevantSubs;
   private stepRelevanceChange$;
+  /**
+   * True while a relevance check is in progress.
+   */
+  get loading(): boolean;
+  set loading(loading: boolean);
   /**
    * Workflow steps.
    */

@@ -52,13 +52,15 @@ export declare class IfTabActiveDirective implements OnInit, OnDestroy {
   }, never, never, false, never>;
 }
 export declare class TabLinksComponent {
+  #private;
   workflowStrings: WorkflowStrings;
-  private cdr;
-  opened: boolean;
-  title?: string;
   openedChange: EventEmitter<boolean>;
   currentZoomLevel: ZoomLevel;
-  constructor(workflowStrings: WorkflowStrings, cdr: ChangeDetectorRef);
+  constructor(workflowStrings: WorkflowStrings);
+  get opened(): boolean;
+  set opened(opened: boolean);
+  get title(): string | undefined;
+  set title(title: string | undefined);
   changeOpened(opened: boolean): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<TabLinksComponent, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<TabLinksComponent, "appfx-tab-links", never, {
@@ -89,17 +91,15 @@ export declare class TabLinksComponent {
  *             [model]="tabsModel">
  * </appfx-tabs>
  */
-export declare class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterContentInit, OnDestroy {
+export declare class TabsComponent implements OnChanges, AfterViewInit, AfterContentInit, OnDestroy {
+  #private;
   modelMgr: WorkflowModelManager;
   private relevanceService;
   private cdr;
   workflowStrings: WorkflowStrings;
   configService: WorkflowConfigurationService;
-  private zoomLevelService?;
   /** Disable the content of the tabs. */
   disableTabsContent: boolean;
-  /** Display loading indicator. */
-  loading: boolean;
   /** The tabs layout. Defaults to horizontal. */
   tabLayout: TabLayout;
   /** Set to false to suppress the loading indicator; check {@link isLoading} instead. */
@@ -113,26 +113,26 @@ export declare class TabsComponent implements OnInit, OnChanges, AfterViewInit, 
   tabLinksOpenedChange: EventEmitter<boolean>;
   /** Emits with the activated step when the active tab changes. */
   activeTabChange: EventEmitter<Step>;
-  errorIconVisibleList: boolean[];
   clrTabsLayout: TabLayout;
   TabLayout: typeof TabLayout;
-  currentZoomLevel: ZoomLevel;
   ZoomLevel: typeof ZoomLevel;
   tabLinksOpened: boolean;
-  activeTabStep: Step;
   isVerticalLayout: boolean;
   isSecondaryLayout: boolean;
   private pagesContainers;
   private tabLinks;
-  private steps;
   private tabsModel;
   private awaitingActivePageOnLoad$;
   private componentAfterViewInit$;
   private subscriptions;
-  private errorActivatingStep;
   private retrySubscription?;
   private stepsValidationMap;
-  constructor(modelMgr: WorkflowModelManager, relevanceService: RelevanceService, cdr: ChangeDetectorRef, workflowStrings: WorkflowStrings, configService: WorkflowConfigurationService, zoomLevelService?: ZoomLevelService | undefined);
+  private readonly managerLoading;
+  private readonly zoomLevel;
+  constructor(modelMgr: WorkflowModelManager, relevanceService: RelevanceService, cdr: ChangeDetectorRef, workflowStrings: WorkflowStrings, configService: WorkflowConfigurationService, zoomLevelService?: ZoomLevelService);
+  /** Shows the loading indicator while true. The component never changes it; `isLoading` also covers its own loading. */
+  get loading(): boolean;
+  set loading(loading: boolean);
   get tabs(): Step[];
   set tabs(steps: Step[]);
   /**
@@ -142,12 +142,20 @@ export declare class TabsComponent implements OnInit, OnChanges, AfterViewInit, 
   get model(): WorkflowModel;
   set model(tabsModel: WorkflowModel);
   get tabsInternal(): StepInternal[];
+  /** The step of the active tab. */
+  get activeTabStep(): Step;
+  set activeTabStep(step: Step);
+  /** Per tab: true when its last validation failed. Assign a new array: changing it in place does not render. */
+  get errorIconVisibleList(): boolean[];
+  set errorIconVisibleList(list: boolean[]);
   get isLoading(): boolean;
   get showTabNav(): boolean;
+  get currentZoomLevel(): ZoomLevel;
   get showTabContent(): boolean;
   get showAppfxTabLinks(): boolean;
   get isReady(): boolean;
-  ngOnInit(): void;
+  /** True while the tabs, the workflow model or a tab validation is loading. */
+  protected get busy(): boolean;
   ngOnChanges(changes: SimpleChanges): void;
   ngAfterViewInit(): void;
   ngAfterContentInit(): void;
@@ -175,10 +183,6 @@ export declare class TabsComponent implements OnInit, OnChanges, AfterViewInit, 
       "alias": "disableTabsContent";
       "required": false;
     };
-    "loading": {
-      "alias": "loading";
-      "required": false;
-    };
     "tabLayout": {
       "alias": "tabLayout";
       "required": false;
@@ -193,6 +197,10 @@ export declare class TabsComponent implements OnInit, OnChanges, AfterViewInit, 
     };
     "showTabLinks": {
       "alias": "showTabLinks";
+      "required": false;
+    };
+    "loading": {
+      "alias": "loading";
       "required": false;
     };
     "tabs": {

@@ -152,10 +152,6 @@ export declare class StepperComponent implements OnDestroy, AfterViewInit, After
   private readonly cdr;
   private readonly summaryService;
   /**
-   * Display loading indicator.
-   */
-  loading: boolean;
-  /**
    * If set to true, the Next button will use the primary (solid) button style.
    * Defaults to false to maintain backward compatibility for existing consumers.
    */
@@ -189,15 +185,16 @@ export declare class StepperComponent implements OnDestroy, AfterViewInit, After
   stepPanelOverriddenStrings: Partial<ClrCommonStrings>;
   private pagesContainers;
   private stepperPanels;
-  private activeStep;
-  private activePage;
   private awaitingWizardPageOnLoad$;
   private componentAfterViewInit$;
   private readonly subscriptions;
   private retrySubscription?;
   private stepperService;
-  private errorActivatingStep;
+  private readonly managerLoading;
   constructor(stateService: StepperStateService, workflowStrings: WorkflowStrings, modelMgr: WorkflowModelManager, relevanceService: RelevanceService, formBuilder: UntypedFormBuilder, cdr: ChangeDetectorRef, summaryService: SummaryService);
+  /** Shows the loading indicator while true. The component never changes it; `isLoading` also covers its own loading. */
+  get loading(): boolean;
+  set loading(loading: boolean);
   /**
    * The descriptions of the pages that are visualized.
    */
@@ -285,10 +282,6 @@ export declare class StepperComponent implements OnDestroy, AfterViewInit, After
   private getFormGroupNameForStep;
   static ɵfac: i0.ɵɵFactoryDeclaration<StepperComponent, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<StepperComponent, "appfx-stepper", never, {
-    "loading": {
-      "alias": "loading";
-      "required": false;
-    };
     "usePrimaryNextButton": {
       "alias": "usePrimaryNextButton";
       "required": false;
@@ -299,6 +292,10 @@ export declare class StepperComponent implements OnDestroy, AfterViewInit, After
     };
     "showCancelButton": {
       "alias": "showCancelButton";
+      "required": false;
+    };
+    "loading": {
+      "alias": "loading";
       "required": false;
     };
     "steps": {

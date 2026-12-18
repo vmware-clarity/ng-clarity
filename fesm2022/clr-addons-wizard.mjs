@@ -1,7 +1,7 @@
 import * as i2$1 from "@angular/common";
 import { CommonModule } from "@angular/common";
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Inject, Input, NgModule, Optional, Output, ViewChild, ViewChildren } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Inject, Input, NgModule, Optional, Output, ViewChild, ViewChildren, signal } from "@angular/core";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import * as i1$1 from "@clr/addons/property-view";
 import { PropertyViewBuilder, PropertyViewModule } from "@clr/addons/property-view";
@@ -11,7 +11,8 @@ import * as i3 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, dotCircleIcon } from "@clr/angular/icon";
 import * as i2 from "@clr/angular/wizard";
 import { ClrWizardModule } from "@clr/angular/wizard";
-import { ZoomLevel, ZoomLevelService } from "@clr/addons/a11y";
+import { toSignal } from "@angular/core/rxjs-interop";
+import { ZoomLevel, ZoomLevelService, zoomLevelOf } from "@clr/addons/a11y";
 import { WorkflowStrings } from "@clr/addons/workflow/strings";
 import { ReplaySubject, Subject, Subscription, combineLatest, of } from "rxjs";
 import { filter, map, switchMap, take, tap } from "rxjs/operators";
@@ -51,7 +52,7 @@ var SummaryComponent = class SummaryComponent {
 					"ngIfElse"
 				]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -63,7 +64,7 @@ i0.ɵɵngDeclareClassMetadata({
 	decorators: [{
 		type: Component,
 		args: [{
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			selector: "appfx-summary",
 			standalone: false,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<appfx-property-view *ngIf=\"model?.data\" [data]=\"model.data\"></appfx-property-view>\n",
@@ -77,7 +78,14 @@ var SummaryModel = class {
 	}
 };
 var WizardComponent = class WizardComponent {
+	#loading;
 	#pages;
+	#activeStep;
+	#activePage;
+	#activeStepIndex;
+	#footerComponentInputs;
+	#errorActivatingStep;
+	#busy;
 	#opened;
 	#wizardModel;
 	constructor(cdr, modelMgr, relevanceService, configService, workflowStrings, zoomLevelService, openModalComponent) {
@@ -86,8 +94,6 @@ var WizardComponent = class WizardComponent {
 		this.relevanceService = relevanceService;
 		this.configService = configService;
 		this.workflowStrings = workflowStrings;
-		this.zoomLevelService = zoomLevelService;
-		this.loading = false;
 		this.size = "lg";
 		this.openedChange = new EventEmitter();
 		this.onModelChange = new EventEmitter();
@@ -95,18 +101,36 @@ var WizardComponent = class WizardComponent {
 		this.onClose = new EventEmitter();
 		this.ZoomLevel = ZoomLevel;
 		this.showNav = false;
-		this.activeStepIndex = 1;
 		this.closeHandlerValidationState = new StepValidationState();
 		this.awaitingWizardPageOnLoad$ = new ReplaySubject(Infinity);
 		this.componentAfterViewInit$ = new Subject();
 		this.subscriptions = new Subscription();
-		this.errorActivatingStep = false;
+		this.#loading = signal(false, ...ngDevMode ? [{ debugName: "#loading" }] : /* istanbul ignore next */ []);
+		this.#pages = signal([], {
+			...ngDevMode ? { debugName: "#pages" } : /* istanbul ignore next */ {},
+			equal: () => false
+		});
+		this.#activeStep = signal(void 0, ...ngDevMode ? [{ debugName: "#activeStep" }] : /* istanbul ignore next */ []);
+		this.#activePage = signal(void 0, ...ngDevMode ? [{ debugName: "#activePage" }] : /* istanbul ignore next */ []);
+		this.#activeStepIndex = signal(1, ...ngDevMode ? [{ debugName: "#activeStepIndex" }] : /* istanbul ignore next */ []);
+		this.#footerComponentInputs = signal({}, ...ngDevMode ? [{ debugName: "#footerComponentInputs" }] : /* istanbul ignore next */ []);
+		this.#errorActivatingStep = signal(false, ...ngDevMode ? [{ debugName: "#errorActivatingStep" }] : /* istanbul ignore next */ []);
+		this.#busy = signal(false, ...ngDevMode ? [{ debugName: "#busy" }] : /* istanbul ignore next */ []);
 		this.#opened = true;
 		if (openModalComponent === false) throw new Error("AppFx Wizard must be opened using ModalService.openModalComponent method.");
+		this.managerLoading = toSignal(modelMgr.loading$, { initialValue: false });
+		this.zoomLevel = zoomLevelOf(zoomLevelService);
+		this.subscriptions.add(relevanceService.onStepRelevanceChange$().subscribe(() => this.#pages.set(this.#pages())));
 		ClarityIcons.addIcons(dotCircleIcon);
 	}
+	get loading() {
+		return this.#loading();
+	}
+	set loading(loading) {
+		this.#loading.set(loading);
+	}
 	get pages() {
-		return this.#pages;
+		return this.#pages();
 	}
 	set pages(value) {
 		if (value && value.some((step) => !!step.summary)) {
@@ -117,13 +141,28 @@ var WizardComponent = class WizardComponent {
 		}
 		this.relevanceService.steps = value;
 		this.subscriptions.add(this.relevanceService.checkComplete$().pipe(take(1)).subscribe((steps) => {
-			this.#pages = steps;
+			this.#pages.set(steps);
 			this.modelMgr.steps = steps;
 			this.recalculateSummaryPageSkipState();
 		}));
 	}
+	get currentZoomLevel() {
+		return this.zoomLevel();
+	}
 	get pagesInternal() {
-		return this.#pages;
+		return this.#pages();
+	}
+	get footerComponentInputs() {
+		return this.#footerComponentInputs();
+	}
+	set footerComponentInputs(inputs) {
+		this.#footerComponentInputs.set(inputs);
+	}
+	get activeStepIndex() {
+		return this.#activeStepIndex();
+	}
+	set activeStepIndex(index) {
+		this.#activeStepIndex.set(index);
 	}
 	get wizardModel() {
 		return this.#wizardModel;
@@ -141,43 +180,37 @@ var WizardComponent = class WizardComponent {
 		this.openedChange.next(value);
 	}
 	get isLoading() {
-		return this.loading || this.relevanceService.loading || !!this.pagesContainers && this.pagesContainers.some((value) => !!value.step.modelInstance && !!value.step.modelInstance.loading);
+		return this.loading || this.#busy() || this.managerLoading() || this.relevanceService.loading || !!this.pagesContainers && this.pagesContainers.some((value) => !!value.step.modelInstance && !!value.step.modelInstance.loading);
 	}
 	get pageProgressDetails() {
-		return this.activeStep?.modelInstance?.progressStatus || "";
+		return this.#activeStep()?.modelInstance?.progressStatus || "";
 	}
 	get showProgressCancelButton() {
-		return typeof this.activeStep?.modelInstance?.cancelableValidation?.cancelValidation === "function";
+		return typeof this.#activeStep()?.modelInstance?.cancelableValidation?.cancelValidation === "function";
 	}
 	get cancelValidationButtonLabel() {
-		return this.activeStep?.modelInstance?.cancelableValidation?.cancelButtonLabel || "";
+		return this.#activeStep()?.modelInstance?.cancelableValidation?.cancelButtonLabel || "";
 	}
 	get isSignPostOpen() {
 		return !!(this.debugPopup && this.debugPopup.isOpen);
 	}
 	get isNextButtonDisabled() {
-		return this.isLoading || this.errorActivatingStep || (this.activePage ? !this.activePage.readyToComplete : false);
+		const activePage = this.#activePage();
+		return this.isLoading || this.#errorActivatingStep() || (activePage ? !activePage.readyToComplete : false);
 	}
 	cancelPageValidation() {
-		if (typeof this.activeStep?.modelInstance?.cancelableValidation?.cancelValidation === "function") this.activeStep?.modelInstance?.cancelableValidation.cancelValidation();
+		const cancelableValidation = this.#activeStep()?.modelInstance?.cancelableValidation;
+		if (typeof cancelableValidation?.cancelValidation === "function") cancelableValidation.cancelValidation();
 	}
 	ngOnInit() {
 		this.subscriptions.add(this.modelMgr.onModelChange$.subscribe((changes) => {
 			this.onModelChange.emit(changes);
 			this.invalidateNextSteps();
 		}));
-		this.subscriptions.add(this.modelMgr.loading$.subscribe((loading) => {
-			this.loading = loading;
-			this.cdr.detectChanges();
-		}));
-		if (this.zoomLevelService) this.subscriptions.add(this.zoomLevelService.onChange.subscribe((level) => {
-			this.currentZoomLevel = level;
-			this.cdr.detectChanges();
-		}));
 	}
 	ngOnDestroy() {
 		this.pages = [];
-		this.activeStep = void 0;
+		this.#activeStep.set(void 0);
 		this.subscriptions.unsubscribe();
 		this.unsubscribeRetry();
 		this.relevanceService.destroy();
@@ -190,7 +223,7 @@ var WizardComponent = class WizardComponent {
 	}
 	ngAfterContentInit() {
 		this.subscriptions.add(combineLatest([this.componentAfterViewInit$, this.awaitingWizardPageOnLoad$]).pipe(filter(() => !!this.pagesContainers), switchMap(([, pendingStep]) => this.modelMgr.injectPropertiesToPendingStep(pendingStep))).subscribe((result) => {
-			this.errorActivatingStep = !!result.error;
+			this.#errorActivatingStep.set(!!result.error);
 			this.activatePendingContainer(result);
 		}));
 	}
@@ -212,44 +245,41 @@ var WizardComponent = class WizardComponent {
 	}
 	onWizardBack() {
 		if (!this.wizard) return;
-		if (this.activeStep && this.activeStep.modelInstance) this.activeStep.modelInstance.loading = false;
+		const activeStep = this.#activeStep();
+		if (activeStep?.modelInstance) activeStep.modelInstance.loading = false;
 		this.wizard.navService.previous();
 	}
 	openStepNavPanel() {
 		this.showNav = true;
 	}
 	subscribeForFinishHandler(finish$) {
-		this.loading = true;
+		this.#busy.set(true);
 		finish$.subscribe({
 			error: (error) => {
-				this.loading = false;
+				this.#busy.set(false);
 				if (error !== preventDisplayingWizardError) this.closeHandlerValidationState.errors = [formatError(error).data.message || this.workflowStrings.defaultWizardSubmitError];
-				this.cdr.markForCheck();
 			},
 			complete: () => {
-				this.loading = false;
+				this.#busy.set(false);
 				this.closeHandlerValidationState.errors = [];
 				this.onFinish.emit();
 				this.wizard.forceFinish();
 				this.closeWizard(Reason.finish);
-				this.cdr.markForCheck();
 			}
 		});
 	}
 	subscribeForCloseHandler(close$) {
-		this.loading = true;
+		this.#busy.set(true);
 		close$.subscribe({
 			error: (error) => {
-				this.loading = false;
+				this.#busy.set(false);
 				if (error !== preventDisplayingWizardError) this.closeHandlerValidationState.errors = [formatError(error).data.message || this.workflowStrings.defaultWizardSubmitError];
-				this.cdr.markForCheck();
 			},
 			complete: () => {
-				this.loading = false;
+				this.#busy.set(false);
 				this.closeHandlerValidationState.errors = [];
 				this.wizard.close();
 				this.closeWizard(Reason.cancel);
-				this.cdr.markForCheck();
 			}
 		});
 	}
@@ -267,7 +297,7 @@ var WizardComponent = class WizardComponent {
 				const propertyViewModel = propertyViewModelBuilder.build();
 				const categoryBuilder = propertyViewModelBuilder.generateAllCategory("");
 				const category = categoryBuilder.build();
-				category.content = this.#pages.flatMap((step) => !step.isSkipped && step.summary ? [step.summary(categoryBuilder.section(step.title).title(step.navTitle || step.title), step.modelInstance)] : []);
+				category.content = this.#pages().flatMap((step) => !step.isSkipped && step.summary ? [step.summary(categoryBuilder.section(step.title).title(step.navTitle || step.title), step.modelInstance)] : []);
 				propertyViewModel.categories = [category];
 				summaryModel.data = propertyViewModel;
 				return summaryModel;
@@ -278,18 +308,19 @@ var WizardComponent = class WizardComponent {
 		steps.push(this.summaryStep);
 	}
 	commitActiveStep() {
-		if (!this.activePage) return of(false);
-		this.loading = true;
-		return this.activePage.onCommit().pipe(switchMap((isValid) => {
+		const activePage = this.#activePage();
+		if (!activePage) return of(false);
+		this.#busy.set(true);
+		return activePage.onCommit().pipe(switchMap((isValid) => {
 			if (isValid) {
-				this.modelMgr.ejectPropertiesFromCurrentStep(this.activeStep);
+				this.modelMgr.ejectPropertiesFromCurrentStep(this.#activeStep());
 				return this.relevanceService.checkComplete$().pipe(map(() => {
 					return isValid;
 				}));
 			}
 			return of(isValid);
 		}), tap(() => {
-			this.loading = false;
+			this.#busy.set(false);
 			this.cdr.detectChanges();
 		}));
 	}
@@ -299,9 +330,9 @@ var WizardComponent = class WizardComponent {
 		if (pendingPage) {
 			if (result.error) this.retrySubscription = pendingPage.onRetry.pipe(take(1)).subscribe((step) => this.retryStepTransition(step));
 			else {
-				this.activeStep = result.pendingStep;
-				this.setActiveStepIndex();
-				this.activePage = this.pagesContainers.find((item) => item.step === this.activeStep);
+				this.#activeStep.set(result.pendingStep);
+				this.#activeStepIndex.set(this.visiblePageIndex(result.pendingStep) + 1);
+				this.#activePage.set(pendingPage);
 				this.updateFooterComponent();
 			}
 			pendingPage.onActivate(result.error, result.stepModelChanges, result.recreateComponent);
@@ -310,11 +341,11 @@ var WizardComponent = class WizardComponent {
 	}
 	updateFooterComponent() {
 		if (!this.footer?.componentClass) return;
-		this.footerComponentInputs = {
-			currentStep: this.activeStep,
-			steps: this.#pages,
+		this.#footerComponentInputs.set({
+			currentStep: this.#activeStep(),
+			steps: this.#pages(),
 			workflowModel: this.wizardModel
-		};
+		});
 	}
 	retryStepTransition(step) {
 		this.onWizardPageActivated(step);
@@ -339,27 +370,25 @@ var WizardComponent = class WizardComponent {
 			const pages = this.wizard.pages.toArray();
 			let firstIncompletePageIndex = pages.findIndex((p) => !p.enabled) - 1;
 			firstIncompletePageIndex = firstIncompletePageIndex < 0 ? pages.length - 1 : firstIncompletePageIndex;
-			const activeContainerIndex = this.pagesContainers.toArray().findIndex((item) => item === this.activePage);
+			const activeContainerIndex = this.pagesContainers.toArray().indexOf(this.#activePage());
 			if (firstIncompletePageIndex === activeContainerIndex) originalGoToFunction.apply(navService, args);
 			else this.commitActiveStep().pipe(take(1), filter((isValid) => isValid)).subscribe(() => {
 				originalGoToFunction.apply(navService, args);
 			});
 		};
 	}
-	setActiveStepIndex() {
-		this.activeStepIndex = this.#pages.filter((page) => {
-			return !page.isSkipped;
-		}).indexOf(this.activeStep) + 1;
+	visiblePageIndex(step) {
+		return this.#pages().filter((page) => !page.isSkipped).indexOf(step);
 	}
 	reset() {
 		if (this.wizard) {
 			this.wizard.reset();
-			if (this.pages) this.pages = this.pages.map((step) => Object.assign({}, step));
+			if (this.pages.length) this.pages = this.pages.map((step) => Object.assign({}, step));
 		}
 	}
 	recalculateSummaryPageSkipState() {
 		if (!this.summaryStep) return;
-		const showDefaultPage = this.#pages && this.#pages.some((step) => {
+		const showDefaultPage = this.#pages() && this.#pages().some((step) => {
 			return !step.isSkipped && step.summary;
 		});
 		this.summaryStep.isSkipped = !showDefaultPage;
@@ -397,10 +426,10 @@ var WizardComponent = class WizardComponent {
 			selector: "appfx-wizard",
 			inputs: {
 				title: "title",
-				loading: "loading",
 				closeHandler: "closeHandler",
 				footer: "footer",
 				size: "size",
+				loading: "loading",
 				pages: "pages",
 				wizardModel: "wizardModel",
 				opened: "opened"
@@ -647,7 +676,6 @@ i0.ɵɵngDeclareClassMetadata({
 	],
 	propDecorators: {
 		title: [{ type: Input }],
-		loading: [{ type: Input }],
 		closeHandler: [{ type: Input }],
 		footer: [{ type: Input }],
 		size: [{ type: Input }],
@@ -667,6 +695,7 @@ i0.ɵɵngDeclareClassMetadata({
 			type: ViewChildren,
 			args: [StepContainer]
 		}],
+		loading: [{ type: Input }],
 		pages: [{ type: Input }],
 		wizardModel: [{ type: Input }],
 		opened: [{ type: Input }]

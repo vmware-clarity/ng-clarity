@@ -1,7 +1,7 @@
 import * as i5 from "@angular/common";
 import { CommonModule } from "@angular/common";
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Injectable, Input, NgModule, Output, ViewChild, ViewChildren } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Injectable, Input, NgModule, Output, ViewChild, ViewChildren, signal } from "@angular/core";
 import * as i6 from "@angular/forms";
 import { FormsModule, ReactiveFormsModule, UntypedFormBuilder } from "@angular/forms";
 import * as i2 from "@clr/addons/a11y";
@@ -14,6 +14,7 @@ import * as i4 from "@clr/angular/stepper";
 import { ClrStepButton, ClrStepper, ClrStepperModule, ClrStepperPanel, StepperPanelStatus } from "@clr/angular/stepper";
 import { BehaviorSubject, ReplaySubject, Subject, Subscription, combineLatest, of } from "rxjs";
 import { debounceTime, filter, first, map, switchMap, take, tap } from "rxjs/operators";
+import { toSignal } from "@angular/core/rxjs-interop";
 import { WorkflowStrings } from "@clr/addons/workflow/strings";
 var SummaryService = class SummaryService {
 	getDescription(step) {
@@ -161,7 +162,12 @@ i0.ɵɵngDeclareClassMetadata({
 	ctorParameters: () => [{ type: SummaryService }]
 });
 var StepperComponent = class StepperComponent {
+	#loading;
 	#steps;
+	#activeStep;
+	#activePage;
+	#errorActivatingStep;
+	#busy;
 	#wizardModel;
 	constructor(stateService, workflowStrings, modelMgr, relevanceService, formBuilder, cdr, summaryService) {
 		this.stateService = stateService;
@@ -171,7 +177,6 @@ var StepperComponent = class StepperComponent {
 		this.formBuilder = formBuilder;
 		this.cdr = cdr;
 		this.summaryService = summaryService;
-		this.loading = false;
 		this.usePrimaryNextButton = false;
 		this.showBackButton = false;
 		this.showCancelButton = false;
@@ -181,13 +186,22 @@ var StepperComponent = class StepperComponent {
 		this.awaitingWizardPageOnLoad$ = new ReplaySubject(Infinity);
 		this.componentAfterViewInit$ = new Subject();
 		this.subscriptions = new Subscription();
-		this.errorActivatingStep = false;
+		this.#loading = signal(false, ...ngDevMode ? [{ debugName: "#loading" }] : /* istanbul ignore next */ []);
+		this.#steps = signal([], {
+			...ngDevMode ? { debugName: "#steps" } : /* istanbul ignore next */ {},
+			equal: () => false
+		});
+		this.#activeStep = signal(void 0, ...ngDevMode ? [{ debugName: "#activeStep" }] : /* istanbul ignore next */ []);
+		this.#activePage = signal(void 0, ...ngDevMode ? [{ debugName: "#activePage" }] : /* istanbul ignore next */ []);
+		this.#errorActivatingStep = signal(false, ...ngDevMode ? [{ debugName: "#errorActivatingStep" }] : /* istanbul ignore next */ []);
+		this.#busy = signal(false, ...ngDevMode ? [{ debugName: "#busy" }] : /* istanbul ignore next */ []);
 		this.form = formBuilder.group({});
 		this.subscriptions.add(modelMgr.onModelChange$.subscribe((changes) => {
 			this.onModelChange.emit(changes);
 			this.invalidateNextSteps();
 		}));
-		this.subscriptions.add(modelMgr.loading$.subscribe((loading) => this.loading = loading));
+		this.managerLoading = toSignal(modelMgr.loading$, { initialValue: false });
+		this.subscriptions.add(relevanceService.onStepRelevanceChange$().subscribe(() => this.#steps.set(this.#steps())));
 		this.subscriptions.add(stateService.onStepActivated$.subscribe((stepState) => {
 			const indexOfFirstIncompleteStep = stateService.getIndexOfFirstIncompleteStep();
 			if (stepState.index !== indexOfFirstIncompleteStep) this.completePreviousSteps(indexOfFirstIncompleteStep, stepState.index);
@@ -200,20 +214,26 @@ var StepperComponent = class StepperComponent {
 			danger: workflowStrings.step.error
 		};
 	}
+	get loading() {
+		return this.#loading();
+	}
+	set loading(loading) {
+		this.#loading.set(loading);
+	}
 	get steps() {
-		return this.#steps;
+		return this.#steps();
 	}
 	set steps(value) {
 		this.relevanceService.steps = value;
 		this.relevanceService.checkComplete$().pipe(take(1)).subscribe((steps) => {
-			this.#steps = steps;
+			this.#steps.set(steps);
 			this.modelMgr.steps = steps;
 			this.initForm(steps);
-			this.#steps.forEach((step) => step.initialDescription = this.summaryService.getDescription(step));
+			this.#steps().forEach((step) => step.initialDescription = this.summaryService.getDescription(step));
 		});
 	}
 	get stepsInternal() {
-		return this.#steps;
+		return this.#steps();
 	}
 	get wizardModel() {
 		return this.#wizardModel;
@@ -237,27 +257,28 @@ var StepperComponent = class StepperComponent {
 		this.subscribeForPanelChanges();
 	}
 	get isLoading() {
-		return this.loading || this.relevanceService.loading || !!this.pagesContainers && this.pagesContainers.some((value) => !!value.step.modelInstance && !!value.step.modelInstance.loading);
+		return this.loading || this.#busy() || this.managerLoading() || this.relevanceService.loading || !!this.pagesContainers && this.pagesContainers.some((value) => !!value.step.modelInstance && !!value.step.modelInstance.loading);
 	}
 	get pageProgressDetails() {
-		return this.activePage?.step?.modelInstance?.progressStatus || "";
+		return this.#activePage()?.step?.modelInstance?.progressStatus || "";
 	}
 	get showProgressCancelButton() {
-		return typeof this.activePage?.step?.modelInstance?.cancelableValidation?.cancelValidation === "function";
+		return typeof this.#activePage()?.step?.modelInstance?.cancelableValidation?.cancelValidation === "function";
 	}
 	get cancelValidationButtonLabel() {
-		return this.activePage?.step?.modelInstance?.cancelableValidation?.cancelButtonLabel || "";
+		return this.#activePage()?.step?.modelInstance?.cancelableValidation?.cancelButtonLabel || "";
 	}
 	cancelPageValidation() {
-		if (typeof this.activePage?.step?.modelInstance?.cancelableValidation?.cancelValidation === "function") this.activePage?.step?.modelInstance?.cancelableValidation.cancelValidation();
+		const cancelableValidation = this.#activePage()?.step?.modelInstance?.cancelableValidation;
+		if (typeof cancelableValidation?.cancelValidation === "function") cancelableValidation.cancelValidation();
 	}
 	isNextButtonDisabled(step) {
 		const activeContainer = this.pagesContainers && this.pagesContainers.find((item) => item.step === step);
-		return this.isLoading || this.errorActivatingStep || (activeContainer ? !activeContainer.readyToComplete : false);
+		return this.isLoading || this.#errorActivatingStep() || (activeContainer ? !activeContainer.readyToComplete : false);
 	}
 	ngOnDestroy() {
-		this.#steps = [];
-		this.activeStep = void 0;
+		this.#steps.set([]);
+		this.#activeStep.set(void 0);
 		this.subscriptions.unsubscribe();
 		this.unsubscribeRetry();
 		this.modelMgr.destroy();
@@ -268,7 +289,7 @@ var StepperComponent = class StepperComponent {
 	}
 	ngAfterContentInit() {
 		this.subscriptions.add(combineLatest([this.componentAfterViewInit$, this.awaitingWizardPageOnLoad$]).pipe(filter(() => !!this.pagesContainers), switchMap(([, pendingStep]) => this.modelMgr.injectPropertiesToPendingStep(pendingStep))).subscribe((result) => {
-			this.errorActivatingStep = !!result.error;
+			this.#errorActivatingStep.set(!!result.error);
 			this.activatePendingContainer(result);
 		}));
 	}
@@ -292,7 +313,7 @@ var StepperComponent = class StepperComponent {
 		const originalTogglePanelFunc = this.stepperService.togglePanel;
 		if (!this.stepperService["togglePanelPatched"]) {
 			this.stepperService.togglePanel = (...args) => {
-				if (this.stateService.getFirstIncompleteStepContainerIndex() === this.pagesContainers.toArray().findIndex((item) => item === this.activePage)) originalTogglePanelFunc.apply(this.stepperService, args);
+				if (this.stateService.getFirstIncompleteStepContainerIndex() === this.pagesContainers.toArray().indexOf(this.#activePage())) originalTogglePanelFunc.apply(this.stepperService, args);
 				else this.commitActiveStep().pipe(take(1), filter((isValid) => isValid)).subscribe(() => {
 					originalTogglePanelFunc.apply(this.stepperService, args);
 				});
@@ -301,10 +322,11 @@ var StepperComponent = class StepperComponent {
 		}
 	}
 	commitActiveStep() {
-		if (!this.activePage) return of(false);
-		this.loading = true;
-		return this.activePage.onCommit().pipe(tap((isValid) => {
-			const activeStep = this.activePage.step;
+		const activePage = this.#activePage();
+		if (!activePage) return of(false);
+		this.#busy.set(true);
+		return activePage.onCommit().pipe(tap((isValid) => {
+			const activeStep = activePage.step;
 			this.stateService.markStepValid(activeStep, isValid);
 			if (!isValid) this.stateService.resetNextStepsValidStates(activeStep);
 			else if (activeStep.summary) activeStep.initialDescription = this.summaryService.getSummary(activeStep);
@@ -312,12 +334,12 @@ var StepperComponent = class StepperComponent {
 			this.form.controls[this.initialStep].markAsDirty();
 		}), switchMap((isValid) => {
 			if (isValid) {
-				this.modelMgr.ejectPropertiesFromCurrentStep(this.activeStep);
+				this.modelMgr.ejectPropertiesFromCurrentStep(this.#activeStep());
 				return this.relevanceService.checkComplete$().pipe(switchMap(() => of(isValid)));
 			}
 			return of(isValid);
 		}), tap(() => {
-			this.loading = false;
+			this.#busy.set(false);
 			this.cdr.detectChanges();
 		}));
 	}
@@ -327,8 +349,8 @@ var StepperComponent = class StepperComponent {
 		if (pendingPage) {
 			if (result.error) this.retrySubscription = pendingPage.onRetry.pipe(take(1)).subscribe((step) => this.retryStepTransition(step));
 			else {
-				this.activeStep = result.pendingStep;
-				this.activePage = this.pagesContainers.find((item) => item.step === this.activeStep);
+				this.#activeStep.set(result.pendingStep);
+				this.#activePage.set(pendingPage);
 			}
 			pendingPage.onActivate(result.error, result.stepModelChanges, result.recreateComponent);
 			this.cdr.detectChanges();
@@ -338,8 +360,9 @@ var StepperComponent = class StepperComponent {
 		this.onStepActivated(step);
 	}
 	invalidateNextSteps() {
-		if (!this.activeStep) return;
-		this.stateService.resetNextStepsValidStates(this.activeStep);
+		const activeStep = this.#activeStep();
+		if (!activeStep) return;
+		this.stateService.resetNextStepsValidStates(activeStep);
 		this.stepperService.resetPanels();
 		this.stepperService.overrideInitialPanel(this.initialStep);
 	}
@@ -374,7 +397,7 @@ var StepperComponent = class StepperComponent {
 		this.subscriptions.add(panelsChanges.subscribe((panels) => {
 			panels.forEach((panelModel) => {
 				const stepIndex = +panelModel.id.replace("step", "");
-				const step = this.#steps[stepIndex];
+				const step = this.#steps()[stepIndex];
 				this.stateService.stepActivated(step, panelModel.open, stepIndex);
 			});
 		}));
@@ -408,10 +431,10 @@ var StepperComponent = class StepperComponent {
 			isStandalone: false,
 			selector: "appfx-stepper",
 			inputs: {
-				loading: "loading",
 				usePrimaryNextButton: "usePrimaryNextButton",
 				showBackButton: "showBackButton",
 				showCancelButton: "showCancelButton",
+				loading: "loading",
 				steps: "steps",
 				wizardModel: "wizardModel"
 			},
@@ -604,7 +627,6 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: SummaryService }
 	],
 	propDecorators: {
-		loading: [{ type: Input }],
 		usePrimaryNextButton: [{ type: Input }],
 		showBackButton: [{ type: Input }],
 		showCancelButton: [{ type: Input }],
@@ -619,6 +641,7 @@ i0.ɵɵngDeclareClassMetadata({
 			type: ViewChildren,
 			args: [ClrStepperPanel]
 		}],
+		loading: [{ type: Input }],
 		steps: [{ type: Input }],
 		wizardModel: [{ type: Input }],
 		clrStepButtons: [{
