@@ -39,6 +39,66 @@ function nameOf(specifier: string): string {
   return specifier.replace(/^type\s+/, '').split(/\s+as\s+/)[0];
 }
 
+/**
+ * Marks which characters of the text are code, as opposed to comments, strings and the text of template literals,
+ * which can hold code examples. `${...}` expressions in template literals are code. Regular expression literals
+ * aren't recognized; a quote in one ends at the end of its line at the latest.
+ */
+function codeMask(text: string): Uint8Array {
+  const code = new Uint8Array(text.length);
+  // One entry per open template literal: the `{` depth inside its current `${...}` expression.
+  const templates: number[] = [];
+  let inTemplateText = false;
+  let i = 0;
+  while (i < text.length) {
+    const char = text[i];
+    const next = text[i + 1];
+    if (inTemplateText) {
+      if (char === '\\') {
+        i += 2;
+      } else if (char === '`') {
+        templates.pop();
+        inTemplateText = false;
+        i++;
+      } else if (char === '$' && next === '{') {
+        inTemplateText = false;
+        i += 2;
+      } else {
+        i++;
+      }
+    } else if (char === '/' && next === '/') {
+      i = text.indexOf('\n', i);
+      i = i === -1 ? text.length : i;
+    } else if (char === '/' && next === '*') {
+      i = text.indexOf('*/', i + 2);
+      i = i === -1 ? text.length : i + 2;
+    } else if (char === "'" || char === '"') {
+      i++;
+      while (i < text.length && text[i] !== char && text[i] !== '\n') {
+        i += text[i] === '\\' ? 2 : 1;
+      }
+      i++;
+    } else if (char === '`') {
+      templates.push(0);
+      inTemplateText = true;
+      i++;
+    } else {
+      if (templates.length && char === '{') {
+        templates[templates.length - 1]++;
+      } else if (templates.length && char === '}') {
+        if (templates[templates.length - 1] === 0) {
+          inTemplateText = true;
+        } else {
+          templates[templates.length - 1]--;
+        }
+      }
+      code[i] = 1;
+      i++;
+    }
+  }
+  return code;
+}
+
 // Imports and re-exports only merge with the same keyword and the same `type` form.
 function importKey(keyword: string, typeOnly: string | undefined, target: string): string {
   return `${keyword}${typeOnly ? ' type' : ''} ${target}`;
@@ -47,7 +107,8 @@ function importKey(keyword: string, typeOnly: string | undefined, target: string
 /**
  * Moves named imports and re-exports from the '@clr/angular' root to the entry points that own them.
  * Names the map doesn't know (`ClarityModule`) stay on the root. Names whose entry point the file already imports
- * from are added to that import.
+ * from are added to that import. Only imports in code are merged; imports in comments and strings, such as code
+ * examples, are rewritten where they are.
  */
 export function migrateRootImports(text: string, map: Readonly<Record<string, string>> = ROOT_IMPORT_MAP): string {
   if (!text.includes(ROOT)) {
@@ -55,10 +116,11 @@ export function migrateRootImports(text: string, map: Readonly<Record<string, st
   }
 
   const eol = text.includes('\r\n') ? '\r\n' : '\n';
+  let code = codeMask(text);
   const existing = new Set(
-    [...text.matchAll(NAMED_ENTRY_POINT_IMPORT_REGEX)].map(([, , keyword, typeOnly, , , , , target]) =>
-      importKey(keyword, typeOnly, target)
-    )
+    [...text.matchAll(NAMED_ENTRY_POINT_IMPORT_REGEX)]
+      .filter(({ 1: indent, index }) => code[index + indent.length])
+      .map(([, , keyword, typeOnly, , , , , target]) => importKey(keyword, typeOnly, target))
   );
   const emitted = new Set<string>();
   // Names to add to the first import of the key, which is an existing import or one emitted below.
@@ -66,7 +128,16 @@ export function migrateRootImports(text: string, map: Readonly<Record<string, st
 
   text = text.replace(
     NAMED_ROOT_IMPORT_REGEX,
-    (match, indent: string, keyword: string, typeOnly: string | undefined, list: string, quote: string) => {
+    (
+      match,
+      indent: string,
+      keyword: string,
+      typeOnly: string | undefined,
+      list: string,
+      quote: string,
+      offset: number
+    ) => {
+      const inCode = code[offset + indent.length] === 1;
       const specifiers = parseSpecifiers(list);
       if (!specifiers.length) {
         return match;
@@ -86,11 +157,13 @@ export function migrateRootImports(text: string, map: Readonly<Record<string, st
       const lines: string[] = [];
       for (const [target, names] of [...groups].sort(([a], [b]) => a.localeCompare(b))) {
         const key = importKey(keyword, typeOnly, target);
-        if (target !== ROOT && (existing.has(key) || emitted.has(key))) {
+        if (inCode && target !== ROOT && (existing.has(key) || emitted.has(key))) {
           pending.set(key, [...(pending.get(key) ?? []), ...names]);
           continue;
         }
-        emitted.add(key);
+        if (inCode) {
+          emitted.add(key);
+        }
         lines.push(`${indent}${keyword}${typeOnly ?? ''} { ${names.join(', ')} } from ${quote}${target}${quote};`);
       }
 
@@ -99,6 +172,7 @@ export function migrateRootImports(text: string, map: Readonly<Record<string, st
   );
 
   if (pending.size) {
+    code = codeMask(text);
     text = text.replace(
       NAMED_ENTRY_POINT_IMPORT_REGEX,
       (
@@ -110,9 +184,13 @@ export function migrateRootImports(text: string, map: Readonly<Record<string, st
         list: string,
         rest: string,
         _quote: string,
-        target: string
+        target: string,
+        offset: number
       ) => {
         const key = importKey(keyword, typeOnly, target);
+        if (!code[offset + indent.length] || !pending.has(key)) {
+          return match;
+        }
         const present = new Set(parseSpecifiers(list));
         const names = [...new Set(pending.get(key))].filter(name => !present.has(name));
         pending.delete(key);

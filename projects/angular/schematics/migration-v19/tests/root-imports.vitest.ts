@@ -182,6 +182,88 @@ export { ClrModal } from '@clr/angular/modal';`);
     });
   });
 
+  describe('with imports in code examples and comments', () => {
+    it('should not move a real import into an import in a template literal', () => {
+      const result = migrateRootImports(
+        `import { ClrModalModule } from '@clr/angular';
+
+const code = \`
+import { ClrModal } from '@clr/angular/modal';
+\`;`,
+        map
+      );
+
+      expect(result).toBe(`import { ClrModalModule } from '@clr/angular/modal';
+
+const code = \`
+import { ClrModal } from '@clr/angular/modal';
+\`;`);
+    });
+
+    it('should not move an import in a template literal into a real import', () => {
+      const result = migrateRootImports(
+        `import { ClrModalModule } from '@clr/angular';
+
+const code = \`
+import { ClrModal, ClrModalModule } from '@clr/angular';
+\`;`,
+        map
+      );
+
+      expect(result).toBe(`import { ClrModalModule } from '@clr/angular/modal';
+
+const code = \`
+import { ClrModal, ClrModalModule } from '@clr/angular/modal';
+\`;`);
+    });
+
+    it('should not move an import in a template literal into an existing real import', () => {
+      const result = migrateRootImports(
+        `import { ClrModal } from '@clr/angular/modal';
+
+const code = \`
+import { ClrModalModule } from '@clr/angular';
+\`;`,
+        map
+      );
+
+      expect(result).toBe(`import { ClrModal } from '@clr/angular/modal';
+
+const code = \`
+import { ClrModalModule } from '@clr/angular/modal';
+\`;`);
+    });
+
+    it('should not move a real import into an import in a block comment', () => {
+      const result = migrateRootImports(
+        `/*
+import { ClrModal } from '@clr/angular/modal';
+*/
+import { ClrModalModule } from '@clr/angular';`,
+        map
+      );
+
+      expect(result).toBe(`/*
+import { ClrModal } from '@clr/angular/modal';
+*/
+import { ClrModalModule } from '@clr/angular/modal';`);
+    });
+
+    it('should still merge real imports after strings that contain quotes and backticks', () => {
+      const result = migrateRootImports(
+        `const tick = '\`';
+const nested = \`\${\`it's\`} "\`;
+import { ClrModalModule } from '@clr/angular';
+import { ClrModal } from '@clr/angular/modal';`,
+        map
+      );
+
+      expect(result).toBe(`const tick = '\`';
+const nested = \`\${\`it's\`} "\`;
+import { ClrModalModule, ClrModal } from '@clr/angular/modal';`);
+    });
+  });
+
   describe('hasRootReference', () => {
     it.each([
       ['a re-export of everything', `export * from '@clr/angular';`],
