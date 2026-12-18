@@ -5,11 +5,9 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { BehaviorSubject } from 'rxjs';
-
 import { ClrSelectedState } from './selected-state.enum';
-import type { ClrTreeNode } from '../tree-node';
 import { TreeNodeModel } from './tree-node.model';
+import type { ClrTreeNode } from '../tree-node';
 
 class TestModel extends TreeNodeModel<string> {
   children: TestModel[] = [];
@@ -50,65 +48,59 @@ describe('Tree View', () => {
         root.destroy();
       });
 
-      it('offers a selected BehaviorSubject', function () {
-        expect(root.selected instanceof BehaviorSubject).toBe(true);
-      });
-
       it('starts unselected', function () {
-        expect(root.selected.value).toBe(ClrSelectedState.UNSELECTED);
+        expect(root.selected()).toBe(ClrSelectedState.UNSELECTED);
       });
 
       it('allows to set the selection state of a node without propagating', function () {
         // Selected
         child.setSelected(ClrSelectedState.SELECTED, false, false);
-        expect(child.selected.value).toBe(ClrSelectedState.SELECTED);
-        [root, ...child.children].forEach(n => expect(n.selected.value).toBe(ClrSelectedState.UNSELECTED));
+        expect(child.selected()).toBe(ClrSelectedState.SELECTED);
+        [root, ...child.children].forEach(n => expect(n.selected()).toBe(ClrSelectedState.UNSELECTED));
         // Indeterminate
         child.setSelected(ClrSelectedState.INDETERMINATE, false, false);
-        expect(child.selected.value).toBe(ClrSelectedState.INDETERMINATE);
-        [root, ...child.children].forEach(n => expect(n.selected.value).toBe(ClrSelectedState.UNSELECTED));
+        expect(child.selected()).toBe(ClrSelectedState.INDETERMINATE);
+        [root, ...child.children].forEach(n => expect(n.selected()).toBe(ClrSelectedState.UNSELECTED));
       });
 
       it('emits selection changes only when it actually changes', function () {
-        let nbChanges = 0;
-        child.selected.subscribe(() => nbChanges++);
-        // BehaviorSubject sends us the first state on subscription
-        expect(nbChanges).toBe(1);
+        const selectedStateChange = vi.fn();
+        child._node = { _selectedStateChange: selectedStateChange } as unknown as ClrTreeNode<string>;
         child.setSelected(ClrSelectedState.UNSELECTED, false, false);
-        expect(nbChanges).toBe(1);
+        expect(selectedStateChange).not.toHaveBeenCalled();
         child.setSelected(ClrSelectedState.SELECTED, false, false);
-        expect(nbChanges).toBe(2);
+        expect(selectedStateChange).toHaveBeenCalledExactlyOnceWith(ClrSelectedState.SELECTED);
         child.setSelected(ClrSelectedState.SELECTED, false, false);
-        expect(nbChanges).toBe(2);
+        expect(selectedStateChange).toHaveBeenCalledTimes(1);
       });
 
       it('can propagate the selection to parents', function () {
         // Selecting only one grandchild sets all parents up the tree to indeterminate
         child.children[0].setSelected(ClrSelectedState.SELECTED, true, false);
-        expect(child.selected.value).toBe(ClrSelectedState.INDETERMINATE);
-        expect(root.selected.value).toBe(ClrSelectedState.INDETERMINATE);
+        expect(child.selected()).toBe(ClrSelectedState.INDETERMINATE);
+        expect(root.selected()).toBe(ClrSelectedState.INDETERMINATE);
         // Selecting all children of a node will make it selected
         child.children[1].setSelected(ClrSelectedState.SELECTED, true, false);
-        expect(child.selected.value).toBe(ClrSelectedState.SELECTED);
+        expect(child.selected()).toBe(ClrSelectedState.SELECTED);
         root.children[1].setSelected(ClrSelectedState.SELECTED, true, false);
-        expect(root.selected.value).toBe(ClrSelectedState.SELECTED);
+        expect(root.selected()).toBe(ClrSelectedState.SELECTED);
       });
 
       it('can propagate the selection to children', function () {
         // Selecting a parent selects all the children down the tree
         root.setSelected(ClrSelectedState.SELECTED, false, true);
-        [...root.children, ...child.children].forEach(n => expect(n.selected.value).toBe(ClrSelectedState.SELECTED));
+        [...root.children, ...child.children].forEach(n => expect(n.selected()).toBe(ClrSelectedState.SELECTED));
         // Unselecting a parent unselects all the children down the tree
         root.setSelected(ClrSelectedState.UNSELECTED, false, true);
-        [...root.children, ...child.children].forEach(n => expect(n.selected.value).toBe(ClrSelectedState.UNSELECTED));
+        [...root.children, ...child.children].forEach(n => expect(n.selected()).toBe(ClrSelectedState.UNSELECTED));
       });
 
       it('does not propagate indeterminate state down', function () {
         child.setSelected(ClrSelectedState.SELECTED, false, true);
         root.setSelected(ClrSelectedState.INDETERMINATE, false, true);
         // The children are left untouched, in whatever state they were before
-        expect(root.children[1].selected.value).toBe(ClrSelectedState.UNSELECTED);
-        [child, ...child.children].forEach(n => expect(n.selected.value).toBe(ClrSelectedState.SELECTED));
+        expect(root.children[1].selected()).toBe(ClrSelectedState.UNSELECTED);
+        [child, ...child.children].forEach(n => expect(n.selected()).toBe(ClrSelectedState.SELECTED));
       });
 
       it('toggles from unselected to selected', function () {
@@ -138,31 +130,24 @@ describe('Tree View', () => {
         expect(spy).toHaveBeenCalledWith(ClrSelectedState.SELECTED, true, false);
       });
 
-      it('completes the selected Observable on destroy', function () {
-        let complete = false;
-        root.selected.subscribe({ complete: () => (complete = true) });
-        root.destroy();
-        expect(complete).toBe(true);
-      });
-
       it('unselected disabled node can not be selected', function () {
         child.disabled = true;
         child.toggleSelection(true);
-        expect(child.selected.value).toBe(ClrSelectedState.UNSELECTED);
+        expect(child.selected()).toBe(ClrSelectedState.UNSELECTED);
       });
 
       it('selected disabled node can not be unselected', function () {
         child.setSelected(ClrSelectedState.SELECTED, false, false);
         child.disabled = true;
-        expect(child.selected.value).toBe(ClrSelectedState.SELECTED);
+        expect(child.selected()).toBe(ClrSelectedState.SELECTED);
         child.toggleSelection(true);
-        expect(child.selected.value).toBe(ClrSelectedState.SELECTED);
+        expect(child.selected()).toBe(ClrSelectedState.SELECTED);
       });
 
       it('disabled parent node can not select children', function () {
         child.disabled = true;
         child.toggleSelection(true);
-        [...root.children, ...child.children].forEach(n => expect(n.selected.value).toBe(ClrSelectedState.UNSELECTED));
+        [...root.children, ...child.children].forEach(n => expect(n.selected()).toBe(ClrSelectedState.UNSELECTED));
       });
 
       it('re enabled disabled root node do not change children disable status', function () {

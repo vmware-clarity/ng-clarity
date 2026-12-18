@@ -5,7 +5,15 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  Input,
+  OnChanges,
+  signal,
+  SimpleChanges,
+} from '@angular/core';
 import { appfxMissingTranslationToken, AppfxTranslateService, appfxTranslationsToken } from '@clr/addons/translate';
 
 import { translations } from '../certificate-viewer.l10n';
@@ -41,7 +49,7 @@ import { TopHeadingLevel } from '../models/heading-level.model';
     { provide: appfxMissingTranslationToken, useValue: missingTranslation },
     { provide: appfxTranslationsToken, useValue: translations },
   ],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CertificateViewerComponent implements OnChanges {
   readonly KnownOids = KnownOids;
@@ -53,19 +61,29 @@ export class CertificateViewerComponent implements OnChanges {
    */
   @Input() pemEncodedCertificatesChain!: string[];
 
-  /**
-   * The top heading level for this component.
-   * All nested headings are incremented automatically. Use to satisfy WCAG heading hierarchy.
-   */
-  @Input() topHeadingLevel: TopHeadingLevel = 5;
-
   certificateChain?: CertificateChain;
   parseError?: string;
   loading = false;
 
   private certificateChainPromise?: Promise<CertificateChain>;
 
+  // Inputs are signals, so that a value written from code renders under OnPush.
+  readonly #topHeadingLevel = signal<TopHeadingLevel>(5);
+
   constructor(private cdr: ChangeDetectorRef) {}
+
+  /**
+   * The top heading level for this component.
+   * All nested headings are incremented automatically. Use to satisfy WCAG heading hierarchy.
+   */
+  @Input()
+  get topHeadingLevel(): TopHeadingLevel {
+    return this.#topHeadingLevel();
+  }
+
+  set topHeadingLevel(topHeadingLevel: TopHeadingLevel) {
+    this.#topHeadingLevel.set(topHeadingLevel);
+  }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['pemEncodedCertificatesChain']) {

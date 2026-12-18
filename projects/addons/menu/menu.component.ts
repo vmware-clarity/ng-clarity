@@ -23,13 +23,15 @@ import {
   Optional,
   Output,
   QueryList,
+  Signal,
+  SkipSelf,
   ViewChild,
 } from '@angular/core';
-import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
+import { ZoomLevel, zoomLevelOf, ZoomLevelService } from '@clr/addons/a11y';
 import type { ClrPopoverPoint } from '@clr/angular/popover/common';
 import { ClrDropdown } from '@clr/angular/popover/dropdown';
 import { Subscription } from 'rxjs';
-import { first } from 'rxjs/operators';
+import { distinctUntilChanged, first, skip } from 'rxjs/operators';
 
 import { Menu } from './menu.interface';
 import { MenuActionComponent } from './model/menu-action.component';
@@ -47,7 +49,7 @@ import { NestedMenu } from './model/nested-menu';
       useExisting: forwardRef(() => MenuComponent),
     },
   ],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 /**
  * A contextual menu based on `clr-dropdown`
@@ -69,7 +71,14 @@ export class MenuComponent extends NestedMenu implements Menu, OnInit, OnDestroy
   /**
    * The text that will be displayed as label of a nested menu
    */
-  @Input() declare text: string;
+  @Input()
+  override get text(): string {
+    return super.text as string;
+  }
+
+  override set text(text: string) {
+    super.text = text;
+  }
 
   @Output() opened: EventEmitter<void> = new EventEmitter<void>();
 
@@ -81,35 +90,34 @@ export class MenuComponent extends NestedMenu implements Menu, OnInit, OnDestroy
 
   @ContentChildren(MenuItem) declare menuItems: QueryList<MenuItem>;
 
-  currentZoomLevel?: ZoomLevel;
   ZoomLevel = ZoomLevel;
 
   private subscriptions = new Subscription();
+  private readonly zoomLevel: Signal<ZoomLevel | undefined>;
 
   constructor(
     private cdr: ChangeDetectorRef,
-    @Optional() private zoomLevelService?: ZoomLevelService
+    @Optional() private zoomLevelService?: ZoomLevelService,
+    // Set when this menu is nested in another one. The outer menu renders this menu's items.
+    @Optional() @SkipSelf() private parentMenu?: MenuComponent
   ) {
     super();
+    this.zoomLevel = zoomLevelOf(zoomLevelService);
+  }
+
+  get currentZoomLevel(): ZoomLevel | undefined {
+    return this.zoomLevel();
   }
 
   ngOnInit(): void {
     if (!this.zoomLevelService) {
       return;
     }
+    // Close the action menu if zoom happens.
+    // The user will need to reopen it in which case the menu calculations
+    // will be done and it will be displayed correctly.
     this.subscriptions.add(
-      this.zoomLevelService.onChange.subscribe((zoomLevel: ZoomLevel) => {
-        const prevZoomLevel = this.currentZoomLevel;
-        this.currentZoomLevel = zoomLevel;
-
-        // Close the action menu if zoom happens.
-        // The user will need to reopen it in which case the menu calculations
-        // will be done and it will be displayed correctly.
-        if (prevZoomLevel !== undefined && prevZoomLevel !== this.currentZoomLevel) {
-          this.closed.emit();
-        }
-        this.cdr.detectChanges();
-      })
+      this.zoomLevelService.onChange.pipe(distinctUntilChanged(), skip(1)).subscribe(() => this.closed.emit())
     );
   }
 
@@ -132,6 +140,8 @@ export class MenuComponent extends NestedMenu implements Menu, OnInit, OnDestroy
 
   ngAfterContentInit(): void {
     this.menuItems.changes.subscribe(() => {
+      // Render the new item set before reporting the problem. Items are not inputs, so mark the menus that render them.
+      this.renderItemSetChange();
       throw new Error(
         `Dear developer.
 
@@ -172,6 +182,11 @@ export class MenuComponent extends NestedMenu implements Menu, OnInit, OnDestroy
       //if the contextmenu is outside close the menu to prevent showing multiple menus
       this.close(event);
     }
+  }
+
+  private renderItemSetChange(): void {
+    this.cdr.markForCheck();
+    this.parentMenu?.renderItemSetChange();
   }
 
   protected menuHasIcons(menuItems: Iterable<MenuItem>): boolean {

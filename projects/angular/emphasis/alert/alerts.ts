@@ -6,20 +6,20 @@
  */
 
 import {
-  AfterContentInit,
   ChangeDetectionStrategy,
   Component,
   ContentChildren,
+  effect,
   EventEmitter,
   Input,
   OnDestroy,
   Output,
   QueryList,
 } from '@angular/core';
-import { Subscription } from 'rxjs';
 
 import { ClrAlert } from './alert';
 import { MultiAlertService } from './providers/multi-alert.service';
+import { AlertType } from './utils/alert-types';
 
 @Component({
   selector: 'clr-alerts',
@@ -35,15 +35,18 @@ import { MultiAlertService } from './providers/multi-alert.service';
   },
   styles: [':host { display: block }'],
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ClrAlerts implements AfterContentInit, OnDestroy {
+export class ClrAlerts implements OnDestroy {
   @Output('clrCurrentAlertChange') currentAlertChange = new EventEmitter<ClrAlert>(false);
   @Output('clrCurrentAlertIndexChange') currentAlertIndexChange = new EventEmitter<number>(false);
 
-  private subscriptions: Subscription[] = [];
-
-  constructor(public multiAlertService: MultiAlertService) {}
+  constructor(public multiAlertService: MultiAlertService) {
+    effect(() => {
+      this.currentAlertIndexChange.emit(multiAlertService.current);
+      this.currentAlertChange.emit(multiAlertService.currentAlert);
+    });
+  }
 
   @ContentChildren(ClrAlert)
   set allAlerts(value: QueryList<ClrAlert>) {
@@ -81,32 +84,20 @@ export class ClrAlerts implements AfterContentInit, OnDestroy {
   }
 
   /**
-   * Ensure we are only dealing with alerts that have not been closed yet
+   * The alerts in the group that have not been closed
    */
   get alerts() {
-    return this.allAlerts.filter(alert => {
-      return alert.hidden === false;
-    });
+    return [...this.multiAlertService.activeAlerts];
   }
 
-  get currentAlertType(): string {
+  get currentAlertType(): AlertType | '' {
     if (this.multiAlertService.currentAlert) {
       return this.multiAlertService.currentAlert.alertType;
     }
     return '';
   }
 
-  ngAfterContentInit() {
-    this.subscriptions.push(
-      this.multiAlertService.changes.subscribe(index => {
-        this.currentAlertIndexChange.emit(index);
-        this.currentAlertChange.emit(this.multiAlertService.currentAlert);
-      })
-    );
-  }
-
   ngOnDestroy(): void {
-    this.subscriptions.forEach(sub => sub.unsubscribe());
     this.multiAlertService.destroy();
   }
 }

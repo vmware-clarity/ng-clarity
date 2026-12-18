@@ -10,7 +10,7 @@ import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ClrInput, ClrInputContainer } from '@clr/angular/forms/input';
 import { ClrIcon } from '@clr/angular/icon';
-import { ClrSignpostModule, ClrSignpostTrigger } from '@clr/angular/popover/signpost';
+import { ClrSignpostModule } from '@clr/angular/popover/signpost';
 import { expectActiveElementToBe } from '@clr/angular/testing';
 import { renderFixture } from '@clr/angular/utils/testing';
 
@@ -47,7 +47,7 @@ class NoForTest {}
   standalone: false,
 })
 class ExplicitForTest {
-  forValue = 'hello';
+  forValue: string | null = 'hello';
 }
 
 @Component({
@@ -87,9 +87,7 @@ class ExistingGridTest {}
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
-class SignpostTest {
-  @ViewChild(ClrSignpostTrigger) signpostTrigger!: ClrSignpostTrigger;
-}
+class SignpostTest {}
 
 @Component({
   template: `
@@ -272,6 +270,18 @@ describe('Forms common utilities', () => {
       expect(label.getAttribute('for')).toBe('updatedFor');
     });
 
+    it('removes the for attribute when null is bound', function () {
+      TestBed.configureTestingModule({
+        declarations: [ClrControlLabel, ExplicitForTest],
+      });
+      const fixture = TestBed.createComponent(ExplicitForTest);
+      renderFixture(fixture);
+      fixture.componentInstance.forValue = null;
+      renderFixture(fixture);
+      const label = fixture.nativeElement.querySelector('label');
+      expect(label.hasAttribute('for')).toBe(false);
+    });
+
     it('leaves the id attribute untouched if it exists (with control id service)', function () {
       TestBed.configureTestingModule({
         declarations: [ClrControlLabel, ExplicitIdTest],
@@ -321,7 +331,7 @@ describe('Forms common utilities', () => {
       const signpostTrigger = fixture.nativeElement.querySelector('#signpost-trigger');
       signpostTrigger.click();
       renderFixture(fixture);
-      expect(fixture.componentInstance.signpostTrigger.isOpen).toBe(true);
+      expect(signpostTrigger.classList).toContain('active');
     });
 
     it('focus input on label click', function () {
