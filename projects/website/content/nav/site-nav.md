@@ -58,6 +58,12 @@ groups:
     links:
       - label: Overview
         url: /pages/addons
+  - label: AI
+    links:
+      - label: Overview
+        url: /pages/ai-overview
+      - label: Context
+        url: /documentation/contextual-engine
   - label: Updating
     links:
       - label: Update v18 to v19
