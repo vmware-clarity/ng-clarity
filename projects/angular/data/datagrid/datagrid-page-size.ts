@@ -24,7 +24,9 @@ import { Page } from './providers/page';
     </div>
   `,
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  // Eager on purpose: the options come from the app's array, which apps may change in place (`push()`). The page
+  // size is projected, so it is checked with the app's view, like on next.
+  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrDatagridPageSize {
   private readonly _pageSizeOptions = signal<number[]>([]);
