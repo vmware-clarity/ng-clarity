@@ -64,7 +64,9 @@ const statusProperty = new EnumPropertyDefinition(
     ['Normal', 'Normal'],
     ['Warning', 'Warning'],
     ['Alert', 'Alert'],
-  ])
+  ]),
+  false,
+  true
 );
 
 const guestOsProperty = new EnumPropertyDefinition(

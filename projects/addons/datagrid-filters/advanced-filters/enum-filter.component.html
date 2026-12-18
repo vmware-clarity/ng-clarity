@@ -70,6 +70,16 @@
       </div>
     </div>
 
+    <ng-template #optionLabel let-parts>
+      @for (part of parts; track $index) {
+        @if (part.match) {
+          <mark>{{ part.text }}</mark>
+        } @else {
+          <ng-container>{{ part.text }}</ng-container>
+        }
+      }
+    </ng-template>
+
     <div class="filter-options" cds-layout="m-t:xs">
       <clr-checkbox-container *ngIf="!filterProperty.singleSelect" class="enum-options">
         <clr-checkbox-wrapper *ngIf="filterProperty.enableSelectAll" cds-layout="m-b:xs">
@@ -87,7 +97,7 @@
             (change)="onOptionChange()"
           />
           <label>
-            {{ item.data.value }}
+            <ng-container *ngTemplateOutlet="optionLabel; context: { $implicit: item.labelParts }"></ng-container>
           </label>
         </clr-checkbox-wrapper>
       </clr-checkbox-container>
@@ -96,7 +106,7 @@
         <clr-radio-wrapper *ngFor="let option of filteredOptions; trackBy: trackByFilteredOption">
           <input type="radio" clrRadio formControlName="singleSelectOption" [value]="option.data.key" />
           <label>
-            {{ option.data.value }}
+            <ng-container *ngTemplateOutlet="optionLabel; context: { $implicit: option.labelParts }"></ng-container>
           </label>
         </clr-radio-wrapper>
       </clr-radio-container>
