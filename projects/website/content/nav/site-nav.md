@@ -77,5 +77,5 @@ groups:
   - label: Theme Builder
     url: /theme-builder
   - label: Storybook
-    url: https://storybook.clarity.design
+    url: https://v18.storybook.clarity.design
 ---
