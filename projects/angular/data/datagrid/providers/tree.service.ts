@@ -89,6 +89,8 @@ export class DatagridTreeService<T = any> implements OnDestroy {
    * whose parent was reloaded, so open rows and fetched children come back with their rows.
    */
   private nodes = new Map<any, DatagridTreeNode<T>>();
+  // Set when a row gets a new node or loses its node, so that what reads `nodeFor()` sees the change.
+  private readonly nodesChange = signal(0);
   /**
    * Set by `expandAll()`, so rows that come in later (children as they load, other pages)
    * come in expanded too, like in the tree view. Cleared as soon as a row is collapsed.
@@ -186,6 +188,7 @@ export class DatagridTreeService<T = any> implements OnDestroy {
         root.descendants().forEach(node => this.cancel(node));
         if (!root.expanded() && !root.children()) {
           this.nodes.delete(this.identify(root.item));
+          this.nodesChange.update(version => version + 1);
         }
       });
     this.update();
@@ -197,6 +200,7 @@ export class DatagridTreeService<T = any> implements OnDestroy {
 
   /** The node of `item`, also when its row is on another page or a reload of its parent took it away. */
   nodeFor(item: T): DatagridTreeNode<T> | undefined {
+    this.nodesChange();
     return this.nodes.get(this.identify(item));
   }
 
@@ -418,12 +422,16 @@ export class DatagridTreeService<T = any> implements OnDestroy {
   private toNode(item: T, parent: DatagridTreeNode<T> | null): DatagridTreeNode<T> {
     const level = parent ? parent.level + 1 : 1;
     const ref = this.identify(item);
-    const node = this.nodes.get(ref) || new DatagridTreeNode(item, parent, level);
+    let node = this.nodes.get(ref);
+    if (!node) {
+      node = new DatagridTreeNode(item, parent, level);
+      this.nodes.set(ref, node);
+      this.nodesChange.update(version => version + 1);
+    }
     // The item can be a new object for the same row.
     node.item = item;
     node.parent = parent;
     node.level = level;
-    this.nodes.set(ref, node);
     if (this.allExpanded && node.expandable && !node.expanded()) {
       this.setUnseen(node, true);
     }

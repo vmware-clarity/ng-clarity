@@ -1200,6 +1200,22 @@ describe('Datagrid', () => {
 
         afterEach(() => virtual?.destroy());
 
+        it('expands a root that was removed and added back', async function () {
+          await render(test => {
+            test.roots = [{ id: 'x' }, { id: 'a', children: 2 }];
+          });
+          const [x, a] = virtual.componentInstance.roots;
+          virtual.componentInstance.roots = [x];
+          await settle();
+          virtual.componentInstance.roots = [x, a];
+          await settle();
+          expect(names()).toEqual(['x', 'a']);
+
+          virtualRows()[1].querySelector<HTMLButtonElement>('.datagrid-tree-toggle')!.click();
+          await settle();
+          expect(names()).toEqual(['x', 'a', 'a1', 'a2']);
+        });
+
         it('renders the expanded tree as one list', async function () {
           await render();
           expect(names()).toEqual(['a', 'b']);
