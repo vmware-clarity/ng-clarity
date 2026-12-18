@@ -60,6 +60,11 @@ export declare class StepperService extends CollapsiblePanelService {
   private _activeStepChanges;
   constructor();
   resetPanels(): void;
+  /**
+   * Applies the DOM order of the panels and opens the initial panel in one update, so each panel renders its final
+   * state the first time it is checked.
+   */
+  updatePanelOrder(ids: string[], initialPanel?: string): void;
   setPanelValid(panelId: string): void;
   setPanelInvalid(panelId: string): void;
   setPanelsWithErrors(ids: string[]): void;

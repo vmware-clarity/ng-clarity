@@ -156,6 +156,11 @@ var StepperService = class StepperService extends CollapsiblePanelService {
 		this.panelGroup.resetPanels();
 		this.emitUpdatedPanels();
 	}
+	updatePanelOrder(ids, initialPanel) {
+		this.panelGroup.updatePanelOrder(ids);
+		if (initialPanel) this.panelGroup.overrideInitialPanel(initialPanel);
+		this.emitUpdatedPanels();
+	}
 	setPanelValid(panelId) {
 		this.panelGroup.setPanelValid(panelId);
 		this.emitUpdatedPanels();
@@ -504,8 +509,7 @@ var ClrStepper = class ClrStepper {
 	}
 	listenForDOMChanges() {
 		return this.panels.changes.pipe(startWith(this.panels)).subscribe((panels) => {
-			this.stepperService.updatePanelOrder(panels.toArray().map((p) => p.id));
-			if (this.initialPanel) this.stepperService.overrideInitialPanel(this.initialPanel);
+			this.stepperService.updatePanelOrder(panels.toArray().map((p) => p.id), this.initialPanel);
 		});
 	}
 	static {
