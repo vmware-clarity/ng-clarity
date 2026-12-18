@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, ContentChild, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, contentChild, Input, signal } from '@angular/core';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
 import { ClrDatagridDetailHeader } from './datagrid-detail-header';
@@ -24,7 +24,7 @@ import { DEFAULT_DETAIL_WIDTH, DetailService, MAX_DETAIL_WIDTH, MIN_DETAIL_WIDTH
     @if (detailService.isOpen) {
       <div
         cdkTrapFocus
-        [cdkTrapFocusAutoCapture]="!header"
+        [cdkTrapFocusAutoCapture]="!header()"
         class="datagrid-detail-pane-content"
         role="dialog"
         [id]="detailService.id"
@@ -39,18 +39,34 @@ import { DEFAULT_DETAIL_WIDTH, DetailService, MAX_DETAIL_WIDTH, MIN_DETAIL_WIDTH
     }
   `,
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrDatagridDetail {
-  @Input('clrDetailAriaLabelledBy') ariaLabelledBy?: string | null;
-  @Input('clrDetailAriaLabel') ariaLabel?: string | null;
+  readonly header = contentChild(ClrDatagridDetailHeader);
 
-  @ContentChild(ClrDatagridDetailHeader) header!: ClrDatagridDetailHeader;
+  private readonly _ariaLabelledBy = signal<string | null | undefined>(undefined);
+  private readonly _ariaLabel = signal<string | null | undefined>(undefined);
 
   constructor(
     public detailService: DetailService,
     public commonStrings: ClrCommonStringsService
   ) {}
+
+  @Input('clrDetailAriaLabelledBy')
+  get ariaLabelledBy(): string | null | undefined {
+    return this._ariaLabelledBy();
+  }
+  set ariaLabelledBy(value: string | null | undefined) {
+    this._ariaLabelledBy.set(value);
+  }
+
+  @Input('clrDetailAriaLabel')
+  get ariaLabel(): string | null | undefined {
+    return this._ariaLabel();
+  }
+  set ariaLabel(value: string | null | undefined) {
+    this._ariaLabel.set(value);
+  }
 
   @Input('clrDetailWidth')
   get detailWidth(): number {
@@ -87,12 +103,13 @@ export class ClrDatagridDetail {
 
   get labelledBy(): string | null {
     if (this.ariaLabelledBy) {
-      return this.header ? `${this.header.titleId} ${this.ariaLabelledBy}` : this.ariaLabelledBy;
+      const header = this.header();
+      return header ? `${header.titleId} ${this.ariaLabelledBy}` : this.ariaLabelledBy;
     } else if (this.ariaLabel) {
       // If aria-label is set by the end user, do not set aria-labelledby
       return null;
     } else {
-      return this.header?.titleId || '';
+      return this.header()?.titleId || '';
     }
   }
 

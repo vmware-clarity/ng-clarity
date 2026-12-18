@@ -406,13 +406,14 @@ describe('Datagrid', () => {
           expect(rowNames()).toEqual(['a', 'b', 'c']);
         });
 
-        it('works out the tree of a row once per check, however many times its cells read it', function () {
+        it('works out the tree of a row only when it changes, however many times its cells read it', function () {
           const rowComponents = fixture.debugElement
             .queryAll(By.directive(ClrDatagridRow))
             .map(row => row.componentInstance as ClrDatagridRow);
           const spies = rowComponents.map(row => vi.spyOn(row as any, 'workOutTreeCells'));
           renderFixture(fixture);
-          spies.forEach(spy => expect(spy).toHaveBeenCalledTimes(1));
+          rowComponents.forEach(row => [row._tree, row._tree, row._tree]);
+          spies.forEach(spy => expect(spy).not.toHaveBeenCalled());
         });
 
         it('leaves the cells of other datagrids alone', function () {
@@ -1198,6 +1199,22 @@ describe('Datagrid', () => {
         }
 
         afterEach(() => virtual?.destroy());
+
+        it('expands a root that was removed and added back', async function () {
+          await render(test => {
+            test.roots = [{ id: 'x' }, { id: 'a', children: 2 }];
+          });
+          const [x, a] = virtual.componentInstance.roots;
+          virtual.componentInstance.roots = [x];
+          await settle();
+          virtual.componentInstance.roots = [x, a];
+          await settle();
+          expect(names()).toEqual(['x', 'a']);
+
+          virtualRows()[1].querySelector<HTMLButtonElement>('.datagrid-tree-toggle')!.click();
+          await settle();
+          expect(names()).toEqual(['x', 'a', 'a1', 'a2']);
+        });
 
         it('renders the expanded tree as one list', async function () {
           await render();

@@ -8,13 +8,14 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ContentChild,
+  contentChild,
   ElementRef,
   EventEmitter,
   Input,
   OnDestroy,
   OnInit,
   Output,
+  signal,
   ViewChild,
 } from '@angular/core';
 import { ClrCommonStringsService } from '@clr/angular/utils';
@@ -28,7 +29,7 @@ import { Page } from './providers/page';
   selector: 'clr-dg-pagination',
   template: `
     @if (!detailService.isOpen) {
-      @if (_pageSizeComponent) {
+      @if (pageSizeComponent()) {
         <div class="pagination-size">
           <ng-content select="clr-dg-page-size"></ng-content>
         </div>
@@ -128,21 +129,24 @@ import { Page } from './providers/page';
   `,
   host: { '[class.pagination]': 'true' },
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrDatagridPagination implements OnDestroy, OnInit {
-  @Input('clrDgPageInputDisabled') disableCurrentPageInput = false;
-
   @Output('clrDgPageChange') currentChanged = new EventEmitter<number>(false);
 
-  @ContentChild(ClrDatagridPageSize) _pageSizeComponent!: ClrDatagridPageSize;
-
   @ViewChild('currentPageInput') currentPageInputRef!: ElementRef<HTMLInputElement>;
+
+  /**
+   * Page size
+   */
+  readonly pageSizeComponent = contentChild(ClrDatagridPageSize);
 
   /**
    * Subscription to the page service changes
    */
   private _pageSubscription?: Subscription;
+
+  private readonly _disableCurrentPageInput = signal<boolean>(false);
 
   constructor(
     public page: Page,
@@ -152,9 +156,14 @@ export class ClrDatagridPagination implements OnDestroy, OnInit {
     page.activated = true;
   }
 
-  /**
-   * Page size
-   */
+  @Input('clrDgPageInputDisabled')
+  get disableCurrentPageInput(): boolean {
+    return this._disableCurrentPageInput();
+  }
+  set disableCurrentPageInput(value: boolean) {
+    this._disableCurrentPageInput.set(value);
+  }
+
   @Input('clrDgPageSize')
   get pageSize(): number {
     return this.page.size;

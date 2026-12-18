@@ -6,7 +6,7 @@
  */
 
 import {
-  AfterViewInit,
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
   ElementRef,
@@ -14,12 +14,12 @@ import {
   Input,
   OnInit,
   Output,
+  signal,
   ViewChild,
 } from '@angular/core';
 import { ClrDatagridFilterInterface, ClrDatagridStringFilterInterface } from '@clr/angular/data/datagrid';
 import { ClrPopoverService } from '@clr/angular/popover/common';
-import { asyncScheduler, Subject } from 'rxjs';
-import { observeOn } from 'rxjs/operators';
+import { Subject } from 'rxjs';
 
 import { DatagridStrings } from '../i18n/datagrid-strings.service';
 
@@ -41,33 +41,41 @@ import { DatagridStrings } from '../i18n/datagrid-strings.service';
       />
     </clr-input-container>
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DatagridFilterComponent implements ClrDatagridFilterInterface<any>, OnInit, AfterViewInit {
+export class DatagridFilterComponent implements ClrDatagridFilterInterface<any>, OnInit {
   @Input() filterValue: any;
   @Input() stringFilterType?: ClrDatagridStringFilterInterface<any>;
   @Input() fieldName?: string;
   @Output() filterValueChange: EventEmitter<any> = new EventEmitter<any>();
   @ViewChild('input') input!: ElementRef;
 
-  value!: string;
   changes = new Subject<any>();
+
+  // A signal, so that a value set from code (for example a reset through `@ViewChild`) shows in the OnPush input.
+  readonly #value = signal('');
 
   constructor(
     public dgStrings: DatagridStrings,
-    private popoverService: ClrPopoverService
-  ) {}
+    popoverService: ClrPopoverService
+  ) {
+    // Focus the search input once the filter's popover has opened and rendered.
+    afterRenderEffect(() => {
+      if (popoverService.open) {
+        this.input?.nativeElement.focus();
+      }
+    });
+  }
+
+  get value(): string {
+    return this.#value();
+  }
+  set value(value: string) {
+    this.#value.set(value);
+  }
 
   ngOnInit() {
     this.value = this.filterValue || '';
-  }
-
-  ngAfterViewInit() {
-    this.popoverService.openChange.pipe(observeOn(asyncScheduler)).subscribe(openChange => {
-      if (openChange) {
-        this.input.nativeElement.focus();
-      }
-    });
   }
 
   onKey(event: any) {

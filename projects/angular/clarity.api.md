@@ -2428,24 +2428,28 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
     // (undocumented)
     _calculationRows: ViewContainerRef;
     // (undocumented)
-    clrDetailExpandableAriaLabel: string;
+    get clrDetailExpandableAriaLabel(): string;
+    set clrDetailExpandableAriaLabel(label: string);
     // (undocumented)
     clrDgDisablePageFocus: boolean;
     // (undocumented)
     set clrDgPreserveSelection(state: boolean);
     // (undocumented)
-    clrDgSingleActionableAriaLabel: string;
+    get clrDgSingleActionableAriaLabel(): string;
+    set clrDgSingleActionableAriaLabel(label: string);
     // (undocumented)
-    clrDgSingleSelectionAriaLabel: string;
+    get clrDgSingleSelectionAriaLabel(): string;
+    set clrDgSingleSelectionAriaLabel(label: string);
     collapseAllTreeRows(): void;
     columns: QueryList<ClrDatagridColumn<T>>;
     // (undocumented)
     commonStrings: ClrCommonStringsService;
     // (undocumented)
     contentWrapper: ElementRef<HTMLElement>;
-    // (undocumented)
     customSelectAll: EventEmitter<boolean>;
-    customSelectAllEnabled: boolean;
+    // (undocumented)
+    get customSelectAllEnabled(): boolean;
+    set customSelectAllEnabled(value: boolean);
     dataChanged(): void;
     // (undocumented)
     datagrid: ElementRef<HTMLElement>;
@@ -2485,10 +2489,11 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
     //
     // (undocumented)
     keyNavigation: KeyNavigationGridController;
+    // (undocumented)
     get loading(): boolean;
     set loading(value: boolean);
-    // (undocumented)
-    loadingMoreItems: boolean;
+    get loadingMoreItems(): boolean;
+    set loadingMoreItems(value: boolean);
     // (undocumented)
     static ngAcceptInputType_selectionType: SelectionType | string;
     // (undocumented)
@@ -2498,7 +2503,7 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
     ngDoCheck(): void;
     // (undocumented)
     ngOnDestroy(): void;
-    placeholder: ClrDatagridPlaceholder<T>;
+    readonly placeholder: Signal<ClrDatagridPlaceholder<T> | undefined>;
     // (undocumented)
     _projectedCalculationColumns: ViewContainerRef;
     // (undocumented)
@@ -2521,7 +2526,8 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
     // (undocumented)
     scrollableColumns: ViewContainerRef;
     // (undocumented)
-    selectAllDisabled: boolean;
+    get selectAllDisabled(): boolean;
+    set selectAllDisabled(value: boolean);
     // (undocumented)
     selectAllId: string;
     set selected(value: T[] | undefined);
@@ -2544,9 +2550,13 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
     updateDetailState(): void;
     // (undocumented)
     get virtualScroll(): ClrDatagridVirtualScrollDirective<any> | undefined;
-    _virtualScroll: QueryList<ClrDatagridVirtualScrollDirective<any>>;
+    readonly _virtualScroll: Signal<readonly ClrDatagridVirtualScrollDirective<any>[]>;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrDatagrid<any>, "clr-datagrid", never, {
+        "clrDgDisablePageFocus": {
+            "alias": "clrDgDisablePageFocus";
+            "required": false;
+        };
         "loadingMoreItems": {
             "alias": "clrLoadingMoreItems";
             "required": false;
@@ -2561,10 +2571,6 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
         };
         "clrDetailExpandableAriaLabel": {
             "alias": "clrDetailExpandableAriaLabel";
-            "required": false;
-        };
-        "clrDgDisablePageFocus": {
-            "alias": "clrDgDisablePageFocus";
             "required": false;
         };
         "customSelectAllEnabled": {
@@ -2603,7 +2609,7 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
         "selectedChanged": "clrDgSelectedChange";
         "refresh": "clrDgRefresh";
         "customSelectAll": "clrDgCustomSelectAll";
-    }, ["iterator", "placeholder", "_virtualScroll", "columns", "rows"], ["clr-dg-action-bar", "clr-dg-placeholder", "clr-dg-footer", "[clrIfDetail],clr-dg-detail"], false, never>;
+    }, ["_virtualScroll", "placeholder", "iterator", "columns", "rows"], ["clr-dg-action-bar", "clr-dg-placeholder", "clr-dg-footer", "[clrIfDetail],clr-dg-detail"], false, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrDatagrid<any>, never>;
 }
@@ -2620,7 +2626,8 @@ export class ClrDatagridActionBar {
 export class ClrDatagridActionOverflow implements OnDestroy {
     constructor(rowActionService: RowActionService, commonStrings: ClrCommonStringsService, platformId: any, popoverService: ClrPopoverService);
     // (undocumented)
-    buttonLabel?: string | null;
+    get buttonLabel(): string | null | undefined;
+    set buttonLabel(value: string | null | undefined);
     // (undocumented)
     closeOverflowContent(event: Event): void;
     // (undocumented)
@@ -2714,11 +2721,14 @@ export class ClrDatagridColumn<T = any> extends DatagridFilterRegistrar<T, ClrDa
     get field(): string | undefined;
     set field(field: string | null | undefined);
     // (undocumented)
-    filterNumberMaxPlaceholder?: string | null;
+    get filterNumberMaxPlaceholder(): string | null | undefined;
+    set filterNumberMaxPlaceholder(value: string | null | undefined);
     // (undocumented)
-    filterNumberMinPlaceholder?: string | null;
+    get filterNumberMinPlaceholder(): string | null | undefined;
+    set filterNumberMinPlaceholder(value: string | null | undefined);
     // (undocumented)
-    filterStringPlaceholder?: string | null;
+    get filterStringPlaceholder(): string | null | undefined;
+    set filterStringPlaceholder(value: string | null | undefined);
     get filterValue(): any;
     set filterValue(newValue: any);
     // (undocumented)
@@ -2744,7 +2754,8 @@ export class ClrDatagridColumn<T = any> extends DatagridFilterRegistrar<T, ClrDa
     ngOnInit(): void;
     // (undocumented)
     protected onPinToggleClick(event: MouseEvent): void;
-    pinnable: boolean;
+    get pinnable(): boolean;
+    set pinnable(value: boolean);
     get pinned(): boolean;
     set pinned(value: boolean);
     // (undocumented)
@@ -2777,6 +2788,14 @@ export class ClrDatagridColumn<T = any> extends DatagridFilterRegistrar<T, ClrDa
     get _view(): any;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrDatagridColumn<any>, "clr-dg-column", never, {
+        "disableUnsort": {
+            "alias": "clrDgDisableUnsort";
+            "required": false;
+        };
+        "pinnable": {
+            "alias": "clrDgPinnable";
+            "required": false;
+        };
         "filterStringPlaceholder": {
             "alias": "clrFilterStringPlaceholder";
             "required": false;
@@ -2787,14 +2806,6 @@ export class ClrDatagridColumn<T = any> extends DatagridFilterRegistrar<T, ClrDa
         };
         "filterNumberMinPlaceholder": {
             "alias": "clrFilterNumberMinPlaceholder";
-            "required": false;
-        };
-        "disableUnsort": {
-            "alias": "clrDgDisableUnsort";
-            "required": false;
-        };
-        "pinnable": {
-            "alias": "clrDgPinnable";
             "required": false;
         };
         "pinned": {
@@ -2862,7 +2873,7 @@ export class ClrDatagridColumnAction extends ClrDropdownItem {
 
 // @public
 export class ClrDatagridColumnActions extends ClrDropdown implements AfterViewInit, OnDestroy {
-    constructor(column: ClrDatagridColumn, commonStrings: ClrCommonStringsService, columnActions: ColumnActionsService, columnPopover: ClrPopoverService, changeDetectorRef: ChangeDetectorRef, injector: Injector, filters: FiltersProvider, parent: ClrDropdown, popoverService: ClrPopoverService, focusHandler: DropdownFocusHandler, dropdownService: RootDropdownService);
+    constructor(column: ClrDatagridColumn, commonStrings: ClrCommonStringsService, columnActions: ColumnActionsService, columnPopover: ClrPopoverService, changeDetectorRef: ChangeDetectorRef, injector: Injector, parent: ClrDropdown, popoverService: ClrPopoverService, focusHandler: DropdownFocusHandler, dropdownService: RootDropdownService);
     // (undocumented)
     protected get canClearSort(): boolean;
     closeMenu(): void;
@@ -2905,8 +2916,6 @@ export class ClrDatagridColumnActions extends ClrDropdown implements AfterViewIn
         skipSelf: true;
     }, null, null, {
         optional: true;
-    }, {
-        optional: true;
         skipSelf: true;
     }, null, null, null]>;
 }
@@ -2939,7 +2948,7 @@ export class ClrDatagridColumnSeparator implements AfterViewInit, OnDestroy {
 }
 
 // @public (undocumented)
-export class ClrDatagridColumnToggle implements OnDestroy {
+export class ClrDatagridColumnToggle {
     constructor(commonStrings: ClrCommonStringsService, columnsService: ColumnsService, popoverService: ClrPopoverService);
     // (undocumented)
     allColumnsSelected(): void;
@@ -2953,9 +2962,8 @@ export class ClrDatagridColumnToggle implements OnDestroy {
     // (undocumented)
     get hideableColumnStates(): ColumnState[];
     // (undocumented)
-    ngOnDestroy(): void;
-    // (undocumented)
-    openState: boolean;
+    get openState(): boolean;
+    set openState(open: boolean);
     // (undocumented)
     popoverId: string;
     // (undocumented)
@@ -3007,9 +3015,11 @@ export interface ClrDatagridComparatorInterface<T> {
 export class ClrDatagridDetail {
     constructor(detailService: DetailService, commonStrings: ClrCommonStringsService);
     // (undocumented)
-    ariaLabel?: string | null;
+    get ariaLabel(): string | null | undefined;
+    set ariaLabel(value: string | null | undefined);
     // (undocumented)
-    ariaLabelledBy?: string | null;
+    get ariaLabelledBy(): string | null | undefined;
+    set ariaLabelledBy(value: string | null | undefined);
     // (undocumented)
     close(): void;
     // (undocumented)
@@ -3020,7 +3030,7 @@ export class ClrDatagridDetail {
     get detailWidth(): number;
     set detailWidth(value: number | null | undefined);
     // (undocumented)
-    header: ClrDatagridDetailHeader;
+    readonly header: Signal<ClrDatagridDetailHeader | undefined>;
     // (undocumented)
     get isCustomWidth(): boolean;
     // (undocumented)
@@ -3084,7 +3094,8 @@ export class ClrDatagridFilter<T = any> extends DatagridFilterRegistrar<T, ClrDa
     // (undocumented)
     anchor: ElementRef<HTMLButtonElement>;
     // (undocumented)
-    ariaExpanded: boolean;
+    get ariaExpanded(): boolean;
+    set ariaExpanded(expanded: boolean);
     // (undocumented)
     protected columnActions: ColumnActionsService;
     // (undocumented)
@@ -3127,15 +3138,12 @@ export class ClrDatagridFilter<T = any> extends DatagridFilterRegistrar<T, ClrDa
     }]>;
 }
 
-// @public (undocumented)
+// @public
 export interface ClrDatagridFilterInterface<T, S = any> {
-    // (undocumented)
     accepts(item: T): boolean;
-    // (undocumented)
     changes: Observable<any>;
     // (undocumented)
     equals?(other: ClrDatagridFilterInterface<T, any>): boolean;
-    // (undocumented)
     isActive(): boolean;
     // (undocumented)
     readonly state?: S;
@@ -3258,9 +3266,11 @@ export class ClrDatagridPageSize {
     // (undocumented)
     page: Page;
     // (undocumented)
-    pageSizeOptions: number[];
+    get pageSizeOptions(): number[];
+    set pageSizeOptions(value: number[]);
     // (undocumented)
-    pageSizeOptionsId: string;
+    get pageSizeOptionsId(): string;
+    set pageSizeOptionsId(value: string);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrDatagridPageSize, "clr-dg-page-size", never, {
         "pageSizeOptions": {
@@ -3290,7 +3300,8 @@ export class ClrDatagridPagination implements OnDestroy, OnInit {
     // (undocumented)
     detailService: DetailService;
     // (undocumented)
-    disableCurrentPageInput: boolean;
+    get disableCurrentPageInput(): boolean;
+    set disableCurrentPageInput(value: boolean);
     get firstItem(): number;
     get lastItem(): number;
     get lastPage(): number;
@@ -3302,10 +3313,10 @@ export class ClrDatagridPagination implements OnDestroy, OnInit {
     ngOnInit(): void;
     // (undocumented)
     page: Page;
+    // (undocumented)
     get pageSize(): number;
     set pageSize(size: number);
-    // (undocumented)
-    _pageSizeComponent: ClrDatagridPageSize;
+    readonly pageSizeComponent: Signal<ClrDatagridPageSize | undefined>;
     previous(): void;
     get totalItems(): number;
     set totalItems(total: number);
@@ -3336,7 +3347,7 @@ export class ClrDatagridPagination implements OnDestroy, OnInit {
         };
     }, {
         "currentChanged": "clrDgPageChange";
-    }, ["_pageSizeComponent"], ["clr-dg-page-size", "*"], false, never>;
+    }, ["pageSizeComponent"], ["clr-dg-page-size", "*"], false, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrDatagridPagination, never>;
 }
@@ -3352,8 +3363,8 @@ export class ClrDatagridPlaceholder<T = any> {
 }
 
 // @public (undocumented)
-export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContentInit, AfterViewInit {
-    constructor(selection: Selection_2<T>, rowActionService: RowActionService, globalExpandable: ExpandableRowsCount, expand: DatagridIfExpandService, detailService: DetailService, displayMode: DisplayModeService, vcr: ViewContainerRef, renderer: Renderer2, el: ElementRef<HTMLElement>, commonStrings: ClrCommonStringsService, items: Items, columnsService: ColumnsService, document: any);
+export class ClrDatagridRow<T = any> implements OnChanges, AfterContentInit, AfterViewInit {
+    constructor(selection: Selection_2<T>, rowActionService: RowActionService, globalExpandable: ExpandableRowsCount, expand: DatagridIfExpandService, detailService: DetailService, displayMode: DisplayModeService, vcr: ViewContainerRef, el: ElementRef<HTMLElement>, commonStrings: ClrCommonStringsService, items: Items, columnsService: ColumnsService, document: any);
     // (undocumented)
     _calculatedCells: ViewContainerRef;
     // (undocumented)
@@ -3375,10 +3386,11 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
     commonStrings: ClrCommonStringsService;
     // (undocumented)
     detailButton: ElementRef<HTMLButtonElement>;
+    get detailDisabled(): boolean;
+    set detailDisabled(value: boolean);
     // (undocumented)
-    detailDisabled: boolean;
-    // (undocumented)
-    detailHidden: boolean;
+    get detailHidden(): boolean;
+    set detailHidden(value: boolean);
     // (undocumented)
     detailService: DetailService;
     dgCells: QueryList<ClrDatagridCell>;
@@ -3395,7 +3407,8 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
     // (undocumented)
     expandAnimation: ClrExpandableAnimationDirective;
     // (undocumented)
-    expandAnimationTrigger: boolean;
+    get expandAnimationTrigger(): boolean;
+    set expandAnimationTrigger(trigger: boolean);
     get expanded(): boolean | string;
     set expanded(value: boolean | string);
     // (undocumented)
@@ -3408,6 +3421,7 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
     id: string;
     // (undocumented)
     get identifyBy(): ClrDatagridItemsIdentityFunction<any>;
+    // (undocumented)
     get item(): T;
     set item(item: T);
     // @internal (undocumented)
@@ -3418,8 +3432,6 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
     ngAfterContentInit(): void;
     // (undocumented)
     ngAfterViewInit(): void;
-    // (undocumented)
-    ngDoCheck(): void;
     // (undocumented)
     ngOnChanges(changes: SimpleChanges): void;
     // (undocumented)
@@ -3432,8 +3444,8 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
     _pinnedCells: ViewContainerRef;
     // (undocumented)
     radioId: string;
-    // (undocumented)
-    replaced: boolean;
+    get replaced(): boolean;
+    set replaced(replaced: boolean);
     // (undocumented)
     rowActionService: RowActionService;
     // (undocumented)
@@ -3449,7 +3461,8 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
     // @deprecated (undocumented)
     protected selectRow(selected: boolean | undefined, $event: MouseEvent): void;
     // (undocumented)
-    skeletonLoading: boolean;
+    get skeletonLoading(): boolean;
+    set skeletonLoading(value: boolean);
     // (undocumented)
     _stickyCells: ViewContainerRef;
     // (undocumented)
@@ -3466,6 +3479,10 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
     get _view(): any;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrDatagridRow<any>, "clr-dg-row", never, {
+        "treeExpandable": {
+            "alias": "clrDgTreeExpandable";
+            "required": false;
+        };
         "detailDisabled": {
             "alias": "clrDgDetailDisabled";
             "required": false;
@@ -3476,10 +3493,6 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
         };
         "skeletonLoading": {
             "alias": "clrDgSkeletonLoading";
-            "required": false;
-        };
-        "treeExpandable": {
-            "alias": "clrDgTreeExpandable";
             "required": false;
         };
         "item": {
@@ -3525,7 +3538,7 @@ export class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContent
         optional: true;
     }, {
         optional: true;
-    }, null, null, null, null, {
+    }, null, null, null, {
         optional: true;
     }, {
         optional: true;
@@ -3538,16 +3551,18 @@ export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, Af
     // (undocumented)
     get beginningOfExpandableContentAriaText(): string;
     // (undocumented)
-    _beginningOfExpandableContentAriaText?: string | null;
+    get _beginningOfExpandableContentAriaText(): string | null | undefined;
+    set _beginningOfExpandableContentAriaText(value: string | null | undefined);
     // (undocumented)
-    cells: QueryList<ClrDatagridCell>;
+    readonly cells: Signal<readonly ClrDatagridCell[]>;
     columnAligned: boolean;
     // (undocumented)
     commonStrings: ClrCommonStringsService;
     // (undocumented)
     get endOfExpandableContentAriaText(): string;
     // (undocumented)
-    _endOfExpandableContentAriaText?: string | null;
+    get _endOfExpandableContentAriaText(): string | null | undefined;
+    set _endOfExpandableContentAriaText(value: string | null | undefined);
     // (undocumented)
     expand: DatagridIfExpandService;
     // (undocumented)
@@ -3572,16 +3587,16 @@ export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, Af
     SELECTION_TYPE: typeof SelectionType;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrDatagridRowDetail, "clr-dg-row-detail", never, {
+        "replace": {
+            "alias": "clrDgReplace";
+            "required": false;
+        };
         "_beginningOfExpandableContentAriaText": {
             "alias": "clrRowDetailBeginningAriaText";
             "required": false;
         };
         "_endOfExpandableContentAriaText": {
             "alias": "clrRowDetailEndAriaText";
-            "required": false;
-        };
-        "replace": {
-            "alias": "clrDgReplace";
             "required": false;
         };
     }, {}, ["cells"], ["*"], false, never>;
@@ -9176,7 +9191,8 @@ export class DatagridNumericFilter<T = any> extends DatagridFilterRegistrar<T, D
     // (undocumented)
     filterValueChange: EventEmitter<any>;
     // (undocumented)
-    fromLabel?: string | null;
+    get fromLabel(): string | null | undefined;
+    set fromLabel(value: string | null | undefined);
     // (undocumented)
     get fromLabelValue(): string;
     // (undocumented)
@@ -9187,11 +9203,13 @@ export class DatagridNumericFilter<T = any> extends DatagridFilterRegistrar<T, D
     get low(): number | string | null;
     set low(low: number | string | null);
     // (undocumented)
-    maxPlaceholder?: string | null;
+    get maxPlaceholder(): string | null | undefined;
+    set maxPlaceholder(value: string | null | undefined);
     // (undocumented)
     get maxPlaceholderValue(): string;
     // (undocumented)
-    minPlaceholder?: string | null;
+    get minPlaceholder(): string | null | undefined;
+    set minPlaceholder(value: string | null | undefined);
     // (undocumented)
     get minPlaceholderValue(): string;
     // (undocumented)
@@ -9200,7 +9218,8 @@ export class DatagridNumericFilter<T = any> extends DatagridFilterRegistrar<T, D
     ngOnDestroy(): void;
     open: boolean;
     // (undocumented)
-    toLabel?: string | null;
+    get toLabel(): string | null | undefined;
+    set toLabel(value: string | null | undefined);
     // (undocumented)
     get toLabelValue(): string;
     get value(): [number | null, number | null];
@@ -9312,7 +9331,8 @@ export class DatagridStringFilter<T = any> extends DatagridFilterRegistrar<T, Da
     filterValueChange: EventEmitter<any>;
     input: ElementRef<HTMLInputElement>;
     // (undocumented)
-    label?: string | null;
+    get label(): string | null | undefined;
+    set label(value: string | null | undefined);
     // (undocumented)
     labelValue: string;
     // (undocumented)
@@ -9322,7 +9342,8 @@ export class DatagridStringFilter<T = any> extends DatagridFilterRegistrar<T, Da
     // (undocumented)
     ngOnDestroy(): void;
     open: boolean;
-    placeholder?: string | null;
+    get placeholder(): string | null | undefined;
+    set placeholder(value: string | null | undefined);
     // (undocumented)
     get placeholderValue(): string;
     get value(): string;
@@ -11278,7 +11299,6 @@ class Selection_2<T = any> {
     constructor(_items: Items<T>, filters: FiltersProvider<T>, differs: IterableDiffers);
     // (undocumented)
     get change(): Observable<T[]>;
-    // (undocumented)
     checkForChanges(): void;
     // (undocumented)
     clearSelection(): void;
@@ -11298,7 +11318,8 @@ class Selection_2<T = any> {
     preserveSelection: boolean;
     rangeStart: T | null;
     // @deprecated (undocumented)
-    rowSelectionMode: boolean;
+    get rowSelectionMode(): boolean;
+    set rowSelectionMode(value: boolean);
     // (undocumented)
     get selectable(): boolean;
     // (undocumented)

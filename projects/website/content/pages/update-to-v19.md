@@ -241,6 +241,24 @@ navigation when its pages change. `ClrWizardStepnav` no longer implements `After
 The default `clrWizardStepnavAriaLabel` now follows `ClrCommonStringsService.localize()`, and a runtime change of
 `[clrWizardStepnavLayout]` now also updates the steps.
 
+## OnPush datagrid
+
+The following members have been removed:
+
+- The unused `Renderer2` argument of the `ClrDatagridRow` constructor, and `ClrDatagridRow.ngDoCheck()`. Remove
+  `super.ngDoCheck()` calls from subclasses.
+- `ClrDatagridColumnToggle.ngOnDestroy()`. Remove `super.ngOnDestroy()` calls from subclasses.
+- `ClrDatagridPagination._pageSizeComponent`. Read the `pageSizeComponent` signal instead.
+- `DatagridFilterComponent.ngAfterViewInit()` from `@clr/addons/datagrid`. Remove `super.ngAfterViewInit()` calls from
+  subclasses.
+
+`ClrDatagrid.placeholder`, `ClrDatagrid._virtualScroll`, `ClrDatagridDetail.header` and `ClrDatagridRowDetail.cells`
+are now content query signals (`contentChild()`, `contentChildren()`): call them to read the projected content.
+`ClrDatagrid.virtualScroll` still returns the virtual scroll directive.
+
+Inputs and fields that the datagrid renders became accessors, so values written from code render under OnPush. This is
+source compatible unless a subclass redeclares one of them as a field.
+
 ## Datagrid Filters (Addons)
 
 Three `DatagridFiltersStrings` keys from `@clr/addons/datagrid-filters` have been removed, because the filter bar no

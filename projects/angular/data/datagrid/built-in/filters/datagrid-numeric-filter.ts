@@ -14,6 +14,7 @@ import {
   Input,
   NgZone,
   Output,
+  signal,
   ViewChild,
 } from '@angular/core';
 import { ClrPopoverService } from '@clr/angular/popover/common';
@@ -65,17 +66,12 @@ import { DatagridFilterRegistrar } from '../../utils/datagrid-filter-registrar';
     </clr-dg-filter>
   `,
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DatagridNumericFilter<T = any>
   extends DatagridFilterRegistrar<T, DatagridNumericFilterImpl<T>>
   implements CustomFilter, AfterViewInit
 {
-  @Input('clrFilterMinPlaceholder') minPlaceholder?: string | null;
-  @Input('clrFilterMaxPlaceholder') maxPlaceholder?: string | null;
-  @Input('clrFilterFromLabel') fromLabel?: string | null;
-  @Input('clrFilterToLabel') toLabel?: string | null;
-
   @Output('clrFilterValueChange') filterValueChange = new EventEmitter();
 
   /**
@@ -96,6 +92,11 @@ export class DatagridNumericFilter<T = any>
   private initFilterValues?: [number | null, number | null];
   private subscriptions: Subscription[] = [];
 
+  private readonly _minPlaceholder = signal<string | null | undefined>(undefined);
+  private readonly _maxPlaceholder = signal<string | null | undefined>(undefined);
+  private readonly _fromLabel = signal<string | null | undefined>(undefined);
+  private readonly _toLabel = signal<string | null | undefined>(undefined);
+
   constructor(
     filters: FiltersProvider<T>,
     private domAdapter: DomAdapter,
@@ -104,6 +105,38 @@ export class DatagridNumericFilter<T = any>
     private ngZone: NgZone
   ) {
     super(filters);
+  }
+
+  @Input('clrFilterMinPlaceholder')
+  get minPlaceholder(): string | null | undefined {
+    return this._minPlaceholder();
+  }
+  set minPlaceholder(value: string | null | undefined) {
+    this._minPlaceholder.set(value);
+  }
+
+  @Input('clrFilterMaxPlaceholder')
+  get maxPlaceholder(): string | null | undefined {
+    return this._maxPlaceholder();
+  }
+  set maxPlaceholder(value: string | null | undefined) {
+    this._maxPlaceholder.set(value);
+  }
+
+  @Input('clrFilterFromLabel')
+  get fromLabel(): string | null | undefined {
+    return this._fromLabel();
+  }
+  set fromLabel(value: string | null | undefined) {
+    this._fromLabel.set(value);
+  }
+
+  @Input('clrFilterToLabel')
+  get toLabel(): string | null | undefined {
+    return this._toLabel();
+  }
+  set toLabel(value: string | null | undefined) {
+    this._toLabel.set(value);
   }
 
   /**

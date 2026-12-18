@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { computed } from '@angular/core';
 import { BehaviorSubject, Subscription } from 'rxjs';
 
 import { ColumnsService } from './columns.service';
@@ -21,7 +22,10 @@ describe('ColumnsService provider', function () {
   beforeEach(function () {
     provider = new ColumnsService();
     state = null;
-    provider.columns = [new BehaviorSubject<ColumnState>({ ...col1 }), new BehaviorSubject<ColumnState>({ ...col2 })];
+    provider.columns.set([
+      new BehaviorSubject<ColumnState>({ ...col1 }),
+      new BehaviorSubject<ColumnState>({ ...col2 }),
+    ]);
   });
 
   afterEach(() => {
@@ -35,40 +39,58 @@ describe('ColumnsService provider', function () {
   });
 
   it('can emitStateChange to a column directly', () => {
-    subscription = provider.columns[0].subscribe(value => (state = value));
+    subscription = provider.columns()[0].subscribe(value => (state = value));
     const diff = { changes: [DatagridColumnChanges.HIDDEN], hidden: true };
-    provider.emitStateChange(provider.columns[0], diff);
+    provider.emitStateChange(provider.columns()[0], diff);
     expect(state).toEqual({ ...col1, ...diff });
   });
 
   it('can emitStateChange by column index', () => {
-    subscription = provider.columns[0].subscribe(value => (state = value));
+    subscription = provider.columns()[0].subscribe(value => (state = value));
     const diff = { changes: [DatagridColumnChanges.HIDDEN], hidden: true };
     provider.emitStateChangeAt(0, diff);
     expect(state).toEqual({ ...col1, ...diff });
   });
 
+  it('tells the views that match cells to columns when the columns are reordered, but not when one is resized', () => {
+    const [first, second] = provider.columns();
+    let runs = 0;
+    const firstColumn = computed(() => {
+      runs++;
+      return provider.columnAt(0);
+    });
+    expect(firstColumn()).toBe(first);
+
+    provider.emitStateChange(first, { changes: [DatagridColumnChanges.WIDTH], width: 120 });
+    expect(firstColumn()).toBe(first);
+    expect(runs).toBe(1);
+
+    provider.setColumnAt(0, second);
+    provider.setColumnAt(1, first);
+    expect(firstColumn()).toBe(second);
+  });
+
   it('can detect if hideable columns are enabled', () => {
     expect(provider.hasHideableColumns).toBe(true);
-    provider.columns[1] = new BehaviorSubject<ColumnState>({ hideable: false });
+    provider.setColumnAt(1, new BehaviorSubject<ColumnState>({ hideable: false }));
     expect(provider.hasHideableColumns).toBe(false);
   });
 
   it('can cache the state, and reset to all columns', () => {
-    subscription = provider.columns[0].subscribe(value => (state = value));
+    subscription = provider.columns()[0].subscribe(value => (state = value));
     provider.cache();
     const diff = { changes: [DatagridColumnChanges.HIDDEN], hidden: true };
     provider.emitStateChangeAt(0, diff);
-    expect(provider.columns[0].value).toEqual({ ...col1, ...diff });
+    expect(provider.columns()[0].value).toEqual({ ...col1, ...diff });
     provider.resetToLastCache();
-    expect(provider.columns[0].value).toEqual({ ...col1, changes: ALL_COLUMN_CHANGES });
+    expect(provider.columns()[0].value).toEqual({ ...col1, changes: ALL_COLUMN_CHANGES });
     expect(provider.hasCache()).toBe(false);
   });
 
   it('does not emit a reset if there is no cache', () => {
-    vi.spyOn(provider.columns[0], 'next').mockImplementation(() => undefined);
+    vi.spyOn(provider.columns()[0], 'next').mockImplementation(() => undefined);
     provider.resetToLastCache();
-    expect(provider.columns[0].next).not.toHaveBeenCalled();
+    expect(provider.columns()[0].next).not.toHaveBeenCalled();
   });
 
   it('can detect if there is a cache', () => {
