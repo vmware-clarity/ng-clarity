@@ -8,7 +8,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { ClrAlertModule } from '@clr/angular/emphasis/alert';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 
 import { CodeSnippetComponent } from '../../../../../shared/code-snippet/code-snippet.component';
@@ -80,7 +80,6 @@ const additionalFiles = {
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ClrIcon,
-    ClrIconModule,
     ClrVerticalNavModule,
     RouterLinkActive,
     RouterLink,

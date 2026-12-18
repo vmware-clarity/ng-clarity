@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ClrAlertModule } from '@clr/angular/emphasis/alert';
-import { angleIcon, ClarityIcons, ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { angleIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
 import {
   ClrPopoverContent,
   ClrPopoverHostDirective,
@@ -54,7 +54,6 @@ const HTML_EXAMPLE = `
     ClrPopoverHostDirective,
     ClrDropdownModule,
     ClrIcon,
-    ClrIconModule,
     ClrPopoverContent,
     StackblitzExampleComponent,
   ],

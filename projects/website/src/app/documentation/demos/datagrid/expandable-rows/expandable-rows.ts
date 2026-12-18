@@ -13,7 +13,7 @@ import { ClrAlertModule } from '@clr/angular/emphasis/alert';
 import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
 import { ClrRadioModule } from '@clr/angular/forms/radio';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
 import { ClrIfExpanded } from '@clr/angular/utils/conditional';
 
@@ -49,7 +49,6 @@ class DateFilter implements ClrDatagridStringFilterInterface<User> {
     ClrIfExpanded,
     StackblitzExampleComponent,
     ClrIcon,
-    ClrIconModule,
     ClrAlertModule,
     DatePipe,
   ],

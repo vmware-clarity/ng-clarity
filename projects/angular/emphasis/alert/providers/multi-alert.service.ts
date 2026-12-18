@@ -5,79 +5,62 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { Injectable, QueryList } from '@angular/core';
-import { Observable, Subject, Subscription } from 'rxjs';
+import { Injectable, QueryList, signal } from '@angular/core';
+import { Subscription } from 'rxjs';
 
 import { ClrAlert } from '../alert';
 
 @Injectable()
 export class MultiAlertService {
   private subscription: Subscription | undefined;
-  private allAlerts!: QueryList<ClrAlert>;
-  private _change = new Subject<number>();
-  private _current!: number;
-
-  /**
-   * The Observable that lets other classes subscribe to changes
-   */
-  get changes(): Observable<number> {
-    return this._change.asObservable();
-  }
+  private allAlerts = signal<ClrAlert[]>([]);
+  private _current = signal(0);
 
   get current() {
-    return this._current;
+    return this._current();
   }
   set current(index: number) {
-    if (index !== this._current) {
-      this._current = index;
-      this._change.next(index);
-    }
+    this._current.set(index);
   }
 
   get activeAlerts() {
-    return this.allAlerts && this.allAlerts.filter(alert => !alert._closed);
+    return this.allAlerts().filter(alert => !alert._closed);
   }
 
   get currentAlert() {
-    return this.activeAlerts && this.activeAlerts[this.current];
+    return this.activeAlerts[this.current];
   }
   set currentAlert(alert: ClrAlert) {
     this.current = this.activeAlerts.indexOf(alert);
   }
 
   get count() {
-    return (this.activeAlerts && this.activeAlerts.length) || 0;
+    return this.activeAlerts.length;
   }
 
   manage(alerts: QueryList<ClrAlert>) {
     if (this.subscription) {
       this.subscription.unsubscribe();
     }
-    this.allAlerts = alerts;
-    // After receiving alerts' QueryList,
-    // we are picking index 0 as current by default if a user hasn't any index
-    this.current = typeof this._current === 'number' ? this._current : 0;
-    // we have to also broadcast that initial index
-    this._change.next(this.current);
+    this.allAlerts.set(alerts.toArray());
 
-    this.subscription = this.allAlerts.changes.subscribe(() => {
-      if (this.current >= this.allAlerts.length) {
-        this.current = Math.max(0, this.allAlerts.length - 1);
+    this.subscription = alerts.changes.subscribe(() => {
+      this.allAlerts.set(alerts.toArray());
+      if (this.current >= this.allAlerts().length) {
+        this.current = Math.max(0, this.allAlerts().length - 1);
       }
     });
   }
 
   next() {
-    this._current = this.current === this.activeAlerts.length - 1 ? 0 : this.current + 1;
-    this._change.next(this._current);
+    this._current.set(this.current === this.activeAlerts.length - 1 ? 0 : this.current + 1);
   }
 
   previous() {
     if (this.activeAlerts.length === 0) {
       return;
     }
-    this._current = this.current === 0 ? this.activeAlerts.length - 1 : this.current - 1;
-    this._change.next(this._current);
+    this._current.set(this.current === 0 ? this.activeAlerts.length - 1 : this.current - 1);
   }
 
   open() {
@@ -86,22 +69,18 @@ export class MultiAlertService {
     }
 
     if (!this.currentAlert) {
-      this._current = 0;
+      this._current.set(0);
     }
-
-    this._change.next(this._current);
   }
 
-  close(isCurrentAlert: boolean) {
+  close(index: number) {
     if (this.activeAlerts.length === 0) {
       return;
     }
 
-    if (isCurrentAlert) {
-      this._current = Math.max(0, this.current - 1);
+    if (index >= 0 && index <= this.current) {
+      this._current.set(Math.max(0, this.current - 1));
     }
-
-    this._change.next(this._current);
   }
 
   destroy() {

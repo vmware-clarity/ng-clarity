@@ -13,6 +13,7 @@ import {
   Input,
   Optional,
   Renderer2,
+  signal,
   ViewChild,
 } from '@angular/core';
 import {
@@ -69,7 +70,7 @@ import { ViewManagerService } from './providers/view-manager.service';
               class="clr-input-group-icon-action"
               [disabled]="isInputDateDisabled"
             >
-              <cds-icon status="info" shape="calendar"></cds-icon>
+              <clr-icon status="info" shape="calendar"></clr-icon>
             </button>
           }
           <clr-datepicker-view-manager
@@ -115,12 +116,11 @@ import { ViewManagerService } from './providers/view-manager.service';
     '[class.clr-row]': 'addGrid()',
   },
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrDateContainer extends ClrAbstractContainer implements AfterViewInit {
-  focus = false;
-
   protected popoverType = ClrPopoverType.DROPDOWN;
+  private readonly _focus = signal(false);
   private toggleButton!: ElementRef<HTMLButtonElement>;
 
   constructor(
@@ -220,6 +220,13 @@ export class ClrDateContainer extends ClrAbstractContainer implements AfterViewI
   @ViewChild('actionButton')
   set actionButton(button: ElementRef<HTMLButtonElement>) {
     this.toggleButton = button;
+  }
+
+  get focus(): boolean {
+    return this._focus();
+  }
+  set focus(value: boolean) {
+    this._focus.set(value);
   }
 
   get popoverPosition(): ClrPopoverPosition {

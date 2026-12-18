@@ -40,7 +40,7 @@ describe('Alert Tests', () => {
         queryList = new QueryList<ClrAlert>();
         queryList.reset([testContext.alert, testContext.anotherAlert]);
         service.manage(queryList);
-        component = new ClrAlerts(service);
+        component = TestBed.runInInjectionContext(() => new ClrAlerts(service));
       });
 
       it('knows the current alert', () => {
@@ -224,7 +224,7 @@ describe('Alert Tests', () => {
         myAlert.alertType = 'warning';
         renderFixture(fixture);
 
-        const icon: Element = fixture.nativeElement.querySelector('cds-icon[role="img"]');
+        const icon: Element = fixture.nativeElement.querySelector('clr-icon[role="img"]');
         expect(icon.getAttribute('aria-label')).toEqual('Warning');
       });
     });

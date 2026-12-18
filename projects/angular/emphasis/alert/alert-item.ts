@@ -16,19 +16,19 @@ import { AlertIconAndTypesService } from './providers/icon-and-types.service';
       @if (iconService.alertIconShape === 'loading') {
         <clr-spinner class="alert-spinner" clrInline></clr-spinner>
       } @else {
-        <cds-icon
+        <clr-icon
           class="alert-icon"
           role="img"
           [shape]="iconService.alertIconShape"
           [attr.aria-label]="iconService.alertIconTitle"
-        ></cds-icon>
+        ></clr-icon>
       }
     </div>
     <ng-content></ng-content>
   `,
   host: { class: 'alert-item' },
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrAlertItem {
   constructor(public iconService: AlertIconAndTypesService) {}

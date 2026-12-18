@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClarityIcons, ClrIcon, ClrIconModule, plusIcon, trashIcon } from '@clr/angular/icon';
+import { ClarityIcons, ClrIcon, plusIcon, trashIcon } from '@clr/angular/icon';
 import { ClrTabsModule } from '@clr/angular/layout/tabs';
 import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
 
@@ -81,7 +81,6 @@ export class ExampleComponent {
     ClrPopoverHostDirective,
     ClrTabsModule,
     ClrIcon,
-    ClrIconModule,
     StackblitzExampleComponent,
   ],
 })

@@ -131,7 +131,7 @@
 
         @include mixins.equilateral(header-variables.$clr-header-height);
 
-        // TODO: replace `hamburger` and `dots` to use CDS-ICON `bars` and `ellipsis-vertical` respectively.
+        // TODO: replace `hamburger` and `dots` to use clr-icon `bars` and `ellipsis-vertical` respectively.
         // 2px to vertically align the trigger lines. display flex was not working on all browsers.
         padding: 0 0 tokens.$cds-global-space-2 0;
         text-align: center;
@@ -237,7 +237,6 @@
           padding-left: 0;
           margin-left: calc(-1 * density.$clr-base-horizontal-offset-m);
 
-          cds-icon,
           clr-icon {
             display: none;
           }
@@ -318,12 +317,10 @@
               overflow: hidden;
             }
 
-            cds-icon,
             clr-icon {
               display: inline-block;
             }
 
-            cds-icon[shape='vm-bug'],
             clr-icon[shape='vm-bug'],
             .clr-vmw-logo {
               background-color: header-variables.$clr-header-bg-color;

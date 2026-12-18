@@ -13,17 +13,17 @@ width of the component, after being wrapped to a new line -->
   clrPopoverOrigin
   (click)="onWrapperClick($event)"
   [class.multi]="multiSelect"
-  [class.invalid]="(control?.control?.touched && control?.invalid)"
-  [class.disabled]="control?.disabled"
+  [class.invalid]="controlState().touched && controlState().invalid"
+  [class.disabled]="controlState().disabled"
 >
   @if (multiSelect && multiSelectModel && multiSelectModel.length > 0) {
   <span
     role="grid"
     clrRovingTabindex
-    [clrRovingTabindexDisabled]="!!control?.disabled"
+    [clrRovingTabindexDisabled]="controlState().disabled"
     clrDirection="both"
     [attr.aria-label]="getSelectionAriaLabel()"
-    [attr.aria-disabled]="control?.disabled? true: null"
+    [attr.aria-disabled]="controlState().disabled ? true : null"
     class="clr-combobox-pills"
   >
     <ng-template #pillTemplate let-item let-i="index">
@@ -43,11 +43,11 @@ width of the component, after being wrapped to a new line -->
             clrKeyFocusItem
             type="button"
             class="clr-combobox-remove-btn"
-            [disabled]="control?.disabled ? true : null"
+            [disabled]="controlState().disabled"
             [attr.aria-label]="commonStrings.keys.comboboxDelete + ' ' + optionSelectionService.selectionModel.toString(displayField, i)"
             (click)="unselect(item)"
           >
-            <cds-icon shape="window-close" size="12"></cds-icon>
+            <clr-icon shape="window-close" size="12"></clr-icon>
           </button>
         </span>
       </span>
@@ -66,7 +66,7 @@ width of the component, after being wrapped to a new line -->
           (click)="clearSelection()"
           [attr.aria-label]="commonStrings.keys.comboboxUnselectAll"
         >
-          <cds-icon shape="window-close" size="12"></cds-icon>
+          <clr-icon shape="window-close" size="12"></clr-icon>
         </button>
       </span>
     </span>
@@ -115,7 +115,7 @@ width of the component, after being wrapped to a new line -->
         }
       </span>
       <button type="button" class="clr-combobox-remove-btn" tabindex="-1">
-        <cds-icon shape="window-close" size="12"></cds-icon>
+        <clr-icon shape="window-close" size="12"></clr-icon>
       </button>
     </span>
     }
@@ -137,8 +137,8 @@ width of the component, after being wrapped to a new line -->
     aria-haspopup="listbox"
     aria-autocomplete="list"
     autocomplete="off"
-    [attr.aria-invalid]="control?.invalid? true: null"
-    [disabled]="!!control?.disabled"
+    [attr.aria-invalid]="controlState().invalid ? true : null"
+    [disabled]="controlState().disabled"
     [attr.aria-activedescendant]="getActiveDescendant()"
     [attr.placeholder]="placeholder"
   />
@@ -149,10 +149,10 @@ width of the component, after being wrapped to a new line -->
     type="button"
     class="clr-combobox-trigger"
     tabindex="-1"
-    [disabled]="control?.disabled || null"
+    [disabled]="controlState().disabled || null"
     [attr.aria-label]="commonStrings.keys.comboboxOpen"
   >
-    <cds-icon shape="angle" direction="down"></cds-icon>
+    <clr-icon shape="angle" direction="down"></clr-icon>
   </button>
 
   <div class="clr-focus-indicator" [class.clr-focus]="focused"></div>

@@ -23,7 +23,7 @@
     ]
   },
   {
-    "target": "cds-icon.clr-stepper-angle.clr-step-angle",
+    "target": "clr-icon.clr-stepper-angle.clr-step-angle",
     "name": "transform",
     "startedAt": 0,
     "duration": 200,
@@ -69,7 +69,7 @@
     ]
   },
   {
-    "target": "cds-icon.clr-stepper-angle.clr-step-angle",
+    "target": "clr-icon.clr-stepper-angle.clr-step-angle",
     "name": "transform",
     "startedAt": 0,
     "duration": 200,
@@ -92,7 +92,7 @@
     ]
   },
   {
-    "target": "cds-icon.clr-stepper-angle.clr-step-angle",
+    "target": "clr-icon.clr-stepper-angle.clr-step-angle",
     "name": "visibility",
     "startedAt": 0,
     "duration": 200,

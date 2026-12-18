@@ -83,9 +83,7 @@ describe('New Wizard Tests', () => {
     describe('Typescript API', () => {
       describe('id', () => {
         it('should call page collection service for step item id', () => {
-          const pageCollectionSpy = vi
-            .spyOn(testItemComponent.pageCollection, 'getStepItemIdForPage')
-            .mockImplementation(() => undefined!);
+          const pageCollectionSpy = vi.spyOn(testItemComponent.pageCollection, 'getStepItemIdForPage');
           testItemComponent.page._id = 'try-a-different-id';
           renderFixture(fixture);
           expect(pageCollectionSpy).toHaveBeenCalledWith(testItemComponent.page);
@@ -244,7 +242,7 @@ describe('New Wizard Tests', () => {
         it('should update false/true when previous page is updated', () => {
           // default in the mock returns true
           expect(testItemComponent.canNavigate, 'inits as true').toBe(true);
-          pageCollection._previousPageIsCompleted = false;
+          pageCollection._previousPageIsCompleted.set(false);
           expect(testItemComponent.canNavigate, 'changed to false, returns false').toBe(false);
         });
 
@@ -493,7 +491,7 @@ describe('New Wizard Tests', () => {
           ).toBe(false);
         });
 
-        it('should have a cds-icon when page has an error', () => {
+        it('should have a clr-icon when page has an error', () => {
           expect(
             myStepnavItem.classList.contains('error'),
             'stepnav item does not have .error class when page has no error'
@@ -502,12 +500,12 @@ describe('New Wizard Tests', () => {
           fakeOutPage.hasError = true;
           renderFixture(fixture);
 
-          const iconElement = myStepnavItem.querySelector('cds-icon[shape="error-standard"]');
+          const iconElement = myStepnavItem.querySelector('clr-icon[shape="error-standard"]');
           expect(iconElement).not.toBeNull();
           expect(iconElement!.getAttribute('aria-label')).toBe('Error');
         });
 
-        it('should have a cds-icon when page has is complete', () => {
+        it('should have a clr-icon when page has is complete', () => {
           expect(
             myStepnavItem.classList.contains('error'),
             'stepnav item does not have .error class when page has no error'
@@ -516,7 +514,7 @@ describe('New Wizard Tests', () => {
           fakeOutPage.hasError = false;
           renderFixture(fixture);
 
-          const iconElement = myStepnavItem.querySelector('cds-icon[shape="success-standard"]');
+          const iconElement = myStepnavItem.querySelector('clr-icon[shape="success-standard"]');
           expect(iconElement).not.toBeNull();
           expect(iconElement!.getAttribute('aria-label')).toBe('Completed');
         });

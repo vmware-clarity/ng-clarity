@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClarityIcons, ClrIcon, ClrIconModule, resizeIcon } from '@clr/angular/icon';
+import { ClarityIcons, ClrIcon, resizeIcon } from '@clr/angular/icon';
 import { ClrModalModule } from '@clr/angular/modal';
 
 @Component({
@@ -14,7 +14,7 @@ import { ClrModalModule } from '@clr/angular/modal';
   templateUrl: './modal-size-design.demo.html',
   styleUrl: './modal-size-design-demo.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrIcon, ClrIconModule, ClrModalModule],
+  imports: [ClrIcon, ClrModalModule],
 })
 export class ModalSizeDesignDemo {
   // Booleans to open each example modal

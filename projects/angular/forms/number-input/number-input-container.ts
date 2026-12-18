@@ -5,7 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, ContentChild, forwardRef, Optional } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ContentChild, forwardRef, Optional, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   ClrAbstractContainer,
   ControlClassService,
@@ -35,7 +36,7 @@ import { ClrNumberInput } from './number-input';
               (click)="input.stepDown()"
               [disabled]="control?.disabled ?? null"
             >
-              <cds-icon shape="minus" size="sm"></cds-icon>
+              <clr-icon shape="minus" size="sm"></clr-icon>
             </button>
             <div class="clr-number-input-separator"></div>
             <button
@@ -44,7 +45,7 @@ import { ClrNumberInput } from './number-input';
               (click)="input.stepUp()"
               [disabled]="control?.disabled ?? null"
             >
-              <cds-icon shape="plus" size="sm"></cds-icon>
+              <clr-icon shape="plus" size="sm"></clr-icon>
             </button>
           </div>
         </div>
@@ -68,12 +69,12 @@ import { ClrNumberInput } from './number-input';
   },
   providers: [FormsFocusService, NgControlService, ControlIdService, ControlClassService],
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrNumberInputContainer extends ClrAbstractContainer {
-  focus = false;
-
   @ContentChild(forwardRef(() => ClrNumberInput)) protected readonly input!: ClrNumberInput;
+
+  private readonly _focus = signal(false);
 
   constructor(
     controlClassService: ControlClassService,
@@ -83,7 +84,14 @@ export class ClrNumberInputContainer extends ClrAbstractContainer {
   ) {
     super(layoutService, controlClassService, ngControlService);
 
-    this.subscriptions.push(focusService.focusChange.subscribe(state => (this.focus = state)));
+    focusService.focusChange.pipe(takeUntilDestroyed()).subscribe(state => (this.focus = state));
+  }
+
+  get focus() {
+    return this._focus();
+  }
+  set focus(state: boolean) {
+    this._focus.set(state);
   }
 
   focusOut() {
