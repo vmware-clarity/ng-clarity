@@ -123,7 +123,7 @@ function migrateSourceFile(source: ts.SourceFile, checker: ts.TypeChecker): stri
         if (LIFECYCLE_METHODS.has(method) && owner && ts.isExpressionStatement(node.parent)) {
           const clarity = clarityBaseClass(owner, checker, method);
           if (clarity && REMOVED_LIFECYCLE_METHODS[clarity]?.includes(method)) {
-            edits.push(removeStatement(source, node.parent));
+            edits.push(removeStatement(source, node.parent), removeOverride(source, node, method));
           }
         }
       } else if (ts.isPropertyAccessExpression(callee) && callee.name.text === 'toggleNav') {
@@ -277,6 +277,26 @@ function removeStatement(source: ts.SourceFile, statement: ts.Node): TextEdit {
     return { start: lineStart, end: newline < 0 ? lineEnd : newline + 1, text: '' };
   }
   return { start, end, text: '' };
+}
+
+/**
+ * Removes the `override` modifier of the `method` that contains the node. The Clarity base class no longer declares
+ * the method, so `override` would fail to compile (TS4113).
+ */
+function removeOverride(source: ts.SourceFile, node: ts.Node, method: string): TextEdit | undefined {
+  const declaration = ts.findAncestor(node.parent, ts.isMethodDeclaration);
+  if (!declaration || !ts.isIdentifier(declaration.name) || declaration.name.text !== method) {
+    return undefined;
+  }
+  const modifier = declaration.modifiers?.find(modifier => modifier.kind === ts.SyntaxKind.OverrideKeyword);
+  if (!modifier) {
+    return undefined;
+  }
+  let end = modifier.getEnd();
+  while (/\s/.test(source.text[end])) {
+    end++;
+  }
+  return { start: modifier.getStart(source), end, text: '' };
 }
 
 function enclosingClass(node: ts.Node): ts.ClassLikeDeclaration | undefined {

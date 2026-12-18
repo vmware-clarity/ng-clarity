@@ -8,7 +8,13 @@
 import { describe, expect, it } from 'vitest';
 
 import { transformStyles } from '../style-migration';
-import { cssTodo, FILE_INPUT_CLASS_TEXT, HEADING_TOKEN_TEXT, PROGRESS_FLASH_CLASS_TEXT } from '../todos';
+import {
+  cssTodo,
+  FILE_INPUT_CLASS_TEXT,
+  HEADING_TOKEN_TEXT,
+  PROGRESS_FLASH_CLASS_TEXT,
+  SETTINGS_CLASS_TEXT,
+} from '../todos';
 
 describe('v19 style migration', () => {
   describe('interaction -click tokens', () => {
@@ -123,6 +129,48 @@ ${cssTodo(FILE_INPUT_CLASS_TEXT)}
 ${cssTodo(PROGRESS_FLASH_CLASS_TEXT)}
 .progress.flash-danger > progress { color: red; }
 .flash { color: blue; }`);
+    });
+
+    it('should rename .settings selectors after a header to .header-actions', () => {
+      expect(
+        transformStyles(`header .settings .nav-link, .header > .settings, clr-header .settings { color: red; }`)
+      ).toBe(`header .header-actions .nav-link, .header > .header-actions, clr-header .header-actions { color: red; }`);
+    });
+
+    it('should add a TODO above other .settings selectors of a stylesheet that styles headers', () => {
+      const result = transformStyles(`.header {
+  .settings { color: red; }
+}`);
+
+      expect(result).toBe(`.header {
+  ${cssTodo(SETTINGS_CLASS_TEXT)}
+  .settings { color: red; }
+}`);
+    });
+
+    it('should leave .settings selectors alone in a stylesheet without headers', () => {
+      const text = `.page-header .settings, .header-6 .settings { color: red; }`;
+
+      expect(transformStyles(text)).toBe(text);
+    });
+
+    it('should not add a TODO inside a block comment', () => {
+      const result = transformStyles(`/*
+ .clr-file-wrapper is styled below
+*/
+.clr-file-wrapper { display: block; }`);
+
+      expect(result).toBe(`/*
+ .clr-file-wrapper is styled below
+*/
+${cssTodo(FILE_INPUT_CLASS_TEXT)}
+.clr-file-wrapper { display: block; }`);
+    });
+
+    it('should keep the line endings of the file', () => {
+      expect(transformStyles(`a { color: red; }\r\n.clr-file { opacity: 0; }\r\n`)).toBe(
+        `a { color: red; }\r\n${cssTodo(FILE_INPUT_CLASS_TEXT)}\r\n.clr-file { opacity: 0; }\r\n`
+      );
     });
   });
 

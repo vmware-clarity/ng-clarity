@@ -102,6 +102,17 @@ export class B extends Wizard {
       expect(result).toContain(`    super(a, b, c, d, e, f, g);`);
     });
 
+    it('should remove the FiltersProvider argument that ClrDatagridColumnActions no longer takes', () => {
+      const result = migrateFile(`import { ClrDatagridColumnActions } from '@clr/angular/data/datagrid';
+export class MyActions extends ClrDatagridColumnActions {
+  constructor(a: any, b: any, c: any, d: any, e: any, f: any, filters: any, h: any, i: any, j: any, k: any) {
+    super(a, b, c, d, e, f, filters, h, i, j, k);
+  }
+}`);
+
+      expect(result).toContain('super(a, b, c, d, e, f, h, i, j, k);');
+    });
+
     it('should remove arguments from new expressions', () => {
       const result = migrateFile(`import { RecursiveTreeNodeModel } from '@clr/angular/data/tree-view';
 const node = new RecursiveTreeNodeModel(model, null, getChildren, features);`);
@@ -166,6 +177,34 @@ export class MyHeader extends ClrHeader {
     this.cleanUp();
   }
   cleanUp() {}
+}`);
+    });
+
+    it('should remove the override modifier of the method that made the call', () => {
+      const result = migrateFile(`import { ClrStackBlock, ClrStackViewLabel } from '@clr/angular/data/stack-view';
+export class MyBlock extends ClrStackBlock {
+  override ngOnInit() {
+    super.ngOnInit();
+  }
+}
+export class MyLabel extends ClrStackViewLabel {
+  protected override ngOnInit(): void {
+    super.ngOnInit();
+    this.init();
+  }
+  init() {}
+}`);
+
+      expect(result).toBe(`import { ClrStackBlock, ClrStackViewLabel } from '@clr/angular/data/stack-view';
+export class MyBlock extends ClrStackBlock {
+  ngOnInit() {
+  }
+}
+export class MyLabel extends ClrStackViewLabel {
+  protected ngOnInit(): void {
+    this.init();
+  }
+  init() {}
 }`);
     });
 
@@ -387,6 +426,22 @@ export class H extends ClrHeader {
   ngOnDestroy() {
   }
 }`);
+    });
+
+    it('should use the compiler options of tsconfig.base.json when there is no tsconfig.json', () => {
+      const tree = run({
+        '/tsconfig.base.json': `{ "compilerOptions": { "paths": { "@app/*": ["./src/app/*"] } } }`,
+        '/src/app/base-header.ts': `import { ClrHeader } from '@clr/angular';
+export class BaseHeader extends ClrHeader {}`,
+        '/src/main.ts': `import { BaseHeader } from '@app/base-header';
+export class MyHeader extends BaseHeader {
+  ngOnDestroy() {
+    super.ngOnDestroy();
+  }
+}`,
+      });
+
+      expect(tree.readText('/src/main.ts')).not.toContain('super.ngOnDestroy()');
     });
 
     it('should use the compiler options of the workspace tsconfig.json', () => {
