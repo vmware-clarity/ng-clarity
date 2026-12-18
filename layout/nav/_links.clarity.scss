@@ -5,9 +5,11 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+@use 'sass:meta';
 @use '../../styles/mixins';
 @use 'variables.nav' as nav-variables;
 
+@include meta.load-css('properties.nav');
 @include mixins.exports('links.clarity') {
   a {
     /*
@@ -22,7 +24,6 @@
         &:hover {
           color: nav-variables.$clr-link-hover-color;
 
-          cds-icon,
           clr-icon {
             color: nav-variables.$clr-link-hover-color;
           }
@@ -32,7 +33,6 @@
       &:visited {
         color: nav-variables.$clr-link-visited-color;
 
-        cds-icon,
         clr-icon {
           color: nav-variables.$clr-link-visited-color;
         }
@@ -40,7 +40,6 @@
         &:hover {
           color: nav-variables.$clr-link-visited-color-hover;
 
-          cds-icon,
           clr-icon {
             color: nav-variables.$clr-link-visited-color-hover;
           }
@@ -52,7 +51,6 @@
         &:active {
           color: nav-variables.$clr-link-active-color;
 
-          cds-icon,
           clr-icon {
             color: nav-variables.$clr-link-active-color;
           }
