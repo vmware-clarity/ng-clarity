@@ -107,16 +107,17 @@
             without workarounds.
           </div>
           <div class="list-item">
-            <h3 cds-text="headline section" cds-layout="m-b:xs">OnPush &amp; Zoneless</h3>
-            Components render with <code>OnPush</code> change detection and keep their state in signals, so they stay in
-            sync in Zone.js and zoneless applications alike. The internal helpers that forced extra change detection
-            cycles are gone.
+            <h3 cds-text="headline section" cds-layout="m-b:xs">Redesigned Datagrid Filters</h3>
+            The <code>&#64;clr/addons</code> filter bar has new pills that open in a popover, conditions joined with AND
+            or OR, and date-time filters with relative and preset ranges. Quick, Advanced and Combined modes,
+            predefined, semi-predefined and toggle filters, and <code>[(propertyFilters)]</code> save and restore a
+            view.
           </div>
           <div class="list-item">
-            <h3 cds-text="headline section" cds-layout="m-b:xs">Datagrid Filters &amp; Dates</h3>
-            The <code>&#64;clr/addons</code> filter bar adds a combined mode with predefined, semi-predefined and toggle
-            filters, and restores saved views through <code>[(propertyFilters)]</code>. The new
-            <code>ClrLocaleDateFormat</code> parses and formats dates in the user's locale.
+            <h3 cds-text="headline section" cds-layout="m-b:xs">Experimental: AI Context</h3>
+            <code>&#64;clr/angular/experimental/ai</code> describes the rendered page as an accessibility tree that an
+            AI assistant can read, with redaction for private values and a versioned JSON Schema. Its API can change in
+            a minor release. It also ships in v18.6.
           </div>
         </div>
       </div>
@@ -125,17 +126,20 @@
         <h2 cds-text="title">Why Update to v19?</h2>
         <div class="home-list" cds-layout="m-t:xl">
           <div class="list-item">
-            <h3 cds-text="headline section" cds-layout="m-b:xs">Strict CSP &amp; Server-Side Rendering</h3>
-            The library no longer writes <code>style</code> attributes or <code>javascript:</code> links and is tested
-            under a strict Content-Security-Policy with a nonce. The icon registry moved from the
-            <code>window.CDS</code> global into <code>ClarityIcons</code>, so icons can be imported during server-side
-            rendering.
+            <h3 cds-text="headline section" cds-layout="m-b:xs">OnPush &amp; Zoneless</h3>
+            Components render with <code>OnPush</code> change detection and keep their state in signals, so large pages
+            such as datagrids and trees do less work on every change, in Zone.js and zoneless applications alike.
           </div>
           <div class="list-item">
-            <h3 cds-text="headline section" cds-layout="m-b:xs">A Leaner API</h3>
-            Deprecated design tokens, legacy styles, animation helpers, the <code>cds-icon</code> selector and old
-            Addons aliases are removed. <code>ng update &#64;clr/angular</code> runs the v19 migration, and the
-            <a routerLink="/pages/update-to-v19">update guide</a> covers the rest.
+            <h3 cds-text="headline section" cds-layout="m-b:xs">Strict CSP &amp; Server-Side Rendering</h3>
+            The library no longer writes <code>style</code> attributes or <code>javascript:</code> links and is tested
+            under a strict Content-Security-Policy with a nonce. Icons no longer use the <code>window.CDS</code> global,
+            so they can be imported during server-side rendering.
+          </div>
+          <div class="list-item">
+            <h3 cds-text="headline section" cds-layout="m-b:xs">A Supported Path</h3>
+            v18 is supported until June 18, 2027. <code>ng update &#64;clr/angular</code> runs the v19 migration, and
+            the <a routerLink="/pages/update-to-v19">update guide</a> lists every removed deprecation.
           </div>
         </div>
       </div>
