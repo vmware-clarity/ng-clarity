@@ -146,6 +146,8 @@ The following members have been removed:
   `super.ngDoCheck()` calls from subclasses.
 - `ClrDatagridColumnToggle.ngOnDestroy()`. Remove `super.ngOnDestroy()` calls from subclasses.
 - `ClrDatagridPagination._pageSizeComponent`. Read the `pageSizeComponent` signal instead.
+- `DatagridFilterComponent.ngAfterViewInit()` from `@clr/addons/datagrid`. Remove `super.ngAfterViewInit()` calls from
+  subclasses.
 
 `ClrDatagrid.placeholder`, `ClrDatagrid._virtualScroll`, `ClrDatagridDetail.header` and `ClrDatagridRowDetail.cells`
 are now content query signals (`contentChild()`, `contentChildren()`): call them to read the projected content.
