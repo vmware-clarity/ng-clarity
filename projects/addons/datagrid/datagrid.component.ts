@@ -185,10 +185,9 @@ export interface GridFooterModel {
   standalone: false,
   templateUrl: 'datagrid.component.html',
   styleUrls: ['datagrid.component.scss'],
-  // Eager on purpose, like CdkTable: the grid creates the app's renderers and filters and shows app objects that apps
-  // change in place (items, column definitions, actions). An Eager child is only checked when its parent is, so the
-  // grid itself has to be Eager for them to refresh whenever the app's view is checked.
-  changeDetection: ChangeDetectionStrategy.Eager,
+  // OnPush: apps hand over new arrays and objects to change what the grid shows. An Eager grid would check every
+  // rendered cell on each tick of the app.
+  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     ExportProviderService,
     uniqueIdProvider,

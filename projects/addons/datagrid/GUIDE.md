@@ -215,11 +215,11 @@ treeConfig: DatagridTreeConfig<Vm> = {
 - `treeToggle: true` on a `ColumnDefinition` puts the toggle in that column (several allowed; default: the first column).
 - `trackByGridItemProperty` must be unique across the whole tree.
 - `(treeExpandedChange)` reports expansion; a failed load collapses the row, so handle errors in `getChildren`. `reloadTreeChildren(item?)` fetches children again. `expandAllTreeRows()` / `collapseAllTreeRows()` on the component expand or collapse every row (call them from your own buttons through a template reference).
-- Assign a new `treeConfig` object to change it.
+- Assign a new `treeConfig` object to change it (OnPush).
 
 ## Rules
 
-- The component is Eager: item fields, column names (`displayName`) and action fields (`enabled`, `label`) changed in place show the next time the host view is checked (every Zone.js tick in an Eager host; in an OnPush or zoneless host, after its `markForCheck()` or a signal change). Assign new references for `gridItems`, `columns`, `selectedItems`, `layoutModel` and `footerModel` to add, remove, hide or replace them: `hidden` on a column definition only sets its initial state.
+- The component is OnPush: always assign new array/object references for `gridItems`, `columns`, `selectedItems`, `layoutModel`, `footerModel`, and actions. In-place mutation will not refresh.
 - Bind `layoutModel` / `footerModel` to stable fields (not inline object literals) when values change, to avoid needless re-renders.
 - `rowSelectionMode` defaults to `true` (clicking a row selects it). Set `false` when rows open a detail pane or have interactive content.
 - Defaults: `selectionType` = `Single`, `layoutModel.compact` = `true`, `disableUnsort` = `true`, column header menu is opt-in (`enableColumnActions`).
