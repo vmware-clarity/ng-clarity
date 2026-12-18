@@ -28,7 +28,7 @@
             (click)="toggleFilter(toggle)"
           >
             @if (isToggleOn(toggle)) {
-              <cds-icon shape="check" size="16" aria-hidden="true"></cds-icon>
+              <clr-icon shape="check" size="16" aria-hidden="true"></clr-icon>
             }
             <span class="semi-filter-option-text">{{ toggleText(toggle) }}</span>
           </button>
@@ -75,7 +75,7 @@
               (click)="toggleOption(property, option.key)"
             >
               @if (isOptionSelected(property, option.key)) {
-                <cds-icon shape="check" size="16" aria-hidden="true"></cds-icon>
+                <clr-icon shape="check" size="16" aria-hidden="true"></clr-icon>
               }
               <span class="semi-filter-option-text">{{ option.label }}</span>
             </button>
@@ -104,7 +104,7 @@
         [attr.aria-label]="showHideFiltersAriaLabel"
         (click)="showHideAllFilters()"
       >
-        <cds-icon shape="angle" class="is-solid" [direction]="showHideFiltersArrowDir"></cds-icon>
+        <clr-icon shape="angle" class="is-solid" [direction]="showHideFiltersArrowDir"></clr-icon>
         {{ showHideFiltersLabel }}
       </button>
     }
@@ -185,7 +185,7 @@
           [attr.aria-label]="filterStrings.clearAllButtonAriaLabel"
           (click)="clearAllFilters()"
         >
-          <cds-icon shape="window-close" size="20" aria-hidden="true"></cds-icon>
+          <clr-icon shape="window-close" size="20" aria-hidden="true"></clr-icon>
         </button>
         <!-- Visual only: the button's aria-label is the same text. -->
         <clr-tooltip-content [id]="''" aria-hidden="true" clrPosition="top-right" clrSize="sm">{{

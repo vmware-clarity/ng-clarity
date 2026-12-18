@@ -12,7 +12,7 @@ import { ClrAlertModule } from '@clr/angular/emphasis/alert';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
 import { ClrInputModule } from '@clr/angular/forms/input';
 import { ClrNumberInputModule } from '@clr/angular/forms/number-input';
-import { calendarIcon, ClarityIcons, ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { calendarIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
 
 import { DocTabComponent } from '../../../shared/doc-tabs/doc-tab.component';
 import { DocTabsComponent } from '../../../shared/doc-tabs/doc-tabs.component';
@@ -74,7 +74,6 @@ export class ExampleComponent {
     ClrCommonFormsModule,
     ClrNumberInputModule,
     ClrIcon,
-    ClrIconModule,
     ThemedImageComponent,
     LinkCardsComponent,
     StyleDocsComponent,

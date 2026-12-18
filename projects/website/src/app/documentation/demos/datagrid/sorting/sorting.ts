@@ -9,7 +9,7 @@ import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ClrDatagridModule, ClrDatagridSortOrder } from '@clr/angular/data/datagrid';
 import { ClrAlertModule } from '@clr/angular/emphasis/alert';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
 
 import { EXAMPLES } from './examples';
@@ -27,7 +27,6 @@ import { CommonFiles } from '../utils/stackblitz-common-data';
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ClrIcon,
-    ClrIconModule,
     ClrAlertModule,
     ClrDatagridModule,
     ClrStopEscapePropagationDirective,

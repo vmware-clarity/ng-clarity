@@ -9,16 +9,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ClrAlertModule } from '@clr/angular/emphasis/alert';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
-import {
-  angleIcon,
-  ClarityIcons,
-  ClrIcon,
-  ClrIconModule,
-  cogIcon,
-  fileIcon,
-  userIcon,
-  vmBugIcon,
-} from '@clr/angular/icon';
+import { angleIcon, ClarityIcons, ClrIcon, cogIcon, fileIcon, userIcon, vmBugIcon } from '@clr/angular/icon';
 import { ClrNavigationModule } from '@clr/angular/layout/nav';
 
 import { HeaderColorsDemo } from './header-colors';
@@ -88,7 +79,6 @@ const EXAMPLE = `
     DocTabsComponent,
     DocTabComponent,
     ClrIcon,
-    ClrIconModule,
     RouterLink,
     DoDontComponent,
     ClrCommonFormsModule,

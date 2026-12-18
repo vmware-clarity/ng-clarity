@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClarityIcons, ClrIcon, ClrIconModule, infoCircleIcon } from '@clr/angular/icon';
+import { ClarityIcons, ClrIcon, infoCircleIcon } from '@clr/angular/icon';
 import {
   ClrPopoverContent,
   ClrPopoverHostDirective,
@@ -55,7 +55,6 @@ const EXAMPLE2 = `
     ClrPopoverHostDirective,
     ClrTooltipModule,
     ClrIcon,
-    ClrIconModule,
     ClrPopoverContent,
     StackblitzExampleComponent,
     TooltipsSizesDemo,

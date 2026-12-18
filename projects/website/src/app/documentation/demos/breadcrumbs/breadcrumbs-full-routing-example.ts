@@ -8,7 +8,7 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 import { BreadcrumbItem, ClrBreadcrumbsModule } from '@clr/angular/layout/breadcrumbs';
 import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 import { Observable } from 'rxjs';
@@ -127,7 +127,6 @@ const additionalFiles = {
     RouterLink,
     RouterLinkActive,
     ClrIcon,
-    ClrIconModule,
     ClrVerticalNavModule,
     ClrBreadcrumbsModule,
     RouterOutlet,

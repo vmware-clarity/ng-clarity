@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 import { ClrTabsModule } from '@clr/angular/layout/tabs';
 import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
 import { ClrSpinnerModule } from '@clr/angular/progress/spinner';
@@ -227,7 +227,6 @@ export class ExampleComponent {
     ClrTabsModule,
     ClrIfActive,
     ClrIcon,
-    ClrIconModule,
     ClrSpinnerModule,
     StackblitzExampleComponent,
     ClrTimelineModule,
