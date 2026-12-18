@@ -247,7 +247,7 @@ describe('Button group (zoneless, OnPush host)', () => {
   });
 
   it('shows the common strings localized after the first render', async () => {
-    const icon = () => overflow().querySelector('cds-icon')!;
+    const icon = () => overflow().querySelector('clr-icon')!;
     const toggle = () => overflow().querySelector('.dropdown-toggle')!;
     expect(icon().getAttribute('title')).toBe('More');
     expect(toggle().getAttribute('aria-label')).toBe('Available actions');

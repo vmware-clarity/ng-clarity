@@ -12,7 +12,7 @@ import { ClrCommonFormsModule } from '@clr/angular/forms/common';
 import { ClrInputModule } from '@clr/angular/forms/input';
 import { ClrPasswordModule } from '@clr/angular/forms/password';
 import { ClrSelectModule } from '@clr/angular/forms/select';
-import { angleIcon, ClarityIcons, ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { angleIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
 import {
   ClrPopoverContent,
   ClrPopoverHostDirective,
@@ -30,7 +30,6 @@ import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
     ClrPopoverHostDirective,
     ClrDropdownModule,
     ClrIcon,
-    ClrIconModule,
     ClrPopoverContent,
     ClrSelectModule,
     ClrCommonFormsModule,

@@ -59,13 +59,13 @@ describe('Datagrid', () => {
         });
 
         it('pushes its header states to the column service', () => {
-          expect(columnsService.columns.length).toBe(2);
+          expect(columnsService.columns().length).toBe(2);
           context.testComponent.secondColumn = false;
           context.detectChanges();
-          expect(columnsService.columns.length).toBe(1);
+          expect(columnsService.columns().length).toBe(1);
           context.testComponent.secondColumn = true;
           context.detectChanges();
-          expect(columnsService.columns.length).toBe(2);
+          expect(columnsService.columns().length).toBe(2);
         });
 
         it('re-triggers the render process whenever the columns change', () => {
@@ -254,42 +254,42 @@ describe('Datagrid', () => {
         });
 
         it('gives identical columns the same width', () => {
-          expect(columnsService.columns[0].value.width).toBe(columnsService.columns[1].value.width);
+          expect(columnsService.columns()[0].value.width).toBe(columnsService.columns()[1].value.width);
         });
 
         it('uses headers content to compute columns width', () => {
           context.testComponent.firstHeader = 'ZZZZZZ ZZZZZZ ZZZZZZ ZZZZZZ';
           context.detectChanges();
           organizer.resize();
-          expect(columnsService.columns[0].value.width).toBeGreaterThan(columnsService.columns[1].value.width!);
+          expect(columnsService.columns()[0].value.width).toBeGreaterThan(columnsService.columns()[1].value.width!);
           context.testComponent.firstHeader = 'AAA';
           context.testComponent.secondHeader = 'ZZZZZZ ZZZZZZ ZZZZZZ ZZZZZZ';
           context.detectChanges();
           organizer.resize();
-          expect(columnsService.columns[0].value.width).toBeLessThan(columnsService.columns[1].value.width!);
+          expect(columnsService.columns()[0].value.width).toBeLessThan(columnsService.columns()[1].value.width!);
         });
 
         it('uses cells content to compute columns width', () => {
           context.testComponent.firstCell = 'ZZZZZZ ZZZZZZ ZZZZZZ ZZZZZZ';
           context.detectChanges();
           organizer.resize();
-          expect(columnsService.columns[0].value.width).toBeGreaterThan(columnsService.columns[1].value.width!);
+          expect(columnsService.columns()[0].value.width).toBeGreaterThan(columnsService.columns()[1].value.width!);
           context.testComponent.firstCell = 'AAA';
           context.testComponent.secondCell = 'ZZZZZZ ZZZZZZ ZZZZZZ ZZZZZZ';
           context.detectChanges();
           organizer.resize();
-          expect(columnsService.columns[0].value.width).toBeLessThan(columnsService.columns[1].value.width!);
+          expect(columnsService.columns()[0].value.width).toBeLessThan(columnsService.columns()[1].value.width!);
         });
 
         it('correctly sets strict widths', () => {
           context.testComponent.fixedWidth = true;
           context.detectChanges();
-          expect(columnsService.columns[0].value.strictWidth).toBe(42);
-          expect(columnsService.columns[1].value.strictWidth).toBe(0);
+          expect(columnsService.columns()[0].value.strictWidth).toBe(42);
+          expect(columnsService.columns()[1].value.strictWidth).toBe(0);
           context.testComponent.fixedWidth = false;
           context.detectChanges();
-          expect(columnsService.columns[0].value.strictWidth).toBe(0);
-          expect(columnsService.columns[1].value.strictWidth).toBe(0);
+          expect(columnsService.columns()[0].value.strictWidth).toBe(0);
+          expect(columnsService.columns()[1].value.strictWidth).toBe(0);
         });
       });
 

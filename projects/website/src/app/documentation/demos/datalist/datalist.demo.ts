@@ -11,7 +11,7 @@ import { RouterLink } from '@angular/router';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
 import { ClrDatalistModule } from '@clr/angular/forms/datalist';
 import { ClrSelectModule } from '@clr/angular/forms/select';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 
 import { DatalistBasicDemo } from './datalist-basic.demo';
 import { DatalistReactiveValidationDemo } from './datalist-reactive-validation.demo';
@@ -41,7 +41,6 @@ import { formsPatternLink } from '../pattern-links';
     ClrDatalistModule,
     ThemedImageComponent,
     ClrIcon,
-    ClrIconModule,
     LinkCardsComponent,
     RouterLink,
     DatalistBasicDemo,

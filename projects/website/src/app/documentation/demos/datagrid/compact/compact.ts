@@ -12,7 +12,7 @@ import { ClrDatagridModule } from '@clr/angular/data/datagrid';
 import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
 import { ClrRadioModule } from '@clr/angular/forms/radio';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 import {
   ClrPopoverContent,
   ClrPopoverHostDirective,
@@ -199,7 +199,6 @@ export class ExampleComponent {
     ClrStopEscapePropagationDirective,
     ClrPopoverHostDirective,
     ClrIcon,
-    ClrIconModule,
     StackblitzExampleComponent,
     FormsModule,
     ClrCommonFormsModule,

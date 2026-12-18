@@ -10,7 +10,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
 import { ClrTextareaModule } from '@clr/angular/forms/textarea';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 
 import { DocTabComponent } from '../../../shared/doc-tabs/doc-tab.component';
 import { DocTabsComponent } from '../../../shared/doc-tabs/doc-tabs.component';
@@ -64,7 +64,6 @@ export class ExampleComponent {
     ThemedImageComponent,
     StackblitzExampleComponent,
     ClrIcon,
-    ClrIconModule,
     StyleDocsComponent,
     NestingTableComponent,
   ],

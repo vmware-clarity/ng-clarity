@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 
 @Component({
@@ -14,7 +14,7 @@ import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
   templateUrl: './nav-groups.html',
   styleUrl: '../vertical-nav.demo.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrVerticalNavModule, ClrIcon, ClrIconModule],
+  imports: [ClrVerticalNavModule, ClrIcon],
 })
 export class NavGroupsDemo {
   readonly demoHideIcons = input(false);

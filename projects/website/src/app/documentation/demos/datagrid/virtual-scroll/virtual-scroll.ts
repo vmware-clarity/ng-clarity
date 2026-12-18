@@ -18,7 +18,7 @@ import {
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
 import { ClrNumberInputModule } from '@clr/angular/forms/number-input';
 import { ClrRadioModule } from '@clr/angular/forms/radio';
-import { ClarityIcons, ClrIcon, ClrIconModule, noteIcon } from '@clr/angular/icon';
+import { ClarityIcons, ClrIcon, noteIcon } from '@clr/angular/icon';
 import {
   ClrIfOpen,
   ClrPopoverContent,
@@ -52,7 +52,6 @@ import { CommonFiles } from '../utils/stackblitz-common-data';
     ClrPopoverHostDirective,
     ColorFilter,
     ClrIcon,
-    ClrIconModule,
     ClrIfExpanded,
     ClrDropdownModule,
     ClrIfOpen,

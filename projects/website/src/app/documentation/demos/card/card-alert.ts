@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ClrAlertModule } from '@clr/angular/emphasis/alert';
-import { ClarityIcons, ClrIcon, ClrIconModule, exclamationTriangleIcon, timesIcon } from '@clr/angular/icon';
+import { ClarityIcons, ClrIcon, exclamationTriangleIcon, timesIcon } from '@clr/angular/icon';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -57,7 +57,7 @@ const HTML_EXAMPLE = `
   styleUrl: './card.demo.scss',
   templateUrl: './card-alert.demo.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrIcon, ClrIconModule, ClrAlertModule, StackblitzExampleComponent],
+  imports: [ClrIcon, ClrAlertModule, StackblitzExampleComponent],
 })
 export class CardAlertDemo {
   htmlExample = HTML_EXAMPLE;

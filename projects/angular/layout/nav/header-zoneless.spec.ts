@@ -326,7 +326,7 @@ describe('ClrHeader (zoneless, OnPush host)', () => {
     });
 
     it('renders the close icon of each nav level', () => {
-      const icons = Array.from<HTMLElement>(fixture.nativeElement.querySelectorAll('.clr-nav-close cds-icon'));
+      const icons = Array.from<HTMLElement>(fixture.nativeElement.querySelectorAll('.clr-nav-close clr-icon'));
       expect(icons.map(icon => [icon.getAttribute('shape'), icon.getAttribute('size')])).toEqual([
         ['times', '32'],
         ['times', '32'],

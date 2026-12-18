@@ -16,7 +16,7 @@ import { ClarityIcons } from './icon.service'; // Static import
 const testIcon = renderIcon('test');
 
 @Component({
-  template: ` <cds-icon></cds-icon> `,
+  template: ` <clr-icon></clr-icon> `,
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
@@ -57,7 +57,7 @@ describe('icon element', () => {
       component.status = null;
       renderFixture(fixture);
 
-      const host: HTMLElement = fixture.nativeElement.querySelector('cds-icon');
+      const host: HTMLElement = fixture.nativeElement.querySelector('clr-icon');
       expect(component.size).toBeUndefined();
       expect(component.direction).toBeUndefined();
       expect(component.flip).toBeUndefined();
@@ -78,7 +78,7 @@ describe('icon element', () => {
       component.status = 'critical';
       renderFixture(fixture);
 
-      const host: HTMLElement = fixture.nativeElement.querySelector('cds-icon');
+      const host: HTMLElement = fixture.nativeElement.querySelector('clr-icon');
       expect(component.direction).toBeUndefined();
       expect(component.flip).toBeUndefined();
       expect(component.status).toBeUndefined();

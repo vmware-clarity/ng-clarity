@@ -38,7 +38,6 @@ import { ClrDatagridColumn } from './datagrid-column';
 import { ClrDatagridSortOrder } from './enums/sort-order.enum';
 import { ColumnActionsFocusHandler } from './providers/column-actions-focus-handler.service';
 import { ColumnActionsService } from './providers/column-actions.service';
-import { FiltersProvider } from './providers/filters';
 
 /**
  * Groups the actions of a single column behind one menu in the column header. It only gathers
@@ -75,7 +74,7 @@ import { FiltersProvider } from './providers/filters';
       [class.datagrid-column-actions-filtered]="filterActive"
       [attr.aria-label]="triggerLabel"
     >
-      <cds-icon
+      <clr-icon
         [size]="filterActive ? '16' : '12'"
         [shape]="filterActive ? 'ellipsis-grid-circle' : 'ellipsis-vertical'"
         [status]="filterActive ? 'info' : null"
@@ -98,7 +97,7 @@ import { FiltersProvider } from './providers/filters';
           [class.active]="sortOrder === ClrDatagridSortOrder.ASC"
           (click)="sort(false)"
         >
-          <cds-icon shape="arrow" direction="up" aria-hidden="true"></cds-icon>
+          <clr-icon shape="arrow" direction="up" aria-hidden="true"></clr-icon>
           {{ commonStrings.keys.sortColumnAscending }}
         </button>
         <button
@@ -109,12 +108,12 @@ import { FiltersProvider } from './providers/filters';
           [class.active]="sortOrder === ClrDatagridSortOrder.DESC"
           (click)="sort(true)"
         >
-          <cds-icon shape="arrow" direction="down" aria-hidden="true"></cds-icon>
+          <clr-icon shape="arrow" direction="down" aria-hidden="true"></clr-icon>
           {{ commonStrings.keys.sortColumnDescending }}
         </button>
         @if (canClearSort) {
           <button type="button" clrDropdownItem (click)="column.clearSort()">
-            <cds-icon shape="times" aria-hidden="true"></cds-icon>
+            <clr-icon shape="times" aria-hidden="true"></clr-icon>
             {{ commonStrings.keys.clearColumnSort }}
           </button>
         }
@@ -125,13 +124,13 @@ import { FiltersProvider } from './providers/filters';
           <div class="dropdown-divider" role="separator"></div>
         }
         <button type="button" clrDropdownItem (click)="togglePinned()">
-          <cds-icon
+          <clr-icon
             [shape]="column.pinned ? 'unpin' : 'pin'"
             solid
             size="12"
             class="datagrid-column-actions-pin-icon"
             aria-hidden="true"
-          ></cds-icon>
+          ></clr-icon>
           {{ column.pinned ? commonStrings.keys.unpinColumn : commonStrings.keys.pinColumn }}
         </button>
       }
@@ -153,7 +152,7 @@ import { FiltersProvider } from './providers/filters';
           [attr.aria-controls]="filterPopoverId"
           (click)="openFilter($event)"
         >
-          <cds-icon [shape]="filterActive ? 'filter-grid-circle' : 'filter-grid'" solid aria-hidden="true"></cds-icon>
+          <clr-icon [shape]="filterActive ? 'filter-grid-circle' : 'filter-grid'" solid aria-hidden="true"></clr-icon>
           {{ commonStrings.keys.filterColumn }}
         </button>
       }
@@ -182,7 +181,6 @@ export class ClrDatagridColumnActions extends ClrDropdown implements AfterViewIn
   // Exposed so the template can compare against the enum.
   protected readonly ClrDatagridSortOrder = ClrDatagridSortOrder;
 
-  private _keepFilterInHeader = false;
   private _menuPopoverContent: ClrPopoverContent | undefined;
 
   @ViewChild('trigger', { read: ElementRef }) private trigger!: ElementRef<HTMLButtonElement>;
@@ -202,7 +200,6 @@ export class ClrDatagridColumnActions extends ClrDropdown implements AfterViewIn
     @SkipSelf() private columnPopover: ClrPopoverService,
     private changeDetectorRef: ChangeDetectorRef,
     private injector: Injector,
-    @Optional() private filters: FiltersProvider,
     @SkipSelf() @Optional() parent: ClrDropdown,
     popoverService: ClrPopoverService,
     focusHandler: DropdownFocusHandler,
@@ -213,10 +210,8 @@ export class ClrDatagridColumnActions extends ClrDropdown implements AfterViewIn
     this.isMenuClosable = false;
 
     // Tells the filter to drop its own toggle - from here on this menu is the only way to open it,
-    // unless clrDgKeepFilterInHeader asked to keep both. Reading the backing field rather than the
-    // getter covers the default: Angular only invokes the setter above when the input is actually
-    // bound, and by then the field initializer has already run.
-    columnActions.filterInHeader.set(this._keepFilterInHeader);
+    // unless clrDgKeepFilterInHeader asks to keep both.
+    columnActions.filterInHeader.set(false);
     // Tells the column to drop its pin toggle, since Pin Column is offered here instead.
     columnActions.menuPresent.set(true);
   }
@@ -228,10 +223,9 @@ export class ClrDatagridColumnActions extends ClrDropdown implements AfterViewIn
    */
   @Input({ alias: 'clrDgKeepFilterInHeader', transform: booleanAttribute })
   get keepFilterInHeader(): boolean {
-    return this._keepFilterInHeader;
+    return this.columnActions.filterInHeader();
   }
   set keepFilterInHeader(value: boolean) {
-    this._keepFilterInHeader = value;
     this.columnActions.filterInHeader.set(value);
   }
 
@@ -311,14 +305,8 @@ export class ClrDatagridColumnActions extends ClrDropdown implements AfterViewIn
   }
 
   ngAfterViewInit() {
-    // The trigger and the filter action show whether the column is filtered, and this component is
-    // OnPush, so it has to be told when a filter value changes.
-    if (this.filters) {
-      this.subs.push(this.filters.change.subscribe(() => this.changeDetectorRef.markForCheck()));
-    }
-
-    // Same for the filter action reporting whether the filter is open: opening it goes through this
-    // template and refreshes the view on its own, but closing it does not - that is an outside click
+    // The filter action reports whether the filter is open: opening it goes through this template and
+    // refreshes the view on its own, but closing it does not - that is an outside click
     // or an escape key handled by the overlay, and the item would be left announcing itself expanded.
     this.subs.push(
       this.columnPopover.openChange.subscribe(open => {

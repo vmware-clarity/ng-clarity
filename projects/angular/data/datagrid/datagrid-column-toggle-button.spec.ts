@@ -24,7 +24,7 @@ describe('Datagrid', () => {
       let toggleButton: ClrDatagridColumnToggleButton;
 
       const hideableColumns = function (): BehaviorSubject<ColumnState>[] {
-        return columnsService.columns.filter(column => column.value.titleTemplateRef);
+        return columnsService.columns().filter(column => column.value.titleTemplateRef);
       };
 
       beforeEach(() => {
@@ -51,10 +51,10 @@ describe('Datagrid', () => {
 
         it('makes all hideable columns visible when selectAll is clicked', () => {
           columnsService.mockPartialHideable(0, 1, true);
-          expect(hideableColumns()).toEqual([columnsService.columns[0], columnsService.columns[1]]);
+          expect(hideableColumns()).toEqual([columnsService.columns()[0], columnsService.columns()[1]]);
           expect(toggleButton.allHideablesVisible).toBeFalsy();
           toggleButton.selectAll();
-          expect(hideableColumns()).toEqual([columnsService.columns[0], columnsService.columns[1]]);
+          expect(hideableColumns()).toEqual([columnsService.columns()[0], columnsService.columns()[1]]);
           expect(toggleButton.allHideablesVisible).toBeTruthy();
         });
       });

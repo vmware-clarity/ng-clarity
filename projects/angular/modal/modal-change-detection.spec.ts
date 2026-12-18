@@ -126,7 +126,7 @@ function dialog(fixture: ComponentFixture<unknown>, host: 'clr-modal' | 'clr-sid
 }
 
 function pinShape(fixture: ComponentFixture<unknown>) {
-  return query(fixture, '.pinnable cds-icon').getAttribute('shape');
+  return query(fixture, '.pinnable clr-icon').getAttribute('shape');
 }
 
 function rawModal(fixture: ComponentFixture<unknown>): ClrModal {

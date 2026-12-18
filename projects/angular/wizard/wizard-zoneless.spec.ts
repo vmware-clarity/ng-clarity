@@ -558,7 +558,7 @@ describe('ClrWizard (zoneless, OnPush host)', () => {
 
     it('switches the stepnav layout at runtime', async () => {
       const wizardElement = () => element().querySelector('clr-wizard')!;
-      const currentStepIcon = () => element().querySelector('.clr-wizard-stepnav-item.active cds-icon')!;
+      const currentStepIcon = () => element().querySelector('.clr-wizard-stepnav-item.active clr-icon')!;
       report({ first: true, last: false });
       await fixture.whenStable();
       expect(currentStepIcon()).toBeNull();

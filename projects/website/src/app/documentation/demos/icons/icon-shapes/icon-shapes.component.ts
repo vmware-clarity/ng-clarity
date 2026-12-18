@@ -11,7 +11,7 @@ import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
 import { ClrInputModule } from '@clr/angular/forms/input';
 import { ClrSelectModule } from '@clr/angular/forms/select';
-import { ClarityIcons, ClrIcon, ClrIconModule, searchIcon } from '@clr/angular/icon';
+import { ClarityIcons, ClrIcon, searchIcon } from '@clr/angular/icon';
 
 import { IconGroupsComponent } from './icon-groups/icon-groups.component';
 import { ICONS_STATES } from './icon-groups/icon-inventory';
@@ -27,7 +27,6 @@ import { ICONS_STATES } from './icon-groups/icon-inventory';
     ReactiveFormsModule,
     ClrInputModule,
     ClrIcon,
-    ClrIconModule,
     ClrCheckboxModule,
     ClrSelectModule,
     IconGroupsComponent,

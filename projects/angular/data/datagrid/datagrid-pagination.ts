@@ -8,13 +8,14 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ContentChild,
+  contentChild,
   ElementRef,
   EventEmitter,
   Input,
   OnDestroy,
   OnInit,
   Output,
+  signal,
   ViewChild,
 } from '@angular/core';
 import { ClrCommonStringsService } from '@clr/angular/utils';
@@ -28,7 +29,7 @@ import { Page } from './providers/page';
   selector: 'clr-dg-pagination',
   template: `
     @if (!detailService.isOpen) {
-      @if (_pageSizeComponent) {
+      @if (pageSizeComponent()) {
         <div class="pagination-size">
           <ng-content select="clr-dg-page-size"></ng-content>
         </div>
@@ -46,7 +47,7 @@ import { Page } from './providers/page';
             [attr.aria-label]="commonStrings.keys.firstPage"
           >
             <span class="clr-sr-only">{{ commonStrings.keys.firstPage }}</span>
-            <cds-icon shape="step-forward-2" direction="down"></cds-icon>
+            <clr-icon shape="step-forward-2" direction="down"></clr-icon>
           </button>
           <button
             type="button"
@@ -56,7 +57,7 @@ import { Page } from './providers/page';
             [attr.aria-label]="commonStrings.keys.previousPage"
           >
             <span class="clr-sr-only">{{ commonStrings.keys.previousPage }}</span>
-            <cds-icon shape="angle" direction="left"></cds-icon>
+            <clr-icon shape="angle" direction="left"></clr-icon>
           </button>
           <div class="pagination-pages">
             @if (!disableCurrentPageInput) {
@@ -83,7 +84,7 @@ import { Page } from './providers/page';
             [attr.aria-label]="commonStrings.keys.nextPage"
           >
             <span class="clr-sr-only">{{ commonStrings.keys.nextPage }}</span>
-            <cds-icon shape="angle" direction="right"></cds-icon>
+            <clr-icon shape="angle" direction="right"></clr-icon>
           </button>
           <button
             type="button"
@@ -93,7 +94,7 @@ import { Page } from './providers/page';
             [attr.aria-label]="commonStrings.keys.lastPage"
           >
             <span class="clr-sr-only">{{ commonStrings.keys.lastPage }}</span>
-            <cds-icon shape="step-forward-2" direction="up"></cds-icon>
+            <clr-icon shape="step-forward-2" direction="up"></clr-icon>
           </button>
         </div>
       }
@@ -110,7 +111,7 @@ import { Page } from './providers/page';
           [attr.aria-label]="commonStrings.keys.previousPage"
         >
           <span class="clr-sr-only">{{ commonStrings.keys.previousPage }}</span>
-          <cds-icon shape="angle" direction="left"></cds-icon>
+          <clr-icon shape="angle" direction="left"></clr-icon>
         </button>
         <span>{{ page.current }}</span>
         <button
@@ -121,28 +122,31 @@ import { Page } from './providers/page';
           [attr.aria-label]="commonStrings.keys.nextPage"
         >
           <span class="clr-sr-only">{{ commonStrings.keys.nextPage }}</span>
-          <cds-icon shape="angle" direction="right"></cds-icon>
+          <clr-icon shape="angle" direction="right"></clr-icon>
         </button>
       </div>
     }
   `,
   host: { '[class.pagination]': 'true' },
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrDatagridPagination implements OnDestroy, OnInit {
-  @Input('clrDgPageInputDisabled') disableCurrentPageInput = false;
-
   @Output('clrDgPageChange') currentChanged = new EventEmitter<number>(false);
 
-  @ContentChild(ClrDatagridPageSize) _pageSizeComponent!: ClrDatagridPageSize;
-
   @ViewChild('currentPageInput') currentPageInputRef!: ElementRef<HTMLInputElement>;
+
+  /**
+   * Page size
+   */
+  readonly pageSizeComponent = contentChild(ClrDatagridPageSize);
 
   /**
    * Subscription to the page service changes
    */
   private _pageSubscription?: Subscription;
+
+  private readonly _disableCurrentPageInput = signal<boolean>(false);
 
   constructor(
     public page: Page,
@@ -152,9 +156,14 @@ export class ClrDatagridPagination implements OnDestroy, OnInit {
     page.activated = true;
   }
 
-  /**
-   * Page size
-   */
+  @Input('clrDgPageInputDisabled')
+  get disableCurrentPageInput(): boolean {
+    return this._disableCurrentPageInput();
+  }
+  set disableCurrentPageInput(value: boolean) {
+    this._disableCurrentPageInput.set(value);
+  }
+
   @Input('clrDgPageSize')
   get pageSize(): number {
     return this.page.size;

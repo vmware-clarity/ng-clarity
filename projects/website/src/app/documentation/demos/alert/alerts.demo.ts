@@ -8,7 +8,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ClrAlert, ClrAlertModule } from '@clr/angular/emphasis/alert';
-import { ClarityIcons, ClrIcon, ClrIconModule, timesIcon } from '@clr/angular/icon';
+import { ClarityIcons, ClrIcon, timesIcon } from '@clr/angular/icon';
 import { ClrModalModule } from '@clr/angular/modal';
 import { FOCUS_ON_VIEW_INIT } from '@clr/angular/utils';
 
@@ -52,7 +52,6 @@ import { notificationsPatternLink } from '../pattern-links';
     LinkCardsComponent,
     ClrAlertModule,
     ClrIcon,
-    ClrIconModule,
     ClrModalModule,
     ThemedImageComponent,
     AlertAngularNotClosableDemo,
