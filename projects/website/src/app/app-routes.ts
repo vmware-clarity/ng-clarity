@@ -8,10 +8,17 @@
 import { Routes } from '@angular/router';
 
 import { documentationRoutes } from './documentation/documentation-routes';
+import { getFeatureFlags } from './feature-flags';
 import { HomeComponent } from './home/home.component';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 
 export const appRoutes: Routes = [
+  // The AI section is shown only with the `ai` feature flag (`?ai=true`).
+  {
+    path: 'pages/ai-overview',
+    canMatch: [() => !getFeatureFlags().ai],
+    component: PageNotFoundComponent,
+  },
   {
     path: 'pages/:slug',
     loadComponent: () => import('./content-page/content-page.component').then(m => m.ContentPageComponent),

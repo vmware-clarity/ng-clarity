@@ -68,6 +68,11 @@
       "type": "component"
     },
     {
+      "url": "contextual-engine",
+      "text": "Context",
+      "type": "pattern"
+    },
+    {
       "url": "datagrid",
       "text": "Datagrid",
       "type": "component"

@@ -8,6 +8,7 @@
 import { Route, Routes, UrlMatchResult, UrlSegment, UrlSegmentGroup } from '@angular/router';
 
 import { DocumentationComponent } from './documentation.component';
+import { getFeatureFlags } from '../feature-flags';
 
 export const documentationRoutes: Routes = [
   {
@@ -121,6 +122,14 @@ export const documentationRoutes: Routes = [
         matcher: documentationRouteMatcher,
         data: { routePath: 'combobox/:tab?' },
         loadChildren: () => import('./demos/combobox/combobox.demo.module').then(m => m.ComboboxDemoModule),
+      },
+      {
+        matcher: documentationRouteMatcher,
+        data: { routePath: 'contextual-engine/:tab?' },
+        // The AI section is shown only with the `ai` feature flag (`?ai=true`).
+        canMatch: [() => getFeatureFlags().ai],
+        loadChildren: () =>
+          import('./demos/contextual-engine/contextual-engine.demo.module').then(m => m.ContextualEngineDemoModule),
       },
       {
         matcher: documentationRouteMatcher,
