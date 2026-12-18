@@ -4,7 +4,7 @@
  * This software is released under MIT license.
  * The full license information can be found in LICENSE in the root directory of this project.
  */
-import { loadCoreIconSet, loadEssentialIconSet } from '@clr/angular';
+import { loadCoreIconSet, loadEssentialIconSet } from '@clr/angular/icon';
 import { setCompodocJson } from '@storybook/addon-docs/angular';
 import { applicationConfig } from '@storybook/angular';
 
@@ -110,7 +110,7 @@ export const globalTypes = {
       icon: 'graphbar',
       showName: true,
       items: [
-        { value: DENSITY.NONE, title: 'None' },
+        { value: DENSITY.NONE, title: 'Regular' },
         { value: DENSITY.COMPACT, title: 'Compact' },
       ],
     },

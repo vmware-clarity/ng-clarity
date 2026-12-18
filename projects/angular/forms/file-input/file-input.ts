@@ -10,9 +10,13 @@ import {
   ElementRef,
   HostListener,
   Injector,
+  linkedSignal,
+  OnDestroy,
+  OnInit,
   Optional,
   Renderer2,
   Self,
+  signal,
   ViewContainerRef,
 } from '@angular/core';
 import { NgControl } from '@angular/forms';
@@ -36,8 +40,14 @@ export interface ClrFileInputSelection {
   },
   standalone: false,
 })
-export class ClrFileInput extends WrappedFormControl<ClrFileInputContainer> {
-  selection: ClrFileInputSelection = undefined;
+export class ClrFileInput extends WrappedFormControl<ClrFileInputContainer> implements OnInit, OnDestroy {
+  // Undefined until the first selection change, so that `selection` is undefined until then (as before).
+  private readonly selectedFiles = signal<readonly File[] | undefined>(undefined);
+
+  // Follows the selected files and the localized strings. A value assigned by the consumer is kept until they change.
+  private readonly currentSelection = linkedSignal(() => this.summarize(this.selectedFiles()));
+
+  private removeResetListener?: () => void;
 
   constructor(
     injector: Injector,
@@ -50,6 +60,43 @@ export class ClrFileInput extends WrappedFormControl<ClrFileInputContainer> {
     super(viewContainerRef, ClrFileInputContainer, injector, control, renderer, elementRef);
   }
 
+  /** The selected files, in the order of the native input. */
+  get files(): readonly File[] {
+    return this.selectedFiles() ?? [];
+  }
+
+  get selection(): ClrFileInputSelection | undefined {
+    return this.currentSelection();
+  }
+  set selection(value: ClrFileInputSelection | undefined) {
+    this.currentSelection.set(value);
+  }
+
+  override ngOnInit() {
+    super.ngOnInit();
+
+    // A native form reset clears the input without firing a `change` event.
+    // The form owner is read once, so an input moved to another form later keeps the first one.
+    const form = this.elementRef.nativeElement.form;
+
+    if (form) {
+      // Listen on the form, because a `reset` event does not leave a shadow root.
+      this.removeResetListener = this.renderer.listen(form, 'reset', (event: Event) => {
+        // The `reset` event fires before the form controls are reset, and a later listener can still cancel it.
+        queueMicrotask(() => {
+          if (!event.defaultPrevented) {
+            this.updateSelection();
+          }
+        });
+      });
+    }
+  }
+
+  override ngOnDestroy() {
+    super.ngOnDestroy();
+    this.removeResetListener?.();
+  }
+
   @HostListener('change')
   private handleChange() {
     this.updateSelection();
@@ -57,10 +104,23 @@ export class ClrFileInput extends WrappedFormControl<ClrFileInputContainer> {
 
   private updateSelection() {
     const files = this.elementRef.nativeElement.files;
-    let selectionButtonLabel: string;
-    let clearFilesButtonLabel: string;
 
-    if (files?.length === 1) {
+    if (!files) {
+      return;
+    }
+
+    this.selectedFiles.set(Array.from(files));
+  }
+
+  private summarize(files: readonly File[] | undefined): ClrFileInputSelection | undefined {
+    if (!files) {
+      return undefined;
+    }
+
+    let selectionButtonLabel = '';
+    let clearFilesButtonLabel = '';
+
+    if (files.length === 1) {
       const filename = files[0].name;
 
       selectionButtonLabel = filename;
@@ -68,7 +128,7 @@ export class ClrFileInput extends WrappedFormControl<ClrFileInputContainer> {
       clearFilesButtonLabel = this.commonStrings.parse(this.commonStrings.keys.clearFile, {
         FILE: filename,
       });
-    } else if (files?.length > 1) {
+    } else if (files.length > 1) {
       const fileCount = files.length.toString();
 
       selectionButtonLabel = this.commonStrings.parse(this.commonStrings.keys.fileCount, {
@@ -80,7 +140,7 @@ export class ClrFileInput extends WrappedFormControl<ClrFileInputContainer> {
       });
     }
 
-    this.selection = {
+    return {
       fileCount: files.length,
       buttonLabel: selectionButtonLabel,
       clearFilesButtonLabel,

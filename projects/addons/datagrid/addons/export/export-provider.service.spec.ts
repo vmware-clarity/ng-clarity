@@ -26,7 +26,7 @@ import { appfxDatagridErrorNotifiableToken } from '../../interfaces/tokens';
   standalone: true,
 })
 class ClrDatagridHostComponent {
-  @ViewChild(ClrDatagrid, { static: true }) clrDatagrid: ClrDatagrid;
+  @ViewChild(ClrDatagrid, { static: true }) clrDatagrid!: ClrDatagrid;
 
   serialKeyLicenseItems: any[] = [
     {
@@ -151,7 +151,7 @@ describe('ExportProviderService', () => {
       exportType: ExportType.ALL,
     };
 
-    vi.spyOn(csvHelperService, 'getData').mockImplementation(() => undefined);
+    vi.spyOn(csvHelperService, 'getData').mockImplementation(() => undefined as unknown as string);
     vi.spyOn(exportProviderService, 'downloadFile').mockImplementation(() => undefined);
     exportProviderService.exportUIOnlyData(testContext.exportProperties, exportStatus, testContext.datagridItemSet);
 
@@ -175,7 +175,7 @@ describe('ExportProviderService', () => {
       exportType: ExportType.SELECTED_ONLY,
     };
 
-    vi.spyOn(csvHelperService, 'getData').mockImplementation(() => undefined);
+    vi.spyOn(csvHelperService, 'getData').mockImplementation(() => undefined as unknown as string);
     vi.spyOn(exportProviderService, 'downloadFile').mockImplementation(() => undefined);
     exportProviderService.exportUIOnlyData(testContext.exportProperties, exportStatus, testContext.datagridItemSet);
 
@@ -201,7 +201,7 @@ describe('ExportProviderService', () => {
         inProgress: false,
         exportType: ExportType.MATCHING_FILTERS,
       };
-      vi.spyOn(csvHelperService, 'getData').mockImplementation(() => undefined);
+      vi.spyOn(csvHelperService, 'getData').mockImplementation(() => undefined as unknown as string);
       vi.spyOn(exportProviderService, 'downloadFile').mockImplementation(() => undefined);
       exportProviderService.exportUIOnlyData(testContext.exportProperties, exportStatus, testContext.datagridItemSet);
 
@@ -240,6 +240,45 @@ describe('ExportProviderService', () => {
     expect(exportProviderService['showExportError']).toHaveBeenCalled();
   });
 
+  it('tells the error notifier when the CSV data cannot be created', () => {
+    const exportProviderService = TestBed.inject(ExportProviderService);
+    const notifier = TestBed.inject(appfxDatagridErrorNotifiableToken);
+    const strings = TestBed.inject(DatagridStrings);
+    const exportStatus: ExportStatus = { inProgress: false, exportType: ExportType.ALL };
+    vi.spyOn(TestBed.inject(CsvHelperService), 'getData').mockImplementation(() => {
+      throw new Error('Test error');
+    });
+    const notifyError = vi.spyOn(notifier, 'notifyError');
+
+    exportProviderService.exportUIOnlyData(testContext.exportProperties, exportStatus, testContext.datagridItemSet);
+
+    expect(notifyError).toHaveBeenCalledOnce();
+    expect(notifyError).toHaveBeenCalledWith(strings.exportErrorTitle, strings.exportErrorMessage);
+    expect(exportStatus.inProgress).toBe(false);
+  });
+
+  it('tells the error notifier when the sort function of the export fails', () => {
+    const exportProviderService = TestBed.inject(ExportProviderService);
+    const notifier = TestBed.inject(appfxDatagridErrorNotifiableToken);
+    const strings = TestBed.inject(DatagridStrings);
+    const exportStatus: ExportStatus = { inProgress: false, exportType: ExportType.ALL };
+    const notifyError = vi.spyOn(notifier, 'notifyError');
+
+    exportProviderService.exportUIOnlyData(
+      {
+        ...testContext.exportProperties,
+        sort: true,
+        sortFunction: () => {
+          throw new Error('Simulated export failure');
+        },
+      },
+      exportStatus,
+      testContext.datagridItemSet
+    );
+
+    expect(notifyError).toHaveBeenCalledWith(strings.exportErrorTitle, strings.exportErrorMessage);
+  });
+
   it('should sort items when sort configuration is provided', () => {
     const exportProviderService = TestBed.inject(ExportProviderService);
     const csvHelperService = TestBed.inject(CsvHelperService);
@@ -254,7 +293,7 @@ describe('ExportProviderService', () => {
       sortOrder: ClrDatagridSortOrder.DESC,
     };
 
-    vi.spyOn(csvHelperService, 'getData').mockImplementation(() => undefined);
+    vi.spyOn(csvHelperService, 'getData').mockImplementation(() => undefined as unknown as string);
     vi.spyOn(exportProviderService, 'downloadFile').mockImplementation(() => undefined);
 
     exportProviderService.exportUIOnlyData(testContext.exportProperties, exportStatus, testContext.datagridItemSet);
@@ -305,7 +344,7 @@ describe('ExportProviderService', () => {
       sortOrder: ClrDatagridSortOrder.ASC,
     };
 
-    vi.spyOn(csvHelperService, 'getData').mockImplementation(() => undefined);
+    vi.spyOn(csvHelperService, 'getData').mockImplementation(() => undefined as unknown as string);
     vi.spyOn(exportProviderService, 'downloadFile').mockImplementation(() => undefined);
 
     exportProviderService.exportUIOnlyData(testContext.exportProperties, exportStatus, testContext.datagridItemSet);
@@ -336,7 +375,7 @@ describe('ExportProviderService', () => {
       sortOrder: ClrDatagridSortOrder.ASC,
     };
 
-    vi.spyOn(csvHelperService, 'getData').mockImplementation(() => undefined);
+    vi.spyOn(csvHelperService, 'getData').mockImplementation(() => undefined as unknown as string);
     vi.spyOn(exportProviderService, 'downloadFile').mockImplementation(() => undefined);
 
     exportProviderService.exportUIOnlyData(testContext.exportProperties, exportStatus, testContext.datagridItemSet);

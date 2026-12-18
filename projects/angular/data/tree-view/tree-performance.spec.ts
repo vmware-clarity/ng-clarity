@@ -56,7 +56,7 @@ const LOG_TIMINGS = false;
   standalone: false,
 })
 class PerformanceTestComponent {
-  @ViewChild(ClrTree) tree: ClrTree<PerfNode>;
+  @ViewChild(ClrTree) tree!: ClrTree<PerfNode>;
 
   roots: PerfNode[] = generateTree(ROOTS, BRANCHING, DEPTH);
   expanded: {
@@ -129,7 +129,7 @@ describe('Tree View', () => {
           '.clr-tree-node-content-container[aria-expanded="false"]'
         );
         return Array.from(collapsed).filter(
-          content => getComputedStyle(content.nextElementSibling).contentVisibility !== 'hidden'
+          content => getComputedStyle(content.nextElementSibling!).contentVisibility !== 'hidden'
         ).length;
       }
 
@@ -159,7 +159,7 @@ describe('Tree View', () => {
         });
         expect(testContext.clarityElement.querySelectorAll('[aria-expanded="true"]').length).toBe(0);
 
-        const focusManager = testContext.getClarityProvider(TreeFocusManagerService);
+        const focusManager = testContext.getClarityProvider<TreeFocusManagerService<PerfNode>>(TreeFocusManagerService);
         const roots = testContext.fixture.debugElement
           .queryAll(By.directive(ClrTreeNode))
           .filter(de => !(de.componentInstance as ClrTreeNode<PerfNode>)._model.parent);

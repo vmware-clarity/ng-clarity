@@ -8,13 +8,14 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrDatalistModule } from '@clr/angular/forms/datalist';
 
 import { DatalistDemo } from './datalist.demo';
 import { ROUTING } from './datalist.demo.routing';
 
 @NgModule({
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, ClarityModule, ROUTING],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, ClrCommonFormsModule, ClrDatalistModule, ROUTING],
   declarations: [DatalistDemo],
 })
 export class DatalistDemoModule {}

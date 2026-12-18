@@ -37,14 +37,14 @@ import { ClrTimelineStepTitle } from './timeline-step-title';
   `,
   host: { '[class.clr-timeline-step]': 'true', '[attr.role]': '"listitem"' },
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrTimelineStep {
-  @Input('clrState') state: ClrTimelineStepState = ClrTimelineStepState.NOT_STARTED;
+  @Input('clrState') state: ClrTimelineStepState | string = ClrTimelineStepState.NOT_STARTED;
 
-  @ContentChild(ClrTimelineStepTitle, { read: ElementRef }) stepTitle: ElementRef<HTMLElement>;
+  @ContentChild(ClrTimelineStepTitle, { read: ElementRef }) stepTitle!: ElementRef<HTMLElement>;
 
-  stepTitleText: string;
+  stepTitleText = '';
 
   constructor(
     private iconAttributeService: TimelineIconAttributeService,
@@ -52,15 +52,15 @@ export class ClrTimelineStep {
   ) {}
 
   get iconAriaLabel(): string {
-    return this.iconAttributeService.getAriaLabel(this.state);
+    return this.iconAttributeService.getAriaLabel(this.state as ClrTimelineStepState);
   }
 
-  get iconShape(): string {
-    return this.iconAttributeService.getIconShape(this.state);
+  get iconShape(): string | undefined {
+    return this.iconAttributeService.getIconShape(this.state as ClrTimelineStepState);
   }
 
-  get iconStatus(): string {
-    return this.iconAttributeService.getIconStatus(this.state);
+  get iconStatus(): string | null {
+    return this.iconAttributeService.getIconStatus(this.state as ClrTimelineStepState);
   }
 
   get isProcessing(): boolean {

@@ -105,7 +105,7 @@ export class ClrDatagridColumnToggle implements OnDestroy {
 
   private subscription: Subscription;
 
-  @ViewChild('allSelected', { read: ElementRef }) private allSelectedElement: ElementRef<HTMLElement>;
+  @ViewChild('allSelected', { read: ElementRef }) private allSelectedElement!: ElementRef<HTMLElement>;
 
   constructor(
     public commonStrings: ClrCommonStringsService,

@@ -8,15 +8,15 @@
 import { Injectable } from '@angular/core';
 import { a11ykeys } from '@clr/addons/a11y';
 
-import { cardDefaults } from '../appfx-card-container-constants';
 import { ContainerService } from './container.service';
+import { cardDefaults } from '../appfx-card-container-constants';
 
 /**
  * Provides functionality to drag and drop cards with keyboard interaction
  */
 @Injectable()
 export class A11yService {
-  private a11yMode: boolean;
+  private a11yMode = false;
   private a11yDragOrder: number = cardDefaults.order;
   private a11yDropOrder: number = cardDefaults.order;
 

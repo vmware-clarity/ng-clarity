@@ -15,16 +15,16 @@ import { FocusableItemProvider } from './focusable-item-provider';
   selector: 'focusable-item-collector',
   standalone: false,
   template: '<ng-content></ng-content>',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 /**
  * Does the job of the parent ClrDropdownMenu which isn't able to collect the child FocusableItems
  * because they are not in the content but in a nested template. see menu.component.html
  */
 export class FocusableItemCollectorComponent implements AfterContentInit {
-  @Input() parentMenu: ClrDropdownMenu;
+  @Input() parentMenu!: ClrDropdownMenu;
 
-  @ContentChildren(FocusableItemProvider, { descendants: true }) items: QueryList<FocusableItemProvider>;
+  @ContentChildren(FocusableItemProvider, { descendants: true }) items!: QueryList<FocusableItemProvider>;
 
   ngAfterContentInit(): void {
     const focusHandler = (this.parentMenu as unknown as ClrDropdownMenuPrivate).focusHandler;

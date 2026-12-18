@@ -5,6 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { ConnectedPosition } from '@angular/cdk/overlay';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, signal, ViewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TestContext } from '@clr/angular/testing';
@@ -12,7 +13,7 @@ import { renderFixture } from '@clr/angular/utils/testing';
 import type { Mock } from 'vitest';
 
 import { ClrPopoverContent } from './popover-content';
-import { ClrPopoverModuleNext } from './popover.module';
+import { ClrPopoverCommonModule } from './popover.module';
 import { ClrPopoverService } from './providers/popover.service';
 import { ClrPopoverPosition } from './utils/popover-positions';
 
@@ -38,8 +39,8 @@ import { ClrPopoverPosition } from './utils/popover-positions';
   standalone: false,
 })
 class SimpleContent {
-  @ViewChild(ClrPopoverContent, { read: ClrPopoverContent, static: true }) content: ClrPopoverContent;
-  popoverPosition = ClrPopoverPosition.BOTTOM_LEFT;
+  @ViewChild(ClrPopoverContent, { read: ClrPopoverContent, static: true }) content!: ClrPopoverContent;
+  popoverPosition: string | ClrPopoverPosition | ConnectedPosition = ClrPopoverPosition.BOTTOM_LEFT;
   openState = false;
   closeClick = true;
   closeScroll = true;
@@ -92,7 +93,7 @@ describe('ClrPopover', () => {
 
       type Context = TestContext<ClrPopoverContent, SimpleContent> & {
         testComponent: SimpleContent;
-        clarityDirective: ClrPopoverModuleNext;
+        clarityDirective: ClrPopoverCommonModule;
         popoverService: ClrPopoverService;
         changeDetectorRef: ChangeDetectorRef;
       };
@@ -104,7 +105,7 @@ describe('ClrPopover', () => {
          * the spec() helper wasn't working out of the box here.
          */
         TestBed.configureTestingModule({
-          imports: [ClrPopoverModuleNext],
+          imports: [ClrPopoverCommonModule],
           declarations: [SimpleContent],
         });
         testContext.fixture = TestBed.createComponent(SimpleContent);
@@ -140,7 +141,7 @@ describe('ClrPopover', () => {
       describe('Template API', () => {
         it('binds to [clrPopoverContent] open state', () => {
           expect(testContext.testComponent.openState).toBe(testContext.popoverService.open);
-          testContext.testComponent.openState = undefined;
+          testContext.testComponent.openState = undefined!;
           expect(testContext.popoverService.open).toBe(false);
           testContext.testComponent.openState = false;
           expect(testContext.popoverService.open).toBe(false);
@@ -154,6 +155,33 @@ describe('ClrPopover', () => {
           testContext.testComponent.popoverPosition = newPosition;
           renderFixture(testContext.fixture);
           expect(testContext.testComponent.content.contentAt as ClrPopoverPosition).toEqual(newPosition);
+        });
+
+        it('uses a string [clrPopoverContentAt] position set after a ConnectedPosition', () => {
+          const connectedPosition: ConnectedPosition = {
+            originX: 'end',
+            originY: 'top',
+            overlayX: 'end',
+            overlayY: 'bottom',
+          };
+          testContext.testComponent.popoverPosition = connectedPosition;
+          renderFixture(testContext.fixture);
+          expect(testContext.testComponent.content.contentAt).toEqual(connectedPosition);
+          testContext.testComponent.popoverPosition = ClrPopoverPosition.TOP_RIGHT;
+          renderFixture(testContext.fixture);
+          expect(testContext.testComponent.content.contentAt as ClrPopoverPosition).toEqual(
+            ClrPopoverPosition.TOP_RIGHT
+          );
+        });
+
+        it('falls back to the default [clrPopoverContentAt] position for an invalid value', () => {
+          testContext.testComponent.popoverPosition = ClrPopoverPosition.TOP_RIGHT;
+          renderFixture(testContext.fixture);
+          testContext.testComponent.popoverPosition = 'invalid';
+          renderFixture(testContext.fixture);
+          expect(testContext.testComponent.content.contentAt as ClrPopoverPosition).toEqual(
+            ClrPopoverPosition.BOTTOM_LEFT
+          );
         });
 
         it('binds to [clrPopoverContentOutsideClickToClose]', () => {
@@ -177,8 +205,8 @@ describe('ClrPopover', () => {
           renderFixture(testContext.fixture);
           const content: HTMLCollectionOf<Element> = document.body.getElementsByClassName('clr-popover-content');
           const testElement = content[0] as HTMLElement;
-          expect(testElement.parentElement.style.top).toMatch(/\d+px/);
-          expect(testElement.parentElement.style.left).toMatch(/\d+px/);
+          expect(testElement.parentElement!.style.top).toMatch(/\d+px/);
+          expect(testElement.parentElement!.style.left).toMatch(/\d+px/);
         });
 
         it('does not fail when the popup view is immediately destroyed', async () => {
@@ -211,11 +239,11 @@ describe('ClrPopover', () => {
           const iframe = document.createElement('iframe');
           document.body.appendChild(iframe);
           cleanupFns.push(() => iframe.remove());
-          const iframeDoc = iframe.contentDocument;
+          const iframeDoc = iframe.contentDocument!;
           iframeDoc.open();
           iframeDoc.write('<!DOCTYPE html><html><body><div id="host"></div></body></html>');
           iframeDoc.close();
-          const host = iframeDoc.getElementById('host');
+          const host = iframeDoc.getElementById('host')!;
           const shadowRoot = host.attachShadow({ mode: 'open' });
           const trigger = iframeDoc.createElement('button');
           shadowRoot.appendChild(trigger);
@@ -254,14 +282,14 @@ describe('ClrPopover', () => {
           outerScrollable.appendChild(iframe);
           cleanupFns.push(() => iframe.remove());
 
-          const iframeDoc = iframe.contentDocument;
+          const iframeDoc = iframe.contentDocument!;
           iframeDoc.open();
           iframeDoc.write(
             '<!DOCTYPE html><html><body><div id="inner-scrollable" style="overflow-y:auto;"><div id="host"></div></div></body></html>'
           );
           iframeDoc.close();
           const innerScrollable = iframeDoc.getElementById('inner-scrollable');
-          const host = iframeDoc.getElementById('host');
+          const host = iframeDoc.getElementById('host')!;
           const shadowRoot = host.attachShadow({ mode: 'open' });
           const trigger = iframeDoc.createElement('button');
           shadowRoot.appendChild(trigger);
@@ -285,7 +313,7 @@ describe('ClrPopover', () => {
 
         // Delivers one callback with an entry per given visible ratio of the origin. isIntersecting
         // mirrors what Chromium reports for a single 0.8 threshold.
-        function notify(visibleRatios: number[], rootBounds = viewport) {
+        function notify(visibleRatios: number[], rootBounds: DOMRectReadOnly | null = viewport) {
           observerCallback(
             visibleRatios.map(
               intersectionRatio =>
@@ -295,7 +323,7 @@ describe('ClrPopover', () => {
                   rootBounds,
                 }) as IntersectionObserverEntry
             ),
-            null
+            null!
           );
         }
 
@@ -396,7 +424,7 @@ describe('ClrPopover', () => {
               { intersectionRatio: 0, isIntersecting: false, rootBounds: collapsedViewport },
               { intersectionRatio: 1, isIntersecting: true, rootBounds: viewport },
             ] as IntersectionObserverEntry[],
-            null
+            null!
           );
           expect(testContext.popoverService.open).toBe(true);
 
@@ -436,7 +464,7 @@ describe('ClrPopover', () => {
           await nextFrames();
           expect(testContext.popoverService.open).toBe(true);
 
-          const origin = testContext.popoverService.originElement.nativeElement as HTMLElement;
+          const origin = testContext.popoverService.originElement!.nativeElement as HTMLElement;
           window.scrollTo(0, window.scrollY + origin.getBoundingClientRect().bottom + window.innerHeight);
           await nextFrames();
 
@@ -451,7 +479,7 @@ describe('ClrPopover', () => {
           await nextFrames();
           expect(testContext.popoverService.open).toBe(true);
 
-          const origin = testContext.popoverService.originElement.nativeElement as HTMLElement;
+          const origin = testContext.popoverService.originElement!.nativeElement as HTMLElement;
           const rect = origin.getBoundingClientRect();
           // scroll the top 40% of the origin above the viewport - 60% stays visible
           window.scrollTo(0, window.scrollY + rect.top + rect.height * 0.4);
@@ -472,7 +500,7 @@ describe('ClrPopover', () => {
           await nextFrames();
           expect(testContext.popoverService.open).toBe(true);
 
-          const origin = testContext.popoverService.originElement.nativeElement as HTMLElement;
+          const origin = testContext.popoverService.originElement!.nativeElement as HTMLElement;
           window.scrollTo(0, window.scrollY + origin.getBoundingClientRect().bottom + window.innerHeight);
           await nextFrames();
 
@@ -570,7 +598,7 @@ describe('ClrPopover', () => {
         beforeEach(() => {
           iframe = document.createElement('iframe');
           document.body.appendChild(iframe);
-          iframeDoc = iframe.contentDocument;
+          iframeDoc = iframe.contentDocument!;
           iframeDoc.open();
           iframeDoc.write('<!DOCTYPE html><html><body></body></html>');
           iframeDoc.close();
@@ -676,7 +704,7 @@ describe('ClrPopover', () => {
         beforeEach(() => {
           iframe = document.createElement('iframe');
           document.body.appendChild(iframe);
-          iframeDoc = iframe.contentDocument;
+          iframeDoc = iframe.contentDocument!;
           iframeDoc.open();
           iframeDoc.write('<!DOCTYPE html><html><body></body></html>');
           iframeDoc.close();
@@ -742,7 +770,7 @@ describe('ClrPopover', () => {
           iframe.style.border = 'none';
           document.body.appendChild(iframe);
 
-          const iframeDoc = iframe.contentDocument;
+          const iframeDoc = iframe.contentDocument!;
           iframeDoc.open();
           iframeDoc.write('<!DOCTYPE html><html><body style="margin:0"></body></html>');
           iframeDoc.close();
@@ -781,7 +809,7 @@ describe('ClrPopover', () => {
     describe('Point-based positioning', () => {
       beforeEach(() => {
         TestBed.configureTestingModule({
-          imports: [ClrPopoverModuleNext],
+          imports: [ClrPopoverCommonModule],
           declarations: [PointContent],
         });
       });
@@ -840,7 +868,7 @@ describe('ClrPopover', () => {
     describe('an origin that comes in after the popover opened', () => {
       it('shows the popover once the origin is set, and nothing before', async () => {
         TestBed.configureTestingModule({
-          imports: [ClrPopoverModuleNext],
+          imports: [ClrPopoverCommonModule],
           declarations: [LateOriginContent],
         });
         const fixture = TestBed.createComponent(LateOriginContent);
@@ -868,13 +896,13 @@ describe('ClrPopover', () => {
 
       beforeEach(() => {
         TestBed.configureTestingModule({
-          imports: [ClrPopoverModuleNext],
+          imports: [ClrPopoverCommonModule],
           declarations: [PointContent],
         });
 
         iframe = document.createElement('iframe');
         document.body.appendChild(iframe);
-        iframeDoc = iframe.contentDocument;
+        iframeDoc = iframe.contentDocument!;
         iframeDoc.open();
         iframeDoc.write('<!DOCTYPE html><html><body></body></html>');
         iframeDoc.close();

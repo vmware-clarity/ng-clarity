@@ -42,11 +42,11 @@ export const IS_TOGGLE_PROVIDER = { provide: IS_TOGGLE, useFactory: isToggleFact
   },
   providers: [ControlIdService, IS_TOGGLE_PROVIDER],
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrCheckboxWrapper implements OnInit, OnDestroy {
-  @ContentChild(ClrControlLabel, { static: true }) label: ClrControlLabel;
-  @ContentChild(forwardRef(() => ClrCheckbox), { static: true }) checkbox: ClrCheckbox;
+  @ContentChild(ClrControlLabel, { static: true }) label!: ClrControlLabel;
+  @ContentChild(forwardRef(() => ClrCheckbox), { static: true }) checkbox!: ClrCheckbox;
   toggle = false;
   private subscriptions: Subscription[] = [];
 

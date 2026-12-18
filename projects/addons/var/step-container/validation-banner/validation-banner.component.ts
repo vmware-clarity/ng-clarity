@@ -24,10 +24,12 @@ import { StepValidationState } from '../../model/step-validation-state';
       <span class="alert-text" [textContent]="item"></span>
     </clr-alert-item>
   </clr-alert>`,
+  // Stays Eager, like ValidationBannerComponent: apps change the messages in place
+  // (`validationState.errors.push(...)`), which only a check of every view picks up.
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ValidationBannerInternalComponent {
-  @Input() type: string;
+  @Input() type!: string;
 
   @Input() closable = true;
 
@@ -82,6 +84,8 @@ export class ValidationBannerInternalComponent {
       }
     `,
   ],
+  // Stays Eager: apps change the StepValidationState messages in place (`validationState.errors.push(...)`, as in
+  // our workflow examples), which only a check of every view picks up.
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ValidationBannerComponent {

@@ -6,7 +6,9 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrIfActive, ClrPopoverHostDirective, ClrStopEscapePropagationDirective, ClrTabsModule } from '@clr/angular';
+import { ClrTabsModule } from '@clr/angular/layout/tabs';
+import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
+import { ClrIfActive } from '@clr/angular/utils/conditional';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -56,7 +58,7 @@ const EXAMPLE = `
 
 const CODE = `
 import { Component } from '@angular/core';
-import { ClrTabsModule } from '@clr/angular';
+import { ClrTabsModule } from '@clr/angular/layout/tabs';
 
 @Component({
   selector: 'app-example',

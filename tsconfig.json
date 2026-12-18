@@ -10,11 +10,10 @@
     "module": "es2022",
     "moduleResolution": "bundler",
     "noFallthroughCasesInSwitch": true,
-    "noImplicitAny": true,
     "noImplicitReturns": true,
     "outDir": "./dist/out-tsc",
     "sourceMap": true,
-    "strict": false,
+    "strict": true,
     "target": "es2022",
     "useDefineForClassFields": false,
     "paths": {

@@ -13,45 +13,46 @@ import { IconAttributes } from '../interface/icon-attribute.interface';
 
 @Injectable()
 export class TimelineIconAttributeService {
-  private attributeMap: Map<ClrTimelineStepState, IconAttributes> = new Map<ClrTimelineStepState, IconAttributes>();
-
-  constructor(commonStrings: ClrCommonStringsService) {
-    this.attributeMap.set(ClrTimelineStepState.NOT_STARTED, {
+  private attributeMap: Record<ClrTimelineStepState, IconAttributes> = {
+    [ClrTimelineStepState.NOT_STARTED]: {
       iconShape: 'circle',
       iconStatus: null,
-      ariaLabel: commonStrings.keys.timelineStepNotStarted,
-    });
-    this.attributeMap.set(ClrTimelineStepState.CURRENT, {
+      ariaLabelKey: 'timelineStepNotStarted',
+    },
+    [ClrTimelineStepState.CURRENT]: {
       iconShape: 'dot-circle',
       iconStatus: null,
-      ariaLabel: commonStrings.keys.timelineStepCurrent,
-    });
-    this.attributeMap.set(ClrTimelineStepState.PROCESSING, {
+      ariaLabelKey: 'timelineStepCurrent',
+    },
+    [ClrTimelineStepState.PROCESSING]: {
       iconShape: undefined,
       iconStatus: null,
-      ariaLabel: commonStrings.keys.timelineStepProcessing,
-    });
-    this.attributeMap.set(ClrTimelineStepState.SUCCESS, {
+      ariaLabelKey: 'timelineStepProcessing',
+    },
+    [ClrTimelineStepState.SUCCESS]: {
       iconShape: 'success-standard',
       iconStatus: 'success',
-      ariaLabel: commonStrings.keys.timelineStepSuccess,
-    });
-    this.attributeMap.set(ClrTimelineStepState.ERROR, {
+      ariaLabelKey: 'timelineStepSuccess',
+    },
+    [ClrTimelineStepState.ERROR]: {
       iconShape: 'error-standard',
       iconStatus: 'danger',
-      ariaLabel: commonStrings.keys.timelineStepError,
-    });
-  }
+      ariaLabelKey: 'timelineStepError',
+    },
+  };
 
+  constructor(private commonStrings: ClrCommonStringsService) {}
+
+  // Read the label on each call, so strings changed with `localize()` after the first render are used.
   getAriaLabel(step: ClrTimelineStepState): string {
-    return this.attributeMap.get(step).ariaLabel;
+    return this.commonStrings.keys[this.attributeMap[step].ariaLabelKey];
   }
 
-  getIconShape(step: ClrTimelineStepState): string {
-    return this.attributeMap.get(step).iconShape;
+  getIconShape(step: ClrTimelineStepState): string | undefined {
+    return this.attributeMap[step].iconShape;
   }
 
-  getIconStatus(step: ClrTimelineStepState): string {
-    return this.attributeMap.get(step).iconStatus;
+  getIconStatus(step: ClrTimelineStepState): string | null {
+    return this.attributeMap[step].iconStatus;
   }
 }

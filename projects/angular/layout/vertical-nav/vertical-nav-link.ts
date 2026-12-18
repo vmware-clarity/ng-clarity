@@ -5,15 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import {
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  ElementRef,
-  Inject,
-  OnDestroy,
-  Optional,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, Inject, OnDestroy, Optional } from '@angular/core';
 import { fromEvent, Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
@@ -31,14 +23,13 @@ import { VerticalNavGroupService } from './providers/vertical-nav-group.service'
     class: 'nav-link',
   },
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrVerticalNavLink implements OnDestroy {
   private destroy$ = new Subject<void>();
 
   constructor(
     host: ElementRef<HTMLElement>,
-    ref: ChangeDetectorRef,
     @Optional() @Inject(VerticalNavGroupService) navGroupService: VerticalNavGroupService | null
   ) {
     // Note: since the `VerticalNavGroupService` is an optional provider, we'll setup the event
@@ -46,10 +37,7 @@ export class ClrVerticalNavLink implements OnDestroy {
     navGroupService &&
       fromEvent(host.nativeElement, 'click')
         .pipe(takeUntil(this.destroy$))
-        .subscribe(() => {
-          navGroupService.expand();
-          ref.markForCheck();
-        });
+        .subscribe(() => navGroupService.expand());
   }
 
   ngOnDestroy(): void {

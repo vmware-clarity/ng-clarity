@@ -7,15 +7,15 @@
 
 import { ComponentRef, Injectable } from '@angular/core';
 
-import { Menu } from '../menu.interface';
 import { MenuOutlet } from './menu-outlet';
+import { Menu } from '../menu.interface';
 
 @Injectable({ providedIn: 'root' })
 /**
  * Exposes an imperative way to display a menu.
  */
 export class MenuOutletService {
-  menuOutlet: MenuOutlet;
+  menuOutlet!: MenuOutlet;
 
   /**
    * Shows and attaches the menu component.

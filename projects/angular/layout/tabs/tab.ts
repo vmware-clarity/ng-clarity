@@ -17,11 +17,11 @@ import { ClrTabLink } from './tab-link.directive';
   template: `<ng-content></ng-content>`,
   providers: [IF_ACTIVE_ID_PROVIDER],
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrTab {
-  @ContentChild(ClrTabLink, { static: true }) tabLink: ClrTabLink;
-  @ContentChild(ClrTabContent, { static: true }) tabContent: ClrTabContent;
+  @ContentChild(ClrTabLink, { static: true }) tabLink!: ClrTabLink;
+  @ContentChild(ClrTabContent, { static: true }) tabContent!: ClrTabContent;
 
   constructor(
     public ifActiveService: IfActiveService,

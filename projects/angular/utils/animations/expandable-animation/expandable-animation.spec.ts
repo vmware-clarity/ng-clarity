@@ -15,9 +15,8 @@ import { renderFixture } from '@clr/angular/utils/testing';
 import { BaseExpandableAnimation } from './base-expandable-animation';
 import { ClrExpandableAnimationDirective } from './expandable-animation.directive';
 import { ClrExpandableAnimationModule } from './expandable-animation.module';
-import { DomAdapter } from '../../dom-adapter/dom-adapter';
-
 import { ClrExpandableAnimation } from './index';
+import { DomAdapter } from '../../dom-adapter/dom-adapter';
 
 @Component({
   template: `
@@ -31,7 +30,7 @@ import { ClrExpandableAnimation } from './index';
   standalone: false,
 })
 class TestComponent {
-  @ViewChild(ClrExpandableAnimation, { static: true }) expandable: ClrExpandableAnimation;
+  @ViewChild(ClrExpandableAnimation, { static: true }) expandable!: ClrExpandableAnimation;
   expanded = false;
   data = [{ id: 1, value: 'one' }];
 }
@@ -47,7 +46,7 @@ class TestComponent {
   standalone: false,
 })
 class TestComponentDirective {
-  @ViewChild(ClrExpandableAnimationDirective, { static: true }) expandable: ClrExpandableAnimationDirective;
+  @ViewChild(ClrExpandableAnimationDirective, { static: true }) expandable!: ClrExpandableAnimationDirective;
   expanded = false;
   data = [{ id: 1, value: 'one' }];
 }

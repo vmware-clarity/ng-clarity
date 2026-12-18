@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, ContentChild, inject, Injector } from '@angular/core';
+import { ChangeDetectionStrategy, Component, contentChild, inject, Injector } from '@angular/core';
 import { NgControlService } from '@clr/angular/forms/common';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
@@ -44,7 +44,7 @@ import {
               </button>
             </span>
           </div>
-          @if (fileMessagesTemplate) {
+          @if (fileMessagesTemplate(); as fileMessagesTemplate) {
             <ng-container
               [ngTemplateOutlet]="fileMessagesTemplate.templateRef"
               [ngTemplateOutletContext]="fileMessagesTemplateContext"
@@ -60,33 +60,35 @@ import {
     '[class.clr-file-list]': 'true',
   },
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrFileList {
-  @ContentChild(ClrFileMessagesTemplate) protected readonly fileMessagesTemplate: ClrFileMessagesTemplate;
+  protected readonly fileMessagesTemplate = contentChild(ClrFileMessagesTemplate);
 
   protected injectorCache = new Map<File, Injector>();
   private contextCache = new Map<File, ClrFileMessagesTemplateContext>();
 
   private readonly injector = inject(Injector);
   private readonly commonStrings = inject(ClrCommonStringsService);
-  private readonly ngControlService = inject(NgControlService, { optional: true });
-  private readonly fileInputContainer = inject(ClrFileInputContainer, { optional: true });
+  private readonly ngControlService: NgControlService;
+  private readonly fileInputContainer: ClrFileInputContainer;
 
   constructor() {
-    if (!this.ngControlService || !this.fileInputContainer) {
+    const ngControlService = inject(NgControlService, { optional: true });
+    const fileInputContainer = inject(ClrFileInputContainer, { optional: true });
+
+    if (!ngControlService || !fileInputContainer) {
       throw new Error('The clr-file-list component can only be used within a clr-file-input-container.');
     }
+
+    this.ngControlService = ngControlService;
+    this.fileInputContainer = fileInputContainer;
   }
 
   protected get files() {
-    if (!this.fileInputContainer.fileInput) {
-      return [];
-    }
+    const files = this.fileInputContainer.fileInput?.files ?? [];
 
-    const fileInputElement = this.fileInputContainer.fileInput.elementRef.nativeElement;
-
-    return Array.from(fileInputElement.files).sort((a, b) => a.name.localeCompare(b.name));
+    return [...files].sort((a, b) => a.name.localeCompare(b.name));
   }
 
   protected getClearFileLabel(filename: string) {
@@ -101,7 +103,7 @@ export class ClrFileList {
     }
 
     const fileInputElement = this.fileInputContainer.fileInput.elementRef.nativeElement;
-    const files = Array.from(fileInputElement.files);
+    const files = Array.from(fileInputElement.files ?? []);
     const newFiles = files.filter(file => file !== fileToRemove);
 
     selectFiles(fileInputElement, newFiles);
@@ -109,7 +111,7 @@ export class ClrFileList {
   }
 
   protected createFileMessagesTemplateContext(file: File): ClrFileMessagesTemplateContext {
-    const fileInputErrors: ClrFileListValidationErrors = this.ngControlService.controls[0].errors || {};
+    const fileInputErrors: ClrFileListValidationErrors = this.ngControlService.controls[0]?.errors || {};
 
     const errors: ClrSingleFileValidationErrors = {
       accept: fileInputErrors.accept?.find(error => error.name === file.name),

@@ -7,7 +7,7 @@
 
 import { ListRange } from '@angular/cdk/collections';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { ClrDatagridItemsIdentityFunction, ClrDatagridStateInterface } from '@clr/angular';
+import { ClrDatagridItemsIdentityFunction, ClrDatagridStateInterface } from '@clr/angular/data/datagrid';
 import { Observable } from 'rxjs';
 
 import { Inventory } from '../inventory/inventory';
@@ -26,7 +26,7 @@ export class DatagridVirtualScrollServerSideDemo implements OnInit {
   users: Observable<User[]>;
   currentPageSize = 100;
   _inventory: Inventory;
-  loading: boolean;
+  loading!: boolean;
   loadingMoreItems = false;
   selected: User[] = [];
 

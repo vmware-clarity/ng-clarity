@@ -362,15 +362,15 @@ import { ListRange } from '@angular/cdk/collections';
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
-  ClrCheckboxModule,
   ClrDatagridItemsIdentityFunction,
   ClrDatagridModule,
   ClrDatagridStateInterface,
-  ClrFormsModule,
-  ClrLoadingModule,
-  ClrRadioModule,
-  ClrIcon,
-} from '@clr/angular';
+} from '@clr/angular/data/datagrid';
+import { ClrFormsModule } from '@clr/angular/forms';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrRadioModule } from '@clr/angular/forms/radio';
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrLoadingModule } from '@clr/angular/utils/loading';
 import { Observable, Subscription } from 'rxjs';
 
 import { FetchResult, Inventory } from './inventory/inventory';
@@ -518,13 +518,13 @@ import { ListRange } from '@angular/cdk/collections';
 import { ChangeDetectorRef, Component, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
-  ClrCheckboxModule,
   ClrDatagridItemsIdentityFunction,
   ClrDatagridModule,
   ClrDatagridStateInterface,
-  ClrFormsModule,
-  ClrRadioModule,
-} from '@clr/angular';
+} from '@clr/angular/data/datagrid';
+import { ClrFormsModule } from '@clr/angular/forms';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrRadioModule } from '@clr/angular/forms/radio';
 import { Observable, Subscription } from 'rxjs';
 
 import { FetchResult, Inventory } from './inventory/inventory';
@@ -666,14 +666,14 @@ import { ListRange } from '@angular/cdk/collections';
 import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
-  ClrCheckboxModule,
   ClrDatagrid,
   ClrDatagridItemsIdentityFunction,
   ClrDatagridModule,
   ClrDatagridStateInterface,
-  ClrDropdownModule,
-  ClrFormsModule,
-} from '@clr/angular';
+} from '@clr/angular/data/datagrid';
+import { ClrFormsModule } from '@clr/angular/forms';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 import { Observable, Subscription } from 'rxjs';
 
 import { FetchResult, Inventory } from './inventory/inventory';

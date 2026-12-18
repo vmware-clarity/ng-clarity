@@ -6,12 +6,12 @@
  */
 
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
-import { ClarityModule, ClrDropdown } from '@clr/angular';
+import { ClrDropdown, ClrDropdownModule } from '@clr/angular/popover/dropdown';
 
 @Component({
   selector: 'clr-dropdown-context-menu-demo',
   standalone: true,
-  imports: [ClarityModule],
+  imports: [ClrDropdownModule],
   styleUrls: ['./popovers.demo.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
@@ -50,7 +50,7 @@ import { ClarityModule, ClrDropdown } from '@clr/angular';
   `,
 })
 export class DropdownContextMenuDemo {
-  @ViewChild('contextDropdown', { static: true }) dropdown: ClrDropdown;
+  @ViewChild('contextDropdown', { static: true }) dropdown!: ClrDropdown;
 
   onContextMenu(event: MouseEvent) {
     event.preventDefault();

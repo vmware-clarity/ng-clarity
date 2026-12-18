@@ -71,14 +71,14 @@ import { WrappedColumn } from './wrapped-column';
       <!-- I'm really not happy with that select since it's not very scalable -->
       <ng-content select="clr-dg-filter, clr-dg-string-filter, clr-dg-numeric-filter"></ng-content>
 
-      @if (field && !customFilter && colType == 'string') {
+      @if (field && !customFilter && colType === 'string') {
         <clr-dg-string-filter
           [clrFilterPlaceholder]="filterStringPlaceholder"
           [clrDgStringFilter]="registered"
           [(clrFilterValue)]="filterValue"
         ></clr-dg-string-filter>
       }
-      @if (field && !customFilter && colType == 'number') {
+      @if (field && !customFilter && colType === 'number') {
         <clr-dg-numeric-filter
           [clrFilterMaxPlaceholder]="filterNumberMaxPlaceholder"
           [clrFilterMinPlaceholder]="filterNumberMinPlaceholder"
@@ -135,9 +135,9 @@ export class ClrDatagridColumn<T = any>
   extends DatagridFilterRegistrar<T, ClrDatagridFilterInterface<T>>
   implements OnDestroy, OnInit, OnChanges
 {
-  @Input('clrFilterStringPlaceholder') filterStringPlaceholder: string;
-  @Input('clrFilterNumberMaxPlaceholder') filterNumberMaxPlaceholder: string;
-  @Input('clrFilterNumberMinPlaceholder') filterNumberMinPlaceholder: string;
+  @Input('clrFilterStringPlaceholder') filterStringPlaceholder?: string | null;
+  @Input('clrFilterNumberMaxPlaceholder') filterNumberMaxPlaceholder?: string | null;
+  @Input('clrFilterNumberMinPlaceholder') filterNumberMinPlaceholder?: string | null;
   @Input('clrDgDisableUnsort') disableUnsort = false;
 
   /**
@@ -152,7 +152,7 @@ export class ClrDatagridColumn<T = any>
   @Output('clrDgPinnedChange') pinnedChange = new EventEmitter<boolean>();
   @Output('clrFilterValueChange') filterValueChange = new EventEmitter();
 
-  @ViewChild('titleContainer', { read: ElementRef }) titleContainer: ElementRef<HTMLElement>;
+  @ViewChild('titleContainer', { read: ElementRef }) titleContainer!: ElementRef<HTMLElement>;
 
   /**
    * A custom filter for this column that can be provided in the projected content
@@ -173,12 +173,12 @@ export class ClrDatagridColumn<T = any>
    * Simple object property shortcut, activates both sorting and filtering
    * based on native comparison of the specified property on the items.
    */
-  private _field: string;
+  private _field?: string;
 
   /**
    * ClrDatagridComparatorInterface to use when sorting the column
    */
-  private _sortBy: ClrDatagridComparatorInterface<T>;
+  private _sortBy?: ClrDatagridComparatorInterface<T>;
 
   /**
    * Indicates how the column is currently sorted
@@ -190,9 +190,9 @@ export class ClrDatagridColumn<T = any>
   // This property holds filter value temporarily while this.filter property is not yet registered
   // When this.filter is registered, this property value would be used update this.filter.value
   //
-  private initFilterValue: string | [number, number];
+  private initFilterValue?: string | [number | null, number | null] | null;
 
-  private wrappedInjector: Injector;
+  private wrappedInjector!: Injector;
 
   /**
    * Subscription to the sort service changes
@@ -299,10 +299,10 @@ export class ClrDatagridColumn<T = any>
   }
 
   @Input('clrDgField')
-  get field() {
+  get field(): string | undefined {
     return this._field;
   }
-  set field(field: string) {
+  set field(field: string | null | undefined) {
     if (typeof field === 'string') {
       this._field = field;
 
@@ -313,10 +313,10 @@ export class ClrDatagridColumn<T = any>
   }
 
   @Input('clrDgSortBy')
-  get sortBy() {
+  get sortBy(): ClrDatagridComparatorInterface<T> | undefined {
     return this._sortBy;
   }
-  set sortBy(comparator: ClrDatagridComparatorInterface<T> | string) {
+  set sortBy(comparator: ClrDatagridComparatorInterface<T> | string | null | undefined) {
     if (typeof comparator === 'string') {
       this._sortBy = new DatagridPropertyComparator(comparator);
     } else if (comparator) {
@@ -329,10 +329,10 @@ export class ClrDatagridColumn<T = any>
   }
 
   @Input('clrDgSortOrder')
-  get sortOrder() {
+  get sortOrder(): ClrDatagridSortOrder {
     return this._sortOrder;
   }
-  set sortOrder(value: ClrDatagridSortOrder) {
+  set sortOrder(value: ClrDatagridSortOrder | null | undefined) {
     if (typeof value === 'undefined') {
       return;
     }
@@ -359,7 +359,7 @@ export class ClrDatagridColumn<T = any>
   }
 
   @Input('clrFilterValue')
-  set updateFilterValue(newValue: string | [number, number]) {
+  set updateFilterValue(newValue: string | [number | null, number | null] | null | undefined) {
     if (this.filter) {
       if (this.filter instanceof DatagridStringFilterImpl) {
         if (!newValue || typeof newValue !== 'string') {
@@ -460,7 +460,7 @@ export class ClrDatagridColumn<T = any>
       }
     }
     if (changes.field && changes.field.currentValue && changes.field.currentValue !== changes.field.previousValue) {
-      if (!this.customFilter && this.colType) {
+      if (!this.customFilter && this.colType && this.field) {
         this.setupDefaultFilter(this.field, this.colType);
       }
     }
@@ -476,7 +476,7 @@ export class ClrDatagridColumn<T = any>
    * Sorts the datagrid based on this column
    */
   sort(reverse?: boolean) {
-    if (!this.sortable) {
+    if (!this._sortBy) {
       return;
     }
 

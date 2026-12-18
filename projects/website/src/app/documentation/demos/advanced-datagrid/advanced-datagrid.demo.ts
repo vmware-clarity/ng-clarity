@@ -6,17 +6,12 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import {
-  circleIcon,
-  ClarityIcons,
-  ClrAccordionModule,
-  ClrAlertModule,
-  ClrDatagridModule,
-  ClrIfExpanded,
-  dotCircleIcon,
-  errorStandardIcon,
-  successStandardIcon,
-} from '@clr/angular';
+import { RouterLink } from '@angular/router';
+import { ClrAccordionModule } from '@clr/angular/accordion';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { circleIcon, ClarityIcons, dotCircleIcon, errorStandardIcon, successStandardIcon } from '@clr/angular/icon';
+import { ClrIfExpanded } from '@clr/angular/utils/conditional';
 
 import { ClientSideDatagridDemoComponent } from './ng/client-side';
 import { ColumnActionsGridDemoComponent } from './ng/column-actions';
@@ -92,136 +87,33 @@ export class ExampleComponent {
 }
 `;
 
-const DATAGRID_FILTERS_EXAMPLE = `
-import { HttpErrorResponse } from '@angular/common/http';
-import { Component, EventEmitter, Inject, Injectable, OnInit, Output } from '@angular/core';
+const APP_SETUP_EXAMPLE = `
+import { Injectable, NgModule } from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { DatagridStrings, ErrorNotifiable, provideAppfxDatagrid } from '@clr/addons/datagrid';
 
-import {
-  ComparisonOperator,
-  DatagridFiltersUserService,
-  DateTimePropertyDefinition,
-  EnumPropertyDefinition,
-  FilterablePropertyDefinition,
-  FilterMode,
-  LogicalOperator,
-  NumericPropertyDefinition,
-  PropertyFilter,
-  PropertyPredicate,
-  StringPropertyDefinition,
-  Unit,
-  UserPropertyDefinition,
-} from '@clr/addons/datagrid-filters';
-import { Observable, throwError, timer } from 'rxjs';
-import { map, switchMap } from 'rxjs/operators';
-
-// Provide a custom user service for the User filter
 @Injectable()
-export class CustomUserService extends DatagridFiltersUserService {
-  getDomains(): Observable<string[]> {
-    return timer(1000).pipe(map(() => ['CORP.EXAMPLE', 'CLOUD.EXAMPLE']));
-  }
-
-  searchUsers(searchTerm: string, domain: string): Observable<string[]> {
-    const users = ['admin', 'john.doe', 'jane.smith'];
-    return timer(500).pipe(
-      map(() => users.filter(u => u.toLowerCase().includes(searchTerm.toLowerCase())))
-    );
+export class MyErrorNotifier implements ErrorNotifiable {
+  notifyError(title: string, message: string): void {
+    // Show the error to the user.
   }
 }
 
-@Component({
-  templateUrl: 'datagrid-filters-demo.component.html',
-  providers: [
-    { provide: DatagridFiltersUserService, useClass: CustomUserService },
-  ],
+@Injectable()
+export class MyDatagridStrings extends DatagridStrings {
+  override noItemsFound = 'Keine Einträge gefunden';
+}
+
+// Standalone application
+bootstrapApplication(AppComponent, {
+  providers: [provideAppfxDatagrid({ errorNotifiable: MyErrorNotifier, strings: MyDatagridStrings })],
+});
+
+// NgModule application
+@NgModule({
+  providers: [provideAppfxDatagrid({ errorNotifiable: MyErrorNotifier })],
 })
-export class DatagridFiltersDemoComponent implements OnInit {
-  @Output()
-  public searchTermChange: EventEmitter<string> = new EventEmitter<string>();
-
-  @Output()
-  public advancedFilterChange: EventEmitter<PropertyFilter[]> = new EventEmitter<PropertyFilter[]>();
-
-  public presetFilters: PropertyFilter[];
-  public filterMode: FilterMode = FilterMode.Advanced;
-  public filterableProperties: FilterablePropertyDefinition[] = [];
-
-  public ngOnInit() {
-    const stringNameProperty = new StringPropertyDefinition('Name', 'name');
-    const stringAddressProperty = new StringPropertyDefinition('Address', 'address');
-
-    const dateTimeProperty = new DateTimePropertyDefinition('Last change', 'lastChanged');
-
-    const numericCustomerCountProperty = new NumericPropertyDefinition(
-      'Number of customers',
-      'customersCount'
-    );
-    const numericCapacityProperty = new NumericPropertyDefinition(
-      'Capacity',
-      'capacity',
-      undefined,
-      Unit.MB
-    );
-
-    const enumValuesMap = new Map<string, string>();
-    enumValuesMap.set('green', 'Green');
-    enumValuesMap.set('yellow', 'Yellow');
-    enumValuesMap.set('orange', 'Orange');
-    enumValuesMap.set('red', 'Red');
-    const enumProperty = new EnumPropertyDefinition('Status', 'status', enumValuesMap);
-    const singleSelectEnumProperty = new EnumPropertyDefinition('Color', 'color', enumValuesMap, true);
-
-    // Searchable enum with many values
-    const categoryValues = new Map<string, string>([
-      ['auth.login', 'User Login'],
-      ['resource.created', 'Resource Created'],
-      ['deploy.completed', 'Deployment Completed'],
-      // ... many more values
-    ]);
-    const categoryEnumProp = new EnumPropertyDefinition(
-      'Category',
-      'category',
-      categoryValues,
-      false, // multi-select
-      true, // searchable
-      true, // enableSelectAll
-      true // allowNotInOperator
-    );
-
-    const preSelectedFilter = new PropertyFilter();
-    preSelectedFilter.operator = LogicalOperator.And;
-    const predicate = new PropertyPredicate();
-    predicate.filterableProperty = categoryEnumProp;
-    predicate.operator = ComparisonOperator.DoesNotEqual;
-    predicate.value = [...categoryValues.keys()][0];
-    preSelectedFilter.criteria = [predicate];
-
-    this.presetFilters = [preSelectedFilter];
-
-    // User filter — requires DatagridFiltersUserService
-    const userProp = new UserPropertyDefinition('User', 'user');
-
-    this.filterableProperties.push(
-      stringNameProperty,
-      stringAddressProperty,
-      dateTimeProperty,
-      numericCustomerCountProperty,
-      numericCapacityProperty,
-      enumProperty,
-      singleSelectEnumProperty,
-      categoryEnumProp,
-      userProp
-    );
-  }
-
-  public onAdvancedSearchTermChange(searchTerm: string): void {
-    this.searchTermChange.emit(searchTerm);
-  }
-
-  public onAdvancedFilterCriteriaChange(filterCriteria: PropertyFilter[]): void {
-    this.advancedFilterChange.emit(filterCriteria);
-  }
-}
+export class AppModule {}
 `;
 
 const additionalFiles = {
@@ -250,6 +142,7 @@ const additionalFiles = {
     ThemedImageComponent,
     CodeSnippetComponent,
     AiSkillComponent,
+    RouterLink,
     ClrAccordionModule,
     ClrDatagridModule,
     ClrIfExpanded,
@@ -332,7 +225,7 @@ class DemoTextRendererComponent implements ColumnRenderer<unknown>, OnInit {
   treeDataTs = TreeDataTs;
 
   basicDatagridExample = BASIC_DATAGRID_EXAMPLE;
-  datagridFiltersExample = DATAGRID_FILTERS_EXAMPLE;
+  appSetupExample = APP_SETUP_EXAMPLE;
   readonly patternLinks: LinkCardsLink[] = [multiStepPatternLink];
 
   constructor() {

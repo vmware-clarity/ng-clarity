@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrAlertModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
 
 import { DatepickerDateIODemo } from './datepicker-date-io.demo';
 import { DatepickerReactiveFormsDemo } from './datepicker-reactive-forms';

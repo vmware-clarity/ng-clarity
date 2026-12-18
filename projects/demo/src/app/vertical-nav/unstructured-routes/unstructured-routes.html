@@ -19,7 +19,7 @@
           <input id="search_input" type="text" placeholder="Search for keywords..." />
         </label>
       </form>
-      <div class="settings">
+      <div class="header-actions">
         <a href="javascript://" class="nav-link nav-icon">
           <cds-icon shape="cog" inverse></cds-icon>
         </a>
@@ -141,7 +141,7 @@
           <button class="btn" (click)="toggleGroup()">Toggle Group</button>
         </div>
         @if (option === 'lazy') {
-        <clr-alert [clrAlertType]="'alert-danger'" [clrAlertClosable]="false">
+        <clr-alert [clrAlertType]="'danger'" [clrAlertClosable]="false">
           <div class="alert-item">
             <span class="alert-text">
               Lazy Loading + Unstructured Routes will not highlight when a child route is active and the nav group is

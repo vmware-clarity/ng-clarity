@@ -10,7 +10,7 @@ import { DebugElement, Directive, ElementRef, Input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
-import { IfTabActiveDirective, TabLinksComponent, Tabs } from '@clr/addons/tabs';
+import { IfTabActiveDirective, TabLinksComponent, TabsComponent } from '@clr/addons/tabs';
 import {
   MockStepComponent,
   MockStepModel,
@@ -54,7 +54,7 @@ class MockElementRef extends ElementRef {
   standalone: false,
 })
 class RenderAsButtonDirective {
-  @Input() renderAsButton: boolean;
+  @Input() renderAsButton!: boolean;
 }
 
 interface ThisTest {
@@ -82,7 +82,7 @@ describe('Appfx Multi Page Dialog', () => {
       declarations: [
         DialogComponent,
         StepContainer,
-        Tabs,
+        TabsComponent,
         TabLinksComponent,
         RenderAsButtonDirective,
         IfTabActiveDirective,
@@ -637,5 +637,15 @@ describe('Appfx Multi Page Dialog', () => {
         });
       });
     });
+  });
+});
+
+describe('Appfx Multi Page Dialog with a ZoomLevelService test double', () => {
+  it('follows `onChange` of a double without `level`', () => {
+    const dialog = new DialogComponent({} as WorkflowStrings, {} as WorkflowConfigurationService, undefined, {
+      onChange: of(ZoomLevel.x4),
+    } as unknown as ZoomLevelService);
+
+    expect(dialog.currentZoomLevel).toBe(ZoomLevel.x4);
   });
 });

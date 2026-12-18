@@ -5,14 +5,11 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import {
-  ClrIcon,
-  ClrMainContainerModule,
-  ClrNavigationModule,
-  ClrWizard,
-  ClrWizardModule,
-  commonStringsDefault,
-} from '@clr/angular';
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrMainContainerModule } from '@clr/angular/layout/main-container';
+import { ClrNavigationModule } from '@clr/angular/layout/nav';
+import { commonStringsDefault } from '@clr/angular/utils';
+import { ClrWizard, ClrWizardModule } from '@clr/angular/wizard';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { withStyles } from '@storybook-helpers/decorators';

@@ -8,9 +8,12 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input, NgModule, SimpleChange, Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ZoomLevel, ZoomLevelService } from '@clr/addons/a11y';
 import { renderFixture } from '@clr/angular/utils/testing';
+import { of } from 'rxjs';
 import type { Mock } from 'vitest';
 
+import { PropertyViewPropertyComponent } from './property-view-property.component';
 import { PropertyViewConfigProvider } from '../property-view-config-provider';
 import {
   PropertyViewModelType,
@@ -20,7 +23,6 @@ import {
   PropertyViewPropertyValueComponentModel,
   PropertyViewPropertyValueModel,
 } from '../property-view.model';
-import { PropertyViewPropertyComponent } from './property-view-property.component';
 
 type Spy<T extends (...args: any[]) => any = (...args: any[]) => any> = Mock<T>;
 
@@ -692,7 +694,7 @@ interface MockModel {
   template: `{{ model.text }}`,
 })
 class MockComponent implements PropertyViewPropertyValueComponent<MockModel> {
-  model: MockModel;
+  model!: MockModel;
 }
 
 @Component({
@@ -713,3 +715,16 @@ class PropertyViewPropertyValueContainerMockComponent<T> {
   exports: [MockComponent],
 })
 class TestModule {}
+
+describe('PropertyViewPropertyComponent with a ZoomLevelService test double', () => {
+  it('follows `onChange` of a double without `level`', () => {
+    const component = new PropertyViewPropertyComponent(
+      {} as PropertyViewConfigProvider,
+      {
+        onChange: of(ZoomLevel.x4),
+      } as unknown as ZoomLevelService
+    );
+
+    expect(component.is4xZoomed).toBe(true);
+  });
+});

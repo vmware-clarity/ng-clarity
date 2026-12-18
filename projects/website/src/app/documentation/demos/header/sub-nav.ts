@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrIcon, ClrIconModule } from '@clr/angular';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -19,7 +19,7 @@ const EXAMPLE = `
         <span class="title">Clarity Design</span>
       </a>
     </div>
-    <div class="settings">
+    <div class="header-actions">
       <a href="javascript://" class="nav-link nav-icon" aria-label="settings">
         <clr-icon shape="cog"></clr-icon>
       </a>

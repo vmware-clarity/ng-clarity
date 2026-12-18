@@ -40,6 +40,7 @@ import { Subscription } from 'rxjs';
 import { TemplateRef } from '@angular/core';
 import { Type } from '@angular/core';
 import { ViewContainerRef } from '@angular/core';
+import { WritableSignal } from '@angular/core';
 
 // @public (undocumented)
 export const CLR_DROPDOWN_DIRECTIVES: Type<any>[];
@@ -55,7 +56,7 @@ export const CLR_TOOLTIP_DIRECTIVES: Type<any>[];
 
 // @public (undocumented)
 export class ClrDropdown implements OnDestroy {
-    constructor(parent: ClrDropdown, popoverService: ClrPopoverService, focusHandler: DropdownFocusHandler, cdr: ChangeDetectorRef, dropdownService: RootDropdownService);
+    constructor(parent: ClrDropdown, popoverService: ClrPopoverService, focusHandler: DropdownFocusHandler, dropdownService: RootDropdownService);
     // (undocumented)
     focusHandler: DropdownFocusHandler;
     // (undocumented)
@@ -83,14 +84,14 @@ export class ClrDropdown implements OnDestroy {
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrDropdown, [{
         optional: true;
         skipSelf: true;
-    }, null, null, null, null]>;
+    }, null, null, null]>;
 }
 
 // @public (undocumented)
 export class ClrDropdownItem {
     constructor(dropdown: ClrDropdown, _dropdownService: RootDropdownService, focusableItem: FocusableItem, el: ElementRef, renderer: Renderer2);
     // (undocumented)
-    get disabled(): boolean | string;
+    get disabled(): boolean | undefined;
     set disabled(value: boolean | string);
     get dropdownItemId(): string;
     set dropdownItemId(value: string);
@@ -182,8 +183,6 @@ export class ClrDropdownTrigger {
 export class ClrIfOpen implements OnDestroy {
     constructor(popoverService: ClrPopoverService, template: TemplateRef<any>, container: ViewContainerRef);
     // (undocumented)
-    static ngAcceptInputType_open: boolean | '';
-    // (undocumented)
     ngOnDestroy(): void;
     get open(): boolean | string;
     set open(value: boolean | string);
@@ -219,6 +218,16 @@ export class ClrPopoverCloseButton implements OnDestroy, AfterViewInit {
     }, never, never, false, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrPopoverCloseButton, never>;
+}
+
+// @public (undocumented)
+export class ClrPopoverCommonModule {
+    // (undocumented)
+    static ɵfac: i0.ɵɵFactoryDeclaration<ClrPopoverCommonModule, never>;
+    // (undocumented)
+    static ɵinj: i0.ɵɵInjectorDeclaration<ClrPopoverCommonModule>;
+    // (undocumented)
+    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrPopoverCommonModule, [typeof ClrPopoverOrigin, typeof ClrPopoverCloseButton, typeof ClrPopoverOpenCloseButton], [typeof ClrPopoverContent, typeof ClrIfOpen], [typeof ClrPopoverOrigin, typeof ClrPopoverCloseButton, typeof ClrPopoverOpenCloseButton, typeof ClrPopoverContent, typeof ClrIfOpen]>;
 }
 
 // @public (undocumented)
@@ -312,16 +321,6 @@ export class ClrPopoverModule {
 }
 
 // @public (undocumented)
-export class ClrPopoverModuleNext {
-    // (undocumented)
-    static ɵfac: i0.ɵɵFactoryDeclaration<ClrPopoverModuleNext, never>;
-    // (undocumented)
-    static ɵinj: i0.ɵɵInjectorDeclaration<ClrPopoverModuleNext>;
-    // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrPopoverModuleNext, [typeof ClrPopoverOrigin, typeof ClrPopoverCloseButton, typeof ClrPopoverOpenCloseButton], [typeof ClrPopoverContent, typeof ClrIfOpen], [typeof ClrPopoverOrigin, typeof ClrPopoverCloseButton, typeof ClrPopoverOpenCloseButton, typeof ClrPopoverContent, typeof ClrIfOpen]>;
-}
-
-// @public (undocumented)
 export class ClrPopoverOpenCloseButton implements OnDestroy {
     constructor(popoverService: ClrPopoverService);
     // (undocumented)
@@ -406,7 +405,7 @@ export class ClrPopoverService {
     // (undocumented)
     get openChange(): Observable<boolean>;
     // (undocumented)
-    get openEvent(): Event;
+    get openEvent(): Event | undefined;
     set openEvent(event: Event);
     // (undocumented)
     origin: FlexibleConnectedPositionStrategyOrigin;
@@ -417,7 +416,7 @@ export class ClrPopoverService {
     // (undocumented)
     panelClass: string[];
     // (undocumented)
-    parent: ClrPopoverContent;
+    parent: ClrPopoverContent | null;
     // (undocumented)
     pointTargetElement: HTMLElement | undefined;
     // (undocumented)
@@ -464,14 +463,17 @@ export class ClrSignpost {
     // (undocumented)
     commonStrings: ClrCommonStringsService;
     set customTrigger(trigger: ClrSignpostTrigger);
-    hideTrigger: boolean;
+    get hideTrigger(): boolean;
+    set hideTrigger(value: boolean);
     // (undocumented)
     openAtPoint(point: ClrPopoverPoint, targetElement?: HTMLElement): void;
     // (undocumented)
     get showDefaultTrigger(): boolean;
     // (undocumented)
-    signpostTriggerAriaLabel: string;
-    useCustomTrigger: boolean;
+    get signpostTriggerAriaLabel(): string | null | undefined;
+    set signpostTriggerAriaLabel(value: string | null | undefined);
+    get useCustomTrigger(): boolean;
+    set useCustomTrigger(value: boolean);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrSignpost, "clr-signpost", never, {
         "signpostTriggerAriaLabel": {
@@ -512,7 +514,8 @@ export class ClrSignpostContent implements OnDestroy, AfterViewInit {
     get position(): string | ClrPopoverPosition;
     set position(position: string | ClrPopoverPosition);
     // (undocumented)
-    signpostCloseAriaLabel: string;
+    get signpostCloseAriaLabel(): string | null | undefined;
+    set signpostCloseAriaLabel(value: string | null | undefined);
     // (undocumented)
     signpostContentId: string;
     // (undocumented)
@@ -546,7 +549,7 @@ export class ClrSignpostModule {
     // Warning: (ae-forgotten-export) The symbol "i7" needs to be exported by the entry point clr-angular-popover.d.ts
     //
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrSignpostModule, [typeof ClrSignpost, typeof ClrSignpostContent, typeof ClrSignpostTrigger, typeof ClrSignpostTitle], [typeof i5.CommonModule, typeof i6.ClrIcon, typeof i7.ClrFocusOnViewInitModule, typeof i1_2.ClrPopoverModuleNext, typeof i1_2.ClrIfOpen], [typeof ClrSignpost, typeof ClrSignpostContent, typeof ClrSignpostTrigger, typeof ClrSignpostTitle, typeof i1_2.ClrIfOpen]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrSignpostModule, [typeof ClrSignpost, typeof ClrSignpostContent, typeof ClrSignpostTrigger, typeof ClrSignpostTitle], [typeof i5.CommonModule, typeof i6.ClrIcon, typeof i7.ClrFocusOnViewInitModule, typeof i1_2.ClrPopoverCommonModule, typeof i1_2.ClrIfOpen], [typeof ClrSignpost, typeof ClrSignpostContent, typeof ClrSignpostTrigger, typeof ClrSignpostTitle, typeof i1_2.ClrIfOpen]>;
 }
 
 // @public (undocumented)
@@ -561,16 +564,14 @@ export class ClrSignpostTitle {
 export class ClrSignpostTrigger implements OnDestroy {
     constructor(popoverService: ClrPopoverService, el: ElementRef<HTMLElement>, signpostIdService: SignpostIdService, signpostFocusManager: SignpostFocusManager, document: any, platformId: any);
     // (undocumented)
-    ariaControl: string;
-    // (undocumented)
-    ariaExpanded: boolean;
-    // (undocumented)
-    isOpen: boolean;
-    // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
     ngOnInit(): void;
     onSignpostTriggerClick(event: Event): void;
+    // (undocumented)
+    protected popoverService: ClrPopoverService;
+    // (undocumented)
+    protected signpostIdService: SignpostIdService;
     // (undocumented)
     static ɵdir: i0.ɵɵDirectiveDeclaration<ClrSignpostTrigger, "[clrSignpostTrigger]", never, {}, {}, never, never, false, never>;
     // (undocumented)
@@ -605,7 +606,7 @@ export class ClrTooltip {
 }
 
 // @public (undocumented)
-export class ClrTooltipContent implements OnInit {
+export class ClrTooltipContent implements OnInit, OnDestroy {
     // Warning: (ae-forgotten-export) The symbol "TooltipIdService" needs to be exported by the entry point clr-angular-popover.d.ts
     // Warning: (ae-forgotten-export) The symbol "TooltipMouseService" needs to be exported by the entry point clr-angular-popover.d.ts
     constructor(parentHost: ElementRef<HTMLElement>, tooltipIdService: TooltipIdService, el: ElementRef, renderer: Renderer2, popoverService: ClrPopoverService, tooltipMouseService: TooltipMouseService, popoverContent: ClrPopoverContent);
@@ -614,6 +615,8 @@ export class ClrTooltipContent implements OnInit {
     // (undocumented)
     get id(): string;
     set id(value: string);
+    // (undocumented)
+    ngOnDestroy(): void;
     // (undocumented)
     ngOnInit(): void;
     // (undocumented)
@@ -654,20 +657,18 @@ export class ClrTooltipModule {
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<ClrTooltipModule>;
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrTooltipModule, [typeof ClrTooltip, typeof ClrTooltipTrigger, typeof ClrTooltipContent], [typeof i5.CommonModule, typeof i6.ClrIcon, typeof i1_2.ClrPopoverModuleNext], [typeof ClrTooltip, typeof ClrTooltipTrigger, typeof ClrTooltipContent, typeof i1_2.ClrIfOpen, typeof i6.ClrIcon]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrTooltipModule, [typeof ClrTooltip, typeof ClrTooltipTrigger, typeof ClrTooltipContent], [typeof i5.CommonModule, typeof i6.ClrIcon, typeof i1_2.ClrPopoverCommonModule], [typeof ClrTooltip, typeof ClrTooltipTrigger, typeof ClrTooltipContent, typeof i1_2.ClrIfOpen, typeof i6.ClrIcon]>;
 }
 
 // @public (undocumented)
 export class ClrTooltipTrigger {
     constructor(popoverService: ClrPopoverService, tooltipIdService: TooltipIdService, tooltipMouseService: TooltipMouseService, element: ElementRef);
     // (undocumented)
-    ariaDescribedBy: string;
-    // (undocumented)
     hideTooltip(): void;
     // (undocumented)
-    ngOnDestroy(): void;
-    // (undocumented)
     showTooltip(): void;
+    // (undocumented)
+    protected tooltipIdService: TooltipIdService;
     // (undocumented)
     static ɵdir: i0.ɵɵDirectiveDeclaration<ClrTooltipTrigger, "[clrTooltipTrigger]", never, {}, {}, never, never, false, never>;
     // (undocumented)
@@ -694,7 +695,7 @@ export class DropdownFocusHandler implements OnDestroy, FocusableItem {
     // (undocumented)
     blur(): void;
     // (undocumented)
-    get container(): HTMLElement;
+    get container(): HTMLElement | undefined;
     set container(el: HTMLElement);
     // (undocumented)
     down?: Observable<FocusableItem>;
@@ -711,7 +712,7 @@ export class DropdownFocusHandler implements OnDestroy, FocusableItem {
     // (undocumented)
     right?: Observable<FocusableItem>;
     // (undocumented)
-    get trigger(): HTMLElement;
+    get trigger(): HTMLElement | undefined;
     set trigger(el: HTMLElement);
     // (undocumented)
     up?: Observable<FocusableItem>;
@@ -771,7 +772,7 @@ export const TOOLTIP_POSITIONS: ClrPopoverPosition[];
 
 // Warnings were encountered during analysis:
 //
-// dist/clr-angular/types/clr-angular-popover-dropdown.d.ts:93:5 - (ae-forgotten-export) The symbol "i1_2" needs to be exported by the entry point clr-angular-popover.d.ts
+// dist/clr-angular/types/clr-angular-popover-dropdown.d.ts:96:5 - (ae-forgotten-export) The symbol "i1_2" needs to be exported by the entry point clr-angular-popover.d.ts
 
 // (No @packageDocumentation comment for this package)
 

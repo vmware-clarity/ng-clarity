@@ -9,10 +9,10 @@ import { ChangeDetectionStrategy, Component, QueryList, Type, ViewChild, ViewChi
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { renderFixture } from '@clr/angular/utils/testing';
 
-import { ClrEmphasisModule } from '../emphasis.module';
 import { ClrAlert } from './alert';
 import { ClrAlerts } from './alerts';
 import { MultiAlertService } from './providers/multi-alert.service';
+import { ClrEmphasisModule } from '../emphasis.module';
 
 describe('Alert Tests', () => {
   describe('ClrAlerts component', () => {
@@ -40,7 +40,7 @@ describe('Alert Tests', () => {
         queryList = new QueryList<ClrAlert>();
         queryList.reset([testContext.alert, testContext.anotherAlert]);
         service.manage(queryList);
-        component = new ClrAlerts(service);
+        component = TestBed.runInInjectionContext(() => new ClrAlerts(service));
       });
 
       it('knows the current alert', () => {
@@ -280,22 +280,12 @@ describe('Alert Tests', () => {
 @Component({
   template: `
     <clr-alerts [(clrCurrentAlertIndex)]="currentAlertIndex">
-      <clr-alert
-        [clrAlertType]="'alert-danger'"
-        [clrAlertClosable]="true"
-        [clrAlertClosed]="false"
-        [clrAlertAppLevel]="true"
-      >
+      <clr-alert [clrAlertType]="'danger'" [clrAlertClosable]="true" [clrAlertClosed]="false" [clrAlertAppLevel]="true">
         <clr-alert-item>
           <span class="alert-text">This is the first alert!</span>
         </clr-alert-item>
       </clr-alert>
-      <clr-alert
-        [clrAlertType]="'alert-danger'"
-        [clrAlertClosable]="true"
-        [clrAlertClosed]="false"
-        [clrAlertAppLevel]="true"
-      >
+      <clr-alert [clrAlertType]="'danger'" [clrAlertClosable]="true" [clrAlertClosed]="false" [clrAlertAppLevel]="true">
         <clr-alert-item>
           <span class="alert-text">This is the second alert!</span>
         </clr-alert-item>
@@ -306,8 +296,8 @@ describe('Alert Tests', () => {
   standalone: false,
 })
 class TestComponent {
-  @ViewChild(ClrAlerts) alertsInstance: ClrAlerts;
-  @ViewChildren(ClrAlert) alertInstances: QueryList<ClrAlert>;
+  @ViewChild(ClrAlerts) alertsInstance!: ClrAlerts;
+  @ViewChildren(ClrAlert) alertInstances!: QueryList<ClrAlert>;
 
   currentAlertIndex = 0;
 }
@@ -315,22 +305,12 @@ class TestComponent {
 @Component({
   template: `
     <clr-alerts [(clrCurrentAlert)]="currentAlert">
-      <clr-alert
-        [clrAlertType]="'alert-danger'"
-        [clrAlertClosable]="true"
-        [clrAlertClosed]="false"
-        [clrAlertAppLevel]="true"
-      >
+      <clr-alert [clrAlertType]="'danger'" [clrAlertClosable]="true" [clrAlertClosed]="false" [clrAlertAppLevel]="true">
         <clr-alert-item>
           <span class="alert-text">This is the first alert!</span>
         </clr-alert-item>
       </clr-alert>
-      <clr-alert
-        [clrAlertType]="'alert-danger'"
-        [clrAlertClosable]="true"
-        [clrAlertClosed]="false"
-        [clrAlertAppLevel]="true"
-      >
+      <clr-alert [clrAlertType]="'danger'" [clrAlertClosable]="true" [clrAlertClosed]="false" [clrAlertAppLevel]="true">
         <clr-alert-item>
           <span class="alert-text">This is the second alert!</span>
         </clr-alert-item>
@@ -341,10 +321,10 @@ class TestComponent {
   standalone: false,
 })
 class TestAlertInstance {
-  @ViewChild(ClrAlerts) alertsInstance: ClrAlerts;
-  @ViewChildren(ClrAlert) alertInstances: QueryList<ClrAlert>;
+  @ViewChild(ClrAlerts) alertsInstance!: ClrAlerts;
+  @ViewChildren(ClrAlert) alertInstances!: QueryList<ClrAlert>;
 
-  currentAlert: ClrAlert;
+  currentAlert!: ClrAlert;
 }
 
 @Component({
@@ -365,10 +345,10 @@ class TestAlertInstance {
   standalone: false,
 })
 class DynamicAlerts {
-  @ViewChild(ClrAlerts) alertsInstance: ClrAlerts;
-  @ViewChildren(ClrAlert) alertInstances: QueryList<ClrAlert>;
+  @ViewChild(ClrAlerts) alertsInstance!: ClrAlerts;
+  @ViewChildren(ClrAlert) alertInstances!: QueryList<ClrAlert>;
 
-  dynamicAlerts: Array<any>;
+  dynamicAlerts!: Array<any>;
 
   ngOnInit() {
     this.dynamicAlerts = [

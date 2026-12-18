@@ -39,12 +39,14 @@ import { PipeTransform } from '@angular/core';
 import { QueryList } from '@angular/core';
 import { Renderer2 } from '@angular/core';
 import { SafeHtml } from '@angular/platform-browser';
+import { Signal } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
 import { Subscription } from 'rxjs';
 import { TemplateRef } from '@angular/core';
 import { Type } from '@angular/core';
 import { ViewContainerRef } from '@angular/core';
+import { WritableSignal } from '@angular/core';
 
 // @public (undocumented)
 export class AppfxTabsModule {
@@ -63,7 +65,7 @@ export class AppfxTabsModule {
 }
 
 // @public
-class IfTabActiveDirective implements OnInit, OnDestroy {
+export class IfTabActiveDirective implements OnInit, OnDestroy {
     constructor(tab: ClrTab, renderer: Renderer2);
     set activateTab(value: boolean);
     // (undocumented)
@@ -97,11 +99,9 @@ class IfTabActiveDirective implements OnInit, OnDestroy {
         self: true;
     }, null]>;
 }
-export { IfTabActiveDirective as IfTabActive }
-export { IfTabActiveDirective }
 
 // @public (undocumented)
-class TabLinksComponent {
+export class TabLinksComponent {
     constructor(workflowStrings: WorkflowStrings, cdr: ChangeDetectorRef);
     // (undocumented)
     changeOpened(opened: boolean): void;
@@ -135,14 +135,12 @@ class TabLinksComponent {
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<TabLinksComponent, never>;
 }
-export { TabLinksComponent as TabLinks }
-export { TabLinksComponent }
 
 // @public
 class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterContentInit, OnDestroy {
     // Warning: (ae-forgotten-export) The symbol "RelevanceService" needs to be exported by the entry point clr-addons-tabs.d.ts
     // Warning: (ae-forgotten-export) The symbol "ZoomLevelService" needs to be exported by the entry point clr-addons-tabs.d.ts
-    constructor(modelMgr: WorkflowModelManager, relevanceService: RelevanceService, cdr: ChangeDetectorRef, workflowStrings: WorkflowStrings, configService: WorkflowConfigurationService, zoomLevelService?: ZoomLevelService);
+    constructor(modelMgr: WorkflowModelManager, relevanceService: RelevanceService, cdr: ChangeDetectorRef, workflowStrings: WorkflowStrings, configService: WorkflowConfigurationService, zoomLevelService?: ZoomLevelService | undefined);
     // Warning: (ae-forgotten-export) The symbol "Step" needs to be exported by the entry point clr-addons-tabs.d.ts
     activeTabChange: EventEmitter<Step>;
     // (undocumented)
@@ -263,7 +261,6 @@ class TabsComponent implements OnInit, OnChanges, AfterViewInit, AfterContentIni
     }]>;
 }
 export { TabsComponent as AppfxTabsComponent }
-export { TabsComponent as Tabs }
 export { TabsComponent }
 
 // (No @packageDocumentation comment for this package)

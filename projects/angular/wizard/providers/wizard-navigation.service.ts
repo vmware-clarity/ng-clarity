@@ -5,13 +5,13 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { Injectable, OnDestroy, TemplateRef } from '@angular/core';
+import { Injectable, OnDestroy, signal, TemplateRef } from '@angular/core';
 import { Observable, Subject, Subscription } from 'rxjs';
 
-import { ClrWizardStepnavLayout } from '../interfaces/wizard-stepnav-layout';
-import { ClrWizardPage } from '../wizard-page';
 import { ButtonHubService } from './button-hub.service';
 import { PageCollectionService } from './page-collection.service';
+import { ClrWizardStepnavLayout } from '../interfaces/wizard-stepnav-layout';
+import { ClrWizardPage } from '../wizard-page';
 
 /**
  * Performs navigation functions for a wizard and manages the current page. Presented as a
@@ -130,35 +130,14 @@ export class WizardNavigationService implements OnDestroy {
    */
   wizardHasAltNext = false;
 
-  /**
-   * A boolean flag shared across the Wizard subcomponents that follows the value
-   * of the Wizard.stopNavigation (clrWizardPreventNavigation) input. When true, all
-   * navigational elements in the wizard are disabled.
-   *
-   * This is intended to freeze the wizard in place. Events are not fired so this is
-   * not a way to implement alternate functionality for navigation.
-   *
-   * @memberof WizardNavigationService
-   */
-  wizardStopNavigation = false;
-
-  /**
-   * A boolean flag shared with the stepnav items that prevents user clicks on
-   * stepnav items from navigating the wizard.
-   *
-   * @memberof WizardNavigationService
-   */
-  wizardDisableStepnav = false;
-
-  /**
-   * The layout of the wizard stepnav, either 'vertical' or 'horizontal'.
-   */
-  stepnavLayout: ClrWizardStepnavLayout = ClrWizardStepnavLayout.VERTICAL;
-
+  // Views read these, so they are signals: a change refreshes the OnPush views that show it.
   /**
    * @memberof WizardNavigationService
    */
-  private _currentPage: ClrWizardPage;
+  private readonly _currentPage = signal<ClrWizardPage | null>(null);
+  private readonly _stopNavigation = signal(false);
+  private readonly _disableStepnav = signal(false);
+  private readonly _stepnavLayout = signal(ClrWizardStepnavLayout.VERTICAL);
 
   /**
    *
@@ -200,7 +179,7 @@ export class WizardNavigationService implements OnDestroy {
   ) {
     this.previousButtonSubscription = buttonService.previousBtnClicked.subscribe(() => {
       const currentPage = this.currentPage;
-      if (this.currentPageIsFirst || currentPage.previousStepDisabled) {
+      if (!currentPage || this.currentPageIsFirst || currentPage.previousStepDisabled) {
         return;
       }
       currentPage.previousButtonClicked.emit(currentPage);
@@ -222,18 +201,20 @@ export class WizardNavigationService implements OnDestroy {
     });
 
     this.customButtonSubscription = buttonService.customBtnClicked.subscribe((type: string) => {
-      if (!this.wizardStopNavigation) {
-        this.currentPage.customButtonClicked.emit(type);
+      const currentPage = this.currentPage;
+      if (currentPage && !this.wizardStopNavigation) {
+        currentPage.customButtonClicked.emit(type);
       }
     });
 
     this.cancelButtonSubscription = buttonService.cancelBtnClicked.subscribe(() => {
-      if (this.wizardStopNavigation) {
+      const currentPage = this.currentPage;
+      if (!currentPage || this.wizardStopNavigation) {
         return;
       }
 
-      if (this.currentPage.preventDefault) {
-        this.currentPage.pageOnCancel.emit(this.currentPage);
+      if (currentPage.preventDefault) {
+        currentPage.pageOnCancel.emit(currentPage);
       } else {
         this.cancel();
       }
@@ -242,6 +223,49 @@ export class WizardNavigationService implements OnDestroy {
     this.pagesResetSubscription = pageCollection.pagesReset.subscribe(() => {
       this.setFirstPageCurrent();
     });
+  }
+
+  /**
+   * A boolean flag shared across the Wizard subcomponents that follows the value
+   * of the Wizard.stopNavigation (clrWizardPreventNavigation) input. When true, all
+   * navigational elements in the wizard are disabled.
+   *
+   * This is intended to freeze the wizard in place. Events are not fired so this is
+   * not a way to implement alternate functionality for navigation.
+   *
+   * @memberof WizardNavigationService
+   */
+  get wizardStopNavigation(): boolean {
+    return this._stopNavigation();
+  }
+  set wizardStopNavigation(value: boolean) {
+    this._stopNavigation.set(value);
+  }
+
+  /**
+   * A boolean flag shared with the stepnav items that prevents user clicks on
+   * stepnav items from navigating the wizard.
+   *
+   * @memberof WizardNavigationService
+   */
+  get wizardDisableStepnav(): boolean {
+    return this._disableStepnav();
+  }
+  set wizardDisableStepnav(value: boolean) {
+    this._disableStepnav.set(value);
+  }
+
+  /**
+   * The layout of the wizard stepnav, either 'vertical' or 'horizontal'. Follows the
+   * Wizard.stepnavLayout (clrWizardStepnavLayout) input.
+   *
+   * @memberof WizardNavigationService
+   */
+  get stepnavLayout(): ClrWizardStepnavLayout {
+    return this._stepnavLayout();
+  }
+  set stepnavLayout(value: ClrWizardStepnavLayout) {
+    this._stepnavLayout.set(value);
   }
 
   /**
@@ -258,7 +282,7 @@ export class WizardNavigationService implements OnDestroy {
   /**
    * @memberof WizardNavigationService
    */
-  get currentPageTitle(): TemplateRef<any> {
+  get currentPageTitle(): TemplateRef<any> | null {
     // when the querylist of pages is empty. this is the first place it fails...
     if (!this.currentPage) {
       return null;
@@ -295,11 +319,8 @@ export class WizardNavigationService implements OnDestroy {
    *
    * @memberof WizardNavigationService
    */
-  get currentPage(): ClrWizardPage {
-    if (!this._currentPage) {
-      return null;
-    }
-    return this._currentPage;
+  get currentPage(): ClrWizardPage | null {
+    return this._currentPage() || null;
   }
 
   /**
@@ -308,13 +329,19 @@ export class WizardNavigationService implements OnDestroy {
    * event for that page.
    *
    * Note that all of this work is bypassed if the ClrWizardPage object is already
-   * the current page.
+   * the current page. Setting no page, as happens before a wizard has pages, clears
+   * the current page without emitting.
    *
    * @memberof WizardNavigationService
    */
   set currentPage(page: ClrWizardPage) {
-    if (this._currentPage !== page && !this.wizardStopNavigation) {
-      this._currentPage = page;
+    if (!page) {
+      this._currentPage.set(null);
+      return;
+    }
+
+    if (this._currentPage() !== page && !this.wizardStopNavigation) {
+      this._currentPage.set(page);
       page.onLoad.emit(page.id);
       this._currentChanged.next(page);
     }
@@ -405,11 +432,11 @@ export class WizardNavigationService implements OnDestroy {
    * @memberof WizardNavigationService
    */
   forceNext(): void {
-    const currentPage: ClrWizardPage = this.currentPage;
-    const nextPage: ClrWizardPage = this.pageCollection.getNextPage(currentPage);
+    const currentPage = this.currentPage;
+    const nextPage = currentPage ? this.pageCollection.getNextPage(currentPage) : null;
 
     // catch errant null or undefineds that creep in
-    if (!nextPage) {
+    if (!currentPage || !nextPage) {
       throw new Error('The wizard has no next page to go to.');
     }
 
@@ -433,9 +460,9 @@ export class WizardNavigationService implements OnDestroy {
    * @memberof WizardNavigationService
    */
   checkAndCommitCurrentPage(buttonType: string): void {
-    const currentPage: ClrWizardPage = this.currentPage;
+    const currentPage = this.currentPage;
 
-    if (!currentPage.readyToComplete || this.wizardStopNavigation) {
+    if (!currentPage || !currentPage.readyToComplete || this.wizardStopNavigation) {
       return;
     }
 
@@ -519,11 +546,12 @@ export class WizardNavigationService implements OnDestroy {
    * @memberof WizardNavigationService
    */
   previous(): void {
-    if (this.currentPageIsFirst || this.wizardStopNavigation) {
+    const currentPage = this.currentPage;
+    if (!currentPage || this.currentPageIsFirst || this.wizardStopNavigation) {
       return;
     }
 
-    const previousPage = this.pageCollection.getPreviousPage(this.currentPage);
+    const previousPage = this.pageCollection.getPreviousPage(currentPage);
 
     if (!previousPage) {
       return;
@@ -532,7 +560,7 @@ export class WizardNavigationService implements OnDestroy {
     this._movedToPreviousPage.next(true);
 
     if (this.forceForwardNavigation) {
-      this.currentPage.completed = false;
+      currentPage.completed = false;
     }
 
     this.currentPage = previousPage;
@@ -581,14 +609,14 @@ export class WizardNavigationService implements OnDestroy {
 
     // no point in going to the current page. you're there already!
     // also hard block on any navigation when stopNavigation is true
-    if (pageToGoTo === currentPage || this.wizardStopNavigation) {
+    if (!currentPage || pageToGoTo === currentPage || this.wizardStopNavigation) {
       return;
     }
 
     const currentPageIndex = myPages.getPageIndex(currentPage);
     const goToPageIndex = myPages.getPageIndex(pageToGoTo);
     const goingForward = goToPageIndex > currentPageIndex;
-    const pagesToCheck = myPages.getPageRangeFromPages(this.currentPage, pageToGoTo);
+    const pagesToCheck = myPages.getPageRangeFromPages(currentPage, pageToGoTo);
     const okayToMove = lazyComplete || this.canGoTo(pagesToCheck);
 
     if (!okayToMove) {
@@ -661,7 +689,7 @@ export class WizardNavigationService implements OnDestroy {
    */
   setLastEnabledPageCurrent(): void {
     const allPages: ClrWizardPage[] = this.pageCollection.pagesAsArray;
-    let lastCompletedPageIndex: number = null;
+    let lastCompletedPageIndex: number | null = null;
 
     allPages.forEach((page: ClrWizardPage, index: number) => {
       if (page.completed) {
@@ -700,7 +728,8 @@ export class WizardNavigationService implements OnDestroy {
 
     this.pageCollection.updateCompletedStates();
 
-    const currentPageRemoved = this.pageCollection.pagesAsArray.indexOf(this.currentPage) < 0;
+    const currentPage = this.currentPage;
+    const currentPageRemoved = !currentPage || this.pageCollection.pagesAsArray.indexOf(currentPage) < 0;
     if (currentPageRemoved) {
       toSetCurrent = this.pageCollection.findFirstIncompletePage();
       this.currentPage = toSetCurrent;

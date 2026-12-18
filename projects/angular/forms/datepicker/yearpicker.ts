@@ -5,7 +5,15 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, HostListener } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  HostListener,
+  signal,
+  WritableSignal,
+} from '@angular/core';
 import { ClrCommonStringsService, Keys } from '@clr/angular/utils';
 
 import { YearRangeModel } from './model/year-range.model';
@@ -19,7 +27,7 @@ import { ViewManagerService } from './providers/view-manager.service';
     <div class="calendar-header">
       <div class="calendar-pickers">
         <button class="calendar-btn yearpicker-trigger year-range" type="button" (click)="changeToDayView()">
-          {{ yearRangeModel.yearRange[0] }} - {{ yearRangeModel.yearRange[yearRangeModel.yearRange.length - 1] }}
+          {{ yearRangeModel().yearRange[0] }} - {{ yearRangeModel().yearRange[yearRangeModel().yearRange.length - 1] }}
         </button>
       </div>
       <div class="year-switchers">
@@ -55,7 +63,7 @@ import { ViewManagerService } from './providers/view-manager.service';
     </div>
 
     <div class="years">
-      @for (year of yearRangeModel.yearRange; track year) {
+      @for (year of yearRangeModel().yearRange; track year) {
         <button
           type="button"
           class="calendar-btn year"
@@ -78,13 +86,13 @@ import { ViewManagerService } from './providers/view-manager.service';
     role: 'application',
   },
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrYearpicker implements AfterViewInit {
   /**
    * YearRangeModel which is used to build the YearPicker view.
    */
-  yearRangeModel: YearRangeModel;
+  readonly yearRangeModel: WritableSignal<YearRangeModel>;
 
   /**
    * Keeps track of the current focused year.
@@ -98,15 +106,15 @@ export class ClrYearpicker implements AfterViewInit {
     private _elRef: ElementRef<HTMLElement>,
     public commonStrings: ClrCommonStringsService
   ) {
-    this.yearRangeModel = new YearRangeModel(this.calendarYear);
+    this.yearRangeModel = signal(new YearRangeModel(this.calendarYear));
     this._focusedYear = this.calendarYear;
   }
 
-  get selectedStartYear(): number {
+  get selectedStartYear(): number | undefined {
     return this._dateNavigationService.selectedDay?.year;
   }
 
-  get selectedEndYear(): number {
+  get selectedEndYear(): number | undefined {
     return this._dateNavigationService.selectedEndDay?.year;
   }
 
@@ -182,7 +190,7 @@ export class ClrYearpicker implements AfterViewInit {
    * Updates the YearRangeModel to the previous decade.
    */
   previousDecade(): void {
-    this.yearRangeModel = this.yearRangeModel.previousDecade();
+    this.yearRangeModel.update(model => model.previousDecade());
     // Year in the yearpicker is not focused because while navigating to a different decade,
     // you want the focus to remain on the decade switcher arrows.
   }
@@ -191,8 +199,8 @@ export class ClrYearpicker implements AfterViewInit {
    * Updates the YearRangeModel to the current decade.
    */
   currentDecade(): void {
-    if (!this.yearRangeModel.inRange(this._dateNavigationService.today.year)) {
-      this.yearRangeModel = this.yearRangeModel.currentDecade();
+    if (!this.yearRangeModel().inRange(this._dateNavigationService.today.year)) {
+      this.yearRangeModel.update(model => model.currentDecade());
     }
     this._datepickerFocusService.focusCell(this._elRef);
   }
@@ -201,7 +209,7 @@ export class ClrYearpicker implements AfterViewInit {
    * Updates the YearRangeModel to the next decade.
    */
   nextDecade(): void {
-    this.yearRangeModel = this.yearRangeModel.nextDecade();
+    this.yearRangeModel.update(model => model.nextDecade());
     // Year in the yearpicker is not focused because while navigating to a different decade,
     // you want the focus to remain on the decade switcher arrows.
   }
@@ -210,13 +218,13 @@ export class ClrYearpicker implements AfterViewInit {
    * Compares the year passed to the focused year and returns the tab index.
    */
   getTabIndex(year: number): number {
-    if (!this.yearRangeModel.inRange(this._focusedYear)) {
-      if (this.yearRangeModel.inRange(this.calendarYear)) {
+    if (!this.yearRangeModel().inRange(this._focusedYear)) {
+      if (this.yearRangeModel().inRange(this.calendarYear)) {
         this._focusedYear = this.calendarYear;
-      } else if (this.yearRangeModel.inRange(this.selectedEndYear)) {
+      } else if (this.selectedEndYear !== undefined && this.yearRangeModel().inRange(this.selectedEndYear)) {
         this._focusedYear = this.selectedEndYear;
       } else {
-        this._focusedYear = this.yearRangeModel.middleYear;
+        this._focusedYear = this.yearRangeModel().middleYear;
       }
     }
     return this._focusedYear === year ? 0 : -1;
@@ -230,10 +238,14 @@ export class ClrYearpicker implements AfterViewInit {
     if (!this._dateNavigationService.isRangePicker) {
       return false;
     }
-    if (this._dateNavigationService.selectedDay?.year && this.selectedEndYear) {
-      return year > this.selectedStartYear && year < this.selectedEndYear;
-    } else if (this._dateNavigationService.selectedDay?.year && !this.selectedEndYear) {
-      return year > this.selectedStartYear && year < this._dateNavigationService.hoveredYear;
+    const startYear = this.selectedStartYear;
+    const endYear = this.selectedEndYear;
+    const hoveredYear = this._dateNavigationService.hoveredYear;
+
+    if (startYear && endYear) {
+      return year > startYear && year < endYear;
+    } else if (startYear && !endYear && hoveredYear !== undefined) {
+      return year > startYear && year < hoveredYear;
     } else {
       return false;
     }
@@ -249,11 +261,11 @@ export class ClrYearpicker implements AfterViewInit {
    */
   private incrementFocusYearBy(value: number): void {
     this._focusedYear = this._focusedYear + value;
-    if (!this.yearRangeModel.inRange(this._focusedYear)) {
+    if (!this.yearRangeModel().inRange(this._focusedYear)) {
       if (value > 0) {
-        this.yearRangeModel = this.yearRangeModel.nextDecade();
+        this.yearRangeModel.update(model => model.nextDecade());
       } else {
-        this.yearRangeModel = this.yearRangeModel.previousDecade();
+        this.yearRangeModel.update(model => model.previousDecade());
       }
     }
     this._datepickerFocusService.focusCell(this._elRef);

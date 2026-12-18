@@ -8,20 +8,20 @@
 import { ChangeDetectionStrategy, Component, ElementRef, ViewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { SelectionType } from '@clr/angular';
+import { SelectionType } from '@clr/angular/data/datagrid';
 import { createTestHelpers, delay, TestContext } from '@clr/angular/testing';
 import { renderFixture } from '@clr/angular/utils/testing';
 import type { Mock } from 'vitest';
 
-import { ClrDatagridColumn } from '../datagrid-column';
-import { ClrDatagridModule } from '../datagrid.module';
 import { DatagridHeaderRenderer } from './header-renderer';
-import { DATAGRID_SPEC_PROVIDERS } from '../helpers.mock';
 import { DatagridMainRenderer } from './main-renderer';
 import { DatagridRenderOrganizer } from './render-organizer';
 import { MockDatagridRenderOrganizer } from './render-organizer.mock';
 import { DatagridRowRenderer } from './row-renderer';
+import { ClrDatagridColumn } from '../datagrid-column';
+import { ClrDatagridModule } from '../datagrid.module';
 import { DatagridRenderStep } from '../enums/render-step.enum';
+import { DATAGRID_SPEC_PROVIDERS } from '../helpers.mock';
 import { ColumnsService } from '../providers/columns.service';
 
 describe('Datagrid', () => {
@@ -48,7 +48,7 @@ describe('Datagrid', () => {
           organizer = context.getClarityProvider(DatagridRenderOrganizer) as MockDatagridRenderOrganizer;
           computeStateSpy = vi
             .spyOn(DatagridHeaderRenderer.prototype, 'getColumnWidthState')
-            .mockImplementation(() => undefined);
+            .mockImplementation(() => undefined!);
           columnsService = context.getClarityProvider(ColumnsService);
 
           context.detectChanges();
@@ -261,24 +261,24 @@ describe('Datagrid', () => {
           context.testComponent.firstHeader = 'ZZZZZZ ZZZZZZ ZZZZZZ ZZZZZZ';
           context.detectChanges();
           organizer.resize();
-          expect(columnsService.columns[0].value.width).toBeGreaterThan(columnsService.columns[1].value.width);
+          expect(columnsService.columns[0].value.width).toBeGreaterThan(columnsService.columns[1].value.width!);
           context.testComponent.firstHeader = 'AAA';
           context.testComponent.secondHeader = 'ZZZZZZ ZZZZZZ ZZZZZZ ZZZZZZ';
           context.detectChanges();
           organizer.resize();
-          expect(columnsService.columns[0].value.width).toBeLessThan(columnsService.columns[1].value.width);
+          expect(columnsService.columns[0].value.width).toBeLessThan(columnsService.columns[1].value.width!);
         });
 
         it('uses cells content to compute columns width', () => {
           context.testComponent.firstCell = 'ZZZZZZ ZZZZZZ ZZZZZZ ZZZZZZ';
           context.detectChanges();
           organizer.resize();
-          expect(columnsService.columns[0].value.width).toBeGreaterThan(columnsService.columns[1].value.width);
+          expect(columnsService.columns[0].value.width).toBeGreaterThan(columnsService.columns[1].value.width!);
           context.testComponent.firstCell = 'AAA';
           context.testComponent.secondCell = 'ZZZZZZ ZZZZZZ ZZZZZZ ZZZZZZ';
           context.detectChanges();
           organizer.resize();
-          expect(columnsService.columns[0].value.width).toBeLessThan(columnsService.columns[1].value.width);
+          expect(columnsService.columns[0].value.width).toBeLessThan(columnsService.columns[1].value.width!);
         });
 
         it('correctly sets strict widths', () => {
@@ -411,14 +411,14 @@ describe('Datagrid', () => {
   standalone: false,
 })
 class RenderWidthTest {
-  currentTest: string;
+  currentTest!: string;
   expandable = false;
   hasActions = false;
   selected: any[] = [];
-  @ViewChild('dgContainer', { read: ElementRef }) container: ElementRef<HTMLElement>;
-  @ViewChild('datagridDefault', { read: ElementRef }) datagridDefault: ElementRef<HTMLElement>;
-  @ViewChild('datagridSingleSelect', { read: ElementRef }) datagridSingleSelect: ElementRef<HTMLElement>;
-  @ViewChild('datagridMultiSelect', { read: ElementRef }) datagridMultiSelect: ElementRef<HTMLElement>;
+  @ViewChild('dgContainer', { read: ElementRef }) container!: ElementRef<HTMLElement>;
+  @ViewChild('datagridDefault', { read: ElementRef }) datagridDefault!: ElementRef<HTMLElement>;
+  @ViewChild('datagridSingleSelect', { read: ElementRef }) datagridSingleSelect!: ElementRef<HTMLElement>;
+  @ViewChild('datagridMultiSelect', { read: ElementRef }) datagridMultiSelect!: ElementRef<HTMLElement>;
   protected readonly SelectionType = SelectionType;
 }
 

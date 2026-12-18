@@ -8,13 +8,13 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ClarityModule } from '@clr/angular';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
 
 import { CheckboxesDemo } from './checkboxes.demo';
 import { ROUTING } from './checkboxes.demo.routing';
 
 @NgModule({
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, ClarityModule, ROUTING],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, ClrCheckboxModule, ROUTING],
   declarations: [CheckboxesDemo],
   exports: [CheckboxesDemo],
 })

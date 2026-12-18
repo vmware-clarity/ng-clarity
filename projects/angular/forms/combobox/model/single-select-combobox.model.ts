@@ -7,9 +7,7 @@
 
 import { ComboboxModel } from './combobox.model';
 
-export class SingleSelectComboboxModel<T> extends ComboboxModel<T> {
-  override model: T;
-
+export class SingleSelectComboboxModel<T> extends ComboboxModel<T, T | null | undefined> {
   containsItem(item: T): boolean {
     if (this.model === null || this.model === undefined) {
       return false;
@@ -31,7 +29,7 @@ export class SingleSelectComboboxModel<T> extends ComboboxModel<T> {
     return !this.model;
   }
 
-  pop(): T {
+  pop(): T | null | undefined {
     const item = this.model;
     this.model = null;
     return item;

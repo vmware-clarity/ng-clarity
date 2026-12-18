@@ -15,22 +15,23 @@ import {
   PropertyViewModel,
   PropertyViewSectionBuilder,
 } from '@clr/addons/property-view';
-import { ClarityModule } from '@clr/angular';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 
 @Component({
   selector: 'clr-property-view-demo',
   standalone: true,
-  imports: [CommonModule, AppfxPropertyViewModule, ClarityModule, FormsModule],
+  imports: [CommonModule, AppfxPropertyViewModule, ClrCheckboxModule, ClrDropdownModule, FormsModule],
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './property-view.demo.html',
 })
 export class PropertyViewDemo implements OnInit {
-  interactiveData: PropertyViewModel;
+  interactiveData!: PropertyViewModel;
   collapsedSection = false;
   renderTitleAsHtml = false;
 
   private readonly propertyViewBuilder = new PropertyViewBuilder();
-  private lionSection: PropertyViewSectionBuilder;
+  private lionSection!: PropertyViewSectionBuilder;
   private newSectionId = 0;
   private newCategoryId = 0;
 

@@ -12,8 +12,8 @@ import { renderFixture } from '@clr/angular/utils/testing';
 
 import { ClrAlert } from './alert';
 import { ClrAlertsPager } from './alerts-pager';
-import { ClrEmphasisModule } from '../emphasis.module';
 import { MultiAlertService } from './providers/multi-alert.service';
+import { ClrEmphasisModule } from '../emphasis.module';
 
 describe('Alert Tests', () => {
   describe('ClrAlerts pager component', () => {
@@ -28,12 +28,12 @@ describe('Alert Tests', () => {
 
       beforeEach(() => {
         service = new MultiAlertService();
-        component = new ClrAlertsPager(service, new ClrCommonStringsService());
+        component = TestBed.runInInjectionContext(() => new ClrAlertsPager(service, new ClrCommonStringsService()));
       });
 
       afterEach(() => {
-        service = null;
-        component = null;
+        service = null!;
+        component = null!;
       });
 
       it('page up calls the multi alert service', () => {
@@ -155,7 +155,7 @@ describe('Alert Tests', () => {
   standalone: false,
 })
 export class TestIndex {
-  @ViewChild(ClrAlertsPager) pagerInstance: ClrAlertsPager;
+  @ViewChild(ClrAlertsPager) pagerInstance!: ClrAlertsPager;
   index = 0;
 }
 
@@ -165,8 +165,8 @@ export class TestIndex {
   standalone: false,
 })
 export class TestInstance {
-  @ViewChild(ClrAlertsPager) pagerInstance: ClrAlertsPager;
-  currentAlert: ClrAlert;
+  @ViewChild(ClrAlertsPager) pagerInstance!: ClrAlertsPager;
+  currentAlert!: ClrAlert;
 }
 
 @Component({
@@ -175,5 +175,5 @@ export class TestInstance {
   standalone: false,
 })
 export class TestBasics {
-  @ViewChild(ClrAlertsPager) pagerInstance: ClrAlertsPager;
+  @ViewChild(ClrAlertsPager) pagerInstance!: ClrAlertsPager;
 }

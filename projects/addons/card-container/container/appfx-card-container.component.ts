@@ -52,10 +52,13 @@ import { AppfxCardContainerStore } from '../utils/appfx-card-container-store';
   templateUrl: 'appfx-card-container.component.html',
   styleUrls: ['appfx-card-container.component.scss'],
   providers: [A11yService, ContainerService, DragDropService, LayoutService, PersistenceService],
+  // Stays Eager: the container hosts the cards, and each card hosts a consumer component. In a Zone app those
+  // refresh with every change detection; an OnPush ancestor would skip them. `cards` may also change in place
+  // (see ngDoCheck).
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AppfxCardContainerComponent implements OnInit, DoCheck {
-  @Input() containerId: string;
+  @Input() containerId!: string;
 
   @Input() cards: AppfxCard[] = [];
 
@@ -67,7 +70,7 @@ export class AppfxCardContainerComponent implements OnInit, DoCheck {
 
   containerCards: AppfxCardInternal[] = [];
 
-  @ViewChild('cardContainer', { read: ViewContainerRef, static: true }) private cardContainer: ViewContainerRef;
+  @ViewChild('cardContainer', { read: ViewContainerRef, static: true }) private cardContainer!: ViewContainerRef;
 
   private readonly differ: IterableDiffer<AppfxCard>;
 

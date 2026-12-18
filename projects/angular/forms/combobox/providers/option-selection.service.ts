@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { BehaviorSubject, Observable, ReplaySubject, Subject } from 'rxjs';
 
 import { ClrComboboxIdentityFunction, ClrComboboxResolverFunction, ComboboxModel } from '../model/combobox.model';
@@ -13,17 +13,17 @@ import { MultiSelectComboboxModel } from '../model/multi-select-combobox.model';
 
 @Injectable()
 export class OptionSelectionService<T> {
-  loading = false;
-  editable = false;
-  showSelectAll = false;
-  selectionModel: ComboboxModel<T>;
   inputChanged: Observable<string>;
   // Display all options on first open, even if filter text exists.
   // https://github.com/vmware-clarity/ng-clarity/issues/386
   showAllOptions = true;
 
-  private _currentInput = '';
-  private _displayField: string;
+  private readonly _loading = signal(false);
+  private readonly _editable = signal(false);
+  private readonly _showSelectAll = signal(false);
+  private readonly _selectionModel = signal<ComboboxModel<T> | undefined>(undefined);
+  private readonly _currentInput = signal('');
+  private readonly _displayField = signal<string | undefined>(undefined);
   private _inputChanged = new BehaviorSubject('');
   private _selectionChanged = new ReplaySubject<ComboboxModel<T>>(1);
   private _selectAllRequested = new Subject<void>();
@@ -32,25 +32,54 @@ export class OptionSelectionService<T> {
     this.inputChanged = this._inputChanged.asObservable();
   }
 
-  get displayField() {
-    return this._displayField;
+  get loading() {
+    return this._loading();
   }
-  set displayField(value: string) {
-    this._displayField = value;
+  set loading(value: boolean) {
+    this._loading.set(value);
+  }
+
+  get editable() {
+    return this._editable();
+  }
+  set editable(value: boolean) {
+    this._editable.set(value);
+  }
+
+  get showSelectAll() {
+    return this._showSelectAll();
+  }
+  set showSelectAll(value: boolean) {
+    this._showSelectAll.set(value);
+  }
+
+  // Set by the combobox in its constructor, before anything reads it.
+  get selectionModel(): ComboboxModel<T> {
+    return this._selectionModel() as ComboboxModel<T>;
+  }
+  set selectionModel(model: ComboboxModel<T>) {
+    this._selectionModel.set(model);
+  }
+
+  get displayField() {
+    return this._displayField();
+  }
+  set displayField(value: string | undefined) {
+    this._displayField.set(value);
     if (this.selectionModel) {
       this.selectionModel.displayField = value;
     }
   }
 
   get currentInput(): string {
-    return this._currentInput;
+    return this._currentInput();
   }
   set currentInput(input) {
     // clear value in single selection model when input is empty
     if (input === '' && !this.multiselectable) {
       this.setSelectionValue(null);
     }
-    this._currentInput = input;
+    this._currentInput.set(input);
     this._inputChanged.next(input);
   }
 
@@ -83,9 +112,9 @@ export class OptionSelectionService<T> {
     this._selectAllRequested.next();
   }
 
-  editableResolver: ClrComboboxResolverFunction<T> = (input: string) => input as T;
+  editableResolver: ClrComboboxResolverFunction<T> | undefined = (input: string) => input as T;
 
-  select(item: T) {
+  select(item: T | null | undefined) {
     if (item === null || item === undefined || this.selectionModel.containsItem(item)) {
       return;
     }
@@ -93,7 +122,7 @@ export class OptionSelectionService<T> {
     this._selectionChanged.next(this.selectionModel);
   }
 
-  toggle(item: T) {
+  toggle(item: T | null | undefined) {
     if (item === null || item === undefined) {
       return;
     }
@@ -154,7 +183,7 @@ export class OptionSelectionService<T> {
     return items.every(item => this.selectionModel.containsItem(item));
   }
 
-  setSelectionValue(value: T | T[]): void {
+  setSelectionValue(value: T | T[] | null | undefined): void {
     if (!this.selectionModel) {
       return;
     }
@@ -170,7 +199,7 @@ export class OptionSelectionService<T> {
 
   private _identityFn: ClrComboboxIdentityFunction<T> = (item: T) => item;
 
-  private valuesEqualByIdentity(current: T | T[], value: T | T[]): boolean {
+  private valuesEqualByIdentity(current: T | T[] | null | undefined, value: T | T[] | null | undefined): boolean {
     if (current === value) {
       return true;
     }

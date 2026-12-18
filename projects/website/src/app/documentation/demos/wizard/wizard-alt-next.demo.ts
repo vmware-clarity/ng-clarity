@@ -7,21 +7,20 @@
 
 import { ChangeDetectionStrategy, Component, OnInit, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  ClrAlertModule,
-  ClrCheckboxModule,
-  ClrCommonFormsModule,
-  ClrNumberInputModule,
-  ClrWizard,
-  ClrWizardModule,
-} from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrNumberInputModule } from '@clr/angular/forms/number-input';
+import { ClrWizard, ClrWizardModule } from '@clr/angular/wizard';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
 const code = `
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrAlertModule, ClrFormsModule, ClrWizard, ClrWizardModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrFormsModule } from '@clr/angular/forms';
+import { ClrWizard, ClrWizardModule } from '@clr/angular/wizard';
 
 @Component({
   selector: 'app-example',

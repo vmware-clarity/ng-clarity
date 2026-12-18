@@ -24,7 +24,15 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { ZoomLevelService } from '@clr/addons/a11y';
-import { DatagridFiltersStrings, FilterMode, PropertyFilter } from '@clr/addons/datagrid-filters';
+import {
+  ComparisonOperator,
+  DataGridFiltersComponent,
+  DatagridFiltersStrings,
+  FilterMode,
+  LogicalOperator,
+  PropertyFilter,
+  StringPropertyDefinition,
+} from '@clr/addons/datagrid-filters';
 import { DragAndDropGroupService } from '@clr/addons/drag-and-drop';
 import {
   FilterInputTestHelper,
@@ -352,7 +360,7 @@ describe('DatagridComponent', () => {
         } else {
           expectedValue = expectedRow[columnDef.field];
         }
-        expect(row.getCell(columnDef.displayName).getCellWrapperElement().textContent?.trim().trim()).toEqual(
+        expect(row.getCell(columnDef.displayName).getCellWrapperElement()!.textContent?.trim().trim()).toEqual(
           expectedValue
         );
       }
@@ -435,7 +443,7 @@ describe('DatagridComponent', () => {
     rows.forEach((row: GridRowTestHelper, rowIndex: number) => {
       const expectedRow = allGridData[rowIndex];
       for (const columnDef of untypedContext.columnsDefs) {
-        expect(row.getCell(columnDef.displayName).getCellWrapperElement().textContent?.trim()).toEqual(
+        expect(row.getCell(columnDef.displayName).getCellWrapperElement()!.textContent?.trim()).toEqual(
           expectedRow[columnDef.field]
         );
       }
@@ -497,7 +505,7 @@ describe('DatagridComponent', () => {
     rows.forEach((row: GridRowTestHelper, rowIndex: number) => {
       const expectedRow = untypedContext.data[rowIndex];
       for (const columnDef of untypedContext.columnsDefs) {
-        expect(row.getCell(columnDef.displayName).getCellWrapperElement().textContent?.trim()).toEqual(
+        expect(row.getCell(columnDef.displayName).getCellWrapperElement()!.textContent?.trim()).toEqual(
           expectedRow[columnDef.field]
         );
       }
@@ -569,7 +577,7 @@ describe('DatagridComponent', () => {
     rows.forEach((row: GridRowTestHelper, rowIndex: number) => {
       const statusValue = row
         .getCellAt(subjectColumnIndex)
-        .getCellWrapperElement('test-status-renderer span')
+        .getCellWrapperElement('test-status-renderer span')!
         .textContent?.trim()
         .trim();
       expect(statusValue).toEqual(states[rowIndex]);
@@ -634,7 +642,7 @@ describe('DatagridComponent', () => {
           renderFixture(untypedContext.fixture);
 
           gridHelper.getRows().forEach((row: GridRowTestHelper, rowIndex: number) => {
-            expect(row.getCellAt(subjectColumnIndex).getCellWrapperElement().textContent?.trim()).toEqual(
+            expect(row.getCellAt(subjectColumnIndex).getCellWrapperElement()!.textContent?.trim()).toEqual(
               states[rowIndex]
             );
           });
@@ -645,7 +653,7 @@ describe('DatagridComponent', () => {
           renderFixture(untypedContext.fixture);
 
           gridHelper.getRows().forEach((row: GridRowTestHelper, rowIndex: number) => {
-            expect(row.getCellAt(subjectColumnIndex).getCellWrapperElement().textContent?.trim()).toEqual(
+            expect(row.getCellAt(subjectColumnIndex).getCellWrapperElement()!.textContent?.trim()).toEqual(
               states[states.length - rowIndex - 1]
             );
           });
@@ -718,7 +726,7 @@ describe('DatagridComponent', () => {
           renderFixture(untypedContext.fixture);
 
           gridHelper.getRows().forEach((row: GridRowTestHelper, rowIndex: number) => {
-            expect(row.getCellAt(subjectColumnIndex).getCellWrapperElement().textContent?.trim()).toEqual(
+            expect(row.getCellAt(subjectColumnIndex).getCellWrapperElement()!.textContent?.trim()).toEqual(
               states[rowIndex]
             );
           });
@@ -728,7 +736,7 @@ describe('DatagridComponent', () => {
           renderFixture(untypedContext.fixture);
 
           gridHelper.getRows().forEach((row: GridRowTestHelper, rowIndex: number) => {
-            expect(row.getCellAt(subjectColumnIndex).getCellWrapperElement().textContent?.trim()).toEqual(
+            expect(row.getCellAt(subjectColumnIndex).getCellWrapperElement()!.textContent?.trim()).toEqual(
               states[states.length - rowIndex - 1]
             );
           });
@@ -834,8 +842,8 @@ describe('DatagridComponent', () => {
           fixture.debugElement.query(By.css('.datagrid-column-actions-toggle')).nativeElement.click();
           renderFixture(fixture);
 
-          const roles = Array.from(document.querySelector('.dropdown-menu').children).map(item =>
-            item.getAttribute('role')
+          const roles = Array.from(document.querySelector('.dropdown-menu')!.children).map(item =>
+            item.getAttribute('role')!
           );
 
           fixture.debugElement.query(By.css('.datagrid-column-actions-toggle')).nativeElement.click();
@@ -894,7 +902,7 @@ describe('DatagridComponent', () => {
       function menuItem(label: string): HTMLElement {
         return Array.from(document.querySelectorAll<HTMLElement>('.dropdown-menu .dropdown-item')).find(
           item => item.textContent.trim() === label
-        );
+        )!;
       }
 
       beforeEach(() => {
@@ -960,7 +968,7 @@ describe('DatagridComponent', () => {
       function menuItem(label: string): HTMLElement {
         return Array.from(document.querySelectorAll<HTMLElement>('.dropdown-menu .dropdown-item')).find(
           item => item.textContent.trim() === label
-        );
+        )!;
       }
 
       beforeEach(() => {
@@ -1142,7 +1150,7 @@ describe('DatagridComponent', () => {
 
           const order = [focusedLabel()];
           for (let i = 0; i < 5; i++) {
-            document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+            document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
             await settle();
             order.push(focusedLabel());
           }
@@ -1191,7 +1199,7 @@ describe('DatagridComponent', () => {
       function moveButton(label: string): HTMLElement {
         return Array.from(document.querySelectorAll<HTMLElement>('.dropdown-menu .dropdown-item')).find(
           item => item.textContent.trim() === label
-        );
+        )!;
       }
 
       beforeEach(() => {
@@ -1246,7 +1254,7 @@ describe('DatagridComponent', () => {
       function moveButton(label: string): HTMLElement {
         return Array.from(document.querySelectorAll<HTMLElement>('.dropdown-menu .dropdown-item')).find(
           item => item.textContent.trim() === label
-        );
+        )!;
       }
 
       // A move leaves the menu open on the moved column, so it is closed from there afterwards.
@@ -1347,7 +1355,7 @@ describe('DatagridComponent', () => {
       });
 
       function columnElementByTitle(fixture: ComponentFixture<DatagridHostComponent>, title: string): HTMLElement {
-        return Array.from(fixture.debugElement.nativeElement.querySelectorAll('clr-dg-column')).find(
+        return Array.from<HTMLElement>(fixture.debugElement.nativeElement.querySelectorAll('clr-dg-column')).find(
           (el: HTMLElement) => el.querySelector('.datagrid-column-title')?.textContent.trim() === title
         ) as HTMLElement;
       }
@@ -1357,7 +1365,7 @@ describe('DatagridComponent', () => {
       // (on keyup), not while it is only being calculated, so a synthetic width can't be
       // substituted for it.
       function resizeColumnByKeyboard(fixture: ComponentFixture<DatagridHostComponent>, title: string, by: number) {
-        const handle = columnElementByTitle(fixture, title).querySelector<HTMLElement>('.datagrid-column-handle');
+        const handle = columnElementByTitle(fixture, title).querySelector<HTMLElement>('.datagrid-column-handle')!;
         const key = by > 0 ? 'ArrowRight' : 'ArrowLeft';
         handle.dispatchEvent(new KeyboardEvent('keydown', { key: key, bubbles: true }));
         handle.dispatchEvent(new KeyboardEvent('keyup', { key: key, bubbles: true }));
@@ -1402,7 +1410,7 @@ describe('DatagridComponent', () => {
 
       it('never moves a column out of its own container', () => {
         const pinnedHeaders = () =>
-          Array.from(
+          Array.from<HTMLElement>(
             testContext.fixture.nativeElement.querySelectorAll(
               '.datagrid-pinned-cells clr-dg-column .datagrid-column-title'
             )
@@ -1429,7 +1437,7 @@ describe('DatagridComponent', () => {
       function moveButton(label: string): HTMLElement {
         return Array.from(document.querySelectorAll<HTMLElement>('.dropdown-menu .dropdown-item')).find(
           item => item.textContent.trim() === label
-        );
+        )!;
       }
 
       beforeEach(() => {
@@ -1462,18 +1470,18 @@ describe('DatagridComponent', () => {
         const toggle = fixture.debugElement.query(By.directive(DatagridColumnToggleComponent))
           .componentInstance as DatagridColumnToggleComponent;
         const column = toggle.columns.find(other => other.displayName === title);
-        toggle.toggleColumnState(column, { target: { checked: !hidden } } as unknown as Event);
+        toggle.toggleColumnState(column!, { target: { checked: !hidden } } as unknown as Event);
         renderFixture(fixture);
       }
 
       function pinnedHeaders(fixture: ComponentFixture<DatagridHostComponent>): string[] {
-        return Array.from(
+        return Array.from<HTMLElement>(
           fixture.nativeElement.querySelectorAll('.datagrid-pinned-cells clr-dg-column .datagrid-column-title')
         ).map((element: HTMLElement) => element.textContent.trim());
       }
 
       function columnElementByTitle(fixture: ComponentFixture<DatagridHostComponent>, title: string): HTMLElement {
-        return Array.from(fixture.nativeElement.querySelectorAll('clr-dg-column')).find(
+        return Array.from<HTMLElement>(fixture.nativeElement.querySelectorAll('clr-dg-column')).find(
           (el: HTMLElement) => el.querySelector('.datagrid-column-title')?.textContent.trim() === title
         ) as HTMLElement;
       }
@@ -1532,7 +1540,7 @@ describe('DatagridComponent', () => {
           testContext.fixture.debugElement.queryAll(By.css('.datagrid-column-actions-toggle'))[2].nativeElement.click();
           renderFixture(testContext.fixture);
           Array.from(document.querySelectorAll<HTMLElement>('.dropdown-menu .dropdown-item'))
-            .find(item => item.textContent.trim() === 'Move Right')
+            .find(item => item.textContent.trim() === 'Move Right')!
             .click();
           renderFixture(testContext.fixture);
           setHidden(testContext.fixture, 'C3', true);
@@ -1595,7 +1603,7 @@ describe('DatagridComponent', () => {
         it('keeps a resized width', () => {
           const handle = columnElementByTitle(testContext.fixture, 'Name').querySelector<HTMLElement>(
             '.datagrid-column-handle'
-          );
+          )!;
           handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
           handle.dispatchEvent(new KeyboardEvent('keyup', { key: 'ArrowRight', bubbles: true }));
           renderFixture(testContext.fixture);
@@ -2475,6 +2483,8 @@ describe('DatagridComponent', () => {
             id: 'footer-action-1',
             label: 'Footer Action 1',
             enabled: true,
+            tooltip: 'Run the footer action',
+            tooltipWhenDisabled: 'The footer action is unavailable',
           },
         ],
         showFooter: true,
@@ -2487,11 +2497,73 @@ describe('DatagridComponent', () => {
         untypedContext.component.appfxDatagridComponent.footerModel.footerActions[0].label
       );
       expect(button).toBeDefined();
+      expect(button?.title).toBe('Run the footer action');
+      expect(button?.closest('.tooltip-trigger')).toBeNull();
       button?.click();
       expect(untypedContext.component.onActionClick).toHaveBeenCalledWith({
         action: untypedContext.component.appfxDatagridComponent.footerModel.footerActions[0],
         context: [],
       });
+    });
+
+    it('shows a disabled footer action tooltip on focus and hover', () => {
+      const { component, fixture } = testContext;
+      const tooltip = 'Select rows to use this action';
+      component.appfxDatagridComponent.footerModel = {
+        footerActions: [
+          {
+            id: 'footer-action',
+            label: 'Footer Action',
+            enabled: false,
+            tooltip: 'Run the footer action',
+            tooltipWhenDisabled: tooltip,
+          },
+        ],
+      };
+      vi.spyOn(component, 'onActionClick');
+      renderFixture(fixture);
+
+      const trigger: HTMLElement = fixture.nativeElement.querySelector('clr-dg-footer .tooltip-trigger');
+      const button = trigger.querySelector('button')!;
+      expect(button.disabled).toBe(true);
+      expect(button.hasAttribute('title')).toBe(false);
+      button.click();
+      expect(component.onActionClick).not.toHaveBeenCalled();
+      expect(trigger.tabIndex).toBe(0);
+      expect(trigger.getAttribute('aria-disabled')).toBe('true');
+      expect(trigger.getAttribute('aria-label')).toBe('Footer Action');
+
+      trigger.focus();
+      renderFixture(fixture);
+      expect(document.activeElement).toBe(trigger);
+      expect(document.getElementById(trigger.getAttribute('aria-describedby') ?? '')?.textContent?.trim()).toBe(
+        tooltip
+      );
+
+      trigger.blur();
+      renderFixture(fixture);
+      expect(document.body.querySelector('clr-tooltip-content')).toBeNull();
+
+      trigger.dispatchEvent(new MouseEvent('mouseenter'));
+      renderFixture(fixture);
+      expect(document.getElementById(trigger.getAttribute('aria-describedby') ?? '')?.textContent?.trim()).toBe(
+        tooltip
+      );
+    });
+
+    it('does not use the enabled tooltip for a disabled footer action', () => {
+      const { component, fixture } = testContext;
+      component.appfxDatagridComponent.footerModel = {
+        footerActions: [
+          { id: 'footer-action', label: 'Footer Action', enabled: false, tooltip: 'Run the footer action' },
+        ],
+      };
+      renderFixture(fixture);
+
+      const button = new GridHelper(fixture.debugElement).findFooterButton('Footer Action')!;
+      expect(button.disabled).toBe(true);
+      expect(button.hasAttribute('title')).toBe(false);
+      expect(button.closest('.tooltip-trigger')).toBeNull();
     });
 
     it('footer action with children emits events with correct context', () => {
@@ -2505,11 +2577,13 @@ describe('DatagridComponent', () => {
             id: 'footer-action-1',
             label: 'Footer Action 1',
             enabled: true,
+            tooltip: 'Open the footer action menu',
             children: [
               {
                 id: 'footer-action-2',
                 label: 'Footer Action 2',
                 enabled: true,
+                tooltip: 'Run the footer menu action',
               },
             ],
           },
@@ -2525,12 +2599,14 @@ describe('DatagridComponent', () => {
         untypedContext.component.appfxDatagridComponent.footerModel.footerActions[0].label
       );
       expect(button).toBeDefined();
+      expect(button?.title).toBe('Open the footer action menu');
       button?.click();
       renderFixture(untypedContext.fixture);
       const childButton = gridHelper.findFooterDropdownChildButton(
         untypedContext.component.appfxDatagridComponent.footerModel.footerActions[0].children[0].label
       );
       expect(childButton).toBeDefined();
+      expect(childButton?.title).toBe('Run the footer menu action');
       childButton?.click();
       expect(untypedContext.component.onActionClick).toHaveBeenCalledWith({
         action: untypedContext.component.appfxDatagridComponent.footerModel.footerActions[0].children[0],
@@ -2584,7 +2660,7 @@ describe('DatagridComponent', () => {
           const subjectColumnIndex = testContext.columnsDefs.findIndex(
             (col: ColumnDefinition<any>) => col === columnDef
           );
-          expect(row.getCellAt(subjectColumnIndex).getCellWrapperElement().textContent?.trim()).toEqual(
+          expect(row.getCellAt(subjectColumnIndex).getCellWrapperElement()!.textContent?.trim()).toEqual(
             expectedRow[columnDef.field]
           );
         }
@@ -2602,7 +2678,7 @@ describe('DatagridComponent', () => {
           const subjectColumnIndex = testContext.columnsDefs.findIndex(
             (col: ColumnDefinition<any>) => col === columnDef
           );
-          expect(row.getCellAt(subjectColumnIndex).getCellWrapperElement().textContent?.trim()).toEqual(
+          expect(row.getCellAt(subjectColumnIndex).getCellWrapperElement()!.textContent?.trim()).toEqual(
             expectedRow[columnDef.field]
           );
         }
@@ -2879,6 +2955,53 @@ describe('DatagridComponent', () => {
       expect(untypedContext.component.onAdvancedFilterChange).toHaveBeenCalledWith(propertyFilters);
     });
 
+    it('passes propertyFilters to the filter bar without emitting, and emits them on change', () => {
+      const grid: DatagridComponent<unknown> = testContext.component.appfxDatagridComponent;
+      grid.filterMode = FilterMode.AdvancedOnly;
+      const nameProperty = new StringPropertyDefinition('Name', 'name');
+      grid.filterableProperties = [nameProperty];
+      const propertyFilters: PropertyFilter[] = [
+        {
+          operator: LogicalOperator.And,
+          criteria: [{ filterableProperty: nameProperty, operator: ComparisonOperator.Contains, value: 'vm' }],
+        },
+      ];
+      vi.spyOn(grid.propertyFiltersChange, 'emit');
+      vi.spyOn(grid.advancedFilterChange, 'emit');
+      grid.propertyFilters = propertyFilters;
+      renderFixture(testContext.fixture);
+      const bar: DataGridFiltersComponent = testContext.fixture.debugElement.query(
+        By.directive(DataGridFiltersComponent)
+      ).componentInstance;
+      expect(bar.propertyFilters).toBe(propertyFilters);
+      expect(grid.propertyFiltersChange.emit).not.toHaveBeenCalled();
+      expect(grid.advancedFilterChange.emit).not.toHaveBeenCalled();
+
+      const changed: PropertyFilter[] = [];
+      grid.onAdvancedFilterCriteriaChange(changed);
+      expect(grid.propertyFiltersChange.emit).toHaveBeenCalledWith(changed);
+      expect(grid.advancedFilterChange.emit).toHaveBeenCalledWith(changed);
+      expect(grid.propertyFilters).toBe(changed);
+    });
+
+    it('passes searchTerm to the filter bar without emitting, and emits it on change', () => {
+      const grid: DatagridComponent<unknown> = testContext.component.appfxDatagridComponent;
+      grid.filterMode = FilterMode.Combined;
+      grid.filterableProperties = [new StringPropertyDefinition('Name', 'name')];
+      vi.spyOn(grid.searchTermChange, 'emit');
+      grid.searchTerm = 'vm';
+      renderFixture(testContext.fixture);
+      const bar: DataGridFiltersComponent = testContext.fixture.debugElement.query(
+        By.directive(DataGridFiltersComponent)
+      ).componentInstance;
+      expect(bar.searchTerm).toBe('vm');
+      expect(grid.searchTermChange.emit).not.toHaveBeenCalled();
+
+      bar.searchTermChange.emit('vm-1');
+      expect(grid.searchTermChange.emit).toHaveBeenCalledExactlyOnceWith('vm-1');
+      expect(grid.searchTerm).toBe('vm-1');
+    });
+
     afterEach(() => {
       const untypedContext: any = testContext;
 
@@ -3083,7 +3206,7 @@ describe('DatagridComponent', () => {
 
     function rowNames(element: HTMLElement): string[] {
       return Array.from(element.querySelectorAll<HTMLElement>('clr-dg-row')).map(row =>
-        row.querySelector<HTMLElement>('clr-dg-cell').innerText.trim()
+        row.querySelector<HTMLElement>('clr-dg-cell')!.innerText.trim()
       );
     }
 
@@ -3093,7 +3216,7 @@ describe('DatagridComponent', () => {
       await untypedContext.fixture.whenStable();
 
       const element: HTMLElement = untypedContext.fixture.nativeElement;
-      expect(element.querySelector('.datagrid-table').getAttribute('role')).toBe('treegrid');
+      expect(element.querySelector('.datagrid-table')!.getAttribute('role')).toBe('treegrid');
       const rows = element.querySelectorAll('clr-dg-row');
       expect(rows.length).toBe(untypedContext.data.length);
       expect(rows[0].querySelector('.datagrid-tree-toggle')).not.toBeNull();
@@ -3147,9 +3270,9 @@ describe('DatagridComponent', () => {
 
       const toggle = fixture.nativeElement.querySelector('.datagrid-tree-toggle') as HTMLElement;
       const name = toggle
-        .getAttribute('aria-labelledby')
+        .getAttribute('aria-labelledby')!
         .split(' ')
-        .map(id => document.getElementById(id))
+        .map(id => document.getElementById(id)!)
         .map(label => (label.hidden ? label.textContent : label.innerText).trim())
         .filter(Boolean)
         .join(' ');
@@ -3183,7 +3306,7 @@ describe('DatagridComponent', () => {
       expect(rowCount()).toBe(50);
       expect(host.refreshVirtualGridData).toHaveBeenCalledWith({ page: expect.objectContaining({ from: 0 }) });
 
-      element.querySelector<HTMLButtonElement>('.datagrid-tree-toggle').click();
+      element.querySelector<HTMLButtonElement>('.datagrid-tree-toggle')!.click();
       await fixture.whenStable();
       await respond([{ ...untypedContext.data[0], name: 'vm0-a' }]);
       await fixture.whenStable();
@@ -3210,7 +3333,7 @@ describe('DatagridComponent', () => {
       await untypedContext.fixture.whenStable();
       const element: HTMLElement = untypedContext.fixture.nativeElement;
 
-      element.querySelector<HTMLButtonElement>('.datagrid-tree-toggle').click();
+      element.querySelector<HTMLButtonElement>('.datagrid-tree-toggle')!.click();
       await untypedContext.fixture.whenStable();
       await respond([
         { ...untypedContext.data[0], name: 'vm0-a' },
@@ -3228,7 +3351,7 @@ describe('DatagridComponent', () => {
       await untypedContext.fixture.whenStable();
       const element: HTMLElement = untypedContext.fixture.nativeElement;
 
-      element.querySelector<HTMLButtonElement>('.datagrid-tree-toggle').click();
+      element.querySelector<HTMLButtonElement>('.datagrid-tree-toggle')!.click();
       await untypedContext.fixture.whenStable();
       await respond([]);
       await untypedContext.fixture.whenStable();
@@ -3245,17 +3368,17 @@ describe('DatagridComponent', () => {
       await untypedContext.fixture.whenStable();
       const element: HTMLElement = untypedContext.fixture.nativeElement;
 
-      element.querySelector<HTMLButtonElement>('.datagrid-tree-toggle').click();
+      element.querySelector<HTMLButtonElement>('.datagrid-tree-toggle')!.click();
       await untypedContext.fixture.whenStable();
       await respond([{ ...untypedContext.data[0], name: 'vm0-a' }]);
       await untypedContext.fixture.whenStable();
       expect(untypedContext.component.treeExpandedChanges).toEqual([{ item: untypedContext.data[0], expanded: true }]);
 
-      element.querySelector<HTMLLabelElement>('clr-dg-row .datagrid-select label').click();
+      element.querySelector<HTMLLabelElement>('clr-dg-row .datagrid-select label')!.click();
       // Selection emits through an RxJS zero-delay timer, outside Angular rendering stability.
       await new Promise(resolve => setTimeout(resolve));
       await untypedContext.fixture.whenStable();
-      const selected: any[] = vi.mocked(untypedContext.component.changeSelection).mock.lastCall[0];
+      const selected: any[] = vi.mocked(untypedContext.component.changeSelection).mock.lastCall![0];
       expect(selected.map(item => item.name).sort()).toEqual(['vm0', 'vm0-a']);
     });
 
@@ -3394,19 +3517,19 @@ class StatusComparator implements ClrDatagridComparatorInterface<any> {
   standalone: true,
 })
 class DatagridHostComponent {
-  @ViewChild(DatagridComponent, { static: true }) appfxDatagridComponent: DatagridComponent<unknown>;
-  @ViewChild(TemplateRef, { static: true }) detailHeader: TemplateRef<any>;
-  @ViewChild(TemplateRef, { static: true }) rowDetailContent: TemplateRef<any>;
-  trackByProperty: string | null;
+  @ViewChild(DatagridComponent, { static: true }) appfxDatagridComponent!: DatagridComponent<unknown>;
+  @ViewChild(TemplateRef, { static: true }) detailHeader!: TemplateRef<any>;
+  @ViewChild(TemplateRef, { static: true }) rowDetailContent!: TemplateRef<any>;
+  trackByProperty!: string | null;
   trackByGridItemPropertySeparator = '.';
   data: any[] = [];
-  columnsDefs: ColumnDefinition<any>[];
-  actions: any[];
-  actionBarActions: any[];
+  columnsDefs!: ColumnDefinition<any>[];
+  actions!: any[];
+  actionBarActions!: any[];
   selectionType = SelectionType.Single;
-  selectedItems: any[];
-  loading: boolean;
-  loadingMoreItems: boolean;
+  selectedItems!: any[];
+  loading!: boolean;
+  loadingMoreItems!: boolean;
   datagridLabels = { noItemsFound: 'No items found' };
   noItemsFoundPlaceholder?: string = 'No items found';
   detailState: any = null;
@@ -3499,10 +3622,10 @@ class DatagridHostComponent {
   `,
 })
 class StatusRendererComponent implements ColumnRenderer<any> {
-  column: ColumnDefinition<any>;
+  column!: ColumnDefinition<any>;
 
-  icon: string;
-  label: string;
+  icon!: string;
+  label!: string;
 
   set item(value: any) {
     this.statusProperties(value['status']);

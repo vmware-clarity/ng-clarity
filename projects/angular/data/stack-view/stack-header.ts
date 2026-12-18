@@ -36,13 +36,13 @@ import { ClrStackView } from './stack-view';
     `,
   ],
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrStackHeader {
   /**
    * Depth of the stack view header starting from 1 for first level
    */
-  @Input('clrStackHeaderLevel') ariaLevel: HeadingLevel;
+  @Input('clrStackHeaderLevel') ariaLevel?: HeadingLevel | null;
 
   constructor(public stackView: ClrStackView) {}
 }

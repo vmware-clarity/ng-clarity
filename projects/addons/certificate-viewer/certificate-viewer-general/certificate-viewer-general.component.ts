@@ -29,7 +29,7 @@ import { TopHeadingLevel } from '../models/heading-level.model';
   standalone: false,
   templateUrl: 'certificate-viewer-general.component.html',
   styleUrls: ['certificate-viewer-general.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CertificateViewerGeneralComponent {
   readonly KnownOids = KnownOids;
@@ -37,5 +37,5 @@ export class CertificateViewerGeneralComponent {
 
   @Input() certificate?: Certificate;
   @Input() topHeadingLevel: TopHeadingLevel = 5;
-  @Input() headingTemplate: TemplateRef<unknown>;
+  @Input() headingTemplate!: TemplateRef<unknown>;
 }

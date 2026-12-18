@@ -5,8 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, NgModule } from '@angular/core';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { ANIMATION_MODULE_TYPE, ChangeDetectionStrategy, Component, NgModule } from '@angular/core';
 import { OnStepActivate, OnStepValidate, StepModel, StepValidationState } from '@clr/addons/var';
 import { Observable, of } from 'rxjs';
 import { tap } from 'rxjs/operators';
@@ -18,7 +17,7 @@ import { tap } from 'rxjs/operators';
   template: '<div>{{ model.mockPropertyValue }}</div>',
 })
 export class MockStepComponent implements OnStepValidate, OnStepActivate {
-  model: MockStepModel;
+  model!: MockStepModel;
 
   activate() {
     this.model.isActivated = true;
@@ -52,7 +51,7 @@ export class InvalidMockComponent extends MockStepComponent {
 export class MockStepModel implements StepModel {
   isActivated = false;
   isValidated = false;
-  readyToComplete: boolean;
+  readyToComplete?: boolean;
 
   validationState: StepValidationState = new StepValidationState();
 
@@ -72,8 +71,9 @@ export class MockWorkflowConfigurationService {
   }
 }
 
+/** Turns Clarity's animations off, as `provideNoopAnimations()` does, without needing `@angular/animations`. */
 @NgModule({
-  imports: [NoopAnimationsModule],
   declarations: [InvalidMockComponent, MockStepComponent],
+  providers: [{ provide: ANIMATION_MODULE_TYPE, useValue: 'NoopAnimations' }],
 })
 export class MockWorkflowTestModule {}

@@ -7,6 +7,7 @@
 
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ClrPopoverPosition } from '@clr/angular/popover/common';
 import { renderFixture } from '@clr/angular/utils/testing';
 
 import { ClrButtonGroup } from './button-group';
@@ -101,6 +102,13 @@ describe('Button Group Directives', () => {
         expect(dropdownToggle.getAttribute('aria-label')).toBe('Button Group Menu Toggle');
       });
 
+      it('falls back to the default clrMenuPosition for an invalid value', () => {
+        testBtnGroup.menuPosition = ClrPopoverPosition.TOP_RIGHT;
+        expect(testBtnGroup.menuPosition).toBe(ClrPopoverPosition.TOP_RIGHT);
+        testBtnGroup.menuPosition = 'invalid';
+        expect(testBtnGroup.menuPosition).toBe(ClrPopoverPosition.BOTTOM_LEFT);
+      });
+
       it('overflow is visible when atleast one button exists in the menu', () => {
         const overflow: HTMLElement = compiled.querySelector('.btn-group-overflow');
         expect(overflow).not.toBeNull();
@@ -125,7 +133,7 @@ describe('Button Group Directives', () => {
 
         renderFixture(fixture);
 
-        const dropdownMenu: HTMLElement = document.querySelector('.dropdown-menu');
+        const dropdownMenu: HTMLElement = document.querySelector('.dropdown-menu')!;
         expect(dropdownMenu.children.length).toBe(3);
 
         // Should be a button
@@ -229,7 +237,7 @@ describe('Button Group Directives', () => {
 
         renderFixture(fixture);
 
-        const overflowMenu: HTMLElement = document.querySelector('.dropdown-menu');
+        const overflowMenu: HTMLElement = document.querySelector('.dropdown-menu')!;
 
         expect(overflowMenu.children.length).toBe(1);
 
@@ -266,7 +274,7 @@ describe('Button Group Directives', () => {
         renderFixture(fixture);
         const overflow = document.querySelector('.dropdown-menu');
 
-        expect(overflow.textContent).toMatch(/Button 5/);
+        expect(overflow!.textContent).toMatch(/Button 5/);
       });
 
       it('renders the overflow initially', () => {
@@ -394,7 +402,7 @@ describe('Button Group Directives', () => {
 
         renderFixture(fixture);
 
-        const overflowMenu: HTMLElement = document.querySelector('.dropdown-menu');
+        const overflowMenu: HTMLElement = document.querySelector('.dropdown-menu')!;
         expect(overflowMenu.children.length).toBe(5);
 
         // Should be a button
@@ -419,8 +427,8 @@ describe('Button Group Directives', () => {
         // unguarded threw "Cannot read properties of undefined (reading 'nativeElement')"
         // and aborted the handler.
         const popoverService = (testBtnGroup as any).popoverService;
-        testBtnGroup.menu = undefined;
-        testBtnGroup.menuToggle = undefined;
+        testBtnGroup.menu = undefined!;
+        testBtnGroup.menuToggle = undefined!;
 
         expect(() => popoverService.popoverVisibleEmit(true)).not.toThrow();
       });
@@ -449,14 +457,14 @@ describe('Button Group Directives', () => {
         expect(compiled.textContent).toMatch(/Button 1/);
         expect(compiled.textContent).toMatch(/Button 2/);
         expect(compiled.textContent).toMatch(/Button 3/);
-        expect(overflowMenu.textContent).toMatch(/Button 4/);
-        expect(overflowMenu.textContent).toMatch(/Button 5/);
+        expect(overflowMenu!.textContent).toMatch(/Button 4/);
+        expect(overflowMenu!.textContent).toMatch(/Button 5/);
 
         expect(compiled.textContent).toMatch(/Button 6/);
         expect(compiled.textContent).toMatch(/Button 7/);
         expect(compiled.textContent).toMatch(/Button 8/);
-        expect(overflowMenu.textContent).not.toMatch(/Button 9/);
-        expect(overflowMenu.textContent).not.toMatch(/Button 10/);
+        expect(overflowMenu!.textContent).not.toMatch(/Button 9/);
+        expect(overflowMenu!.textContent).not.toMatch(/Button 10/);
 
         // Now second is opened, first is closed
         dropdownToggle2.click();
@@ -466,14 +474,14 @@ describe('Button Group Directives', () => {
         expect(compiled.textContent).toMatch(/Button 1/);
         expect(compiled.textContent).toMatch(/Button 2/);
         expect(compiled.textContent).toMatch(/Button 3/);
-        expect(overflowMenu.textContent).not.toMatch(/Button 4/);
-        expect(overflowMenu.textContent).not.toMatch(/Button 5/);
+        expect(overflowMenu!.textContent).not.toMatch(/Button 4/);
+        expect(overflowMenu!.textContent).not.toMatch(/Button 5/);
 
         expect(compiled.textContent).toMatch(/Button 6/);
         expect(compiled.textContent).toMatch(/Button 7/);
         expect(compiled.textContent).toMatch(/Button 8/);
-        expect(overflowMenu.textContent).toMatch(/Button 9/);
-        expect(overflowMenu.textContent).toMatch(/Button 10/);
+        expect(overflowMenu!.textContent).toMatch(/Button 9/);
+        expect(overflowMenu!.textContent).toMatch(/Button 10/);
 
         // Back to the first, second is closed
         dropdownToggle1.click();
@@ -483,14 +491,14 @@ describe('Button Group Directives', () => {
         expect(compiled.textContent).toMatch(/Button 1/);
         expect(compiled.textContent).toMatch(/Button 2/);
         expect(compiled.textContent).toMatch(/Button 3/);
-        expect(overflowMenu.textContent).toMatch(/Button 4/);
-        expect(overflowMenu.textContent).toMatch(/Button 5/);
+        expect(overflowMenu!.textContent).toMatch(/Button 4/);
+        expect(overflowMenu!.textContent).toMatch(/Button 5/);
 
         expect(compiled.textContent).toMatch(/Button 6/);
         expect(compiled.textContent).toMatch(/Button 7/);
         expect(compiled.textContent).toMatch(/Button 8/);
-        expect(overflowMenu.textContent).not.toMatch(/Button 9/);
-        expect(overflowMenu.textContent).not.toMatch(/Button 10/);
+        expect(overflowMenu!.textContent).not.toMatch(/Button 9/);
+        expect(overflowMenu!.textContent).not.toMatch(/Button 10/);
       });
     });
   });
@@ -510,7 +518,7 @@ describe('Button Group Directives', () => {
   standalone: false,
 })
 class BtnGroupInlineViewContainer {
-  @ViewChild(ClrButtonGroup) btnGroup: ClrButtonGroup;
+  @ViewChild(ClrButtonGroup) btnGroup!: ClrButtonGroup;
 }
 
 @Component({
@@ -527,7 +535,7 @@ class BtnGroupInlineViewContainer {
   standalone: false,
 })
 class BtnGroupBothViewContainersTest {
-  @ViewChild(ClrButtonGroup) btnGroup: ClrButtonGroup;
+  @ViewChild(ClrButtonGroup) btnGroup!: ClrButtonGroup;
 
   clrToggleButtonAriaLabel = 'Button Group Menu Toggle';
 }
@@ -546,7 +554,7 @@ class BtnGroupBothViewContainersTest {
   standalone: false,
 })
 class BtnGroupFlipTest1 {
-  @ViewChild(ClrButtonGroup) btnGroup: ClrButtonGroup;
+  @ViewChild(ClrButtonGroup) btnGroup!: ClrButtonGroup;
 
   flip = false;
 }
@@ -565,7 +573,7 @@ class BtnGroupFlipTest1 {
   standalone: false,
 })
 class BtnGroupFlipTest2 {
-  @ViewChild(ClrButtonGroup) btnGroup: ClrButtonGroup;
+  @ViewChild(ClrButtonGroup) btnGroup!: ClrButtonGroup;
 
   flip = false;
 }
@@ -590,7 +598,7 @@ class BtnGroupFlipTest2 {
   standalone: false,
 })
 class BtnGroupProjectionUpdateTest {
-  @ViewChild(ClrButtonGroup) btnGroup: ClrButtonGroup;
+  @ViewChild(ClrButtonGroup) btnGroup!: ClrButtonGroup;
 
   show = true;
 }
@@ -610,7 +618,7 @@ class BtnGroupProjectionUpdateTest {
   standalone: false,
 })
 class BtnGroupMenuViewContainer {
-  @ViewChild(ClrButtonGroup) btnGroup: ClrButtonGroup;
+  @ViewChild(ClrButtonGroup) btnGroup!: ClrButtonGroup;
 }
 
 /*
@@ -639,6 +647,6 @@ class BtnGroupMenuViewContainer {
   standalone: false,
 })
 class BtnGroupEHCAIWCTest {
-  @ViewChild('btnGroup1') btnGroup1: ClrButtonGroup;
-  @ViewChild('btnGroup2') btnGroup2: ClrButtonGroup;
+  @ViewChild('btnGroup1') btnGroup1!: ClrButtonGroup;
+  @ViewChild('btnGroup2') btnGroup2!: ClrButtonGroup;
 }

@@ -172,52 +172,52 @@ describe('Datepicker', () => {
 
         it('generates a YearRangeModel based on the selected year on initialization', () => {
           const testArr: number[] = [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009];
-          expect(context.clarityDirective.yearRangeModel).not.toBeNull();
-          expect(context.clarityDirective.yearRangeModel.yearRange.length).toBe(10);
+          expect(context.clarityDirective.yearRangeModel()).not.toBeNull();
+          expect(context.clarityDirective.yearRangeModel().yearRange.length).toBe(10);
 
-          expect(context.clarityDirective.yearRangeModel.yearRange).toEqual(testArr);
+          expect(context.clarityDirective.yearRangeModel().yearRange).toEqual(testArr);
         });
 
         it('updates the year range model when moving to the previous decade', () => {
-          expect(context.clarityDirective.yearRangeModel.inRange(selectedYear)).toBe(true);
+          expect(context.clarityDirective.yearRangeModel().inRange(selectedYear)).toBe(true);
 
           context.clarityDirective.previousDecade();
 
-          expect(context.clarityDirective.yearRangeModel.inRange(selectedYear)).toBe(false);
-          expect(context.clarityDirective.yearRangeModel.inRange(selectedYear - 10)).toBe(true);
+          expect(context.clarityDirective.yearRangeModel().inRange(selectedYear)).toBe(false);
+          expect(context.clarityDirective.yearRangeModel().inRange(selectedYear - 10)).toBe(true);
         });
 
         it('updates the year range model when moving to the next decade', () => {
-          expect(context.clarityDirective.yearRangeModel.inRange(selectedYear)).toBe(true);
+          expect(context.clarityDirective.yearRangeModel().inRange(selectedYear)).toBe(true);
 
           context.clarityDirective.nextDecade();
 
-          expect(context.clarityDirective.yearRangeModel.inRange(selectedYear)).toBe(false);
-          expect(context.clarityDirective.yearRangeModel.inRange(selectedYear + 10)).toBe(true);
+          expect(context.clarityDirective.yearRangeModel().inRange(selectedYear)).toBe(false);
+          expect(context.clarityDirective.yearRangeModel().inRange(selectedYear + 10)).toBe(true);
         });
 
         it('updates the year range model when moving to the current decade', () => {
-          expect(context.clarityDirective.yearRangeModel.inRange(selectedYear)).toBe(true);
+          expect(context.clarityDirective.yearRangeModel().inRange(selectedYear)).toBe(true);
 
           context.clarityDirective.currentDecade();
 
-          expect(context.clarityDirective.yearRangeModel.inRange(selectedYear)).toBe(false);
-          expect(context.clarityDirective.yearRangeModel.inRange(new Date().getFullYear())).toBe(true);
+          expect(context.clarityDirective.yearRangeModel().inRange(selectedYear)).toBe(false);
+          expect(context.clarityDirective.yearRangeModel().inRange(new Date().getFullYear())).toBe(true);
         });
 
         it('does not regenerate the year range when its on the current decade', () => {
           // Move to the current decade
           context.clarityDirective.currentDecade();
-          expect(context.clarityDirective.yearRangeModel.inRange(new Date().getFullYear())).toBe(true);
+          expect(context.clarityDirective.yearRangeModel().inRange(new Date().getFullYear())).toBe(true);
 
           // Move again and check
-          vi.spyOn(context.clarityDirective.yearRangeModel, 'currentDecade').mockImplementation(() => undefined);
+          vi.spyOn(context.clarityDirective.yearRangeModel(), 'currentDecade').mockReturnThis();
           context.clarityDirective.currentDecade();
-          expect(context.clarityDirective.yearRangeModel.currentDecade).not.toHaveBeenCalled();
+          expect(context.clarityDirective.yearRangeModel().currentDecade).not.toHaveBeenCalled();
         });
 
         it('gets the correct tab indices on initialization', () => {
-          const years: number[] = context.clarityDirective.yearRangeModel.yearRange;
+          const years: number[] = context.clarityDirective.yearRangeModel().yearRange;
 
           for (const year of years) {
             if (year === selectedYear) {
@@ -277,14 +277,14 @@ describe('Datepicker', () => {
 
           // Boundary
           expect(context.clarityDirective.getTabIndex(2010)).toBe(0);
-          expect(context.clarityDirective.yearRangeModel.inRange(2009)).toBe(false);
+          expect(context.clarityDirective.yearRangeModel().inRange(2009)).toBe(false);
 
           for (let i = 2008; i >= 2000; i = i - 2) {
             context.clarityDirective.onKeyDown(new KeyboardEvent('keydown', { key: Keys.ArrowUp }));
             expect(context.clarityDirective.getTabIndex(i), 'Year ' + i + " doesn't have tabindex 0").toBe(0);
           }
 
-          expect(context.clarityDirective.yearRangeModel.inRange(2010)).toBe(false);
+          expect(context.clarityDirective.yearRangeModel().inRange(2010)).toBe(false);
         });
 
         it('handles down arrow', () => {
@@ -292,14 +292,14 @@ describe('Datepicker', () => {
 
           // Boundary
           expect(context.clarityDirective.getTabIndex(2009)).toBe(0);
-          expect(context.clarityDirective.yearRangeModel.inRange(2010)).toBe(false);
+          expect(context.clarityDirective.yearRangeModel().inRange(2010)).toBe(false);
 
           for (let i = 2011; i <= 2019; i = i + 2) {
             context.clarityDirective.onKeyDown(new KeyboardEvent('keydown', { key: Keys.ArrowDown }));
             expect(context.clarityDirective.getTabIndex(i), 'Year ' + i + " doesn't have tabindex 0").toBe(0);
           }
 
-          expect(context.clarityDirective.yearRangeModel.inRange(2010)).toBe(true);
+          expect(context.clarityDirective.yearRangeModel().inRange(2010)).toBe(true);
         });
 
         it('handles right arrow', () => {
@@ -309,9 +309,9 @@ describe('Datepicker', () => {
           expect(context.clarityDirective.getTabIndex(2009), "Year 2009 doesn't have tabindex 0").toBe(0);
 
           // Boundary
-          expect(context.clarityDirective.yearRangeModel.inRange(2010)).toBe(false);
+          expect(context.clarityDirective.yearRangeModel().inRange(2010)).toBe(false);
           context.clarityDirective.onKeyDown(new KeyboardEvent('keydown', { key: Keys.ArrowRight }));
-          expect(context.clarityDirective.yearRangeModel.inRange(2010)).toBe(true);
+          expect(context.clarityDirective.yearRangeModel().inRange(2010)).toBe(true);
           expect(context.clarityDirective.getTabIndex(2010), "Year 2010 doesn't have tabindex 0").toBe(0);
         });
 
@@ -322,9 +322,9 @@ describe('Datepicker', () => {
           expect(context.clarityDirective.getTabIndex(2010), "Year 2010 doesn't have tabindex 0").toBe(0);
 
           // Boundary
-          expect(context.clarityDirective.yearRangeModel.inRange(2009)).toBe(false);
+          expect(context.clarityDirective.yearRangeModel().inRange(2009)).toBe(false);
           context.clarityDirective.onKeyDown(new KeyboardEvent('keydown', { key: Keys.ArrowLeft }));
-          expect(context.clarityDirective.yearRangeModel.inRange(2009)).toBe(true);
+          expect(context.clarityDirective.yearRangeModel().inRange(2009)).toBe(true);
           expect(context.clarityDirective.getTabIndex(2009), "Year 2009 doesn't have tabindex 0").toBe(0);
         });
       });

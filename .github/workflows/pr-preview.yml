@@ -13,28 +13,36 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: haya14busa/action-workflow_run-status@v1
+      - name: Download PR Number
+        uses: actions/download-artifact@v8
+        with:
+          name: pr-number
+          path: ${{runner.temp}}
+          run-id: ${{github.event.workflow_run.id}}
+          github-token: ${{ github.token }}
+      # workflow_run.pull_requests is empty for pull requests from forks, so PR Build passes the number on.
+      # A fork runs its own PR Build and can upload anything: accept digits only.
       - name: Get PR Event
         id: get-pr-event
-        uses: potiuk/get-workflow-origin@v1_5
-        with:
-          token: ${{secrets.GITHUB_TOKEN}}
-          sourceRunId: ${{github.event.workflow_run.id}}
+        run: |
+          number=$(cat ${{runner.temp}}/pr-number)
+          [[ $number =~ ^[0-9]+$ ]]
+          echo "pullRequestNumber=$number" >> "$GITHUB_OUTPUT"
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
-          ref: ${{steps.get-pr-event.outputs.sourceHeadBranch}}
           sparse-checkout: |
             netlify-storybook.toml
             netlify-website.toml
             .nvmrc
           sparse-checkout-cone-mode: false
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
       - name: Download Docs Artifact
         id: download-docs
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: docs
           path: dist
@@ -42,7 +50,7 @@ jobs:
           github-token: ${{ github.token }}
       - name: Download Website Artifact
         id: download-website
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: website
           path: dist
@@ -50,7 +58,7 @@ jobs:
           github-token: ${{ github.token }}
       - name: Download Coverage Artifact
         id: download-coverage
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: coverage
           path: dist/docs

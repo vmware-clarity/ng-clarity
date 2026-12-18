@@ -36,10 +36,10 @@ function getChildren(node: TestNode) {
   standalone: false,
 })
 class TestComponent {
-  @ViewChild('template') template: TemplateRef<ClrRecursiveForOfContext<TestNode>>;
+  @ViewChild('template') template!: TemplateRef<ClrRecursiveForOfContext<TestNode>>;
 
-  parent: RecursiveTreeNodeModel<TestNode>;
-  children: RecursiveTreeNodeModel<TestNode>[];
+  parent?: RecursiveTreeNodeModel<TestNode>;
+  children!: RecursiveTreeNodeModel<TestNode>[];
 }
 
 describe('Tree View', () => {
@@ -73,8 +73,7 @@ describe('Tree View', () => {
             ],
           },
           null,
-          getChildren,
-          testContext.featuresService
+          getChildren
         );
         testContext.featuresService.recursion = {
           template: testContext.testComponent.template,
@@ -105,7 +104,7 @@ describe('Tree View', () => {
       });
 
       it('does not render anything if the tree is not recursive', () => {
-        delete testContext.featuresService.recursion;
+        testContext.featuresService.recursion = undefined;
         testContext.detectChanges();
         expect(testContext.clarityElement.textContent.trim()).toBe('');
       });
@@ -135,7 +134,7 @@ describe('Tree View', () => {
       });
 
       it('does not destroy the children when he parent becomes collapsed if the tree is eager', () => {
-        const spy = vi.spyOn(testContext.testComponent.parent, 'clearChildren').mockImplementation(() => undefined);
+        const spy = vi.spyOn(testContext.testComponent.parent!, 'clearChildren').mockImplementation(() => undefined);
         testContext.expandService.expanded = true;
         expect(spy).not.toHaveBeenCalled();
         testContext.expandService.expanded = false;
@@ -144,7 +143,7 @@ describe('Tree View', () => {
 
       it('destroys the children when he parent becomes collapsed if the tree is lazy', () => {
         testContext.featuresService.eager = false;
-        const spy = vi.spyOn(testContext.testComponent.parent, 'clearChildren').mockImplementation(() => undefined);
+        const spy = vi.spyOn(testContext.testComponent.parent!, 'clearChildren').mockImplementation(() => undefined);
         testContext.expandService.expanded = true;
         expect(spy).not.toHaveBeenCalled();
         testContext.expandService.expanded = false;
