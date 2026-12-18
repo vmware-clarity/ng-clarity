@@ -43,7 +43,20 @@ export class ExportDatagridComponent {
   selectedRowsCount = '';
   matchedFilterRowsCount = '';
   exportType: any;
-  exportStatus: ExportStatus = createExportStatus();
+  // Apps set `inProgress` on the emitted status object, often after an async export finished. Holding it in a
+  // signal keeps the button's `[clrLoading]` binding current then, without anything having to check the grid.
+  exportStatus: ExportStatus = (() => {
+    const inProgress = signal<boolean | undefined>(false);
+    return {
+      exportType: ExportType.ALL,
+      get inProgress() {
+        return inProgress();
+      },
+      set inProgress(value: boolean | undefined) {
+        inProgress.set(value);
+      },
+    };
+  })();
 
   constructor(public dgStrings: DatagridStrings) {
     this.exportType = ExportType;
@@ -87,21 +100,4 @@ export class ExportDatagridComponent {
     this.exportStatus.exportType = exportType;
     this.exportEventEmitter.emit(this.exportStatus);
   }
-}
-
-/**
- * Apps set `inProgress` on the emitted status object, often after an async export finished. Holding it in a
- * signal keeps the button's `[clrLoading]` binding current then, without anything having to check the grid.
- */
-function createExportStatus(): ExportStatus {
-  const inProgress = signal<boolean | undefined>(false);
-  return {
-    exportType: ExportType.ALL,
-    get inProgress() {
-      return inProgress();
-    },
-    set inProgress(value: boolean | undefined) {
-      inProgress.set(value);
-    },
-  };
 }

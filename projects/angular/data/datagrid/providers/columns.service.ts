@@ -56,7 +56,7 @@ export class ColumnsService {
     return this.columns()[columnIndex];
   }
 
-  setColumn(index: number, column: BehaviorSubject<ColumnState>) {
+  setColumnAt(index: number, column: BehaviorSubject<ColumnState>) {
     this.columns.update(columns => {
       columns[index] = column;
       return columns;

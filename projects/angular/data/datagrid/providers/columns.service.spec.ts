@@ -65,14 +65,14 @@ describe('ColumnsService provider', function () {
     expect(firstColumn()).toBe(first);
     expect(runs).toBe(1);
 
-    provider.setColumn(0, second);
-    provider.setColumn(1, first);
+    provider.setColumnAt(0, second);
+    provider.setColumnAt(1, first);
     expect(firstColumn()).toBe(second);
   });
 
   it('can detect if hideable columns are enabled', () => {
     expect(provider.hasHideableColumns).toBe(true);
-    provider.setColumn(1, new BehaviorSubject<ColumnState>({ hideable: false }));
+    provider.setColumnAt(1, new BehaviorSubject<ColumnState>({ hideable: false }));
     expect(provider.hasHideableColumns).toBe(false);
   });
 

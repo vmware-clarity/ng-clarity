@@ -350,8 +350,7 @@ export class UsersFilterComponent implements OnInit, OnDestroy, OnChanges {
       return;
     }
 
-    const selectedValues = this.selectedValues();
-    const allVisibleSelected = visibleUsers.every(u => selectedValues.has(u));
+    const allVisibleSelected = visibleUsers.every(u => this.selectedValues().has(u));
     this.usersSelectionForm.get('selectAll')?.setValue(allVisibleSelected, { emitEvent: false });
   }
 
