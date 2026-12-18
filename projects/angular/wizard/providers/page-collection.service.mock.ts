@@ -5,10 +5,11 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { signal } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 
 export class PageCollectionMock {
-  _previousPageIsCompleted = true;
+  readonly _previousPageIsCompleted = signal(true);
 
   private _pagesReset = new Subject<boolean>();
   private _stepItemIdWasCalled = false;
@@ -27,6 +28,6 @@ export class PageCollectionMock {
   }
 
   previousPageIsCompleted(_page: any = null): boolean {
-    return this._previousPageIsCompleted;
+    return this._previousPageIsCompleted();
   }
 }

@@ -137,6 +137,109 @@ This affects:
 - `ClrHeader.toggleNav(navLevel)` has been removed. Use `openNav(navLevel)` to open a navigation level,
   and `ResponsiveNavigationService` to close it (for example `closeAllNavs()`).
 - `clr-combobox` no longer adds the `aria-required` class on its host. It had no styles.
+- `ClrRangeContainer` no longer takes the `renderer` and `idService` constructor parameters.
+  Subclasses pass the first three parameters to `super()`.
+
+## OnPush header
+
+`ClrHeader` no longer implements `OnDestroy`: it holds no subscription. Remove `super.ngOnDestroy()` calls from
+subclasses. `ClrHeader.openNavLevel` is read-only. Use `openNav(navLevel)` or `closeOpenNav()` to open or close a nav level.
+`ClrNavLevel.closeButtonAriaLabel` became an accessor, so a subclass can no longer redeclare it as a field.
+
+## OnPush breadcrumbs, label and progress bar
+
+`clr-breadcrumbs` no longer checks its `items` for changes made in place (`push`, `splice` or editing an item). Assign a
+new array, through the binding or the component instance, so the view updates. The protected `ClrBreadcrumbs.limit`
+field has been removed.
+
+These fields became accessors. This is source compatible unless a subclass redeclares one of them as a field:
+
+- `ClrBreadcrumbs`: `items` and `isExpanded`
+- `ClrLabel`: `badgeText` and `textContent`
+- `ClrProgressBar`: `max`, `displayval` and `value`
+
+## OnPush button group and loading button
+
+The button group arranges its buttons from their `clrInMenu` input, so the following members have been removed:
+
+- `ClrButtonGroup.rearrangeButton()` and the `buttonGroupNewService` constructor argument and property
+- The `buttonInGroupService` constructor argument and property of `ClrButton`, and `ClrButton.ngAfterViewInit()`
+
+`ClrButtonGroup.inlineButtons` and `menuButtons` are read-only: they follow the projected buttons. These fields became
+accessors, which is source compatible unless a subclass redeclares one of them as a field:
+
+- `ClrButton`: `loading` and `routerLinkActiveClasses`
+- `ClrButtonGroup.clrToggleButtonAriaLabel`
+- `ClrLoadingButton`: `disabled` and `state`
+
+## OnPush vertical nav
+
+The `ClrVerticalNavLink` constructor no longer takes the unused `ChangeDetectorRef` argument. A subclass passes only the
+host `ElementRef` and the `VerticalNavGroupService` to `super()`. `ClrVerticalNav.toggleLabel` became an accessor. This
+is source compatible unless a subclass redeclares it as a field.
+
+## OnPush alert
+
+The `ClrAlert` constructor no longer takes the unused `ChangeDetectorRef`, `Renderer2` and `ElementRef` arguments, and
+`ClrAlert` no longer implements `OnInit` and `OnDestroy`. A subclass passes only `AlertIconAndTypesService`,
+`MultiAlertService` and `ClrCommonStringsService` to `super()`, and drops `super.ngOnInit()` and `super.ngOnDestroy()`
+calls. `closable`, `_closed`, `clrCloseButtonAriaLabel`, `isAppLevel` and `isSmall` became accessors. This is source
+compatible unless a subclass redeclares one of them as a field.
+
+`ClrAlerts` no longer implements `AfterContentInit`, and `ClrAlertsPager` no longer implements `OnInit` and
+`OnDestroy`; a subclass drops the matching `super` calls. Their `clrCurrentAlertChange` and `clrCurrentAlertIndexChange`
+outputs now emit after change detection instead of synchronously.
+
+## OnPush tree view
+
+The `ClrRecursiveForOf` constructor no longer takes the unused `ChangeDetectorRef` argument, and `ClrRecursiveForOf` no
+longer implements `OnDestroy`. The `RecursiveTreeNodeModel` constructor no longer takes the unused `TreeFeaturesService`
+argument. `ClrTreeNode.isModelLoading` and `DeclarativeTreeNodeModel.children` became accessors. This is source
+compatible unless a subclass redeclares one of them as a field.
+
+`TreeNodeModel.selected` is a signal instead of a `BehaviorSubject`: read it with `selected()` instead of
+`selected.value`, and listen to `(clrSelectedChange)` on `clr-tree-node` instead of subscribing to it.
+`TreeNodeModel.loading$` is removed, use `loading`. `clrSelectedChange` no longer emits the current state when a node
+is created.
+
+## OnPush dropdown, signpost and tooltip
+
+The `ClrDropdown` constructor no longer takes the unused `ChangeDetectorRef` argument: a subclass passes `parent`,
+`popoverService`, `focusHandler` and `dropdownService` to `super()`. `ClrTooltipTrigger` no longer implements
+`OnDestroy`: remove `super.ngOnDestroy()` calls from subclasses.
+
+`ClrSignpostTrigger` no longer has `ariaControl`, `ariaExpanded` and `isOpen`, and `ClrTooltipTrigger` no longer has
+`ariaDescribedBy`. They only copied the open state and the content id for the host bindings, which now read them
+directly. Read the trigger's `aria-expanded`, `aria-controls` or `aria-describedby` attribute instead.
+
+These fields became accessors. This is source compatible unless a subclass redeclares one of them as a field:
+
+- `ClrSignpost`: `hideTrigger`, `signpostTriggerAriaLabel` and `useCustomTrigger`
+- `ClrSignpostContent.signpostCloseAriaLabel`
+
+## OnPush wizard
+
+The wizard components (`clr-wizard`, `clr-wizard-page`, `clr-wizard-stepnav`, `clr-wizard-button` and
+`clr-wizard-header-action`) use `ChangeDetectionStrategy.OnPush`. Their state is held in signals, so the view stays up
+to date in Zone.js and zoneless applications when you call the wizard methods (`open()`, `next()`, `previous()`,
+`goTo()`, `reset()`), set `wizard.navService.currentPage = page`, change page state such as `ClrWizardPage.completed`,
+or write an input directly on a component instance, for example `wizardButton.disabled = true` through a `@ViewChild`.
+
+These fields became accessors. This is source compatible unless a subclass redeclares one of them as a field:
+
+- `ClrWizard`: `stepnavAriaLabel`, `stepnavLayout`, `size`, `inPage`, `inPageFillContentArea`, `hideFooter`,
+  `_footerAlign`, `closable`, `_stopModalAnimations` and `_open`
+- `ClrWizardPage._id`, `ClrWizardTitle.headingLevel` and `ClrWizardPageTitle.headingLevel`
+- `ClrWizardButton`: `type`, `disabled` and `hidden`
+- `ClrWizardHeaderAction`: `title`, `_id` and `disabled`
+- `ClrWizardStepnav.label`
+
+`ClrWizard` no longer implements `DoCheck` and its constructor no longer takes `IterableDiffers`: it updates the
+navigation when its pages change. `ClrWizardStepnav` no longer implements `AfterViewInit`. A subclass that calls
+`super.ngDoCheck()`, `super.ngAfterViewInit()` or passes `IterableDiffers` to `super()` needs to drop it.
+
+The default `clrWizardStepnavAriaLabel` now follows `ClrCommonStringsService.localize()`, and a runtime change of
+`[clrWizardStepnavLayout]` now also updates the steps.
 
 ## Datagrid Filters (Addons)
 
@@ -260,6 +363,25 @@ providers: [provideAppfxDatagrid({ errorNotifiable: MyErrorNotifier })];
 
 `provideAppfxDatagrid()` also takes `strings`, a subclass of `DatagridStrings` that replaces the default strings.
 Providing `DatagridStrings` yourself still works.
+
+## Zoom level and OnPush (Addons)
+
+`ZoomLevelService` from `@clr/addons/a11y` has a new `level` signal. Components that render the zoom level read it,
+and fall back to `onChange` for a test double that has no `level`. `ZoomLevelServiceMock` from `@clr/addons/testing`
+provides both.
+
+The following members have been removed:
+
+- The `ZoomLevelService.onChange` setter. To fake zoom levels in tests, use `ZoomLevelServiceMock`.
+- The setters of `ZoomLevelIndicatorDirective.zoomLevel`, `DialogComponent.currentZoomLevel`,
+  `MenuComponent.currentZoomLevel` and `PropertyViewPropertyComponent.is4xZoomed`. The values follow `ZoomLevelService`.
+- The empty `ngOnInit` and `ngOnDestroy` of `ZoomLevelIndicatorDirective`, `DialogComponent` and
+  `PropertyViewPropertyComponent`. Remove `super.ngOnInit()` and `super.ngOnDestroy()` calls to them.
+- The unused first `ChangeDetectorRef` argument of the `DialogComponent` constructor.
+
+Inputs of the menu, spinner, toggle, error, certificate viewer and card container settings, and `MenuItem.hidden`, are
+now accessors, so values written from code render under OnPush. This is source compatible unless a subclass redeclares
+them as fields.
 
 ## Removed animation helpers
 

@@ -18,8 +18,8 @@ export class CalendarViewModel {
 
   constructor(
     public calendar: CalendarModel,
-    public selectedDay: DayModel | null | undefined,
-    public selectedEndDay: DayModel | null | undefined,
+    private readonly selectedDay: DayModel | null | undefined,
+    private readonly selectedEndDay: DayModel | null | undefined,
     private focusableDay: DayModel | null | undefined,
     private today: DayModel,
     public firstDayOfWeek: number,
@@ -42,24 +42,6 @@ export class CalendarViewModel {
     this.setFocusableFlag(this.focusableDay, false);
     this.setFocusableFlag(day, true);
     this.focusableDay = day;
-  }
-
-  /**
-   * Updates the selected day in the calendar
-   */
-  updateSelectedDay(day: DayModel | null | undefined): void {
-    this.setSelectedDay(this.selectedDay, false);
-    this.selectedDay = day;
-    this.setSelectedDay(day, true);
-  }
-
-  /**
-   * Updates the selected end day in the calendar
-   */
-  updateSelectedEndDay(day: DayModel | null | undefined): void {
-    this.setSelectedDay(this.selectedEndDay, false);
-    this.selectedEndDay = day;
-    this.setSelectedDay(day, true);
   }
 
   /**
@@ -105,7 +87,6 @@ export class CalendarViewModel {
 
     // Generate calendar view and initialize flags
     this._calendarView = this.generateCalendarView(prevMonthDayViews, this.currMonthDayViews, nextMonthDayViews);
-    this.initializeSelectedDay();
     this.initializeFocusableDay();
   }
 
@@ -123,7 +104,7 @@ export class CalendarViewModel {
    */
   private generateDayViewModels(days: DayModel[], isExcluded: boolean, isCurrentCalendar: boolean): DayViewModel[] {
     const dayViews: DayViewModel[] = days.map(day => {
-      return new DayViewModel(day, false, isExcluded, this.isDateExcluded(day), false, false);
+      return new DayViewModel(day, false, isExcluded, this.isDateExcluded(day), false);
     });
     if (isCurrentCalendar && this.calendar.isDayInCalendar(this.today)) {
       dayViews[this.today.date - 1].isTodaysDate = true;
@@ -174,14 +155,6 @@ export class CalendarViewModel {
   }
 
   /**
-   * Initialize the selected day if the day is in the calendar.
-   */
-  private initializeSelectedDay(): void {
-    this.setSelectedDay(this.selectedDay, true);
-    this.setSelectedDay(this.selectedEndDay, true);
-  }
-
-  /**
    * Initializes the focusable day if the day is in the calendar. If focusable day is not set, then
    * we check for the selected day. If selected day is not set then check if today is in the current
    * calendar. If not then just set the 15th of the current calendar month.
@@ -207,12 +180,6 @@ export class CalendarViewModel {
   private setFocusableFlag(day: DayModel | null | undefined, flag: boolean): void {
     if (day) {
       this.currMonthDayViews[day.date - 1].isFocusable = flag;
-    }
-  }
-
-  private setSelectedDay(day: DayModel | null | undefined, flag: boolean) {
-    if (day && this.isDayInCalendarView(day)) {
-      this.currMonthDayViews[day?.date - 1].isSelected = flag;
     }
   }
 }
