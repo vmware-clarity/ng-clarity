@@ -131,6 +131,20 @@ import { MyClarityModule } from './my-clarity.module';`;
       expect(tree.readText('/src/untouched.ts')).toBe(`export const a = 1;`);
     });
 
+    it('should move the ClrIcon that replaces a removed icon symbol off the root', () => {
+      const tree = new HostTree();
+      tree.create('/src/app.ts', `import { ClrIconModule, ClrModalModule } from '@clr/angular';`);
+      const logger = new logging.Logger('test');
+      const warnings: string[] = [];
+      logger.subscribe(entry => entry.level === 'warn' && warnings.push(entry.message));
+
+      migrate()(tree, { logger } as unknown as SchematicContext);
+
+      expect(tree.readText('/src/app.ts')).toBe(`import { ClrIcon } from '@clr/angular/icon';
+import { ClrModalModule } from '@clr/angular/modal';`);
+      expect(warnings).toEqual([]);
+    });
+
     it('should warn about files that still reference the root after the migration', () => {
       const tree = new HostTree();
       tree.create('/src/re-export.ts', `export * from '@clr/angular';`);

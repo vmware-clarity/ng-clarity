@@ -62,6 +62,9 @@ export function migrate(): Rule {
   return (tree: Tree, context: SchematicContext) => {
     context.logger.info('Running @clr/angular v19 migration...');
 
+    // First, so that the ClrIcon it puts in place of the removed icon symbols is then moved off the root.
+    migrateIcons()(tree, context);
+
     let updateCount = 0;
     visitFiles(tree, '**/*.ts', filePath => {
       const original = tree.read(filePath)?.toString('utf-8');
@@ -84,7 +87,5 @@ export function migrate(): Rule {
     });
 
     context.logger.info(`  ${updateCount} file(s) updated.`);
-
-    return migrateIcons()(tree, context);
   };
 }
