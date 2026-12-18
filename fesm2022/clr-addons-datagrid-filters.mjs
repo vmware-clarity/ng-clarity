@@ -2192,31 +2192,30 @@ var UsersFilterComponent = class UsersFilterComponent {
 	#selectedFilterCriteria;
 	#searchTermDebounceTime;
 	#destroy$;
-	constructor(fb, cdr, filterStrings, userService) {
+	constructor(fb, filterStrings, userService) {
 		this.fb = fb;
-		this.cdr = cdr;
 		this.filterStrings = filterStrings;
 		this.userService = userService;
 		this.filterCriteriaChange = new EventEmitter();
-		this.isLoading = false;
-		this.domains = [""];
-		this.allFetchedUsers = [];
-		this.visibleUsers = [];
-		this.selectedValues = /* @__PURE__ */ new Set();
+		this.isLoading = signal(false, ...ngDevMode ? [{ debugName: "isLoading" }] : /* istanbul ignore next */ []);
+		this.domains = signal([""], ...ngDevMode ? [{ debugName: "domains" }] : /* istanbul ignore next */ []);
+		this.errorRetrievingDomains = signal(void 0, ...ngDevMode ? [{ debugName: "errorRetrievingDomains" }] : /* istanbul ignore next */ []);
+		this.errorSearchingUsers = signal(void 0, ...ngDevMode ? [{ debugName: "errorSearchingUsers" }] : /* istanbul ignore next */ []);
+		this.allFetchedUsers = signal([], ...ngDevMode ? [{ debugName: "allFetchedUsers" }] : /* istanbul ignore next */ []);
+		this.visibleUsers = signal([], ...ngDevMode ? [{ debugName: "visibleUsers" }] : /* istanbul ignore next */ []);
+		this.hasMoreItems = computed(() => this.visibleUsers().length < this.allFetchedUsers().length, ...ngDevMode ? [{ debugName: "hasMoreItems" }] : /* istanbul ignore next */ []);
+		this.selectedValues = signal(/* @__PURE__ */ new Set(), ...ngDevMode ? [{ debugName: "selectedValues" }] : /* istanbul ignore next */ []);
 		this.#pageSize = 50;
 		this.#currentMaxShown = this.#pageSize;
 		this.#selectedFilterCriteria = new PropertyFilter();
 		this.#searchTermDebounceTime = 200;
 		this.#destroy$ = new Subject();
 		this.selectionValidator = () => {
-			return this.selectedValues.size > 0 ? null : { required: true };
+			return this.selectedValues().size > 0 ? null : { required: true };
 		};
 	}
 	get optionsFormArray() {
 		return this.usersSelectionForm?.get("options");
-	}
-	get hasMoreItems() {
-		return this.visibleUsers.length < this.allFetchedUsers.length;
 	}
 	trackByOperator(_index, operator) {
 		return operator;
@@ -2254,9 +2253,14 @@ var UsersFilterComponent = class UsersFilterComponent {
 		this.rebuildCheckboxList();
 	}
 	onOptionChange(index) {
-		const user = this.visibleUsers[index];
-		if (this.optionsFormArray.at(index).value) this.selectedValues.add(user);
-		else this.selectedValues.delete(user);
+		const user = this.visibleUsers()[index];
+		const isChecked = this.optionsFormArray.at(index).value;
+		this.selectedValues.update((selected) => {
+			const next = new Set(selected);
+			if (isChecked) next.add(user);
+			else next.delete(user);
+			return next;
+		});
 		this.updateSelectAllState();
 		this.usersSelectionForm.updateValueAndValidity();
 	}
@@ -2265,9 +2269,13 @@ var UsersFilterComponent = class UsersFilterComponent {
 		this.optionsFormArray.controls.forEach((ctrl) => {
 			ctrl.setValue(selectAllValue, { emitEvent: false });
 		});
-		this.visibleUsers.forEach((user) => {
-			if (selectAllValue) this.selectedValues.add(user);
-			else this.selectedValues.delete(user);
+		this.selectedValues.update((selected) => {
+			const next = new Set(selected);
+			this.visibleUsers().forEach((user) => {
+				if (selectAllValue) next.add(user);
+				else next.delete(user);
+			});
+			return next;
 		});
 		this.usersSelectionForm.updateValueAndValidity();
 	}
@@ -2277,13 +2285,12 @@ var UsersFilterComponent = class UsersFilterComponent {
 	handleError(error, errorType) {
 		if (errorType === ErrorType.USER_SEARCH) {
 			console.error("Error searching users: ", error);
-			this.errorSearchingUsers = this.filterStrings.errorSearchingUsers;
+			this.errorSearchingUsers.set(this.filterStrings.errorSearchingUsers);
 		} else if (errorType === ErrorType.DOMAIN) {
 			console.error("Error loading domains: ", error);
-			this.errorRetrievingDomains = this.filterStrings.errorLoadingDomains;
+			this.errorRetrievingDomains.set(this.filterStrings.errorLoadingDomains);
 		}
-		this.isLoading = false;
-		this.cdr.markForCheck();
+		this.isLoading.set(false);
 		if (errorType === ErrorType.DOMAIN) return of([]);
 		else {
 			const searchValue = this.usersSelectionForm.get("searchTerm")?.value;
@@ -2291,28 +2298,26 @@ var UsersFilterComponent = class UsersFilterComponent {
 		}
 	}
 	showLoading() {
-		this.isLoading = true;
-		this.cdr.markForCheck();
+		this.isLoading.set(true);
 	}
 	hideLoading() {
-		this.isLoading = false;
-		this.cdr.markForCheck();
+		this.isLoading.set(false);
 	}
 	onCancelButtonClick() {
 		this.filterCriteriaChange.emit();
 	}
 	onApplyButtonClick() {
 		const comparisonOperator = this.usersSelectionForm.get("userOperator")?.value || ComparisonOperator.Equals;
-		this.#selectedFilterCriteria.criteria = Array.from(this.selectedValues).map((userValue) => this.createUserPropertyPredicate(userValue, comparisonOperator));
+		this.#selectedFilterCriteria.criteria = Array.from(this.selectedValues()).map((userValue) => this.createUserPropertyPredicate(userValue, comparisonOperator));
 		this.#selectedFilterCriteria.operator = comparisonOperator === ComparisonOperator.Equals ? LogicalOperator.Or : LogicalOperator.And;
 		this.filterCriteriaChange.emit(this.#selectedFilterCriteria);
 	}
 	setupListeners() {
 		this.usersSelectionForm.get("searchTerm")?.valueChanges.pipe(takeUntil(this.#destroy$), tap(() => {
 			this.showLoading();
-			this.errorSearchingUsers = void 0;
+			this.errorSearchingUsers.set(void 0);
 		}), debounceTime(this.#searchTermDebounceTime), switchMap((term) => this.fetchUsers(term).pipe(catchError((error) => this.handleError(error, ErrorType.USER_SEARCH)))), tap((results) => {
-			this.allFetchedUsers = results;
+			this.allFetchedUsers.set(results);
 			this.resetPagination();
 			this.rebuildCheckboxList();
 			this.hideLoading();
@@ -2328,9 +2333,10 @@ var UsersFilterComponent = class UsersFilterComponent {
 	loadDomains() {
 		this.showLoading();
 		this.userService.getDomains().pipe(takeUntil(this.#destroy$), catchError((error) => this.handleError(error, ErrorType.DOMAIN))).subscribe((domains) => {
-			this.domains = domains;
+			this.domains.set(domains);
 			const currentDomain = this.usersSelectionForm.get("domain")?.value;
 			if (domains.length > 0 && !currentDomain) this.usersSelectionForm.get("domain")?.setValue(domains[0]);
+			else this.hideLoading();
 		});
 	}
 	resetPagination() {
@@ -2350,49 +2356,51 @@ var UsersFilterComponent = class UsersFilterComponent {
 		const initialOp = this.propertyFilter.operator === LogicalOperator.And ? ComparisonOperator.DoesNotEqual : ComparisonOperator.Equals;
 		this.usersSelectionForm.get("userOperator")?.setValue(initialOp, { emitEvent: false });
 		const users = this.propertyFilter.criteria?.map((c) => c.value) || [];
-		this.selectedValues = new Set(users);
+		this.selectedValues.set(new Set(users));
 		this.usersSelectionForm.updateValueAndValidity();
 	}
 	rebuildCheckboxList() {
-		const slicedUsers = this.allFetchedUsers.slice(0, this.#currentMaxShown);
-		this.visibleUsers = [];
+		const slicedUsers = this.allFetchedUsers().slice(0, this.#currentMaxShown);
+		const visibleUsers = [];
 		const visibleUsersSet = /* @__PURE__ */ new Set();
 		const searchTerm = this.usersSelectionForm.get("searchTerm")?.value;
+		const selectedValues = this.selectedValues();
 		let searchTermMatchCustomUser = false;
 		if (searchTerm) {
-			this.selectedValues.forEach((user) => {
+			selectedValues.forEach((user) => {
 				if (user.toLocaleLowerCase().includes(searchTerm.toLocaleLowerCase())) {
-					this.visibleUsers.push(user);
+					visibleUsers.push(user);
 					visibleUsersSet.add(user);
 				}
 				if (user === searchTerm) searchTermMatchCustomUser = true;
 			});
 			if (!searchTermMatchCustomUser) {
-				this.visibleUsers.push(searchTerm);
+				visibleUsers.push(searchTerm);
 				visibleUsersSet.add(searchTerm);
 			}
-		} else this.selectedValues.forEach((user) => {
+		} else selectedValues.forEach((user) => {
 			if (!visibleUsersSet.has(user)) {
-				this.visibleUsers.push(user);
+				visibleUsers.push(user);
 				visibleUsersSet.add(user);
 			}
 		});
-		slicedUsers.filter((user) => !visibleUsersSet.has(user)).forEach((filteredUser) => this.visibleUsers.push(filteredUser));
+		slicedUsers.filter((user) => !visibleUsersSet.has(user)).forEach((filteredUser) => visibleUsers.push(filteredUser));
 		const optionsArr = this.optionsFormArray;
 		optionsArr.clear();
-		this.visibleUsers.forEach((user) => {
-			const isSelected = this.selectedValues.has(user);
+		visibleUsers.forEach((user) => {
+			const isSelected = selectedValues.has(user);
 			optionsArr.push(new FormControl(isSelected));
 		});
+		this.visibleUsers.set(visibleUsers);
 		this.updateSelectAllState();
-		this.cdr.markForCheck();
 	}
 	updateSelectAllState() {
-		if (this.visibleUsers.length === 0) {
+		const visibleUsers = this.visibleUsers();
+		if (visibleUsers.length === 0) {
 			this.usersSelectionForm.get("selectAll")?.setValue(false, { emitEvent: false });
 			return;
 		}
-		const allVisibleSelected = this.visibleUsers.every((u) => this.selectedValues.has(u));
+		const allVisibleSelected = visibleUsers.every((u) => this.selectedValues().has(u));
 		this.usersSelectionForm.get("selectAll")?.setValue(allVisibleSelected, { emitEvent: false });
 	}
 	createUserPropertyPredicate(value, comparisonOperator) {
@@ -2410,7 +2418,6 @@ var UsersFilterComponent = class UsersFilterComponent {
 			type: UsersFilterComponent,
 			deps: [
 				{ token: FormBuilder },
-				{ token: ChangeDetectorRef },
 				{ token: DatagridFiltersStrings },
 				{ token: DatagridFiltersUserService }
 			],
@@ -2431,7 +2438,7 @@ var UsersFilterComponent = class UsersFilterComponent {
 			outputs: { filterCriteriaChange: "filterCriteriaChange" },
 			usesOnChanges: true,
 			ngImport: i0,
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<appfx-filter-form\n  [formGroup]=\"usersSelectionForm\"\n  [valid]=\"usersSelectionForm.valid\"\n  (cancel)=\"onCancelButtonClick()\"\n  (apply)=\"onApplyButtonClick()\"\n>\n  <div class=\"filter-field-row\">\n    <ng-content select=\"[filterField]\"></ng-content>\n  </div>\n  <ng-content select=\"[filterActions]\" ngProjectAs=\"[filterActions]\"></ng-content>\n  <div class=\"user-filter-wrapper filter-scroll-region\">\n    <div *ngIf=\"isLoading\" class=\"loading-overlay\">\n      <div class=\"loading-content\">\n        <clr-spinner clrMedium>{{ filterStrings.loading }}</clr-spinner>\n      </div>\n    </div>\n    <div class=\"filter-condition-row\">\n      <clr-select-container class=\"user-filter-select\">\n        <label class=\"clr-sr-only\">\n          {{ filterStrings.operatorLabel }}\n        </label>\n        <select clrSelect formControlName=\"userOperator\">\n          <option\n            *ngFor=\"let operator of filterProperty.supportedOperators; trackBy: trackByOperator\"\n            [ngValue]=\"operator\"\n          >\n            {{ filterStrings.getOperatorDisplayName(operator) }}\n          </option>\n        </select>\n      </clr-select-container>\n    </div>\n\n    <!-- The domain narrows the user search; it is not part of the condition, so it has its own labelled row. -->\n    <div *ngIf=\"domains && domains.length > 0\" class=\"filter-condition-row\" data-test-id=\"user-domain\">\n      <clr-select-container class=\"user-filter-select\">\n        <label>{{ filterStrings.domain }}</label>\n        <select clrSelect name=\"domain\" formControlName=\"domain\">\n          <option *ngFor=\"let domain of domains; trackBy: trackByDomain\" [value]=\"domain\">\n            {{ domain }}\n          </option>\n        </select>\n      </clr-select-container>\n    </div>\n\n    <!-- User -->\n    <label class=\"clr-control-label text-left mt-compact\">\n      {{ filterStrings.user }}\n    </label>\n\n    <clr-input-container cds-layout=\"m-t:xs\">\n      <label class=\"clr-sr-only\">{{ filterStrings.searchPlaceholder }}</label>\n      <input clrInput type=\"text\" [placeholder]=\"filterStrings.searchPlaceholder\" formControlName=\"searchTerm\" />\n      <clr-icon shape=\"search\" clrInputPrefix></clr-icon>\n      <clr-icon\n        *ngIf=\"usersSelectionForm.get('searchTerm')?.value\"\n        shape=\"window-close\"\n        clrInputSuffix\n        (click)=\"clearSearch()\"\n      ></clr-icon>\n    </clr-input-container>\n\n    <div cds-layout=\"m-t:xs m-l:xxs\" class=\"selection-counter\">\n      <span *ngIf=\"selectedValues.size > 0\" class=\"clr-subtext\" cds-text=\"body medium\">\n        {{ filterStrings.formatString(filterStrings.elementsSelectedFormat, [selectedValues.size.toString()]) }}\n      </span>\n    </div>\n\n    <div cds-layout=\"m-t:xs\" class=\"filter-options\">\n      <clr-checkbox-container class=\"enum-options\">\n        <clr-checkbox-wrapper *ngIf=\"visibleUsers.length > 0\" cds-layout=\"m-b:xs\">\n          <input type=\"checkbox\" clrCheckbox formControlName=\"selectAll\" (change)=\"onSelectAllChange()\" />\n          <label>\n            {{ usersSelectionForm.get('searchTerm')?.value ? filterStrings.allSearchResults : filterStrings.selectAll }}\n          </label>\n        </clr-checkbox-wrapper>\n\n        <clr-checkbox-wrapper *ngFor=\"let user of visibleUsers; let i = index\">\n          <input\n            type=\"checkbox\"\n            clrCheckbox\n            [formControl]=\"$any(optionsFormArray.at(i))\"\n            (change)=\"onOptionChange(i)\"\n          />\n          <label>\n            {{ user }}\n          </label>\n        </clr-checkbox-wrapper>\n      </clr-checkbox-container>\n\n      <!-- At the end of the scrolling list, so it shows once the user reaches the last loaded user. -->\n      <button\n        *ngIf=\"hasMoreItems\"\n        type=\"button\"\n        class=\"btn btn-link user-load-more\"\n        data-test-id=\"load-more\"\n        (click)=\"loadMore($event)\"\n      >\n        {{ filterStrings.loadMore }}\n      </button>\n\n      <div *ngIf=\"errorSearchingUsers\" class=\"clr-subtext clr-error error\">\n        {{ errorSearchingUsers }}\n      </div>\n\n      <div *ngIf=\"errorRetrievingDomains\" class=\"clr-subtext clr-error error\">\n        {{ errorRetrievingDomains }}\n      </div>\n    </div>\n  </div>\n</appfx-filter-form>\n",
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<appfx-filter-form\n  [formGroup]=\"usersSelectionForm\"\n  [valid]=\"usersSelectionForm.valid\"\n  (cancel)=\"onCancelButtonClick()\"\n  (apply)=\"onApplyButtonClick()\"\n>\n  <div class=\"filter-field-row\">\n    <ng-content select=\"[filterField]\"></ng-content>\n  </div>\n  <ng-content select=\"[filterActions]\" ngProjectAs=\"[filterActions]\"></ng-content>\n  <div class=\"user-filter-wrapper filter-scroll-region\">\n    <div *ngIf=\"isLoading()\" class=\"loading-overlay\">\n      <div class=\"loading-content\">\n        <clr-spinner clrMedium>{{ filterStrings.loading }}</clr-spinner>\n      </div>\n    </div>\n    <div class=\"filter-condition-row\">\n      <clr-select-container class=\"user-filter-select\">\n        <label class=\"clr-sr-only\">\n          {{ filterStrings.operatorLabel }}\n        </label>\n        <select clrSelect formControlName=\"userOperator\">\n          <option\n            *ngFor=\"let operator of filterProperty.supportedOperators; trackBy: trackByOperator\"\n            [ngValue]=\"operator\"\n          >\n            {{ filterStrings.getOperatorDisplayName(operator) }}\n          </option>\n        </select>\n      </clr-select-container>\n    </div>\n\n    <!-- The domain narrows the user search; it is not part of the condition, so it has its own labelled row. -->\n    <div *ngIf=\"domains().length > 0\" class=\"filter-condition-row\" data-test-id=\"user-domain\">\n      <clr-select-container class=\"user-filter-select\">\n        <label>{{ filterStrings.domain }}</label>\n        <select clrSelect name=\"domain\" formControlName=\"domain\">\n          <option *ngFor=\"let domain of domains(); trackBy: trackByDomain\" [value]=\"domain\">\n            {{ domain }}\n          </option>\n        </select>\n      </clr-select-container>\n    </div>\n\n    <!-- User -->\n    <label class=\"clr-control-label text-left mt-compact\">\n      {{ filterStrings.user }}\n    </label>\n\n    <clr-input-container cds-layout=\"m-t:xs\">\n      <label class=\"clr-sr-only\">{{ filterStrings.searchPlaceholder }}</label>\n      <input clrInput type=\"text\" [placeholder]=\"filterStrings.searchPlaceholder\" formControlName=\"searchTerm\" />\n      <clr-icon shape=\"search\" clrInputPrefix></clr-icon>\n      <clr-icon\n        *ngIf=\"usersSelectionForm.get('searchTerm')?.value\"\n        shape=\"window-close\"\n        clrInputSuffix\n        (click)=\"clearSearch()\"\n      ></clr-icon>\n    </clr-input-container>\n\n    <div cds-layout=\"m-t:xs m-l:xxs\" class=\"selection-counter\">\n      <span *ngIf=\"selectedValues().size > 0\" class=\"clr-subtext\" cds-text=\"body medium\">\n        {{ filterStrings.formatString(filterStrings.elementsSelectedFormat, [selectedValues().size.toString()]) }}\n      </span>\n    </div>\n\n    <div cds-layout=\"m-t:xs\" class=\"filter-options\">\n      <clr-checkbox-container class=\"enum-options\">\n        <clr-checkbox-wrapper *ngIf=\"visibleUsers().length > 0\" cds-layout=\"m-b:xs\">\n          <input type=\"checkbox\" clrCheckbox formControlName=\"selectAll\" (change)=\"onSelectAllChange()\" />\n          <label>\n            {{ usersSelectionForm.get('searchTerm')?.value ? filterStrings.allSearchResults : filterStrings.selectAll }}\n          </label>\n        </clr-checkbox-wrapper>\n\n        <clr-checkbox-wrapper *ngFor=\"let user of visibleUsers(); let i = index\">\n          <input\n            type=\"checkbox\"\n            clrCheckbox\n            [formControl]=\"$any(optionsFormArray.at(i))\"\n            (change)=\"onOptionChange(i)\"\n          />\n          <label>\n            {{ user }}\n          </label>\n        </clr-checkbox-wrapper>\n      </clr-checkbox-container>\n\n      <!-- At the end of the scrolling list, so it shows once the user reaches the last loaded user. -->\n      <button\n        *ngIf=\"hasMoreItems()\"\n        type=\"button\"\n        class=\"btn btn-link user-load-more\"\n        data-test-id=\"load-more\"\n        (click)=\"loadMore($event)\"\n      >\n        {{ filterStrings.loadMore }}\n      </button>\n\n      <div *ngIf=\"errorSearchingUsers()\" class=\"clr-subtext clr-error error\">\n        {{ errorSearchingUsers() }}\n      </div>\n\n      <div *ngIf=\"errorRetrievingDomains()\" class=\"clr-subtext clr-error error\">\n        {{ errorRetrievingDomains() }}\n      </div>\n    </div>\n  </div>\n</appfx-filter-form>\n",
 			styles: [
 				".user-filter-wrapper{display:flex;flex-direction:column;min-height:0}.user-filter-wrapper>*{flex-shrink:0}.user-filter-wrapper>.filter-options{flex-shrink:1;min-height:0;overflow-y:auto}.user-filter-select{flex:1 1 auto}.user-load-more{margin:var(--clr-base-vertical-offset-xs) 0 0}\n",
 				".form-compact{padding:0;text-align:left;font-weight:400}.form-control-compact{margin-top:var(--clr-base-vertical-offset-xs)}.btn-compact{min-width:var(--clr-base-row-height-s);padding:0 var(--clr-base-horizontal-offset-s);margin:0}.mt-compact{margin-top:var(--clr-base-vertical-offset-l)}.filter-options{padding:var(--cds-global-space-4);margin-inline:calc(-1 * var(--cds-global-space-4));margin-bottom:calc(-1 * var(--cds-global-space-4));scroll-padding:var(--cds-global-space-4)}:host-context(.zoom2x,.zoom4x) .form-max-height{max-height:8rem;overflow-y:auto;padding:var(--cds-global-space-4);margin:calc(-1 * var(--cds-global-space-4));scroll-padding:var(--cds-global-space-4)}:host-context(.zoom2x,.zoom4x) .filter-options{overflow-y:visible}select{max-width:18rem;text-overflow:ellipsis}.filter-popover{width:min(360px,100vw - 2 * var(--clr-base-horizontal-offset-l));min-width:min(320px,100vw - 2 * var(--clr-base-horizontal-offset-l));max-width:min(360px,100vw - 2 * var(--clr-base-horizontal-offset-l));max-height:400px;display:flex;flex-direction:column;overflow:hidden;padding:var(--clr-base-vertical-offset-l) var(--clr-base-horizontal-offset-l);background:var(--cds-alias-object-container-background);border:var(--cds-alias-object-border-width-100) solid var(--cds-alias-object-border-color);border-radius:var(--clr-base-border-radius-s);box-shadow:var(--cds-alias-object-shadow-200)}.filter-popover>*{display:flex;flex-direction:column;min-height:0}.filter-field{flex:1 1 auto;min-width:0;width:100%;margin-top:0}:host ::ng-deep .filter-field .clr-control-container,:host ::ng-deep .filter-field clr-combobox,:host ::ng-deep .filter-field .clr-combobox-wrapper{width:100%;min-width:0}:host ::ng-deep .filter-field clr-combobox{display:block}:host ::ng-deep .filter-field .clr-combobox-wrapper{display:flex}.loading-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:var(--clr-datagrid-loading-background);display:flex;align-items:center;justify-content:center;z-index:10}.loading-content{display:flex;flex-direction:column;align-items:center;gap:var(--clr-base-gap-s)}\n",
@@ -2604,7 +2611,7 @@ var UsersFilterComponent = class UsersFilterComponent {
 					outputs: ["cancel", "apply"]
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -2618,8 +2625,8 @@ i0.ɵɵngDeclareClassMetadata({
 		args: [{
 			selector: "appfx-users-filter",
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<appfx-filter-form\n  [formGroup]=\"usersSelectionForm\"\n  [valid]=\"usersSelectionForm.valid\"\n  (cancel)=\"onCancelButtonClick()\"\n  (apply)=\"onApplyButtonClick()\"\n>\n  <div class=\"filter-field-row\">\n    <ng-content select=\"[filterField]\"></ng-content>\n  </div>\n  <ng-content select=\"[filterActions]\" ngProjectAs=\"[filterActions]\"></ng-content>\n  <div class=\"user-filter-wrapper filter-scroll-region\">\n    <div *ngIf=\"isLoading\" class=\"loading-overlay\">\n      <div class=\"loading-content\">\n        <clr-spinner clrMedium>{{ filterStrings.loading }}</clr-spinner>\n      </div>\n    </div>\n    <div class=\"filter-condition-row\">\n      <clr-select-container class=\"user-filter-select\">\n        <label class=\"clr-sr-only\">\n          {{ filterStrings.operatorLabel }}\n        </label>\n        <select clrSelect formControlName=\"userOperator\">\n          <option\n            *ngFor=\"let operator of filterProperty.supportedOperators; trackBy: trackByOperator\"\n            [ngValue]=\"operator\"\n          >\n            {{ filterStrings.getOperatorDisplayName(operator) }}\n          </option>\n        </select>\n      </clr-select-container>\n    </div>\n\n    <!-- The domain narrows the user search; it is not part of the condition, so it has its own labelled row. -->\n    <div *ngIf=\"domains && domains.length > 0\" class=\"filter-condition-row\" data-test-id=\"user-domain\">\n      <clr-select-container class=\"user-filter-select\">\n        <label>{{ filterStrings.domain }}</label>\n        <select clrSelect name=\"domain\" formControlName=\"domain\">\n          <option *ngFor=\"let domain of domains; trackBy: trackByDomain\" [value]=\"domain\">\n            {{ domain }}\n          </option>\n        </select>\n      </clr-select-container>\n    </div>\n\n    <!-- User -->\n    <label class=\"clr-control-label text-left mt-compact\">\n      {{ filterStrings.user }}\n    </label>\n\n    <clr-input-container cds-layout=\"m-t:xs\">\n      <label class=\"clr-sr-only\">{{ filterStrings.searchPlaceholder }}</label>\n      <input clrInput type=\"text\" [placeholder]=\"filterStrings.searchPlaceholder\" formControlName=\"searchTerm\" />\n      <clr-icon shape=\"search\" clrInputPrefix></clr-icon>\n      <clr-icon\n        *ngIf=\"usersSelectionForm.get('searchTerm')?.value\"\n        shape=\"window-close\"\n        clrInputSuffix\n        (click)=\"clearSearch()\"\n      ></clr-icon>\n    </clr-input-container>\n\n    <div cds-layout=\"m-t:xs m-l:xxs\" class=\"selection-counter\">\n      <span *ngIf=\"selectedValues.size > 0\" class=\"clr-subtext\" cds-text=\"body medium\">\n        {{ filterStrings.formatString(filterStrings.elementsSelectedFormat, [selectedValues.size.toString()]) }}\n      </span>\n    </div>\n\n    <div cds-layout=\"m-t:xs\" class=\"filter-options\">\n      <clr-checkbox-container class=\"enum-options\">\n        <clr-checkbox-wrapper *ngIf=\"visibleUsers.length > 0\" cds-layout=\"m-b:xs\">\n          <input type=\"checkbox\" clrCheckbox formControlName=\"selectAll\" (change)=\"onSelectAllChange()\" />\n          <label>\n            {{ usersSelectionForm.get('searchTerm')?.value ? filterStrings.allSearchResults : filterStrings.selectAll }}\n          </label>\n        </clr-checkbox-wrapper>\n\n        <clr-checkbox-wrapper *ngFor=\"let user of visibleUsers; let i = index\">\n          <input\n            type=\"checkbox\"\n            clrCheckbox\n            [formControl]=\"$any(optionsFormArray.at(i))\"\n            (change)=\"onOptionChange(i)\"\n          />\n          <label>\n            {{ user }}\n          </label>\n        </clr-checkbox-wrapper>\n      </clr-checkbox-container>\n\n      <!-- At the end of the scrolling list, so it shows once the user reaches the last loaded user. -->\n      <button\n        *ngIf=\"hasMoreItems\"\n        type=\"button\"\n        class=\"btn btn-link user-load-more\"\n        data-test-id=\"load-more\"\n        (click)=\"loadMore($event)\"\n      >\n        {{ filterStrings.loadMore }}\n      </button>\n\n      <div *ngIf=\"errorSearchingUsers\" class=\"clr-subtext clr-error error\">\n        {{ errorSearchingUsers }}\n      </div>\n\n      <div *ngIf=\"errorRetrievingDomains\" class=\"clr-subtext clr-error error\">\n        {{ errorRetrievingDomains }}\n      </div>\n    </div>\n  </div>\n</appfx-filter-form>\n",
+			changeDetection: ChangeDetectionStrategy.OnPush,
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<appfx-filter-form\n  [formGroup]=\"usersSelectionForm\"\n  [valid]=\"usersSelectionForm.valid\"\n  (cancel)=\"onCancelButtonClick()\"\n  (apply)=\"onApplyButtonClick()\"\n>\n  <div class=\"filter-field-row\">\n    <ng-content select=\"[filterField]\"></ng-content>\n  </div>\n  <ng-content select=\"[filterActions]\" ngProjectAs=\"[filterActions]\"></ng-content>\n  <div class=\"user-filter-wrapper filter-scroll-region\">\n    <div *ngIf=\"isLoading()\" class=\"loading-overlay\">\n      <div class=\"loading-content\">\n        <clr-spinner clrMedium>{{ filterStrings.loading }}</clr-spinner>\n      </div>\n    </div>\n    <div class=\"filter-condition-row\">\n      <clr-select-container class=\"user-filter-select\">\n        <label class=\"clr-sr-only\">\n          {{ filterStrings.operatorLabel }}\n        </label>\n        <select clrSelect formControlName=\"userOperator\">\n          <option\n            *ngFor=\"let operator of filterProperty.supportedOperators; trackBy: trackByOperator\"\n            [ngValue]=\"operator\"\n          >\n            {{ filterStrings.getOperatorDisplayName(operator) }}\n          </option>\n        </select>\n      </clr-select-container>\n    </div>\n\n    <!-- The domain narrows the user search; it is not part of the condition, so it has its own labelled row. -->\n    <div *ngIf=\"domains().length > 0\" class=\"filter-condition-row\" data-test-id=\"user-domain\">\n      <clr-select-container class=\"user-filter-select\">\n        <label>{{ filterStrings.domain }}</label>\n        <select clrSelect name=\"domain\" formControlName=\"domain\">\n          <option *ngFor=\"let domain of domains(); trackBy: trackByDomain\" [value]=\"domain\">\n            {{ domain }}\n          </option>\n        </select>\n      </clr-select-container>\n    </div>\n\n    <!-- User -->\n    <label class=\"clr-control-label text-left mt-compact\">\n      {{ filterStrings.user }}\n    </label>\n\n    <clr-input-container cds-layout=\"m-t:xs\">\n      <label class=\"clr-sr-only\">{{ filterStrings.searchPlaceholder }}</label>\n      <input clrInput type=\"text\" [placeholder]=\"filterStrings.searchPlaceholder\" formControlName=\"searchTerm\" />\n      <clr-icon shape=\"search\" clrInputPrefix></clr-icon>\n      <clr-icon\n        *ngIf=\"usersSelectionForm.get('searchTerm')?.value\"\n        shape=\"window-close\"\n        clrInputSuffix\n        (click)=\"clearSearch()\"\n      ></clr-icon>\n    </clr-input-container>\n\n    <div cds-layout=\"m-t:xs m-l:xxs\" class=\"selection-counter\">\n      <span *ngIf=\"selectedValues().size > 0\" class=\"clr-subtext\" cds-text=\"body medium\">\n        {{ filterStrings.formatString(filterStrings.elementsSelectedFormat, [selectedValues().size.toString()]) }}\n      </span>\n    </div>\n\n    <div cds-layout=\"m-t:xs\" class=\"filter-options\">\n      <clr-checkbox-container class=\"enum-options\">\n        <clr-checkbox-wrapper *ngIf=\"visibleUsers().length > 0\" cds-layout=\"m-b:xs\">\n          <input type=\"checkbox\" clrCheckbox formControlName=\"selectAll\" (change)=\"onSelectAllChange()\" />\n          <label>\n            {{ usersSelectionForm.get('searchTerm')?.value ? filterStrings.allSearchResults : filterStrings.selectAll }}\n          </label>\n        </clr-checkbox-wrapper>\n\n        <clr-checkbox-wrapper *ngFor=\"let user of visibleUsers(); let i = index\">\n          <input\n            type=\"checkbox\"\n            clrCheckbox\n            [formControl]=\"$any(optionsFormArray.at(i))\"\n            (change)=\"onOptionChange(i)\"\n          />\n          <label>\n            {{ user }}\n          </label>\n        </clr-checkbox-wrapper>\n      </clr-checkbox-container>\n\n      <!-- At the end of the scrolling list, so it shows once the user reaches the last loaded user. -->\n      <button\n        *ngIf=\"hasMoreItems()\"\n        type=\"button\"\n        class=\"btn btn-link user-load-more\"\n        data-test-id=\"load-more\"\n        (click)=\"loadMore($event)\"\n      >\n        {{ filterStrings.loadMore }}\n      </button>\n\n      <div *ngIf=\"errorSearchingUsers()\" class=\"clr-subtext clr-error error\">\n        {{ errorSearchingUsers() }}\n      </div>\n\n      <div *ngIf=\"errorRetrievingDomains()\" class=\"clr-subtext clr-error error\">\n        {{ errorRetrievingDomains() }}\n      </div>\n    </div>\n  </div>\n</appfx-filter-form>\n",
 			styles: [
 				".user-filter-wrapper{display:flex;flex-direction:column;min-height:0}.user-filter-wrapper>*{flex-shrink:0}.user-filter-wrapper>.filter-options{flex-shrink:1;min-height:0;overflow-y:auto}.user-filter-select{flex:1 1 auto}.user-load-more{margin:var(--clr-base-vertical-offset-xs) 0 0}\n",
 				".form-compact{padding:0;text-align:left;font-weight:400}.form-control-compact{margin-top:var(--clr-base-vertical-offset-xs)}.btn-compact{min-width:var(--clr-base-row-height-s);padding:0 var(--clr-base-horizontal-offset-s);margin:0}.mt-compact{margin-top:var(--clr-base-vertical-offset-l)}.filter-options{padding:var(--cds-global-space-4);margin-inline:calc(-1 * var(--cds-global-space-4));margin-bottom:calc(-1 * var(--cds-global-space-4));scroll-padding:var(--cds-global-space-4)}:host-context(.zoom2x,.zoom4x) .form-max-height{max-height:8rem;overflow-y:auto;padding:var(--cds-global-space-4);margin:calc(-1 * var(--cds-global-space-4));scroll-padding:var(--cds-global-space-4)}:host-context(.zoom2x,.zoom4x) .filter-options{overflow-y:visible}select{max-width:18rem;text-overflow:ellipsis}.filter-popover{width:min(360px,100vw - 2 * var(--clr-base-horizontal-offset-l));min-width:min(320px,100vw - 2 * var(--clr-base-horizontal-offset-l));max-width:min(360px,100vw - 2 * var(--clr-base-horizontal-offset-l));max-height:400px;display:flex;flex-direction:column;overflow:hidden;padding:var(--clr-base-vertical-offset-l) var(--clr-base-horizontal-offset-l);background:var(--cds-alias-object-container-background);border:var(--cds-alias-object-border-width-100) solid var(--cds-alias-object-border-color);border-radius:var(--clr-base-border-radius-s);box-shadow:var(--cds-alias-object-shadow-200)}.filter-popover>*{display:flex;flex-direction:column;min-height:0}.filter-field{flex:1 1 auto;min-width:0;width:100%;margin-top:0}:host ::ng-deep .filter-field .clr-control-container,:host ::ng-deep .filter-field clr-combobox,:host ::ng-deep .filter-field .clr-combobox-wrapper{width:100%;min-width:0}:host ::ng-deep .filter-field clr-combobox{display:block}:host ::ng-deep .filter-field .clr-combobox-wrapper{display:flex}.loading-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:var(--clr-datagrid-loading-background);display:flex;align-items:center;justify-content:center;z-index:10}.loading-content{display:flex;flex-direction:column;align-items:center;gap:var(--clr-base-gap-s)}\n",
@@ -2629,7 +2636,6 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [
 		{ type: FormBuilder },
-		{ type: ChangeDetectorRef },
 		{ type: DatagridFiltersStrings },
 		{ type: DatagridFiltersUserService }
 	],

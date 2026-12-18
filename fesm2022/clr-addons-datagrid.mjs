@@ -1,9 +1,9 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Directive, ElementRef, EventEmitter, Host, HostBinding, HostListener, Inject, Injectable, InjectionToken, Input, NgModule, Optional, Output, Pipe, Renderer2, ViewChild, ViewChildren, ViewContainerRef, forwardRef, isDevMode, makeEnvironmentProviders, signal } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Directive, ElementRef, EventEmitter, Host, HostBinding, HostListener, Inject, Injectable, InjectionToken, Input, NgModule, Optional, Output, Pipe, Renderer2, ViewChild, ViewChildren, ViewContainerRef, afterRenderEffect, forwardRef, isDevMode, makeEnvironmentProviders, signal } from "@angular/core";
 import * as i1 from "@clr/addons/a11y";
 import { AppfxA11yModule, ElementResizeService, ZoomLevel, ZoomLevelService } from "@clr/addons/a11y";
-import { BehaviorSubject, Subject, Subscription, asyncScheduler, combineLatest, interval, map } from "rxjs";
-import { debounce, filter, first, observeOn, takeUntil } from "rxjs/operators";
+import { BehaviorSubject, Subject, Subscription, combineLatest, interval, map } from "rxjs";
+import { debounce, filter, first, takeUntil } from "rxjs/operators";
 import * as i1$3 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, angleDoubleIcon, angleIcon, banIcon, dragHandleIcon, plusIcon } from "@clr/angular/icon";
 import * as i2$2 from "@clr/angular/popover/dropdown";
@@ -1030,19 +1030,24 @@ i0.ɵɵngDeclareClassMetadata({
 	}
 });
 var DatagridFilterComponent = class DatagridFilterComponent {
+	#value;
 	constructor(dgStrings, popoverService) {
 		this.dgStrings = dgStrings;
-		this.popoverService = popoverService;
 		this.filterValueChange = new EventEmitter();
 		this.changes = new Subject();
+		this.#value = signal("", ...ngDevMode ? [{ debugName: "#value" }] : /* istanbul ignore next */ []);
+		afterRenderEffect(() => {
+			if (popoverService.open) this.input?.nativeElement.focus();
+		});
+	}
+	get value() {
+		return this.#value();
+	}
+	set value(value) {
+		this.#value.set(value);
 	}
 	ngOnInit() {
 		this.value = this.filterValue || "";
-	}
-	ngAfterViewInit() {
-		this.popoverService.openChange.pipe(observeOn(asyncScheduler)).subscribe((openChange) => {
-			if (openChange) this.input.nativeElement.focus();
-		});
 	}
 	onKey(event) {
 		this.value = event.target.value;
@@ -1117,7 +1122,7 @@ var DatagridFilterComponent = class DatagridFilterComponent {
 				type: i1$2.ClrInputContainer,
 				selector: "clr-input-container"
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -1146,7 +1151,7 @@ i0.ɵɵngDeclareClassMetadata({
       />
     </clr-input-container>
   `,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [{ type: DatagridStrings }, { type: ClrPopoverService }],
@@ -1165,9 +1170,18 @@ var DatagridCellContainerComponent = class DatagridCellContainerComponent {
 	constructor() {
 		this.componentRef = null;
 		this.instance = null;
+		this.columnRendererCdr = null;
 	}
 	ngOnChanges() {
-		if (this.instance && typeof this.instance.onChange === "function") this.instance.onChange(this.item || {}, this.column);
+		if (!this.instance) return;
+		if (typeof this.instance.onChange === "function") this.instance.onChange(this.item || {}, this.column);
+		else {
+			this.instance.item = this.item || {};
+			this.instance.column = this.column;
+		}
+	}
+	ngDoCheck() {
+		this.columnRendererCdr?.markForCheck();
 	}
 	ngOnInit() {
 		if (this.column.columnRenderer) {
@@ -1175,6 +1189,7 @@ var DatagridCellContainerComponent = class DatagridCellContainerComponent {
 			this.instance = this.componentRef?.instance;
 			this.instance.item = this.item || {};
 			this.instance.column = this.column;
+			this.columnRendererCdr = this.componentRef.injector.get(ChangeDetectorRef);
 		}
 	}
 	ngOnDestroy() {
@@ -1182,6 +1197,7 @@ var DatagridCellContainerComponent = class DatagridCellContainerComponent {
 			this.componentRef.destroy();
 			this.instance = null;
 			this.componentRef = null;
+			this.columnRendererCdr = null;
 		}
 	}
 	static {
@@ -1582,10 +1598,18 @@ var ExportDatagridComponent = class ExportDatagridComponent {
 		this.allRowsCount = "";
 		this.selectedRowsCount = "";
 		this.matchedFilterRowsCount = "";
-		this.exportStatus = {
-			inProgress: false,
-			exportType: ExportType.ALL
-		};
+		this.exportStatus = (() => {
+			const inProgress = signal(false, ...ngDevMode ? [{ debugName: "inProgress" }] : /* istanbul ignore next */ []);
+			return {
+				exportType: ExportType.ALL,
+				get inProgress() {
+					return inProgress();
+				},
+				set inProgress(value) {
+					inProgress.set(value);
+				}
+			};
+		})();
 		this.exportType = ExportType;
 	}
 	exportAllIfOnlyOption() {
@@ -1692,7 +1716,7 @@ var ExportDatagridComponent = class ExportDatagridComponent {
 					inputs: ["clrLoading"]
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -1706,7 +1730,7 @@ i0.ɵɵngDeclareClassMetadata({
 		args: [{
 			selector: "appfx-dg-export",
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
+			changeDetection: ChangeDetectionStrategy.OnPush,
 			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n@if (selectedItemsCount > 0 || filteredItemsCount > 0) {\n  <clr-dropdown class=\"column-switch-wrapper\">\n    <button\n      data-test-id=\"export-link\"\n      type=\"button\"\n      class=\"column-toggle-action btn btn-sm btn-link\"\n      [clrLoading]=\"exportStatus.inProgress || false\"\n      [disabled]=\"!(allItemsCount > 0)\"\n      (click)=\"exportAllIfOnlyOption()\"\n      clrDropdownTrigger\n    >\n      {{ dgStrings.exportLink }}\n      @if (selectedItemsCount > 0 || filteredItemsCount > 0) {\n        <clr-icon shape=\"angle\" direction=\"down\"></clr-icon>\n      }\n    </button>\n    <clr-dropdown-menu class=\"export-dropdown\" clrPosition=\"top-left\" *clrIfOpen>\n      @if (selectedItemsCount > 0 || filteredItemsCount > 0) {\n        <button type=\"button\" clrDropdownItem (click)=\"onExportClick(exportType.ALL)\">\n          {{ dgStrings.exportAll }} {{ allRowsCount }}\n        </button>\n      }\n      @if (filteredItemsCount > 0) {\n        <button type=\"button\" clrDropdownItem (click)=\"onExportClick(exportType.MATCHING_FILTERS)\">\n          {{ dgStrings.exportMatchingFilters }}\n          {{ matchedFilterRowsCount }}\n        </button>\n      }\n      @if (selectedItemsCount > 0) {\n        <button type=\"button\" clrDropdownItem (click)=\"onExportClick(exportType.SELECTED_ONLY)\">\n          {{ dgStrings.exportSelectedRows }} {{ selectedRowsCount }}\n        </button>\n      }\n    </clr-dropdown-menu>\n  </clr-dropdown>\n} @else {\n  <div class=\"column-switch-wrapper\">\n    <button\n      data-test-id=\"export-link\"\n      type=\"button\"\n      class=\"column-toggle-action btn btn-sm btn-link\"\n      [clrLoading]=\"exportStatus.inProgress || false\"\n      [disabled]=\"!(allItemsCount > 0)\"\n      (click)=\"exportAllIfOnlyOption()\"\n    >\n      {{ dgStrings.exportLink }}\n    </button>\n  </div>\n}\n",
 			styles: [".export-dropdown{max-width:12rem}\n"]
 		}]
@@ -2546,11 +2570,11 @@ var DatagridComponent = class DatagridComponent {
 					type: i6.ClrDatagrid,
 					selector: "clr-datagrid",
 					inputs: [
+						"clrDgDisablePageFocus",
 						"clrLoadingMoreItems",
 						"clrDgSingleSelectionAriaLabel",
 						"clrDgSingleActionableAriaLabel",
 						"clrDetailExpandableAriaLabel",
-						"clrDgDisablePageFocus",
 						"clrDgCustomSelectAllEnabled",
 						"clrDgSelectAllDisabled",
 						"clrDgLoading",
@@ -2588,11 +2612,11 @@ var DatagridComponent = class DatagridComponent {
 					type: i6.ClrDatagridColumn,
 					selector: "clr-dg-column",
 					inputs: [
+						"clrDgDisableUnsort",
+						"clrDgPinnable",
 						"clrFilterStringPlaceholder",
 						"clrFilterNumberMaxPlaceholder",
 						"clrFilterNumberMinPlaceholder",
-						"clrDgDisableUnsort",
-						"clrDgPinnable",
 						"clrDgPinned",
 						"clrDgTreeToggle",
 						"clrDgColType",
@@ -2708,10 +2732,10 @@ var DatagridComponent = class DatagridComponent {
 					type: i6.ClrDatagridRow,
 					selector: "clr-dg-row",
 					inputs: [
+						"clrDgTreeExpandable",
 						"clrDgDetailDisabled",
 						"clrDgDetailHidden",
 						"clrDgSkeletonLoading",
-						"clrDgTreeExpandable",
 						"clrDgItem",
 						"clrDgSelectable",
 						"clrDgSelected",
@@ -2727,9 +2751,9 @@ var DatagridComponent = class DatagridComponent {
 					type: i6.ClrDatagridRowDetail,
 					selector: "clr-dg-row-detail",
 					inputs: [
+						"clrDgReplace",
 						"clrRowDetailBeginningAriaText",
-						"clrRowDetailEndAriaText",
-						"clrDgReplace"
+						"clrRowDetailEndAriaText"
 					]
 				},
 				{

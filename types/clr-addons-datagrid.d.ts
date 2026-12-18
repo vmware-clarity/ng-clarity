@@ -2,7 +2,7 @@
  * Generated bundle index. Do not edit.
  */
 import * as i0 from "@angular/core";
-import { AfterViewInit, ChangeDetectorRef, ElementRef, EnvironmentProviders, EventEmitter, InjectionToken, OnChanges, OnDestroy, OnInit, PipeTransform, QueryList, Renderer2, SimpleChanges, TemplateRef, TrackByFunction, Type, ViewContainerRef } from "@angular/core";
+import { AfterViewInit, ChangeDetectorRef, DoCheck, ElementRef, EnvironmentProviders, EventEmitter, InjectionToken, OnChanges, OnDestroy, OnInit, PipeTransform, QueryList, Renderer2, SimpleChanges, TemplateRef, TrackByFunction, Type, ViewContainerRef } from "@angular/core";
 import * as i13 from "@clr/addons/a11y";
 import { ElementResizeService, ZoomLevel, ZoomLevelService } from "@clr/addons/a11y";
 import { BehaviorSubject, Observable, Subject } from "rxjs";
@@ -443,6 +443,10 @@ export interface ExportStatus {
   exportType: ExportType;
   /**
    * Indicates whether the export operation is currently in progress.
+   *
+   * For a custom export, set it on the status object that the datagrid emitted, for example
+   * `status.inProgress = false` when the export finishes. The datagrid shows the loading state from that object
+   * only, so a copy of it (`{ ...status, inProgress: false }`) or a new object does not update the export button.
    */
   inProgress?: boolean;
 }
@@ -1762,19 +1766,19 @@ export declare class SimpleNumericComparator<T> implements ClrDatagridComparator
   constructor(fieldName: string);
   compare(first: T, second: T): number;
 }
-export declare class DatagridFilterComponent implements ClrDatagridFilterInterface<any>, OnInit, AfterViewInit {
+export declare class DatagridFilterComponent implements ClrDatagridFilterInterface<any>, OnInit {
+  #private;
   dgStrings: DatagridStrings;
-  private popoverService;
   filterValue: any;
   stringFilterType?: ClrDatagridStringFilterInterface<any>;
   fieldName?: string;
   filterValueChange: EventEmitter<any>;
   input: ElementRef;
-  value: string;
   changes: Subject<any>;
   constructor(dgStrings: DatagridStrings, popoverService: ClrPopoverService);
+  get value(): string;
+  set value(value: string);
   ngOnInit(): void;
-  ngAfterViewInit(): void;
   onKey(event: any): void;
   isActive(): boolean;
   accepts(item: any): boolean;
@@ -1796,13 +1800,15 @@ export declare class DatagridFilterComponent implements ClrDatagridFilterInterfa
     "filterValueChange": "filterValueChange";
   }, never, never, false, never>;
 }
-declare class DatagridCellContainerComponent implements OnInit, OnDestroy, OnChanges {
+declare class DatagridCellContainerComponent implements OnInit, OnDestroy, OnChanges, DoCheck {
   container: ViewContainerRef;
   column: ColumnDefinition<any>;
   item: any;
   private componentRef;
   private instance;
+  private columnRendererCdr;
   ngOnChanges(): void;
+  ngDoCheck(): void;
   ngOnInit(): void;
   ngOnDestroy(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<DatagridCellContainerComponent, never>;
