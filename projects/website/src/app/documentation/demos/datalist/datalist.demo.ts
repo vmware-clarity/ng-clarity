@@ -8,7 +8,10 @@
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
 import { FormsModule, NgModel } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { ClrCommonFormsModule, ClrDatalistModule, ClrIcon, ClrIconModule, ClrSelectModule } from '@clr/angular';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrDatalistModule } from '@clr/angular/forms/datalist';
+import { ClrSelectModule } from '@clr/angular/forms/select';
+import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
 
 import { DatalistBasicDemo } from './datalist-basic.demo';
 import { DatalistReactiveValidationDemo } from './datalist-reactive-validation.demo';

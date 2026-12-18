@@ -4,6 +4,7 @@
 
 ```ts
 
+import { AfterContentChecked } from '@angular/core';
 import { AfterContentInit } from '@angular/core';
 import { AfterViewChecked } from '@angular/core';
 import { AfterViewInit } from '@angular/core';
@@ -61,6 +62,9 @@ import { Type } from '@angular/core';
 import { ViewContainerRef } from '@angular/core';
 import { ViewportRuler } from '@angular/cdk/scrolling';
 import { WritableSignal } from '@angular/core';
+
+// @public (undocumented)
+export type AsyncArray<T> = T[] | null | undefined | Promise<T[] | null | undefined> | Observable<T[] | null | undefined>;
 
 // @public (undocumented)
 export const CLR_DATAGRID_DIRECTIVES: Type<any>[];
@@ -186,7 +190,7 @@ export class ClrDatagrid<T = any> implements AfterContentInit, AfterViewInit, On
     selectAllDisabled: boolean;
     // (undocumented)
     selectAllId: string;
-    set selected(value: T[] | null | undefined);
+    set selected(value: T[] | undefined);
     // (undocumented)
     selectedChanged: EventEmitter<T[]>;
     // (undocumented)
@@ -283,7 +287,7 @@ export class ClrDatagridActionOverflow implements OnDestroy {
     // Warning: (ae-forgotten-export) The symbol "ClrPopoverService" needs to be exported by the entry point clr-angular-data.d.ts
     constructor(rowActionService: RowActionService, commonStrings: ClrCommonStringsService, platformId: any, popoverService: ClrPopoverService);
     // (undocumented)
-    buttonLabel?: string;
+    buttonLabel?: string | null;
     // (undocumented)
     closeOverflowContent(event: Event): void;
     // (undocumented)
@@ -378,13 +382,13 @@ export class ClrDatagridColumn<T = any> extends DatagridFilterRegistrar<T, ClrDa
     disableUnsort: boolean;
     // (undocumented)
     get field(): string | undefined;
-    set field(field: string);
+    set field(field: string | null | undefined);
     // (undocumented)
-    filterNumberMaxPlaceholder?: string;
+    filterNumberMaxPlaceholder?: string | null;
     // (undocumented)
-    filterNumberMinPlaceholder?: string;
+    filterNumberMinPlaceholder?: string | null;
     // (undocumented)
-    filterStringPlaceholder?: string;
+    filterStringPlaceholder?: string | null;
     get filterValue(): any;
     set filterValue(newValue: any);
     // (undocumented)
@@ -424,12 +428,12 @@ export class ClrDatagridColumn<T = any> extends DatagridFilterRegistrar<T, ClrDa
     get sortable(): boolean;
     // (undocumented)
     get sortBy(): ClrDatagridComparatorInterface<T> | undefined;
-    set sortBy(comparator: ClrDatagridComparatorInterface<T> | string);
+    set sortBy(comparator: ClrDatagridComparatorInterface<T> | string | null | undefined);
     // (undocumented)
     get sortDirection(): 'up' | 'down' | null;
     // (undocumented)
     get sortOrder(): ClrDatagridSortOrder;
-    set sortOrder(value: ClrDatagridSortOrder);
+    set sortOrder(value: ClrDatagridSortOrder | null | undefined);
     // (undocumented)
     sortOrderChange: EventEmitter<ClrDatagridSortOrder>;
     // (undocumented)
@@ -438,7 +442,7 @@ export class ClrDatagridColumn<T = any> extends DatagridFilterRegistrar<T, ClrDa
     get treeToggle(): boolean;
     set treeToggle(value: boolean);
     // (undocumented)
-    set updateFilterValue(newValue: string | [number | null, number | null]);
+    set updateFilterValue(newValue: string | [number | null, number | null] | null | undefined);
     // (undocumented)
     get _view(): any;
     // (undocumented)
@@ -682,9 +686,9 @@ export interface ClrDatagridComparatorInterface<T> {
 export class ClrDatagridDetail {
     constructor(detailService: DetailService, commonStrings: ClrCommonStringsService);
     // (undocumented)
-    ariaLabel?: string;
+    ariaLabel?: string | null;
     // (undocumented)
-    ariaLabelledBy?: string;
+    ariaLabelledBy?: string | null;
     // (undocumented)
     close(): void;
     // (undocumented)
@@ -764,8 +768,6 @@ export class ClrDatagridFilter<T = any> extends DatagridFilterRegistrar<T, ClrDa
     protected columnActions: ColumnActionsService;
     // (undocumented)
     commonStrings: ClrCommonStringsService;
-    // Warning: (ae-forgotten-export) The symbol "RegisteredFilter" needs to be exported by the entry point clr-angular-data.d.ts
-    //
     // (undocumented)
     set customFilter(filter: ClrDatagridFilterInterface<T> | RegisteredFilter<T, ClrDatagridFilterInterface<T>>);
     // (undocumented)
@@ -920,7 +922,7 @@ export class ClrDatagridModule {
     // Warning: (ae-forgotten-export) The symbol "i51" needs to be exported by the entry point clr-angular-data.d.ts
     //
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrDatagridModule, [typeof ClrDatagrid, typeof ClrDatagridActionBar, typeof ClrDatagridActionOverflow, typeof ClrDatagridCell, typeof ClrDatagridColumn, typeof ClrDatagridColumnAction, typeof ClrDatagridColumnActions, typeof ClrDatagridColumnSeparator, typeof ClrDatagridDetail, typeof ClrDatagridDetailBody, typeof ClrDatagridDetailHeader, typeof ClrDatagridFilter, typeof ClrDatagridFooter, typeof ClrDatagridHideableColumn, typeof ClrDatagridItems, typeof ClrDatagridTreeItems, typeof ClrDatagridVirtualTree, typeof ClrDatagridPageSize, typeof ClrDatagridPagination, typeof ClrDatagridPlaceholder, typeof ClrDatagridRow, typeof ClrDatagridRowDetail, typeof ClrDatagridSelectionCellDirective, typeof ClrDatagridVirtualScrollDirective, typeof ClrIfDetail, typeof DatagridDetailRegisterer, typeof WrappedCell, typeof WrappedColumn, typeof WrappedRow, typeof DatagridCellRenderer, typeof DatagridHeaderRenderer, typeof DatagridMainRenderer, typeof DatagridRowDetailRenderer, typeof DatagridRowRenderer, typeof DatagridNumericFilter, typeof DatagridStringFilter, typeof ClrDatagridColumnToggle, typeof ClrDatagridColumnToggleButton, typeof ClrDatagridTreeToggleButton], [typeof i40.CommonModule, typeof i41.CdkDragModule, typeof i41.CdkTrapFocusModule, typeof i42.ClrIcon, typeof i43.ClrInputModule, typeof i44.ClrRadioModule, typeof i45.ClrCheckboxModule, typeof i46.ClrNumberInputModule, typeof i47.ClrSelectModule, typeof i48.FormsModule, typeof i41.ClrLoadingModule, typeof i41.ClrConditionalModule, typeof i41.ClrOutsideClickModule, typeof i41.ClrExpandableAnimationModule, typeof i49.ClrSpinnerModule, typeof i1_2.ClrPopoverModuleNext, typeof i51.ClrDropdownModule, typeof i41.ClrKeyFocusModule, typeof ClrDatagridSingleSelectionValueAccessor, typeof i41.ClrIfExpanded], [typeof ClrDatagrid, typeof ClrDatagridActionBar, typeof ClrDatagridActionOverflow, typeof ClrDatagridCell, typeof ClrDatagridColumn, typeof ClrDatagridColumnAction, typeof ClrDatagridColumnActions, typeof ClrDatagridColumnSeparator, typeof ClrDatagridDetail, typeof ClrDatagridDetailBody, typeof ClrDatagridDetailHeader, typeof ClrDatagridFilter, typeof ClrDatagridFooter, typeof ClrDatagridHideableColumn, typeof ClrDatagridItems, typeof ClrDatagridTreeItems, typeof ClrDatagridVirtualTree, typeof ClrDatagridPageSize, typeof ClrDatagridPagination, typeof ClrDatagridPlaceholder, typeof ClrDatagridRow, typeof ClrDatagridRowDetail, typeof ClrDatagridSelectionCellDirective, typeof ClrDatagridVirtualScrollDirective, typeof ClrIfDetail, typeof DatagridDetailRegisterer, typeof WrappedCell, typeof WrappedColumn, typeof WrappedRow, typeof DatagridCellRenderer, typeof DatagridHeaderRenderer, typeof DatagridMainRenderer, typeof DatagridRowDetailRenderer, typeof DatagridRowRenderer, typeof DatagridNumericFilter, typeof DatagridStringFilter, typeof ClrDatagridSingleSelectionValueAccessor, typeof i41.ClrIfExpanded]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<ClrDatagridModule, [typeof ClrDatagrid, typeof ClrDatagridActionBar, typeof ClrDatagridActionOverflow, typeof ClrDatagridCell, typeof ClrDatagridColumn, typeof ClrDatagridColumnAction, typeof ClrDatagridColumnActions, typeof ClrDatagridColumnSeparator, typeof ClrDatagridDetail, typeof ClrDatagridDetailBody, typeof ClrDatagridDetailHeader, typeof ClrDatagridFilter, typeof ClrDatagridFooter, typeof ClrDatagridHideableColumn, typeof ClrDatagridItems, typeof ClrDatagridTreeItems, typeof ClrDatagridVirtualTree, typeof ClrDatagridPageSize, typeof ClrDatagridPagination, typeof ClrDatagridPlaceholder, typeof ClrDatagridRow, typeof ClrDatagridRowDetail, typeof ClrDatagridSelectionCellDirective, typeof ClrDatagridVirtualScrollDirective, typeof ClrIfDetail, typeof DatagridDetailRegisterer, typeof WrappedCell, typeof WrappedColumn, typeof WrappedRow, typeof DatagridCellRenderer, typeof DatagridHeaderRenderer, typeof DatagridMainRenderer, typeof DatagridRowDetailRenderer, typeof DatagridRowRenderer, typeof DatagridNumericFilter, typeof DatagridStringFilter, typeof ClrDatagridColumnToggle, typeof ClrDatagridColumnToggleButton, typeof ClrDatagridTreeToggleButton], [typeof i40.CommonModule, typeof i41.CdkDragModule, typeof i41.CdkTrapFocusModule, typeof i42.ClrIcon, typeof i43.ClrInputModule, typeof i44.ClrRadioModule, typeof i45.ClrCheckboxModule, typeof i46.ClrNumberInputModule, typeof i47.ClrSelectModule, typeof i48.FormsModule, typeof i41.ClrLoadingModule, typeof i41.ClrConditionalModule, typeof i41.ClrOutsideClickModule, typeof i41.ClrExpandableAnimationModule, typeof i49.ClrSpinnerModule, typeof i1_2.ClrPopoverCommonModule, typeof i51.ClrDropdownModule, typeof i41.ClrKeyFocusModule, typeof ClrDatagridSingleSelectionValueAccessor, typeof i41.ClrIfExpanded], [typeof ClrDatagrid, typeof ClrDatagridActionBar, typeof ClrDatagridActionOverflow, typeof ClrDatagridCell, typeof ClrDatagridColumn, typeof ClrDatagridColumnAction, typeof ClrDatagridColumnActions, typeof ClrDatagridColumnSeparator, typeof ClrDatagridDetail, typeof ClrDatagridDetailBody, typeof ClrDatagridDetailHeader, typeof ClrDatagridFilter, typeof ClrDatagridFooter, typeof ClrDatagridHideableColumn, typeof ClrDatagridItems, typeof ClrDatagridTreeItems, typeof ClrDatagridVirtualTree, typeof ClrDatagridPageSize, typeof ClrDatagridPagination, typeof ClrDatagridPlaceholder, typeof ClrDatagridRow, typeof ClrDatagridRowDetail, typeof ClrDatagridSelectionCellDirective, typeof ClrDatagridVirtualScrollDirective, typeof ClrIfDetail, typeof DatagridDetailRegisterer, typeof WrappedCell, typeof WrappedColumn, typeof WrappedRow, typeof DatagridCellRenderer, typeof DatagridHeaderRenderer, typeof DatagridMainRenderer, typeof DatagridRowDetailRenderer, typeof DatagridRowRenderer, typeof DatagridNumericFilter, typeof DatagridStringFilter, typeof ClrDatagridSingleSelectionValueAccessor, typeof i41.ClrIfExpanded]>;
 }
 
 // @public (undocumented)
@@ -1223,7 +1225,7 @@ export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, Af
     // (undocumented)
     get beginningOfExpandableContentAriaText(): string;
     // (undocumented)
-    _beginningOfExpandableContentAriaText?: string;
+    _beginningOfExpandableContentAriaText?: string | null;
     // (undocumented)
     cells: QueryList<ClrDatagridCell>;
     columnAligned: boolean;
@@ -1232,7 +1234,7 @@ export class ClrDatagridRowDetail implements AfterContentInit, AfterViewInit, Af
     // (undocumented)
     get endOfExpandableContentAriaText(): string;
     // (undocumented)
-    _endOfExpandableContentAriaText?: string;
+    _endOfExpandableContentAriaText?: string | null;
     // (undocumented)
     expand: DatagridIfExpandService;
     // (undocumented)
@@ -1607,17 +1609,12 @@ export class ClrIfDetail implements OnInit, OnDestroy {
 }
 
 // @public (undocumented)
-export class ClrRecursiveForOf<T> implements OnChanges, OnDestroy {
+export class ClrRecursiveForOf<T> implements OnChanges {
     // Warning: (ae-forgotten-export) The symbol "TreeFeaturesService" needs to be exported by the entry point clr-angular-data.d.ts
-    constructor(template: TemplateRef<ClrRecursiveForOfContext<T>>, featuresService: TreeFeaturesService<T>, cdr: ChangeDetectorRef);
-    // Warning: (ae-forgotten-export) The symbol "AsyncArray" needs to be exported by the entry point clr-angular-data.d.ts
-    //
-    // (undocumented)
+    constructor(template: TemplateRef<ClrRecursiveForOfContext<T>>, featuresService: TreeFeaturesService<T>);
     getChildren: (node: T) => AsyncArray<T>;
     // (undocumented)
     ngOnChanges(): void;
-    // (undocumented)
-    ngOnDestroy(): void;
     // (undocumented)
     nodes: T | T[];
     // (undocumented)
@@ -1654,22 +1651,24 @@ export enum ClrSelectedState {
 }
 
 // @public (undocumented)
-export class ClrStackBlock implements OnInit {
+export class ClrStackBlock {
     constructor(parent: ClrStackBlock, commonStrings: ClrCommonStringsService);
     // (undocumented)
     addChild(): void;
     // (undocumented)
     get ariaExpanded(): string | null;
     // Warning: (ae-forgotten-export) The symbol "HeadingLevel" needs to be exported by the entry point clr-angular-data.d.ts
-    ariaLevel?: HeadingLevel;
+    ariaLevel?: HeadingLevel | null;
     // (undocumented)
     get caretDirection(): string;
     // (undocumented)
     commonStrings: ClrCommonStringsService;
     // (undocumented)
-    expandable: boolean;
+    get expandable(): boolean;
+    set expandable(value: boolean);
     // (undocumented)
-    expanded: boolean;
+    get expanded(): boolean;
+    set expanded(value: boolean);
     // (undocumented)
     expandedChange: EventEmitter<boolean>;
     // (undocumented)
@@ -1681,8 +1680,6 @@ export class ClrStackBlock implements OnInit {
     // (undocumented)
     get labelledById(): any;
     // (undocumented)
-    ngOnInit(): void;
-    // (undocumented)
     get onStackLabelFocus(): boolean;
     // (undocumented)
     protected preventDefaultIfNotInputEvent(event: Event): void;
@@ -1691,7 +1688,8 @@ export class ClrStackBlock implements OnInit {
     // (undocumented)
     set setChangedValue(value: boolean);
     // (undocumented)
-    stackBlockTitle: any;
+    get stackBlockTitle(): any;
+    set stackBlockTitle(value: any);
     // (undocumented)
     get tabIndex(): string | null;
     // (undocumented)
@@ -1700,6 +1698,10 @@ export class ClrStackBlock implements OnInit {
     uniqueId: string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrStackBlock, "clr-stack-block", never, {
+        "ariaLevel": {
+            "alias": "clrStackViewLevel";
+            "required": false;
+        };
         "expanded": {
             "alias": "clrSbExpanded";
             "required": false;
@@ -1708,17 +1710,13 @@ export class ClrStackBlock implements OnInit {
             "alias": "clrSbExpandable";
             "required": false;
         };
-        "ariaLevel": {
-            "alias": "clrStackViewLevel";
-            "required": false;
-        };
         "setChangedValue": {
             "alias": "clrSbNotifyChange";
             "required": false;
         };
     }, {
         "expandedChange": "clrSbExpandedChange";
-    }, ["stackBlockTitle"], ["clr-stack-label", "*", "clr-stack-block"], false, never>;
+    }, ["stackLabel"], ["clr-stack-label", "*", "clr-stack-block"], false, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrStackBlock, [{
         optional: true;
@@ -1739,7 +1737,7 @@ export class ClrStackContentInput {
 // @public (undocumented)
 export class ClrStackHeader {
     constructor(stackView: ClrStackView);
-    ariaLevel?: HeadingLevel;
+    ariaLevel?: HeadingLevel | null;
     // (undocumented)
     stackView: ClrStackView;
     // (undocumented)
@@ -1770,12 +1768,9 @@ export class ClrStackViewCustomTags {
 }
 
 // @public (undocumented)
-export class ClrStackViewLabel implements OnInit {
-    // (undocumented)
-    get id(): string | null;
-    set id(val: string);
-    // (undocumented)
-    ngOnInit(): void;
+export class ClrStackViewLabel {
+    get id(): string;
+    set id(value: string | null | undefined);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrStackViewLabel, "clr-stack-label", never, {
         "id": {
@@ -1836,7 +1831,7 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
     // @deprecated (undocumented)
     get childrenAnimationState(): string;
     // (undocumented)
-    set clrForTypeAhead(value: string);
+    set clrForTypeAhead(value: string | null | undefined);
     collapseDescendants(): void;
     // (undocumented)
     commonStrings: ClrCommonStringsService;
@@ -1864,7 +1859,8 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
     // (undocumented)
     isExpandable(): boolean;
     // (undocumented)
-    isModelLoading: boolean;
+    get isModelLoading(): boolean;
+    set isModelLoading(value: boolean);
     // (undocumented)
     isSelectable(): boolean;
     // (undocumented)
@@ -1888,6 +1884,8 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
     set selected(value: ClrSelectedState | boolean);
     // (undocumented)
     selectedChange: EventEmitter<ClrSelectedState>;
+    // (undocumented)
+    _selectedStateChange(state: ClrSelectedState): void;
     // (undocumented)
     _setExpandedInBulk(expanded: boolean): void;
     // (undocumented)
@@ -1921,7 +1919,7 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
     }, {
         "selectedChange": "clrSelectedChange";
         "expandedChange": "clrExpandedChange";
-    }, ["treeNodeLinkList"], ["*", "clr-tree-node", "[clrIfExpanded]"], false, never>;
+    }, ["treeNodeLinks"], ["*", "clr-tree-node", "[clrIfExpanded]"], false, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrTreeNode<any>, [null, {
         optional: true;
@@ -1930,12 +1928,14 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
 }
 
 // @public (undocumented)
-export class ClrTreeNodeLink {
+export class ClrTreeNodeLink implements AfterContentChecked {
     constructor(el: ElementRef<HTMLElement>);
     // (undocumented)
     activate(): void;
     // (undocumented)
     get active(): boolean;
+    // (undocumented)
+    ngAfterContentChecked(): void;
     // (undocumented)
     tabindex: number;
     // (undocumented)
@@ -2048,7 +2048,7 @@ export class DatagridNumericFilter<T = any> extends DatagridFilterRegistrar<T, D
     // (undocumented)
     filterValueChange: EventEmitter<any>;
     // (undocumented)
-    fromLabel?: string;
+    fromLabel?: string | null;
     // (undocumented)
     get fromLabelValue(): string;
     // (undocumented)
@@ -2059,11 +2059,11 @@ export class DatagridNumericFilter<T = any> extends DatagridFilterRegistrar<T, D
     get low(): number | string | null;
     set low(low: number | string | null);
     // (undocumented)
-    maxPlaceholder?: string;
+    maxPlaceholder?: string | null;
     // (undocumented)
     get maxPlaceholderValue(): string;
     // (undocumented)
-    minPlaceholder?: string;
+    minPlaceholder?: string | null;
     // (undocumented)
     get minPlaceholderValue(): string;
     // (undocumented)
@@ -2072,7 +2072,7 @@ export class DatagridNumericFilter<T = any> extends DatagridFilterRegistrar<T, D
     ngOnDestroy(): void;
     open: boolean;
     // (undocumented)
-    toLabel?: string;
+    toLabel?: string | null;
     // (undocumented)
     get toLabelValue(): string;
     get value(): [number | null, number | null];
@@ -2184,7 +2184,7 @@ export class DatagridStringFilter<T = any> extends DatagridFilterRegistrar<T, Da
     filterValueChange: EventEmitter<any>;
     input: ElementRef<HTMLInputElement>;
     // (undocumented)
-    label?: string;
+    label?: string | null;
     // (undocumented)
     labelValue: string;
     // (undocumented)
@@ -2194,11 +2194,11 @@ export class DatagridStringFilter<T = any> extends DatagridFilterRegistrar<T, Da
     // (undocumented)
     ngOnDestroy(): void;
     open: boolean;
-    placeholder?: string;
+    placeholder?: string | null;
     // (undocumented)
     get placeholderValue(): string;
     get value(): string;
-    set value(value: string);
+    set value(value: string | null | undefined);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<DatagridStringFilter<any>, "clr-dg-string-filter", never, {
         "placeholder": {
@@ -2230,7 +2230,8 @@ export class DeclarativeTreeNodeModel<T> extends TreeNodeModel<T> {
     // (undocumented)
     _addChild(child: DeclarativeTreeNodeModel<T>): void;
     // (undocumented)
-    children: DeclarativeTreeNodeModel<T>[];
+    get children(): DeclarativeTreeNodeModel<T>[];
+    set children(value: DeclarativeTreeNodeModel<T>[]);
     // (undocumented)
     destroy(): void;
     // (undocumented)
@@ -2241,7 +2242,7 @@ export class DeclarativeTreeNodeModel<T> extends TreeNodeModel<T> {
 
 // @public (undocumented)
 export class RecursiveTreeNodeModel<T> extends TreeNodeModel<T> {
-    constructor(model: T, parent: RecursiveTreeNodeModel<T> | null, getChildren: (node: T) => AsyncArray<T> | undefined, featuresService: TreeFeaturesService<T> | undefined);
+    constructor(model: T, parent: RecursiveTreeNodeModel<T> | null, getChildren: (node: T) => AsyncArray<T> | undefined);
     // (undocumented)
     get children(): RecursiveTreeNodeModel<T>[];
     set children(value: RecursiveTreeNodeModel<T>[]);
@@ -2257,6 +2258,15 @@ export class RecursiveTreeNodeModel<T> extends TreeNodeModel<T> {
     model: T;
     // (undocumented)
     parent: RecursiveTreeNodeModel<T> | null;
+}
+
+// @public (undocumented)
+export class RegisteredFilter<T, F extends ClrDatagridFilterInterface<T>> {
+    constructor(filter: F, unregister: () => void);
+    // (undocumented)
+    filter: F;
+    // (undocumented)
+    unregister: () => void;
 }
 
 // @public (undocumented)
@@ -2332,8 +2342,6 @@ export abstract class TreeNodeModel<T> {
     // (undocumented)
     get _loadedChildren(): TreeNodeModel<T>[];
     // (undocumented)
-    loading$: BehaviorSubject<boolean>;
-    // (undocumented)
     get loading(): boolean;
     set loading(isLoading: boolean);
     // (undocumented)
@@ -2345,7 +2353,7 @@ export abstract class TreeNodeModel<T> {
     // (undocumented)
     abstract parent: TreeNodeModel<T> | null;
     // (undocumented)
-    selected: BehaviorSubject<ClrSelectedState>;
+    readonly selected: WritableSignal<ClrSelectedState>;
     // (undocumented)
     _setExpandedRecursive(expanded: boolean): void;
     // (undocumented)
@@ -2356,6 +2364,14 @@ export abstract class TreeNodeModel<T> {
     toggleSelection(propagate: boolean): void;
     // (undocumented)
     _updateSelectionFromChildren(): void;
+}
+
+// @public (undocumented)
+export interface TreeRecursion<T> {
+    // (undocumented)
+    root: RecursiveTreeNodeModel<T>[];
+    // (undocumented)
+    template: TemplateRef<ClrRecursiveForOfContext<T>>;
 }
 
 // @public (undocumented)

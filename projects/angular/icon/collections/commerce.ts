@@ -63,7 +63,7 @@ export const commerceCollectionAliases: IconAlias[] = [[piggyBankIconName, ['sav
  * Function that can be called to load the core icon set.
  *
  * ```typescript
- * import { loadCommerceIconSet } from '@clr/angular';
+ * import { loadCommerceIconSet } from '@clr/angular/icon';
  *
  * loadCommerceIconSet();
  * ```

@@ -12,7 +12,9 @@ Follow these rules whenever you add or change Clarity UI.
 - Install `@clr/ui` together with `@clr/angular` (`npm install @clr/ui @clr/angular`) and add the minified
   `@clr/ui` stylesheet to the app's global styles (`angular.json` `styles`, or `@use` in the global
   stylesheet). Clarity's component styles come from `@clr/ui`.
-- Import what `@clr/angular` exports. Most components ship in NgModules: import the module, not the
+- Import from the `@clr/angular` entry points (`import { ClrDatagridModule } from '@clr/angular/data/datagrid'`,
+  `import { ClrIcon } from '@clr/angular/icon'`). Importing from the `@clr/angular` root and `ClarityModule` are
+  deprecated; do not use them. Most components ship in NgModules: import the module, not the
   component class (`imports: [ClrDatagridModule]`). These are standalone and imported directly:
   `ClrIcon`, `ClrBadge`, `ClrLabel`, `ClrIfExpanded`, `ClrIfActive`, `ClrIfOpen`.
 - No animations provider is needed: Clarity animates with CSS and the Web Animations API, not
@@ -60,7 +62,7 @@ Each guide is `references/<guide>.md`, next to this file. Design rules: https://
 | `clr-label`             | Colored tag/status labels (`clr-label`, `.label-*`), not form labels                                                                     |
 | `clr-modal`             | Modal dialogs (`[(clrModalOpen)]`, sizes, static backdrop, prevent close, stacked)                                                       |
 | `clr-navigation`        | Responsive navigation (`[clr-nav-level]` 1/2, hamburger and overflow triggers) and which nav levels to combine                           |
-| `clr-popover`           | Custom anchored overlays (`ClrPopoverModuleNext`, `ClrPopoverService`), open at a point                                                  |
+| `clr-popover`           | Custom anchored overlays (`ClrPopoverCommonModule`, `ClrPopoverService`), open at a point                                                |
 | `clr-progress-bar`      | Determinate/indeterminate progress bars (`clr-progress-bar`, `clrValue`, `clrLabeled`, `clrLoop`)                                        |
 | `clr-side-panel`        | Slide-in side panels (`clr-side-panel`, `[(clrSidePanelOpen)]`, pinnable, bottom)                                                        |
 | `clr-signpost`          | Click-triggered contextual help popovers (`clr-signpost`)                                                                                |

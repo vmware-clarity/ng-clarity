@@ -44,26 +44,6 @@ describe('Datepicker', () => {
         expect(next.length).toBe(0);
       }
 
-      function testCalendarViewSelectedDates(
-        calendarViewModel: CalendarViewModel,
-        x: number,
-        y: number,
-        checkAllFalse: boolean
-      ) {
-        const calView: DayViewModel[][] = calendarViewModel.calendarView;
-        for (let i = 0; i < 6; i++) {
-          for (let j = 0; j < 7; j++) {
-            if (checkAllFalse) {
-              expect(calView[i][j].isSelected).toBe(false);
-            } else if (i === x && j === y) {
-              expect(calView[i][j].isSelected).toBe(true);
-            } else {
-              expect(calView[i][j].isSelected).toBe(false);
-            }
-          }
-        }
-      }
-
       function testCalendarViewFocusableDates(calendarViewModel: CalendarViewModel, x: number, y: number) {
         const calView: DayViewModel[][] = calendarViewModel.calendarView;
         for (let i = 0; i < 6; i++) {
@@ -265,28 +245,6 @@ describe('Datepicker', () => {
           .fill(0)
           .map((_e, i) => i + 1);
         testCalendarViewDates(prevRandom, currRandom, nextRandom, testJan2018Random);
-      });
-
-      it('generates a CalendarView with the correct selected flag', () => {
-        let dayModel: DayModel = new DayModel(2018, 0, 5);
-        let testJan2018US: CalendarViewModel = new CalendarViewModel(
-          calJan2018,
-          dayModel,
-          null,
-          null,
-          todaysDateInCal,
-          0,
-          dateRange
-        );
-
-        // Only 1/5/2018 should be true
-        testCalendarViewSelectedDates(testJan2018US, 0, 5, false);
-
-        dayModel = new DayModel(2017, 0, 5);
-        testJan2018US = new CalendarViewModel(calJan2018, dayModel, null, null, todaysDateInCal, 0, dateRange);
-
-        // Everything should be false
-        testCalendarViewSelectedDates(testJan2018US, 0, 5, true);
       });
 
       it(

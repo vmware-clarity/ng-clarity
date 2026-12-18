@@ -6,15 +6,14 @@
  */
 
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
+import { ClrIcon } from '@clr/angular/icon';
 import {
-  ClrDropdown,
-  ClrDropdownModule,
-  ClrIcon,
   ClrIfOpen,
   ClrPopoverContent,
   ClrPopoverHostDirective,
   ClrStopEscapePropagationDirective,
-} from '@clr/angular';
+} from '@clr/angular/popover/common';
+import { ClrDropdown, ClrDropdownModule } from '@clr/angular/popover/dropdown';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -43,7 +42,7 @@ const EXAMPLE = `
 
 const EXAMPLE_TS = `
 import { Component, ViewChild } from '@angular/core';
-import { ClrDropdown, ClrDropdownModule } from '@clr/angular';
+import { ClrDropdown, ClrDropdownModule } from '@clr/angular/popover/dropdown';
 
 @Component({
   selector: 'app-example',

@@ -526,10 +526,8 @@ export class CompositeFiltersComponent implements OnInit, OnChanges {
     }
   }
 
-  protected filterFor(property: FilterablePropertyDefinition): PropertyFilter {
-    return this.propertyFilters.find(
-      filter => filter.criteria[0]?.filterableProperty.property === property.property
-    ) as PropertyFilter;
+  protected filterFor(property: FilterablePropertyDefinition): PropertyFilter | undefined {
+    return this.propertyFilters.find(filter => filter.criteria[0]?.filterableProperty.property === property.property);
   }
 
   protected clearFilter(property: FilterablePropertyDefinition): void {

@@ -6,13 +6,12 @@
  */
 
 import * as fs from 'fs';
-import { globSync } from 'glob';
 import * as path from 'path';
 
 const snapshotsRootPath = './tests/snapshots';
 
 const usedScreenshotPaths = getUsedScreenshotPaths();
-const screenshotPaths = globSync(`${snapshotsRootPath}/**/*.png`);
+const screenshotPaths = fs.globSync(`${snapshotsRootPath}/**/*.png`);
 
 for (const screenshotPath of screenshotPaths) {
   const relativeScreenshotPath = path.relative(snapshotsRootPath, screenshotPath);
@@ -25,7 +24,7 @@ for (const screenshotPath of screenshotPaths) {
 function getUsedScreenshotPaths() {
   const usedScreenshotPaths = [];
 
-  for (const filePath of globSync(`${snapshotsRootPath}/used-screenshot-paths-*.txt`)) {
+  for (const filePath of fs.globSync(`${snapshotsRootPath}/used-screenshot-paths-*.txt`)) {
     usedScreenshotPaths.push(...fs.readFileSync(filePath).toString().split('\n'));
     fs.unlinkSync(filePath);
   }

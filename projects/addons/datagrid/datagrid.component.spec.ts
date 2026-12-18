@@ -2483,6 +2483,8 @@ describe('DatagridComponent', () => {
             id: 'footer-action-1',
             label: 'Footer Action 1',
             enabled: true,
+            tooltip: 'Run the footer action',
+            tooltipWhenDisabled: 'The footer action is unavailable',
           },
         ],
         showFooter: true,
@@ -2495,11 +2497,73 @@ describe('DatagridComponent', () => {
         untypedContext.component.appfxDatagridComponent.footerModel.footerActions[0].label
       );
       expect(button).toBeDefined();
+      expect(button?.title).toBe('Run the footer action');
+      expect(button?.closest('.tooltip-trigger')).toBeNull();
       button?.click();
       expect(untypedContext.component.onActionClick).toHaveBeenCalledWith({
         action: untypedContext.component.appfxDatagridComponent.footerModel.footerActions[0],
         context: [],
       });
+    });
+
+    it('shows a disabled footer action tooltip on focus and hover', () => {
+      const { component, fixture } = testContext;
+      const tooltip = 'Select rows to use this action';
+      component.appfxDatagridComponent.footerModel = {
+        footerActions: [
+          {
+            id: 'footer-action',
+            label: 'Footer Action',
+            enabled: false,
+            tooltip: 'Run the footer action',
+            tooltipWhenDisabled: tooltip,
+          },
+        ],
+      };
+      vi.spyOn(component, 'onActionClick');
+      renderFixture(fixture);
+
+      const trigger: HTMLElement = fixture.nativeElement.querySelector('clr-dg-footer .tooltip-trigger');
+      const button = trigger.querySelector('button')!;
+      expect(button.disabled).toBe(true);
+      expect(button.hasAttribute('title')).toBe(false);
+      button.click();
+      expect(component.onActionClick).not.toHaveBeenCalled();
+      expect(trigger.tabIndex).toBe(0);
+      expect(trigger.getAttribute('aria-disabled')).toBe('true');
+      expect(trigger.getAttribute('aria-label')).toBe('Footer Action');
+
+      trigger.focus();
+      renderFixture(fixture);
+      expect(document.activeElement).toBe(trigger);
+      expect(document.getElementById(trigger.getAttribute('aria-describedby') ?? '')?.textContent?.trim()).toBe(
+        tooltip
+      );
+
+      trigger.blur();
+      renderFixture(fixture);
+      expect(document.body.querySelector('clr-tooltip-content')).toBeNull();
+
+      trigger.dispatchEvent(new MouseEvent('mouseenter'));
+      renderFixture(fixture);
+      expect(document.getElementById(trigger.getAttribute('aria-describedby') ?? '')?.textContent?.trim()).toBe(
+        tooltip
+      );
+    });
+
+    it('does not use the enabled tooltip for a disabled footer action', () => {
+      const { component, fixture } = testContext;
+      component.appfxDatagridComponent.footerModel = {
+        footerActions: [
+          { id: 'footer-action', label: 'Footer Action', enabled: false, tooltip: 'Run the footer action' },
+        ],
+      };
+      renderFixture(fixture);
+
+      const button = new GridHelper(fixture.debugElement).findFooterButton('Footer Action')!;
+      expect(button.disabled).toBe(true);
+      expect(button.hasAttribute('title')).toBe(false);
+      expect(button.closest('.tooltip-trigger')).toBeNull();
     });
 
     it('footer action with children emits events with correct context', () => {
@@ -2513,11 +2577,13 @@ describe('DatagridComponent', () => {
             id: 'footer-action-1',
             label: 'Footer Action 1',
             enabled: true,
+            tooltip: 'Open the footer action menu',
             children: [
               {
                 id: 'footer-action-2',
                 label: 'Footer Action 2',
                 enabled: true,
+                tooltip: 'Run the footer menu action',
               },
             ],
           },
@@ -2533,12 +2599,14 @@ describe('DatagridComponent', () => {
         untypedContext.component.appfxDatagridComponent.footerModel.footerActions[0].label
       );
       expect(button).toBeDefined();
+      expect(button?.title).toBe('Open the footer action menu');
       button?.click();
       renderFixture(untypedContext.fixture);
       const childButton = gridHelper.findFooterDropdownChildButton(
         untypedContext.component.appfxDatagridComponent.footerModel.footerActions[0].children[0].label
       );
       expect(childButton).toBeDefined();
+      expect(childButton?.title).toBe('Run the footer menu action');
       childButton?.click();
       expect(untypedContext.component.onActionClick).toHaveBeenCalledWith({
         action: untypedContext.component.appfxDatagridComponent.footerModel.footerActions[0].children[0],

@@ -5,14 +5,11 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import {
-  CLR_MENU_POSITIONS,
-  ClrButtonGroup,
-  ClrButtonGroupModule,
-  ClrLoadingModule,
-  commonStringsDefault,
-} from '@clr/angular';
+import { ClrButtonGroup, ClrButtonGroupModule } from '@clr/angular/button';
 import { ClrPopoverPosition } from '@clr/angular/popover/common';
+import { CLR_MENU_POSITIONS } from '@clr/angular/popover/dropdown';
+import { commonStringsDefault } from '@clr/angular/utils';
+import { ClrLoadingModule } from '@clr/angular/utils/loading';
 import { argsToTemplate, type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 import { BUTTON_STYLES, BUTTON_TYPES } from '@storybook-helpers/button-class.helper';
@@ -21,12 +18,11 @@ import { CommonModules } from '@storybook-helpers/common';
 import { ButtonGroupStorybookComponent } from './button-group.storybook.component';
 
 /**
- * The args drive `<storybook-button-group>`, so the args type is that component. The three
+ * The args drive `<storybook-button-group>`, so the args type is that component. The two
  * `ClrButtonGroup` methods are picked from the class: they appear in `argTypes` only to quieten the
  * controls table generated from `component: ClrButtonGroup`.
  */
-type ButtonGroupArgs = ButtonGroupStorybookComponent &
-  Pick<ClrButtonGroup, 'getMoveIndex' | 'initializeButtons' | 'rearrangeButton'>;
+type ButtonGroupArgs = ButtonGroupStorybookComponent & Pick<ClrButtonGroup, 'getMoveIndex' | 'initializeButtons'>;
 
 const meta = {
   title: 'Components/Button/Group',
@@ -40,7 +36,7 @@ const meta = {
     // inputs
     clrMenuPosition: { control: { type: 'radio' }, options: CLR_MENU_POSITIONS },
     // methods
-    ...hideControls('getMoveIndex', 'initializeButtons', 'rearrangeButton'),
+    ...hideControls('getMoveIndex', 'initializeButtons'),
     buttonCount: { control: { type: 'number', min: 1, max: 100 } },
     inMenuButtonCount: { control: { type: 'number', min: 1, max: 100 } },
     disabledButtonsPosition: {

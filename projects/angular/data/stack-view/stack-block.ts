@@ -8,13 +8,15 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ContentChild,
+  contentChild,
+  DestroyRef,
   EventEmitter,
   HostBinding,
+  inject,
   Input,
-  OnInit,
   Optional,
   Output,
+  signal,
   SkipSelf,
 } from '@angular/core';
 import { ClrCommonStringsService, HeadingLevel, uniqueIdFactory } from '@clr/angular/utils';
@@ -82,27 +84,25 @@ import { ClrStackViewLabel } from './stack-view-custom-tags';
     '[attr.aria-level]': 'ariaLevel ? ariaLevel : null',
   },
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ClrStackBlock implements OnInit {
-  @Input('clrSbExpanded') @HostBinding('class.stack-block-expanded') expanded = false;
-  @Input('clrSbExpandable') @HostBinding('class.stack-block-expandable') expandable = false;
-
+export class ClrStackBlock {
   /**
    * Depth of the stack view starting from 1 for first level
    */
-  @Input('clrStackViewLevel') ariaLevel?: HeadingLevel;
+  @Input('clrStackViewLevel') ariaLevel?: HeadingLevel | null;
 
   @Output('clrSbExpandedChange') expandedChange = new EventEmitter<boolean>(false);
-
-  @ContentChild(ClrStackViewLabel) stackBlockTitle: any;
 
   focused = false;
   uniqueId = uniqueIdFactory();
 
-  private _changedChildren = 0;
-  private _fullyInitialized = false;
-  private _changed = false;
+  private readonly _expanded = signal(false);
+  private readonly _expandable = signal(false);
+  private readonly changed = signal(false);
+  private readonly changedChildren = signal<ReadonlySet<ClrStackBlock>>(new Set());
+  private readonly _stackBlockTitleOverride = signal<any>(undefined);
+  private readonly stackLabel = contentChild(ClrStackViewLabel);
 
   /*
    * This would be more efficient with @ContentChildren, with the parent ClrStackBlock
@@ -117,30 +117,49 @@ export class ClrStackBlock implements OnInit {
   ) {
     if (parent) {
       parent.addChild();
+      inject(DestroyRef).onDestroy(() => parent.setChildChanged(this, false));
     }
+  }
+
+  @Input('clrSbExpanded')
+  @HostBinding('class.stack-block-expanded')
+  get expanded(): boolean {
+    return this._expanded();
+  }
+  set expanded(value: boolean) {
+    this._expanded.set(value);
+  }
+
+  @Input('clrSbExpandable')
+  @HostBinding('class.stack-block-expandable')
+  get expandable(): boolean {
+    return this._expandable();
+  }
+  set expandable(value: boolean) {
+    this._expandable.set(value);
   }
 
   @Input('clrSbNotifyChange')
   set setChangedValue(value: boolean) {
-    this._changed = value;
-
-    if (this.parent && this._fullyInitialized) {
-      if (value) {
-        this.parent._changedChildren++;
-      } else {
-        this.parent._changedChildren--;
-      }
-    }
+    this.changed.set(value);
+    this.parent?.setChildChanged(this, value);
   }
 
   @HostBinding('class.stack-block-changed')
   get getChangedValue(): boolean {
-    return this._changed || (this._changedChildren > 0 && !this.expanded);
+    return this.changed() || (this.changedChildren().size > 0 && !this.expanded);
   }
 
   @HostBinding('class.on-focus')
   get onStackLabelFocus(): boolean {
     return this.expandable && !this.expanded && this.focused;
+  }
+
+  get stackBlockTitle(): any {
+    return this._stackBlockTitleOverride() ?? this.stackLabel();
+  }
+  set stackBlockTitle(value: any) {
+    this._stackBlockTitleOverride.set(value);
   }
 
   get labelledById() {
@@ -165,12 +184,6 @@ export class ClrStackBlock implements OnInit {
     } else {
       return this.expanded ? 'true' : 'false';
     }
-  }
-
-  ngOnInit(): void {
-    // in order to access the parent ClrStackBlock's properties,
-    // the child ClrStackBlock has to be fully initialized at first.
-    this._fullyInitialized = true;
   }
 
   addChild(): void {
@@ -198,6 +211,25 @@ export class ClrStackBlock implements OnInit {
     }
 
     event.preventDefault();
+  }
+
+  /**
+   * Adds the child to the changed children when `changed` is true, and removes it otherwise.
+   * A collapsed block shows itself as changed while any child is in that set.
+   */
+  private setChildChanged(child: ClrStackBlock, changed: boolean): void {
+    this.changedChildren.update(children => {
+      if (children.has(child) === changed) {
+        return children;
+      }
+      const next = new Set(children);
+      if (changed) {
+        next.add(child);
+      } else {
+        next.delete(child);
+      }
+      return next;
+    });
   }
 }
 

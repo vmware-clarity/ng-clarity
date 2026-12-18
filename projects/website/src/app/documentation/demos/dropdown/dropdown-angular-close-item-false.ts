@@ -6,16 +6,15 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { angleIcon, ClarityIcons, ClrIcon, ClrIconModule } from '@clr/angular/icon';
 import {
-  ClrCommonFormsModule,
-  ClrDropdownModule,
-  ClrIcon,
-  ClrIconModule,
   ClrIfOpen,
   ClrPopoverContent,
   ClrPopoverHostDirective,
   ClrStopEscapePropagationDirective,
-} from '@clr/angular';
+} from '@clr/angular/popover/common';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -55,4 +54,7 @@ const HTML_EXAMPLE = `
 })
 export class DropdownAngularCloseItemFalseDemo {
   htmlExample = HTML_EXAMPLE;
+  constructor() {
+    ClarityIcons.addIcons(angleIcon);
+  }
 }

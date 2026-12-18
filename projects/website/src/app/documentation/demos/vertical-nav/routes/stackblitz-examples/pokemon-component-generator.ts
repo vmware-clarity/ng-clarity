@@ -88,7 +88,7 @@ export const pokemonComponents = pokemonTemplates.reduce<Record<string, string>>
   additionalFiles[pokemonTemplate.fileName] = `
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { ClrFocusOnViewInitModule } from '@clr/angular';
+import { ClrFocusOnViewInitModule } from '@clr/angular/utils';
 
 @Component({
   template: \`
