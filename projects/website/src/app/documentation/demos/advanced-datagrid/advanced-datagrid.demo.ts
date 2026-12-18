@@ -7,17 +7,11 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {
-  circleIcon,
-  ClarityIcons,
-  ClrAccordionModule,
-  ClrAlertModule,
-  ClrDatagridModule,
-  ClrIfExpanded,
-  dotCircleIcon,
-  errorStandardIcon,
-  successStandardIcon,
-} from '@clr/angular';
+import { ClrAccordionModule } from '@clr/angular/accordion';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { circleIcon, ClarityIcons, dotCircleIcon, errorStandardIcon, successStandardIcon } from '@clr/angular/icon';
+import { ClrIfExpanded } from '@clr/angular/utils/conditional';
 
 import { ClientSideDatagridDemoComponent } from './ng/client-side';
 import { ColumnActionsGridDemoComponent } from './ng/column-actions';
@@ -91,6 +85,35 @@ export class ExampleComponent {
     },
   ];
 }
+`;
+
+const APP_SETUP_EXAMPLE = `
+import { Injectable, NgModule } from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { DatagridStrings, ErrorNotifiable, provideAppfxDatagrid } from '@clr/addons/datagrid';
+
+@Injectable()
+export class MyErrorNotifier implements ErrorNotifiable {
+  notifyError(title: string, message: string): void {
+    // Show the error to the user.
+  }
+}
+
+@Injectable()
+export class MyDatagridStrings extends DatagridStrings {
+  override noItemsFound = 'Keine Einträge gefunden';
+}
+
+// Standalone application
+bootstrapApplication(AppComponent, {
+  providers: [provideAppfxDatagrid({ errorNotifiable: MyErrorNotifier, strings: MyDatagridStrings })],
+});
+
+// NgModule application
+@NgModule({
+  providers: [provideAppfxDatagrid({ errorNotifiable: MyErrorNotifier })],
+})
+export class AppModule {}
 `;
 
 const additionalFiles = {
@@ -202,6 +225,7 @@ class DemoTextRendererComponent implements ColumnRenderer<unknown>, OnInit {
   treeDataTs = TreeDataTs;
 
   basicDatagridExample = BASIC_DATAGRID_EXAMPLE;
+  appSetupExample = APP_SETUP_EXAMPLE;
   readonly patternLinks: LinkCardsLink[] = [multiStepPatternLink];
 
   constructor() {

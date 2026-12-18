@@ -6,16 +6,9 @@
  */
 
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import {
-  ClarityIcons,
-  cloudIcon,
-  ClrAlertModule,
-  ClrIcon,
-  ClrVerticalNavModule,
-  folderIcon,
-  infoCircleIcon,
-  vmBugIcon,
-} from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClarityIcons, cloudIcon, ClrIcon, folderIcon, infoCircleIcon, timesIcon, vmBugIcon } from '@clr/angular/icon';
+import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -109,6 +102,6 @@ export class LayoutAllDemo {
   htmlExample = HTML_EXAMPLE;
 
   constructor() {
-    ClarityIcons.addIcons(infoCircleIcon, vmBugIcon, cloudIcon, folderIcon);
+    ClarityIcons.addIcons(timesIcon, infoCircleIcon, vmBugIcon, cloudIcon, folderIcon);
   }
 }

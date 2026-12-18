@@ -97,13 +97,12 @@ export class RuntimeAcceptance {
   readonly css = signal('');
   readonly roots: Node[] = [{ name: 'Runtime root', children: [{ name: 'Runtime child' }] }];
   kind: 'observable' | 'promise' = 'observable';
-  completeRequest: () => void;
+  completeRequest!: () => void;
   cancellations = 0;
-  retainedTreeModel: ClrTreeNode<Node>['_model'];
-  loadingEmissions = 0;
-  @ViewChild(ClrTreeNode) private treeNode: ClrTreeNode<Node>;
-  @ViewChild(ThemeBuilderComponent) private themeBuilder: ThemeBuilderComponent;
-  @ViewChildren(ClrDatagridColumn) private gridColumns: QueryList<ClrDatagridColumn>;
+  retainedTreeModel!: ClrTreeNode<Node>['_model'];
+  @ViewChild(ClrTreeNode) private treeNode!: ClrTreeNode<Node>;
+  @ViewChild(ThemeBuilderComponent) private themeBuilder!: ThemeBuilderComponent;
+  @ViewChildren(ClrDatagridColumn) private gridColumns!: QueryList<ClrDatagridColumn>;
 
   constructor() {
     Object.assign(window, { runtimeAcceptance: this });
@@ -126,7 +125,6 @@ export class RuntimeAcceptance {
   };
   destroyTreeRetainingModel() {
     this.retainedTreeModel = this.treeNode._model;
-    this.retainedTreeModel.loading$.subscribe(() => this.loadingEmissions++);
     this.treeMounted.set(false);
   }
   rename(title: string) {

@@ -6,15 +6,15 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { angleIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
 import {
-  ClrCommonFormsModule,
-  ClrDropdownModule,
-  ClrIcon,
   ClrIfOpen,
   ClrPopoverContent,
   ClrPopoverHostDirective,
   ClrStopEscapePropagationDirective,
-} from '@clr/angular';
+} from '@clr/angular/popover/common';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -160,4 +160,7 @@ header {
 export class HeaderTypesDemo {
   example = EXAMPLE;
   exampleCss = EXAMPLE_CSS;
+  constructor() {
+    ClarityIcons.addIcons(angleIcon);
+  }
 }

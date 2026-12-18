@@ -7,7 +7,8 @@
 
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
-import { ClarityModule, ClrDropdown } from '@clr/angular';
+import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+import { ClrDropdown, ClrDropdownModule } from '@clr/angular/popover/dropdown';
 
 interface FileItem {
   id: number;
@@ -21,7 +22,7 @@ interface FileItem {
 @Component({
   selector: 'clr-datagrid-context-menu-demo',
   standalone: true,
-  imports: [ClarityModule, DatePipe],
+  imports: [ClrDatagridModule, ClrDropdownModule, DatePipe],
   styleUrls: ['./popovers.demo.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
@@ -88,7 +89,7 @@ interface FileItem {
   `,
 })
 export class DatagridContextMenuDemo {
-  @ViewChild('gridContextMenu', { static: true }) dropdown: ClrDropdown;
+  @ViewChild('gridContextMenu', { static: true }) dropdown!: ClrDropdown;
 
   files: FileItem[] = [];
   selected: FileItem[] = [];
@@ -116,9 +117,9 @@ export class DatagridContextMenuDemo {
     this.dropdown.openAtPoint({ x: event.clientX, y: event.clientY }, event.target as HTMLElement);
   }
 
-  doAction(action: string, file: FileItem) {
+  doAction(action: string, file: FileItem | null) {
     const timestamp = this.datePipe.transform(new Date(), 'mediumTime');
-    this.actionLog.unshift(`[${timestamp}] ${action}: ${file.name}`);
+    this.actionLog.unshift(`[${timestamp}] ${action}: ${file?.name}`);
   }
 
   private randomExt(): string {

@@ -10,6 +10,7 @@ import { ElementRef } from '@angular/core';
 import { EventEmitter } from '@angular/core';
 import * as i0 from '@angular/core';
 import * as i14 from '@angular/common';
+import { Observable } from 'rxjs';
 import { OnDestroy } from '@angular/core';
 import { OnInit } from '@angular/core';
 import { PipeTransform } from '@angular/core';
@@ -78,7 +79,7 @@ export class ClrCardBodyText {
 // @public (undocumented)
 export class ClrCardBodyTitle {
     // Warning: (ae-forgotten-export) The symbol "HeadingLevel" needs to be exported by the entry point clr-angular-card.d.ts
-    explicitHeadingLevel?: HeadingLevel;
+    explicitHeadingLevel?: HeadingLevel | null;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrCardBodyTitle, "clr-card-body-title", never, {
         "explicitHeadingLevel": {
@@ -115,7 +116,7 @@ export class ClrCardHeader {
     //
     // (undocumented)
     protected readonly commonStrings: ClrCommonStringsService;
-    explicitHeadingLevel?: HeadingLevel;
+    explicitHeadingLevel?: HeadingLevel | null;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrCardHeader, "clr-card-header", never, {
         "explicitHeadingLevel": {

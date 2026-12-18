@@ -15,8 +15,7 @@ import { AlertIconAndTypesService } from './providers/icon-and-types.service';
     <div class="alert-icon-wrapper">
       @if (iconService.alertIconShape === 'loading') {
         <clr-spinner class="alert-spinner" clrInline></clr-spinner>
-      }
-      @if (iconService.alertIconShape !== 'loading') {
+      } @else {
         <clr-icon
           class="alert-icon"
           role="img"
@@ -29,7 +28,7 @@ import { AlertIconAndTypesService } from './providers/icon-and-types.service';
   `,
   host: { class: 'alert-item' },
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClrAlertItem {
   constructor(public iconService: AlertIconAndTypesService) {}

@@ -8,9 +8,12 @@
 import { isPlatformBrowser } from '@angular/common';
 import {
   ApplicationRef,
+  ComponentRef,
+  computed,
   createComponent,
   Directive,
   DOCUMENT,
+  effect,
   ElementRef,
   EnvironmentInjector,
   HostListener,
@@ -20,9 +23,10 @@ import {
   OnInit,
   PLATFORM_ID,
   Renderer2,
+  signal,
 } from '@angular/core';
 import { ClarityIcons, ClrIcon, timesIcon } from '@clr/angular/icon';
-import { ClrStandaloneCdkTrapFocus, commonStringsDefault, LARGE_BREAKPOINT } from '@clr/angular/utils';
+import { ClrCommonStringsService, ClrStandaloneCdkTrapFocus, LARGE_BREAKPOINT } from '@clr/angular/utils';
 import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 
@@ -36,11 +40,19 @@ import { ResponsiveNavCodes } from './responsive-nav-codes';
 })
 export class ClrNavLevel implements OnInit {
   @Input('clr-nav-level') _level!: number;
-  @Input('closeAriaLabel') closeButtonAriaLabel!: string;
-
   private _isOpen = false;
   private _document!: Document;
   private _subscription: Subscription;
+  private closeIcon?: ComponentRef<ClrIcon>;
+  private readonly closeLabelInput = signal<string | undefined>(undefined);
+  // Follows `localize()` until a label is given.
+  private readonly _closeButtonAriaLabel = computed(
+    () =>
+      this.closeLabelInput() ||
+      (this._level === ResponsiveNavCodes.NAV_LEVEL_1
+        ? this.commonStrings.keys.responsiveNavToggleClose
+        : this.commonStrings.keys.responsiveNavOverflowClose)
+  );
 
   constructor(
     @Inject(PLATFORM_ID) platformId: any,
@@ -50,6 +62,7 @@ export class ClrNavLevel implements OnInit {
     private renderer: Renderer2,
     private injector: Injector,
     private environmentInjector: EnvironmentInjector,
+    private commonStrings: ClrCommonStringsService,
     private appRef: ApplicationRef
   ) {
     if (isPlatformBrowser(platformId)) {
@@ -81,6 +94,14 @@ export class ClrNavLevel implements OnInit {
     );
   }
 
+  @Input('closeAriaLabel')
+  get closeButtonAriaLabel(): string {
+    return this._closeButtonAriaLabel();
+  }
+  set closeButtonAriaLabel(value: string) {
+    this.closeLabelInput.set(value);
+  }
+
   get level(): number {
     return this._level;
   }
@@ -96,13 +117,6 @@ export class ClrNavLevel implements OnInit {
 
   ngOnInit() {
     this.cdkTrapFocus.enabled = false;
-
-    if (!this.closeButtonAriaLabel) {
-      this.closeButtonAriaLabel =
-        this._level === ResponsiveNavCodes.NAV_LEVEL_1
-          ? commonStringsDefault.responsiveNavToggleClose
-          : commonStringsDefault.responsiveNavOverflowClose;
-    }
 
     if (this.level !== ResponsiveNavCodes.NAV_LEVEL_1 && this.level !== ResponsiveNavCodes.NAV_LEVEL_2) {
       console.error('Nav Level can only be 1 or 2');
@@ -129,8 +143,13 @@ export class ClrNavLevel implements OnInit {
   }
 
   ngOnDestroy() {
+    // Closing sends NAV_CLOSE, so the header and clr-main-container do not stay open for a nav level that is gone.
+    if (this.isOpen) {
+      this.close();
+    }
     this.responsiveNavService.unregisterNav(this.level);
     this._subscription.unsubscribe();
+    this.closeIcon?.destroy();
   }
 
   @HostListener('window:resize', ['$event'])
@@ -216,20 +235,22 @@ export class ClrNavLevel implements OnInit {
     ClarityIcons.addIcons(timesIcon);
 
     const closeButton = this._document.createElement('button');
-    closeButton.setAttribute('aria-label', this.closeButtonAriaLabel);
+    effect(() => this.renderer.setAttribute(closeButton, 'aria-label', this._closeButtonAriaLabel()), {
+      injector: this.injector,
+    });
     closeButton.setAttribute('aria-hidden', 'true');
     closeButton.setAttribute('hidden', 'true');
     closeButton.className = 'clr-nav-close';
 
-    const iconRef = createComponent(ClrIcon, {
+    this.closeIcon = createComponent(ClrIcon, {
       hostElement: this._document.createElement('clr-icon'),
       environmentInjector: this.environmentInjector,
       elementInjector: this.injector,
     });
-    iconRef.instance.shape = 'times';
-    iconRef.instance.size = '32';
-    this.appRef.attachView(iconRef.hostView);
-    closeButton.appendChild(iconRef.location.nativeElement);
+    this.closeIcon.instance.shape = 'times';
+    this.closeIcon.instance.size = '32';
+    this.appRef.attachView(this.closeIcon.hostView);
+    closeButton.appendChild(this.closeIcon.location.nativeElement);
 
     return closeButton;
   }

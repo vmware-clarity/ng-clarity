@@ -6,7 +6,15 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClarityIcons, cloudIcon, ClrIcon, cogIcon, ellipsisHorizontalIcon, homeIcon, userIcon } from '@clr/angular';
+import {
+  ClarityIcons,
+  cloudIcon,
+  ClrIcon,
+  cogIcon,
+  ellipsisHorizontalIcon,
+  homeIcon,
+  userIcon,
+} from '@clr/angular/icon';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 

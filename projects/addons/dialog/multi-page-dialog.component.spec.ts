@@ -54,7 +54,7 @@ class MockElementRef extends ElementRef {
   standalone: false,
 })
 class RenderAsButtonDirective {
-  @Input() renderAsButton: boolean;
+  @Input() renderAsButton!: boolean;
 }
 
 interface ThisTest {
@@ -637,5 +637,15 @@ describe('Appfx Multi Page Dialog', () => {
         });
       });
     });
+  });
+});
+
+describe('Appfx Multi Page Dialog with a ZoomLevelService test double', () => {
+  it('follows `onChange` of a double without `level`', () => {
+    const dialog = new DialogComponent({} as WorkflowStrings, {} as WorkflowConfigurationService, undefined, {
+      onChange: of(ZoomLevel.x4),
+    } as unknown as ZoomLevelService);
+
+    expect(dialog.currentZoomLevel).toBe(ZoomLevel.x4);
   });
 });

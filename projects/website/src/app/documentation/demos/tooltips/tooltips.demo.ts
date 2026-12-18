@@ -6,15 +6,13 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ClarityIcons, ClrIcon, infoCircleIcon } from '@clr/angular/icon';
 import {
-  ClarityIcons,
-  ClrIcon,
   ClrPopoverContent,
   ClrPopoverHostDirective,
   ClrStopEscapePropagationDirective,
-  ClrTooltipModule,
-  infoCircleIcon,
-} from '@clr/angular';
+} from '@clr/angular/popover/common';
+import { ClrTooltipModule } from '@clr/angular/popover/tooltip';
 
 import { TooltipsDirectionsDemo } from './tooltips-directions';
 import { TooltipsSizesDemo } from './tooltips-sizes';

@@ -6,7 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { barsIcon, ClarityIcons, ClrCommonFormsModule, ClrIcon } from '@clr/angular';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { barsIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
 
 @Component({
   selector: 'clr-layout-small-screen-nav',

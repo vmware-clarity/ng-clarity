@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, ContentChild, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ContentChild, Input, signal } from '@angular/core';
 import { ClrPopoverHostDirective, ClrPopoverPoint, ClrPopoverService } from '@clr/angular/popover/common';
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
@@ -33,7 +33,7 @@ import { ClrSignpostTrigger } from './signpost-trigger';
   providers: [SignpostFocusManager, SignpostIdService],
   hostDirectives: [ClrPopoverHostDirective],
   standalone: false,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 
 /*********
@@ -46,6 +46,37 @@ import { ClrSignpostTrigger } from './signpost-trigger';
  *
  */
 export class ClrSignpost {
+  // Signals, so that the template also renders values written from code.
+  private readonly _signpostTriggerAriaLabel = signal<string | null | undefined>(undefined);
+  private readonly _hideTrigger = signal(false);
+  // Set by the content query, which runs outside this component's own check, so it has to notify.
+  private readonly _useCustomTrigger = signal(false);
+
+  constructor(
+    public commonStrings: ClrCommonStringsService,
+    private popoverService: ClrPopoverService
+  ) {}
+
+  @Input('clrSignpostTriggerAriaLabel')
+  get signpostTriggerAriaLabel(): string | null | undefined {
+    return this._signpostTriggerAriaLabel();
+  }
+  set signpostTriggerAriaLabel(value: string | null | undefined) {
+    this._signpostTriggerAriaLabel.set(value);
+  }
+
+  /**
+   * Hides the default trigger button. Use when the signpost is opened
+   * programmatically via `openAtPoint()` and no trigger icon is needed.
+   */
+  @Input('clrSignpostHideTrigger')
+  get hideTrigger(): boolean {
+    return this._hideTrigger();
+  }
+  set hideTrigger(value: boolean) {
+    this._hideTrigger.set(value);
+  }
+
   /**********
    * @property useCustomTrigger
    *
@@ -53,19 +84,13 @@ export class ClrSignpost {
    * Flag used to determine if we need to use the default trigger or a user supplied trigger element.
    *
    */
-  useCustomTrigger = false;
+  get useCustomTrigger(): boolean {
+    return this._useCustomTrigger();
+  }
+  set useCustomTrigger(value: boolean) {
+    this._useCustomTrigger.set(value);
+  }
 
-  @Input('clrSignpostTriggerAriaLabel') signpostTriggerAriaLabel?: string;
-  /**
-   * Hides the default trigger button. Use when the signpost is opened
-   * programmatically via `openAtPoint()` and no trigger icon is needed.
-   */
-  @Input('clrSignpostHideTrigger') hideTrigger = false;
-
-  constructor(
-    public commonStrings: ClrCommonStringsService,
-    private popoverService: ClrPopoverService
-  ) {}
   /**********
    * @property signPostTrigger
    *

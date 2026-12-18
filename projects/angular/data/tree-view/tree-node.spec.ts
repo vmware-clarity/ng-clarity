@@ -34,7 +34,7 @@ import { ClrTreeViewModule } from './tree-view.module';
   standalone: false,
 })
 class TestComponent {
-  @ViewChild('node') tree: ClrTreeNode<void>;
+  @ViewChild('node') tree!: ClrTreeNode<void>;
 
   selected = ClrSelectedState.UNSELECTED;
   expanded = false;
@@ -56,7 +56,7 @@ class TestComponent {
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class NestedTestComponent {
-  @ViewChild('node') tree: ClrTreeNode<void>;
+  @ViewChild('node') tree!: ClrTreeNode<void>;
 }
 
 interface LazyNode {
@@ -76,7 +76,7 @@ interface LazyNode {
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class LazyRecursiveTestComponent {
-  @ViewChild(ClrTreeNode) node: ClrTreeNode<LazyNode>;
+  @ViewChild(ClrTreeNode) node!: ClrTreeNode<LazyNode>;
 
   roots: LazyNode[] = [{ name: 'A', children: [{ name: 'AA' }] }];
   getChildren = (node: LazyNode) => node.children;
@@ -143,13 +143,13 @@ describe('Tree View', () => {
           TestBed.runInInjectionContext(() => {
             testContext.parent = new ClrTreeNode(
               platformID,
-              undefined,
+              undefined!,
               testContext.featureService,
               testContext.expandService,
               stringsService,
               testContext.focusManagerService,
               { nativeElement: document.createElement('div') },
-              null
+              null!
             );
             testContext.node = new ClrTreeNode(
               platformID,
@@ -159,7 +159,7 @@ describe('Tree View', () => {
               stringsService,
               testContext.focusManagerService,
               { nativeElement: document.createElement('div') },
-              null
+              null!
             );
           });
         });
@@ -171,7 +171,7 @@ describe('Tree View', () => {
 
         it('is selected if the model is selected', () => {
           expect(testContext.node.selected).toBe(ClrSelectedState.UNSELECTED);
-          testContext.node._model.selected.next(ClrSelectedState.SELECTED);
+          testContext.node._model.selected.set(ClrSelectedState.SELECTED);
           expect(testContext.node.selected).toBe(ClrSelectedState.SELECTED);
         });
 
@@ -195,9 +195,9 @@ describe('Tree View', () => {
 
         it('gracefully handles boolean selection', () => {
           testContext.node.selected = true;
-          expect(testContext.node._model.selected.value).toBe(ClrSelectedState.SELECTED);
+          expect(testContext.node._model.selected()).toBe(ClrSelectedState.SELECTED);
           testContext.node.selected = false;
-          expect(testContext.node._model.selected.value).toBe(ClrSelectedState.UNSELECTED);
+          expect(testContext.node._model.selected()).toBe(ClrSelectedState.UNSELECTED);
         });
 
         it('makes the tree selectable if selection is set', () => {
@@ -223,7 +223,7 @@ describe('Tree View', () => {
         });
 
         it('is expandable handles no children', () => {
-          testContext.node._model.children = undefined;
+          testContext.node._model.children = undefined!;
           expect(() => {
             testContext.node.isExpandable();
           }).not.toThrow();
@@ -236,8 +236,8 @@ describe('Tree View', () => {
         });
 
         it('is expandable and does not fetch children if overriden to be expandable', () => {
-          const recursiveModel = new RecursiveTreeNodeModel(null, null, () => undefined, testContext.featureService);
-          const spy = vi.spyOn(recursiveModel, 'children', 'get').mockImplementation(() => undefined);
+          const recursiveModel = new RecursiveTreeNodeModel<void>(undefined, null, () => undefined);
+          const spy = vi.spyOn(recursiveModel, 'children', 'get').mockImplementation(() => []);
           testContext.node._model = recursiveModel;
           testContext.node.expandable = true;
           expect(testContext.node.isExpandable()).toBe(true);
@@ -245,8 +245,8 @@ describe('Tree View', () => {
         });
 
         it('is not expandable and does not fetch children if overriden not to be expandable', () => {
-          const recursiveModel = new RecursiveTreeNodeModel(null, null, () => undefined, testContext.featureService);
-          const spy = vi.spyOn(recursiveModel, 'children', 'get').mockImplementation(() => undefined);
+          const recursiveModel = new RecursiveTreeNodeModel<void>(undefined, null, () => undefined);
+          const spy = vi.spyOn(recursiveModel, 'children', 'get').mockImplementation(() => []);
           testContext.node._model = recursiveModel;
           testContext.node.expandable = false;
           expect(testContext.node.isExpandable()).toBe(false);
@@ -354,22 +354,23 @@ describe('Tree View', () => {
           expect(testContext.clarityElement.querySelector('.clr-treenode-spinner')).not.toBeNull();
         });
 
-        it('replaces the caret with a spinner when the model is loading', () => {
+        it('sets the model loading state when isModelLoading is written', () => {
+          const model = testContext.clarityDirective._model;
           testContext.clarityDirective.isModelLoading = true;
+          expect(model.loading).toBe(true);
           testContext.detectChanges();
-          expect(testContext.clarityElement.querySelector('.clr-treenode-caret')).toBeNull();
           expect(testContext.clarityElement.querySelector('.clr-treenode-spinner')).not.toBeNull();
+          testContext.clarityDirective.isModelLoading = false;
+          expect(model.loading).toBe(false);
+          testContext.detectChanges();
+          expect(testContext.clarityElement.querySelector('.clr-treenode-spinner')).toBeNull();
         });
 
-        it('shows the spinner once the model starts loading, in a microtask', async () => {
-          vi.useFakeTimers();
-          // The loading state can flip in the middle of a change detection pass, so it is not applied synchronously.
+        it('replaces the caret with a spinner when the model is loading', () => {
           testContext.clarityDirective._model.loading = true;
-          expect(testContext.clarityDirective.isModelLoading).toBe(false);
-          // A microtask is enough: no timer per node when a large tree gets created.
-          await Promise.resolve();
           expect(testContext.clarityDirective.isModelLoading).toBe(true);
           testContext.detectChanges();
+          expect(testContext.clarityElement.querySelector('.clr-treenode-caret')).toBeNull();
           expect(testContext.clarityElement.querySelector('.clr-treenode-spinner')).not.toBeNull();
         });
 
@@ -611,7 +612,7 @@ describe('Tree View', () => {
         });
 
         it('expands collapsed node if expandable on ArrowRight key', () => {
-          testContext.clarityDirective._model.children = [null]; // children array needs to have something
+          testContext.clarityDirective._model.children = [null!]; // children array needs to have something
           expect(testContext.clarityDirective.expanded).toBe(false);
           expect(testContext.clarityDirective.isExpandable()).toBe(true);
           contentContainer.dispatchEvent(new KeyboardEvent('keydown', { key: Keys.ArrowRight }));
@@ -619,7 +620,7 @@ describe('Tree View', () => {
         });
 
         it('toggles aria-expanded on expanded property value change on node content container', () => {
-          testContext.clarityDirective._model.children = [null]; // children array needs to have something
+          testContext.clarityDirective._model.children = [null!]; // children array needs to have something
           expect(testContext.clarityDirective.expanded).toBe(false);
           expect(contentContainer.getAttribute('aria-expanded')).toBe('false');
           contentContainer.dispatchEvent(new KeyboardEvent('keydown', { key: Keys.ArrowRight }));
@@ -629,7 +630,7 @@ describe('Tree View', () => {
         });
 
         it('calls focusManager.focusNodeBelow if node is already expanded on ArrowRight key', () => {
-          testContext.clarityDirective._model.children = [null]; // children array needs to have something
+          testContext.clarityDirective._model.children = [null!]; // children array needs to have something
           testContext.clarityDirective.expanded = true;
           vi.spyOn(focusManager, 'focusNodeBelow').mockImplementation(() => undefined);
           contentContainer.dispatchEvent(new KeyboardEvent('keydown', { key: Keys.ArrowRight }));
@@ -637,7 +638,7 @@ describe('Tree View', () => {
         });
 
         it('calls focusManager.focusNodeBelow if node is already disabled on ArrowDown key', () => {
-          testContext.clarityDirective._model.children = [null]; // children array needs to have something
+          testContext.clarityDirective._model.children = [null!]; // children array needs to have something
           testContext.clarityDirective.disabled = true;
           testContext.detectChanges();
           expect(contentContainer.getAttribute('aria-disabled')).toBe('true');
@@ -648,7 +649,7 @@ describe('Tree View', () => {
         });
 
         it('collapses expanded node on ArrowLeft key', () => {
-          testContext.clarityDirective._model.children = [null]; // children array needs to have something
+          testContext.clarityDirective._model.children = [null!]; // children array needs to have something
           testContext.clarityDirective.expanded = true;
           contentContainer.dispatchEvent(new KeyboardEvent('keydown', { key: Keys.ArrowLeft }));
           expect(testContext.clarityDirective.expanded).toBe(false);
@@ -662,7 +663,7 @@ describe('Tree View', () => {
 
         it('keeps the children out of reach from the moment the node collapses', () => {
           const childrenContainer: HTMLElement = testContext.clarityElement.querySelector('.clr-treenode-children');
-          const child: HTMLElement = childrenContainer.querySelector('.clr-tree-node-content-container');
+          const child: HTMLElement = childrenContainer.querySelector('.clr-tree-node-content-container')!;
           const canFocus = (element: HTMLElement) => {
             element.focus();
             return document.activeElement === element;

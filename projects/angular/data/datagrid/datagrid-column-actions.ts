@@ -208,7 +208,7 @@ export class ClrDatagridColumnActions extends ClrDropdown implements AfterViewIn
     focusHandler: DropdownFocusHandler,
     dropdownService: RootDropdownService
   ) {
-    super(parent, popoverService, focusHandler, changeDetectorRef, dropdownService);
+    super(parent, popoverService, focusHandler, dropdownService);
 
     this.isMenuClosable = false;
 

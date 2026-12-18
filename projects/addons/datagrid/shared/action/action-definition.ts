@@ -23,6 +23,10 @@ export interface ActionDefinition<T = string> {
   ariaLabel?: string;
   enabled: boolean;
   tooltip?: T;
+
+  /** Tooltip shown on hover or keyboard focus when a footer action button is disabled. */
+  tooltipWhenDisabled?: T;
+
   /**
    * Name of a registered Clarity icon shape to lead the action with.
    * @note Applicable only for column actions, where the built-in items all carry an icon and a

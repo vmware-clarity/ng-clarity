@@ -8,7 +8,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { ClrAlertModule, ClrCommonFormsModule, ClrIcon, ClrInputModule, ClrNumberInputModule } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrCommonFormsModule } from '@clr/angular/forms/common';
+import { ClrInputModule } from '@clr/angular/forms/input';
+import { ClrNumberInputModule } from '@clr/angular/forms/number-input';
+import { calendarIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
 
 import { DocTabComponent } from '../../../shared/doc-tabs/doc-tab.component';
 import { DocTabsComponent } from '../../../shared/doc-tabs/doc-tabs.component';
@@ -35,7 +39,8 @@ const UiSuccess = require('raw-loader!./ui/success.html');
 const code = `
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClrFormsModule, ClrLayoutModule } from '@clr/angular';
+import { ClrFormsModule } from '@clr/angular/forms';
+import { ClrLayoutModule } from '@clr/angular/layout';
 
 @Component({
   selector: 'app-example',
@@ -109,6 +114,7 @@ export class InputDemo extends ClarityDocComponent {
   ngNumbersCode = code;
 
   constructor() {
+    ClarityIcons.addIcons(calendarIcon);
     super('input');
   }
 }

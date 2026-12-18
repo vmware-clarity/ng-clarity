@@ -5,9 +5,9 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { Injectable } from '@angular/core';
-import { NgControl } from '@angular/forms';
-import { Observable, Subject } from 'rxjs';
+import { Injectable, OnDestroy, signal } from '@angular/core';
+import { NgControl, StatusChangeEvent, TouchedChangeEvent } from '@angular/forms';
+import { EMPTY, filter, merge, Observable, Subject, switchMap } from 'rxjs';
 
 import { ClrAbstractContainer } from '../abstract-container';
 
@@ -19,15 +19,24 @@ export interface Helpers {
 }
 
 @Injectable()
-export class NgControlService {
+export class NgControlService implements OnDestroy {
   container?: ClrAbstractContainer;
-  private _controls: NgControl[] = [];
+
+  // Angular reads a control's status and touched state untracked, so their events set the list again.
+  private readonly _controls = signal<NgControl[]>([]);
 
   // Observable to subscribe to the control, since its not available immediately for projected content
   private _controlsChanges = new Subject<NgControl[]>();
 
+  private readonly eventsSubscription = this._controlsChanges
+    .pipe(
+      switchMap(controls => merge(...controls.map(control => control.control?.events ?? EMPTY))),
+      filter(event => event instanceof StatusChangeEvent || event instanceof TouchedChangeEvent)
+    )
+    .subscribe(() => this._controls.update(controls => [...controls]));
+
   get controls() {
-    return this._controls;
+    return this._controls();
   }
 
   get controlsChanges(): Observable<NgControl[]> {
@@ -35,16 +44,19 @@ export class NgControlService {
   }
 
   get hasMultipleControls() {
-    return this._controls?.length > 1;
+    return this.controls.length > 1;
   }
 
   addControl(control: NgControl) {
-    this._controls.push(control);
-
-    this.emitControlsChange(this._controls);
+    this.emitControlsChange([...this.controls, control]);
   }
 
   emitControlsChange(controls: NgControl[]) {
+    this._controls.set([...controls]);
     this._controlsChanges.next(controls);
+  }
+
+  ngOnDestroy() {
+    this.eventsSubscription.unsubscribe();
   }
 }

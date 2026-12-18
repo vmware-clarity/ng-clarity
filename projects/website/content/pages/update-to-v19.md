@@ -58,6 +58,45 @@ The exported `Reason` enum in `@clr/addons/wizard` is now a regular enum rather 
 applications using `isolatedModules` can reference its members. Its `finish` and `cancel` string values
 are unchanged. Internal icon size and certificate algorithm enums also use regular enum declarations.
 
+## Entry point imports
+
+Importing from the `@clr/angular` root is deprecated. Import each symbol from its entry point instead, for example
+`ClrDatagridModule` from `@clr/angular/data/datagrid` and `ClrModalModule` from `@clr/angular/modal`. Root imports
+still work in v19.
+
+`ClarityModule` is deprecated. Import the modules your application uses instead.
+
+`ClarityModule` also registered the icons of every Clarity module. Each module still registers the icons its own
+components use, but shapes you use directly in your templates (`<clr-icon shape="...">`) must be registered by your
+application with `ClarityIcons.addIcons(...)` or a `load*IconSet()` function from `@clr/angular/icon`. A shape that is
+not registered renders as the `unknown` icon.
+
+`ClrPopoverModuleNext` in `@clr/angular/popover/common` is renamed to `ClrPopoverCommonModule`. The old name is
+removed.
+
+`ng update @clr/angular` runs a v19 migration. To run it again, use `ng generate @clr/angular:migrate-v19`. In your
+TypeScript files, it:
+
+- renames `ClrPopoverModuleNext` to `ClrPopoverCommonModule`,
+- adds a TODO comment above the `@clr/angular` import in files that use `ClarityModule`.
+
+The migration does not change root imports. TypeScript does not report them as deprecated. To find them, add this
+rule to your ESLint config:
+
+```js
+'no-restricted-imports': [
+  'error',
+  {
+    paths: [
+      {
+        name: '@clr/angular',
+        message: 'Import from the @clr/angular entry points, e.g. @clr/angular/data/datagrid.',
+      },
+    ],
+  },
+],
+```
+
 ## Removed change detection helpers
 
 The following public symbols have been removed: `WillyWonka`, `OompaLoompa`, `AccordionWillyWonka`,
@@ -74,11 +113,133 @@ Some fields became accessors: `IfExpandService.expandable`, `hasExpandTemplate`,
 
 When upgrading through v18, remove any `*WillyWonka` / `*OompaLoompa` imports left by the v18 rename schematic.
 
+## Icons
+
+The icon registry no longer lives on the `window.CDS` global. It belongs to `ClarityIcons` in `@clr/angular`, and
+importing the icons no longer touches `window` or `document`, so they can be imported during server-side rendering.
+
+This affects:
+
+- **Apps that also load `@cds/core`.** In v18 both libraries shared `window.CDS`, so an icon registered with one also
+  rendered in the other. Now each has its own registry. Register the shapes that Clarity Angular icons use with
+  `ClarityIcons.addIcons(...)`, and the shapes that `@cds/core` components use with `@cds/core`.
+- **Pages with more than one copy of `@clr/angular`**, such as Module Federation remotes that do not share it as a
+  singleton, or Angular Elements widgets. Each copy now has its own registry, so icons registered by the shell show as
+  `unknown` in another copy. Share `@clr/angular` as a singleton, or register the icons in each copy.
+- **Code that used `window.CDS` directly**, such as reading `window.CDS._state.iconRegistry`, calling
+  `window.CDS.getDetails()` or `window.CDS.logDetails()`, listening to the `CDS_STATE_UPDATE` event, or resetting
+  `window.CDS` between tests. Use `ClarityIcons.registry` or `ClarityIcons.getIconShape(name)` to read shapes, and
+  subscribe to `ClarityIcons.updates` instead of `CDS_STATE_UPDATE`. It emits no value after icons or aliases are added.
+  The registry cannot be reset. In tests, register the shapes a test needs instead of clearing the registry.
+
 ## Removed component deprecations
 
 - `ClrHeader.toggleNav(navLevel)` has been removed. Use `openNav(navLevel)` to open a navigation level,
   and `ResponsiveNavigationService` to close it (for example `closeAllNavs()`).
 - `clr-combobox` no longer adds the `aria-required` class on its host. It had no styles.
+- `ClrRangeContainer` no longer takes the `renderer` and `idService` constructor parameters.
+  Subclasses pass the first three parameters to `super()`.
+
+## OnPush header
+
+`ClrHeader` no longer implements `OnDestroy`: it holds no subscription. Remove `super.ngOnDestroy()` calls from
+subclasses. `ClrHeader.openNavLevel` is read-only. Use `openNav(navLevel)` or `closeOpenNav()` to open or close a nav level.
+`ClrNavLevel.closeButtonAriaLabel` became an accessor, so a subclass can no longer redeclare it as a field.
+
+## OnPush breadcrumbs, label and progress bar
+
+`clr-breadcrumbs` no longer checks its `items` for changes made in place (`push`, `splice` or editing an item). Assign a
+new array, through the binding or the component instance, so the view updates. The protected `ClrBreadcrumbs.limit`
+field has been removed.
+
+These fields became accessors. This is source compatible unless a subclass redeclares one of them as a field:
+
+- `ClrBreadcrumbs`: `items` and `isExpanded`
+- `ClrLabel`: `badgeText` and `textContent`
+- `ClrProgressBar`: `max`, `displayval` and `value`
+
+## OnPush button group and loading button
+
+The button group arranges its buttons from their `clrInMenu` input, so the following members have been removed:
+
+- `ClrButtonGroup.rearrangeButton()` and the `buttonGroupNewService` constructor argument and property
+- The `buttonInGroupService` constructor argument and property of `ClrButton`, and `ClrButton.ngAfterViewInit()`
+
+`ClrButtonGroup.inlineButtons` and `menuButtons` are read-only: they follow the projected buttons. These fields became
+accessors, which is source compatible unless a subclass redeclares one of them as a field:
+
+- `ClrButton`: `loading` and `routerLinkActiveClasses`
+- `ClrButtonGroup.clrToggleButtonAriaLabel`
+- `ClrLoadingButton`: `disabled` and `state`
+
+## OnPush vertical nav
+
+The `ClrVerticalNavLink` constructor no longer takes the unused `ChangeDetectorRef` argument. A subclass passes only the
+host `ElementRef` and the `VerticalNavGroupService` to `super()`. `ClrVerticalNav.toggleLabel` became an accessor. This
+is source compatible unless a subclass redeclares it as a field.
+
+## OnPush alert
+
+The `ClrAlert` constructor no longer takes the unused `ChangeDetectorRef`, `Renderer2` and `ElementRef` arguments, and
+`ClrAlert` no longer implements `OnInit` and `OnDestroy`. A subclass passes only `AlertIconAndTypesService`,
+`MultiAlertService` and `ClrCommonStringsService` to `super()`, and drops `super.ngOnInit()` and `super.ngOnDestroy()`
+calls. `closable`, `_closed`, `clrCloseButtonAriaLabel`, `isAppLevel` and `isSmall` became accessors. This is source
+compatible unless a subclass redeclares one of them as a field.
+
+`ClrAlerts` no longer implements `AfterContentInit`, and `ClrAlertsPager` no longer implements `OnInit` and
+`OnDestroy`; a subclass drops the matching `super` calls. Their `clrCurrentAlertChange` and `clrCurrentAlertIndexChange`
+outputs now emit after change detection instead of synchronously.
+
+## OnPush tree view
+
+The `ClrRecursiveForOf` constructor no longer takes the unused `ChangeDetectorRef` argument, and `ClrRecursiveForOf` no
+longer implements `OnDestroy`. The `RecursiveTreeNodeModel` constructor no longer takes the unused `TreeFeaturesService`
+argument. `ClrTreeNode.isModelLoading` and `DeclarativeTreeNodeModel.children` became accessors. This is source
+compatible unless a subclass redeclares one of them as a field.
+
+`TreeNodeModel.selected` is a signal instead of a `BehaviorSubject`: read it with `selected()` instead of
+`selected.value`, and listen to `(clrSelectedChange)` on `clr-tree-node` instead of subscribing to it.
+`TreeNodeModel.loading$` is removed, use `loading`. `clrSelectedChange` no longer emits the current state when a node
+is created.
+
+## OnPush dropdown, signpost and tooltip
+
+The `ClrDropdown` constructor no longer takes the unused `ChangeDetectorRef` argument: a subclass passes `parent`,
+`popoverService`, `focusHandler` and `dropdownService` to `super()`. `ClrTooltipTrigger` no longer implements
+`OnDestroy`: remove `super.ngOnDestroy()` calls from subclasses.
+
+`ClrSignpostTrigger` no longer has `ariaControl`, `ariaExpanded` and `isOpen`, and `ClrTooltipTrigger` no longer has
+`ariaDescribedBy`. They only copied the open state and the content id for the host bindings, which now read them
+directly. Read the trigger's `aria-expanded`, `aria-controls` or `aria-describedby` attribute instead.
+
+These fields became accessors. This is source compatible unless a subclass redeclares one of them as a field:
+
+- `ClrSignpost`: `hideTrigger`, `signpostTriggerAriaLabel` and `useCustomTrigger`
+- `ClrSignpostContent.signpostCloseAriaLabel`
+
+## OnPush wizard
+
+The wizard components (`clr-wizard`, `clr-wizard-page`, `clr-wizard-stepnav`, `clr-wizard-button` and
+`clr-wizard-header-action`) use `ChangeDetectionStrategy.OnPush`. Their state is held in signals, so the view stays up
+to date in Zone.js and zoneless applications when you call the wizard methods (`open()`, `next()`, `previous()`,
+`goTo()`, `reset()`), set `wizard.navService.currentPage = page`, change page state such as `ClrWizardPage.completed`,
+or write an input directly on a component instance, for example `wizardButton.disabled = true` through a `@ViewChild`.
+
+These fields became accessors. This is source compatible unless a subclass redeclares one of them as a field:
+
+- `ClrWizard`: `stepnavAriaLabel`, `stepnavLayout`, `size`, `inPage`, `inPageFillContentArea`, `hideFooter`,
+  `_footerAlign`, `closable`, `_stopModalAnimations` and `_open`
+- `ClrWizardPage._id`, `ClrWizardTitle.headingLevel` and `ClrWizardPageTitle.headingLevel`
+- `ClrWizardButton`: `type`, `disabled` and `hidden`
+- `ClrWizardHeaderAction`: `title`, `_id` and `disabled`
+- `ClrWizardStepnav.label`
+
+`ClrWizard` no longer implements `DoCheck` and its constructor no longer takes `IterableDiffers`: it updates the
+navigation when its pages change. `ClrWizardStepnav` no longer implements `AfterViewInit`. A subclass that calls
+`super.ngDoCheck()`, `super.ngAfterViewInit()` or passes `IterableDiffers` to `super()` needs to drop it.
+
+The default `clrWizardStepnavAriaLabel` now follows `ClrCommonStringsService.localize()`, and a runtime change of
+`[clrWizardStepnavLayout]` now also updates the steps.
 
 ## Datagrid Filters (Addons)
 
@@ -144,6 +305,83 @@ the radio buttons (or, when the field fixes the operator, a `span`).
 `AppfxDatagridFiltersModule` no longer registers the `filter-grid` icon (`filterGridIcon`), because the filter bar no
 longer uses it. Apps that show it with `<clr-icon shape="filter-grid">` need to register it themselves, unless they also
 import `ClrDatagridModule`, which registers it.
+
+## Optional inputs accept `null`
+
+Optional inputs of `@clr/angular` components now accept `null` (and `undefined`), so applications using
+`strictTemplates` can bind optional values without `$any(...)`. Inputs that have a default value stay strictly
+typed; to use the default, leave the binding out.
+
+`ClrIcon` accepts any string for `direction`, `flip` and `status`, but only keeps the values of `Directions`,
+`Orientations` and `StatusTypes`. Other values, `null` and `undefined` remove the attribute. The `direction` and
+`status` getters now return `Directions | undefined` and `StatusTypes | undefined`.
+
+The new `AlertType` union lists the alert types. `clrAlertType` still accepts any string and ignores values
+outside `AlertType`: the alert keeps its current type, which is `info` until a valid type is set.
+`ClrAlert.alertType` and `ALERT_TYPES` are now typed with `AlertType`, and `ClrAlerts.currentAlertType` with
+`AlertType | ''`. Values such as `'alert-danger'` were never valid; use `'danger'`.
+
+`clrState` of `ClrTimelineStep` and `clrLayout` of `ClrTimeline` also accept plain strings, so binding them no
+longer needs the `ClrTimelineStepState` and `ClrTimelineLayout` enums.
+
+The static `ngAcceptInputType_*` fields have been removed; the inputs now use the types of their setters:
+
+- `clrDate`, `clrStartDate` and `clrEndDate` accept `undefined`.
+- `clrLoading` still accepts `null`. `ClrLoading.loadingState` now returns `ClrLoadingState | string` instead of
+  also listing `boolean`, which it never returned.
+- `*clrIfOpen` accepts any string. A non-empty string, including `'false'`, opens the popover; bind a boolean
+  instead.
+
+These types used by inputs are now exported:
+
+- `TabsLayout` from `@clr/angular/layout/tabs`
+- `ClrFocusDirection` from `@clr/angular/utils`
+- `RegisteredFilter` from `@clr/angular/data/datagrid`
+- `AsyncArray` from `@clr/angular/data/tree-view`
+
+Smaller behaviour changes:
+
+- `ClrButton` `name` and `type`: `null` and `undefined` remove the attribute instead of keeping the previous value.
+- `DatagridStringFilter` `clrFilterValue`: `null` clears the filter. The `value` getter now returns `string`.
+- `clrMenuPosition` of button groups, `clrPosition` of dropdown menus and date pickers, and string values of
+  `clrPopoverContentAt`: an empty or invalid value sets the default position instead of keeping the previous
+  one. A string `clrPopoverContentAt` set after a `ConnectedPosition` now replaces it.
+
+## Datagrid set-up (Addons)
+
+`AppfxDatagridModule.forRoot()` has been removed. Set up `appfx-datagrid` with `provideAppfxDatagrid()` from
+`@clr/addons/datagrid` in the application providers instead, and keep importing `AppfxDatagridModule` where the
+datagrid is used:
+
+```ts
+// Before
+imports: [AppfxDatagridModule.forRoot(MyErrorNotifier)];
+
+// After
+providers: [provideAppfxDatagrid({ errorNotifiable: MyErrorNotifier })];
+```
+
+`provideAppfxDatagrid()` also takes `strings`, a subclass of `DatagridStrings` that replaces the default strings.
+Providing `DatagridStrings` yourself still works.
+
+## Zoom level and OnPush (Addons)
+
+`ZoomLevelService` from `@clr/addons/a11y` has a new `level` signal. Components that render the zoom level read it,
+and fall back to `onChange` for a test double that has no `level`. `ZoomLevelServiceMock` from `@clr/addons/testing`
+provides both.
+
+The following members have been removed:
+
+- The `ZoomLevelService.onChange` setter. To fake zoom levels in tests, use `ZoomLevelServiceMock`.
+- The setters of `ZoomLevelIndicatorDirective.zoomLevel`, `DialogComponent.currentZoomLevel`,
+  `MenuComponent.currentZoomLevel` and `PropertyViewPropertyComponent.is4xZoomed`. The values follow `ZoomLevelService`.
+- The empty `ngOnInit` and `ngOnDestroy` of `ZoomLevelIndicatorDirective`, `DialogComponent` and
+  `PropertyViewPropertyComponent`. Remove `super.ngOnInit()` and `super.ngOnDestroy()` calls to them.
+- The unused first `ChangeDetectorRef` argument of the `DialogComponent` constructor.
+
+Inputs of the menu, spinner, toggle, error, certificate viewer and card container settings, and `MenuItem.hidden`, are
+now accessors, so values written from code render under OnPush. This is source compatible unless a subclass redeclares
+them as fields.
 
 ## Removed animation helpers
 

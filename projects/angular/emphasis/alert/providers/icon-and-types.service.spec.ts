@@ -8,20 +8,21 @@
 import { ClrCommonStringsService } from '@clr/angular/utils';
 
 import { AlertIconAndTypesService } from './icon-and-types.service';
+import { AlertType } from '../utils/alert-types';
 
 describe('Alert Tests', () => {
   describe('Alert Icon and Types Service', function () {
     let testMe: AlertIconAndTypesService;
 
-    function testShape(alertType: string): string {
+    function testShape(alertType: AlertType): string {
       return testMe.iconInfoFromType(alertType).shape;
     }
 
-    function testCssClass(alertType: string): string {
+    function testCssClass(alertType: AlertType): string {
       return testMe.iconInfoFromType(alertType).cssClass;
     }
 
-    function testTitle(alertType: string): string {
+    function testTitle(alertType: AlertType): string {
       return testMe.iconInfoFromType(alertType).title;
     }
 
@@ -30,7 +31,7 @@ describe('Alert Tests', () => {
     });
 
     afterEach(() => {
-      testMe = null;
+      testMe = null!;
     });
 
     describe('alertType()', function () {
@@ -66,7 +67,7 @@ describe('Alert Tests', () => {
 
       it('will set to empty string and return based on alertType if set to junk', function () {
         expect(testMe.alertIconShape).toBe('info-standard');
-        testMe.alertIconShape = null;
+        testMe.alertIconShape = null!;
         expect(testMe.alertIconShape).toBe('info-standard');
       });
     });
@@ -81,18 +82,18 @@ describe('Alert Tests', () => {
 
     describe('iconInfoFromType()', function () {
       it('returns default shape as fallthrough', function () {
-        expect(testShape(null)).toBe('info-standard');
-        expect(testShape('ohai')).toBe('info-standard');
+        expect(testShape(null!)).toBe('info-standard');
+        expect(testShape('ohai' as AlertType)).toBe('info-standard');
       });
 
       it('returns .alert-info class as fallthrough', function () {
-        expect(testCssClass(null)).toBe('alert-info');
-        expect(testCssClass('ohai')).toBe('alert-info');
+        expect(testCssClass(null!)).toBe('alert-info');
+        expect(testCssClass('ohai' as AlertType)).toBe('alert-info');
       });
 
       it('returns info title as fallthrough', function () {
-        expect(testTitle(null)).toBe('Info');
-        expect(testTitle('ohai')).toBe('Info');
+        expect(testTitle(null!)).toBe('Info');
+        expect(testTitle('ohai' as AlertType)).toBe('Info');
       });
 
       it('returns warning icon', function () {

@@ -12,7 +12,6 @@ import { renderFixture } from '@clr/angular/utils/testing';
 import { ClrIcon } from './icon.component';
 import { renderIcon } from './icon.renderer';
 import { ClarityIcons } from './icon.service'; // Static import
-import { GlobalStateService } from './services/global.service'; // Static import
 
 const testIcon = renderIcon('test');
 
@@ -22,7 +21,7 @@ const testIcon = renderIcon('test');
   standalone: false,
 })
 class TestComponent {
-  @ViewChild(ClrIcon) icon: ClrIcon;
+  @ViewChild(ClrIcon) icon!: ClrIcon;
 }
 
 describe('icon element', () => {
@@ -36,15 +35,57 @@ describe('icon element', () => {
       // No providers needed for the static services
     });
 
-    // Reset global state
-    GlobalStateService.setValue('iconRegistry', {});
-
     // Add icons using the static class
     ClarityIcons.addIcons(['testing', testIcon]);
 
     fixture = TestBed.createComponent(TestComponent);
     renderFixture(fixture);
     component = fixture.componentInstance.icon;
+  });
+
+  describe('null inputs: ', () => {
+    it('falls back to the defaults when inputs are set to null', () => {
+      component.size = 'lg';
+      component.direction = 'down';
+      component.flip = 'horizontal';
+      component.status = 'danger';
+      renderFixture(fixture);
+
+      component.size = null;
+      component.direction = null;
+      component.flip = null;
+      component.status = null;
+      renderFixture(fixture);
+
+      const host: HTMLElement = fixture.nativeElement.querySelector('clr-icon');
+      expect(component.size).toBeUndefined();
+      expect(component.direction).toBeUndefined();
+      expect(component.flip).toBeUndefined();
+      expect(host.hasAttribute('size')).toBe(false);
+      expect(host.hasAttribute('direction')).toBe(false);
+      expect(host.hasAttribute('flip')).toBe(false);
+      expect(host.hasAttribute('status')).toBe(false);
+    });
+
+    it('falls back to the defaults when direction, flip and status get invalid strings', () => {
+      component.direction = 'down';
+      component.flip = 'horizontal';
+      component.status = 'danger';
+      renderFixture(fixture);
+
+      component.direction = 'sideways';
+      component.flip = 'diagonal';
+      component.status = 'critical';
+      renderFixture(fixture);
+
+      const host: HTMLElement = fixture.nativeElement.querySelector('clr-icon');
+      expect(component.direction).toBeUndefined();
+      expect(component.flip).toBeUndefined();
+      expect(component.status).toBeUndefined();
+      expect(host.hasAttribute('direction')).toBe(false);
+      expect(host.hasAttribute('flip')).toBe(false);
+      expect(host.hasAttribute('status')).toBe(false);
+    });
   });
 
   describe('shape: ', () => {
@@ -77,6 +118,21 @@ describe('icon element', () => {
       expect(component.iconSVG).toContain(svg);
     });
 
+    it('shape should render when a matching user-defined icon shape is added to the registry', async () => {
+      const shape = 'custom-shape-icon';
+      const outline = '<path d="custom-outline"/>';
+
+      component.shape = shape;
+      renderFixture(fixture);
+      expect(component.iconSVG).not.toContain(outline);
+
+      ClarityIcons.addIcons([shape, renderIcon({ outline })]);
+      renderFixture(fixture);
+
+      expect(component.isStringIcon).toBe(false);
+      expect(component.iconSVG).toContain(outline);
+    });
+
     it('shape should not run an update if the shape is assigned the value it already has', async () => {
       component.shape = 'testing';
       renderFixture(fixture);
@@ -96,7 +152,7 @@ describe('icon element', () => {
       renderFixture(fixture);
       expect(component.updateIcon).not.toHaveBeenCalled();
 
-      component.shape = null;
+      component.shape = null!;
       renderFixture(fixture);
       expect(component.updateIcon).not.toHaveBeenCalled();
 
@@ -105,22 +161,19 @@ describe('icon element', () => {
       expect(component.updateIcon).not.toHaveBeenCalled();
     });
 
-    it('does not subscribe to the global state handler after the element is disconnected', async () => {
-      const spy = vi.spyOn(GlobalStateService.stateUpdates, 'subscribe');
-
-      // Create a component, which subscribes in ngOnInit
-      fixture = TestBed.createComponent(TestComponent);
-      renderFixture(fixture); // This calls ngOnInit
-      expect(spy).toHaveBeenCalledTimes(1);
+    it('does not update after the element is destroyed', async () => {
+      const shape = 'registered-after-destroy';
+      component.shape = shape;
+      renderFixture(fixture);
 
       // Destroy the component, which unsubscribes in ngOnDestroy
       fixture.destroy();
+      const updateIconSpy = vi.spyOn(component, 'updateIcon');
 
-      // Create a new component
-      spy.mockClear();
-      fixture = TestBed.createComponent(TestComponent);
-      renderFixture(fixture);
-      expect(spy).toHaveBeenCalledTimes(1);
+      // A registry update after destroy must not reach the destroyed component
+      ClarityIcons.addIcons([shape, 'registered-after-destroy-template']);
+
+      expect(updateIconSpy).not.toHaveBeenCalled();
     });
   });
 
@@ -157,7 +210,7 @@ describe('icon element', () => {
       renderFixture(fixture);
       expect(component.el.nativeElement.hasAttribute('size')).toBe(true);
 
-      component.size = void 0;
+      component.size = undefined!;
       renderFixture(fixture);
       expect(component.el.nativeElement.hasAttribute('size')).toBe(false);
     });
@@ -167,7 +220,7 @@ describe('icon element', () => {
       renderFixture(fixture);
       expect(component.el.nativeElement.hasAttribute('size')).toBe(true);
 
-      component.size = null;
+      component.size = null!;
       renderFixture(fixture);
       expect(component.el.nativeElement.hasAttribute('size')).toBe(false);
     });
@@ -227,7 +280,7 @@ describe('icon element', () => {
       component.badge = 'danger';
       renderFixture(fixture);
       expect(component.el.nativeElement.hasAttribute('badge')).toBe(true);
-      component.badge = null;
+      component.badge = null!;
       renderFixture(fixture);
       expect(component.el.nativeElement.hasAttribute('badge')).toBe(false);
     });
@@ -276,7 +329,7 @@ describe('icon element', () => {
       renderFixture(fixture);
       expect(component.el.nativeElement.hasAttribute('inner-offset')).toBe(true);
 
-      component.innerOffset = void 0;
+      component.innerOffset = undefined!;
       renderFixture(fixture);
       expect(component.el.nativeElement.hasAttribute('inner-offset')).toBe(false);
       expect(component.el.nativeElement.style.getPropertyValue('--inner-offset')).toBe('');

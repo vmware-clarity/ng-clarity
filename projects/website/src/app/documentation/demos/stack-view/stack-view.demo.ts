@@ -6,7 +6,9 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClarityIcons, ClrAlertModule, ClrIcon, ClrStackViewModule, exclamationTriangleIcon } from '@clr/angular';
+import { ClrStackViewModule } from '@clr/angular/data/stack-view';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClarityIcons, ClrIcon, exclamationTriangleIcon } from '@clr/angular/icon';
 
 import { RemoveStackViewHeadingsDirective } from './remove-stack-view-headings.directive';
 import { StackViewAngularBasicDemo } from './stack-view-angular-basic';

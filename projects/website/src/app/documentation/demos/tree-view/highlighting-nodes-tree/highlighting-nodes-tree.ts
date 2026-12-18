@@ -6,7 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrIcon, ClrTreeViewModule } from '@clr/angular';
+import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
+import { ClrIcon } from '@clr/angular/icon';
 
 @Component({
   selector: 'app-highlighting-nodes-tree-demo',

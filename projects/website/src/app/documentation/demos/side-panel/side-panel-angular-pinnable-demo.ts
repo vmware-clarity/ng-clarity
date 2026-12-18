@@ -6,7 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { ClarityIcons, ClrIcon, ClrModalModule, ClrSidePanelModule, pinIcon, unpinIcon } from '@clr/angular';
+import { arrowIcon, ClarityIcons, ClrIcon, pinIcon, unpinIcon } from '@clr/angular/icon';
+import { ClrModalModule, ClrSidePanelModule } from '@clr/angular/modal';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -47,7 +48,7 @@ const EXAMPLE = `
 
 const EXAMPLE_TS = `
 import { Component } from '@angular/core';
-import { ClrSidePanelModule } from '@clr/angular';
+import { ClrSidePanelModule } from '@clr/angular/modal';
 
 @Component({
   selector: 'app-example',
@@ -75,4 +76,7 @@ export class SidePanelAngularPinnableDemo {
 
   example = EXAMPLE;
   exampleTs = EXAMPLE_TS;
+  constructor() {
+    ClarityIcons.addIcons(arrowIcon);
+  }
 }

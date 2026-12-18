@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { Injectable, QueryList } from '@angular/core';
+import { Injectable, QueryList, signal } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 
 import { ClrWizardPage } from '../wizard-page';
@@ -34,20 +34,28 @@ import { ClrWizardPage } from '../wizard-page';
  */
 @Injectable()
 export class PageCollectionService {
-  /**
-   * A reference to the Wizard.pages QueryList.
-   *
-   * Populated when the wizard is created.
-   *
-   * @memberof PageCollectionService
-   */
-  pages!: QueryList<ClrWizardPage>;
+  // The wizard assigns the same QueryList again when it changes, so every set must notify.
+  private readonly _pages = signal<QueryList<ClrWizardPage> | undefined>(undefined, { equal: () => false });
 
   /**
    *
    * @memberof PageCollectionService
    */
   private _pagesReset = new Subject<boolean>();
+
+  /**
+   * A reference to the Wizard.pages QueryList.
+   *
+   * Populated when the wizard is created, and assigned again by the wizard each time the list changes.
+   *
+   * @memberof PageCollectionService
+   */
+  get pages(): QueryList<ClrWizardPage> {
+    return this._pages() as QueryList<ClrWizardPage>;
+  }
+  set pages(pages: QueryList<ClrWizardPage>) {
+    this._pages.set(pages);
+  }
 
   /**
    * Converts the PageCollectionService.pages QueryList to an array and returns it.
@@ -138,7 +146,7 @@ export class PageCollectionService {
    * @memberof PageCollectionService
    */
   getPageById(id: string): ClrWizardPage {
-    const foundPages: ClrWizardPage[] = this.pages.filter((page: ClrWizardPage) => id === page.id);
+    const foundPages: ClrWizardPage[] = this.pagesAsArray.filter((page: ClrWizardPage) => id === page.id);
     return this.checkResults(foundPages, id);
   }
 

@@ -8,7 +8,7 @@
 import { Rule, SchematicContext, Tree } from '@angular-devkit/schematics';
 import * as ts from 'typescript';
 
-import { visitFiles } from '../utils/file-visitor';
+import { visitFiles } from '../ng-update/utils/file-visitor';
 
 /** Symbols removed in v19; the standalone `ClrIcon` replaces each of them. */
 export const REMOVED_ICON_SYMBOLS = ['ClrIconModule', 'ClrIconCustomTag', 'CdsIconCustomTag', 'CLR_ICON_DIRECTIVES'];

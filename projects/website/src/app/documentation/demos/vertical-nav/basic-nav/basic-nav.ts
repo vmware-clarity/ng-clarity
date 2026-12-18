@@ -6,7 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrIcon, ClrVerticalNavModule } from '@clr/angular';
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 
 @Component({
   selector: 'clr-basic-vertical-nav-demo',

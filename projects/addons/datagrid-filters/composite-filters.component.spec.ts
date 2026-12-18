@@ -15,7 +15,7 @@ import { ClrBadge } from '@clr/angular/emphasis/badge';
 import { ClrLabel } from '@clr/angular/emphasis/label';
 import { ClrCheckboxModule, ClrCombobox, ClrComboboxModule, ClrInputModule, ClrSelectModule } from '@clr/angular/forms';
 import { ClrIcon } from '@clr/angular/icon';
-import { ClrPopoverModuleNext } from '@clr/angular/popover/common';
+import { ClrPopoverCommonModule } from '@clr/angular/popover/common';
 import { ClrTooltipModule } from '@clr/angular/popover/tooltip';
 import { renderFixture } from '@clr/angular/utils/testing';
 import type { Mock } from 'vitest';
@@ -153,7 +153,7 @@ describe('CompositeFiltersComponent', () => {
         ClrComboboxModule,
         ClrInputModule,
         ClrSelectModule,
-        ClrPopoverModuleNext,
+        ClrPopoverCommonModule,
         ClrTooltipModule,
         CommonModule,
         FormsModule,

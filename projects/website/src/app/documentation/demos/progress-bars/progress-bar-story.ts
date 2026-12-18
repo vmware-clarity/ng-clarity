@@ -16,7 +16,7 @@ import {
   installIcon,
   stepForward2Icon,
   successStandardIcon,
-} from '@clr/angular';
+} from '@clr/angular/icon';
 import { timer } from 'rxjs';
 import { take } from 'rxjs/operators';
 

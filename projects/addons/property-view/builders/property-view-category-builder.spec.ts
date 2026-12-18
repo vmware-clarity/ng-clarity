@@ -5,10 +5,10 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { PropertyViewModelType } from '../property-view.model';
 import { PropertyViewBuilder } from './property-view-builder';
 import { PropertyViewCategoryBuilder } from './property-view-category-builder';
 import { PropertyViewSectionBuilder } from './property-view-section-builder';
+import { PropertyViewModelType } from '../property-view.model';
 
 describe('PropertyViewCategoryBuilder', function () {
   const nullPropertyViewBuilder: PropertyViewBuilder = <any>null;
@@ -151,7 +151,9 @@ describe('PropertyViewCategoryBuilder', function () {
   describe('cloneAndAddBuilders() method', function () {
     it('should invoke cloneAndAddBuilder() method for each argument PropertyViewSectionBuilder instance', function () {
       const categoryBuilder = new PropertyViewCategoryBuilder(nullPropertyViewBuilder, 'id');
-      const cloneAndAddBuilderSpy = vi.spyOn(categoryBuilder, 'cloneAndAddBuilder').mockImplementation(() => undefined);
+      const cloneAndAddBuilderSpy = vi
+        .spyOn(categoryBuilder, 'cloneAndAddBuilder')
+        .mockImplementation(() => undefined as unknown as PropertyViewCategoryBuilder);
 
       categoryBuilder.cloneAndAddBuilders(<any>['section-1', 'section-2']);
       expect(vi.mocked(cloneAndAddBuilderSpy).mock.calls.length).toEqual(2);

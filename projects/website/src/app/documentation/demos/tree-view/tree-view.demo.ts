@@ -6,12 +6,12 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
 import {
   barChartIcon,
   buildingIcon,
   calendarIcon,
   ClarityIcons,
-  ClrAlertModule,
   ClrIcon,
   dashboardIcon,
   envelopeIcon,
@@ -23,9 +23,8 @@ import {
   lineChartIcon,
   mapIcon,
   tasksIcon,
-} from '@clr/angular';
+} from '@clr/angular/icon';
 
-import { ClarityDocComponent } from '../clarity-doc';
 import { TreeBasicDemo } from './basic-tree/tree-basic';
 import { TreeBasicDMDemo } from './basic-tree-DM/tree-basic-DM';
 import { BooleanSelectionTreeDemo } from './boolean-selection-tree/boolean-selection-tree';
@@ -50,6 +49,7 @@ import { DocTabComponent } from '../../../shared/doc-tabs/doc-tab.component';
 import { DocTabsComponent } from '../../../shared/doc-tabs/doc-tabs.component';
 import { StyleDocsComponent } from '../../../shared/style-docs/style-docs.component';
 import { ThemedImageComponent } from '../../../shared/themed-image/themed-image.component';
+import { ClarityDocComponent } from '../clarity-doc';
 
 @Component({
   selector: 'clr-tree-view-demo',

@@ -5,19 +5,34 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal, ViewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ClrInput, ClrInputContainer } from '@clr/angular/forms/input';
 import { ClrIcon } from '@clr/angular/icon';
-import { ClrSignpostModule, ClrSignpostTrigger } from '@clr/angular/popover/signpost';
+import { ClrSignpostModule } from '@clr/angular/popover/signpost';
 import { expectActiveElementToBe } from '@clr/angular/testing';
 import { renderFixture } from '@clr/angular/utils/testing';
 
+import { ClrCommonFormsModule } from './common.module';
 import { ClrControlLabel } from './label';
 import { ControlIdService } from './providers/control-id.service';
 import { ClrFormLayout, LayoutService } from './providers/layout.service';
 import { NgControlService } from './providers/ng-control.service';
+
+@Component({
+  template: `
+    @if (show()) {
+      <label>Name</label>
+    }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ClrCommonFormsModule],
+})
+class OnPushLateLabelTest {
+  readonly show = signal(true);
+  @ViewChild(ClrControlLabel) label!: ClrControlLabel;
+}
 
 @Component({
   template: `<label></label>`,
@@ -32,7 +47,7 @@ class NoForTest {}
   standalone: false,
 })
 class ExplicitForTest {
-  forValue = 'hello';
+  forValue: string | null = 'hello';
 }
 
 @Component({
@@ -42,7 +57,7 @@ class ExplicitForTest {
   standalone: false,
 })
 class ContainerizedTest {
-  @ViewChild(ClrControlLabel, { static: true }) label: ClrControlLabel;
+  @ViewChild(ClrControlLabel, { static: true }) label!: ClrControlLabel;
 }
 
 @Component({
@@ -72,9 +87,7 @@ class ExistingGridTest {}
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
-class SignpostTest {
-  @ViewChild(ClrSignpostTrigger) signpostTrigger: ClrSignpostTrigger;
-}
+class SignpostTest {}
 
 @Component({
   template: `
@@ -257,6 +270,18 @@ describe('Forms common utilities', () => {
       expect(label.getAttribute('for')).toBe('updatedFor');
     });
 
+    it('removes the for attribute when null is bound', function () {
+      TestBed.configureTestingModule({
+        declarations: [ClrControlLabel, ExplicitForTest],
+      });
+      const fixture = TestBed.createComponent(ExplicitForTest);
+      renderFixture(fixture);
+      fixture.componentInstance.forValue = null;
+      renderFixture(fixture);
+      const label = fixture.nativeElement.querySelector('label');
+      expect(label.hasAttribute('for')).toBe(false);
+    });
+
     it('leaves the id attribute untouched if it exists (with control id service)', function () {
       TestBed.configureTestingModule({
         declarations: [ClrControlLabel, ExplicitIdTest],
@@ -306,7 +331,7 @@ describe('Forms common utilities', () => {
       const signpostTrigger = fixture.nativeElement.querySelector('#signpost-trigger');
       signpostTrigger.click();
       renderFixture(fixture);
-      expect(fixture.componentInstance.signpostTrigger.isOpen).toBe(true);
+      expect(signpostTrigger.classList).toContain('active');
     });
 
     it('focus input on label click', function () {
@@ -320,6 +345,22 @@ describe('Forms common utilities', () => {
       renderFixture(fixture);
       const input = fixture.nativeElement.querySelector('input');
       expectActiveElementToBe(input);
+    });
+  });
+
+  describe('in an OnPush view', () => {
+    it('renders id and for written after the view was checked', async () => {
+      const fixture = TestBed.createComponent(OnPushLateLabelTest);
+      await fixture.whenStable();
+      const label: HTMLLabelElement = fixture.nativeElement.querySelector('label');
+
+      fixture.componentInstance.label.forAttr = 'control-id';
+      fixture.componentInstance.label.idAttr = 'control-id-label';
+      await fixture.whenStable();
+
+      expect(label.getAttribute('for')).toBe('control-id');
+      expect(label.getAttribute('id')).toBe('control-id-label');
+      fixture.destroy();
     });
   });
 });

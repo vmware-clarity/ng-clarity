@@ -7,17 +7,17 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
 import {
   ClarityIcons,
   cloudIcon,
-  ClrAlertModule,
   ClrIcon,
   cogIcon,
   copyIcon,
   folderIcon,
   infoCircleIcon,
   vmBugIcon,
-} from '@clr/angular';
+} from '@clr/angular/icon';
 
 import { LargeScreenNavDemo } from './large-screen-nav';
 import { LayoutNoSubnavDemo } from './layout-no-subnav';

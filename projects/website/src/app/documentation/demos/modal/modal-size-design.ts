@@ -6,7 +6,8 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClarityIcons, ClrIcon, ClrModalModule, resizeIcon } from '@clr/angular';
+import { ClarityIcons, ClrIcon, resizeIcon } from '@clr/angular/icon';
+import { ClrModalModule } from '@clr/angular/modal';
 
 @Component({
   selector: 'clr-modal-size-design-demo',

@@ -5,7 +5,8 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ClrIcon, ClrTabs, ClrTabsModule } from '@clr/angular';
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrTabs, ClrTabsModule } from '@clr/angular/layout/tabs';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { hideControls } from '@storybook-helpers/arg-types';
 

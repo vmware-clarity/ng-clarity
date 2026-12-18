@@ -6,15 +6,14 @@
  */
 
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
+import { ClrIcon } from '@clr/angular/icon';
 import {
-  ClrIcon,
   ClrIfOpen,
   ClrPopoverContent,
   ClrPopoverHostDirective,
-  ClrSignpost,
-  ClrSignpostModule,
   ClrStopEscapePropagationDirective,
-} from '@clr/angular';
+} from '@clr/angular/popover/common';
+import { ClrSignpost, ClrSignpostModule } from '@clr/angular/popover/signpost';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -32,7 +31,7 @@ const EXAMPLE = `
 
 const EXAMPLE_TS = `
 import { Component, ViewChild } from '@angular/core';
-import { ClrSignpost, ClrSignpostModule } from '@clr/angular';
+import { ClrSignpost, ClrSignpostModule } from '@clr/angular/popover/signpost';
 
 @Component({
   selector: 'app-example',
@@ -81,7 +80,7 @@ export class ExampleComponent {
   ],
 })
 export class SignpostOpenAtPointDemo {
-  @ViewChild('signpost', { static: true }) signpost: ClrSignpost;
+  @ViewChild('signpost', { static: true }) signpost!: ClrSignpost;
 
   example = EXAMPLE;
   exampleTs = EXAMPLE_TS;

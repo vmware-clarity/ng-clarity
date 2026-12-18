@@ -33,11 +33,11 @@ export class ClrIfError extends AbstractIfState {
   }
 
   @Input('clrIfError')
-  get error() {
+  get error(): string {
     return this._error;
   }
-  set error(value: string) {
-    this._error = value;
+  set error(value: string | null | undefined) {
+    this._error = value ?? '';
 
     this.handleState(this.state);
   }
@@ -72,6 +72,8 @@ export class ClrIfError extends AbstractIfState {
       } else if (this.embeddedViewRef && this.embeddedViewRef.context) {
         // if view is already rendered, update the error object to keep it in sync
         this.embeddedViewRef.context.error = control.getError(this.error);
+        // The context is not a signal, so an OnPush host would not render the new error on its own.
+        this.embeddedViewRef.markForCheck();
       }
     } else {
       this.container.clear();

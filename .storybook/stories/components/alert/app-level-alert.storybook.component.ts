@@ -7,7 +7,9 @@
 
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
-import { ClrAlertModule, ClrDropdownModule, ClrIcon } from '@clr/angular';
+import { ClrAlertModule } from '@clr/angular/emphasis/alert';
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrDropdownModule } from '@clr/angular/popover/dropdown';
 import { createArray } from '@storybook-helpers/common';
 import { RenderComponentStorybook } from '@storybook-helpers/render-component';
 
@@ -87,7 +89,7 @@ import { RenderComponentStorybook } from '@storybook-helpers/render-component';
 })
 export class AppLevelAlertStorybookComponent extends RenderComponentStorybook {
   // Story inputs matching the original story args
-  @Input() clrAlertIcon: string | null = null;
+  @Input() clrAlertIcon = '';
   @Input() clrCloseButtonAriaLabel = 'Close alert';
   @Input() clrAlertClosable = false;
   @Input() alertCount = 3;

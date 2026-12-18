@@ -9,7 +9,6 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { ClarityModule } from '@clr/angular';
 
 import { PasswordDemo } from './password.demo';
 import { DocTabsModule } from '../../../shared/doc-tabs/doc-tabs.module';
@@ -21,7 +20,6 @@ import { ThemedImageComponent } from '../../../shared/themed-image/themed-image.
 @NgModule({
   imports: [
     CommonModule,
-    ClarityModule,
     FormsModule,
     RouterModule.forChild([{ path: '', component: PasswordDemo }]),
     DocTabsModule,

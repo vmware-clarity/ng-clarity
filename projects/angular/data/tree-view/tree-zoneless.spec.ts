@@ -35,7 +35,7 @@ class TreeHost {
   readonly show = signal(true);
   readonly roots: Node[] = [{ name: 'root', children: [{ name: 'child' }] }];
   kind: 'observable' | 'promise' = 'observable';
-  completeRequest: () => void;
+  completeRequest!: () => void;
   cancellations = 0;
   requests = 0;
 
@@ -115,7 +115,7 @@ describe('recursive tree in a zoneless OnPush host', () => {
     await open();
     const model = fixture.debugElement.query(By.directive(ClrTreeNode)).componentInstance._model;
     const children = model._loadedChildren;
-    const loading = vi.spyOn(model.loading$, 'next');
+    const loading = vi.spyOn(model, 'loading', 'set');
     host.show.set(false);
     await fixture.whenStable();
     loading.mockClear();

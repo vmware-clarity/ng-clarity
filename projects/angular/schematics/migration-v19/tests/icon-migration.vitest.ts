@@ -10,14 +10,14 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import { createContext } from './test-helpers';
+import { createContext } from '../../ng-update/tests/test-helpers';
 import {
   migrateIcons,
   renameInMarkup,
   renameInStyles,
   renameInTypeScript,
   replaceRemovedSymbols,
-} from '../v19/icon-migration';
+} from '../icon-migration';
 
 describe('v19 icon migration', () => {
   describe('renameInMarkup', () => {

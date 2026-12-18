@@ -24,6 +24,7 @@ import { ClrWizardModule } from './wizard.module';
       #clicker
       id="gotklikz"
       [title]="titleToUpdate"
+      [clrWizardHeaderActionDisabled]="disableClicker"
       (actionClicked)="click($event)"
     ></clr-wizard-header-action>
   `,
@@ -31,15 +32,16 @@ import { ClrWizardModule } from './wizard.module';
   standalone: false,
 })
 class TestComponent {
-  @ViewChild('unset', { static: true }) plainDefaultHA: ClrWizardHeaderAction;
-  @ViewChild('disabled', { static: true }) disabledHA: ClrWizardHeaderAction;
-  @ViewChild('identified', { static: true }) idHA: ClrWizardHeaderAction;
-  @ViewChild('projected', { static: true }) projectedHA: ClrWizardHeaderAction;
-  @ViewChild('clicker', { static: true }) clickedHA: ClrWizardHeaderAction;
+  @ViewChild('unset', { static: true }) plainDefaultHA!: ClrWizardHeaderAction;
+  @ViewChild('disabled', { static: true }) disabledHA!: ClrWizardHeaderAction;
+  @ViewChild('identified', { static: true }) idHA!: ClrWizardHeaderAction;
+  @ViewChild('projected', { static: true }) projectedHA!: ClrWizardHeaderAction;
+  @ViewChild('clicker', { static: true }) clickedHA!: ClrWizardHeaderAction;
 
   projector = 'montana';
   myId = 'ohai';
   disableMe = false;
+  disableClicker = false;
   titleToUpdate = 'title to update';
 
   private _lastClickedHeaderAction = '';
@@ -85,7 +87,7 @@ describe('New Wizard Tests', () => {
         it('should return expected id', () => {
           const haToTest = testComponent.idHA;
           expect(haToTest.id, 'id reflects input that is set').toBe('clr-wizard-header-action-ohai');
-          haToTest._id = 'onoez';
+          testComponent.myId = 'onoez';
           renderFixture(fixture);
           expect(haToTest.id, 'id honors internal changes to id').toBe('clr-wizard-header-action-onoez');
         });
@@ -106,7 +108,7 @@ describe('New Wizard Tests', () => {
         });
 
         it('should not emit event if disabled', () => {
-          clicker.disabled = true;
+          testComponent.disableClicker = true;
           renderFixture(fixture);
           clicker.click();
           expect(onClickSpy).not.toHaveBeenCalled();
@@ -156,7 +158,7 @@ describe('New Wizard Tests', () => {
           const unsetHA = testComponent.plainDefaultHA;
           expect(unsetHA.id, 'id exists on unset header action').toBeTruthy();
           expect(unsetHA.id, 'id should have ' + 'format of header action id').toContain('clr-wizard-header-action-');
-          testComponent.myId = null;
+          testComponent.myId = null!;
           renderFixture(fixture);
           expect(haToTest.id, 'nulling id should change id').not.toBe(haToTestDefaultId);
           expect(unsetHA.id, 'id exists on null id header action').toBeTruthy();
@@ -194,7 +196,7 @@ describe('New Wizard Tests', () => {
         });
 
         it('should not emit event when disabled', () => {
-          testComponent.clickedHA.disabled = true;
+          testComponent.disableClicker = true;
           renderFixture(fixture);
           testComponent.clickedHA.click();
           expect(testComponent.lastClickedHeaderAction).toBe('');
@@ -207,7 +209,7 @@ describe('New Wizard Tests', () => {
 
         beforeEach(() => {
           lookupEl = debugEl.nativeElement;
-          projectedEl = lookupEl.querySelector('#clr-wizard-header-action-projection');
+          projectedEl = lookupEl.querySelector('#clr-wizard-header-action-projection')!;
         });
 
         it('projects as expected', () => {
