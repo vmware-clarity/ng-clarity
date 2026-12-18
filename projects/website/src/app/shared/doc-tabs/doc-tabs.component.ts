@@ -66,7 +66,7 @@ export class DocTabsComponent implements AfterViewInit, OnDestroy {
   readonly currentTabComponent: Observable<DocTabComponent | undefined>;
   readonly availableTabs: Record<string, boolean> = {};
   readonly componentPath: string;
-  readonly storybookURL = 'https://storybook.clarity.design/?path=/story/';
+  readonly storybookURL = 'https://v18.storybook.clarity.design/?path=/story/';
 
   protected readonly accessibilityEnabled = getFeatureFlags().accessibility;
 
