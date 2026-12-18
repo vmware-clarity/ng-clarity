@@ -117,7 +117,7 @@
 
               <!-- Custom placeholder overrides the default empty one -->
               <ng-content select="clr-dg-placeholder"></ng-content>
-              @if (!placeholder) {
+              @if (!placeholder()) {
               <clr-dg-placeholder></clr-dg-placeholder>
               }
             </div>

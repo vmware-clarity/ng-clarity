@@ -185,6 +185,8 @@ export interface GridFooterModel {
   standalone: false,
   templateUrl: 'datagrid.component.html',
   styleUrls: ['datagrid.component.scss'],
+  // OnPush: apps hand over new arrays and objects to change what the grid shows. An Eager grid would check every
+  // rendered cell on each tick of the app.
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     ExportProviderService,

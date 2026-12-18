@@ -5,7 +5,7 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { ChangeDetectionStrategy, Component, Input, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, signal, ViewChild } from '@angular/core';
 import { ClrControlLabel } from '@clr/angular/forms/common';
 import { uniqueIdFactory } from '@clr/angular/utils';
 
@@ -24,11 +24,13 @@ import { Page } from './providers/page';
     </div>
   `,
   standalone: false,
+  // Eager on purpose: the options come from the app's array, which apps may change in place (`push()`). The page
+  // size is projected, so it is checked with the app's view, like on next.
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ClrDatagridPageSize {
-  @Input('clrPageSizeOptions') pageSizeOptions: number[] = [];
-  @Input('clrPageSizeOptionsId') pageSizeOptionsId = uniqueIdFactory();
+  private readonly _pageSizeOptions = signal<number[]>([]);
+  private readonly _pageSizeOptionsId = signal<string>(uniqueIdFactory());
 
   constructor(public page: Page) {}
 
@@ -37,6 +39,22 @@ export class ClrDatagridPageSize {
     if (label) {
       label.disableGrid();
     }
+  }
+
+  @Input('clrPageSizeOptions')
+  get pageSizeOptions(): number[] {
+    return this._pageSizeOptions();
+  }
+  set pageSizeOptions(value: number[]) {
+    this._pageSizeOptions.set(value);
+  }
+
+  @Input('clrPageSizeOptionsId')
+  get pageSizeOptionsId(): string {
+    return this._pageSizeOptionsId();
+  }
+  set pageSizeOptionsId(value: string) {
+    this._pageSizeOptionsId.set(value);
   }
 
   ngOnInit() {
