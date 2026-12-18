@@ -12,7 +12,7 @@ From the [card guidance](https://guidance.clarity.design/1005):
 ## Setup
 
 ```ts
-import { ClrCardModule } from '@clr/angular';
+import { ClrCardModule } from '@clr/angular/card';
 
 @Component({ imports: [ClrCardModule] /* ... */ })
 export class Projects {

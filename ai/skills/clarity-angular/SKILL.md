@@ -12,9 +12,12 @@ Follow these rules whenever you add or change Clarity UI.
 - Install `@clr/ui` together with `@clr/angular` (`npm install @clr/ui @clr/angular`) and add the minified
   `@clr/ui` stylesheet to the app's global styles (`angular.json` `styles`, or `@use` in the global
   stylesheet). Clarity's component styles come from `@clr/ui`.
-- Import what `@clr/angular` exports. Most components ship in NgModules: import the module, not the
+- Import from the `@clr/angular` entry points (`import { ClrDatagridModule } from '@clr/angular/data/datagrid'`,
+  `import { ClrIcon } from '@clr/angular/icon'`). Importing from the `@clr/angular` root and `ClarityModule` are
+  deprecated; do not use them. Most components ship in NgModules: import the module, not the
   component class (`imports: [ClrDatagridModule]`). These are standalone and imported directly:
-  `ClrIcon`, `ClrBadge`, `ClrLabel`, `ClrIfExpanded`, `ClrIfActive`, `ClrIfOpen`.
+  `ClrIcon`, `ClrBadge`, `ClrLabel`, `ClrIfExpanded`, `ClrIfActive`, `ClrIfOpen`, and the `@clr/angular/experimental/ai`
+  directives `ClrContext`, `ClrContextRedact` and `ClrContextIgnore`.
 - No animations provider is needed: Clarity animates with CSS and the Web Animations API, not
   `@angular/animations`. `provideNoopAnimations()` turns Clarity's animations off.
 - App components may be standalone, OnPush, and use Signals. Clarity bindings stay as template
@@ -34,6 +37,9 @@ Follow these rules whenever you add or change Clarity UI.
 - Native `<button>` defaults to `type="submit"`. Set `type="button"` unless it submits a form.
 - Use `@for (...; track ...)` and `@if`, not `*ngFor` / `*ngIf`.
 - Never invent `clr*` inputs. If unsure, read the matching guide below before writing code.
+- When page context goes to an AI model (`@clr/angular/experimental/ai`), mark private regions with `clrContextRedact` and
+  UI the agent must not read, such as your chat panel, with `clrContextIgnore` first (outside Angular templates,
+  the `data-clr-context-redact` and `data-clr-context-ignore` attributes they set).
 
 ## Component guides — read before using the component
 
@@ -51,6 +57,7 @@ Each guide is `references/<guide>.md`, next to this file. Design rules: https://
 | `clr-card`              | Cards (`clr-card` parts, media, collapsible, clickable cards)                                                                            |
 | `clr-collapsible-panel` | Custom collapsible panel groups (`CollapsiblePanel` base, service, models)                                                               |
 | `clr-combobox`          | Filterable single/multi-select (`clr-combobox`, `clrMulti`, `*clrOptionItems`), async options                                            |
+| `clr-contextual-engine` | Page context for AI agents (`@clr/angular/experimental/ai`): snapshots, `clrContext`, redaction                                          |
 | `clr-datagrid`          | Data tables: `clr-datagrid`, client/server-driven, selection, row details, custom filters, virtual scroll (`ClrVirtualScroll`)           |
 | `clr-datepicker`        | Date and date range pickers (`clrDate`, `clrStartDate`/`clrEndDate`)                                                                     |
 | `clr-dropdown`          | Action menus (`clr-dropdown`, `clrDropdownTrigger`, `clrDropdownItem`), nested and context menus                                         |
@@ -60,7 +67,7 @@ Each guide is `references/<guide>.md`, next to this file. Design rules: https://
 | `clr-label`             | Colored tag/status labels (`clr-label`, `.label-*`), not form labels                                                                     |
 | `clr-modal`             | Modal dialogs (`[(clrModalOpen)]`, sizes, static backdrop, prevent close, stacked)                                                       |
 | `clr-navigation`        | Responsive navigation (`[clr-nav-level]` 1/2, hamburger and overflow triggers) and which nav levels to combine                           |
-| `clr-popover`           | Custom anchored overlays (`ClrPopoverModuleNext`, `ClrPopoverService`), open at a point                                                  |
+| `clr-popover`           | Custom anchored overlays (`ClrPopoverCommonModule`, `ClrPopoverService`), open at a point                                                |
 | `clr-progress-bar`      | Determinate/indeterminate progress bars (`clr-progress-bar`, `clrValue`, `clrLabeled`, `clrLoop`)                                        |
 | `clr-side-panel`        | Slide-in side panels (`clr-side-panel`, `[(clrSidePanelOpen)]`, pinnable, bottom)                                                        |
 | `clr-signpost`          | Click-triggered contextual help popovers (`clr-signpost`)                                                                                |

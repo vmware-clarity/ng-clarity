@@ -18,17 +18,8 @@
     "url": "https://github.com/vmware-clarity/ng-clarity/issues"
   },
   "schematics": "./schematics/collection.json",
-  "ng-update": {
-    "migrations": "./schematics/collection.json"
-  },
-  "peerDependencies": {
-    "@angular/cdk": "^21.1.0 || 22",
-    "@angular/common": "^21.1.0 || 22",
-    "@angular/core": "^21.1.0 || 22"
-  },
-  "module": "fesm2022/clr-angular.mjs",
-  "typings": "types/clr-angular.d.ts",
   "exports": {
+    "./experimental/ai/schemas/*": "./experimental/ai/schemas/*",
     "./package.json": {
       "default": "./package.json"
     },
@@ -87,6 +78,10 @@
     "./emphasis/label": {
       "types": "./types/clr-angular-emphasis-label.d.ts",
       "default": "./fesm2022/clr-angular-emphasis-label.mjs"
+    },
+    "./experimental/ai": {
+      "types": "./types/clr-angular-experimental-ai.d.ts",
+      "default": "./fesm2022/clr-angular-experimental-ai.mjs"
     },
     "./forms": {
       "types": "./types/clr-angular-forms.d.ts",
@@ -229,10 +224,24 @@
       "default": "./fesm2022/clr-angular-wizard.mjs"
     }
   },
+  "ng-update": {
+    "migrations": "./schematics/collection.json"
+  },
+  "peerDependencies": {
+    "@angular/cdk": "^22.0.0",
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/forms": "^22.0.0",
+    "@angular/platform-browser": "^22.0.0",
+    "@angular/router": "^22.0.0",
+    "rxjs": "^7.8.0"
+  },
+  "dependencies": {
+    "tslib": "^2.8.1"
+  },
+  "module": "fesm2022/clr-angular.mjs",
+  "typings": "types/clr-angular.d.ts",
   "sideEffects": false,
   "type": "module",
-  "dependencies": {
-    "tslib": "^2.3.0"
-  },
-  "version": "0.0.0-preview.b44c6b3"
+  "version": "0.0.0-preview.24e0583"
 }

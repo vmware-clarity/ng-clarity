@@ -10,12 +10,13 @@
 
 ```ts
 import { A11yModule } from '@angular/cdk/a11y'; // for cdkTrapFocus
-import { ClrIcon, ClrPopoverModuleNext, ClrPopoverService } from '@clr/angular';
+import { ClrIcon } from '@clr/angular/icon';
+import { ClrPopoverCommonModule, ClrPopoverService } from '@clr/angular/popover/common';
 
 @Component({
   selector: 'app-host-details',
   providers: [ClrPopoverService], // one instance per popover
-  imports: [ClrPopoverModuleNext, A11yModule, ClrIcon],
+  imports: [ClrPopoverCommonModule, A11yModule, ClrIcon],
   templateUrl: './host-details.component.html',
 })
 export class HostDetailsComponent {
@@ -24,7 +25,7 @@ export class HostDetailsComponent {
 }
 ```
 
-`ClrPopoverModuleNext` (NgModule) exports `clrPopoverOrigin`, `clrPopoverContent`, `clrPopoverOpenCloseButton`, `clrPopoverCloseButton` and `*clrIfOpen`. `ClrPopoverModule` only re-exports the dropdown, signpost and tooltip modules — it is the wrong import for a custom popover.
+`ClrPopoverCommonModule` (NgModule) exports `clrPopoverOrigin`, `clrPopoverContent`, `clrPopoverOpenCloseButton`, `clrPopoverCloseButton` and `*clrIfOpen`. `ClrPopoverModule` only re-exports the dropdown, signpost and tooltip modules — it is the wrong import for a custom popover.
 
 ## Basic popover
 
