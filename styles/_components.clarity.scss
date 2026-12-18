@@ -50,7 +50,7 @@
 //Cards
 //depends on variables.clarity, mixins.clarity, color.clarity, helpers.clarity, list-group.clarity, buttons.clarity
 
-@forward '../layout/card.clarity';
+@forward '../card/card.clarity';
 
 //Dropdowns
 //depends on variables.clarity, mixins.clarity, color.clarity, helpers.clarity, layers.clarity
@@ -118,7 +118,6 @@
 @forward '../forms/styles/containers.clarity';
 @forward '../forms/styles/form.clarity';
 @forward '../forms/styles/checkbox.clarity';
-@forward '../forms/styles/file.clarity';
 @forward '../forms/styles/file-input.clarity';
 @forward '../forms/styles/input.clarity';
 @forward '../forms/styles/input-group.clarity';

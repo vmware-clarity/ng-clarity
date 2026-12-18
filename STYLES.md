@@ -181,6 +181,30 @@
 | alerts-pager-text    | Page identifier in pager                                                   |
 | alerts-spinner       | Using spinner instead of an icon                                           |
 
+# Animations
+
+## CSS Custom Properties
+
+| CSS Custom Property | Description                                                                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| --clr-slide-offset  | Distance covered by the `clr-slide-*` and `clr-fade-slide-*` animations (defaults to `25%`). Not inherited: set it on the animated element |
+
+## CSS Classes
+
+The enter / leave classes are meant for Angular's `animate.enter` and `animate.leave` bindings, but they are plain CSS animations and can be applied by any other means. Slides are skipped when the user prefers reduced motion; the fade-slides then only fade.
+
+| Class name                         | Description                                                                        |
+| ---------------------------------- | ---------------------------------------------------------------------------------- |
+| clr-fade-enter                     | Fades an element in                                                                |
+| clr-fade-leave                     | Fades an element out                                                               |
+| clr-slide-`<direction>`-enter      | Slides an element in towards `up`, `down`, `left` or `right`                       |
+| clr-slide-`<direction>`-leave      | Slides an element out, the reverse of `clr-slide-<direction>-enter`                |
+| clr-fade-slide-`<direction>`-enter | Fades and slides an element in towards `up`, `down`, `left` or `right`             |
+| clr-fade-slide-`<direction>`-leave | Fades and slides an element out, the reverse of `clr-fade-slide-<direction>-enter` |
+| fade                               | Hidden element fading in when the `in` class is added                              |
+| fadeDown                           | Hidden element fading and sliding down in when the `in` class is added             |
+| skeleton-loading                   | Animated skeleton placeholder of content being loaded                              |
+
 # Badge
 
 ## CSS Custom Properties
@@ -566,28 +590,48 @@
 
 ## CSS Classes
 
-| Class                  | Description                                                                                                                   |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| card                   | A card presents high-level information and can guide the user toward related actions and details                              |
-| clickable              | Adding the `.clickable` to a card class makes the entire card clickable, initiating a single action                           |
-| card-img               | A `.card-img` can be placed anywhere in the card, or it can occupy the entire card                                            |
-| card-header            | The card's heading element                                                                                                    |
-| card-block             | The card's main content                                                                                                       |
-| card-title             | A card block's heading element                                                                                                |
-| card-text              | A card block's text content                                                                                                   |
-| list                   | An ordered (`ol`) or unordered (`ul`) list within a card block                                                                |
-| list-unstyled          | List with no markers within a card block                                                                                      |
-| list-group             | Full-width list with dividers for each item within a card block                                                               |
-| list-group-item        | Item within a list group                                                                                                      |
-| card-divider           | Divider within card block                                                                                                     |
-| card-media-block       | A card media block contains and image and description                                                                         |
-| wrap                   | Adding the `wrap` class to a `.card-media-block` element causes the description to be below the image instead of to the right |
-| card-media-image       | An `img` within a card media block                                                                                            |
-| card-media-description | The description within a card media block. It can contain a title and text                                                    |
-| card-media-title       | The title of a card media block description                                                                                   |
-| card-media-text        | Text within a card media block description                                                                                    |
-| card-footer            | The footer can contain two actions in form of a button or link. For more actions, use a dropdown                              |
-| card-link              | A link within a card footer                                                                                                   |
+| Class                      | Description                                                                                                                                    |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| card                       | A card presents high-level information and can guide the user toward related actions and details                                               |
+| clickable                  | Adding the `.clickable` to a card class makes the entire card clickable, initiating a single action                                            |
+| card-img                   | A `.card-img` can be placed anywhere in the card, or it can occupy the entire card                                                             |
+| card-header                | The card's heading element                                                                                                                     |
+| card-block                 | The card's main content                                                                                                                        |
+| card-title                 | A card block's heading element                                                                                                                 |
+| card-text                  | A card block's text content                                                                                                                    |
+| list                       | An ordered (`ol`) or unordered (`ul`) list within a card block                                                                                 |
+| list-unstyled              | List with no markers within a card block                                                                                                       |
+| list-group                 | Full-width list with dividers for each item within a card block                                                                                |
+| list-group-item            | Item within a list group                                                                                                                       |
+| card-divider               | Divider within card block                                                                                                                      |
+| card-media-block           | A card media block contains and image and description                                                                                          |
+| wrap                       | Adding the `wrap` class to a `.card-media-block` element causes the description to be below the image instead of to the right                  |
+| card-media-image           | An `img` within a card media block                                                                                                             |
+| card-media-description     | The description within a card media block. It can contain a title and text                                                                     |
+| card-media-title           | The title of a card media block description                                                                                                    |
+| card-media-text            | Text within a card media block description                                                                                                     |
+| card-footer                | The footer can contain two actions in form of a button or link. For more actions, use a dropdown                                               |
+| card-link                  | A link within a card footer                                                                                                                    |
+| card-collapsible           | Adding `.card-collapsible` to a `.card` enables the chevron toggle and CSS-only collapse/expand transition                                     |
+| card-collapsed             | Adding `.card-collapsed` to a `.card.card-collapsible` collapses its content                                                                   |
+| card-header-toggle         | The chevron toggle button rendered inside `.card-header` when the card is collapsible                                                          |
+| card-header-icon           | The chevron icon within `.card-header-toggle`, rotated via its `aria-expanded` attribute                                                       |
+| card-collapsible-content   | Wraps a collapsible card's content; animates between `1fr`/`0fr` via CSS grid when `.card-collapsed` is toggled                                |
+| card-collapsible-inner     | The inner wrapper of `.card-collapsible-content` that clips its content during the transition                                                  |
+| clr-card                   | Host class on the `<clr-card>` Angular component, alongside `card`                                                                             |
+| clr-card-header            | Host class on the `<clr-card-header>` Angular component, alongside `card-header`                                                               |
+| clr-card-header-content    | Wraps the projected content of `<clr-card-header>`, excluding the toggle button, so accessible names and heading roles refer only to the title |
+| clr-card-body              | Host class on the `<clr-card-body>` Angular component, alongside `card-block`                                                                  |
+| clr-card-body-title        | Host class on the `<clr-card-body-title>` Angular component, alongside `card-title`                                                            |
+| clr-card-body-text         | Host class on the `<clr-card-body-text>` Angular component, alongside `card-text`                                                              |
+| clr-card-footer            | Host class on the `<clr-card-footer>` Angular component, alongside `card-footer`                                                               |
+| clr-card-image             | Host class on the `<clr-card-image>` Angular component, alongside `card-img`                                                                   |
+| clr-card-divider           | Host class on the `<clr-card-divider>` Angular component, alongside `card-divider`                                                             |
+| clr-card-media-block       | Host class on the `<clr-card-media-block>` Angular component, alongside `card-media-block`                                                     |
+| clr-card-media-description | Host class on the `<clr-card-media-description>` Angular component, alongside `card-media-description`                                         |
+| clr-card-media-image       | Applied by the `clrCardMediaImage` directive, alongside `card-media-image`                                                                     |
+| clr-card-media-title       | Applied by the `clrCardMediaTitle` directive, alongside `card-media-title`                                                                     |
+| clr-card-media-text        | Applied by the `clrCardMediaText` directive, alongside `card-media-text`                                                                       |
 
 # Checkbox
 
@@ -634,21 +678,21 @@
 
 ## CSS Classes
 
-| Class Name                      | Description                                            |
-| ------------------------------- | ------------------------------------------------------ |
-| {prefix}-panel                  | Panel container element.                               |
-| {prefix}-header                 | Header section of a panel.                             |
-| {prefix}-header-button          | Clickable button within the panel header.              |
-| {prefix}-status                 | Status indicator within the panel header.              |
-| {prefix}-title                  | Title text within the panel header.                    |
-| {prefix}-header-has-description | Panel header that includes a description.              |
-| {prefix}-description            | Description text within the panel header.              |
-| {prefix}-content                | Content section of a panel.                            |
-| {prefix}-content-region         | Wrapper region for the panel content (animation host). |
-| {prefix}-inner-content          | Inner content section within the panel content.        |
-| {prefix}-angle                  | Chevron/angle indicator within the panel header.       |
-| {prefix}-panel-open             | State class for an open/expanded panel.                |
-| {prefix}-panel-disabled         | State class for a disabled panel.                      |
+| Class Name                      | Description                                      |
+| ------------------------------- | ------------------------------------------------ |
+| {prefix}-panel                  | Panel container element.                         |
+| {prefix}-header                 | Header section of a panel.                       |
+| {prefix}-header-button          | Clickable button within the panel header.        |
+| {prefix}-status                 | Status indicator within the panel header.        |
+| {prefix}-title                  | Title text within the panel header.              |
+| {prefix}-header-has-description | Panel header that includes a description.        |
+| {prefix}-description            | Description text within the panel header.        |
+| {prefix}-content                | Content section of a panel.                      |
+| {prefix}-content-region         | Wrapper region for the panel content.            |
+| {prefix}-inner-content          | Inner content section within the panel content.  |
+| {prefix}-angle                  | Chevron/angle indicator within the panel header. |
+| {prefix}-panel-open             | State class for an open/expanded panel.          |
+| {prefix}-panel-disabled         | State class for a disabled panel.                |
 
 # Combobox
 
@@ -748,6 +792,8 @@
 | --clr-datagrid-filter-toggle-size                    | Width and Height for filter toggle button                                |
 | --clr-datagrid-row-active-color                      | Background color for active state on rows                                |
 | --clr-datagrid-fixed-column-size                     | Size for fixed columns inside datagrid                                   |
+| --clr-datagrid-pinned-columns-max-width              | Largest share of the datagrid the pinned columns may occupy              |
+| --clr-datagrid-tree-toggle-size                      | Size of the tree expand toggle; each tree level indents by it and a gap  |
 
 ## CSS Classes
 
@@ -779,6 +825,8 @@
 | datagrid-footer-select           | Select checkbox in the footer.                                                                 |
 | datagrid-header                  | Header section of the datagrid.                                                                |
 | datagrid-calculate-mode          | Internal class used while datagrid is in calculation mode.                                     |
+| datagrid-pinned-cells            | Container that keeps the pinned (static) columns and their cells in place while scrolling.     |
+| datagrid-pinned-column           | Applied to a pinned (static) column and to the cells of that column.                           |
 | datagrid-placeholder             | Container for the datagrid placeholder image and content.                                      |
 | datagrid-placeholder-container   | Main datagrid placholder element.                                                              |
 | datagrid-placeholder-content     | Wrapper for datagrid placeholder content.                                                      |
@@ -806,6 +854,10 @@
 | pagination-previous              | Previous page button.                                                                          |
 | pagination-size                  | Wrapper for datagrid page size element.                                                        |
 | sort-icon                        | Sort icon for sortable columns.                                                                |
+| datagrid-tree-cell               | Applied to the cell of a tree row that is indented and holds the expand toggle.                |
+| datagrid-tree-cell-content       | Wrapper in a tree cell that is indented by the level of the row.                               |
+| datagrid-tree-cell-text          | Content of a tree cell, next to the expand toggle.                                             |
+| datagrid-tree-toggle             | Expand toggle of a tree row.                                                                   |
 
 # Datepicker
 
@@ -1037,6 +1089,8 @@
 | md         | >= 768px    |
 | lg         | >= 992px    |
 | xl         | >= 1200px   |
+
+Inside an element with the `clr-layout-container` attribute (or any element with `container: clr-layout / inline-size`), the column, offset and order breakpoints follow that element's width instead of the screen. A modal inside it keeps following the screen.
 
 # Headers
 
@@ -1317,8 +1371,6 @@
 | progress-meter  | The bar element in a static progress bar                                 |
 | progress-group  | Layout element for multiple progress bars                                |
 | progress-block  | Layout element for progress bar groups                                   |
-| flash           | Sets the bar color to success once value of 100 is reached               |
-| flash-danger    | Sets the bar color to danger once value of 100 is reached                |
 | labeled         | Used with `progress` to show display value next to the bar               |
 | loop            | Loop animation for non-static progress bars                              |
 | danger          | Combined with `progress loop` or `progress-static` to set progress color |
@@ -1501,6 +1553,48 @@
 | stack-block-expandable | Used with `stack-block` to add expandable caret icon |
 | stack-block-expanded   | Stack block caret icon in expanded state             |
 
+# Stepper
+
+## CSS Custom Properties
+
+| CSS Custom Property                          | Description                                                      |
+| -------------------------------------------- | ---------------------------------------------------------------- |
+| --clr-stepper-error-color                    | Color of the error state icon and indicator.                     |
+| --clr-stepper-complete-color                 | Color of the complete state icon and indicator.                  |
+| --clr-stepper-header-left-indicator          | Left box-shadow indicator of a step header in its default state. |
+| --clr-stepper-header-left-current-indicator  | Left box-shadow indicator of the currently open step header.     |
+| --clr-stepper-header-left-complete-indicator | Left box-shadow indicator of a completed step header.            |
+| --clr-stepper-header-left-error-indicator    | Left box-shadow indicator of a step header with an error.        |
+
+## CSS Classes
+
+| Class Name                         | Description                                                              |
+| ---------------------------------- | ------------------------------------------------------------------------ |
+| clr-stepper-forms                  | Main stepper container (`form[clrStepper]`).                             |
+| clr-stepper-panel                  | Panel within the stepper.                                                |
+| clr-stepper-panel-disabled         | Disabled state of a stepper panel.                                       |
+| clr-stepper-panel-open             | Open or expanded state of a stepper panel.                               |
+| clr-stepper-panel-complete         | Completed state of a stepper panel.                                      |
+| clr-stepper-panel-error            | State of a stepper panel with a validation error.                        |
+| clr-stepper-panel-inactive         | State of a stepper panel that hasn't been visited yet.                   |
+| clr-stepper-header                 | Header section of a stepper panel.                                       |
+| clr-stepper-header-button          | Clickable button within the stepper header.                              |
+| clr-stepper-header-has-description | Stepper header of a panel that has a description.                        |
+| clr-step-status                    | Status indicator within the stepper header.                              |
+| clr-step-status-icon               | Icon wrapper within the step status indicator.                           |
+| clr-step-error-icon                | Error icon shown within the step status indicator.                       |
+| clr-step-complete-icon             | Complete icon shown within the step status indicator.                    |
+| clr-stepper-angle                  | Angle/arrow indicator within the stepper header.                         |
+| clr-step-angle                     | Angle/arrow indicator within the stepper header (responsive visibility). |
+| clr-step-title-wrapper             | Wrapper around the step number and title.                                |
+| clr-step-number                    | Step number within the step title wrapper.                               |
+| clr-stepper-title                  | Title text within the stepper header.                                    |
+| clr-stepper-description            | Description text within the stepper header.                              |
+| clr-stepper-content-region         | Content region section of a stepper panel.                               |
+| clr-stepper-content                | Content section of a stepper panel.                                      |
+| clr-stepper-inner-content          | Inner content section within the stepper content.                        |
+| clr-step-button                    | Navigation button used to move between stepper panels.                   |
+
 # Table
 
 ## CSS Custom Properties
@@ -1587,6 +1681,7 @@ All other table classes like `table, thead, tbody, th, td` are not specific to C
 | --clr-timeline-success-step-color     | Successful timeline step circle color |
 | --clr-timeline-error-step-color       | Failed timeline step circle color     |
 | --clr-timeline-step-title-font-weight | Timeline step title font weight       |
+| --clr-timeline-step-gap               | Gap between horizontal timeline steps |
 
 ## CSS Classes
 
@@ -1670,17 +1765,18 @@ All other table classes like `table, thead, tbody, th, td` are not specific to C
 
 ## CSS Classes
 
-| Class name                      | Description                                 |
-| ------------------------------- | ------------------------------------------- |
-| clr-tree-node                   | Main tree node element                      |
-| clr-tree-node-content-container | Wrapper for tree content and caret elements |
-| clr-treenode-content            | Content wrapper for tree node               |
-| clr-treenode-caret              | Tree node caret button                      |
-| clr-tree-node-caret-icon        | Tree node caret icon                        |
-| clr-treenode-spinner-container  | Wrapper for tree node spinner               |
-| clr-treenode-spinner            | Tree node spinner                           |
-| clr-treenode-children           | Wrapper for nested child tree nodes         |
-| clr-treenode-link               | Tree node link                              |
+| Class name                      | Description                                                                |
+| ------------------------------- | -------------------------------------------------------------------------- |
+| clr-tree-node                   | Main tree node element                                                     |
+| clr-tree-node-content-container | Wrapper for tree content and caret elements                                |
+| clr-treenode-content            | Content wrapper for tree node                                              |
+| clr-treenode-caret              | Tree node caret button                                                     |
+| clr-tree-node-caret-icon        | Tree node caret icon                                                       |
+| clr-treenode-spinner-container  | Wrapper for tree node spinner                                              |
+| clr-treenode-spinner            | Tree node spinner                                                          |
+| clr-treenode-children           | Wrapper for nested child tree nodes, collapsed unless `is-expanded` is set |
+| is-expanded                     | Set on `clr-treenode-children` while the node is expanded                  |
+| clr-treenode-link               | Tree node link                                                             |
 
 # Vertical Nav
 
@@ -1723,6 +1819,7 @@ All other table classes like `table, thead, tbody, th, td` are not specific to C
 | nav-group-content      | Wrapper for navigation group content                            |
 | nav-group-text         | Navigation group content wrapper text                           |
 | nav-group-children     | Wrapper for navigation group children elements                  |
+| is-expanded            | Set on `nav-group` and `nav-group-children` while expanded      |
 | nav-group-trigger      | Navigation group trigger button for open/close group            |
 | nav-group-trigger-icon | Navigation group trigger button icon                            |
 | nav-btn                | Button to expand vertical nav when collapsed                    |
@@ -1760,6 +1857,7 @@ All other table classes like `table, thead, tbody, th, td` are not specific to C
 | --clr-wizard-box-shadow                         | Wizard highlight indication                                                    |
 | --clr-wizard-stepnav-link-font-size             | Wizard navigation item font size                                               |
 | --clr-wizard-stepnav-link-line-height           | Wizard navigation item line height                                             |
+| --clr-wizard-stepnav-link-selected-icon-color   | Wizard navigation item button selected icon color                              |
 | --clr-wizard-stepnav-link-error-icon-color      | Wizard navigation item button error icon color                                 |
 | --clr-wizard-stepnav-item-error-border-color    | Wizard navigation item error border color                                      |
 | --clr-wizard-stepnav-link-complete-icon-color   | Wizard navigation item button complete icon color                              |

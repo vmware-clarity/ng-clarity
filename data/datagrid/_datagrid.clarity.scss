@@ -17,6 +17,8 @@
 @use '../../forms/styles/variables.forms' as forms-variables;
 @use '../../modal/variables.modal' as modal-variables;
 @use '../../popover/dropdown/variables.dropdown' as dropdown-variables;
+@use '../../progress/spinner/mixins.spinner' as spinner-mixins;
+@use '../../progress/spinner/variables.spinner' as spinner-variables;
 @use '../variables.tables' as tables-variables;
 @use 'variables.datagrid' as datagrid-variables;
 @use 'mixins.datagrid' as datagrid-mixins;
@@ -86,10 +88,17 @@
     }
   }
 
-  .datagrid-overflow-ellipsis .datagrid-row .datagrid-scrolling-cells > .datagrid-cell {
-    text-overflow: ellipsis;
-    overflow: hidden;
-    white-space: nowrap;
+  .datagrid-overflow-ellipsis .datagrid-row {
+    // Pinned cells sit one level deeper, in their own static container, but they have to truncate
+    // the same way as the scrollable ones. The text of a tree cell is in its own block, next to the
+    // expand toggle, so it truncates itself.
+    .datagrid-scrolling-cells > .datagrid-cell,
+    .datagrid-pinned-cells > .datagrid-cell,
+    .datagrid-tree-cell-text {
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+    }
   }
 
   .datagrid-header,
@@ -110,31 +119,38 @@
       min-height: calc(tables-variables.$clr-table-row-height - tables-variables.$clr-table-borderwidth);
     }
 
+    // The two static containers scroll over the cells next to them, so they carry the background of
+    // the row rather than letting it show through.
     &:hover,
-    &:hover .datagrid-row-sticky {
+    &:hover .datagrid-row-sticky,
+    &:hover .datagrid-pinned-cells {
       background-color: datagrid-variables.$clr-datagrid-row-hover-color;
     }
 
     &.datagrid-selected,
-    &.datagrid-selected .datagrid-row-sticky {
+    &.datagrid-selected .datagrid-row-sticky,
+    &.datagrid-selected .datagrid-pinned-cells {
       color: datagrid-variables.$clr-datagrid-row-selected;
       background-color: datagrid-variables.$clr-datagrid-row-selected-background-color;
     }
 
     &.datagrid-selected {
       &:hover,
-      &:hover .datagrid-row-sticky {
+      &:hover .datagrid-row-sticky,
+      &:hover .datagrid-pinned-cells {
         background-color: datagrid-variables.$clr-datagrid-row-selected-hover-background-color;
       }
 
       &:active,
-      &:active .datagrid-row-sticky {
+      &:active .datagrid-row-sticky,
+      &:active .datagrid-pinned-cells {
         background-color: datagrid-variables.$clr-datagrid-row-selected-active-background-color;
       }
     }
 
     &:active,
-    &:active .datagrid-row-sticky {
+    &:active .datagrid-row-sticky,
+    &:active .datagrid-pinned-cells {
       background-color: datagrid-variables.$clr-datagrid-row-active-color;
     }
 
@@ -168,10 +184,11 @@
     }
 
     .datagrid-row-detail {
+      border-top: tables-variables.$clr-table-borderwidth solid tables-variables.$clr-table-border-color;
+      min-height: tables-variables.$clr-table-row-height;
       width: auto;
 
       .datagrid-cell {
-        padding-top: 0;
         border: none;
 
         &.datagrid-container {
@@ -186,6 +203,8 @@
     }
 
     .datagrid-select {
+      position: relative;
+
       input {
         @include mixins.min-equilateral(density.$clr-base-icon-size-s);
 
@@ -241,6 +260,68 @@
     }
   }
 
+  // Tree rows: the content of a tree cell is indented by the depth of its row and starts with the
+  // expand toggle, so the text of every level lines up past it. The indentation is inside the cell,
+  // which keeps the padding of its header: a squeezed column shrinks its cells like its header. When
+  // the column is too narrow for the full indentation, every level gets a share of what there is,
+  // deeper levels a larger one, so the hierarchy still shows.
+  .datagrid .datagrid-cell.datagrid-tree-cell {
+    overflow: hidden;
+  }
+
+  .datagrid-tree-cell-content {
+    $toggle-size: datagrid-variables.$clr-datagrid-tree-toggle-size;
+    // Each level holds the toggle and a gap before the text, so a child's toggle sits under the text of
+    // its parent.
+    $indent: calc(#{$toggle-size} + #{density.$clr-base-gap-s});
+    $level: var(--clr-datagrid-tree-level, 0);
+
+    display: flex;
+    align-items: flex-start;
+    gap: density.$clr-base-gap-s;
+    // The levels above the row; the toggle and its gap make the last one. Percentages are of the cell's
+    // content width; the size of a toggle of it is kept for the text.
+    margin-left: max(
+      0px,
+      min(calc(#{$level} * #{$indent}), calc((100% - #{$toggle-size}) * (#{$level} + 1) / (#{$level} + 2) - #{$indent}))
+    );
+    // The indentation leaves less room, so a long word breaks rather than being cut off by the cell.
+    overflow-wrap: anywhere;
+
+    // A row without children has no toggle: its text keeps the place of one.
+    > .datagrid-tree-cell-text:first-child {
+      margin-left: $indent;
+    }
+  }
+
+  .datagrid-tree-cell-text {
+    // Shrinks below its content, so the overflow ellipsis can cut it.
+    flex: 1;
+    min-width: 0;
+  }
+
+  .datagrid .datagrid-tree-toggle {
+    $size: datagrid-variables.$clr-datagrid-tree-toggle-size;
+
+    @include mixins.clr-no-styles-button();
+    @include datagrid-mixins.datagrid-action-button-styles($height: $size, $columnWidth: $size);
+    // A square of the toggle size, centred on the first line of the text like the other row controls:
+    // the margins make up the difference with the line, which the button measures in the font of the
+    // text (normalize), so it holds for any line height.
+    flex: none;
+    width: $size;
+    margin-block: calc((1lh - #{$size}) / 2);
+    color: datagrid-variables.$clr-datagrid-icon-color;
+
+    // While the children of the row load, the size of the icon it replaces.
+    .spinner {
+      @include spinner-mixins.spinner-size-before-after(
+        datagrid-variables.$clr-datagrid-icon-size,
+        spinner-variables.$clr-spinner-small-stroke-width
+      );
+    }
+  }
+
   .datagrid-row-sticky {
     background-color: tables-variables.$clr-table-bgcolor;
     display: flex;
@@ -260,8 +341,59 @@
       }
     }
 
-    .datagrid-cell:last-child {
+    .datagrid-cell:last-child,
+    .datagrid-cell.datagrid-select:not(
+        :has(+ .datagrid-row-actions, + .datagrid-expandable-caret, + .datagrid-detail-caret)
+      ),
+    .datagrid-cell.datagrid-row-actions:not(:has(+ .datagrid-expandable-caret, + .datagrid-detail-caret)),
+    .datagrid-cell.datagrid-expandable-caret,
+    .datagrid-cell.datagrid-detail-caret {
       @include datagrid-mixins.datagrid-column-separator();
+    }
+  }
+
+  .datagrid-pinned-cells {
+    // The container comes after the row controls, which do not scroll either, so it has to stop
+    // where they end instead of at the edge of the datagrid - the offsets of a sticky element are
+    // always measured from there. Their width is measured and published by the datagrid, see
+    // ClrDatagrid.updateRowControlsWidth.
+    inset-inline-start: var(--clr-datagrid-row-controls-width, 0);
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    position: sticky;
+    margin-right: density.$clr-base-gap-xs;
+    background-color: tables-variables.$clr-table-bgcolor;
+    z-index: map.get(variables.$clr-layers, datagrid-row-pinned);
+
+    // The pinned columns can never take the whole datagrid, so there is always somewhere to scroll.
+    // The row controls are static as well, so they count against the same budget.
+    max-width: calc(
+      #{datagrid-variables.$clr-datagrid-pinned-columns-max-width} - var(--clr-datagrid-row-controls-width, 0px)
+    );
+
+    // The last pinned cell marks the boundary with the scrollable ones. Columns draw their own
+    // separator, cells have nothing to draw it with.
+    @include datagrid-mixins.datagrid-column-separator();
+
+    &::after {
+      top: 0;
+      width: density.$clr-base-layout-space-2xs;
+      height: 100%;
+      right: calc(-1 * #{density.$clr-base-gap-xs});
+    }
+
+    // Nothing is pinned, or a row detail is not laid out in columns.
+    &:empty {
+      display: none;
+    }
+
+    .datagrid-column.datagrid-pinned-column:last-child .datagrid-column-separator::after {
+      right: calc(-1 * #{density.$clr-base-gap-xs});
+    }
+
+    .datagrid-column.datagrid-pinned-column:not(:last-child) .datagrid-column-separator::after {
+      background-color: datagrid-variables.$clr-datagrid-column-resize-handler-color;
     }
   }
 
@@ -274,15 +406,19 @@
     &.is-replaced {
       flex-direction: row;
 
+      > .datagrid-row-detail {
+        border-top: none;
+      }
+
       .datagrid-scrolling-cells {
         flex: 0 0 auto;
       }
     }
 
-    .datagrid-column:last-child {
-      .datagrid-column-separator {
-        display: none;
-      }
+    // Only the last of the scrollable columns has nothing after it. A pinned column is never the
+    // last one on this side of the row, it lives one level deeper in .datagrid-pinned-cells.
+    > .datagrid-column:last-child .datagrid-column-separator {
+      display: none;
     }
   }
 
@@ -295,10 +431,6 @@
     .datagrid-row-detail {
       display: flex;
       flex-flow: row nowrap;
-
-      .datagrid-cell {
-        padding-top: 0;
-      }
     }
   }
 
@@ -318,6 +450,13 @@
       height: calc(100% - #{datagrid-variables.$clr-datagrid-action-bar-offset});
       top: datagrid-variables.$clr-datagrid-action-bar-offset; // Account for the margin above the datagrid-action-bar
     }
+  }
+
+  // The pin icon is smaller than the sort icons above it in the column actions menu, so a margin
+  // lines its label up with theirs. The menu is not rendered inside the column, so the rule is not
+  // nested under it.
+  .datagrid-column-actions-pin-icon {
+    margin: tokens.$cds-global-space-2;
   }
 
   .datagrid-header {
@@ -344,10 +483,17 @@
         z-index: map.get(variables.$clr-layers, datagrid-header-sticky);
       }
 
+      .datagrid-pinned-cells {
+        @include datagrid-mixins.clr-datagrid-header-bg;
+
+        z-index: map.get(variables.$clr-layers, datagrid-header-pinned);
+      }
+
       &:hover {
         @include datagrid-mixins.clr-datagrid-header-bg;
 
-        .datagrid-row-sticky {
+        .datagrid-row-sticky,
+        .datagrid-pinned-cells {
           @include datagrid-mixins.clr-datagrid-header-bg;
         }
       }
@@ -363,6 +509,9 @@
     flex: 1 1 auto;
     min-height: 100%;
     width: 100%;
+
+    // Anchors the `cqi` unit that caps the pinned columns.
+    container-type: inline-size;
   }
 
   .datagrid-table {
@@ -479,6 +628,51 @@
         }
       }
 
+      // The actions menu sits at the trailing edge of the header, after the title and the filter
+      // toggle but in front of the resize handle. The host is only a positioning context - the
+      // trigger inside it is what carries the filter toggle's sizing, so the two line up when a
+      // column has both.
+      .datagrid-column-actions {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        margin-left: auto;
+        order: 99;
+
+        .datagrid-column-actions-toggle {
+          @include mixins.clr-no-styles-button();
+          @include mixins.min-equilateral(datagrid-variables.$clr-datagrid-filter-toggle-size);
+
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-left: density.$clr-base-horizontal-offset-s;
+
+          cds-icon {
+            color: tokens.$cds-alias-object-interaction-color;
+          }
+
+          &:hover cds-icon {
+            color: tokens.$cds-alias-object-interaction-color-hover;
+          }
+
+          &:active cds-icon {
+            color: tokens.$cds-alias-object-interaction-color-active;
+          }
+
+          // With the filter toggle gone, the trigger is the only place left to show that the column
+          // is filtered, so it borrows the colour the toggle used for that.
+          &.datagrid-column-actions-filtered {
+            padding: tokens.$cds-global-space-1;
+
+            cds-icon {
+              color: tokens.$cds-alias-object-interaction-color-selected;
+            }
+          }
+        }
+      }
+
       &.datagrid-fixed-width {
         flex: 0 0 auto;
       }
@@ -486,6 +680,32 @@
       .datagrid-column-flex {
         display: flex;
         flex: 1 1 auto;
+      }
+
+      // The pin toggle is the last control in the header, after the filter. It has to stay outside
+      // the title button, otherwise clicking it would sort the column as well.
+      .datagrid-column-pin {
+        @include mixins.clr-no-styles-button();
+        @include mixins.min-equilateral(datagrid-variables.$clr-datagrid-filter-toggle-size);
+
+        cursor: pointer;
+        align-self: center;
+        flex: 0 0 auto;
+        display: flex;
+        margin-left: density.$clr-base-horizontal-offset-s;
+        padding: density.$clr-base-vertical-offset-2xs density.$clr-base-horizontal-offset-2xs;
+
+        cds-icon {
+          color: tokens.$cds-alias-object-interaction-color;
+        }
+
+        &:hover cds-icon {
+          color: tokens.$cds-alias-object-interaction-color-hover;
+        }
+
+        &:active cds-icon {
+          color: tokens.$cds-alias-object-interaction-color-active;
+        }
       }
 
       .datagrid-column-title {
@@ -728,14 +948,21 @@
       }
     }
 
-    .datagrid-row-scrollable {
-      .datagrid-column {
-        .datagrid-column-separator {
-          &::after {
-            background-color: datagrid-variables.$clr-datagrid-column-resize-handler-color;
-          }
-        }
+    // Pinned columns are moved into the static container, which sizes itself to its content.
+    // They keep the width computed for them and never grow, otherwise the pinned header
+    // and the pinned cells drift apart from each other. Scoped to that container so cells of a
+    // pinned column in a row detail that is not laid out in columns keep their own layout.
+    // Shrinking is allowed so that the columns fit inside the max-width cap on the container rather
+    // than spilling out of it.
+    .datagrid-pinned-cells > .datagrid-pinned-column {
+      &.datagrid-column,
+      &.datagrid-cell {
+        flex: 0 1 auto;
       }
+    }
+
+    .datagrid-row-scrollable .datagrid-column .datagrid-column-separator::after {
+      background-color: datagrid-variables.$clr-datagrid-column-resize-handler-color;
     }
   }
 
@@ -746,6 +973,12 @@
         &:not(.datagrid-expandable-caret, .datagrid-row-actions, .datagrid-select) {
           display: none;
         }
+      }
+
+      // The detail has taken the place of the cells of the row, pinned ones included, so the
+      // container they were static in has nothing left to hold.
+      .datagrid-pinned-cells {
+        display: none;
       }
     }
 
@@ -888,6 +1121,9 @@
 
   // @deprecated CSS rule `.datagrid-compact { ... }` in favor of compact mode in density theme
   .datagrid-compact {
+    // The tree geometry of the compact density.
+    --clr-datagrid-tree-toggle-size: #{mixins.baselinePx(20)};
+
     .datagrid {
       margin-top: datagrid-variables.$clr-datagrid-compact-margin-top;
     }
@@ -1000,7 +1236,10 @@
       }
     }
 
-    .datagrid-cell:not(.datagrid-detail-caret, .datagrid-expandable-caret, .datagrid-row-actions) {
+    // A tree cell is left out for its toggle, which places its icon by its padding; the icons of its
+    // text line up like those of any other cell.
+    .datagrid-cell:not(.datagrid-detail-caret, .datagrid-expandable-caret, .datagrid-row-actions, .datagrid-tree-cell),
+    .datagrid-tree-cell-text {
       @include mixins.cell-children-aligment();
     }
 
@@ -1257,6 +1496,19 @@
   }
 
   .datagrid-detail-open {
+    &:has(.datagrid-detail-pane.datagrid-detail-custom-width) .datagrid-inner-wrapper {
+      min-width: initial;
+      width: initial;
+
+      .datagrid-rows {
+        overflow-x: initial;
+      }
+    }
+
+    .datagrid-detail-pane.datagrid-detail-custom-width {
+      flex-grow: 0;
+    }
+
     & > .datagrid-outer-wrapper > .datagrid-inner-wrapper {
       div.datagrid-table {
         /**
@@ -1335,7 +1587,8 @@
     &:not(:hover) {
       background-color: datagrid-variables.$clr-datagrid-detail-pane-open-row-bg-color;
 
-      .datagrid-row-sticky {
+      .datagrid-row-sticky,
+      .datagrid-pinned-cells {
         background-color: datagrid-variables.$clr-datagrid-detail-pane-open-row-bg-color;
       }
     }
@@ -1353,7 +1606,6 @@
     overflow: hidden;
     display: block;
     flex-grow: 2;
-    width: 66%;
   }
 
   .datagrid-detail-pane-content {
@@ -1490,6 +1742,7 @@
       border-left: tokens.$cds-alias-object-border-width-100 solid;
       border-color: datagrid-variables.$clr-datagrid-detail-pane-border-color;
       border-radius: density.$clr-base-border-radius-s;
+      width: 100% !important;
     }
   }
 
