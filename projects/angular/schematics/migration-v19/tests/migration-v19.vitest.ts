@@ -12,6 +12,7 @@ import { join } from 'path';
 import { describe, expect, it } from 'vitest';
 
 import { CLARITY_MODULE_TODO, migrate, transformV19 } from '../index';
+import { NAMESPACE_IMPORT_TODO } from '../root-imports';
 
 describe('v19 migration', () => {
   describe('ClrPopoverModuleNext rename', () => {
@@ -33,11 +34,12 @@ export class AppModule {}`);
   });
 
   describe('ClarityModule', () => {
-    it('should add a TODO above an import of ClarityModule and keep the import as it is', () => {
+    it('should add a TODO above an import of ClarityModule and keep ClarityModule on the root', () => {
       const result = transformV19(`import { ClarityModule, ClrModalModule } from '@clr/angular';`);
 
       expect(result).toBe(`${CLARITY_MODULE_TODO}
-import { ClarityModule, ClrModalModule } from '@clr/angular';`);
+import { ClarityModule } from '@clr/angular';
+import { ClrModalModule } from '@clr/angular/modal';`);
     });
 
     it('should keep the indentation of the import', () => {
@@ -55,7 +57,8 @@ import { ClarityModule, ClrModalModule } from '@clr/angular';`);
       const result = transformV19(`import * as clr from '@clr/angular';
 @NgModule({ imports: [clr.ClarityModule] })`);
 
-      expect(result).toBe(`${CLARITY_MODULE_TODO}
+      expect(result).toBe(`${NAMESPACE_IMPORT_TODO}
+${CLARITY_MODULE_TODO}
 import * as clr from '@clr/angular';
 @NgModule({ imports: [clr.ClarityModule] })`);
     });
@@ -75,6 +78,7 @@ import * as clr from '@clr/angular';`);
       expect(result).toBe(`import { ClrModalModule } from './local';
 ${CLARITY_MODULE_TODO}
 import { ClarityModule } from '@clr/angular';
+${NAMESPACE_IMPORT_TODO}
 import * as clr from '@clr/angular';`);
     });
 
@@ -102,9 +106,8 @@ import { ClarityModule } from '@clr/angular'`);
     });
 
     it('should not change imports without ClarityModule or names that only contain it', () => {
-      const text = `import { ClrModalModule } from '@clr/angular';
-import { MyClarityModule } from './my-clarity.module';
-import * as clr from '@clr/angular';`;
+      const text = `import { ClrModalModule } from '@clr/angular/modal';
+import { MyClarityModule } from './my-clarity.module';`;
 
       expect(transformV19(text)).toBe(text);
     });
@@ -126,6 +129,38 @@ import * as clr from '@clr/angular';`;
         `import { ClrPopoverModuleNext } from '@clr/angular/popover/common';`
       );
       expect(tree.readText('/src/untouched.ts')).toBe(`export const a = 1;`);
+    });
+
+    it('should move the ClrIcon that replaces a removed icon symbol off the root', () => {
+      const tree = new HostTree();
+      tree.create('/src/app.ts', `import { ClrIconModule, ClrModalModule } from '@clr/angular';`);
+      const logger = new logging.Logger('test');
+      const warnings: string[] = [];
+      logger.subscribe(entry => entry.level === 'warn' && warnings.push(entry.message));
+
+      migrate()(tree, { logger } as unknown as SchematicContext);
+
+      expect(tree.readText('/src/app.ts')).toBe(`import { ClrIcon } from '@clr/angular/icon';
+import { ClrModalModule } from '@clr/angular/modal';`);
+      expect(warnings).toEqual([]);
+    });
+
+    it('should warn about files that still reference the root after the migration', () => {
+      const tree = new HostTree();
+      tree.create('/src/re-export.ts', `export * from '@clr/angular';`);
+      tree.create('/src/lazy.ts', `const clr = import('@clr/angular');`);
+      tree.create('/src/moved.ts', `import { ClrModalModule } from '@clr/angular';`);
+      tree.create('/src/clarity.ts', `import { ClarityModule } from '@clr/angular';`);
+      const logger = new logging.Logger('test');
+      const warnings: string[] = [];
+      logger.subscribe(entry => entry.level === 'warn' && warnings.push(entry.message));
+
+      migrate()(tree, { logger } as unknown as SchematicContext);
+
+      expect(warnings).toHaveLength(2);
+      expect(warnings).toEqual(
+        expect.arrayContaining([expect.stringContaining('/src/re-export.ts'), expect.stringContaining('/src/lazy.ts')])
+      );
     });
 
     it('should be registered in the collection as the 19.0.0 migration', () => {
