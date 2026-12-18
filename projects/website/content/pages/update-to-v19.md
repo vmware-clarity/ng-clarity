@@ -351,8 +351,25 @@ The following members have been removed:
 are now content query signals (`contentChild()`, `contentChildren()`): call them to read the projected content.
 `ClrDatagrid.virtualScroll` still returns the virtual scroll directive.
 
-Inputs and fields that the datagrid renders became accessors, so values written from code render under OnPush. This is
-source compatible unless a subclass redeclares one of them as a field.
+These fields became accessors, so values written from code render under OnPush. This is source compatible unless a
+subclass redeclares one of them as a field:
+
+- `ClrDatagrid`: `clrDetailExpandableAriaLabel`, `clrDgSingleActionableAriaLabel`, `clrDgSingleSelectionAriaLabel`,
+  `customSelectAllEnabled`, `loadingMoreItems` and `selectAllDisabled`
+- `ClrDatagridActionOverflow.buttonLabel`
+- `ClrDatagridColumn`: `filterNumberMaxPlaceholder`, `filterNumberMinPlaceholder`, `filterStringPlaceholder` and
+  `pinnable`
+- `ClrDatagridColumnToggle.openState`
+- `ClrDatagridDetail`: `ariaLabel` and `ariaLabelledBy`
+- `ClrDatagridFilter.ariaExpanded`
+- `ClrDatagridPageSize`: `pageSizeOptions` and `pageSizeOptionsId`
+- `ClrDatagridPagination.disableCurrentPageInput`
+- `ClrDatagridRow`: `detailDisabled`, `detailHidden`, `expandAnimationTrigger`, `replaced` and `skeletonLoading`
+- `ClrDatagridRowDetail`: `_beginningOfExpandableContentAriaText` and `_endOfExpandableContentAriaText`
+- `DatagridNumericFilter`: `fromLabel`, `maxPlaceholder`, `minPlaceholder` and `toLabel`
+- `DatagridStringFilter`: `label` and `placeholder`
+- `rowSelectionMode` of the datagrid's `selection`
+- `DatagridFilterComponent.value` from `@clr/addons/datagrid`
 
 A custom filter (`ClrDatagridFilterInterface`) must emit `changes` whenever the result of `isActive()` or `accepts()`
 changes. The datagrid reads them again only then, so without it the rows and the column's filter icon stay stale.
