@@ -66,10 +66,19 @@ interface ColumnStateDiff extends ColumnState {
 export interface ClrDatagridComparatorInterface<T> {
   compare(a: T, b: T): number;
 }
+/**
+ * A datagrid filter. The datagrid reads `accepts` and `isActive` again only after `changes` emits.
+ */
 export interface ClrDatagridFilterInterface<T, S = any> {
   readonly state?: S;
+  /**
+   * Emits whenever what `accepts` or `isActive` return changes. The datagrid filters the items and updates
+   * the column's filter icon only then.
+   */
   changes: Observable<any>;
+  /** Whether the filter filters anything out. Emit `changes` when this result changes. */
   isActive(): boolean;
+  /** Whether the item passes the filter. Emit `changes` when this result changes for any item. */
   accepts(item: T): boolean;
   equals?(other: ClrDatagridFilterInterface<T, any>): boolean;
 }
@@ -117,7 +126,11 @@ declare class ColumnActionsService {
   static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
 declare class ColumnsService {
-  columns: BehaviorSubject<ColumnState>[];
+  /**
+   * One subject per column, which the renderers of that column listen to. Set again when a column is added, removed,
+   * moved, pinned or hidden, but not when one is resized, for the views that follow those changes.
+   */
+  readonly columns: import("@angular/core").WritableSignal<BehaviorSubject<ColumnState>[]>;
   columnsStateChange: BehaviorSubject<ColumnState | null>;
   private _cache;
   get columnStates(): ColumnState[];
@@ -130,6 +143,12 @@ declare class ColumnsService {
    * row detail use to decide which views belong in the static container.
    */
   isPinned(columnIndex: number): boolean;
+  isHidden(columnIndex: number): boolean;
+  /** The column at the given index, for the views that have to follow when the columns are reordered. */
+  columnAt(columnIndex: number): BehaviorSubject<ColumnState> | undefined;
+  setColumnAt(index: number, column: BehaviorSubject<ColumnState>): void;
+  /** Drops the columns from `length` on. */
+  trim(length: number): void;
   cache(): void;
   hasCache(): boolean;
   resetToLastCache(): void;
@@ -141,13 +160,14 @@ declare class ColumnsService {
 declare class DetailService {
   private readonly modalStackService;
   id: string;
-  detailWidth: number;
   private registeredPanes;
   private preventScroll;
-  private toggleState;
-  private cache;
+  /** Whether the pane is open, and the item it shows, which is kept after it closes. */
+  private readonly toggleState;
+  private readonly cache;
   private button?;
   private readonly _enabled;
+  private readonly width;
   private _state;
   constructor(modalStackService: ModalStackService);
   /**
@@ -156,6 +176,9 @@ declare class DetailService {
    */
   get enabled(): boolean;
   set enabled(state: boolean);
+  /** Width of the pane, in percent of the datagrid. */
+  get detailWidth(): number;
+  set detailWidth(width: number);
   get preventFocusScroll(): boolean;
   set preventFocusScroll(preventScroll: boolean);
   get state(): any;
@@ -189,19 +212,19 @@ declare class Page {
   /**
    * Page size, a value of 0 means no pagination
    */
-  private _size;
+  private readonly _size;
   /**
    * Total items (needed to guess the last page)
    */
-  private _totalItems?;
+  private readonly _totalItems;
   /**
    * Last page
    */
-  private _last?;
+  private readonly _last;
   /**
    * Current page
    */
-  private _current;
+  private readonly _current;
   /**
    * The Observable that lets other classes subscribe to page changes
    */
@@ -245,6 +268,11 @@ declare class Page {
 declare class FiltersProvider<T = any> {
   private _page;
   private stateDebouncer;
+  /**
+   * The filters that are active, for the views that show it. Updated on every filter change, so a custom filter
+   * that tells the datagrid of its changes is shown as active or not, also when it changes outside the datagrid.
+   */
+  readonly active: import("@angular/core").WritableSignal<ClrDatagridFilterInterface<T, any>[]>;
   /**
    * This subject is the list of filters that changed last, not the whole list.
    * We emit a list rather than just one filter to allow batch changes to several at once.
@@ -322,7 +350,7 @@ declare class Sort<T = any> {
   static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
 declare abstract class DatagridFilterRegistrar<T, F extends ClrDatagridFilterInterface<T>> implements OnDestroy {
-  private filters;
+  protected filters: FiltersProvider<T>;
   /**
    * @NOTEe Type `any` is set here to be able to pass templateStrictMode
    */
@@ -344,17 +372,7 @@ export declare class ClrDatagridColumn<T = any> extends DatagridFilterRegistrar<
   protected commonStrings: ClrCommonStringsService;
   private columnsService;
   private columnState;
-  filterStringPlaceholder?: string | null;
-  filterNumberMaxPlaceholder?: string | null;
-  filterNumberMinPlaceholder?: string | null;
   disableUnsort: boolean;
-  /**
-   * Lets the user pin and unpin the column from within the datagrid. It only offers the control - the
-   * pinned state itself stays on `clrDgPinned`.
-   * The control is a pin toggle in the column header, or Pin Column in the column's
-   * `clr-dg-column-actions` when it has one - never both, so the header keeps one control per action.
-   */
-  pinnable: boolean;
   sortOrderChange: EventEmitter<ClrDatagridSortOrder>;
   pinnedChange: EventEmitter<boolean>;
   filterValueChange: EventEmitter<any>;
@@ -364,12 +382,12 @@ export declare class ClrDatagridColumn<T = any> extends DatagridFilterRegistrar<
    */
   customFilter: boolean;
   protected readonly columnActions: ColumnActionsService;
-  private _colType;
-  private _field?;
+  private readonly _colType;
+  private readonly _field;
   /**
    * ClrDatagridComparatorInterface to use when sorting the column
    */
-  private _sortBy?;
+  private readonly _sortBy;
   /**
    * Indicates how the column is currently sorted
    */
@@ -383,8 +401,26 @@ export declare class ClrDatagridColumn<T = any> extends DatagridFilterRegistrar<
   private subscriptions;
   private readonly _showSeparator;
   private readonly _pinned;
+  private readonly _pinnable;
+  private readonly _filterStringPlaceholder;
+  private readonly _filterNumberMaxPlaceholder;
+  private readonly _filterNumberMinPlaceholder;
   private tree;
   constructor(el: ElementRef<HTMLElement>, _sort: Sort<T>, filters: FiltersProvider<T>, vcr: ViewContainerRef, detailService: DetailService, changeDetectorRef: ChangeDetectorRef, commonStrings: ClrCommonStringsService, columnsService: ColumnsService, columnState: BehaviorSubject<ColumnState>);
+  /**
+   * Lets the user pin and unpin the column from within the datagrid. It only offers the control - the
+   * pinned state itself stays on `clrDgPinned`.
+   * The control is a pin toggle in the column header, or Pin Column in the column's
+   * `clr-dg-column-actions` when it has one - never both, so the header keeps one control per action.
+   */
+  get pinnable(): boolean;
+  set pinnable(value: boolean);
+  get filterStringPlaceholder(): string | null | undefined;
+  set filterStringPlaceholder(value: string | null | undefined);
+  get filterNumberMaxPlaceholder(): string | null | undefined;
+  set filterNumberMaxPlaceholder(value: string | null | undefined);
+  get filterNumberMinPlaceholder(): string | null | undefined;
+  set filterNumberMinPlaceholder(value: string | null | undefined);
   get isHidden(): boolean;
   /**
    * Whether the column is currently rendered as pinned. This can differ from the `pinned` input
@@ -465,6 +501,14 @@ export declare class ClrDatagridColumn<T = any> extends DatagridFilterRegistrar<
     optional: true;
   }]>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrDatagridColumn<any>, "clr-dg-column", never, {
+    "disableUnsort": {
+      "alias": "clrDgDisableUnsort";
+      "required": false;
+    };
+    "pinnable": {
+      "alias": "clrDgPinnable";
+      "required": false;
+    };
     "filterStringPlaceholder": {
       "alias": "clrFilterStringPlaceholder";
       "required": false;
@@ -475,14 +519,6 @@ export declare class ClrDatagridColumn<T = any> extends DatagridFilterRegistrar<
     };
     "filterNumberMinPlaceholder": {
       "alias": "clrFilterNumberMinPlaceholder";
-      "required": false;
-    };
-    "disableUnsort": {
-      "alias": "clrDgDisableUnsort";
-      "required": false;
-    };
-    "pinnable": {
-      "alias": "clrDgPinnable";
       "required": false;
     };
     "pinned": {
@@ -531,10 +567,12 @@ declare class Items<T = any> {
   private _filters;
   private _sort;
   private _page;
+  private readonly _loading;
   /**
-   * Indicates if the data is currently loading
+   * List of items currently displayed. Sorting works on the same array, so setting it again counts as a change.
    */
-  loading: boolean;
+  private readonly _displayed;
+  private readonly _identifyBy;
   /**
    * Subscriptions to the other providers changes.
    */
@@ -555,15 +593,16 @@ declare class Items<T = any> {
    */
   private _filtered;
   /**
-   * List of items currently displayed
-   */
-  private _displayed;
-  /**
    * The Observable that lets other classes subscribe to items changes
    */
   private _change;
   private _allChanges;
   constructor(_filters: FiltersProvider<T>, _sort: Sort<T>, _page: Page);
+  /**
+   * Indicates if the data is currently loading
+   */
+  get loading(): boolean;
+  set loading(value: boolean);
   get smart(): boolean;
   get all(): T[];
   set all(items: T[]);
@@ -571,13 +610,14 @@ declare class Items<T = any> {
   get change(): Observable<T[]>;
   get allChanges(): Observable<T[]>;
   /**
+   * Tracking function to identify objects.
+   */
+  get identifyBy(): ClrDatagridItemsIdentityFunction<T>;
+  set identifyBy(value: ClrDatagridItemsIdentityFunction<T>);
+  /**
    * Checks if we don't have data to process yet, to abort early operations
    */
   private get uninitialized();
-  /**
-   * Tracking function to identify objects.
-   */
-  identifyBy: ClrDatagridItemsIdentityFunction<T>;
   /**
    * Cleans up our subscriptions to other providers
    */
@@ -651,20 +691,23 @@ export declare class ClrDatagridPlaceholder<T = any> {
 /**
  * A row of a tree datagrid, with its place in the tree. Nodes are kept by the identity of their
  * item across refreshes and pages, so their state outlives the objects that come from the server.
+ *
+ * What the rows render of a node is held in signals, so the rows are refreshed when it changes,
+ * e.g. when children come in after the rows were checked.
  */
 declare class DatagridTreeNode<T> {
   item: T;
   parent: DatagridTreeNode<T> | null;
   level: number;
-  expanded: boolean;
+  readonly expanded: import("@angular/core").WritableSignal<boolean>;
   /** `null` until the children are fetched, and again once they are reloaded. */
-  children: DatagridTreeNode<T>[] | null;
+  readonly children: import("@angular/core").WritableSignal<DatagridTreeNode<T>[] | null>;
   /** Position among its siblings on display, 0-based. */
-  index: number;
+  readonly index: import("@angular/core").WritableSignal<number>;
   /** `false` when the row says with `[clrDgTreeExpandable]` that it has no children. */
-  mayHaveChildren: boolean;
+  readonly mayHaveChildren: import("@angular/core").WritableSignal<boolean>;
   /** The request for the children in flight, if any. A result is applied only for this request. */
-  request: object | null;
+  readonly request: import("@angular/core").WritableSignal<object | null>;
   /** The row says with `[clrDgSelectable]="false"` that it can't be selected; kept while it is hidden. */
   locked: boolean;
   /** Expanded or collapsed by expand all or collapse all while its row was not shown: not reported yet. */
@@ -792,16 +835,21 @@ export declare class Selection<T = any> {
    * Shift key state, for use in range selection.
    */
   shiftPressed: boolean;
-  /** @deprecated since 2.0, remove in 3.0 */
-  rowSelectionMode: boolean;
-  private lockedRefs;
-  private _currentSelectionRefs;
-  private valueCollector;
-  private _selectionType;
   /**
-   * The current selection
+   * The current selection. The application can change the array in place, so setting the same array again
+   * counts as a change.
    */
-  private _current;
+  private readonly _current;
+  /** Identities of the selected items, in the order of the selection. */
+  private readonly currentSelectionRefs;
+  /**
+   * Identities of the items that can't be selected or deselected. It is set again whenever the items change, so it
+   * only tells the views when the locked items are different.
+   */
+  private readonly lockedRefs;
+  private readonly _selectionType;
+  private readonly _rowSelectionMode;
+  private valueCollector;
   /**
    * The Observable that lets other classes subscribe to selection changes
    */
@@ -818,12 +866,17 @@ export declare class Selection<T = any> {
   constructor(_items: Items<T>, filters: FiltersProvider<T>, differs: IterableDiffers);
   get selectionType(): SelectionType;
   set selectionType(value: SelectionType);
+  /** @deprecated since 2.0, remove in 3.0 */
+  get rowSelectionMode(): boolean;
+  set rowSelectionMode(value: boolean);
   get current(): T[];
   set current(value: T[]);
   get currentSingle(): T | undefined;
   get change(): Observable<T[]>;
   get selectable(): boolean;
-  private get currentSelectionRefs();
+  /**
+   * Picks up the changes the application made to the selection array in place, e.g. `clrDgSelected.push(item)`.
+   */
   checkForChanges(): void;
   clearSelection(): void;
   /**
@@ -906,21 +959,22 @@ declare class DatagridTreeService<T = any> implements OnDestroy {
   readonly enabled: import("@angular/core").WritableSignal<boolean>;
   getChildren: ClrDatagridTreeChildrenFunction<T>;
   /** Selecting a row also selects its loaded descendants, in multi-selection. */
-  cascadeSelection: boolean;
+  readonly cascadeSelection: import("@angular/core").WritableSignal<boolean>;
   /** The columns marked with `clrDgTreeToggle`, which carry the toggle; the first column when none is. */
-  readonly toggleColumns: Set<BehaviorSubject<ColumnState>>;
+  readonly toggleColumns: import("@angular/core").WritableSignal<ReadonlySet<BehaviorSubject<ColumnState>>>;
   /** Rows expanded or collapsed, by the user or because their children came back empty or failed. */
   readonly expandedChange: Subject<{
     item: T;
     expanded: boolean;
   }>;
   /** By their place, which is empty for a root not loaded yet. */
-  private roots;
+  private readonly roots;
   /**
    * Every node by the identity of its item, also those of rows on other pages and of children
    * whose parent was reloaded, so open rows and fetched children come back with their rows.
    */
   private nodes;
+  private readonly nodesChange;
   /**
    * Set by `expandAll()`, so rows that come in later (children as they load, other pages)
    * come in expanded too, like in the tree view. Cleared as soon as a row is collapsed.
@@ -930,8 +984,8 @@ declare class DatagridTreeService<T = any> implements OnDestroy {
   private requests;
   private cancelled;
   private subscriptions;
-  /** The indeterminate rows, for the selection they were found for. */
-  private indeterminate;
+  /** The rows that are not selected themselves but have a selected descendant. */
+  private readonly indeterminate;
   private zone;
   private inBrowser;
   constructor(items: Items<T>, sort: Sort<T>, selection: Selection<T>, page: Page);
@@ -1090,7 +1144,7 @@ declare class RowActionService {
   static ɵfac: i0.ɵɵFactoryDeclaration<RowActionService, never>;
   static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
-export declare class ClrDatagridRow<T = any> implements OnChanges, DoCheck, AfterContentInit, AfterViewInit {
+export declare class ClrDatagridRow<T = any> implements OnChanges, AfterContentInit, AfterViewInit {
   selection: Selection<T>;
   rowActionService: RowActionService;
   globalExpandable: ExpandableRowsCount;
@@ -1105,9 +1159,6 @@ export declare class ClrDatagridRow<T = any> implements OnChanges, DoCheck, Afte
   private document;
   selectedChanged: EventEmitter<boolean>;
   expandedChange: EventEmitter<boolean>;
-  detailDisabled: boolean;
-  detailHidden: boolean;
-  skeletonLoading: boolean;
   /**
    * In a tree, whether the row can have children, like `clrExpandable` on a tree node, so that rows
    * known to have none don't offer the toggle. A row also stops offering it when its children come
@@ -1118,9 +1169,7 @@ export declare class ClrDatagridRow<T = any> implements OnChanges, DoCheck, Afte
   radioId: string;
   checkboxId: string;
   expandableId: string;
-  replaced: boolean;
   displayCells: boolean;
-  expandAnimationTrigger: boolean;
   SELECTION_TYPE: typeof SelectionType;
   /**
    * @internal
@@ -1142,19 +1191,21 @@ export declare class ClrDatagridRow<T = any> implements OnChanges, DoCheck, Afte
   _calculatedCells: ViewContainerRef;
   _fixedCellTemplate: TemplateRef<any>;
   protected readonly tree: DatagridTreeService<T> | null;
-  private _item;
-  private _selected;
-  private _detailOpenLabel;
-  private _detailCloseLabel;
-  private _rowSelectionLabel;
+  private readonly _item;
+  private readonly _selected;
+  private readonly _detailOpenLabel;
+  private readonly _detailCloseLabel;
+  private readonly _rowSelectionLabel;
+  private readonly _detailDisabled;
+  private readonly _detailHidden;
+  private readonly _skeletonLoading;
   private wrappedInjector;
-  /** What `_tree` worked out in this check; `undefined` until it is read. */
-  private treeCells;
   /**
-   * Counts the changes of the cells of the row. The cells rendered in a loop inside the row are
-   * checked before the row knows them, in its content hooks; reading this makes them checked again.
+   * The cells of the row. The cells rendered in a loop inside the row are checked before the row knows
+   * them, in its content hooks, and are checked again once it does.
    */
-  private readonly cellChanges;
+  private readonly cells;
+  private readonly treeCells;
   private subscriptions;
   /**
    * The placeholder cells we create from `fixedCellTemplate` for the calculate pass. Unlike the
@@ -1165,10 +1216,20 @@ export declare class ClrDatagridRow<T = any> implements OnChanges, DoCheck, Afte
   private fixedCellViews;
   private _selectable;
   private _treeExpanded;
-  constructor(selection: Selection<T>, rowActionService: RowActionService, globalExpandable: ExpandableRowsCount, expand: DatagridIfExpandService, detailService: DetailService, displayMode: DisplayModeService, vcr: ViewContainerRef, renderer: Renderer2, el: ElementRef<HTMLElement>, commonStrings: ClrCommonStringsService, items: Items, columnsService: ColumnsService, document: any);
+  /** Flipped to run the expand animation. */
+  private readonly animationTrigger;
+  /** Whether the detail replaces the row while it is expanded. */
+  private readonly _replaced;
+  constructor(selection: Selection<T>, rowActionService: RowActionService, globalExpandable: ExpandableRowsCount, expand: DatagridIfExpandService, detailService: DetailService, displayMode: DisplayModeService, vcr: ViewContainerRef, el: ElementRef<HTMLElement>, commonStrings: ClrCommonStringsService, items: Items, columnsService: ColumnsService, document: any);
   /**
    * Model of the row, to use for selection
    */
+  get detailDisabled(): boolean;
+  set detailDisabled(value: boolean);
+  get detailHidden(): boolean;
+  set detailHidden(value: boolean);
+  get skeletonLoading(): boolean;
+  set skeletonLoading(value: boolean);
   get item(): T;
   set item(item: T);
   get clrDgSelectable(): boolean | string;
@@ -1189,14 +1250,16 @@ export declare class ClrDatagridRow<T = any> implements OnChanges, DoCheck, Afte
   set clrDgDetailCloseLabel(label: string);
   get clrDgRowSelectionLabel(): string;
   set clrDgRowSelectionLabel(label: string);
+  /** The detail replaces the row while it is expanded. */
+  get replaced(): boolean;
+  set replaced(replaced: boolean);
+  get expandAnimationTrigger(): boolean;
+  set expandAnimationTrigger(trigger: boolean);
   get _view(): any;
   get identifyBy(): import("@clr/angular/data/datagrid").ClrDatagridItemsIdentityFunction<any>;
   /**
    * What the cells of this row render of the tree, when the datagrid renders one. The row and its
-   * cells read it many times per check, so it is worked out at the first read of each check.
-   *
-   * The cells read it while they are checked, which can be before the row's own content hooks run,
-   * when the cells are rendered in a loop inside the row; the row's `ngDoCheck` runs before them.
+   * cells read it many times per check, so it is worked out once per change of what it depends on.
    */
   get _tree(): DatagridTreeRowCells<T> | null;
   /**
@@ -1206,7 +1269,6 @@ export declare class ClrDatagridRow<T = any> implements OnChanges, DoCheck, Afte
   openDetails(event: MouseEvent, detailButton: HTMLButtonElement): void;
   ngOnChanges(changes: SimpleChanges): void;
   ngOnInit(): void;
-  ngDoCheck(): void;
   ngAfterContentInit(): void;
   ngAfterViewInit(): void;
   ngOnDestroy(): void;
@@ -1252,12 +1314,16 @@ export declare class ClrDatagridRow<T = any> implements OnChanges, DoCheck, Afte
     optional: true;
   }, {
     optional: true;
-  }, null, null, null, null, {
+  }, null, null, null, {
     optional: true;
   }, {
     optional: true;
   }, null]>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrDatagridRow<any>, "clr-dg-row", never, {
+    "treeExpandable": {
+      "alias": "clrDgTreeExpandable";
+      "required": false;
+    };
     "detailDisabled": {
       "alias": "clrDgDetailDisabled";
       "required": false;
@@ -1268,10 +1334,6 @@ export declare class ClrDatagridRow<T = any> implements OnChanges, DoCheck, Afte
     };
     "skeletonLoading": {
       "alias": "clrDgSkeletonLoading";
-      "required": false;
-    };
-    "treeExpandable": {
-      "alias": "clrDgTreeExpandable";
       "required": false;
     };
     "item": {
@@ -1339,7 +1401,8 @@ export declare class ClrDatagridVirtualScrollDirective<T> implements AfterViewIn
   private readonly datagridElementRef;
   private gridRoleElement;
   private readonly virtualScrollStrategy;
-  private virtualScrollViewport;
+  /** Created after the view, so the datagrid's view is told when it is there. */
+  private readonly virtualScrollViewport;
   private cdkVirtualFor;
   private subscriptions;
   private topIndex;
@@ -1515,10 +1578,6 @@ export declare class ClrDatagrid<T = any> implements AfterContentInit, AfterView
   keyNavigation: KeyNavigationGridController;
   private zone;
   private columnsService;
-  loadingMoreItems: boolean;
-  clrDgSingleSelectionAriaLabel: string;
-  clrDgSingleActionableAriaLabel: string;
-  clrDetailExpandableAriaLabel: string;
   clrDgDisablePageFocus: boolean;
   selectedChanged: EventEmitter<T[]>;
   /**
@@ -1528,13 +1587,11 @@ export declare class ClrDatagrid<T = any> implements AfterContentInit, AfterView
   /**
    * The application can provide custom select all logic.
    */
-  customSelectAllEnabled: boolean;
-  selectAllDisabled: boolean;
   customSelectAll: EventEmitter<boolean>;
   /**
    * Expose virtual scroll directive for applications to access its public methods
    */
-  _virtualScroll: QueryList<ClrDatagridVirtualScrollDirective<any>>;
+  readonly _virtualScroll: import("@angular/core").Signal<readonly ClrDatagridVirtualScrollDirective<any>[]>;
   /**
    * We grab the smart iterator from projected content
    */
@@ -1542,7 +1599,7 @@ export declare class ClrDatagrid<T = any> implements AfterContentInit, AfterView
   /**
    * Custom placeholder detection
    */
-  placeholder: ClrDatagridPlaceholder<T>;
+  readonly placeholder: import("@angular/core").Signal<ClrDatagridPlaceholder<T> | undefined>;
   /**
    * Hideable Column data source / detection.
    */
@@ -1585,6 +1642,12 @@ export declare class ClrDatagrid<T = any> implements AfterContentInit, AfterView
    * views themselves would stay alive and keep the whole datagrid in memory.
    */
   private fixedColumnViews;
+  private readonly _loadingMoreItems;
+  private readonly _singleSelectionAriaLabel;
+  private readonly _singleActionableAriaLabel;
+  private readonly _detailExpandableAriaLabel;
+  private readonly _customSelectAllEnabled;
+  private readonly _selectAllDisabled;
   private cachedRowsHeight;
   private cachedContentHeight;
   private resizeObserver;
@@ -1597,6 +1660,18 @@ export declare class ClrDatagrid<T = any> implements AfterContentInit, AfterView
   /**
    * Freezes the datagrid while data is loading
    */
+  get loadingMoreItems(): boolean;
+  set loadingMoreItems(value: boolean);
+  get clrDgSingleSelectionAriaLabel(): string;
+  set clrDgSingleSelectionAriaLabel(label: string);
+  get clrDgSingleActionableAriaLabel(): string;
+  set clrDgSingleActionableAriaLabel(label: string);
+  get clrDetailExpandableAriaLabel(): string;
+  set clrDetailExpandableAriaLabel(label: string);
+  get customSelectAllEnabled(): boolean;
+  set customSelectAllEnabled(value: boolean);
+  get selectAllDisabled(): boolean;
+  set selectAllDisabled(value: boolean);
   get loading(): boolean;
   set loading(value: boolean);
   /**
@@ -1699,6 +1774,10 @@ export declare class ClrDatagrid<T = any> implements AfterContentInit, AfterView
   private handleResizeChanges;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrDatagrid<any>, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrDatagrid<any>, "clr-datagrid", never, {
+    "clrDgDisablePageFocus": {
+      "alias": "clrDgDisablePageFocus";
+      "required": false;
+    };
     "loadingMoreItems": {
       "alias": "clrLoadingMoreItems";
       "required": false;
@@ -1713,10 +1792,6 @@ export declare class ClrDatagrid<T = any> implements AfterContentInit, AfterView
     };
     "clrDetailExpandableAriaLabel": {
       "alias": "clrDetailExpandableAriaLabel";
-      "required": false;
-    };
-    "clrDgDisablePageFocus": {
-      "alias": "clrDgDisablePageFocus";
       "required": false;
     };
     "customSelectAllEnabled": {
@@ -1755,7 +1830,7 @@ export declare class ClrDatagrid<T = any> implements AfterContentInit, AfterView
     "selectedChanged": "clrDgSelectedChange";
     "refresh": "clrDgRefresh";
     "customSelectAll": "clrDgCustomSelectAll";
-  }, ["iterator", "placeholder", "_virtualScroll", "columns", "rows"], ["clr-dg-action-bar", "clr-dg-placeholder", "clr-dg-footer", "[clrIfDetail],clr-dg-detail"], false, never>;
+  }, ["_virtualScroll", "placeholder", "iterator", "columns", "rows"], ["clr-dg-action-bar", "clr-dg-placeholder", "clr-dg-footer", "[clrIfDetail],clr-dg-detail"], false, never>;
   static ngAcceptInputType_selectionType: SelectionType | string;
 }
 export declare class ClrDatagridActionBar {
@@ -1767,15 +1842,17 @@ export declare class ClrDatagridActionOverflow implements OnDestroy {
   commonStrings: ClrCommonStringsService;
   private platformId;
   private popoverService;
-  buttonLabel?: string | null;
   openChange: EventEmitter<boolean>;
   popoverId: string;
   smartPosition: ClrPopoverPosition;
   protected positions: import("@angular/cdk/overlay").ConnectedPosition[];
   private readonly keyFocus;
-  private _open;
+  private readonly _open;
   private subscriptions;
+  private readonly _buttonLabel;
   constructor(rowActionService: RowActionService, commonStrings: ClrCommonStringsService, platformId: any, popoverService: ClrPopoverService);
+  get buttonLabel(): string | null | undefined;
+  set buttonLabel(value: string | null | undefined);
   get open(): boolean;
   set open(open: boolean);
   ngOnDestroy(): void;
@@ -1831,15 +1908,13 @@ export declare class ClrDatagridColumnActions extends ClrDropdown implements Aft
   private columnPopover;
   private changeDetectorRef;
   private injector;
-  private filters;
   protected readonly ClrDatagridSortOrder: typeof ClrDatagridSortOrder;
-  private _keepFilterInHeader;
   private _menuPopoverContent;
   private trigger;
   private subs;
   private projectedItemsSubscription?;
   private readonly columnActionsFocusHandler;
-  constructor(column: ClrDatagridColumn, commonStrings: ClrCommonStringsService, columnActions: ColumnActionsService, columnPopover: ClrPopoverService, changeDetectorRef: ChangeDetectorRef, injector: Injector, filters: FiltersProvider, parent: ClrDropdown, popoverService: ClrPopoverService, focusHandler: DropdownFocusHandler, dropdownService: RootDropdownService);
+  constructor(column: ClrDatagridColumn, commonStrings: ClrCommonStringsService, columnActions: ColumnActionsService, columnPopover: ClrPopoverService, changeDetectorRef: ChangeDetectorRef, injector: Injector, parent: ClrDropdown, popoverService: ClrPopoverService, focusHandler: DropdownFocusHandler, dropdownService: RootDropdownService);
   /**
    * Keeps the filter's own toggle in the column header instead of moving it into this menu, and the
    * menu drops its filter action in exchange - a column offers one way to reach its filter at a
@@ -1946,8 +2021,6 @@ export declare class ClrDatagridColumnActions extends ClrDropdown implements Aft
     skipSelf: true;
   }, null, null, {
     optional: true;
-  }, {
-    optional: true;
     skipSelf: true;
   }, null, null, null]>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrDatagridColumnActions, "clr-dg-column-actions", never, {
@@ -1986,23 +2059,23 @@ export declare class ClrDatagridColumnAction extends ClrDropdownItem {
   }, {}, never, never, false, never>;
   static ngAcceptInputType_canClosePopover: unknown;
 }
-export declare class ClrDatagridColumnToggle implements OnDestroy {
+export declare class ClrDatagridColumnToggle {
   commonStrings: ClrCommonStringsService;
   private columnsService;
+  private popoverService;
   popoverId: string;
-  openState: boolean;
   popoverPosition: ClrPopoverPosition;
   popoverType: ClrPopoverType;
   readonly trackByFn: import("@angular/core").TrackByFunction<ColumnState>;
   private _allColumnsVisible;
-  private subscription;
   private allSelectedElement;
   constructor(commonStrings: ClrCommonStringsService, columnsService: ColumnsService, popoverService: ClrPopoverService);
+  get openState(): boolean;
+  set openState(open: boolean);
   get allColumnsVisible(): boolean;
   set allColumnsVisible(value: boolean);
   get hideableColumnStates(): ColumnState[];
   get hasOnlyOneVisibleColumn(): boolean;
-  ngOnDestroy(): void;
   toggleColumnState(columnState: ColumnState, event: boolean): void;
   toggleSwitchPanel(): void;
   allColumnsSelected(): void;
@@ -2104,10 +2177,14 @@ export declare class ClrDatagridDetailHeader implements AfterViewInit {
 export declare class ClrDatagridDetail {
   detailService: DetailService;
   commonStrings: ClrCommonStringsService;
-  ariaLabelledBy?: string | null;
-  ariaLabel?: string | null;
-  header: ClrDatagridDetailHeader;
+  readonly header: import("@angular/core").Signal<ClrDatagridDetailHeader | undefined>;
+  private readonly _ariaLabelledBy;
+  private readonly _ariaLabel;
   constructor(detailService: DetailService, commonStrings: ClrCommonStringsService);
+  get ariaLabelledBy(): string | null | undefined;
+  set ariaLabelledBy(value: string | null | undefined);
+  get ariaLabel(): string | null | undefined;
+  set ariaLabel(value: string | null | undefined);
   get detailWidth(): number;
   set detailWidth(value: number | null | undefined);
   get isCustomWidth(): boolean;
@@ -2196,16 +2273,18 @@ export declare class ClrDatagridFilter<T = any> extends DatagridFilterRegistrar<
   private keyNavigation;
   protected columnActions: ColumnActionsService;
   openChange: EventEmitter<boolean>;
-  ariaExpanded: boolean;
   popoverId: string;
   popoverPosition: ClrPopoverPosition;
   popoverType: ClrPopoverType;
   anchor: ElementRef<HTMLButtonElement>;
+  private readonly _ariaExpanded;
   private subs;
   constructor(_filters: FiltersProvider<T>, commonStrings: ClrCommonStringsService, popoverService: ClrPopoverService, keyNavigation: KeyNavigationGridController, columnActions: ColumnActionsService);
   get open(): boolean;
   set open(open: boolean);
   set customFilter(filter: ClrDatagridFilterInterface<T> | RegisteredFilter<T, ClrDatagridFilterInterface<T>>);
+  get ariaExpanded(): boolean;
+  set ariaExpanded(expanded: boolean);
   /**
    * Indicates if the filter is currently active
    */
@@ -2515,27 +2594,31 @@ export declare class ClrDatagridRowDetail implements AfterContentInit, AfterView
   commonStrings: ClrCommonStringsService;
   private columnsService;
   private displayMode;
-  _beginningOfExpandableContentAriaText?: string | null;
-  _endOfExpandableContentAriaText?: string | null;
-  replacedRow: boolean;
   /**
    * Whether the detail lays its cells out in the same columns as the row, which it does when it
    * holds one cell per column and at least one of those columns is pinned. The cells of the pinned
    * columns are then static alongside the ones in the row above.
    */
   columnAligned: boolean;
+  replacedRow: boolean;
   SELECTION_TYPE: typeof SelectionType;
-  cells: QueryList<ClrDatagridCell>;
+  readonly cells: import("@angular/core").Signal<readonly ClrDatagridCell[]>;
   private _pinnedCells;
   private _scrollableCells;
   private _plainCells;
   private subscriptions;
   private cellsMoved;
   private lastLayout?;
-  private hadCells;
+  private lastCells?;
   private readonly changeDetectorRef;
+  private readonly beginningAriaText;
+  private readonly endAriaText;
   constructor(selection: Selection, rowActionService: RowActionService, expand: DatagridIfExpandService, expandableRows: ExpandableRowsCount, commonStrings: ClrCommonStringsService, columnsService: ColumnsService, displayMode: DisplayModeService);
   set replace(value: boolean);
+  get _beginningOfExpandableContentAriaText(): string | null | undefined;
+  set _beginningOfExpandableContentAriaText(value: string | null | undefined);
+  get _endOfExpandableContentAriaText(): string | null | undefined;
+  set _endOfExpandableContentAriaText(value: string | null | undefined);
   get beginningOfExpandableContentAriaText(): string;
   get endOfExpandableContentAriaText(): string;
   ngAfterContentInit(): void;
@@ -2550,16 +2633,16 @@ export declare class ClrDatagridRowDetail implements AfterContentInit, AfterView
   private moveCell;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrDatagridRowDetail, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrDatagridRowDetail, "clr-dg-row-detail", never, {
+    "replace": {
+      "alias": "clrDgReplace";
+      "required": false;
+    };
     "_beginningOfExpandableContentAriaText": {
       "alias": "clrRowDetailBeginningAriaText";
       "required": false;
     };
     "_endOfExpandableContentAriaText": {
       "alias": "clrRowDetailEndAriaText";
-      "required": false;
-    };
-    "replace": {
-      "alias": "clrDgReplace";
       "required": false;
     };
   }, {}, ["cells"], ["*"], false, never>;
@@ -2577,10 +2660,14 @@ export declare class ClrDatagridFooter<T = any> {
 }
 export declare class ClrDatagridPageSize {
   page: Page;
-  pageSizeOptions: number[];
-  pageSizeOptionsId: string;
+  private readonly _pageSizeOptions;
+  private readonly _pageSizeOptionsId;
   constructor(page: Page);
   set label(label: ClrControlLabel);
+  get pageSizeOptions(): number[];
+  set pageSizeOptions(value: number[]);
+  get pageSizeOptionsId(): string;
+  set pageSizeOptionsId(value: string);
   ngOnInit(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrDatagridPageSize, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrDatagridPageSize, "clr-dg-page-size", never, {
@@ -2598,18 +2685,20 @@ export declare class ClrDatagridPagination implements OnDestroy, OnInit {
   page: Page;
   commonStrings: ClrCommonStringsService;
   detailService: DetailService;
-  disableCurrentPageInput: boolean;
   currentChanged: EventEmitter<number>;
-  _pageSizeComponent: ClrDatagridPageSize;
   currentPageInputRef: ElementRef<HTMLInputElement>;
+  /**
+   * Page size
+   */
+  readonly pageSizeComponent: import("@angular/core").Signal<ClrDatagridPageSize | undefined>;
   /**
    * Subscription to the page service changes
    */
   private _pageSubscription?;
+  private readonly _disableCurrentPageInput;
   constructor(page: Page, commonStrings: ClrCommonStringsService, detailService: DetailService);
-  /**
-   * Page size
-   */
+  get disableCurrentPageInput(): boolean;
+  set disableCurrentPageInput(value: boolean);
   get pageSize(): number;
   set pageSize(size: number);
   /**
@@ -2682,7 +2771,7 @@ export declare class ClrDatagridPagination implements OnDestroy, OnInit {
     };
   }, {
     "currentChanged": "clrDgPageChange";
-  }, ["_pageSizeComponent"], ["clr-dg-page-size", "*"], false, never>;
+  }, ["pageSizeComponent"], ["clr-dg-page-size", "*"], false, never>;
 }
 export interface ClrDatagridStringFilterInterface<T> {
   accepts(item: T, search: string): boolean;
@@ -2703,7 +2792,7 @@ declare class DatagridStringFilterImpl<T = any> implements ClrDatagridFilterInte
   /**
    * Raw input value
    */
-  private _rawValue;
+  private readonly _rawValue;
   constructor(filterFn: ClrDatagridStringFilterInterface<T>);
   get changes(): Observable<string>;
   get lowerCaseValue(): string;
@@ -2733,11 +2822,6 @@ export declare class DatagridStringFilter<T = any> extends DatagridFilterRegistr
   private elementRef;
   private cdr;
   private ngZone;
-  /**
-   * Provide a way to pass external placeholder and aria-label to the filter input
-   */
-  placeholder?: string | null;
-  label?: string | null;
   filterValueChange: EventEmitter<any>;
   /**
    * Indicates if the filter dropdown is open
@@ -2754,7 +2838,16 @@ export declare class DatagridStringFilter<T = any> extends DatagridFilterRegistr
   labelValue: string;
   private initFilterValue?;
   private subs;
+  private readonly _placeholder;
+  private readonly _label;
   constructor(filters: FiltersProvider<T>, domAdapter: DomAdapter, commonStrings: ClrCommonStringsService, popoverService: ClrPopoverService, elementRef: ElementRef<HTMLElement>, cdr: ChangeDetectorRef, ngZone: NgZone);
+  /**
+   * Provide a way to pass external placeholder and aria-label to the filter input
+   */
+  get placeholder(): string | null | undefined;
+  set placeholder(value: string | null | undefined);
+  get label(): string | null | undefined;
+  set label(value: string | null | undefined);
   /**
    * Customizable filter logic based on a search text
    */
@@ -2803,8 +2896,8 @@ declare class DatagridNumericFilterImpl<T = any> implements ClrDatagridFilterInt
   /**
    * Internal values and accessor
    */
-  private _low;
-  private _high;
+  private readonly _low;
+  private readonly _high;
   constructor(filterFn: ClrDatagridNumericFilterInterface<T>);
   get changes(): Observable<[number | null, number | null]>;
   get value(): [number | null, number | null];
@@ -2833,10 +2926,6 @@ export declare class DatagridNumericFilter<T = any> extends DatagridFilterRegist
   commonStrings: ClrCommonStringsService;
   private popoverService;
   private ngZone;
-  minPlaceholder?: string | null;
-  maxPlaceholder?: string | null;
-  fromLabel?: string | null;
-  toLabel?: string | null;
   filterValueChange: EventEmitter<any>;
   /**
    * Indicates if the filter dropdown is open
@@ -2852,7 +2941,19 @@ export declare class DatagridNumericFilter<T = any> extends DatagridFilterRegist
   filterContainer: ClrDatagridFilter<T>;
   private initFilterValues?;
   private subscriptions;
+  private readonly _minPlaceholder;
+  private readonly _maxPlaceholder;
+  private readonly _fromLabel;
+  private readonly _toLabel;
   constructor(filters: FiltersProvider<T>, domAdapter: DomAdapter, commonStrings: ClrCommonStringsService, popoverService: ClrPopoverService, ngZone: NgZone);
+  get minPlaceholder(): string | null | undefined;
+  set minPlaceholder(value: string | null | undefined);
+  get maxPlaceholder(): string | null | undefined;
+  set maxPlaceholder(value: string | null | undefined);
+  get fromLabel(): string | null | undefined;
+  set fromLabel(value: string | null | undefined);
+  get toLabel(): string | null | undefined;
+  set toLabel(value: string | null | undefined);
   /**
    * Common setter for the input values
    */

@@ -1,5 +1,5 @@
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChild, ContentChildren, DOCUMENT, Directive, ElementRef, EnvironmentInjector, EventEmitter, HostListener, Inject, Injectable, InjectionToken, Injector, Input, IterableDiffers, NgModule, NgZone, Optional, Output, PLATFORM_ID, Renderer2, RendererStyleFlags2, SkipSelf, TemplateRef, ViewChild, ViewChildren, ViewContainerRef, afterNextRender, booleanAttribute, computed, createEnvironmentInjector, forwardRef, inject, runInInjectionContext, signal, viewChild } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChild, ContentChildren, DOCUMENT, Directive, ElementRef, EnvironmentInjector, EventEmitter, HostListener, Inject, Injectable, InjectionToken, Injector, Input, IterableDiffers, NgModule, NgZone, Optional, Output, PLATFORM_ID, Renderer2, RendererStyleFlags2, SkipSelf, TemplateRef, ViewChild, ViewChildren, ViewContainerRef, afterNextRender, afterRenderEffect, booleanAttribute, computed, contentChild, contentChildren, createEnvironmentInjector, forwardRef, inject, runInInjectionContext, signal, viewChild } from "@angular/core";
 import * as i1$2 from "@clr/angular/utils";
 import { BASIC_FOCUSABLE_ITEM_PROVIDER, CdkDragModule, CdkTrapFocusModule, ClrCommonStringsService, ClrConditionalModule, ClrExpandableAnimationDirective, ClrExpandableAnimationModule, ClrIfExpanded, ClrKeyFocus, ClrKeyFocusModule, ClrLoadingModule, ClrLoadingState, ClrOutsideClickModule, DomAdapter, FOCUS_SERVICE_PROVIDER, FocusableItem, HostWrapper, IfExpandService, Keys, LoadingListener, uniqueIdFactory } from "@clr/angular/utils";
 import { BehaviorSubject, ReplaySubject, Subject, animationFrameScheduler, asapScheduler, combineLatest, from, fromEvent, isObservable, merge, of } from "rxjs";
@@ -85,59 +85,59 @@ var DatagridNumericFilterImpl = class DatagridNumericFilterImpl {
 	constructor(filterFn) {
 		this.filterFn = filterFn;
 		this._changes = new Subject();
-		this._low = null;
-		this._high = null;
+		this._low = signal(null, ...ngDevMode ? [{ debugName: "_low" }] : /* istanbul ignore next */ []);
+		this._high = signal(null, ...ngDevMode ? [{ debugName: "_high" }] : /* istanbul ignore next */ []);
 	}
 	get changes() {
 		return this._changes.asObservable();
 	}
 	get value() {
-		return [this._low, this._high];
+		return [this._low(), this._high()];
 	}
 	set value(vals) {
 		const low = vals[0];
 		const high = vals[1];
-		if (low !== this._low || high !== this._high) {
-			this._low = low;
-			this._high = high;
-			this._changes.next([this._low, this._high]);
+		if (low !== this._low() || high !== this._high()) {
+			this._low.set(low);
+			this._high.set(high);
+			this._changes.next([this._low(), this._high()]);
 		}
 	}
 	get low() {
-		return this._low;
+		return this._low();
 	}
 	set low(low) {
-		if (low !== this._low) {
-			this._low = low;
-			this._changes.next([this._low, this._high]);
+		if (low !== this._low()) {
+			this._low.set(low);
+			this._changes.next([this._low(), this._high()]);
 		}
 	}
 	get high() {
-		return this._high;
+		return this._high();
 	}
 	set high(high) {
-		if (high !== this._high) {
-			this._high = high;
-			this._changes.next([this._low, this._high]);
+		if (high !== this._high()) {
+			this._high.set(high);
+			this._changes.next([this._low(), this._high()]);
 		}
 	}
 	get state() {
 		if (this.filterFn instanceof DatagridPropertyNumericFilter) return {
 			property: this.filterFn.prop,
-			low: this._low,
-			high: this._high
+			low: this._low(),
+			high: this._high()
 		};
 		return this;
 	}
 	isActive() {
-		return this._low !== null || this.high !== null;
+		return this._low() !== null || this.high !== null;
 	}
 	accepts(item) {
-		return this.filterFn.accepts(item, this._low, this._high);
+		return this.filterFn.accepts(item, this._low(), this._high());
 	}
 	equals(other) {
 		if (other instanceof DatagridNumericFilterImpl) {
-			if (other.filterFn instanceof DatagridPropertyNumericFilter) return this.filterFn instanceof DatagridPropertyNumericFilter && other.filterFn.prop === this.filterFn.prop && other.low === this._low && other.high === this._high;
+			if (other.filterFn instanceof DatagridPropertyNumericFilter) return this.filterFn instanceof DatagridPropertyNumericFilter && other.filterFn.prop === this.filterFn.prop && other.low === this._low() && other.high === this._high();
 			return other === this;
 		}
 		return false;
@@ -161,7 +161,7 @@ var DatagridStringFilterImpl = class DatagridStringFilterImpl {
 		this.filterFn = filterFn;
 		this._changes = new Subject();
 		this._lowerCaseValue = "";
-		this._rawValue = "";
+		this._rawValue = signal("", ...ngDevMode ? [{ debugName: "_rawValue" }] : /* istanbul ignore next */ []);
 	}
 	get changes() {
 		return this._changes.asObservable();
@@ -177,12 +177,12 @@ var DatagridStringFilterImpl = class DatagridStringFilterImpl {
 		return this;
 	}
 	get value() {
-		return this._rawValue;
+		return this._rawValue();
 	}
 	set value(value) {
 		if (!value) value = "";
-		if (value !== this._rawValue) {
-			this._rawValue = value;
+		if (value !== this._rawValue()) {
+			this._rawValue.set(value);
 			this._lowerCaseValue = value.toLowerCase().trim();
 			this._changes.next(value);
 		}
@@ -264,15 +264,18 @@ const COLUMN_STATE_PROVIDER = {
 };
 var ColumnsService = class ColumnsService {
 	constructor() {
-		this.columns = [];
+		this.columns = signal([], {
+			...ngDevMode ? { debugName: "columns" } : /* istanbul ignore next */ {},
+			equal: () => false
+		});
 		this.columnsStateChange = new BehaviorSubject(null);
 		this._cache = [];
 	}
 	get columnStates() {
-		return this.columns.map((column) => column.value);
+		return this.columns().map((column) => column.value);
 	}
 	get hasHideableColumns() {
-		return this.columnStates.filter((state) => state.hideable).length > 0;
+		return this.columnStates.some((state) => state.hideable);
 	}
 	get visibleColumns() {
 		return this.columnStates.filter((state) => !state.hidden);
@@ -281,10 +284,28 @@ var ColumnsService = class ColumnsService {
 		return this.columnStates.some((state) => state.pinned);
 	}
 	isPinned(columnIndex) {
-		return !!this.columns[columnIndex]?.value.pinned;
+		return !!this.columns()[columnIndex]?.value.pinned;
+	}
+	isHidden(columnIndex) {
+		return !!this.columns()[columnIndex]?.value.hidden;
+	}
+	columnAt(columnIndex) {
+		return this.columns()[columnIndex];
+	}
+	setColumnAt(index, column) {
+		this.columns.update((columns) => {
+			columns[index] = column;
+			return columns;
+		});
+	}
+	trim(length) {
+		this.columns.update((columns) => {
+			columns.splice(length);
+			return columns;
+		});
 	}
 	cache() {
-		this._cache = this.columns.map((subject) => {
+		this._cache = this.columns().map((subject) => {
 			const value = { ...subject.value };
 			delete value.changes;
 			return value;
@@ -299,14 +320,15 @@ var ColumnsService = class ColumnsService {
 				...state,
 				changes: ALL_COLUMN_CHANGES
 			};
-			this.columns[index].next(cachedState);
+			this.columns()[index].next(cachedState);
+			this.columns.update((columns) => columns);
 			this.columnsStateChange.next(cachedState);
 		});
 		this._cache = [];
 	}
 	emitStateChangeAt(columnIndex, diff) {
-		if (columnIndex === void 0 || !this.columns[columnIndex]) return;
-		this.emitStateChange(this.columns[columnIndex], diff);
+		if (columnIndex === void 0 || !this.columns()[columnIndex]) return;
+		this.emitStateChange(this.columns()[columnIndex], diff);
 	}
 	emitStateChange(column, diff) {
 		const changedState = {
@@ -314,6 +336,7 @@ var ColumnsService = class ColumnsService {
 			...diff
 		};
 		column.next(changedState);
+		if (!diff.changes?.every((change) => change === DatagridColumnChanges.WIDTH)) this.columns.update((columns) => columns);
 		this.columnsStateChange.next(changedState);
 	}
 	static {
@@ -346,18 +369,25 @@ var CustomFilter = class {};
 var DetailService = class DetailService {
 	constructor(modalStackService) {
 		this.modalStackService = modalStackService;
-		this.detailWidth = 66;
 		this.registeredPanes = 0;
 		this.preventScroll = false;
-		this.toggleState = false;
+		this.toggleState = signal(false, ...ngDevMode ? [{ debugName: "toggleState" }] : /* istanbul ignore next */ []);
+		this.cache = signal(void 0, ...ngDevMode ? [{ debugName: "cache" }] : /* istanbul ignore next */ []);
 		this._enabled = signal(false, ...ngDevMode ? [{ debugName: "_enabled" }] : /* istanbul ignore next */ []);
-		this._state = new BehaviorSubject(this.toggleState);
+		this.width = signal(66, ...ngDevMode ? [{ debugName: "width" }] : /* istanbul ignore next */ []);
+		this._state = new BehaviorSubject(false);
 	}
 	get enabled() {
 		return this._enabled();
 	}
 	set enabled(state) {
 		this._enabled.set(state);
+	}
+	get detailWidth() {
+		return this.width();
+	}
+	set detailWidth(width) {
+		this.width.set(width);
 	}
 	get preventFocusScroll() {
 		return this.preventScroll;
@@ -366,13 +396,13 @@ var DetailService = class DetailService {
 		this.preventScroll = preventScroll;
 	}
 	get state() {
-		return this.cache;
+		return this.cache();
 	}
 	get stateChange() {
 		return this._state.asObservable();
 	}
 	get isOpen() {
-		return this.toggleState === true;
+		return this.toggleState();
 	}
 	register() {
 		this.registeredPanes++;
@@ -384,22 +414,22 @@ var DetailService = class DetailService {
 			if (--this.registeredPanes === 0) {
 				this.enabled = false;
 				if (this.isOpen) this.close();
-				this.cache = void 0;
+				this.cache.set(void 0);
 				this.button = void 0;
 			}
 		};
 	}
 	open(item, button) {
-		this.cache = item;
+		this.cache.set(item);
 		this.button = button;
-		this.toggleState = true;
-		this._state.next(this.toggleState);
+		this.toggleState.set(true);
+		this._state.next(true);
 		this.modalStackService.trackModalOpen(this);
 	}
 	close() {
-		this.toggleState = false;
+		this.toggleState.set(false);
 		this.returnFocus();
-		this._state.next(this.toggleState);
+		this._state.next(false);
 		this.modalStackService.trackModalClose(this);
 	}
 	returnFocus() {
@@ -413,7 +443,7 @@ var DetailService = class DetailService {
 		else this.open(item, button);
 	}
 	isRowOpen(item) {
-		return !!(this.toggleState && this.cache === item);
+		return this.toggleState() && this.cache() === item;
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -486,44 +516,47 @@ var Page = class Page {
 	constructor(stateDebouncer) {
 		this.stateDebouncer = stateDebouncer;
 		this.activated = false;
-		this._size = 0;
-		this._current = 1;
+		this._size = signal(0, ...ngDevMode ? [{ debugName: "_size" }] : /* istanbul ignore next */ []);
+		this._totalItems = signal(void 0, ...ngDevMode ? [{ debugName: "_totalItems" }] : /* istanbul ignore next */ []);
+		this._last = signal(void 0, ...ngDevMode ? [{ debugName: "_last" }] : /* istanbul ignore next */ []);
+		this._current = signal(1, ...ngDevMode ? [{ debugName: "_current" }] : /* istanbul ignore next */ []);
 		this._change = new Subject();
 		this.preventEmit = false;
 		this._sizeChange = new Subject();
 	}
 	get size() {
-		return this._size;
+		return this._size();
 	}
 	set size(size) {
-		const oldSize = this._size;
+		const oldSize = this._size();
 		if (size !== oldSize) {
 			if (!this.preventEmit) this.stateDebouncer.changeStart();
-			this._size = size;
-			if (size === 0) this._current = 1;
-			else this._current = Math.floor(oldSize / size * (this._current - 1)) + 1;
+			this._size.set(size);
+			if (size === 0) this._current.set(1);
+			else this._current.update((current) => Math.floor(oldSize / size * (current - 1)) + 1);
 			if (!this.preventEmit) {
-				this._change.next(this._current);
-				this._sizeChange.next(this._size);
+				this._change.next(this._current());
+				this._sizeChange.next(size);
 				this.stateDebouncer.changeDone();
 			}
 		}
 		this.preventEmit = false;
 	}
 	get totalItems() {
-		return this._totalItems || 0;
+		return this._totalItems() || 0;
 	}
 	set totalItems(total) {
-		this._totalItems = total;
+		this._totalItems.set(total);
 		if (this.current > this.last) this.current = this.last;
 	}
 	get last() {
-		if (this._last) return this._last;
+		const last = this._last();
+		if (last) return last;
 		if (this.size > 0 && this.totalItems) return Math.ceil(this.totalItems / this.size);
 		return 1;
 	}
 	set last(page) {
-		this._last = page;
+		this._last.set(page);
 	}
 	get change() {
 		return this._change.asObservable();
@@ -532,23 +565,23 @@ var Page = class Page {
 		return this._sizeChange.asObservable();
 	}
 	get current() {
-		return this._current;
+		return this._current();
 	}
 	set current(page) {
-		if (page !== this._current) {
+		if (page !== this._current()) {
 			this.stateDebouncer.changeStart();
-			this._current = page;
+			this._current.set(page);
 			this._change.next(page);
 			this.stateDebouncer.changeDone();
 		}
 	}
 	get firstItem() {
-		if (this._totalItems === 0) return -1;
+		if (this._totalItems() === 0) return -1;
 		if (this.size === 0) return 0;
 		return (this.current - 1) * this.size;
 	}
 	get lastItem() {
-		if (this._totalItems === 0) return -1;
+		if (this._totalItems() === 0) return -1;
 		if (this.size === 0) return this.totalItems - 1;
 		let lastInPage = this.current * this.size - 1;
 		if (this.totalItems) lastInPage = Math.min(lastInPage, this.totalItems - 1);
@@ -595,6 +628,7 @@ var FiltersProvider = class FiltersProvider {
 	constructor(_page, stateDebouncer) {
 		this._page = _page;
 		this.stateDebouncer = stateDebouncer;
+		this.active = signal([], ...ngDevMode ? [{ debugName: "active" }] : /* istanbul ignore next */ []);
 		this._change = new Subject();
 		this._all = [];
 	}
@@ -632,6 +666,7 @@ var FiltersProvider = class FiltersProvider {
 	resetPageAndEmitFilterChange(filters) {
 		this.stateDebouncer.changeStart();
 		this._page.current = 1;
+		this.active.set(this.getActiveFilters());
 		this._change.next(filters);
 		this.stateDebouncer.changeDone();
 	}
@@ -749,12 +784,21 @@ var Items = class Items {
 		this._filters = _filters;
 		this._sort = _sort;
 		this._page = _page;
-		this.loading = false;
+		this._loading = signal(false, ...ngDevMode ? [{ debugName: "_loading" }] : /* istanbul ignore next */ []);
+		this._displayed = signal([], {
+			...ngDevMode ? { debugName: "_displayed" } : /* istanbul ignore next */ {},
+			equal: () => false
+		});
+		this._identifyBy = signal((item) => item, ...ngDevMode ? [{ debugName: "_identifyBy" }] : /* istanbul ignore next */ []);
 		this._smart = false;
-		this._displayed = [];
 		this._change = new Subject();
 		this._allChanges = new Subject();
-		this.identifyBy = (item) => item;
+	}
+	get loading() {
+		return this._loading();
+	}
+	set loading(value) {
+		this._loading.set(value);
 	}
 	get smart() {
 		return this._smart;
@@ -767,18 +811,24 @@ var Items = class Items {
 		this.emitAllChanges(items);
 		if (this.smart) this._filterItems();
 		else {
-			this._displayed = items;
+			this._displayed.set(items);
 			this.emitChange();
 		}
 	}
 	get displayed() {
-		return this._displayed;
+		return this._displayed();
 	}
 	get change() {
 		return this._change.asObservable();
 	}
 	get allChanges() {
 		return this._allChanges.asObservable();
+	}
+	get identifyBy() {
+		return this._identifyBy();
+	}
+	set identifyBy(value) {
+		this._identifyBy.set(value);
 	}
 	get uninitialized() {
 		return !this._all;
@@ -824,8 +874,8 @@ var Items = class Items {
 	}
 	_changePage() {
 		if (this.uninitialized || this._page.activated && this._page.size === 0) return;
-		if (this._page.size > 0) this._displayed = this._filtered.slice(this._page.firstItem, this._page.lastItem + 1);
-		else this._displayed = this._filtered;
+		if (this._page.size > 0) this._displayed.set(this._filtered.slice(this._page.firstItem, this._page.lastItem + 1));
+		else this._displayed.set(this._filtered);
 		this.emitChange();
 	}
 	static {
@@ -881,18 +931,24 @@ var Selection = class Selection {
 		this.preserveSelection = false;
 		this.rangeStart = null;
 		this.shiftPressed = false;
-		this.rowSelectionMode = false;
-		this.lockedRefs = [];
-		this._currentSelectionRefs = [];
+		this._current = signal([], {
+			...ngDevMode ? { debugName: "_current" } : /* istanbul ignore next */ {},
+			equal: () => false
+		});
+		this.currentSelectionRefs = signal([], ...ngDevMode ? [{ debugName: "currentSelectionRefs" }] : /* istanbul ignore next */ []);
+		this.lockedRefs = signal([], {
+			...ngDevMode ? { debugName: "lockedRefs" } : /* istanbul ignore next */ {},
+			equal: (a, b) => a.length === b.length && a.every((ref, i) => ref === b[i])
+		});
+		this._selectionType = signal(SelectionType.None, ...ngDevMode ? [{ debugName: "_selectionType" }] : /* istanbul ignore next */ []);
+		this._rowSelectionMode = signal(false, ...ngDevMode ? [{ debugName: "_rowSelectionMode" }] : /* istanbul ignore next */ []);
 		this.valueCollector = new Subject();
-		this._selectionType = SelectionType.None;
-		this._current = [];
 		this._change = new Subject();
 		this.subscriptions = [];
 		this.trackBy = (_index, item) => this.identifyBy(item);
 		this.id = "clr-dg-selection" + nbSelection++;
 		this.identifyBy = _items.identifyBy;
-		this._differ = differs.find(this._current).create(this.trackBy);
+		this._differ = differs.find(this._current()).create(this.trackBy);
 		this.subscriptions.push(filters.change.subscribe(() => {
 			if (!this.selectable || this.preserveSelection) return;
 			this.clearSelection();
@@ -907,11 +963,11 @@ var Selection = class Selection {
 					updatedItems.forEach((item) => {
 						if (item === null || item === void 0) return;
 						const ref = _items.identifyBy(item);
-						if (this.currentSelectionRefs[0] === ref) {
+						if (this.currentSelectionRefs()[0] === ref) {
 							newSingle = item;
 							selectionUpdated = true;
 						}
-						if (this.lockedRefs.indexOf(ref) > -1) updateLockedRef.push(ref);
+						if (this.lockedRefs().includes(ref)) updateLockedRef.push(ref);
 					});
 					if (selectionUpdated) this.current = [newSingle];
 					break;
@@ -922,13 +978,13 @@ var Selection = class Selection {
 					updatedItems.forEach((item) => {
 						if (item === null || item === void 0) return;
 						const ref = _items.identifyBy(item);
-						if (this.lockedRefs.indexOf(ref) > -1) updateLockedRef.push(ref);
+						if (this.lockedRefs().includes(ref)) updateLockedRef.push(ref);
 					});
 					if (leftOver.length > 0) {
 						updatedItems.forEach((item) => {
 							if (item === null || item === void 0) return;
 							const ref = _items.identifyBy(item);
-							const selectedIndex = this.currentSelectionRefs.indexOf(ref);
+							const selectedIndex = this.currentSelectionRefs().indexOf(ref);
 							if (selectedIndex > -1) {
 								leftOver[selectedIndex] = item;
 								selectionUpdated = true;
@@ -943,63 +999,69 @@ var Selection = class Selection {
 					break;
 				}
 			}
-			this.lockedRefs = updateLockedRef;
+			this.lockedRefs.set(updateLockedRef);
 		}));
 		this.subscriptions.push(this.valueCollector.pipe(debounceTime(0)).subscribe(() => this.emitChange()));
 	}
 	get selectionType() {
-		return this._selectionType;
+		return this._selectionType();
 	}
 	set selectionType(value) {
-		if (value === this.selectionType) return;
-		this._selectionType = value ?? SelectionType.None;
+		this._selectionType.set(value ?? SelectionType.None);
+	}
+	get rowSelectionMode() {
+		return this._rowSelectionMode();
+	}
+	set rowSelectionMode(value) {
+		this._rowSelectionMode.set(value);
 	}
 	get current() {
-		return this._current;
+		return this._current();
 	}
 	set current(value) {
 		this.updateCurrent(value, true);
 		this.updateCurrentSelectionRefs();
 	}
 	get currentSingle() {
-		return this._current.length ? this._current[0] : void 0;
+		return this.current.length ? this.current[0] : void 0;
 	}
 	get change() {
 		return this._change.asObservable();
 	}
 	get selectable() {
-		return this._selectionType !== SelectionType.None;
-	}
-	get currentSelectionRefs() {
-		return this._currentSelectionRefs;
+		return this._selectionType() !== SelectionType.None;
 	}
 	checkForChanges() {
-		const changes = this._differ.diff(this._current);
+		const changes = this._differ.diff(this.current);
 		if (this.identifyBy !== this._items.identifyBy) this.identifyBy = this._items.identifyBy;
-		if (changes) this.updateCurrentSelectionRefs();
+		if (changes) {
+			this.updateCurrentSelectionRefs();
+			this._current.set(this.current);
+		}
 	}
 	clearSelection() {
-		this._current = [];
-		this._currentSelectionRefs = [];
+		this._current.set([]);
+		this.currentSelectionRefs.set([]);
 		this.emitChange();
 	}
 	destroy() {
 		this.subscriptions.forEach((sub) => sub.unsubscribe());
 	}
 	updateCurrent(value, emit) {
-		this._current = value;
+		this._current.set(value);
 		if (emit) this.valueCollector.next(value);
 	}
 	isSelected(item) {
-		const refIndex = this.currentSelectionRefs.indexOf(this._items.identifyBy(item));
-		if (this._selectionType === SelectionType.Single) return refIndex === 0;
-		else if (this._selectionType === SelectionType.Multi) return refIndex >= 0;
+		const refIndex = this.currentSelectionRefs().indexOf(this._items.identifyBy(item));
+		const selectionType = this._selectionType();
+		if (selectionType === SelectionType.Single) return refIndex === 0;
+		else if (selectionType === SelectionType.Multi) return refIndex >= 0;
 		return false;
 	}
 	setSelected(item, selected) {
 		const ref = this._items.identifyBy(item);
-		const index = this.currentSelectionRefs ? this.currentSelectionRefs.indexOf(ref) : -1;
-		switch (this._selectionType) {
+		const index = this.currentSelectionRefs().indexOf(ref);
+		switch (this._selectionType()) {
 			case SelectionType.None: break;
 			case SelectionType.Single:
 				if (selected) this.current = [item];
@@ -1009,35 +1071,32 @@ var Selection = class Selection {
 		}
 	}
 	isAllSelected() {
-		if (this._selectionType !== SelectionType.Multi || !this._items.displayed) return false;
+		if (this._selectionType() !== SelectionType.Multi || !this._items.displayed) return false;
 		const displayedItems = this._items.displayed.filter((item) => {
 			return this.isLocked(item) === false;
 		});
 		if (displayedItems.length < 1) return false;
-		return displayedItems.filter((item) => {
-			const ref = this._items.identifyBy(item);
-			return this.currentSelectionRefs.indexOf(ref) > -1;
-		}).length === displayedItems.length;
+		return displayedItems.filter((item) => this.currentSelectionRefs().includes(this._items.identifyBy(item))).length === displayedItems.length;
 	}
 	lockItem(item, lock) {
 		if (this.canItBeLocked()) {
 			const ref = this._items.identifyBy(item);
-			if (lock === true) this.lockedRefs.push(ref);
-			else this.lockedRefs = this.lockedRefs.filter((lockedItem) => ref !== lockedItem);
+			if (lock === true) this.lockedRefs.update((lockedRefs) => lockedRefs.includes(ref) ? lockedRefs : [...lockedRefs, ref]);
+			else this.lockedRefs.update((lockedRefs) => lockedRefs.filter((lockedItem) => ref !== lockedItem));
 		}
 	}
 	isLocked(item) {
 		if (this.canItBeLocked()) {
 			const ref = this._items.identifyBy(item);
-			return this.lockedRefs.indexOf(ref) > -1;
+			return this.lockedRefs().includes(ref);
 		}
 		return false;
 	}
 	toggleAll() {
-		if (this._selectionType === SelectionType.None || this._selectionType === SelectionType.Single) return;
+		if (this._selectionType() !== SelectionType.Multi) return;
 		if (this.isAllSelected()) this._items.displayed.forEach((item) => {
 			const ref = this._items.identifyBy(item);
-			const currentIndex = this.currentSelectionRefs.indexOf(ref);
+			const currentIndex = this.currentSelectionRefs().indexOf(ref);
 			if (currentIndex > -1 && this.isLocked(item) === false) this.deselectItem(currentIndex);
 		});
 		else this._items.displayed.forEach((item) => {
@@ -1049,19 +1108,19 @@ var Selection = class Selection {
 	}
 	deselectItem(indexOfItem) {
 		this.current = this.current.slice(0, indexOfItem).concat(this.current.slice(indexOfItem + 1));
-		if (indexOfItem < this.currentSelectionRefs.length) {
-			const removedItems = this.currentSelectionRefs[indexOfItem];
-			this.lockedRefs = this.lockedRefs.filter((locked) => locked !== removedItems[0]);
+		if (indexOfItem < this.currentSelectionRefs().length) {
+			const removedItems = this.currentSelectionRefs()[indexOfItem];
+			this.lockedRefs.update((lockedRefs) => lockedRefs.filter((locked) => locked !== removedItems[0]));
 		}
 	}
 	canItBeLocked() {
-		return this._selectionType !== SelectionType.None;
+		return this._selectionType() !== SelectionType.None;
 	}
 	emitChange() {
 		this._change.next(this.current);
 	}
 	updateCurrentSelectionRefs() {
-		this._currentSelectionRefs = this._current.map((item) => this._items.identifyBy(item));
+		this.currentSelectionRefs.set(this._current().map((item) => this._items.identifyBy(item)));
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -1103,23 +1162,23 @@ var DatagridTreeNode = class {
 		this.item = item;
 		this.parent = parent;
 		this.level = level;
-		this.expanded = false;
-		this.children = null;
-		this.index = 0;
-		this.mayHaveChildren = true;
-		this.request = null;
+		this.expanded = signal(false, ...ngDevMode ? [{ debugName: "expanded" }] : /* istanbul ignore next */ []);
+		this.children = signal(null, ...ngDevMode ? [{ debugName: "children" }] : /* istanbul ignore next */ []);
+		this.index = signal(0, ...ngDevMode ? [{ debugName: "index" }] : /* istanbul ignore next */ []);
+		this.mayHaveChildren = signal(true, ...ngDevMode ? [{ debugName: "mayHaveChildren" }] : /* istanbul ignore next */ []);
+		this.request = signal(null, ...ngDevMode ? [{ debugName: "request" }] : /* istanbul ignore next */ []);
 		this.locked = false;
 		this.unseen = false;
 		this.selectedWithParent = false;
 	}
 	get loading() {
-		return this.request !== null;
+		return this.request() !== null;
 	}
 	get expandable() {
-		return this.mayHaveChildren && this.children?.length !== 0;
+		return this.mayHaveChildren() && this.children()?.length !== 0;
 	}
 	descendants() {
-		return [this, ...(this.children || []).flatMap((child) => child.descendants())];
+		return [this, ...(this.children() || []).flatMap((child) => child.descendants())];
 	}
 };
 function firstChildren(children) {
@@ -1132,17 +1191,29 @@ var DatagridTreeService = class DatagridTreeService {
 		this.selection = selection;
 		this.page = page;
 		this.enabled = signal(false, ...ngDevMode ? [{ debugName: "enabled" }] : /* istanbul ignore next */ []);
-		this.cascadeSelection = false;
-		this.toggleColumns = /* @__PURE__ */ new Set();
+		this.cascadeSelection = signal(false, ...ngDevMode ? [{ debugName: "cascadeSelection" }] : /* istanbul ignore next */ []);
+		this.toggleColumns = signal(/* @__PURE__ */ new Set(), ...ngDevMode ? [{ debugName: "toggleColumns" }] : /* istanbul ignore next */ []);
 		this.expandedChange = new Subject();
-		this.roots = [];
+		this.roots = signal([], ...ngDevMode ? [{ debugName: "roots" }] : /* istanbul ignore next */ []);
 		this.nodes = /* @__PURE__ */ new Map();
+		this.nodesChange = signal(0, ...ngDevMode ? [{ debugName: "nodesChange" }] : /* istanbul ignore next */ []);
 		this.allExpanded = false;
 		this._change = new Subject();
 		this.requests = new Subject();
 		this.cancelled = new Subject();
 		this.subscriptions = [];
-		this.indeterminate = null;
+		this.indeterminate = computed(() => {
+			const selected = new Set(this.selection.current.map((selectedItem) => this.identify(selectedItem)));
+			const nodes = /* @__PURE__ */ new Set();
+			const walk = (node) => {
+				const self = selected.has(this.identify(node.item));
+				const below = (node.children() || []).map(walk).some(Boolean);
+				if (below && !self) nodes.add(node);
+				return self || below;
+			};
+			this.loadedRoots().forEach(walk);
+			return nodes;
+		}, ...ngDevMode ? [{ debugName: "indeterminate" }] : /* istanbul ignore next */ []);
 		this.zone = inject(NgZone);
 		this.inBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 		const results = this.requests.pipe(mergeMap((request) => firstChildren(request.children).pipe(map((children) => ({
@@ -1159,23 +1230,26 @@ var DatagridTreeService = class DatagridTreeService {
 		return this._change.asObservable();
 	}
 	get cascading() {
-		return this.enabled() && this.cascadeSelection && this.selection.selectionType === SelectionType.Multi;
+		return this.enabled() && this.cascadeSelection() && this.selection.selectionType === SelectionType.Multi;
 	}
 	configure(roots, getChildren, cascadeSelection) {
 		const cascaded = this.cascading;
 		this.getChildren = getChildren;
-		this.cascadeSelection = !!cascadeSelection;
+		this.cascadeSelection.set(!!cascadeSelection);
 		this.setRoots(roots);
 		if (this.cascading && !cascaded && this.selection.current.length) this.setSelected(this.selection.current, true);
 	}
 	setRoots(items) {
 		const previous = this.loadedRoots();
-		this.roots = Array.from(items || [], (item) => item === void 0 ? void 0 : this.toNode(item, null));
+		this.roots.set(Array.from(items || [], (item) => item === void 0 ? void 0 : this.toNode(item, null)));
 		this.loadOpen(this.loadedRoots());
-		const kept = new Set(this.roots);
+		const kept = new Set(this.roots());
 		previous.filter((root) => !kept.has(root)).forEach((root) => {
 			root.descendants().forEach((node) => this.cancel(node));
-			if (!root.expanded && !root.children) this.nodes.delete(this.identify(root.item));
+			if (!root.expanded() && !root.children()) {
+				this.nodes.delete(this.identify(root.item));
+				this.nodesChange.update((version) => version + 1);
+			}
 		});
 		this.update();
 	}
@@ -1183,10 +1257,11 @@ var DatagridTreeService = class DatagridTreeService {
 		return this.items.identifyBy(item);
 	}
 	nodeFor(item) {
+		this.nodesChange();
 		return this.nodes.get(this.identify(item));
 	}
 	setExpanded(node, expanded, report = true) {
-		if (!node.expandable || node.expanded === expanded) return;
+		if (!node.expandable || node.expanded() === expanded) return;
 		if (expanded) this.expand(node, report);
 		else {
 			this.allExpanded = false;
@@ -1204,7 +1279,7 @@ var DatagridTreeService = class DatagridTreeService {
 			this.reportLater(node);
 		} else if (expanded !== void 0) this.setExpanded(node, expanded, false);
 		this.unselectIfLocked(node);
-		if (node.expanded && !node.children && !node.loading) {
+		if (node.expanded() && !node.children() && !node.loading) {
 			this.load(node);
 			if (!node.loading) this.update();
 		}
@@ -1212,7 +1287,7 @@ var DatagridTreeService = class DatagridTreeService {
 	expandAll(rendered) {
 		this.allExpanded = true;
 		const shown = new Set(rendered.map((item) => this.identify(item)));
-		this.treeNodes().filter((node) => node.expandable && !node.expanded).forEach((node) => {
+		this.treeNodes().filter((node) => node.expandable && !node.expanded()).forEach((node) => {
 			if (shown.has(this.identify(node.item))) this.expand(node);
 			else this.setUnseen(node, true);
 		});
@@ -1223,19 +1298,19 @@ var DatagridTreeService = class DatagridTreeService {
 		const shown = new Set(rendered.map((item) => this.identify(item)));
 		this.nodes.forEach((node) => {
 			if (shown.has(this.identify(node.item))) this.collapse(node);
-			else if (node.expanded) this.setUnseen(node, false);
+			else if (node.expanded()) this.setUnseen(node, false);
 		});
 		this.update();
 	}
 	reload(item) {
 		if (item === void 0) {
 			this.nodes.forEach((node) => this.forget(node));
-			this.loadedRoots().filter((root) => root.expanded).forEach((root) => this.load(root));
+			this.loadedRoots().filter((root) => root.expanded()).forEach((root) => this.load(root));
 		} else {
 			const node = this.nodeFor(item);
 			if (node) {
 				this.forget(node);
-				if (node.expanded && this.treeNodes().includes(node)) this.load(node);
+				if (node.expanded() && this.treeNodes().includes(node)) this.load(node);
 			}
 		}
 		this.update();
@@ -1249,7 +1324,7 @@ var DatagridTreeService = class DatagridTreeService {
 		};
 		items.map((item) => this.nodeFor(item)).filter((node) => node !== void 0).forEach((node) => {
 			node.descendants().forEach((descendant) => set(descendant, selected));
-			for (let parent = node.parent; parent; parent = parent.parent) set(parent, !!parent.children?.every((child) => child.locked || selection.has(this.identify(child.item))));
+			for (let parent = node.parent; parent; parent = parent.parent) set(parent, !!parent.children()?.every((child) => child.locked || selection.has(this.identify(child.item))));
 		});
 		this.selection.current = Array.from(selection.values());
 	}
@@ -1257,29 +1332,14 @@ var DatagridTreeService = class DatagridTreeService {
 		this.setSelected(this.loadedRoots().map((root) => root.item), !this.selection.isAllSelected());
 	}
 	posInSet(node) {
-		return node.parent ? node.index + 1 : Math.max(this.page.firstItem, 0) + node.index + 1;
+		return node.parent ? node.index() + 1 : Math.max(this.page.firstItem, 0) + node.index() + 1;
 	}
 	setSize(node) {
-		return node.parent ? node.parent.children?.length ?? 0 : Math.max(this.page.totalItems, this.roots.length);
+		return node.parent ? node.parent.children()?.length ?? 0 : Math.max(this.page.totalItems, this.roots().length);
 	}
 	isIndeterminate(item) {
-		if (this.indeterminate?.selection !== this.selection.current) {
-			const selected = new Set(this.selection.current.map((selectedItem) => this.identify(selectedItem)));
-			const nodes = /* @__PURE__ */ new Set();
-			const walk = (node) => {
-				const self = selected.has(this.identify(node.item));
-				const below = (node.children || []).map(walk).some(Boolean);
-				if (below && !self) nodes.add(node);
-				return self || below;
-			};
-			this.loadedRoots().forEach(walk);
-			this.indeterminate = {
-				selection: this.selection.current,
-				nodes
-			};
-		}
 		const node = this.nodeFor(item);
-		return !!node && this.indeterminate.nodes.has(node);
+		return !!node && this.indeterminate().has(node);
 	}
 	ngOnDestroy() {
 		this.subscriptions.forEach((sub) => sub.unsubscribe());
@@ -1297,40 +1357,44 @@ var DatagridTreeService = class DatagridTreeService {
 		}
 	}
 	setExpandable(node, expandable) {
-		if (node.mayHaveChildren === expandable) return;
-		node.mayHaveChildren = expandable;
-		if (!node.expandable && node.expanded) {
+		if (node.mayHaveChildren() === expandable) return;
+		node.mayHaveChildren.set(expandable);
+		if (!node.expandable && node.expanded()) {
 			const report = !node.unseen;
 			this.collapse(node, false);
 			if (report) this.reportLater(node);
-			if (node.children?.length) this.update();
+			if (node.children()?.length) this.update();
 		}
 	}
 	toNode(item, parent) {
 		const level = parent ? parent.level + 1 : 1;
 		const ref = this.identify(item);
-		const node = this.nodes.get(ref) || new DatagridTreeNode(item, parent, level);
+		let node = this.nodes.get(ref);
+		if (!node) {
+			node = new DatagridTreeNode(item, parent, level);
+			this.nodes.set(ref, node);
+			this.nodesChange.update((version) => version + 1);
+		}
 		node.item = item;
 		node.parent = parent;
 		node.level = level;
-		this.nodes.set(ref, node);
-		if (this.allExpanded && node.expandable && !node.expanded) this.setUnseen(node, true);
+		if (this.allExpanded && node.expandable && !node.expanded()) this.setUnseen(node, true);
 		return node;
 	}
 	loadedRoots() {
-		return this.roots.filter((root) => root !== void 0);
+		return this.roots().filter((root) => root !== void 0);
 	}
 	loadOpen(nodes) {
-		nodes.filter((node) => node.expanded && !node.children && !node.unseen).forEach((node) => this.load(node));
+		nodes.filter((node) => node.expanded() && !node.children() && !node.unseen).forEach((node) => this.load(node));
 	}
 	setUnseen(node, expanded) {
-		node.expanded = expanded;
+		node.expanded.set(expanded);
 		node.unseen = !node.unseen;
 	}
 	reportLater(node) {
-		const expanded = node.expanded;
+		const expanded = node.expanded();
 		queueMicrotask(() => {
-			if (node.expanded === expanded) this.expandedChange.next({
+			if (node.expanded() === expanded) this.expandedChange.next({
 				item: node.item,
 				expanded
 			});
@@ -1340,15 +1404,16 @@ var DatagridTreeService = class DatagridTreeService {
 		return this.loadedRoots().flatMap((root) => root.descendants());
 	}
 	cancel(node) {
-		if (node.request) {
-			this.cancelled.next(node.request);
-			node.request = null;
+		const request = node.request();
+		if (request) {
+			this.cancelled.next(request);
+			node.request.set(null);
 		}
 	}
 	forget(node) {
 		node.descendants().forEach((descendant) => {
 			this.cancel(descendant);
-			descendant.children = null;
+			descendant.children.set(null);
 		});
 	}
 	load(node) {
@@ -1365,7 +1430,7 @@ var DatagridTreeService = class DatagridTreeService {
 				node,
 				children: from(children)
 			};
-			node.request = request;
+			node.request.set(request);
 			this.outsideAngular(() => this.requests.next(request));
 		} else this.setChildren(node, children);
 	}
@@ -1374,33 +1439,34 @@ var DatagridTreeService = class DatagridTreeService {
 	}
 	applyResult(request, children) {
 		const node = request.node;
-		if (node.request !== request) return;
-		node.request = null;
+		if (node.request() !== request) return;
+		node.request.set(null);
 		if (children) this.setChildren(node, children);
 		else this.collapse(node);
 	}
 	setChildren(node, children) {
-		node.children = (children || []).map((child) => this.toNode(child, node));
-		this.loadOpen(node.children);
-		if (this.cascading && node.children.length && this.selection.isSelected(node.item)) {
+		const nodes = (children || []).map((child) => this.toNode(child, node));
+		node.children.set(nodes);
+		this.loadOpen(nodes);
+		if (this.cascading && nodes.length && this.selection.isSelected(node.item)) {
 			const unselected = node.descendants().filter((descendant) => !this.selection.isSelected(descendant.item));
 			this.setSelected([node.item], true);
 			unselected.forEach((descendant) => descendant.selectedWithParent = this.selection.isSelected(descendant.item));
 		}
-		if (!node.children.length) this.collapse(node);
+		if (!nodes.length) this.collapse(node);
 	}
 	expand(node, report = true) {
-		node.expanded = true;
+		node.expanded.set(true);
 		node.unseen = false;
 		if (report) this.expandedChange.next({
 			item: node.item,
 			expanded: true
 		});
-		if (!node.children) this.load(node);
+		if (!node.children()) this.load(node);
 	}
 	collapse(node, report = !node.unseen) {
-		if (!node.expanded) return;
-		node.expanded = false;
+		if (!node.expanded()) return;
+		node.expanded.set(false);
 		node.unseen = false;
 		if (report) this.expandedChange.next({
 			item: node.item,
@@ -1414,13 +1480,13 @@ var DatagridTreeService = class DatagridTreeService {
 			for (const [index, node] of ordered.entries()) {
 				visible.push(node?.item);
 				if (node) {
-					node.index = index;
-					if (node.expanded && node.children) walk(node.children, true);
+					node.index.set(index);
+					const children = node.children();
+					if (node.expanded() && children) walk(children, true);
 				}
 			}
 		};
-		walk(this.roots, false);
-		this.indeterminate = null;
+		walk(this.roots(), false);
 		this._change.next(visible);
 	}
 	static {
@@ -1549,7 +1615,7 @@ var WrappedColumn = class WrappedColumn {
     </ng-template>
   `,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -1568,7 +1634,7 @@ i0.ɵɵngDeclareClassMetadata({
     </ng-template>
   `,
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	propDecorators: { templateRef: [{
@@ -1905,7 +1971,7 @@ var ClrDatagridColumnSeparator = class ClrDatagridColumnSeparator {
 				type: i1$2.CdkDragModule_CdkDrag,
 				selector: "[cdkDrag]"
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -1938,7 +2004,7 @@ i0.ɵɵngDeclareClassMetadata({
   `,
 			host: { "[class.datagrid-column-separator]": "true" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -2450,10 +2516,10 @@ var ClrDatagridFilter = class ClrDatagridFilter extends DatagridFilterRegistrar 
 		this.keyNavigation = keyNavigation;
 		this.columnActions = columnActions;
 		this.openChange = new EventEmitter(false);
-		this.ariaExpanded = false;
 		this.popoverId = uniqueIdFactory();
 		this.popoverPosition = ClrPopoverPosition.BOTTOM_RIGHT;
 		this.popoverType = ClrPopoverType.DROPDOWN;
+		this._ariaExpanded = signal(false, ...ngDevMode ? [{ debugName: "_ariaExpanded" }] : /* istanbul ignore next */ []);
 		this.subs = [];
 		this.subs.push(popoverService.openChange.subscribe((change) => {
 			this.ariaExpanded = change;
@@ -2474,7 +2540,14 @@ var ClrDatagridFilter = class ClrDatagridFilter extends DatagridFilterRegistrar 
 	set customFilter(filter) {
 		this.setFilter(filter);
 	}
+	get ariaExpanded() {
+		return this._ariaExpanded();
+	}
+	set ariaExpanded(expanded) {
+		this._ariaExpanded.set(expanded);
+	}
 	get active() {
+		this.filters.active();
 		return !!this.filter && this.filter.isActive();
 	}
 	ngOnDestroy() {
@@ -2631,7 +2704,7 @@ var ClrDatagridFilter = class ClrDatagridFilter extends DatagridFilterRegistrar 
 					]
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -2692,7 +2765,7 @@ i0.ɵɵngDeclareClassMetadata({
     </div>
   `,
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -2740,6 +2813,34 @@ var DatagridNumericFilter = class DatagridNumericFilter extends DatagridFilterRe
 		this.filterValueChange = new EventEmitter();
 		this.open = false;
 		this.subscriptions = [];
+		this._minPlaceholder = signal(void 0, ...ngDevMode ? [{ debugName: "_minPlaceholder" }] : /* istanbul ignore next */ []);
+		this._maxPlaceholder = signal(void 0, ...ngDevMode ? [{ debugName: "_maxPlaceholder" }] : /* istanbul ignore next */ []);
+		this._fromLabel = signal(void 0, ...ngDevMode ? [{ debugName: "_fromLabel" }] : /* istanbul ignore next */ []);
+		this._toLabel = signal(void 0, ...ngDevMode ? [{ debugName: "_toLabel" }] : /* istanbul ignore next */ []);
+	}
+	get minPlaceholder() {
+		return this._minPlaceholder();
+	}
+	set minPlaceholder(value) {
+		this._minPlaceholder.set(value);
+	}
+	get maxPlaceholder() {
+		return this._maxPlaceholder();
+	}
+	set maxPlaceholder(value) {
+		this._maxPlaceholder.set(value);
+	}
+	get fromLabel() {
+		return this._fromLabel();
+	}
+	set fromLabel(value) {
+		this._fromLabel.set(value);
+	}
+	get toLabel() {
+		return this._toLabel();
+	}
+	set toLabel(value) {
+		this._toLabel.set(value);
 	}
 	get value() {
 		return [this.filter.low, this.filter.high];
@@ -2954,7 +3055,7 @@ var DatagridNumericFilter = class DatagridNumericFilter extends DatagridFilterRe
 					outputs: ["clrDgFilterOpenChange"]
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -3006,7 +3107,7 @@ i0.ɵɵngDeclareClassMetadata({
     </clr-dg-filter>
   `,
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -3017,6 +3118,18 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: NgZone }
 	],
 	propDecorators: {
+		filterValueChange: [{
+			type: Output,
+			args: ["clrFilterValueChange"]
+		}],
+		input: [{
+			type: ViewChild,
+			args: ["input_low"]
+		}],
+		filterContainer: [{
+			type: ViewChild,
+			args: [ClrDatagridFilter]
+		}],
 		minPlaceholder: [{
 			type: Input,
 			args: ["clrFilterMinPlaceholder"]
@@ -3032,18 +3145,6 @@ i0.ɵɵngDeclareClassMetadata({
 		toLabel: [{
 			type: Input,
 			args: ["clrFilterToLabel"]
-		}],
-		filterValueChange: [{
-			type: Output,
-			args: ["clrFilterValueChange"]
-		}],
-		input: [{
-			type: ViewChild,
-			args: ["input_low"]
-		}],
-		filterContainer: [{
-			type: ViewChild,
-			args: [ClrDatagridFilter]
 		}],
 		value: [{
 			type: Input,
@@ -3068,6 +3169,20 @@ var DatagridStringFilter = class DatagridStringFilter extends DatagridFilterRegi
 		this.open = false;
 		this.labelValue = "";
 		this.subs = [];
+		this._placeholder = signal(void 0, ...ngDevMode ? [{ debugName: "_placeholder" }] : /* istanbul ignore next */ []);
+		this._label = signal(void 0, ...ngDevMode ? [{ debugName: "_label" }] : /* istanbul ignore next */ []);
+	}
+	get placeholder() {
+		return this._placeholder();
+	}
+	set placeholder(value) {
+		this._placeholder.set(value);
+	}
+	get label() {
+		return this._label();
+	}
+	set label(value) {
+		this._label.set(value);
 	}
 	set customStringFilter(value) {
 		if (value instanceof RegisteredFilter) this.setFilter(value);
@@ -3237,7 +3352,7 @@ var DatagridStringFilter = class DatagridStringFilter extends DatagridFilterRegi
 					outputs: ["clrDgFilterOpenChange"]
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -3272,7 +3387,7 @@ i0.ɵɵngDeclareClassMetadata({
     </clr-dg-filter>
   `,
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -3285,14 +3400,6 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: NgZone }
 	],
 	propDecorators: {
-		placeholder: [{
-			type: Input,
-			args: ["clrFilterPlaceholder"]
-		}],
-		label: [{
-			type: Input,
-			args: ["clrFilterLabel"]
-		}],
 		filterValueChange: [{
 			type: Output,
 			args: ["clrFilterValueChange"]
@@ -3304,6 +3411,14 @@ i0.ɵɵngDeclareClassMetadata({
 		filterContainer: [{
 			type: ViewChild,
 			args: [ClrDatagridFilter]
+		}],
+		placeholder: [{
+			type: Input,
+			args: ["clrFilterPlaceholder"]
+		}],
+		label: [{
+			type: Input,
+			args: ["clrFilterLabel"]
 		}],
 		customStringFilter: [{
 			type: Input,
@@ -3327,21 +3442,50 @@ var ClrDatagridColumn = class ClrDatagridColumn extends DatagridFilterRegistrar 
 		this.columnsService = columnsService;
 		this.columnState = columnState;
 		this.disableUnsort = false;
-		this.pinnable = false;
 		this.sortOrderChange = new EventEmitter();
 		this.pinnedChange = new EventEmitter();
 		this.filterValueChange = new EventEmitter();
 		this.customFilter = false;
 		this.columnActions = inject(ColumnActionsService);
-		this._colType = "string";
+		this._colType = signal("string", ...ngDevMode ? [{ debugName: "_colType" }] : /* istanbul ignore next */ []);
+		this._field = signal(void 0, ...ngDevMode ? [{ debugName: "_field" }] : /* istanbul ignore next */ []);
+		this._sortBy = signal(void 0, ...ngDevMode ? [{ debugName: "_sortBy" }] : /* istanbul ignore next */ []);
 		this._sortOrder = ClrDatagridSortOrder.UNSORTED;
 		this._sortDirection = null;
 		this.subscriptions = [];
 		this._showSeparator = signal(true, ...ngDevMode ? [{ debugName: "_showSeparator" }] : /* istanbul ignore next */ []);
 		this._pinned = signal(false, ...ngDevMode ? [{ debugName: "_pinned" }] : /* istanbul ignore next */ []);
+		this._pinnable = signal(false, ...ngDevMode ? [{ debugName: "_pinnable" }] : /* istanbul ignore next */ []);
+		this._filterStringPlaceholder = signal(void 0, ...ngDevMode ? [{ debugName: "_filterStringPlaceholder" }] : /* istanbul ignore next */ []);
+		this._filterNumberMaxPlaceholder = signal(void 0, ...ngDevMode ? [{ debugName: "_filterNumberMaxPlaceholder" }] : /* istanbul ignore next */ []);
+		this._filterNumberMinPlaceholder = signal(void 0, ...ngDevMode ? [{ debugName: "_filterNumberMinPlaceholder" }] : /* istanbul ignore next */ []);
 		this.tree = inject(DatagridTreeService, { optional: true });
 		this.subscriptions.push(this.listenForSortingChanges());
 		this.subscriptions.push(this.listenForDetailPaneChanges());
+	}
+	get pinnable() {
+		return this._pinnable();
+	}
+	set pinnable(value) {
+		this._pinnable.set(value);
+	}
+	get filterStringPlaceholder() {
+		return this._filterStringPlaceholder();
+	}
+	set filterStringPlaceholder(value) {
+		this._filterStringPlaceholder.set(value);
+	}
+	get filterNumberMaxPlaceholder() {
+		return this._filterNumberMaxPlaceholder();
+	}
+	set filterNumberMaxPlaceholder(value) {
+		this._filterNumberMaxPlaceholder.set(value);
+	}
+	get filterNumberMinPlaceholder() {
+		return this._filterNumberMinPlaceholder();
+	}
+	set filterNumberMinPlaceholder(value) {
+		this._filterNumberMinPlaceholder.set(value);
 	}
 	get isHidden() {
 		return this.el.nativeElement.classList.contains(HIDDEN_COLUMN_CLASS);
@@ -3367,37 +3511,39 @@ var ClrDatagridColumn = class ClrDatagridColumn extends DatagridFilterRegistrar 
 		});
 	}
 	get treeToggle() {
-		return !!this.columnState && !!this.tree?.toggleColumns.has(this.columnState);
+		return !!this.columnState && !!this.tree?.toggleColumns().has(this.columnState);
 	}
 	set treeToggle(value) {
 		if (this.tree && this.columnState) {
-			if (value) this.tree.toggleColumns.add(this.columnState);
-			else this.tree.toggleColumns.delete(this.columnState);
+			const columns = new Set(this.tree.toggleColumns());
+			if (value) columns.add(this.columnState);
+			else columns.delete(this.columnState);
+			this.tree.toggleColumns.set(columns);
 		}
 	}
 	get colType() {
-		return this._colType;
+		return this._colType();
 	}
 	set colType(value) {
-		this._colType = value;
+		this._colType.set(value);
 	}
 	get field() {
-		return this._field;
+		return this._field();
 	}
 	set field(field) {
 		if (typeof field === "string") {
-			this._field = field;
-			if (!this._sortBy) this._sortBy = new DatagridPropertyComparator(field);
+			this._field.set(field);
+			if (!this._sortBy()) this._sortBy.set(new DatagridPropertyComparator(field));
 		}
 	}
 	get sortBy() {
-		return this._sortBy;
+		return this._sortBy();
 	}
 	set sortBy(comparator) {
-		if (typeof comparator === "string") this._sortBy = new DatagridPropertyComparator(comparator);
-		else if (comparator) this._sortBy = comparator;
-		else if (this.field) this._sortBy = new DatagridPropertyComparator(this.field);
-		else delete this._sortBy;
+		if (typeof comparator === "string") this._sortBy.set(new DatagridPropertyComparator(comparator));
+		else if (comparator) this._sortBy.set(comparator);
+		else if (this.field) this._sortBy.set(new DatagridPropertyComparator(this.field));
+		else this._sortBy.set(void 0);
 	}
 	get sortOrder() {
 		return this._sortOrder;
@@ -3436,7 +3582,7 @@ var ClrDatagridColumn = class ClrDatagridColumn extends DatagridFilterRegistrar 
 		}
 	}
 	get sortable() {
-		return !!this._sortBy;
+		return !!this._sortBy();
 	}
 	get ariaSort() {
 		switch (this._sortOrder) {
@@ -3485,12 +3631,13 @@ var ClrDatagridColumn = class ClrDatagridColumn extends DatagridFilterRegistrar 
 		this.treeToggle = false;
 	}
 	sort(reverse) {
-		if (!this._sortBy) return;
+		const sortBy = this._sortBy();
+		if (!sortBy) return;
 		if (!this.disableUnsort && reverse === void 0 && this.sortOrder === ClrDatagridSortOrder.DESC) {
 			this.clearSort();
 			return;
 		}
-		this._sort.toggle(this._sortBy, reverse);
+		this._sort.toggle(sortBy, reverse);
 		this._sortOrder = this._sort.reverse ? ClrDatagridSortOrder.DESC : ClrDatagridSortOrder.ASC;
 		this._sortDirection = this._sortOrder === ClrDatagridSortOrder.DESC ? "down" : "up";
 		this.sortOrderChange.emit(this._sortOrder);
@@ -3526,7 +3673,7 @@ var ClrDatagridColumn = class ClrDatagridColumn extends DatagridFilterRegistrar 
 	listenForSortingChanges() {
 		return this._sort.change.subscribe((sort) => {
 			this.changeDetectorRef.markForCheck();
-			if (this.sortOrder !== ClrDatagridSortOrder.UNSORTED && sort.comparator !== this._sortBy) {
+			if (this.sortOrder !== ClrDatagridSortOrder.UNSORTED && sort.comparator !== this._sortBy()) {
 				this._sortOrder = ClrDatagridSortOrder.UNSORTED;
 				this.sortOrderChange.emit(this._sortOrder);
 				this._sortDirection = null;
@@ -3572,15 +3719,15 @@ var ClrDatagridColumn = class ClrDatagridColumn extends DatagridFilterRegistrar 
 			isStandalone: false,
 			selector: "clr-dg-column",
 			inputs: {
-				filterStringPlaceholder: ["clrFilterStringPlaceholder", "filterStringPlaceholder"],
-				filterNumberMaxPlaceholder: ["clrFilterNumberMaxPlaceholder", "filterNumberMaxPlaceholder"],
-				filterNumberMinPlaceholder: ["clrFilterNumberMinPlaceholder", "filterNumberMinPlaceholder"],
 				disableUnsort: ["clrDgDisableUnsort", "disableUnsort"],
 				pinnable: [
 					"clrDgPinnable",
 					"pinnable",
 					booleanAttribute
 				],
+				filterStringPlaceholder: ["clrFilterStringPlaceholder", "filterStringPlaceholder"],
+				filterNumberMaxPlaceholder: ["clrFilterNumberMaxPlaceholder", "filterNumberMaxPlaceholder"],
+				filterNumberMinPlaceholder: ["clrFilterNumberMinPlaceholder", "filterNumberMinPlaceholder"],
 				pinned: [
 					"clrDgPinned",
 					"pinned",
@@ -3859,28 +4006,9 @@ i0.ɵɵngDeclareClassMetadata({
 		}
 	],
 	propDecorators: {
-		filterStringPlaceholder: [{
-			type: Input,
-			args: ["clrFilterStringPlaceholder"]
-		}],
-		filterNumberMaxPlaceholder: [{
-			type: Input,
-			args: ["clrFilterNumberMaxPlaceholder"]
-		}],
-		filterNumberMinPlaceholder: [{
-			type: Input,
-			args: ["clrFilterNumberMinPlaceholder"]
-		}],
 		disableUnsort: [{
 			type: Input,
 			args: ["clrDgDisableUnsort"]
-		}],
-		pinnable: [{
-			type: Input,
-			args: [{
-				alias: "clrDgPinnable",
-				transform: booleanAttribute
-			}]
 		}],
 		sortOrderChange: [{
 			type: Output,
@@ -3897,6 +4025,25 @@ i0.ɵɵngDeclareClassMetadata({
 		titleContainer: [{
 			type: ViewChild,
 			args: ["titleContainer", { read: ElementRef }]
+		}],
+		pinnable: [{
+			type: Input,
+			args: [{
+				alias: "clrDgPinnable",
+				transform: booleanAttribute
+			}]
+		}],
+		filterStringPlaceholder: [{
+			type: Input,
+			args: ["clrFilterStringPlaceholder"]
+		}],
+		filterNumberMaxPlaceholder: [{
+			type: Input,
+			args: ["clrFilterNumberMaxPlaceholder"]
+		}],
+		filterNumberMinPlaceholder: [{
+			type: Input,
+			args: ["clrFilterNumberMinPlaceholder"]
 		}],
 		pinned: [{
 			type: Input,
@@ -4069,7 +4216,7 @@ var ClrDatagridPlaceholder = class ClrDatagridPlaceholder {
     </div>
   `,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -4096,7 +4243,7 @@ i0.ɵɵngDeclareClassMetadata({
   `,
 			host: { "[class.datagrid-placeholder-container]": "true" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [{ type: Items }]
@@ -4139,7 +4286,7 @@ var WrappedCell = class WrappedCell {
     </ng-template>
   `,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -4158,7 +4305,7 @@ i0.ɵɵngDeclareClassMetadata({
     </ng-template>
   `,
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	propDecorators: { templateRef: [{
@@ -4188,7 +4335,7 @@ var ClrDatagridTreeToggleButton = class ClrDatagridTreeToggleButton {
 	}
 	toggle(event) {
 		event.stopPropagation();
-		this.tree.setExpanded(this.node, !this.node.expanded);
+		this.tree.setExpanded(this.node, !this.node.expanded());
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -4222,7 +4369,7 @@ var ClrDatagridTreeToggleButton = class ClrDatagridTreeToggleButton {
 				},
 				properties: {
 					"attr.aria-labelledby": "actionId + \" \" + labelIds",
-					"attr.aria-expanded": "node.expanded"
+					"attr.aria-expanded": "node.expanded()"
 				},
 				classAttribute: "datagrid-tree-toggle"
 			},
@@ -4230,13 +4377,13 @@ var ClrDatagridTreeToggleButton = class ClrDatagridTreeToggleButton {
 			template: `
     <!-- Named "Expand <row>": this word, then the cells that name the row. -->
     <span hidden [id]="actionId">
-      {{ node.expanded ? commonStrings.keys.collapse : commonStrings.keys.expand }}
+      {{ node.expanded() ? commonStrings.keys.collapse : commonStrings.keys.expand }}
     </span>
     <!-- The button stays while the children load, so it keeps the focus. -->
-    @if (node.loading && node.expanded) {
+    @if (node.loading && node.expanded()) {
       <clr-spinner clrSmall>{{ commonStrings.keys.loading }}</clr-spinner>
     } @else {
-      <clr-icon shape="angle" [direction]="node.expanded ? 'down' : 'right'"></clr-icon>
+      <clr-icon shape="angle" [direction]="node.expanded() ? 'down' : 'right'"></clr-icon>
     }
   `,
 			isInline: true,
@@ -4266,7 +4413,7 @@ var ClrDatagridTreeToggleButton = class ClrDatagridTreeToggleButton {
 					"clrMedium"
 				]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -4282,13 +4429,13 @@ i0.ɵɵngDeclareClassMetadata({
 			template: `
     <!-- Named "Expand <row>": this word, then the cells that name the row. -->
     <span hidden [id]="actionId">
-      {{ node.expanded ? commonStrings.keys.collapse : commonStrings.keys.expand }}
+      {{ node.expanded() ? commonStrings.keys.collapse : commonStrings.keys.expand }}
     </span>
     <!-- The button stays while the children load, so it keeps the focus. -->
-    @if (node.loading && node.expanded) {
+    @if (node.loading && node.expanded()) {
       <clr-spinner clrSmall>{{ commonStrings.keys.loading }}</clr-spinner>
     } @else {
-      <clr-icon shape="angle" [direction]="node.expanded ? 'down' : 'right'"></clr-icon>
+      <clr-icon shape="angle" [direction]="node.expanded() ? 'down' : 'right'"></clr-icon>
     }
   `,
 			host: {
@@ -4296,12 +4443,12 @@ i0.ɵɵngDeclareClassMetadata({
 				class: "datagrid-tree-toggle",
 				tabindex: "-1",
 				"[attr.aria-labelledby]": "actionId + \" \" + labelIds",
-				"[attr.aria-expanded]": "node.expanded",
+				"[attr.aria-expanded]": "node.expanded()",
 				"(click)": "toggle($event)",
 				"(focus)": "onFocus()"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	propDecorators: {
@@ -4404,7 +4551,7 @@ var ClrDatagridCell = class ClrDatagridCell {
 				selector: "button[clrDgTreeToggleButton]",
 				inputs: ["clrDgTreeToggleButton", "labelIds"]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -4439,7 +4586,7 @@ i0.ɵɵngDeclareClassMetadata({
 				role: "gridcell"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [{ type: ViewContainerRef }],
@@ -4680,7 +4827,7 @@ var WrappedRow = class WrappedRow {
     </ng-template>
   `,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -4699,7 +4846,7 @@ i0.ɵɵngDeclareClassMetadata({
     </ng-template>
   `,
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	propDecorators: { templateRef: [{
@@ -4850,7 +4997,7 @@ i0.ɵɵngDeclareClassMetadata({
 });
 let nbRow = 0;
 var ClrDatagridRow = class ClrDatagridRow {
-	constructor(selection, rowActionService, globalExpandable, expand, detailService, displayMode, vcr, renderer, el, commonStrings, items, columnsService, document) {
+	constructor(selection, rowActionService, globalExpandable, expand, detailService, displayMode, vcr, el, commonStrings, items, columnsService, document) {
 		this.selection = selection;
 		this.rowActionService = rowActionService;
 		this.globalExpandable = globalExpandable;
@@ -4865,24 +5012,26 @@ var ClrDatagridRow = class ClrDatagridRow {
 		this.document = document;
 		this.selectedChanged = new EventEmitter(false);
 		this.expandedChange = new EventEmitter(false);
-		this.detailDisabled = false;
-		this.detailHidden = false;
-		this.skeletonLoading = false;
 		this.treeExpandable = true;
-		this.replaced = false;
 		this.displayCells = false;
-		this.expandAnimationTrigger = false;
 		this.SELECTION_TYPE = SelectionType;
 		this.itemChanges = new ReplaySubject(1);
 		this.tree = inject(DatagridTreeService, { optional: true });
-		this._selected = false;
-		this._detailOpenLabel = "";
-		this._detailCloseLabel = "";
-		this._rowSelectionLabel = "";
-		this.cellChanges = signal(0, ...ngDevMode ? [{ debugName: "cellChanges" }] : /* istanbul ignore next */ []);
+		this._item = signal(void 0, ...ngDevMode ? [{ debugName: "_item" }] : /* istanbul ignore next */ []);
+		this._selected = signal(false, ...ngDevMode ? [{ debugName: "_selected" }] : /* istanbul ignore next */ []);
+		this._detailOpenLabel = signal("", ...ngDevMode ? [{ debugName: "_detailOpenLabel" }] : /* istanbul ignore next */ []);
+		this._detailCloseLabel = signal("", ...ngDevMode ? [{ debugName: "_detailCloseLabel" }] : /* istanbul ignore next */ []);
+		this._rowSelectionLabel = signal("", ...ngDevMode ? [{ debugName: "_rowSelectionLabel" }] : /* istanbul ignore next */ []);
+		this._detailDisabled = signal(false, ...ngDevMode ? [{ debugName: "_detailDisabled" }] : /* istanbul ignore next */ []);
+		this._detailHidden = signal(false, ...ngDevMode ? [{ debugName: "_detailHidden" }] : /* istanbul ignore next */ []);
+		this._skeletonLoading = signal(false, ...ngDevMode ? [{ debugName: "_skeletonLoading" }] : /* istanbul ignore next */ []);
+		this.cells = signal([], ...ngDevMode ? [{ debugName: "cells" }] : /* istanbul ignore next */ []);
+		this.treeCells = computed(() => this.workOutTreeCells(), ...ngDevMode ? [{ debugName: "treeCells" }] : /* istanbul ignore next */ []);
 		this.subscriptions = [];
 		this.fixedCellViews = [];
 		this._selectable = true;
+		this.animationTrigger = signal(false, ...ngDevMode ? [{ debugName: "animationTrigger" }] : /* istanbul ignore next */ []);
+		this._replaced = signal(false, ...ngDevMode ? [{ debugName: "_replaced" }] : /* istanbul ignore next */ []);
 		if (!selection || !rowActionService || !globalExpandable || !detailService || !displayMode || !items || !columnsService) throw new Error("clr-dg-row should only be used inside of clr-datagrid");
 		nbRow++;
 		this.id = "clr-dg-row" + nbRow;
@@ -4890,24 +5039,36 @@ var ClrDatagridRow = class ClrDatagridRow {
 		this.checkboxId = "clr-dg-row-cb" + nbRow;
 		this.expandableId = expand.expandableId;
 		this.subscriptions.push(combineLatest(expand.replace, expand.expandChange).subscribe(([expandReplaceValue, expandChangeValue]) => {
-			if (expandReplaceValue && expandChangeValue) {
-				this.replaced = true;
-				renderer.addClass(el.nativeElement, "datagrid-row-replaced");
-			} else {
-				this.replaced = false;
-				renderer.removeClass(el.nativeElement, "datagrid-row-replaced");
-			}
+			this.replaced = expandReplaceValue && expandChangeValue;
 		}));
 		const tree = this.tree;
 		if (tree) this.subscriptions.push(tree.expandedChange.subscribe(({ item, expanded }) => {
 			if (this.item !== void 0 && tree.identify(item) === tree.identify(this.item)) this.expandedChange.emit(expanded);
 		}));
 	}
+	get detailDisabled() {
+		return this._detailDisabled();
+	}
+	set detailDisabled(value) {
+		this._detailDisabled.set(value);
+	}
+	get detailHidden() {
+		return this._detailHidden();
+	}
+	set detailHidden(value) {
+		this._detailHidden.set(value);
+	}
+	get skeletonLoading() {
+		return this._skeletonLoading();
+	}
+	set skeletonLoading(value) {
+		this._skeletonLoading.set(value);
+	}
 	get item() {
-		return this._item;
+		return this._item();
 	}
 	set item(item) {
-		this._item = item;
+		this._item.set(item);
 		this.itemChanges.next(item);
 		this.clrDgSelectable = this._selectable;
 	}
@@ -4919,11 +5080,11 @@ var ClrDatagridRow = class ClrDatagridRow {
 		this._selectable = value;
 	}
 	get selected() {
-		if (this.selection.selectionType === SelectionType.None) return this._selected;
+		if (this.selection.selectionType === SelectionType.None) return this._selected();
 		else return this.selection.isSelected(this.item);
 	}
 	set selected(value) {
-		if (this.selection.selectionType === SelectionType.None) this._selected = value;
+		if (this.selection.selectionType === SelectionType.None) this._selected.set(value);
 		else {
 			if (this.tree?.cascading && this.item !== void 0) {
 				this.selection.rangeStart = null;
@@ -4937,29 +5098,41 @@ var ClrDatagridRow = class ClrDatagridRow {
 	}
 	get expanded() {
 		const node = this._tree?.node;
-		return node ? node.expanded : this.expand.expanded;
+		return node ? node.expanded() : this.expand.expanded;
 	}
 	set expanded(value) {
 		if (this.tree?.enabled()) this._treeExpanded = value;
 		else this.expand.expanded = value;
 	}
 	get clrDgDetailOpenLabel() {
-		return this._detailOpenLabel ? this._detailOpenLabel : this.commonStrings.keys.open;
+		return this._detailOpenLabel() || this.commonStrings.keys.open;
 	}
 	set clrDgDetailOpenLabel(label) {
-		this._detailOpenLabel = label;
+		this._detailOpenLabel.set(label);
 	}
 	get clrDgDetailCloseLabel() {
-		return this._detailCloseLabel ? this._detailCloseLabel : this.commonStrings.keys.close;
+		return this._detailCloseLabel() || this.commonStrings.keys.close;
 	}
 	set clrDgDetailCloseLabel(label) {
-		this._detailCloseLabel = label;
+		this._detailCloseLabel.set(label);
 	}
 	get clrDgRowSelectionLabel() {
-		return this._rowSelectionLabel ? this._rowSelectionLabel : this.commonStrings.keys.select;
+		return this._rowSelectionLabel() || this.commonStrings.keys.select;
 	}
 	set clrDgRowSelectionLabel(label) {
-		this._rowSelectionLabel = label;
+		this._rowSelectionLabel.set(label);
+	}
+	get replaced() {
+		return this._replaced();
+	}
+	set replaced(replaced) {
+		this._replaced.set(replaced);
+	}
+	get expandAnimationTrigger() {
+		return this.animationTrigger();
+	}
+	set expandAnimationTrigger(trigger) {
+		this.animationTrigger.set(trigger);
 	}
 	get _view() {
 		return this.wrappedInjector.get(WrappedRow, this.vcr).rowView;
@@ -4968,9 +5141,7 @@ var ClrDatagridRow = class ClrDatagridRow {
 		return this.items.identifyBy;
 	}
 	get _tree() {
-		this.cellChanges();
-		if (this.treeCells === void 0) this.treeCells = this.workOutTreeCells();
-		return this.treeCells;
+		return this.treeCells();
 	}
 	get treeIndeterminate() {
 		return !!this.tree?.cascading && this.item !== void 0 && this.tree.isIndeterminate(this.item);
@@ -4990,9 +5161,6 @@ var ClrDatagridRow = class ClrDatagridRow {
 	ngOnInit() {
 		this.wrappedInjector = new HostWrapper(WrappedRow, this.vcr);
 		this.selection.lockItem(this.item, this.clrDgSelectable === false);
-	}
-	ngDoCheck() {
-		this.treeCells = void 0;
 	}
 	ngAfterContentInit() {
 		this.cellsChanged();
@@ -5027,7 +5195,7 @@ var ClrDatagridRow = class ClrDatagridRow {
 				this.insertCellViews();
 			}
 		}), this.expand.animate.subscribe(() => {
-			this.expandAnimationTrigger = !this.expandAnimationTrigger;
+			this.animationTrigger.update((trigger) => !trigger);
 		}));
 	}
 	ngOnDestroy() {
@@ -5075,26 +5243,23 @@ var ClrDatagridRow = class ClrDatagridRow {
 		});
 	}
 	cellsChanged() {
-		if (this.tree?.enabled()) {
-			this.treeCells = void 0;
-			this.cellChanges.update((changes) => changes + 1);
-		}
+		this.cells.set(this.dgCells.toArray());
 	}
 	workOutTreeCells() {
 		const tree = this.tree;
 		if (!tree?.enabled() || this.item === void 0) return null;
 		const node = tree.nodeFor(this.item);
 		if (!node) return null;
-		const columns = this.columnsService.columns;
+		const toggleColumns = tree.toggleColumns();
 		const marked = /* @__PURE__ */ new Set();
 		let first;
 		let pinned;
-		this.dgCells?.forEach((cell, index) => {
-			const column = columns[index];
-			if (column?.value.hidden) return;
+		this.cells().forEach((cell, index) => {
+			if (this.columnsService.isHidden(index)) return;
 			first ??= cell;
-			if (column?.value.pinned) pinned ??= cell;
-			if (tree.toggleColumns.has(column)) marked.add(cell);
+			if (this.columnsService.isPinned(index)) pinned ??= cell;
+			const column = this.columnsService.columnAt(index);
+			if (column && toggleColumns.has(column)) marked.add(cell);
 		});
 		return {
 			node,
@@ -5141,7 +5306,6 @@ var ClrDatagridRow = class ClrDatagridRow {
 					optional: true
 				},
 				{ token: ViewContainerRef },
-				{ token: Renderer2 },
 				{ token: ElementRef },
 				{ token: ClrCommonStringsService },
 				{
@@ -5165,14 +5329,14 @@ var ClrDatagridRow = class ClrDatagridRow {
 			isStandalone: false,
 			selector: "clr-dg-row",
 			inputs: {
-				detailDisabled: ["clrDgDetailDisabled", "detailDisabled"],
-				detailHidden: ["clrDgDetailHidden", "detailHidden"],
-				skeletonLoading: ["clrDgSkeletonLoading", "skeletonLoading"],
 				treeExpandable: [
 					"clrDgTreeExpandable",
 					"treeExpandable",
 					booleanAttribute
 				],
+				detailDisabled: ["clrDgDetailDisabled", "detailDisabled"],
+				detailHidden: ["clrDgDetailHidden", "detailHidden"],
+				skeletonLoading: ["clrDgSkeletonLoading", "skeletonLoading"],
 				item: ["clrDgItem", "item"],
 				clrDgSelectable: "clrDgSelectable",
 				selected: ["clrDgSelected", "selected"],
@@ -5191,6 +5355,7 @@ var ClrDatagridRow = class ClrDatagridRow {
 					"class.datagrid-row": "true",
 					"class.datagrid-row-skeleton": "skeletonLoading",
 					"class.datagrid-selected": "selected",
+					"class.datagrid-row-replaced": "replaced",
 					"attr.aria-owns": "id"
 				}
 			},
@@ -5263,7 +5428,7 @@ var ClrDatagridRow = class ClrDatagridRow {
 			],
 			usesOnChanges: true,
 			ngImport: i0,
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n@let treeNode = _tree?.node;\n<div\n  role=\"row\"\n  [id]=\"id\"\n  class=\"datagrid-row-master datagrid-row-flex\"\n  (mousedown)=\"clearRanges($event)\"\n  (click)=\"selectRow(!selected, $event)\"\n  [class.datagrid-row-clickable]=\"selection.rowSelectionMode\"\n  [class.datagrid-row-detail-open]=\"detailService.isRowOpen(item)\"\n  [attr.aria-level]=\"treeNode?.level\"\n  [attr.aria-expanded]=\"treeNode?.expandable ? treeNode.expanded : null\"\n  [attr.aria-posinset]=\"treeNode && tree ? tree.posInSet(treeNode) : null\"\n  [attr.aria-setsize]=\"treeNode && tree ? tree.setSize(treeNode) : null\"\n  [attr.aria-busy]=\"(treeNode?.loading && treeNode.expanded) || null\"\n>\n  <div class=\"datagrid-row-sticky\">\n    <!-- Sticky elements here -->\n    <ng-container #stickyCells>\n      @if (selection.selectionType === SELECTION_TYPE.Multi) {\n      <div\n        class=\"datagrid-select datagrid-fixed-column datagrid-cell\"\n        [ngClass]=\"{ 'clr-form-control-disabled': !clrDgSelectable }\"\n        role=\"gridcell\"\n      >\n        <div class=\"clr-checkbox-wrapper\">\n          <input\n            tabindex=\"-1\"\n            type=\"checkbox\"\n            [ngModel]=\"selected\"\n            (ngModelChange)=\"toggle($event)\"\n            [indeterminate]=\"treeIndeterminate\"\n            [id]=\"checkboxId\"\n            [disabled]=\"!clrDgSelectable\"\n            [attr.aria-disabled]=\"clrDgSelectable ? null : true\"\n          />\n          <!-- Usage of class clr-col-null here prevents clr-col-* classes from being added when a datagrid is wrapped inside clrForm -->\n          <label [for]=\"checkboxId\" class=\"clr-control-label clr-col-null\" (click)=\"clearRanges($event)\">\n            <span class=\"clr-sr-only\">{{clrDgRowSelectionLabel || commonStrings.keys.select}}</span>\n          </label>\n        </div>\n      </div>\n      } @if (selection.selectionType === SELECTION_TYPE.Single) {\n      <div\n        class=\"datagrid-select datagrid-fixed-column datagrid-cell\"\n        [ngClass]=\"{ 'clr-form-control-disabled': !clrDgSelectable }\"\n        role=\"gridcell\"\n      >\n        <clr-radio-wrapper>\n          <input\n            tabindex=\"-1\"\n            type=\"radio\"\n            clrRadio\n            clrDgSingleSelectionRadio\n            [clrDgIdentityFn]=\"identifyBy\"\n            [id]=\"radioId\"\n            [name]=\"selection.id + '-radio'\"\n            [value]=\"item\"\n            [ngModel]=\"selection.currentSingle\"\n            (ngModelChange)=\"selection.current = [$event]\"\n            [disabled]=\"!clrDgSelectable\"\n            [attr.aria-disabled]=\"clrDgSelectable ? null : true\"\n          />\n          <label class=\"clr-control-label clr-col-null\" [for]=\"radioId\">\n            <span class=\"clr-sr-only\">{{ clrDgRowSelectionLabel || commonStrings.keys.select }}</span>\n          </label>\n        </clr-radio-wrapper>\n      </div>\n      } @if (rowActionService.hasActionableRow) {\n      <div class=\"datagrid-row-actions datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        <ng-content select=\"clr-dg-action-overflow\"></ng-content>\n      </div>\n      } @if (globalExpandable.hasExpandableRow) {\n      <div class=\"datagrid-expandable-caret datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        @if (expand.expandable) { @if (!expand.loading) {\n        <button\n          tabindex=\"-1\"\n          (click)=\"toggleExpand($event)\"\n          type=\"button\"\n          class=\"datagrid-expandable-caret-button\"\n          [attr.aria-expanded]=\"expand.expanded\"\n          [attr.aria-label]=\"expand.expanded ? clrDgDetailCloseLabel : clrDgDetailOpenLabel\"\n          [attr.aria-controls]=\"expand.hasExpandTemplate && !expand.expanded ? null : expandableId\"\n        >\n          <clr-icon\n            shape=\"angle\"\n            class=\"datagrid-expandable-caret-icon\"\n            [direction]=\"expand.expanded ? 'down' : 'right'\"\n            [attr.title]=\"expand.expanded ? commonStrings.keys.collapse : commonStrings.keys.expand\"\n          ></clr-icon>\n        </button>\n        } @else {\n        <clr-spinner clrSmall>{{ commonStrings.keys.loading }}</clr-spinner>\n        } }\n      </div>\n      } @if (detailService.enabled) {\n      <div class=\"datagrid-detail-caret datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        @if (!detailHidden) {\n        <button\n          tabindex=\"-1\"\n          (click)=\"openDetails($event, detailButton)\"\n          type=\"button\"\n          #detailButton\n          class=\"datagrid-detail-caret-button\"\n          [disabled]=\"detailDisabled\"\n          [class.is-open]=\"detailService.isRowOpen(item)\"\n          [attr.aria-label]=\"detailService.isRowOpen(item) ? clrDgDetailCloseLabel : clrDgDetailOpenLabel\"\n          [attr.aria-expanded]=\"detailService.isRowOpen(item)\"\n          [attr.aria-controls]=\"detailService.id\"\n          aria-haspopup=\"dialog\"\n        >\n          <clr-icon\n            shape=\"angle-double\"\n            [direction]=\"detailService.isRowOpen(item) ? 'left' : 'right'\"\n            class=\"datagrid-detail-caret-icon\"\n            [attr.title]=\"detailService.isRowOpen(item) ? commonStrings.keys.close: commonStrings.keys.open\"\n          ></clr-icon>\n        </button>\n        }\n      </div>\n      }\n    </ng-container>\n  </div>\n  <div\n    class=\"datagrid-row-scrollable\"\n    [ngClass]=\"{'is-replaced': replaced && expanded}\"\n    [clrExpandableAnimation]=\"expandAnimationTrigger\"\n  >\n    <div class=\"datagrid-scrolling-cells\">\n      <div class=\"datagrid-pinned-cells\">\n        <ng-container #pinnedCells></ng-container>\n      </div>\n      <ng-content select=\"clr-dg-cell\"></ng-content>\n      <ng-container #scrollableCells></ng-container>\n    </div>\n\n    @if (!expand.loading) {\n    <ng-template [ngTemplateOutlet]=\"detail\"></ng-template>\n    }\n  </div>\n</div>\n<!--\nWe need the \"project into template\" hacks because we need this in 2 different places\ndepending on whether the details replace the row or not.\n-->\n<ng-template #detail>\n  <ng-content select=\"clr-dg-row-detail\"></ng-content>\n</ng-template>\n\n<ng-container #calculatedCells></ng-container>\n\n<ng-template #fixedCellTemplate>\n  <div class=\"datagrid-fixed-column datagrid-cell\" role=\"gridcell\"></div>\n</ng-template>\n",
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n@let treeNode = _tree?.node;\n<div\n  role=\"row\"\n  [id]=\"id\"\n  class=\"datagrid-row-master datagrid-row-flex\"\n  (mousedown)=\"clearRanges($event)\"\n  (click)=\"selectRow(!selected, $event)\"\n  [class.datagrid-row-clickable]=\"selection.rowSelectionMode\"\n  [class.datagrid-row-detail-open]=\"detailService.isRowOpen(item)\"\n  [attr.aria-level]=\"treeNode?.level\"\n  [attr.aria-expanded]=\"treeNode?.expandable ? treeNode.expanded() : null\"\n  [attr.aria-posinset]=\"treeNode && tree ? tree.posInSet(treeNode) : null\"\n  [attr.aria-setsize]=\"treeNode && tree ? tree.setSize(treeNode) : null\"\n  [attr.aria-busy]=\"(treeNode?.loading && treeNode.expanded()) || null\"\n>\n  <div class=\"datagrid-row-sticky\">\n    <!-- Sticky elements here -->\n    <ng-container #stickyCells>\n      @if (selection.selectionType === SELECTION_TYPE.Multi) {\n      <div\n        class=\"datagrid-select datagrid-fixed-column datagrid-cell\"\n        [ngClass]=\"{ 'clr-form-control-disabled': !clrDgSelectable }\"\n        role=\"gridcell\"\n      >\n        <div class=\"clr-checkbox-wrapper\">\n          <input\n            tabindex=\"-1\"\n            type=\"checkbox\"\n            [ngModel]=\"selected\"\n            (ngModelChange)=\"toggle($event)\"\n            [indeterminate]=\"treeIndeterminate\"\n            [id]=\"checkboxId\"\n            [disabled]=\"!clrDgSelectable\"\n            [attr.aria-disabled]=\"clrDgSelectable ? null : true\"\n          />\n          <!-- Usage of class clr-col-null here prevents clr-col-* classes from being added when a datagrid is wrapped inside clrForm -->\n          <label [for]=\"checkboxId\" class=\"clr-control-label clr-col-null\" (click)=\"clearRanges($event)\">\n            <span class=\"clr-sr-only\">{{clrDgRowSelectionLabel || commonStrings.keys.select}}</span>\n          </label>\n        </div>\n      </div>\n      } @if (selection.selectionType === SELECTION_TYPE.Single) {\n      <div\n        class=\"datagrid-select datagrid-fixed-column datagrid-cell\"\n        [ngClass]=\"{ 'clr-form-control-disabled': !clrDgSelectable }\"\n        role=\"gridcell\"\n      >\n        <clr-radio-wrapper>\n          <input\n            tabindex=\"-1\"\n            type=\"radio\"\n            clrRadio\n            clrDgSingleSelectionRadio\n            [clrDgIdentityFn]=\"identifyBy\"\n            [id]=\"radioId\"\n            [name]=\"selection.id + '-radio'\"\n            [value]=\"item\"\n            [ngModel]=\"selection.currentSingle\"\n            (ngModelChange)=\"selection.current = [$event]\"\n            [disabled]=\"!clrDgSelectable\"\n            [attr.aria-disabled]=\"clrDgSelectable ? null : true\"\n          />\n          <label class=\"clr-control-label clr-col-null\" [for]=\"radioId\">\n            <span class=\"clr-sr-only\">{{ clrDgRowSelectionLabel || commonStrings.keys.select }}</span>\n          </label>\n        </clr-radio-wrapper>\n      </div>\n      } @if (rowActionService.hasActionableRow) {\n      <div class=\"datagrid-row-actions datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        <ng-content select=\"clr-dg-action-overflow\"></ng-content>\n      </div>\n      } @if (globalExpandable.hasExpandableRow) {\n      <div class=\"datagrid-expandable-caret datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        @if (expand.expandable) { @if (!expand.loading) {\n        <button\n          tabindex=\"-1\"\n          (click)=\"toggleExpand($event)\"\n          type=\"button\"\n          class=\"datagrid-expandable-caret-button\"\n          [attr.aria-expanded]=\"expand.expanded\"\n          [attr.aria-label]=\"expand.expanded ? clrDgDetailCloseLabel : clrDgDetailOpenLabel\"\n          [attr.aria-controls]=\"expand.hasExpandTemplate && !expand.expanded ? null : expandableId\"\n        >\n          <clr-icon\n            shape=\"angle\"\n            class=\"datagrid-expandable-caret-icon\"\n            [direction]=\"expand.expanded ? 'down' : 'right'\"\n            [attr.title]=\"expand.expanded ? commonStrings.keys.collapse : commonStrings.keys.expand\"\n          ></clr-icon>\n        </button>\n        } @else {\n        <clr-spinner clrSmall>{{ commonStrings.keys.loading }}</clr-spinner>\n        } }\n      </div>\n      } @if (detailService.enabled) {\n      <div class=\"datagrid-detail-caret datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        @if (!detailHidden) {\n        <button\n          tabindex=\"-1\"\n          (click)=\"openDetails($event, detailButton)\"\n          type=\"button\"\n          #detailButton\n          class=\"datagrid-detail-caret-button\"\n          [disabled]=\"detailDisabled\"\n          [class.is-open]=\"detailService.isRowOpen(item)\"\n          [attr.aria-label]=\"detailService.isRowOpen(item) ? clrDgDetailCloseLabel : clrDgDetailOpenLabel\"\n          [attr.aria-expanded]=\"detailService.isRowOpen(item)\"\n          [attr.aria-controls]=\"detailService.id\"\n          aria-haspopup=\"dialog\"\n        >\n          <clr-icon\n            shape=\"angle-double\"\n            [direction]=\"detailService.isRowOpen(item) ? 'left' : 'right'\"\n            class=\"datagrid-detail-caret-icon\"\n            [attr.title]=\"detailService.isRowOpen(item) ? commonStrings.keys.close: commonStrings.keys.open\"\n          ></clr-icon>\n        </button>\n        }\n      </div>\n      }\n    </ng-container>\n  </div>\n  <div\n    class=\"datagrid-row-scrollable\"\n    [ngClass]=\"{'is-replaced': replaced && expanded}\"\n    [clrExpandableAnimation]=\"expandAnimationTrigger\"\n  >\n    <div class=\"datagrid-scrolling-cells\">\n      <div class=\"datagrid-pinned-cells\">\n        <ng-container #pinnedCells></ng-container>\n      </div>\n      <ng-content select=\"clr-dg-cell\"></ng-content>\n      <ng-container #scrollableCells></ng-container>\n    </div>\n\n    @if (!expand.loading) {\n    <ng-template [ngTemplateOutlet]=\"detail\"></ng-template>\n    }\n  </div>\n</div>\n<!--\nWe need the \"project into template\" hacks because we need this in 2 different places\ndepending on whether the details replace the row or not.\n-->\n<ng-template #detail>\n  <ng-content select=\"clr-dg-row-detail\"></ng-content>\n</ng-template>\n\n<ng-container #calculatedCells></ng-container>\n\n<ng-template #fixedCellTemplate>\n  <div class=\"datagrid-fixed-column datagrid-cell\" role=\"gridcell\"></div>\n</ng-template>\n",
 			dependencies: [
 				{
 					kind: "directive",
@@ -5380,7 +5545,7 @@ var ClrDatagridRow = class ClrDatagridRow {
 					selector: ".datagrid-select"
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -5397,6 +5562,7 @@ i0.ɵɵngDeclareClassMetadata({
 				"[class.datagrid-row]": "true",
 				"[class.datagrid-row-skeleton]": "skeletonLoading",
 				"[class.datagrid-selected]": "selected",
+				"[class.datagrid-row-replaced]": "replaced",
 				"[attr.aria-owns]": "id",
 				role: "rowgroup"
 			},
@@ -5416,8 +5582,8 @@ i0.ɵɵngDeclareClassMetadata({
 				}
 			],
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n@let treeNode = _tree?.node;\n<div\n  role=\"row\"\n  [id]=\"id\"\n  class=\"datagrid-row-master datagrid-row-flex\"\n  (mousedown)=\"clearRanges($event)\"\n  (click)=\"selectRow(!selected, $event)\"\n  [class.datagrid-row-clickable]=\"selection.rowSelectionMode\"\n  [class.datagrid-row-detail-open]=\"detailService.isRowOpen(item)\"\n  [attr.aria-level]=\"treeNode?.level\"\n  [attr.aria-expanded]=\"treeNode?.expandable ? treeNode.expanded : null\"\n  [attr.aria-posinset]=\"treeNode && tree ? tree.posInSet(treeNode) : null\"\n  [attr.aria-setsize]=\"treeNode && tree ? tree.setSize(treeNode) : null\"\n  [attr.aria-busy]=\"(treeNode?.loading && treeNode.expanded) || null\"\n>\n  <div class=\"datagrid-row-sticky\">\n    <!-- Sticky elements here -->\n    <ng-container #stickyCells>\n      @if (selection.selectionType === SELECTION_TYPE.Multi) {\n      <div\n        class=\"datagrid-select datagrid-fixed-column datagrid-cell\"\n        [ngClass]=\"{ 'clr-form-control-disabled': !clrDgSelectable }\"\n        role=\"gridcell\"\n      >\n        <div class=\"clr-checkbox-wrapper\">\n          <input\n            tabindex=\"-1\"\n            type=\"checkbox\"\n            [ngModel]=\"selected\"\n            (ngModelChange)=\"toggle($event)\"\n            [indeterminate]=\"treeIndeterminate\"\n            [id]=\"checkboxId\"\n            [disabled]=\"!clrDgSelectable\"\n            [attr.aria-disabled]=\"clrDgSelectable ? null : true\"\n          />\n          <!-- Usage of class clr-col-null here prevents clr-col-* classes from being added when a datagrid is wrapped inside clrForm -->\n          <label [for]=\"checkboxId\" class=\"clr-control-label clr-col-null\" (click)=\"clearRanges($event)\">\n            <span class=\"clr-sr-only\">{{clrDgRowSelectionLabel || commonStrings.keys.select}}</span>\n          </label>\n        </div>\n      </div>\n      } @if (selection.selectionType === SELECTION_TYPE.Single) {\n      <div\n        class=\"datagrid-select datagrid-fixed-column datagrid-cell\"\n        [ngClass]=\"{ 'clr-form-control-disabled': !clrDgSelectable }\"\n        role=\"gridcell\"\n      >\n        <clr-radio-wrapper>\n          <input\n            tabindex=\"-1\"\n            type=\"radio\"\n            clrRadio\n            clrDgSingleSelectionRadio\n            [clrDgIdentityFn]=\"identifyBy\"\n            [id]=\"radioId\"\n            [name]=\"selection.id + '-radio'\"\n            [value]=\"item\"\n            [ngModel]=\"selection.currentSingle\"\n            (ngModelChange)=\"selection.current = [$event]\"\n            [disabled]=\"!clrDgSelectable\"\n            [attr.aria-disabled]=\"clrDgSelectable ? null : true\"\n          />\n          <label class=\"clr-control-label clr-col-null\" [for]=\"radioId\">\n            <span class=\"clr-sr-only\">{{ clrDgRowSelectionLabel || commonStrings.keys.select }}</span>\n          </label>\n        </clr-radio-wrapper>\n      </div>\n      } @if (rowActionService.hasActionableRow) {\n      <div class=\"datagrid-row-actions datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        <ng-content select=\"clr-dg-action-overflow\"></ng-content>\n      </div>\n      } @if (globalExpandable.hasExpandableRow) {\n      <div class=\"datagrid-expandable-caret datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        @if (expand.expandable) { @if (!expand.loading) {\n        <button\n          tabindex=\"-1\"\n          (click)=\"toggleExpand($event)\"\n          type=\"button\"\n          class=\"datagrid-expandable-caret-button\"\n          [attr.aria-expanded]=\"expand.expanded\"\n          [attr.aria-label]=\"expand.expanded ? clrDgDetailCloseLabel : clrDgDetailOpenLabel\"\n          [attr.aria-controls]=\"expand.hasExpandTemplate && !expand.expanded ? null : expandableId\"\n        >\n          <clr-icon\n            shape=\"angle\"\n            class=\"datagrid-expandable-caret-icon\"\n            [direction]=\"expand.expanded ? 'down' : 'right'\"\n            [attr.title]=\"expand.expanded ? commonStrings.keys.collapse : commonStrings.keys.expand\"\n          ></clr-icon>\n        </button>\n        } @else {\n        <clr-spinner clrSmall>{{ commonStrings.keys.loading }}</clr-spinner>\n        } }\n      </div>\n      } @if (detailService.enabled) {\n      <div class=\"datagrid-detail-caret datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        @if (!detailHidden) {\n        <button\n          tabindex=\"-1\"\n          (click)=\"openDetails($event, detailButton)\"\n          type=\"button\"\n          #detailButton\n          class=\"datagrid-detail-caret-button\"\n          [disabled]=\"detailDisabled\"\n          [class.is-open]=\"detailService.isRowOpen(item)\"\n          [attr.aria-label]=\"detailService.isRowOpen(item) ? clrDgDetailCloseLabel : clrDgDetailOpenLabel\"\n          [attr.aria-expanded]=\"detailService.isRowOpen(item)\"\n          [attr.aria-controls]=\"detailService.id\"\n          aria-haspopup=\"dialog\"\n        >\n          <clr-icon\n            shape=\"angle-double\"\n            [direction]=\"detailService.isRowOpen(item) ? 'left' : 'right'\"\n            class=\"datagrid-detail-caret-icon\"\n            [attr.title]=\"detailService.isRowOpen(item) ? commonStrings.keys.close: commonStrings.keys.open\"\n          ></clr-icon>\n        </button>\n        }\n      </div>\n      }\n    </ng-container>\n  </div>\n  <div\n    class=\"datagrid-row-scrollable\"\n    [ngClass]=\"{'is-replaced': replaced && expanded}\"\n    [clrExpandableAnimation]=\"expandAnimationTrigger\"\n  >\n    <div class=\"datagrid-scrolling-cells\">\n      <div class=\"datagrid-pinned-cells\">\n        <ng-container #pinnedCells></ng-container>\n      </div>\n      <ng-content select=\"clr-dg-cell\"></ng-content>\n      <ng-container #scrollableCells></ng-container>\n    </div>\n\n    @if (!expand.loading) {\n    <ng-template [ngTemplateOutlet]=\"detail\"></ng-template>\n    }\n  </div>\n</div>\n<!--\nWe need the \"project into template\" hacks because we need this in 2 different places\ndepending on whether the details replace the row or not.\n-->\n<ng-template #detail>\n  <ng-content select=\"clr-dg-row-detail\"></ng-content>\n</ng-template>\n\n<ng-container #calculatedCells></ng-container>\n\n<ng-template #fixedCellTemplate>\n  <div class=\"datagrid-fixed-column datagrid-cell\" role=\"gridcell\"></div>\n</ng-template>\n"
+			changeDetection: ChangeDetectionStrategy.OnPush,
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n@let treeNode = _tree?.node;\n<div\n  role=\"row\"\n  [id]=\"id\"\n  class=\"datagrid-row-master datagrid-row-flex\"\n  (mousedown)=\"clearRanges($event)\"\n  (click)=\"selectRow(!selected, $event)\"\n  [class.datagrid-row-clickable]=\"selection.rowSelectionMode\"\n  [class.datagrid-row-detail-open]=\"detailService.isRowOpen(item)\"\n  [attr.aria-level]=\"treeNode?.level\"\n  [attr.aria-expanded]=\"treeNode?.expandable ? treeNode.expanded() : null\"\n  [attr.aria-posinset]=\"treeNode && tree ? tree.posInSet(treeNode) : null\"\n  [attr.aria-setsize]=\"treeNode && tree ? tree.setSize(treeNode) : null\"\n  [attr.aria-busy]=\"(treeNode?.loading && treeNode.expanded()) || null\"\n>\n  <div class=\"datagrid-row-sticky\">\n    <!-- Sticky elements here -->\n    <ng-container #stickyCells>\n      @if (selection.selectionType === SELECTION_TYPE.Multi) {\n      <div\n        class=\"datagrid-select datagrid-fixed-column datagrid-cell\"\n        [ngClass]=\"{ 'clr-form-control-disabled': !clrDgSelectable }\"\n        role=\"gridcell\"\n      >\n        <div class=\"clr-checkbox-wrapper\">\n          <input\n            tabindex=\"-1\"\n            type=\"checkbox\"\n            [ngModel]=\"selected\"\n            (ngModelChange)=\"toggle($event)\"\n            [indeterminate]=\"treeIndeterminate\"\n            [id]=\"checkboxId\"\n            [disabled]=\"!clrDgSelectable\"\n            [attr.aria-disabled]=\"clrDgSelectable ? null : true\"\n          />\n          <!-- Usage of class clr-col-null here prevents clr-col-* classes from being added when a datagrid is wrapped inside clrForm -->\n          <label [for]=\"checkboxId\" class=\"clr-control-label clr-col-null\" (click)=\"clearRanges($event)\">\n            <span class=\"clr-sr-only\">{{clrDgRowSelectionLabel || commonStrings.keys.select}}</span>\n          </label>\n        </div>\n      </div>\n      } @if (selection.selectionType === SELECTION_TYPE.Single) {\n      <div\n        class=\"datagrid-select datagrid-fixed-column datagrid-cell\"\n        [ngClass]=\"{ 'clr-form-control-disabled': !clrDgSelectable }\"\n        role=\"gridcell\"\n      >\n        <clr-radio-wrapper>\n          <input\n            tabindex=\"-1\"\n            type=\"radio\"\n            clrRadio\n            clrDgSingleSelectionRadio\n            [clrDgIdentityFn]=\"identifyBy\"\n            [id]=\"radioId\"\n            [name]=\"selection.id + '-radio'\"\n            [value]=\"item\"\n            [ngModel]=\"selection.currentSingle\"\n            (ngModelChange)=\"selection.current = [$event]\"\n            [disabled]=\"!clrDgSelectable\"\n            [attr.aria-disabled]=\"clrDgSelectable ? null : true\"\n          />\n          <label class=\"clr-control-label clr-col-null\" [for]=\"radioId\">\n            <span class=\"clr-sr-only\">{{ clrDgRowSelectionLabel || commonStrings.keys.select }}</span>\n          </label>\n        </clr-radio-wrapper>\n      </div>\n      } @if (rowActionService.hasActionableRow) {\n      <div class=\"datagrid-row-actions datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        <ng-content select=\"clr-dg-action-overflow\"></ng-content>\n      </div>\n      } @if (globalExpandable.hasExpandableRow) {\n      <div class=\"datagrid-expandable-caret datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        @if (expand.expandable) { @if (!expand.loading) {\n        <button\n          tabindex=\"-1\"\n          (click)=\"toggleExpand($event)\"\n          type=\"button\"\n          class=\"datagrid-expandable-caret-button\"\n          [attr.aria-expanded]=\"expand.expanded\"\n          [attr.aria-label]=\"expand.expanded ? clrDgDetailCloseLabel : clrDgDetailOpenLabel\"\n          [attr.aria-controls]=\"expand.hasExpandTemplate && !expand.expanded ? null : expandableId\"\n        >\n          <clr-icon\n            shape=\"angle\"\n            class=\"datagrid-expandable-caret-icon\"\n            [direction]=\"expand.expanded ? 'down' : 'right'\"\n            [attr.title]=\"expand.expanded ? commonStrings.keys.collapse : commonStrings.keys.expand\"\n          ></clr-icon>\n        </button>\n        } @else {\n        <clr-spinner clrSmall>{{ commonStrings.keys.loading }}</clr-spinner>\n        } }\n      </div>\n      } @if (detailService.enabled) {\n      <div class=\"datagrid-detail-caret datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        @if (!detailHidden) {\n        <button\n          tabindex=\"-1\"\n          (click)=\"openDetails($event, detailButton)\"\n          type=\"button\"\n          #detailButton\n          class=\"datagrid-detail-caret-button\"\n          [disabled]=\"detailDisabled\"\n          [class.is-open]=\"detailService.isRowOpen(item)\"\n          [attr.aria-label]=\"detailService.isRowOpen(item) ? clrDgDetailCloseLabel : clrDgDetailOpenLabel\"\n          [attr.aria-expanded]=\"detailService.isRowOpen(item)\"\n          [attr.aria-controls]=\"detailService.id\"\n          aria-haspopup=\"dialog\"\n        >\n          <clr-icon\n            shape=\"angle-double\"\n            [direction]=\"detailService.isRowOpen(item) ? 'left' : 'right'\"\n            class=\"datagrid-detail-caret-icon\"\n            [attr.title]=\"detailService.isRowOpen(item) ? commonStrings.keys.close: commonStrings.keys.open\"\n          ></clr-icon>\n        </button>\n        }\n      </div>\n      }\n    </ng-container>\n  </div>\n  <div\n    class=\"datagrid-row-scrollable\"\n    [ngClass]=\"{'is-replaced': replaced && expanded}\"\n    [clrExpandableAnimation]=\"expandAnimationTrigger\"\n  >\n    <div class=\"datagrid-scrolling-cells\">\n      <div class=\"datagrid-pinned-cells\">\n        <ng-container #pinnedCells></ng-container>\n      </div>\n      <ng-content select=\"clr-dg-cell\"></ng-content>\n      <ng-container #scrollableCells></ng-container>\n    </div>\n\n    @if (!expand.loading) {\n    <ng-template [ngTemplateOutlet]=\"detail\"></ng-template>\n    }\n  </div>\n</div>\n<!--\nWe need the \"project into template\" hacks because we need this in 2 different places\ndepending on whether the details replace the row or not.\n-->\n<ng-template #detail>\n  <ng-content select=\"clr-dg-row-detail\"></ng-content>\n</ng-template>\n\n<ng-container #calculatedCells></ng-container>\n\n<ng-template #fixedCellTemplate>\n  <div class=\"datagrid-fixed-column datagrid-cell\" role=\"gridcell\"></div>\n</ng-template>\n"
 		}]
 	}],
 	ctorParameters: () => [
@@ -5443,7 +5609,6 @@ i0.ɵɵngDeclareClassMetadata({
 			decorators: [{ type: Optional }]
 		},
 		{ type: ViewContainerRef },
-		{ type: Renderer2 },
 		{ type: ElementRef },
 		{ type: ClrCommonStringsService },
 		{
@@ -5470,18 +5635,6 @@ i0.ɵɵngDeclareClassMetadata({
 		expandedChange: [{
 			type: Output,
 			args: ["clrDgExpandedChange"]
-		}],
-		detailDisabled: [{
-			type: Input,
-			args: ["clrDgDetailDisabled"]
-		}],
-		detailHidden: [{
-			type: Input,
-			args: ["clrDgDetailHidden"]
-		}],
-		skeletonLoading: [{
-			type: Input,
-			args: ["clrDgSkeletonLoading"]
 		}],
 		treeExpandable: [{
 			type: Input,
@@ -5521,6 +5674,18 @@ i0.ɵɵngDeclareClassMetadata({
 		_fixedCellTemplate: [{
 			type: ViewChild,
 			args: ["fixedCellTemplate"]
+		}],
+		detailDisabled: [{
+			type: Input,
+			args: ["clrDgDetailDisabled"]
+		}],
+		detailHidden: [{
+			type: Input,
+			args: ["clrDgDetailHidden"]
+		}],
+		skeletonLoading: [{
+			type: Input,
+			args: ["clrDgSkeletonLoading"]
 		}],
 		item: [{
 			type: Input,
@@ -5564,6 +5729,7 @@ var ClrDatagridVirtualScrollDirective = class ClrDatagridVirtualScrollDirective 
 		this._minBufferPx = 200;
 		this._maxBufferPx = 400;
 		this.shouldUpdateAriaRowIndexes = false;
+		this.virtualScrollViewport = signal(void 0, ...ngDevMode ? [{ debugName: "virtualScrollViewport" }] : /* istanbul ignore next */ []);
 		this.subscriptions = [];
 		this.topIndex = 0;
 		this.cdkInjectors = [];
@@ -5589,7 +5755,7 @@ var ClrDatagridVirtualScrollDirective = class ClrDatagridVirtualScrollDirective 
 		this.virtualScrollStrategy = new FixedSizeVirtualScrollStrategy(this.itemSize, this.minBufferPx, this.maxBufferPx);
 	}
 	get totalContentHeight() {
-		return this.virtualScrollViewport?._totalContentHeight() || "";
+		return this.virtualScrollViewport()?._totalContentHeight() || "";
 	}
 	get cdkVirtualForOf() {
 		return this.cdkVirtualForInputs.cdkVirtualForOf;
@@ -5654,10 +5820,12 @@ var ClrDatagridVirtualScrollDirective = class ClrDatagridVirtualScrollDirective 
 		this._totalItems = value;
 	}
 	ngAfterViewInit() {
-		runInInjectionContext(this.injector, () => {
-			this.virtualScrollViewport = this.createCdkVirtualScrollViewport(this.datagrid.contentWrapper, this.datagrid.rowsWrapper, this.changeDetectorRef, this.ngZone, this.renderer2, this.virtualScrollStrategy, this.directionality, this.scrollDispatcher, this.viewportRuler, null);
-			this.cdkVirtualFor = this.createCdkVirtualForOfDirective(this.viewContainerRef, this.templateRef, this.iterableDiffers, this.virtualScrollViewport, this.ngZone);
-			this.virtualScrollViewport.ngOnInit();
+		const viewport = runInInjectionContext(this.injector, () => {
+			const scrollViewport = this.createCdkVirtualScrollViewport(this.datagrid.contentWrapper, this.datagrid.rowsWrapper, this.changeDetectorRef, this.ngZone, this.renderer2, this.virtualScrollStrategy, this.directionality, this.scrollDispatcher, this.viewportRuler, null);
+			this.virtualScrollViewport.set(scrollViewport);
+			this.cdkVirtualFor = this.createCdkVirtualForOfDirective(this.viewContainerRef, this.templateRef, this.iterableDiffers, scrollViewport, this.ngZone);
+			scrollViewport.ngOnInit();
+			return scrollViewport;
 		});
 		this.gridRoleElement = this.datagridElementRef.nativeElement.querySelector("[role=\"grid\"], [role=\"treegrid\"]");
 		this.updateCdkVirtualForInputs();
@@ -5666,9 +5834,9 @@ var ClrDatagridVirtualScrollDirective = class ClrDatagridVirtualScrollDirective 
 			this.shouldUpdateAriaRowIndexes = true;
 		}), this.cdkVirtualFor.dataStream.subscribe((data) => {
 			this.updateAriaRowCount(data.length);
-		}), this.virtualScrollViewport.scrolledIndexChange.subscribe((index) => {
+		}), viewport.scrolledIndexChange.subscribe((index) => {
 			this.topIndex = index;
-		}), this.virtualScrollViewport.renderedRangeStream.subscribe((renderedRange) => {
+		}), viewport.renderedRangeStream.subscribe((renderedRange) => {
 			this.renderedRangeChange.emit(renderedRange);
 			this.shouldUpdateAriaRowIndexes = true;
 		}), this.datagrid.refresh.subscribe((datagridState) => {
@@ -5700,7 +5868,7 @@ var ClrDatagridVirtualScrollDirective = class ClrDatagridVirtualScrollDirective 
 		this.scrollToIndex(this.topIndex + offset, behavior);
 	}
 	scrollToIndex(index, behavior = "auto") {
-		this.virtualScrollViewport?.scrollToIndex(index, behavior);
+		this.virtualScrollViewport()?.scrollToIndex(index, behavior);
 	}
 	updateDataRange(skip, data) {
 		let items = this.cdkVirtualForOf;
@@ -6098,8 +6266,8 @@ var DatagridRowRenderer = class DatagridRowRenderer {
 		this.subscriptions.forEach((sub) => sub.unsubscribe());
 	}
 	setCellsState() {
-		if (this.cells.length === this.columnsService.columns.length) this.cells.forEach((cell, index) => {
-			if (this.columnsService.columns[index]) cell.resetState(this.columnsService.columns[index].value);
+		if (this.cells.length === this.columnsService.columns().length) this.cells.forEach((cell, index) => {
+			if (this.columnsService.columns()[index]) cell.resetState(this.columnsService.columns()[index].value);
 		});
 	}
 	addDetachedRowsColumnStateChangesListener() {
@@ -6168,22 +6336,24 @@ var ClrDatagrid = class ClrDatagrid {
 		this.keyNavigation = keyNavigation;
 		this.zone = zone;
 		this.columnsService = columnsService;
-		this.loadingMoreItems = false;
-		this.clrDgSingleSelectionAriaLabel = this.commonStrings.keys.singleSelectionAriaLabel;
-		this.clrDgSingleActionableAriaLabel = this.commonStrings.keys.singleActionableAriaLabel;
-		this.clrDetailExpandableAriaLabel = this.commonStrings.keys.detailExpandableAriaLabel;
 		this.clrDgDisablePageFocus = false;
 		this.selectedChanged = new EventEmitter(false);
 		this.refresh = new EventEmitter(false);
-		this.customSelectAllEnabled = false;
-		this.selectAllDisabled = false;
 		this.customSelectAll = new EventEmitter();
+		this._virtualScroll = contentChildren(forwardRef(() => ClrDatagridVirtualScrollDirective), ...ngDevMode ? [{ debugName: "_virtualScroll" }] : /* istanbul ignore next */ []);
+		this.placeholder = contentChild(ClrDatagridPlaceholder, ...ngDevMode ? [{ debugName: "placeholder" }] : /* istanbul ignore next */ []);
 		this.SELECTION_TYPE = SelectionType;
 		this.tree = inject(DatagridTreeService);
 		this._subscriptions = [];
 		this.focusToRestore = null;
 		this._virtualScrollSubscriptions = [];
 		this.fixedColumnViews = [];
+		this._loadingMoreItems = signal(false, ...ngDevMode ? [{ debugName: "_loadingMoreItems" }] : /* istanbul ignore next */ []);
+		this._singleSelectionAriaLabel = signal(void 0, ...ngDevMode ? [{ debugName: "_singleSelectionAriaLabel" }] : /* istanbul ignore next */ []);
+		this._singleActionableAriaLabel = signal(void 0, ...ngDevMode ? [{ debugName: "_singleActionableAriaLabel" }] : /* istanbul ignore next */ []);
+		this._detailExpandableAriaLabel = signal(void 0, ...ngDevMode ? [{ debugName: "_detailExpandableAriaLabel" }] : /* istanbul ignore next */ []);
+		this._customSelectAllEnabled = signal(false, ...ngDevMode ? [{ debugName: "_customSelectAllEnabled" }] : /* istanbul ignore next */ []);
+		this._selectAllDisabled = signal(false, ...ngDevMode ? [{ debugName: "_selectAllDisabled" }] : /* istanbul ignore next */ []);
 		this.cachedRowsHeight = 0;
 		this.cachedContentHeight = 0;
 		this.resizeObserver = new ResizeObserver((entries) => {
@@ -6195,6 +6365,43 @@ var ClrDatagrid = class ClrDatagrid {
 		const datagridId = uniqueIdFactory();
 		this.selectAllId = "clr-dg-select-all-" + datagridId;
 		detailService.id = datagridId;
+		afterRenderEffect(() => this.toggleVirtualScrollSubscriptions());
+	}
+	get loadingMoreItems() {
+		return this._loadingMoreItems();
+	}
+	set loadingMoreItems(value) {
+		this._loadingMoreItems.set(value);
+	}
+	get clrDgSingleSelectionAriaLabel() {
+		return this._singleSelectionAriaLabel() ?? this.commonStrings.keys.singleSelectionAriaLabel;
+	}
+	set clrDgSingleSelectionAriaLabel(label) {
+		this._singleSelectionAriaLabel.set(label);
+	}
+	get clrDgSingleActionableAriaLabel() {
+		return this._singleActionableAriaLabel() ?? this.commonStrings.keys.singleActionableAriaLabel;
+	}
+	set clrDgSingleActionableAriaLabel(label) {
+		this._singleActionableAriaLabel.set(label);
+	}
+	get clrDetailExpandableAriaLabel() {
+		return this._detailExpandableAriaLabel() ?? this.commonStrings.keys.detailExpandableAriaLabel;
+	}
+	set clrDetailExpandableAriaLabel(label) {
+		this._detailExpandableAriaLabel.set(label);
+	}
+	get customSelectAllEnabled() {
+		return this._customSelectAllEnabled();
+	}
+	set customSelectAllEnabled(value) {
+		this._customSelectAllEnabled.set(value);
+	}
+	get selectAllDisabled() {
+		return this._selectAllDisabled();
+	}
+	set selectAllDisabled(value) {
+		this._selectAllDisabled.set(value);
 	}
 	get loading() {
 		return this.items.loading;
@@ -6231,7 +6438,7 @@ var ClrDatagrid = class ClrDatagrid {
 		else this.selection.toggleAll();
 	}
 	get virtualScroll() {
-		return this._virtualScroll?.get(0);
+		return this._virtualScroll()[0];
 	}
 	get isDetailOverlay() {
 		return this.detailService.detailWidth === 100;
@@ -6241,8 +6448,6 @@ var ClrDatagrid = class ClrDatagrid {
 		const rowItemsChanges = this.rows.changes.pipe(switchMap((rows) => merge(of(rows.map((row) => row.item)), combineLatest(rows.map((row) => row.itemChanges)).pipe(debounceTime(0)))));
 		this._subscriptions.push(rowItemsChanges.subscribe((all) => {
 			if (!this.items.smart) this.items.all = all;
-		}), this._virtualScroll.changes.subscribe(() => {
-			this.toggleVirtualScrollSubscriptions();
 		}), this.rows.changes.subscribe(() => {
 			for (let i = this._displayedRows.length - 1; i >= 0; i--) {
 				const view = this._displayedRows.get(i);
@@ -6314,7 +6519,6 @@ var ClrDatagrid = class ClrDatagrid {
 				});
 			}
 		}));
-		if (this.virtualScroll) this.toggleVirtualScrollSubscriptions();
 		this.zone.runOutsideAngular(() => {
 			this._subscriptions.push(fromEvent(this.document.body, "keydown").subscribe((event) => {
 				if (event.key === "Shift") this.selection.shiftPressed = true;
@@ -6468,11 +6672,11 @@ var ClrDatagrid = class ClrDatagrid {
 			isStandalone: false,
 			selector: "clr-datagrid",
 			inputs: {
+				clrDgDisablePageFocus: "clrDgDisablePageFocus",
 				loadingMoreItems: ["clrLoadingMoreItems", "loadingMoreItems"],
 				clrDgSingleSelectionAriaLabel: "clrDgSingleSelectionAriaLabel",
 				clrDgSingleActionableAriaLabel: "clrDgSingleActionableAriaLabel",
 				clrDetailExpandableAriaLabel: "clrDetailExpandableAriaLabel",
-				clrDgDisablePageFocus: "clrDgDisablePageFocus",
 				customSelectAllEnabled: ["clrDgCustomSelectAllEnabled", "customSelectAllEnabled"],
 				selectAllDisabled: ["clrDgSelectAllDisabled", "selectAllDisabled"],
 				loading: ["clrDgLoading", "loading"],
@@ -6517,20 +6721,22 @@ var ClrDatagrid = class ClrDatagrid {
 			],
 			queries: [
 				{
-					propertyName: "iterator",
-					first: true,
-					predicate: ClrDatagridItems,
-					descendants: true
+					propertyName: "_virtualScroll",
+					predicate: i0.forwardRef(() => ClrDatagridVirtualScrollDirective),
+					isSignal: true
 				},
 				{
 					propertyName: "placeholder",
 					first: true,
 					predicate: ClrDatagridPlaceholder,
-					descendants: true
+					descendants: true,
+					isSignal: true
 				},
 				{
-					propertyName: "_virtualScroll",
-					predicate: i0.forwardRef(() => ClrDatagridVirtualScrollDirective)
+					propertyName: "iterator",
+					first: true,
+					predicate: ClrDatagridItems,
+					descendants: true
 				},
 				{
 					propertyName: "columns",
@@ -6648,7 +6854,7 @@ var ClrDatagrid = class ClrDatagrid {
 				}
 			],
 			ngImport: i0,
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<ng-content select=\"clr-dg-action-bar\"></ng-content>\n<div class=\"datagrid-outer-wrapper\">\n  <div class=\"datagrid-inner-wrapper\">\n    <div class=\"datagrid\" #datagrid [attr.aria-hidden]=\"detailService.isOpen ? true : null\">\n      <div class=\"datagrid-table-wrapper\">\n        <div [attr.role]=\"tree.enabled() ? 'treegrid' : 'grid'\" class=\"datagrid-table\" tabindex=\"-1\" #datagridTable>\n          <div role=\"rowgroup\" class=\"datagrid-header\" #datagridHeader>\n            <div role=\"row\" class=\"datagrid-row\">\n              <div class=\"datagrid-row-master datagrid-row-flex\">\n                <div class=\"datagrid-row-sticky\" #rowControls>\n                  <!--header for datagrid where you can select multiple rows -->\n                  @if (selection.selectionType === SELECTION_TYPE.Multi) {\n                  <div\n                    #stickyHeader\n                    role=\"columnheader\"\n                    class=\"datagrid-column datagrid-select datagrid-fixed-column\"\n                    (keydown.space)=\"toggleAllSelected($event)\"\n                  >\n                    @if (!virtualScroll || customSelectAllEnabled) {\n                    <div class=\"clr-checkbox-wrapper\">\n                      <!-- We need to move focus and space-key handling to the parent because of keyboard arrow key navigation,\n                          which is not able to transfer focus directly on the input when focused with the tab key -->\n                      <input\n                        #selectAllCheckbox\n                        type=\"checkbox\"\n                        [id]=\"selectAllId\"\n                        [(ngModel)]=\"allSelected\"\n                        [attr.aria-label]=\"commonStrings.keys.selectAll\"\n                        tabindex=\"-1\"\n                        [attr.disabled]=\"selectAllDisabled ? true : null\"\n                      />\n                      <!-- Usage of class clr-col-null here prevents clr-col-* classes from being added when a datagrid is wrapped inside clrForm -->\n                      <label [for]=\"selectAllId\" class=\"clr-control-label clr-col-null\">\n                        <span class=\"clr-sr-only\">{{commonStrings.keys.selectAll}}</span>\n                      </label>\n                    </div>\n                    }\n                    <div class=\"datagrid-column-separator\"></div>\n                  </div>\n                  }\n                  <!-- header for datagrid where you can select one row only -->\n                  @if (selection.selectionType === SELECTION_TYPE.Single) {\n                  <div #stickyHeader role=\"columnheader\" class=\"datagrid-column datagrid-select datagrid-fixed-column\">\n                    <div class=\"clr-sr-only\">{{clrDgSingleSelectionAriaLabel}}</div>\n                    <div class=\"datagrid-column-separator\"></div>\n                  </div>\n                  }\n                  <!-- header for single row action; only displayType if we have at least one actionable row in datagrid -->\n                  @if (rowActionService.hasActionableRow) {\n                  <div\n                    #stickyHeader\n                    role=\"columnheader\"\n                    class=\"datagrid-column datagrid-row-actions datagrid-fixed-column\"\n                  >\n                    <div class=\"clr-sr-only\">{{clrDgSingleActionableAriaLabel}}</div>\n                    <div class=\"datagrid-column-separator\"></div>\n                  </div>\n                  }\n                  <!-- header for carets; only displayType if we have at least one expandable row in datagrid -->\n                  @if (expandableRows.hasExpandableRow || detailService.enabled) {\n                  <div\n                    #stickyHeader\n                    role=\"columnheader\"\n                    class=\"datagrid-column datagrid-expandable-caret datagrid-fixed-column\"\n                  >\n                    <div class=\"clr-sr-only\">{{clrDetailExpandableAriaLabel}}</div>\n                    <div class=\"datagrid-column-separator\"></div>\n                  </div>\n                  }\n                </div>\n                <div class=\"datagrid-row-scrollable\">\n                  <div class=\"datagrid-pinned-cells\">\n                    <ng-container #projectedStickyColumns></ng-container>\n                  </div>\n                  <ng-container #projectedDisplayColumns></ng-container>\n                </div>\n                @if (virtualScroll) {\n                <div class=\"datagrid-row-sticky datagrid-row-sticky-scroll\">\n                  <div class=\"datagrid-column\"></div>\n                </div>\n                }\n              </div>\n            </div>\n          </div>\n\n          <div class=\"datagrid-content\" [class.datagrid-content-virtual]=\"virtualScroll\" #contentWrapper>\n            @if (virtualScroll) {\n            <div class=\"datagrid-content-virtual-spacer\" [style.height]=\"virtualScroll?.totalContentHeight\"></div>\n            }\n            <div role=\"presentation\" #rowsWrapper class=\"datagrid-rows\">\n              @if (loadingMoreItems) {\n              <clr-dg-row class=\"datagrid-row-loading\">\n                <clr-dg-cell>\n                  <clr-spinner clrMedium></clr-spinner>\n                  <span>{{ commonStrings.keys.loading }}</span>\n                </clr-dg-cell>\n              </clr-dg-row>\n              }\n\n              <ng-container #displayedRows></ng-container>\n\n              @if (loadingMoreItems) {\n              <clr-dg-row class=\"datagrid-row-loading\">\n                <clr-dg-cell>\n                  <clr-spinner clrMedium></clr-spinner>\n                  <span>{{ commonStrings.keys.loading }}</span>\n                </clr-dg-cell>\n              </clr-dg-row>\n              }\n\n              <!-- Custom placeholder overrides the default empty one -->\n              <ng-content select=\"clr-dg-placeholder\"></ng-content>\n              @if (!placeholder) {\n              <clr-dg-placeholder></clr-dg-placeholder>\n              }\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n    <ng-content select=\"clr-dg-footer\"></ng-content>\n    @if (loading) {\n    <div class=\"datagrid-spinner\">\n      <clr-spinner clrMedium>Loading</clr-spinner>\n    </div>\n    }\n  </div>\n  <ng-content select=\"[clrIfDetail],clr-dg-detail\"></ng-content>\n</div>\n\n<div class=\"datagrid-calculation-table\">\n  <div class=\"datagrid-calculation-header\">\n    <ng-container #projectedCalculationColumns></ng-container>\n  </div>\n  <ng-container #calculationRows></ng-container>\n</div>\n\n<ng-template #fixedColumnTemplate>\n  <div class=\"datagrid-column datagrid-fixed-column\"></div>\n</ng-template>\n",
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<ng-content select=\"clr-dg-action-bar\"></ng-content>\n<div class=\"datagrid-outer-wrapper\">\n  <div class=\"datagrid-inner-wrapper\">\n    <div class=\"datagrid\" #datagrid [attr.aria-hidden]=\"detailService.isOpen ? true : null\">\n      <div class=\"datagrid-table-wrapper\">\n        <div [attr.role]=\"tree.enabled() ? 'treegrid' : 'grid'\" class=\"datagrid-table\" tabindex=\"-1\" #datagridTable>\n          <div role=\"rowgroup\" class=\"datagrid-header\" #datagridHeader>\n            <div role=\"row\" class=\"datagrid-row\">\n              <div class=\"datagrid-row-master datagrid-row-flex\">\n                <div class=\"datagrid-row-sticky\" #rowControls>\n                  <!--header for datagrid where you can select multiple rows -->\n                  @if (selection.selectionType === SELECTION_TYPE.Multi) {\n                  <div\n                    #stickyHeader\n                    role=\"columnheader\"\n                    class=\"datagrid-column datagrid-select datagrid-fixed-column\"\n                    (keydown.space)=\"toggleAllSelected($event)\"\n                  >\n                    @if (!virtualScroll || customSelectAllEnabled) {\n                    <div class=\"clr-checkbox-wrapper\">\n                      <!-- We need to move focus and space-key handling to the parent because of keyboard arrow key navigation,\n                          which is not able to transfer focus directly on the input when focused with the tab key -->\n                      <input\n                        #selectAllCheckbox\n                        type=\"checkbox\"\n                        [id]=\"selectAllId\"\n                        [(ngModel)]=\"allSelected\"\n                        [attr.aria-label]=\"commonStrings.keys.selectAll\"\n                        tabindex=\"-1\"\n                        [attr.disabled]=\"selectAllDisabled ? true : null\"\n                      />\n                      <!-- Usage of class clr-col-null here prevents clr-col-* classes from being added when a datagrid is wrapped inside clrForm -->\n                      <label [for]=\"selectAllId\" class=\"clr-control-label clr-col-null\">\n                        <span class=\"clr-sr-only\">{{commonStrings.keys.selectAll}}</span>\n                      </label>\n                    </div>\n                    }\n                    <div class=\"datagrid-column-separator\"></div>\n                  </div>\n                  }\n                  <!-- header for datagrid where you can select one row only -->\n                  @if (selection.selectionType === SELECTION_TYPE.Single) {\n                  <div #stickyHeader role=\"columnheader\" class=\"datagrid-column datagrid-select datagrid-fixed-column\">\n                    <div class=\"clr-sr-only\">{{clrDgSingleSelectionAriaLabel}}</div>\n                    <div class=\"datagrid-column-separator\"></div>\n                  </div>\n                  }\n                  <!-- header for single row action; only displayType if we have at least one actionable row in datagrid -->\n                  @if (rowActionService.hasActionableRow) {\n                  <div\n                    #stickyHeader\n                    role=\"columnheader\"\n                    class=\"datagrid-column datagrid-row-actions datagrid-fixed-column\"\n                  >\n                    <div class=\"clr-sr-only\">{{clrDgSingleActionableAriaLabel}}</div>\n                    <div class=\"datagrid-column-separator\"></div>\n                  </div>\n                  }\n                  <!-- header for carets; only displayType if we have at least one expandable row in datagrid -->\n                  @if (expandableRows.hasExpandableRow || detailService.enabled) {\n                  <div\n                    #stickyHeader\n                    role=\"columnheader\"\n                    class=\"datagrid-column datagrid-expandable-caret datagrid-fixed-column\"\n                  >\n                    <div class=\"clr-sr-only\">{{clrDetailExpandableAriaLabel}}</div>\n                    <div class=\"datagrid-column-separator\"></div>\n                  </div>\n                  }\n                </div>\n                <div class=\"datagrid-row-scrollable\">\n                  <div class=\"datagrid-pinned-cells\">\n                    <ng-container #projectedStickyColumns></ng-container>\n                  </div>\n                  <ng-container #projectedDisplayColumns></ng-container>\n                </div>\n                @if (virtualScroll) {\n                <div class=\"datagrid-row-sticky datagrid-row-sticky-scroll\">\n                  <div class=\"datagrid-column\"></div>\n                </div>\n                }\n              </div>\n            </div>\n          </div>\n\n          <div class=\"datagrid-content\" [class.datagrid-content-virtual]=\"virtualScroll\" #contentWrapper>\n            @if (virtualScroll) {\n            <div class=\"datagrid-content-virtual-spacer\" [style.height]=\"virtualScroll?.totalContentHeight\"></div>\n            }\n            <div role=\"presentation\" #rowsWrapper class=\"datagrid-rows\">\n              @if (loadingMoreItems) {\n              <clr-dg-row class=\"datagrid-row-loading\">\n                <clr-dg-cell>\n                  <clr-spinner clrMedium></clr-spinner>\n                  <span>{{ commonStrings.keys.loading }}</span>\n                </clr-dg-cell>\n              </clr-dg-row>\n              }\n\n              <ng-container #displayedRows></ng-container>\n\n              @if (loadingMoreItems) {\n              <clr-dg-row class=\"datagrid-row-loading\">\n                <clr-dg-cell>\n                  <clr-spinner clrMedium></clr-spinner>\n                  <span>{{ commonStrings.keys.loading }}</span>\n                </clr-dg-cell>\n              </clr-dg-row>\n              }\n\n              <!-- Custom placeholder overrides the default empty one -->\n              <ng-content select=\"clr-dg-placeholder\"></ng-content>\n              @if (!placeholder()) {\n              <clr-dg-placeholder></clr-dg-placeholder>\n              }\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n    <ng-content select=\"clr-dg-footer\"></ng-content>\n    @if (loading) {\n    <div class=\"datagrid-spinner\">\n      <clr-spinner clrMedium>Loading</clr-spinner>\n    </div>\n    }\n  </div>\n  <ng-content select=\"[clrIfDetail],clr-dg-detail\"></ng-content>\n</div>\n\n<div class=\"datagrid-calculation-table\">\n  <div class=\"datagrid-calculation-header\">\n    <ng-container #projectedCalculationColumns></ng-container>\n  </div>\n  <ng-container #calculationRows></ng-container>\n</div>\n\n<ng-template #fixedColumnTemplate>\n  <div class=\"datagrid-column datagrid-fixed-column\"></div>\n</ng-template>\n",
 			dependencies: [
 				{
 					kind: "directive",
@@ -6705,10 +6911,10 @@ var ClrDatagrid = class ClrDatagrid {
 					type: ClrDatagridRow,
 					selector: "clr-dg-row",
 					inputs: [
+						"clrDgTreeExpandable",
 						"clrDgDetailDisabled",
 						"clrDgDetailHidden",
 						"clrDgSkeletonLoading",
-						"clrDgTreeExpandable",
 						"clrDgItem",
 						"clrDgSelectable",
 						"clrDgSelected",
@@ -6735,7 +6941,7 @@ var ClrDatagrid = class ClrDatagrid {
 					selector: "clr-dg-row"
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -6773,8 +6979,8 @@ i0.ɵɵngDeclareClassMetadata({
 				"[class.datagrid-virtual-scroll]": "!!virtualScroll"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<ng-content select=\"clr-dg-action-bar\"></ng-content>\n<div class=\"datagrid-outer-wrapper\">\n  <div class=\"datagrid-inner-wrapper\">\n    <div class=\"datagrid\" #datagrid [attr.aria-hidden]=\"detailService.isOpen ? true : null\">\n      <div class=\"datagrid-table-wrapper\">\n        <div [attr.role]=\"tree.enabled() ? 'treegrid' : 'grid'\" class=\"datagrid-table\" tabindex=\"-1\" #datagridTable>\n          <div role=\"rowgroup\" class=\"datagrid-header\" #datagridHeader>\n            <div role=\"row\" class=\"datagrid-row\">\n              <div class=\"datagrid-row-master datagrid-row-flex\">\n                <div class=\"datagrid-row-sticky\" #rowControls>\n                  <!--header for datagrid where you can select multiple rows -->\n                  @if (selection.selectionType === SELECTION_TYPE.Multi) {\n                  <div\n                    #stickyHeader\n                    role=\"columnheader\"\n                    class=\"datagrid-column datagrid-select datagrid-fixed-column\"\n                    (keydown.space)=\"toggleAllSelected($event)\"\n                  >\n                    @if (!virtualScroll || customSelectAllEnabled) {\n                    <div class=\"clr-checkbox-wrapper\">\n                      <!-- We need to move focus and space-key handling to the parent because of keyboard arrow key navigation,\n                          which is not able to transfer focus directly on the input when focused with the tab key -->\n                      <input\n                        #selectAllCheckbox\n                        type=\"checkbox\"\n                        [id]=\"selectAllId\"\n                        [(ngModel)]=\"allSelected\"\n                        [attr.aria-label]=\"commonStrings.keys.selectAll\"\n                        tabindex=\"-1\"\n                        [attr.disabled]=\"selectAllDisabled ? true : null\"\n                      />\n                      <!-- Usage of class clr-col-null here prevents clr-col-* classes from being added when a datagrid is wrapped inside clrForm -->\n                      <label [for]=\"selectAllId\" class=\"clr-control-label clr-col-null\">\n                        <span class=\"clr-sr-only\">{{commonStrings.keys.selectAll}}</span>\n                      </label>\n                    </div>\n                    }\n                    <div class=\"datagrid-column-separator\"></div>\n                  </div>\n                  }\n                  <!-- header for datagrid where you can select one row only -->\n                  @if (selection.selectionType === SELECTION_TYPE.Single) {\n                  <div #stickyHeader role=\"columnheader\" class=\"datagrid-column datagrid-select datagrid-fixed-column\">\n                    <div class=\"clr-sr-only\">{{clrDgSingleSelectionAriaLabel}}</div>\n                    <div class=\"datagrid-column-separator\"></div>\n                  </div>\n                  }\n                  <!-- header for single row action; only displayType if we have at least one actionable row in datagrid -->\n                  @if (rowActionService.hasActionableRow) {\n                  <div\n                    #stickyHeader\n                    role=\"columnheader\"\n                    class=\"datagrid-column datagrid-row-actions datagrid-fixed-column\"\n                  >\n                    <div class=\"clr-sr-only\">{{clrDgSingleActionableAriaLabel}}</div>\n                    <div class=\"datagrid-column-separator\"></div>\n                  </div>\n                  }\n                  <!-- header for carets; only displayType if we have at least one expandable row in datagrid -->\n                  @if (expandableRows.hasExpandableRow || detailService.enabled) {\n                  <div\n                    #stickyHeader\n                    role=\"columnheader\"\n                    class=\"datagrid-column datagrid-expandable-caret datagrid-fixed-column\"\n                  >\n                    <div class=\"clr-sr-only\">{{clrDetailExpandableAriaLabel}}</div>\n                    <div class=\"datagrid-column-separator\"></div>\n                  </div>\n                  }\n                </div>\n                <div class=\"datagrid-row-scrollable\">\n                  <div class=\"datagrid-pinned-cells\">\n                    <ng-container #projectedStickyColumns></ng-container>\n                  </div>\n                  <ng-container #projectedDisplayColumns></ng-container>\n                </div>\n                @if (virtualScroll) {\n                <div class=\"datagrid-row-sticky datagrid-row-sticky-scroll\">\n                  <div class=\"datagrid-column\"></div>\n                </div>\n                }\n              </div>\n            </div>\n          </div>\n\n          <div class=\"datagrid-content\" [class.datagrid-content-virtual]=\"virtualScroll\" #contentWrapper>\n            @if (virtualScroll) {\n            <div class=\"datagrid-content-virtual-spacer\" [style.height]=\"virtualScroll?.totalContentHeight\"></div>\n            }\n            <div role=\"presentation\" #rowsWrapper class=\"datagrid-rows\">\n              @if (loadingMoreItems) {\n              <clr-dg-row class=\"datagrid-row-loading\">\n                <clr-dg-cell>\n                  <clr-spinner clrMedium></clr-spinner>\n                  <span>{{ commonStrings.keys.loading }}</span>\n                </clr-dg-cell>\n              </clr-dg-row>\n              }\n\n              <ng-container #displayedRows></ng-container>\n\n              @if (loadingMoreItems) {\n              <clr-dg-row class=\"datagrid-row-loading\">\n                <clr-dg-cell>\n                  <clr-spinner clrMedium></clr-spinner>\n                  <span>{{ commonStrings.keys.loading }}</span>\n                </clr-dg-cell>\n              </clr-dg-row>\n              }\n\n              <!-- Custom placeholder overrides the default empty one -->\n              <ng-content select=\"clr-dg-placeholder\"></ng-content>\n              @if (!placeholder) {\n              <clr-dg-placeholder></clr-dg-placeholder>\n              }\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n    <ng-content select=\"clr-dg-footer\"></ng-content>\n    @if (loading) {\n    <div class=\"datagrid-spinner\">\n      <clr-spinner clrMedium>Loading</clr-spinner>\n    </div>\n    }\n  </div>\n  <ng-content select=\"[clrIfDetail],clr-dg-detail\"></ng-content>\n</div>\n\n<div class=\"datagrid-calculation-table\">\n  <div class=\"datagrid-calculation-header\">\n    <ng-container #projectedCalculationColumns></ng-container>\n  </div>\n  <ng-container #calculationRows></ng-container>\n</div>\n\n<ng-template #fixedColumnTemplate>\n  <div class=\"datagrid-column datagrid-fixed-column\"></div>\n</ng-template>\n"
+			changeDetection: ChangeDetectionStrategy.OnPush,
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n\n<ng-content select=\"clr-dg-action-bar\"></ng-content>\n<div class=\"datagrid-outer-wrapper\">\n  <div class=\"datagrid-inner-wrapper\">\n    <div class=\"datagrid\" #datagrid [attr.aria-hidden]=\"detailService.isOpen ? true : null\">\n      <div class=\"datagrid-table-wrapper\">\n        <div [attr.role]=\"tree.enabled() ? 'treegrid' : 'grid'\" class=\"datagrid-table\" tabindex=\"-1\" #datagridTable>\n          <div role=\"rowgroup\" class=\"datagrid-header\" #datagridHeader>\n            <div role=\"row\" class=\"datagrid-row\">\n              <div class=\"datagrid-row-master datagrid-row-flex\">\n                <div class=\"datagrid-row-sticky\" #rowControls>\n                  <!--header for datagrid where you can select multiple rows -->\n                  @if (selection.selectionType === SELECTION_TYPE.Multi) {\n                  <div\n                    #stickyHeader\n                    role=\"columnheader\"\n                    class=\"datagrid-column datagrid-select datagrid-fixed-column\"\n                    (keydown.space)=\"toggleAllSelected($event)\"\n                  >\n                    @if (!virtualScroll || customSelectAllEnabled) {\n                    <div class=\"clr-checkbox-wrapper\">\n                      <!-- We need to move focus and space-key handling to the parent because of keyboard arrow key navigation,\n                          which is not able to transfer focus directly on the input when focused with the tab key -->\n                      <input\n                        #selectAllCheckbox\n                        type=\"checkbox\"\n                        [id]=\"selectAllId\"\n                        [(ngModel)]=\"allSelected\"\n                        [attr.aria-label]=\"commonStrings.keys.selectAll\"\n                        tabindex=\"-1\"\n                        [attr.disabled]=\"selectAllDisabled ? true : null\"\n                      />\n                      <!-- Usage of class clr-col-null here prevents clr-col-* classes from being added when a datagrid is wrapped inside clrForm -->\n                      <label [for]=\"selectAllId\" class=\"clr-control-label clr-col-null\">\n                        <span class=\"clr-sr-only\">{{commonStrings.keys.selectAll}}</span>\n                      </label>\n                    </div>\n                    }\n                    <div class=\"datagrid-column-separator\"></div>\n                  </div>\n                  }\n                  <!-- header for datagrid where you can select one row only -->\n                  @if (selection.selectionType === SELECTION_TYPE.Single) {\n                  <div #stickyHeader role=\"columnheader\" class=\"datagrid-column datagrid-select datagrid-fixed-column\">\n                    <div class=\"clr-sr-only\">{{clrDgSingleSelectionAriaLabel}}</div>\n                    <div class=\"datagrid-column-separator\"></div>\n                  </div>\n                  }\n                  <!-- header for single row action; only displayType if we have at least one actionable row in datagrid -->\n                  @if (rowActionService.hasActionableRow) {\n                  <div\n                    #stickyHeader\n                    role=\"columnheader\"\n                    class=\"datagrid-column datagrid-row-actions datagrid-fixed-column\"\n                  >\n                    <div class=\"clr-sr-only\">{{clrDgSingleActionableAriaLabel}}</div>\n                    <div class=\"datagrid-column-separator\"></div>\n                  </div>\n                  }\n                  <!-- header for carets; only displayType if we have at least one expandable row in datagrid -->\n                  @if (expandableRows.hasExpandableRow || detailService.enabled) {\n                  <div\n                    #stickyHeader\n                    role=\"columnheader\"\n                    class=\"datagrid-column datagrid-expandable-caret datagrid-fixed-column\"\n                  >\n                    <div class=\"clr-sr-only\">{{clrDetailExpandableAriaLabel}}</div>\n                    <div class=\"datagrid-column-separator\"></div>\n                  </div>\n                  }\n                </div>\n                <div class=\"datagrid-row-scrollable\">\n                  <div class=\"datagrid-pinned-cells\">\n                    <ng-container #projectedStickyColumns></ng-container>\n                  </div>\n                  <ng-container #projectedDisplayColumns></ng-container>\n                </div>\n                @if (virtualScroll) {\n                <div class=\"datagrid-row-sticky datagrid-row-sticky-scroll\">\n                  <div class=\"datagrid-column\"></div>\n                </div>\n                }\n              </div>\n            </div>\n          </div>\n\n          <div class=\"datagrid-content\" [class.datagrid-content-virtual]=\"virtualScroll\" #contentWrapper>\n            @if (virtualScroll) {\n            <div class=\"datagrid-content-virtual-spacer\" [style.height]=\"virtualScroll?.totalContentHeight\"></div>\n            }\n            <div role=\"presentation\" #rowsWrapper class=\"datagrid-rows\">\n              @if (loadingMoreItems) {\n              <clr-dg-row class=\"datagrid-row-loading\">\n                <clr-dg-cell>\n                  <clr-spinner clrMedium></clr-spinner>\n                  <span>{{ commonStrings.keys.loading }}</span>\n                </clr-dg-cell>\n              </clr-dg-row>\n              }\n\n              <ng-container #displayedRows></ng-container>\n\n              @if (loadingMoreItems) {\n              <clr-dg-row class=\"datagrid-row-loading\">\n                <clr-dg-cell>\n                  <clr-spinner clrMedium></clr-spinner>\n                  <span>{{ commonStrings.keys.loading }}</span>\n                </clr-dg-cell>\n              </clr-dg-row>\n              }\n\n              <!-- Custom placeholder overrides the default empty one -->\n              <ng-content select=\"clr-dg-placeholder\"></ng-content>\n              @if (!placeholder()) {\n              <clr-dg-placeholder></clr-dg-placeholder>\n              }\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n    <ng-content select=\"clr-dg-footer\"></ng-content>\n    @if (loading) {\n    <div class=\"datagrid-spinner\">\n      <clr-spinner clrMedium>Loading</clr-spinner>\n    </div>\n    }\n  </div>\n  <ng-content select=\"[clrIfDetail],clr-dg-detail\"></ng-content>\n</div>\n\n<div class=\"datagrid-calculation-table\">\n  <div class=\"datagrid-calculation-header\">\n    <ng-container #projectedCalculationColumns></ng-container>\n  </div>\n  <ng-container #calculationRows></ng-container>\n</div>\n\n<ng-template #fixedColumnTemplate>\n  <div class=\"datagrid-column datagrid-fixed-column\"></div>\n</ng-template>\n"
 		}]
 	}],
 	ctorParameters: () => [
@@ -6802,13 +7008,6 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: ColumnsService }
 	],
 	propDecorators: {
-		loadingMoreItems: [{
-			type: Input,
-			args: ["clrLoadingMoreItems"]
-		}],
-		clrDgSingleSelectionAriaLabel: [{ type: Input }],
-		clrDgSingleActionableAriaLabel: [{ type: Input }],
-		clrDetailExpandableAriaLabel: [{ type: Input }],
 		clrDgDisablePageFocus: [{ type: Input }],
 		selectedChanged: [{
 			type: Output,
@@ -6818,29 +7017,21 @@ i0.ɵɵngDeclareClassMetadata({
 			type: Output,
 			args: ["clrDgRefresh"]
 		}],
-		customSelectAllEnabled: [{
-			type: Input,
-			args: ["clrDgCustomSelectAllEnabled"]
-		}],
-		selectAllDisabled: [{
-			type: Input,
-			args: ["clrDgSelectAllDisabled"]
-		}],
 		customSelectAll: [{
 			type: Output,
 			args: ["clrDgCustomSelectAll"]
 		}],
 		_virtualScroll: [{
-			type: ContentChildren,
-			args: [forwardRef(() => ClrDatagridVirtualScrollDirective)]
+			type: i0.ContentChildren,
+			args: [forwardRef(() => ClrDatagridVirtualScrollDirective), { isSignal: true }]
 		}],
 		iterator: [{
 			type: ContentChild,
 			args: [ClrDatagridItems]
 		}],
 		placeholder: [{
-			type: ContentChild,
-			args: [ClrDatagridPlaceholder]
+			type: i0.ContentChild,
+			args: [i0.forwardRef(() => ClrDatagridPlaceholder), { isSignal: true }]
 		}],
 		columns: [{
 			type: ContentChildren,
@@ -6916,6 +7107,21 @@ i0.ɵɵngDeclareClassMetadata({
 			type: ViewChild,
 			args: ["rowControls", { read: ElementRef }]
 		}],
+		loadingMoreItems: [{
+			type: Input,
+			args: ["clrLoadingMoreItems"]
+		}],
+		clrDgSingleSelectionAriaLabel: [{ type: Input }],
+		clrDgSingleActionableAriaLabel: [{ type: Input }],
+		clrDetailExpandableAriaLabel: [{ type: Input }],
+		customSelectAllEnabled: [{
+			type: Input,
+			args: ["clrDgCustomSelectAllEnabled"]
+		}],
+		selectAllDisabled: [{
+			type: Input,
+			args: ["clrDgSelectAllDisabled"]
+		}],
 		loading: [{
 			type: Input,
 			args: ["clrDgLoading"]
@@ -6964,7 +7170,7 @@ var ClrDatagridActionBar = class ClrDatagridActionBar {
 			ngImport: i0,
 			template: `<ng-content></ng-content>`,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -6980,7 +7186,7 @@ i0.ɵɵngDeclareClassMetadata({
 			template: `<ng-content></ng-content>`,
 			host: { "[class.datagrid-action-bar]": "true" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}]
 });
@@ -6996,8 +7202,9 @@ var ClrDatagridActionOverflow = class ClrDatagridActionOverflow {
 		this.smartPosition = ClrPopoverPosition.RIGHT_MIDDLE;
 		this.positions = [mapPopoverKeyToPosition(ClrPopoverPosition.RIGHT_BOTTOM, ClrPopoverType.DROPDOWN), mapPopoverKeyToPosition(ClrPopoverPosition.RIGHT_TOP, ClrPopoverType.DROPDOWN)];
 		this.keyFocus = viewChild(ClrKeyFocus, ...ngDevMode ? [{ debugName: "keyFocus" }] : /* istanbul ignore next */ []);
-		this._open = false;
+		this._open = signal(false, ...ngDevMode ? [{ debugName: "_open" }] : /* istanbul ignore next */ []);
 		this.subscriptions = [];
+		this._buttonLabel = signal(void 0, ...ngDevMode ? [{ debugName: "_buttonLabel" }] : /* istanbul ignore next */ []);
 		rowActionService.register();
 		this.subscriptions.push(popoverService.openChange.subscribe((openState) => {
 			this.open = openState;
@@ -7006,15 +7213,21 @@ var ClrDatagridActionOverflow = class ClrDatagridActionOverflow {
 		}));
 		this.popoverId = "clr-action-menu" + clrDgActionId++;
 	}
+	get buttonLabel() {
+		return this._buttonLabel();
+	}
+	set buttonLabel(value) {
+		this._buttonLabel.set(value);
+	}
 	get open() {
-		return this._open;
+		return this._open();
 	}
 	set open(open) {
 		const openState = !!open;
 		if (!!openState !== this.open) {
 			this.popoverService.open = openState;
 			this.openChange.emit(openState);
-			this._open = openState;
+			this._open.set(openState);
 		}
 	}
 	ngOnDestroy() {
@@ -7168,7 +7381,7 @@ var ClrDatagridActionOverflow = class ClrDatagridActionOverflow {
 					outputs: ["clrFocusChange"]
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -7219,7 +7432,7 @@ i0.ɵɵngDeclareClassMetadata({
     </div>
   `,
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -7235,10 +7448,6 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: ClrPopoverService }
 	],
 	propDecorators: {
-		buttonLabel: [{
-			type: Input,
-			args: ["clrDgActionOverflowButtonLabel"]
-		}],
 		openChange: [{
 			type: Output,
 			args: ["clrDgActionOverflowOpenChange"]
@@ -7246,6 +7455,10 @@ i0.ɵɵngDeclareClassMetadata({
 		keyFocus: [{
 			type: i0.ViewChild,
 			args: [i0.forwardRef(() => ClrKeyFocus), { isSignal: true }]
+		}],
+		buttonLabel: [{
+			type: Input,
+			args: ["clrDgActionOverflowButtonLabel"]
 		}],
 		open: [{
 			type: Input,
@@ -7298,7 +7511,7 @@ i0.ɵɵngDeclareClassMetadata({
 	decorators: [{ type: Injectable }]
 });
 var ClrDatagridColumnActions = class ClrDatagridColumnActions extends ClrDropdown {
-	constructor(column, commonStrings, columnActions, columnPopover, changeDetectorRef, injector, filters, parent, popoverService, focusHandler, dropdownService) {
+	constructor(column, commonStrings, columnActions, columnPopover, changeDetectorRef, injector, parent, popoverService, focusHandler, dropdownService) {
 		super(parent, popoverService, focusHandler, dropdownService);
 		this.column = column;
 		this.commonStrings = commonStrings;
@@ -7306,20 +7519,17 @@ var ClrDatagridColumnActions = class ClrDatagridColumnActions extends ClrDropdow
 		this.columnPopover = columnPopover;
 		this.changeDetectorRef = changeDetectorRef;
 		this.injector = injector;
-		this.filters = filters;
 		this.ClrDatagridSortOrder = ClrDatagridSortOrder;
-		this._keepFilterInHeader = false;
 		this.subs = [];
 		this.columnActionsFocusHandler = inject(ColumnActionsFocusHandler);
 		this.isMenuClosable = false;
-		columnActions.filterInHeader.set(this._keepFilterInHeader);
+		columnActions.filterInHeader.set(false);
 		columnActions.menuPresent.set(true);
 	}
 	get keepFilterInHeader() {
-		return this._keepFilterInHeader;
+		return this.columnActions.filterInHeader();
 	}
 	set keepFilterInHeader(value) {
-		this._keepFilterInHeader = value;
 		this.columnActions.filterInHeader.set(value);
 	}
 	get triggerLabel() {
@@ -7354,7 +7564,6 @@ var ClrDatagridColumnActions = class ClrDatagridColumnActions extends ClrDropdow
 		if (popoverContent) popoverContent.scrollToClose = false;
 	}
 	ngAfterViewInit() {
-		if (this.filters) this.subs.push(this.filters.change.subscribe(() => this.changeDetectorRef.markForCheck()));
 		this.subs.push(this.columnPopover.openChange.subscribe((open) => {
 			this.changeDetectorRef.markForCheck();
 			if (!open) this.columnPopover.parent = null;
@@ -7408,10 +7617,6 @@ var ClrDatagridColumnActions = class ClrDatagridColumnActions extends ClrDropdow
 				},
 				{ token: ChangeDetectorRef },
 				{ token: Injector },
-				{
-					token: FiltersProvider,
-					optional: true
-				},
 				{
 					token: ClrDropdown,
 					optional: true,
@@ -7754,10 +7959,6 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: ChangeDetectorRef },
 		{ type: Injector },
 		{
-			type: FiltersProvider,
-			decorators: [{ type: Optional }]
-		},
-		{
 			type: ClrDropdown,
 			decorators: [{ type: SkipSelf }, { type: Optional }]
 		},
@@ -7888,7 +8089,7 @@ var ClrDatagridColumnToggleButton = class ClrDatagridColumnToggleButton {
 		return this.allSelected.asObservable();
 	}
 	get allHideablesVisible() {
-		return this.hideableColumns().filter((column) => column.value.hidden).length === 0;
+		return !this.columnsService.columnStates.some((state) => state.hideable && state.hidden);
 	}
 	selectAll() {
 		this.hideableColumns().forEach((hideableColumn) => this.columnsService.emitStateChange(hideableColumn, {
@@ -7898,7 +8099,7 @@ var ClrDatagridColumnToggleButton = class ClrDatagridColumnToggleButton {
 		this.allSelected.next(true);
 	}
 	hideableColumns() {
-		return this.columnsService.columns.filter((column) => column.value.hideable);
+		return this.columnsService.columns().filter((column) => column.value.hideable);
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -7930,7 +8131,7 @@ var ClrDatagridColumnToggleButton = class ClrDatagridColumnToggleButton {
     </button>
   `,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -7954,7 +8155,7 @@ i0.ɵɵngDeclareClassMetadata({
     </button>
   `,
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [{ type: ClrCommonStringsService }, { type: ColumnsService }],
@@ -7967,13 +8168,18 @@ var ClrDatagridColumnToggle = class ClrDatagridColumnToggle {
 	constructor(commonStrings, columnsService, popoverService) {
 		this.commonStrings = commonStrings;
 		this.columnsService = columnsService;
+		this.popoverService = popoverService;
 		this.popoverId = uniqueIdFactory();
-		this.openState = false;
 		this.popoverPosition = ClrPopoverPosition.TOP_LEFT;
 		this.popoverType = ClrPopoverType.DROPDOWN;
 		this.trackByFn = columnToggleTrackByFn;
 		this._allColumnsVisible = false;
-		this.subscription = popoverService.openChange.subscribe((change) => this.openState = change);
+	}
+	get openState() {
+		return this.popoverService.open;
+	}
+	set openState(open) {
+		this.popoverService.open = open;
 	}
 	get allColumnsVisible() {
 		return this._allColumnsVisible;
@@ -7982,16 +8188,13 @@ var ClrDatagridColumnToggle = class ClrDatagridColumnToggle {
 		this._allColumnsVisible = value;
 	}
 	get hideableColumnStates() {
-		return this.columnsService.columns.filter((column) => column.value.hideable).map((column) => column.value);
+		return this.columnsService.columnStates.filter((state) => state.hideable);
 	}
 	get hasOnlyOneVisibleColumn() {
-		return this.columnsService.columns.length - this.hideableColumnStates.length === 0 && this.hideableColumnStates.filter((columnState) => !columnState.hidden).length === 1;
-	}
-	ngOnDestroy() {
-		this.subscription.unsubscribe();
+		return this.columnsService.columns().length - this.hideableColumnStates.length === 0 && this.hideableColumnStates.filter((columnState) => !columnState.hidden).length === 1;
 	}
 	toggleColumnState(columnState, event) {
-		const columnToToggle = this.columnsService.columns.filter((column) => column.value === columnState)[0];
+		const columnToToggle = this.columnsService.columns().filter((column) => column.value === columnState)[0];
 		this.columnsService.emitStateChange(columnToToggle, {
 			hidden: event,
 			changes: [DatagridColumnChanges.HIDDEN]
@@ -8211,7 +8414,7 @@ var ClrDatagridColumnToggle = class ClrDatagridColumnToggle {
 					outputs: ["clrAllSelected"]
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -8294,7 +8497,7 @@ i0.ɵɵngDeclareClassMetadata({
 			},
 			hostDirectives: [ClrPopoverHostDirective],
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -8375,7 +8578,7 @@ var ClrDatagridDetailHeader = class ClrDatagridDetailHeader {
 					"innerOffset"
 				]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -8405,7 +8608,7 @@ i0.ɵɵngDeclareClassMetadata({
     </div>
   `,
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [{ type: DetailService }, { type: ClrCommonStringsService }],
@@ -8418,6 +8621,21 @@ var ClrDatagridDetail = class ClrDatagridDetail {
 	constructor(detailService, commonStrings) {
 		this.detailService = detailService;
 		this.commonStrings = commonStrings;
+		this.header = contentChild(ClrDatagridDetailHeader, ...ngDevMode ? [{ debugName: "header" }] : /* istanbul ignore next */ []);
+		this._ariaLabelledBy = signal(void 0, ...ngDevMode ? [{ debugName: "_ariaLabelledBy" }] : /* istanbul ignore next */ []);
+		this._ariaLabel = signal(void 0, ...ngDevMode ? [{ debugName: "_ariaLabel" }] : /* istanbul ignore next */ []);
+	}
+	get ariaLabelledBy() {
+		return this._ariaLabelledBy();
+	}
+	set ariaLabelledBy(value) {
+		this._ariaLabelledBy.set(value);
+	}
+	get ariaLabel() {
+		return this._ariaLabel();
+	}
+	set ariaLabel(value) {
+		this._ariaLabel.set(value);
 	}
 	get detailWidth() {
 		return this.detailService.detailWidth;
@@ -8444,9 +8662,11 @@ var ClrDatagridDetail = class ClrDatagridDetail {
 		return this.detailWidth !== 100 ? this.detailWidth : null;
 	}
 	get labelledBy() {
-		if (this.ariaLabelledBy) return this.header ? `${this.header.titleId} ${this.ariaLabelledBy}` : this.ariaLabelledBy;
-		else if (this.ariaLabel) return null;
-		else return this.header?.titleId || "";
+		if (this.ariaLabelledBy) {
+			const header = this.header();
+			return header ? `${header.titleId} ${this.ariaLabelledBy}` : this.ariaLabelledBy;
+		} else if (this.ariaLabel) return null;
+		else return this.header()?.titleId || "";
 	}
 	get label() {
 		if (!this.ariaLabelledBy) return this.ariaLabel || null;
@@ -8486,14 +8706,15 @@ var ClrDatagridDetail = class ClrDatagridDetail {
 				propertyName: "header",
 				first: true,
 				predicate: ClrDatagridDetailHeader,
-				descendants: true
+				descendants: true,
+				isSignal: true
 			}],
 			ngImport: i0,
 			template: `
     @if (detailService.isOpen) {
       <div
         cdkTrapFocus
-        [cdkTrapFocusAutoCapture]="!header"
+        [cdkTrapFocusAutoCapture]="!header()"
         class="datagrid-detail-pane-content"
         role="dialog"
         [id]="detailService.id"
@@ -8513,7 +8734,7 @@ var ClrDatagridDetail = class ClrDatagridDetail {
 				type: i1$2.CdkTrapFocusModule_CdkTrapFocus,
 				selector: "[cdkTrapFocus]"
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -8535,7 +8756,7 @@ i0.ɵɵngDeclareClassMetadata({
     @if (detailService.isOpen) {
       <div
         cdkTrapFocus
-        [cdkTrapFocusAutoCapture]="!header"
+        [cdkTrapFocusAutoCapture]="!header()"
         class="datagrid-detail-pane-content"
         role="dialog"
         [id]="detailService.id"
@@ -8550,11 +8771,15 @@ i0.ɵɵngDeclareClassMetadata({
     }
   `,
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [{ type: DetailService }, { type: ClrCommonStringsService }],
 	propDecorators: {
+		header: [{
+			type: i0.ContentChild,
+			args: [i0.forwardRef(() => ClrDatagridDetailHeader), { isSignal: true }]
+		}],
 		ariaLabelledBy: [{
 			type: Input,
 			args: ["clrDetailAriaLabelledBy"]
@@ -8562,10 +8787,6 @@ i0.ɵɵngDeclareClassMetadata({
 		ariaLabel: [{
 			type: Input,
 			args: ["clrDetailAriaLabel"]
-		}],
-		header: [{
-			type: ContentChild,
-			args: [ClrDatagridDetailHeader]
 		}],
 		detailWidth: [{
 			type: Input,
@@ -8599,7 +8820,7 @@ var ClrDatagridDetailBody = class ClrDatagridDetailBody {
     </div>
   `,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -8619,7 +8840,7 @@ i0.ɵɵngDeclareClassMetadata({
   `,
 			host: { "[class.datagrid-detail-body]": "true" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}]
 });
@@ -9107,7 +9328,7 @@ var ClrDatagridVirtualTree = class ClrDatagridVirtualTree extends DatagridTreeRe
 			let node = item === void 0 ? void 0 : this.tree.nodeFor(item);
 			if (node) {
 				while (node.parent) node = node.parent;
-				return node.index + index - row;
+				return node.index() + index - row;
 			}
 		}
 		return index;
@@ -9197,16 +9418,30 @@ var ClrDatagridRowDetail = class ClrDatagridRowDetail {
 		this.commonStrings = commonStrings;
 		this.columnsService = columnsService;
 		this.displayMode = displayMode;
-		this.replacedRow = false;
 		this.columnAligned = false;
+		this.replacedRow = false;
 		this.SELECTION_TYPE = SelectionType;
+		this.cells = contentChildren(ClrDatagridCell, ...ngDevMode ? [{ debugName: "cells" }] : /* istanbul ignore next */ []);
 		this.subscriptions = [];
 		this.cellsMoved = false;
-		this.hadCells = false;
 		this.changeDetectorRef = inject(ChangeDetectorRef);
+		this.beginningAriaText = signal(void 0, ...ngDevMode ? [{ debugName: "beginningAriaText" }] : /* istanbul ignore next */ []);
+		this.endAriaText = signal(void 0, ...ngDevMode ? [{ debugName: "endAriaText" }] : /* istanbul ignore next */ []);
 	}
 	set replace(value) {
 		this.expand.setReplace(!!value);
+	}
+	get _beginningOfExpandableContentAriaText() {
+		return this.beginningAriaText();
+	}
+	set _beginningOfExpandableContentAriaText(value) {
+		this.beginningAriaText.set(value);
+	}
+	get _endOfExpandableContentAriaText() {
+		return this.endAriaText();
+	}
+	set _endOfExpandableContentAriaText(value) {
+		this.endAriaText.set(value);
 	}
 	get beginningOfExpandableContentAriaText() {
 		return this._beginningOfExpandableContentAriaText || `${this.commonStrings.keys.datagridExpandableBeginningOf} ${this.commonStrings.keys.datagridExpandableRowContent}`;
@@ -9215,19 +9450,15 @@ var ClrDatagridRowDetail = class ClrDatagridRowDetail {
 		return this._endOfExpandableContentAriaText || `${this.commonStrings.keys.datagridExpandableEndOf} ${this.commonStrings.keys.datagridExpandableRowContent}`;
 	}
 	ngAfterContentInit() {
-		this.subscriptions.push(this.expand.replace.subscribe((replaceChange) => {
-			this.replacedRow = replaceChange;
-		}), this.cells.changes.subscribe(() => this.syncColumnAlignment(true)), this.expand.animate.subscribe(() => this.changeDetectorRef.markForCheck()));
+		this.subscriptions.push(this.expand.replace.subscribe((replaceChange) => this.replacedRow = replaceChange), this.expand.animate.subscribe(() => this.changeDetectorRef.markForCheck()));
 	}
 	ngAfterViewInit() {
 		this.subscriptions.push(this.displayMode.view.subscribe(() => this.syncColumnAlignment()));
-		this.syncColumnAlignment(true);
-		this.hadCells = this.cells?.length > 0;
 	}
 	ngAfterViewChecked() {
-		const hasCells = this.cells?.length > 0;
-		if (hasCells !== this.hadCells) {
-			this.hadCells = hasCells;
+		const cells = this.cells();
+		if (cells !== this.lastCells) {
+			this.lastCells = cells;
 			this.syncColumnAlignment(true);
 		}
 	}
@@ -9237,7 +9468,7 @@ var ClrDatagridRowDetail = class ClrDatagridRowDetail {
 	syncColumnAlignment(force = false) {
 		if (!this._pinnedCells || !this._scrollableCells) return;
 		const columns = this.columnsService.columnStates;
-		const cells = this.cells ? this.cells.toArray() : [];
+		const cells = this.cells();
 		const columnAligned = cells.length > 0 && cells.length === columns.length && columns.some((column) => column.pinned);
 		const layout = columnAligned ? columns.map((column) => column.pinned ? "1" : "0").join("") : "";
 		if (!force && layout === this.lastLayout) return;
@@ -9282,9 +9513,9 @@ var ClrDatagridRowDetail = class ClrDatagridRowDetail {
 			isStandalone: false,
 			selector: "clr-dg-row-detail",
 			inputs: {
+				replace: ["clrDgReplace", "replace"],
 				_beginningOfExpandableContentAriaText: ["clrRowDetailBeginningAriaText", "_beginningOfExpandableContentAriaText"],
-				_endOfExpandableContentAriaText: ["clrRowDetailEndAriaText", "_endOfExpandableContentAriaText"],
-				replace: ["clrDgReplace", "replace"]
+				_endOfExpandableContentAriaText: ["clrRowDetailEndAriaText", "_endOfExpandableContentAriaText"]
 			},
 			host: {
 				attributes: { "role": "row" },
@@ -9296,7 +9527,8 @@ var ClrDatagridRowDetail = class ClrDatagridRowDetail {
 			},
 			queries: [{
 				propertyName: "cells",
-				predicate: ClrDatagridCell
+				predicate: ClrDatagridCell,
+				isSignal: true
 			}],
 			viewQueries: [
 				{
@@ -9336,7 +9568,7 @@ var ClrDatagridRowDetail = class ClrDatagridRowDetail {
       <ng-container #pinnedCells></ng-container>
     </div>
     <ng-container #scrollableCells></ng-container>
-    @if (this.cells?.length > 0) {
+    @if (cells().length > 0) {
       <ng-container [ngTemplateOutlet]="noCells"></ng-container>
       <!--
         Where the cells go back to when the detail stops being column aligned, because a column was
@@ -9344,8 +9576,7 @@ var ClrDatagridRowDetail = class ClrDatagridRowDetail {
         projection it came from, so it needs a container of its own in the same place.
       -->
       <ng-container #plainCells></ng-container>
-    }
-    @if (this.cells?.length === 0) {
+    } @else {
       <clr-dg-cell class="datagrid-container">
         <ng-container [ngTemplateOutlet]="noCells"></ng-container>
       </clr-dg-cell>
@@ -9379,7 +9610,7 @@ var ClrDatagridRowDetail = class ClrDatagridRowDetail {
 					selector: "clr-dg-cell"
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -9406,7 +9637,7 @@ i0.ɵɵngDeclareClassMetadata({
       <ng-container #pinnedCells></ng-container>
     </div>
     <ng-container #scrollableCells></ng-container>
-    @if (this.cells?.length > 0) {
+    @if (cells().length > 0) {
       <ng-container [ngTemplateOutlet]="noCells"></ng-container>
       <!--
         Where the cells go back to when the detail stops being column aligned, because a column was
@@ -9414,8 +9645,7 @@ i0.ɵɵngDeclareClassMetadata({
         projection it came from, so it needs a container of its own in the same place.
       -->
       <ng-container #plainCells></ng-container>
-    }
-    @if (this.cells?.length === 0) {
+    } @else {
       <clr-dg-cell class="datagrid-container">
         <ng-container [ngTemplateOutlet]="noCells"></ng-container>
       </clr-dg-cell>
@@ -9433,7 +9663,7 @@ i0.ɵɵngDeclareClassMetadata({
 				role: "row"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -9446,17 +9676,9 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: DisplayModeService }
 	],
 	propDecorators: {
-		_beginningOfExpandableContentAriaText: [{
-			type: Input,
-			args: ["clrRowDetailBeginningAriaText"]
-		}],
-		_endOfExpandableContentAriaText: [{
-			type: Input,
-			args: ["clrRowDetailEndAriaText"]
-		}],
 		cells: [{
-			type: ContentChildren,
-			args: [ClrDatagridCell]
+			type: i0.ContentChildren,
+			args: [i0.forwardRef(() => ClrDatagridCell), { isSignal: true }]
 		}],
 		_pinnedCells: [{
 			type: ViewChild,
@@ -9473,6 +9695,14 @@ i0.ɵɵngDeclareClassMetadata({
 		replace: [{
 			type: Input,
 			args: ["clrDgReplace"]
+		}],
+		_beginningOfExpandableContentAriaText: [{
+			type: Input,
+			args: ["clrRowDetailBeginningAriaText"]
+		}],
+		_endOfExpandableContentAriaText: [{
+			type: Input,
+			args: ["clrRowDetailEndAriaText"]
 		}]
 	}
 });
@@ -9555,7 +9785,7 @@ var ClrDatagridFooter = class ClrDatagridFooter {
 					selector: "clr-dg-column-toggle"
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -9590,7 +9820,7 @@ i0.ɵɵngDeclareClassMetadata({
   `,
 			host: { "[class.datagrid-footer]": "true" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -9603,11 +9833,23 @@ i0.ɵɵngDeclareClassMetadata({
 var ClrDatagridPageSize = class ClrDatagridPageSize {
 	constructor(page) {
 		this.page = page;
-		this.pageSizeOptions = [];
-		this.pageSizeOptionsId = uniqueIdFactory();
+		this._pageSizeOptions = signal([], ...ngDevMode ? [{ debugName: "_pageSizeOptions" }] : /* istanbul ignore next */ []);
+		this._pageSizeOptionsId = signal(uniqueIdFactory(), ...ngDevMode ? [{ debugName: "_pageSizeOptionsId" }] : /* istanbul ignore next */ []);
 	}
 	set label(label) {
 		if (label) label.disableGrid();
+	}
+	get pageSizeOptions() {
+		return this._pageSizeOptions();
+	}
+	set pageSizeOptions(value) {
+		this._pageSizeOptions.set(value);
+	}
+	get pageSizeOptionsId() {
+		return this._pageSizeOptionsId();
+	}
+	set pageSizeOptionsId(value) {
+		this._pageSizeOptionsId.set(value);
 	}
 	ngOnInit() {
 		if (!this.pageSizeOptions || this.pageSizeOptions.length === 0) this.pageSizeOptions = [this.page.size];
@@ -9725,6 +9967,10 @@ i0.ɵɵngDeclareClassMetadata({
 	}],
 	ctorParameters: () => [{ type: Page }],
 	propDecorators: {
+		label: [{
+			type: ViewChild,
+			args: [ClrControlLabel, { static: true }]
+		}],
 		pageSizeOptions: [{
 			type: Input,
 			args: ["clrPageSizeOptions"]
@@ -9732,10 +9978,6 @@ i0.ɵɵngDeclareClassMetadata({
 		pageSizeOptionsId: [{
 			type: Input,
 			args: ["clrPageSizeOptionsId"]
-		}],
-		label: [{
-			type: ViewChild,
-			args: [ClrControlLabel, { static: true }]
 		}]
 	}
 });
@@ -9744,9 +9986,16 @@ var ClrDatagridPagination = class ClrDatagridPagination {
 		this.page = page;
 		this.commonStrings = commonStrings;
 		this.detailService = detailService;
-		this.disableCurrentPageInput = false;
 		this.currentChanged = new EventEmitter(false);
+		this.pageSizeComponent = contentChild(ClrDatagridPageSize, ...ngDevMode ? [{ debugName: "pageSizeComponent" }] : /* istanbul ignore next */ []);
+		this._disableCurrentPageInput = signal(false, ...ngDevMode ? [{ debugName: "_disableCurrentPageInput" }] : /* istanbul ignore next */ []);
 		page.activated = true;
+	}
+	get disableCurrentPageInput() {
+		return this._disableCurrentPageInput();
+	}
+	set disableCurrentPageInput(value) {
+		this._disableCurrentPageInput.set(value);
 	}
 	get pageSize() {
 		return this.page.size;
@@ -9842,10 +10091,11 @@ var ClrDatagridPagination = class ClrDatagridPagination {
 			outputs: { currentChanged: "clrDgPageChange" },
 			host: { properties: { "class.pagination": "true" } },
 			queries: [{
-				propertyName: "_pageSizeComponent",
+				propertyName: "pageSizeComponent",
 				first: true,
 				predicate: ClrDatagridPageSize,
-				descendants: true
+				descendants: true,
+				isSignal: true
 			}],
 			viewQueries: [{
 				propertyName: "currentPageInputRef",
@@ -9856,7 +10106,7 @@ var ClrDatagridPagination = class ClrDatagridPagination {
 			ngImport: i0,
 			template: `
     @if (!detailService.isOpen) {
-      @if (_pageSizeComponent) {
+      @if (pageSizeComponent()) {
         <div class="pagination-size">
           <ng-content select="clr-dg-page-size"></ng-content>
         </div>
@@ -9971,7 +10221,7 @@ var ClrDatagridPagination = class ClrDatagridPagination {
 					"innerOffset"
 				]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -9986,7 +10236,7 @@ i0.ɵɵngDeclareClassMetadata({
 			selector: "clr-dg-pagination",
 			template: `
     @if (!detailService.isOpen) {
-      @if (_pageSizeComponent) {
+      @if (pageSizeComponent()) {
         <div class="pagination-size">
           <ng-content select="clr-dg-page-size"></ng-content>
         </div>
@@ -10086,7 +10336,7 @@ i0.ɵɵngDeclareClassMetadata({
   `,
 			host: { "[class.pagination]": "true" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -10095,21 +10345,21 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: DetailService }
 	],
 	propDecorators: {
-		disableCurrentPageInput: [{
-			type: Input,
-			args: ["clrDgPageInputDisabled"]
-		}],
 		currentChanged: [{
 			type: Output,
 			args: ["clrDgPageChange"]
 		}],
-		_pageSizeComponent: [{
-			type: ContentChild,
-			args: [ClrDatagridPageSize]
-		}],
 		currentPageInputRef: [{
 			type: ViewChild,
 			args: ["currentPageInput"]
+		}],
+		pageSizeComponent: [{
+			type: i0.ContentChild,
+			args: [i0.forwardRef(() => ClrDatagridPageSize), { isSignal: true }]
+		}],
+		disableCurrentPageInput: [{
+			type: Input,
+			args: ["clrDgPageInputDisabled"]
 		}],
 		pageSize: [{
 			type: Input,
@@ -10203,7 +10453,7 @@ var DatagridHeaderRenderer = class DatagridHeaderRenderer {
 		};
 	}
 	setColumnState(index) {
-		this.columnsService.columns[index] = this.columnState;
+		this.columnsService.setColumnAt(index, this.columnState);
 	}
 	setWidth(state) {
 		if (state.strictWidth) {
@@ -10445,8 +10695,8 @@ var DatagridMainRenderer = class DatagridMainRenderer {
 	}
 	setupColumns() {
 		this.headers.forEach((header, index) => header.setColumnState(index));
-		this.columnsService.columns.splice(this.headers.length);
-		this.columnsService.columns.forEach((column, index) => {
+		this.columnsService.trim(this.headers.length);
+		this.columnsService.columns().forEach((column, index) => {
 			this.columnsService.emitStateChange(column, {
 				changes: [DatagridColumnChanges.INITIALIZE],
 				columnIndex: index
@@ -10492,7 +10742,7 @@ var DatagridMainRenderer = class DatagridMainRenderer {
 				case DatagridColumnChanges.WIDTH:
 					this.headers.get(columnIndex)?.setWidth(state);
 					this.rows.forEach((row) => {
-						if (row?.cells.length === this.columnsService.columns.length) {
+						if (row?.cells.length === this.columnsService.columns().length) {
 							row.cells.get(columnIndex)?.setWidth(state);
 							row.expandableRows.forEach((expandableRow) => {
 								expandableRow.cells.get(columnIndex)?.setWidth(state);
