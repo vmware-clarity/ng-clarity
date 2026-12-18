@@ -5,14 +5,14 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { closestAcrossShadow, containsAcrossShadow, hasRendered } from './shadow';
+import { CONTROL_SELECTOR } from './tables/selectors';
 import {
   CLR_CONTEXT_EDITING_HOST_SELECTOR,
   CLR_CONTEXT_IGNORE_ATTRIBUTE,
   CLR_CONTEXT_REDACT_ATTRIBUTE,
   isContextHidden,
 } from '../marks';
-import { closestAcrossShadow, containsAcrossShadow, hasRendered } from './shadow';
-import { CONTROL_SELECTOR } from './tables/selectors';
 
 /** Whether the element is in hidden, inert or ignored markup, or in a region `withheld` selects. */
 export function isHiddenFromContext(element: Element, withheld = ''): boolean {

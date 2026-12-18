@@ -7,11 +7,11 @@
 
 import { getAriaReferenceIds } from '@angular/cdk/a11y';
 
-import { isContextHidden } from '../marks';
 import { closestAcrossShadow, idScope, IdScope, renderedChildNodes } from './shadow';
 import { ACTION_SELECTOR } from './tables/selectors';
 import { SKIPPED_TAGS } from './tables/tags';
 import { isHiddenFromContext, isUnreadable, isVisible } from './visibility';
+import { isContextHidden } from '../marks';
 
 /** Embeddings and overrides (closed by U+202C) and isolates (closed by U+2069). */
 const OPENING_DIRECTION_MARKS = new Set(['\u202a', '\u202b', '\u2066', '\u2067', '\u2068']);

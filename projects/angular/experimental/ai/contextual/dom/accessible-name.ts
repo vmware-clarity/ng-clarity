@@ -5,12 +5,12 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { CLR_CONTEXT_EDITING_HOST_SELECTOR, CLR_CONTEXT_REDACT_ATTRIBUTE } from '../marks';
 import { MESSAGE_ROLES, NAME_FROM_CONTENTS } from './tables/roles';
 import { ACTION_SELECTOR } from './tables/selectors';
 import { LABELABLE_TAGS } from './tables/tags';
 import { accessibleText, isUnrendered, referencedText, truncate } from './text';
 import { isHiddenFromContext, isRedactedWithin } from './visibility';
+import { CLR_CONTEXT_EDITING_HOST_SELECTOR, CLR_CONTEXT_REDACT_ATTRIBUTE } from '../marks';
 import { MAX_TEXT_LENGTH } from '../snapshot-options';
 
 /**

@@ -7,8 +7,6 @@
 
 import { getAriaReferenceIds } from '@angular/cdk/a11y';
 
-import { ClrComponentContext } from '../interfaces/context.interface';
-import { MAX_TEXT_LENGTH } from '../snapshot-options';
 import {
   CONTENT_STATE_KEYS,
   ENUM_ATTRIBUTES,
@@ -24,6 +22,8 @@ import {
 import { CONTENT_ROLES } from './tables/roles';
 import { accessibleText, referencedText, truncate, withoutQueryAndFragment } from './text';
 import { isHiddenFromContext, isRedactedWithin } from './visibility';
+import { ClrComponentContext } from '../interfaces/context.interface';
+import { MAX_TEXT_LENGTH } from '../snapshot-options';
 import { mapTree } from '../tree';
 
 export function ariaEnumValue(element: Element, attribute: string): string | null {

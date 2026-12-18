@@ -17,10 +17,10 @@ import { ClrSelectModule } from '@clr/angular/forms/select';
 import { ClrTabsModule } from '@clr/angular/layout/tabs';
 import { ClrModalModule } from '@clr/angular/modal';
 
-import { ClrComponentContext, ClrContextSnapshotOptions } from '../interfaces/context.interface';
-import { ResolvedSnapshotOptions, resolveSnapshotOptions } from '../snapshot-options';
 import { ClrAnnotationReader } from './element-context';
 import { ClrContextTreeResult, collectContextTreeWithin } from './walk';
+import { ClrComponentContext, ClrContextSnapshotOptions } from '../interfaces/context.interface';
+import { ResolvedSnapshotOptions, resolveSnapshotOptions } from '../snapshot-options';
 
 /** Annotations a spec adds, kept as `ClrContextService` keeps them; cleared after each spec. */
 const annotations = new Map<Element, ClrAnnotationReader>();

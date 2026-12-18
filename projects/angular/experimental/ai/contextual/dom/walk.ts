@@ -23,15 +23,15 @@ import {
   queryRendered,
   renderedChildNodes,
 } from './shadow';
-import { CLR_CONTEXT_IGNORE_ATTRIBUTE, CLR_CONTEXT_REDACT_ATTRIBUTE } from '../marks';
-import { MAX_TEXT_LENGTH, ResolvedSnapshotOptions } from '../snapshot-options';
-import { mapTree } from '../tree';
 import { NAME_FROM_CONTENTS, PRESENTATIONAL_ROLES, TERMINAL_ROLES, WRITABLE_ROLES } from './tables/roles';
 import { CONTROL_SELECTOR, DESCRIBABLE_SELECTOR } from './tables/selectors';
 import { NAMING_TAGS, PHRASING_TAGS, SKIPPED_TAGS } from './tables/tags';
 import { accessibleText, isVisuallyHidden, truncate, withoutQueryAndFragment } from './text';
 import { hidesFromContext, isHiddenFromContext, isVisible } from './visibility';
 import { ClrComponentContext } from '../interfaces/context.interface';
+import { CLR_CONTEXT_IGNORE_ATTRIBUTE, CLR_CONTEXT_REDACT_ATTRIBUTE } from '../marks';
+import { MAX_TEXT_LENGTH, ResolvedSnapshotOptions } from '../snapshot-options';
+import { mapTree } from '../tree';
 
 const EMPTY_CONTAINER_ROLES = new Set(['group', 'region', 'generic']);
 

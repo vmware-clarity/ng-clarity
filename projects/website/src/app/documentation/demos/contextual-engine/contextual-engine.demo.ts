@@ -8,12 +8,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { ApiContextualEngineDemo } from './api-contextual-engine.demo';
+import { ContextPlaygroundComponent } from './context-playground.component';
 import { CodeSnippetComponent } from '../../../shared/code-snippet/code-snippet.component';
 import { DocTabComponent } from '../../../shared/doc-tabs/doc-tab.component';
 import { DocTabsComponent } from '../../../shared/doc-tabs/doc-tabs.component';
 import { ClarityDocComponent } from '../clarity-doc';
-import { ApiContextualEngineDemo } from './api-contextual-engine.demo';
-import { ContextPlaygroundComponent } from './context-playground.component';
 
 const INSTALL_EXAMPLE = `npm install @clr/angular`;
 
