@@ -24,6 +24,7 @@
 
         <div cds-layout="m-t:xl">
           <button routerLink="/pages/introduction" class="btn btn-primary">Get Started using Clarity</button>
+          <button routerLink="/pages/update-to-v19" class="btn btn-outline">Update to v19</button>
         </div>
       </div>
 
@@ -66,7 +67,7 @@
           <div class="highlight-content">
             <h2 cds-text="title">Developing</h2>
 
-            <p cds-text="paragraph regular">Build powerful and stable applications with Angular components.</p>
+            <p cds-text="paragraph regular">Build powerful and stable applications with Angular 22 components.</p>
 
             <a routerLink="/pages/developing" aria-label="Get started developing">Get started</a>
 
@@ -96,44 +97,45 @@
       </section>
 
       <div class="home-panel" cds-layout="m-t:lg m-t@lg:xl">
-        <h2 cds-text="title">New: Version 18.0.0 Release</h2>
+        <h2 cds-text="title">New: Version 19.0.0 Release</h2>
 
         <div class="home-list" cds-layout="m-t:xl">
           <div class="list-item">
-            <h3 cds-text="headline section" cds-layout="m-b:xs">Dropped <code>&#64;cds/core</code> Dependency</h3>
-            Icons, CSS tokens, and layout utilities (<code>clr-icon</code>, <code>cds-layout</code>,
-            <code>cds-text</code>) are now shipped directly inside <code>&#64;clr/angular</code> and
-            <code>&#64;clr/ui</code>, eliminating the external <code>&#64;cds/core</code> dependency and simplifying
-            installation.
+            <h3 cds-text="headline section" cds-layout="m-b:xs">Angular 22 &amp; TypeScript 6</h3>
+            Clarity 19 is built for Angular 22 and TypeScript 6, and its code compiles in TypeScript strict mode.
+            Optional inputs accept <code>null</code> and <code>undefined</code>, so strict templates bind to them
+            without workarounds.
           </div>
           <div class="list-item">
-            <h3 cds-text="headline section" cds-layout="m-b:xs">Clarity Addons</h3>
-            The optional <code>&#64;clr/addons</code> package provides additional components and utilities (for example
-            datagrid filters) that complement the core library while keeping the main bundle lean.
+            <h3 cds-text="headline section" cds-layout="m-b:xs">OnPush &amp; Zoneless</h3>
+            Components render with <code>OnPush</code> change detection and keep their state in signals, so they stay in
+            sync in Zone.js and zoneless applications alike. The internal helpers that forced extra change detection
+            cycles are gone.
           </div>
           <div class="list-item">
-            <h3 cds-text="headline section" cds-layout="m-b:xs">Component Improvements</h3>
-            New Angular Badge and Label components with outline and solid variants, an editable Combobox state, Datagrid
-            unsort capability, simplified Datagrid selection logic, and decoupled Accordion &amp; Stepper via a shared
-            CollapsiblePanel abstraction.
+            <h3 cds-text="headline section" cds-layout="m-b:xs">Datagrid Filters &amp; Dates</h3>
+            The <code>&#64;clr/addons</code> filter bar adds a combined mode with predefined, semi-predefined and toggle
+            filters, and restores saved views through <code>[(propertyFilters)]</code>. The new
+            <code>ClrLocaleDateFormat</code> parses and formats dates in the user's locale.
           </div>
         </div>
       </div>
 
       <div class="home-panel" cds-layout="m-t:lg m-t@lg:xl">
-        <h2 cds-text="title">Why Update to v18?</h2>
+        <h2 cds-text="title">Why Update to v19?</h2>
         <div class="home-list" cds-layout="m-t:xl">
           <div class="list-item">
-            <h3 cds-text="headline section" cds-layout="m-b:xs">Angular 21 &amp; CDK Popovers</h3>
-            Clarity 18 upgrades to Angular 21 and introduces secondary entry points for all modules, enabling
-            fine-grained tree-shakable imports. All popover-based components &mdash; Dropdown, Signpost, Tooltip, and
-            Datagrid overlays &mdash; now use Angular CDK overlays for positioning, with a new point-based origin API
-            for advanced placement scenarios.
+            <h3 cds-text="headline section" cds-layout="m-b:xs">Strict CSP &amp; Server-Side Rendering</h3>
+            The library no longer writes <code>style</code> attributes or <code>javascript:</code> links and is tested
+            under a strict Content-Security-Policy with a nonce. The icon registry moved from the
+            <code>window.CDS</code> global into <code>ClarityIcons</code>, so icons can be imported during server-side
+            rendering.
           </div>
           <div class="list-item">
-            <h3 cds-text="headline section" cds-layout="m-b:xs">Smaller Bundles &amp; Faster Builds</h3>
-            Secondary entry points and the removal of <code>&#64;cds/core</code> reduce bundle sizes, while dropping IE
-            11 and legacy Edge workarounds removes dead code and simplifies the CSS output.
+            <h3 cds-text="headline section" cds-layout="m-b:xs">A Leaner API</h3>
+            Deprecated design tokens, legacy styles, animation helpers, the <code>cds-icon</code> selector and old
+            Addons aliases are removed. <code>ng update &#64;clr/angular</code> runs the v19 migration, and the
+            <a routerLink="/pages/update-to-v19">update guide</a> covers the rest.
           </div>
         </div>
       </div>
@@ -150,7 +152,7 @@
         <div class="centered-buttons" cds-layout="horizontal gap:lg align:horizontal-center">
           <a routerLink="/pages/designing" class="btn btn-secondary">Get started designing</a>
           <a class="btn btn-secondary" href="https://github.com/vmware-clarity" target="_blank" rel="noopener">
-            Explore our github
+            Explore our GitHub
           </a>
         </div>
       </div>
