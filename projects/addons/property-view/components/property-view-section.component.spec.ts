@@ -66,7 +66,7 @@ describe('PropertyViewSectionComponent', () => {
   const titleContainerClass = 'pv-section-title-container';
   const titleContainerSelector = `tr.${titleContainerClass}`;
   const titleExpandButtonSelector = `${titleContainerSelector} .pv-section-title-expand-button`;
-  const titleExpandButtonIconSelector = `${titleExpandButtonSelector} cds-icon`;
+  const titleExpandButtonIconSelector = `${titleExpandButtonSelector} clr-icon`;
   const titleIconElementSelector = `${titleContainerSelector} .pv-section-title-icon`;
   const titleTextElementSelector = `${titleContainerSelector} .pv-section-title-text`;
   const titleActionsDropdownTriggersSelector =
@@ -218,7 +218,7 @@ describe('PropertyViewSectionComponent', () => {
         );
         renderFixture(testContext.fixture);
         expect(testContext.getTitleExpandButtonElements().length).toEqual(1);
-        expect(testContext.getTitleExpandButtonElements()[0].querySelectorAll('cds-icon').length).toEqual(1);
+        expect(testContext.getTitleExpandButtonElements()[0].querySelectorAll('clr-icon').length).toEqual(1);
         expect(testContext.getTitleExpandButtonIconElements().length).toEqual(1);
         expect(testContext.getTitleExpandButtonIconElements()[0].getAttribute('shape')).toEqual('angle');
       });

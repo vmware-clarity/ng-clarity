@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
-import { angleIcon, ClarityIcons, ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { angleIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
 import {
   ClrIfOpen,
   ClrPopoverContent,
@@ -45,7 +45,6 @@ const HTML_EXAMPLE = `
     ClrPopoverHostDirective,
     ClrDropdownModule,
     ClrIcon,
-    ClrIconModule,
     ClrIfOpen,
     ClrPopoverContent,
     ClrCommonFormsModule,

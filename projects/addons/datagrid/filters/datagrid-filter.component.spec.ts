@@ -5,19 +5,23 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ClrInputModule } from '@clr/angular/forms/input';
 import { ClrPopoverService } from '@clr/angular/popover/common';
 import { renderFixture } from '@clr/angular/utils/testing';
-import { Observable, of } from 'rxjs';
 
 import { DatagridFilterComponent } from './datagrid-filter.component';
 import { CaseInsensitiveContainsStringFilter } from './string-filters';
 import { DatagridStrings } from '../i18n/datagrid-strings.service';
 
 class ClrPopoverServiceMock {
-  get openChange(): Observable<boolean> {
-    return of(true);
+  readonly #open = signal(false);
+  get open(): boolean {
+    return this.#open();
+  }
+  set open(value: boolean) {
+    this.#open.set(value);
   }
 }
 
@@ -177,10 +181,8 @@ describe('DatagridFilterComponent', () => {
 
     expect(input).toBeTruthy();
 
-    testContext.fixture.componentInstance.ngAfterViewInit();
+    TestBed.inject(ClrPopoverService).open = true;
     renderFixture(testContext.fixture);
-
-    await vi.advanceTimersByTimeAsync(0);
 
     expect(input.focus).toHaveBeenCalled();
   });

@@ -21,7 +21,7 @@ import {
 import { ClrAlertModule } from '@clr/angular/emphasis/alert';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
 import { ClrSelectModule } from '@clr/angular/forms/select';
-import { ClarityIcons, ClrIcon, ClrIconModule, infoCircleIcon } from '@clr/angular/icon';
+import { ClarityIcons, ClrIcon, infoCircleIcon } from '@clr/angular/icon';
 
 import { AiSkillComponent } from '../../../shared/ai-skill/ai-skill.component';
 import { DocTabComponent } from '../../../shared/doc-tabs/doc-tab.component';
@@ -67,7 +67,6 @@ const DefaultTs = require('!raw-loader!./ng/default.ts').default;
     DocTabsComponent,
     DocTabComponent,
     ClrIcon,
-    ClrIconModule,
     ClrAlertModule,
     ClrSelectModule,
     ClrCommonFormsModule,

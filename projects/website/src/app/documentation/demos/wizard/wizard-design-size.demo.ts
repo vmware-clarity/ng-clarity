@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
-import { ClarityIcons, ClrIcon, ClrIconModule, resizeIcon } from '@clr/angular/icon';
+import { ClarityIcons, ClrIcon, resizeIcon } from '@clr/angular/icon';
 import { ClrWizard, ClrWizardModule } from '@clr/angular/wizard';
 
 @Component({
@@ -14,7 +14,7 @@ import { ClrWizard, ClrWizardModule } from '@clr/angular/wizard';
   templateUrl: './wizard-design-size.demo.html',
   styleUrl: './wizard-design-size.demo.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrIcon, ClrIconModule, ClrWizardModule],
+  imports: [ClrIcon, ClrWizardModule],
 })
 export class WizardDesignSizeDemo {
   readonly wizard = viewChild<ClrWizard>('wizard');

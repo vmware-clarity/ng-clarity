@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
@@ -47,7 +47,7 @@ const EXAMPLE = `
   templateUrl: './layout-no-subnav.html',
   styleUrl: './layout.demo.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrIcon, ClrIconModule, ClrVerticalNavModule, StackblitzExampleComponent],
+  imports: [ClrIcon, ClrVerticalNavModule, StackblitzExampleComponent],
 })
 export class LayoutNoSubnavDemo {
   readonly showCode = input(true);

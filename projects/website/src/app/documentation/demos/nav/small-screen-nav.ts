@@ -7,14 +7,14 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
-import { barsIcon, ClarityIcons, ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { barsIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
 
 @Component({
   selector: 'clr-layout-small-screen-nav',
   templateUrl: './small-screen-nav.html',
   styleUrl: './layout.demo.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrIcon, ClrIconModule, ClrCommonFormsModule],
+  imports: [ClrIcon, ClrCommonFormsModule],
 })
 export class SmallScreenNavDemo {
   constructor() {

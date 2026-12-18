@@ -28,6 +28,8 @@ import { ColumnDefinition } from '../../shared/column/column-definitions';
   standalone: false,
   templateUrl: 'datagrid-column-toggle.component.html',
   styleUrls: ['datagrid-column-toggle.component.scss'],
+  // Eager on purpose: the checkboxes show the app's column objects, which apps change in place (`hidden`,
+  // `displayName`), so the toggle refreshes whenever the grid is checked.
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class DatagridColumnToggleComponent implements OnDestroy {

@@ -23,7 +23,7 @@
     ]
   },
   {
-    "target": "cds-icon.clr-accordion-angle",
+    "target": "clr-icon.clr-accordion-angle",
     "name": "transform",
     "startedAt": 0,
     "duration": 200,

@@ -7,6 +7,7 @@
 
 import { Rule, SchematicContext, Tree } from '@angular-devkit/schematics';
 
+import { migrateIcons } from './icon-migration';
 import { hasRootReference, migrateRootImports } from './root-imports';
 import { visitFiles } from '../ng-update/utils/file-visitor';
 import { wordBoundaryRegex } from '../ng-update/utils/regexp-utils';
@@ -54,6 +55,7 @@ export function transformV19(text: string): string {
  * - renames `ClrPopoverModuleNext` to `ClrPopoverCommonModule`,
  * - moves imports from the deprecated '@clr/angular' root to the entry points that own the symbols,
  * - adds a TODO above imports of the deprecated `ClarityModule`,
+ * - renames `cds-icon` to `clr-icon` and replaces the removed icon symbols with `ClrIcon`,
  * - warns about files that still import from the root, e.g. through `export * from '@clr/angular'`.
  */
 export function migrate(): Rule {
@@ -82,5 +84,7 @@ export function migrate(): Rule {
     });
 
     context.logger.info(`  ${updateCount} file(s) updated.`);
+
+    return migrateIcons()(tree, context);
   };
 }

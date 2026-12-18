@@ -24,7 +24,7 @@ import { ClrVerticalNavModule } from './vertical-nav.module';
     <clr-vertical-nav [clrVerticalNavCollapsible]="collapsible()" [(clrVerticalNavCollapsed)]="collapsed">
       <a clrVerticalNavLink href="#" (click)="$event.preventDefault()">
         @if (icons()) {
-          <cds-icon shape="home" clrVerticalNavIcon></cds-icon>
+          <clr-icon shape="home" clrVerticalNavIcon></clr-icon>
         }
         <span class="link-label">{{ label() }}</span>
       </a>
@@ -32,7 +32,7 @@ import { ClrVerticalNavModule } from './vertical-nav.module';
         <clr-vertical-nav-group [(clrVerticalNavGroupExpanded)]="groupExpanded">
           <a clrVerticalNavLink href="#" class="group-link" (click)="$event.preventDefault()">Group link</a>
           @if (icons()) {
-            <cds-icon shape="folder" clrVerticalNavIcon></cds-icon>
+            <clr-icon shape="folder" clrVerticalNavIcon></clr-icon>
           }
           Group
           <clr-vertical-nav-group-children *clrIfExpanded>
@@ -97,7 +97,7 @@ class OnPushVerticalNavApiHost {
   template: `
     @if (icons()) {
       <a clrVerticalNavLink href="#" class="section-link">
-        <cds-icon shape="user" clrVerticalNavIcon></cds-icon>
+        <clr-icon shape="user" clrVerticalNavIcon></clr-icon>
         Section link
       </a>
     }
@@ -223,7 +223,7 @@ describe('ClrVerticalNav (groups and icons registered from a projected OnPush co
       @if (outer()) {
         @for (item of items; track item) {
           @if (inner()) {
-            <cds-icon shape="home" clrVerticalNavIcon></cds-icon>
+            <clr-icon shape="home" clrVerticalNavIcon></clr-icon>
             <clr-vertical-nav-group>
               Group {{ item }}
               <clr-vertical-nav-group-children *clrIfExpanded>

@@ -107,8 +107,8 @@ describe('Number Input component', () => {
 
       it('should not throw when step buttons are clicked without an associated form control', () => {
         const inputGroup = control.nativeElement.closest('.clr-input-group');
-        const stepDownButton = inputGroup.querySelector('button:has(cds-icon[shape="minus"])');
-        const stepUpButton = inputGroup.querySelector('button:has(cds-icon[shape="plus"])');
+        const stepDownButton = inputGroup.querySelector('button:has(clr-icon[shape="minus"])');
+        const stepUpButton = inputGroup.querySelector('button:has(clr-icon[shape="plus"])');
 
         expect(() => {
           stepUpButton.click();
@@ -174,8 +174,8 @@ function inputSpec(
       vi.spyOn(clarityDirective, 'stepDown');
 
       const inputGroup = control.nativeElement.closest('.clr-input-group');
-      const stepDownButton = inputGroup.querySelector('button:has(cds-icon[shape="minus"])');
-      const stepUpButton = inputGroup.querySelector('button:has(cds-icon[shape="plus"])');
+      const stepDownButton = inputGroup.querySelector('button:has(clr-icon[shape="minus"])');
+      const stepUpButton = inputGroup.querySelector('button:has(clr-icon[shape="plus"])');
       stepUpButton.click();
       renderFixture(fixture);
 
@@ -193,7 +193,7 @@ function inputSpec(
       control.nativeElement.onblur = vi.fn();
 
       const inputGroup = control.nativeElement.closest('.clr-input-group');
-      const stepUpButton = inputGroup.querySelector('button:has(cds-icon[shape="plus"])');
+      const stepUpButton = inputGroup.querySelector('button:has(clr-icon[shape="plus"])');
       stepUpButton.focus();
       stepUpButton.blur();
       renderFixture(fixture);
@@ -205,7 +205,7 @@ function inputSpec(
       control.nativeElement.onchange = vi.fn();
 
       const inputGroup = control.nativeElement.closest('.clr-input-group');
-      const stepUpButton = inputGroup.querySelector('button:has(cds-icon[shape="plus"])');
+      const stepUpButton = inputGroup.querySelector('button:has(clr-icon[shape="plus"])');
       stepUpButton.click();
       renderFixture(fixture);
 
