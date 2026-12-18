@@ -42,7 +42,7 @@ export class Selection<T = any> {
   private readonly _current = signal<T[]>([], { equal: () => false });
 
   /** Identities of the selected items, in the order of the selection. */
-  private readonly selectedRefs = signal<unknown[]>([]);
+  private readonly currentSelectionRefs = signal<unknown[]>([]);
 
   /**
    * Identities of the items that can't be selected or deselected. It is set again whenever the items change, so it
@@ -112,7 +112,7 @@ export class Selection<T = any> {
               }
               const ref = _items.identifyBy(item);
               // If one of the updated items is the previously selectedSingle, set it as the new one
-              if (this.selectedRefs()[0] === ref) {
+              if (this.currentSelectionRefs()[0] === ref) {
                 newSingle = item;
                 selectionUpdated = true;
               }
@@ -156,7 +156,7 @@ export class Selection<T = any> {
                 }
                 const ref = _items.identifyBy(item);
                 // Look in current selected refs array if item is selected, and update actual value
-                const selectedIndex = this.selectedRefs().indexOf(ref);
+                const selectedIndex = this.currentSelectionRefs().indexOf(ref);
                 if (selectedIndex > -1) {
                   leftOver[selectedIndex] = item;
                   selectionUpdated = true;
@@ -245,7 +245,7 @@ export class Selection<T = any> {
 
   clearSelection(): void {
     this._current.set([]);
-    this.selectedRefs.set([]);
+    this.currentSelectionRefs.set([]);
     this.emitChange();
   }
 
@@ -267,7 +267,7 @@ export class Selection<T = any> {
    * Checks if an item is currently selected
    */
   isSelected(item: T): boolean {
-    const refIndex = this.selectedRefs().indexOf(this._items.identifyBy(item));
+    const refIndex = this.currentSelectionRefs().indexOf(this._items.identifyBy(item));
     const selectionType = this._selectionType();
     if (selectionType === SelectionType.Single) {
       return refIndex === 0;
@@ -283,7 +283,7 @@ export class Selection<T = any> {
    */
   setSelected(item: T, selected: boolean) {
     const ref = this._items.identifyBy(item);
-    const index = this.selectedRefs().indexOf(ref);
+    const index = this.currentSelectionRefs().indexOf(ref);
 
     switch (this._selectionType()) {
       case SelectionType.None:
@@ -322,7 +322,7 @@ export class Selection<T = any> {
     if (nbDisplayed < 1) {
       return false;
     }
-    const temp: T[] = displayedItems.filter(item => this.selectedRefs().includes(this._items.identifyBy(item)));
+    const temp: T[] = displayedItems.filter(item => this.currentSelectionRefs().includes(this._items.identifyBy(item)));
     return temp.length === displayedItems.length;
   }
 
@@ -372,7 +372,7 @@ export class Selection<T = any> {
     if (this.isAllSelected()) {
       this._items.displayed.forEach(item => {
         const ref = this._items.identifyBy(item);
-        const currentIndex = this.selectedRefs().indexOf(ref);
+        const currentIndex = this.currentSelectionRefs().indexOf(ref);
         if (currentIndex > -1 && this.isLocked(item) === false) {
           this.deselectItem(currentIndex);
         }
@@ -404,9 +404,9 @@ export class Selection<T = any> {
    */
   private deselectItem(indexOfItem: number): void {
     this.current = this.current.slice(0, indexOfItem).concat(this.current.slice(indexOfItem + 1));
-    if (indexOfItem < this.selectedRefs().length) {
+    if (indexOfItem < this.currentSelectionRefs().length) {
       // Keep selected refs array in sync
-      const removedItems = this.selectedRefs()[indexOfItem] as ArrayLike<T>;
+      const removedItems = this.currentSelectionRefs()[indexOfItem] as ArrayLike<T>;
       // locked reference is no longer needed (if any)
       this.lockedRefs.update(lockedRefs => lockedRefs.filter(locked => locked !== removedItems[0]));
     }
@@ -424,6 +424,6 @@ export class Selection<T = any> {
   }
 
   private updateCurrentSelectionRefs() {
-    this.selectedRefs.set(this._current().map(item => this._items.identifyBy(item)));
+    this.currentSelectionRefs.set(this._current().map(item => this._items.identifyBy(item)));
   }
 }

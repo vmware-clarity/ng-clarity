@@ -22,8 +22,10 @@ describe('ColumnsService provider', function () {
   beforeEach(function () {
     provider = new ColumnsService();
     state = null;
-    provider.setColumn(0, new BehaviorSubject<ColumnState>({ ...col1 }));
-    provider.setColumn(1, new BehaviorSubject<ColumnState>({ ...col2 }));
+    provider.columns.set([
+      new BehaviorSubject<ColumnState>({ ...col1 }),
+      new BehaviorSubject<ColumnState>({ ...col2 }),
+    ]);
   });
 
   afterEach(() => {
