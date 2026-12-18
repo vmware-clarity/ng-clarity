@@ -13,6 +13,7 @@ import { bookmarkIcon, ClarityIcons, ClrNavigationModule, ClrVerticalNavModule, 
 import { UrlIsExternalPipe } from './url-is-external.pipe';
 import NAV from '../../../compiled-content/nav.json';
 import COMPONENTS from '../../../settings/componentlist.json';
+import { getFeatureFlags } from '../../feature-flags';
 
 @Component({
   selector: 'app-site-nav',
@@ -24,7 +25,8 @@ import COMPONENTS from '../../../settings/componentlist.json';
   imports: [CommonModule, RouterModule, ClrNavigationModule, ClrVerticalNavModule, UrlIsExternalPipe],
 })
 export class SiteNavComponent {
-  navGroups = NAV['site-nav'];
+  // The AI section is shown only with the `ai` feature flag (`?ai=true`).
+  navGroups = NAV['site-nav'].filter(group => group.label !== 'AI' || getFeatureFlags().ai);
   components = COMPONENTS.list;
 
   navExpandedState: Record<string, boolean> = {};

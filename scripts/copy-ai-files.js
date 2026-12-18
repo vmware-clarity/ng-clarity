@@ -44,4 +44,15 @@ for (const guide of guides) {
   fs.writeFileSync(path.join(referencesDir, `${guide.name}.md`), guide.body.trimStart());
 }
 
+// The JSON Schemas a backend validates snapshots and operations with, as `@clr/angular/experimental/ai/schemas/<file>`.
+const schemasDir = `projects/${lib}/experimental/ai/contextual/schemas`;
+if (fs.existsSync(schemasDir)) {
+  const schemasDest = path.join(process.argv[3] || `dist/clr-${lib}`, 'experimental', 'ai', 'schemas');
+  fs.rmSync(schemasDest, { recursive: true, force: true });
+  fs.mkdirSync(schemasDest, { recursive: true });
+  for (const file of fs.readdirSync(schemasDir).filter(name => name.endsWith('.schema.json'))) {
+    fs.copyFileSync(path.join(schemasDir, file), path.join(schemasDest, file));
+  }
+}
+
 console.log(`Copied the ${skill.name} skill with ${guides.length} guide(s) to ${dest}`);

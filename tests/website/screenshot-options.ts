@@ -33,6 +33,14 @@ export const websiteScreenshotOptions: ScreenshotOptions = {
     // shell, observed consistently on the CI runners (issue #2680). Re-enable once fixed.
     exclude: true,
   },
+  'ai-overview': {
+    // The AI section shows only with the ?ai=true feature flag; without it the page is not found.
+    exclude: true,
+  },
+  'contextual-engine': {
+    // The AI section shows only with the ?ai=true feature flag; without it the page is not found.
+    exclude: true,
+  },
   'datagrid-code-full': {
     // The full demo populates its rows through a simulated-latency fetch after the page has
     // loaded, so wait for a cell of the (deterministic) first row before capturing.
