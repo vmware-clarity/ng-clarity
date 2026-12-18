@@ -10,6 +10,7 @@ export function getFeatureFlags() {
 
   return {
     accessibility: queryParams.get('accessibility') === 'true',
+    ai: queryParams.get('ai') === 'true',
     themeBuilderOnly: queryParams.get('themeBuilderOnly') === 'true',
   };
 }
