@@ -101,8 +101,6 @@ export class ClrDatagridColumnToggle {
   // to loss of focus after checkbox toggle.
   readonly trackByFn = columnToggleTrackByFn;
 
-  private _allColumnsVisible = false;
-
   @ViewChild('allSelected', { read: ElementRef }) private allSelectedElement!: ElementRef<HTMLElement>;
 
   constructor(
@@ -116,13 +114,6 @@ export class ClrDatagridColumnToggle {
   }
   set openState(open: boolean) {
     this.popoverService.open = open;
-  }
-
-  get allColumnsVisible(): boolean {
-    return this._allColumnsVisible;
-  }
-  set allColumnsVisible(value: boolean) {
-    this._allColumnsVisible = value;
   }
 
   get hideableColumnStates(): ColumnState[] {

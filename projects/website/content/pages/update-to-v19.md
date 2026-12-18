@@ -479,3 +479,9 @@ symbols below with `ClrIcon`. To run it again later, use `ng generate @clr/angul
 
 The deprecated `ClrIconModule`, `ClrIconCustomTag`, `CdsIconCustomTag` and `CLR_ICON_DIRECTIVES` have been removed.
 Import the standalone `ClrIcon` component instead. `ClarityModule` still exports `ClrIcon`.
+
+## Removed datagrid column toggle property
+
+`ClrDatagridColumnToggle.allColumnsVisible` has been removed. Clarity never read or set it, so it was always
+`undefined` unless application code assigned it. To know whether every hideable column is shown, track each column's
+`hidden` state with the `clrDgHidden` input and `clrDgHiddenChange` output of `clrDgHideableColumn`.
