@@ -86,6 +86,29 @@ TypeScript files, it:
 - lists the files that still import from the root, for example through `export * from '@clr/angular'` or
   `import('@clr/angular')`, so that you can update them by hand.
 
+It also updates some of the other `@clr/angular` changes listed on this page, and adds a `TODO(@clr/angular v19)`
+comment where you need to make the change yourself. The other changes on this page, and all `@clr/addons` changes,
+are manual:
+
+- In subclasses and `new` expressions, it removes the constructor arguments that `ClrAlert`, `ClrDropdown`,
+  `ClrVerticalNavLink`, `ClrRangeContainer`, `ClrExpandableAnimationDirective`, `ClrButtonGroup`, `ClrButton`,
+  `ClrWizard`, `ClrRecursiveForOf`, `RecursiveTreeNodeModel`, `ClrDatagridRow`, `ClrDatagridColumnActions` and the CDK
+  wrappers no longer take.
+  It changes only calls that pass the v18.5 number of arguments.
+- It removes `super.ngOnInit()`, `super.ngOnDestroy()` and the other `super` calls to lifecycle methods that the
+  Clarity base class no longer has, and the `override` modifier of the method that made them.
+- It removes the `*WillyWonka` and `*OompaLoompa` helpers from imports and arrays, and adds a TODO where they are
+  used elsewhere.
+- It adds a TODO above `ClrHeader.toggleNav()` calls, in TypeScript and on `clr-header` template references, and
+  above imports of the removed animation helpers.
+- It removes `clrFlash` and `clrFlashDanger` from `clr-progress-bar`, with a TODO.
+- It renames the `sub-nav` class to `subnav`, the `settings` class inside a header to `header-actions`, and the
+  `-click` interaction tokens and Sass variables to `-active`, which had the same values. It renames the classes in
+  templates and in your styles.
+- It adds a TODO for the legacy file input classes, the `flash` and `flash-danger` progress bar classes, the removed
+  heading typography tokens, and the `.settings` selectors of stylesheets that style a header but that it could not
+  rename.
+
 TypeScript does not report root imports as deprecated. To find any that are left, add this rule to your ESLint
 config:
 

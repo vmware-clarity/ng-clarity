@@ -131,6 +131,47 @@ import { MyClarityModule } from './my-clarity.module';`;
       expect(tree.readText('/src/untouched.ts')).toBe(`export const a = 1;`);
     });
 
+    it('should run the API, template and style migrations', () => {
+      const tree = new HostTree();
+      tree.create(
+        '/src/header.ts',
+        `import { ClrHeader } from '@clr/angular';
+export class H extends ClrHeader {
+  ngOnDestroy() {
+    super.ngOnDestroy();
+  }
+}`
+      );
+      tree.create('/src/app.html', `<nav class="sub-nav"></nav>`);
+      tree.create('/src/app.css', `a { color: var(--cds-alias-object-interaction-info-click); }`);
+
+      migrate()(tree, { logger: new logging.NullLogger() } as unknown as SchematicContext);
+
+      expect(tree.readText('/src/header.ts')).not.toContain('super.ngOnDestroy()');
+      expect(tree.readText('/src/app.html')).toBe(`<nav class="subnav"></nav>`);
+      expect(tree.readText('/src/app.css')).toBe(`a { color: var(--cds-alias-object-interaction-info-active); }`);
+    });
+
+    it('should not warn about root imports of removed helpers that the API migration removes', () => {
+      const tree = new HostTree();
+      tree.create(
+        '/src/app.ts',
+        `import { ClrDatagridModule, DatagridWillyWonka } from '@clr/angular';
+@Component({ imports: [ClrDatagridModule, DatagridWillyWonka] })
+export class A {}`
+      );
+      const logger = new logging.Logger('test');
+      const warnings: string[] = [];
+      logger.subscribe(entry => entry.level === 'warn' && warnings.push(entry.message));
+
+      migrate()(tree, { logger } as unknown as SchematicContext);
+
+      expect(tree.readText('/src/app.ts')).toBe(`import { ClrDatagridModule } from '@clr/angular/data/datagrid';
+@Component({ imports: [ClrDatagridModule] })
+export class A {}`);
+      expect(warnings).toEqual([]);
+    });
+
     it('should move the ClrIcon that replaces a removed icon symbol off the root', () => {
       const tree = new HostTree();
       tree.create('/src/app.ts', `import { ClrIconModule, ClrModalModule } from '@clr/angular';`);
