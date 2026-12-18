@@ -114,7 +114,7 @@ var ClrPasswordContainer = class ClrPasswordContainer extends ClrAbstractContain
               class="clr-input-group-icon-action"
               type="button"
             >
-              <cds-icon class="clr-password-eye-icon" [shape]="show ? 'eye-hide' : 'eye'"></cds-icon>
+              <clr-icon class="clr-password-eye-icon" [shape]="show ? 'eye-hide' : 'eye'"></clr-icon>
               <span class="clr-sr-only">
                 {{ show ? hidePasswordText(labelText()) : showPasswordText(labelText()) }}
               </span>
@@ -144,7 +144,7 @@ var ClrPasswordContainer = class ClrPasswordContainer extends ClrAbstractContain
 				{
 					kind: "component",
 					type: i2.ClrIcon,
-					selector: "clr-icon, cds-icon",
+					selector: "clr-icon",
 					inputs: [
 						"shape",
 						"size",
@@ -193,7 +193,7 @@ i0.ɵɵngDeclareClassMetadata({
               class="clr-input-group-icon-action"
               type="button"
             >
-              <cds-icon class="clr-password-eye-icon" [shape]="show ? 'eye-hide' : 'eye'"></cds-icon>
+              <clr-icon class="clr-password-eye-icon" [shape]="show ? 'eye-hide' : 'eye'"></clr-icon>
               <span class="clr-sr-only">
                 {{ show ? hidePasswordText(labelText()) : showPasswordText(labelText()) }}
               </span>

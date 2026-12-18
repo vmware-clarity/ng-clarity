@@ -42,6 +42,6 @@ export * from "@clr/angular/collapsible-panel";
  */
 export declare class ClarityModule {
   static ɵfac: i0.ɵɵFactoryDeclaration<ClarityModule, never>;
-  static ɵmod: i0.ɵɵNgModuleDeclaration<ClarityModule, never, [typeof i1.ClrIcon], [typeof i2.ClrEmphasisModule, typeof i3.ClrDataModule, typeof i1.ClrIcon, typeof i1.ClrIconModule, typeof i4.ClrModalModule, typeof i5.ClrLoadingModule, typeof i5.ClrConditionalModule, typeof i5.ClrFocusOnViewInitModule, typeof i6.ClrButtonModule, typeof i7.ClrFormsModule, typeof i8.ClrLayoutModule, typeof i9.ClrPopoverModule, typeof i10.ClrWizardModule, typeof i4.ClrSidePanelModule, typeof i11.ClrAccordionModule, typeof i12.ClrCardModule, typeof i13.ClrStepperModule, typeof i14.ClrSpinnerModule, typeof i15.ClrProgressBarModule, typeof i16.ClrPopoverCommonModule, typeof i17.ClrTimelineModule]>;
+  static ɵmod: i0.ɵɵNgModuleDeclaration<ClarityModule, never, [typeof i1.ClrIcon], [typeof i2.ClrEmphasisModule, typeof i3.ClrDataModule, typeof i1.ClrIcon, typeof i4.ClrModalModule, typeof i5.ClrLoadingModule, typeof i5.ClrConditionalModule, typeof i5.ClrFocusOnViewInitModule, typeof i6.ClrButtonModule, typeof i7.ClrFormsModule, typeof i8.ClrLayoutModule, typeof i9.ClrPopoverModule, typeof i10.ClrWizardModule, typeof i4.ClrSidePanelModule, typeof i11.ClrAccordionModule, typeof i12.ClrCardModule, typeof i13.ClrStepperModule, typeof i14.ClrSpinnerModule, typeof i15.ClrProgressBarModule, typeof i16.ClrPopoverCommonModule, typeof i17.ClrTimelineModule]>;
   static ɵinj: i0.ɵɵInjectorDeclaration<ClarityModule>;
 }

@@ -2551,11 +2551,11 @@ var ClrDatagridFilter = class ClrDatagridFilter extends DatagridFilterRegistrar 
         [class.datagrid-filter-open]="open"
         [class.datagrid-filtered]="active"
       >
-        <cds-icon
+        <clr-icon
           [status]="active ? 'info' : null"
           [shape]="active ? 'filter-grid-circle' : 'filter-grid'"
           solid
-        ></cds-icon>
+        ></clr-icon>
       </button>
     }
 
@@ -2569,7 +2569,7 @@ var ClrDatagridFilter = class ClrDatagridFilter extends DatagridFilterRegistrar 
     >
       <div class="datagrid-filter-close-wrapper">
         <button type="button" class="close" clrPopoverCloseButton>
-          <cds-icon shape="window-close" [attr.title]="commonStrings.keys.close"></cds-icon>
+          <clr-icon shape="window-close" [attr.title]="commonStrings.keys.close"></clr-icon>
         </button>
       </div>
 
@@ -2586,7 +2586,7 @@ var ClrDatagridFilter = class ClrDatagridFilter extends DatagridFilterRegistrar 
 				{
 					kind: "component",
 					type: i2$3.ClrIcon,
-					selector: "clr-icon, cds-icon",
+					selector: "clr-icon",
 					inputs: [
 						"shape",
 						"size",
@@ -2666,11 +2666,11 @@ i0.ɵɵngDeclareClassMetadata({
         [class.datagrid-filter-open]="open"
         [class.datagrid-filtered]="active"
       >
-        <cds-icon
+        <clr-icon
           [status]="active ? 'info' : null"
           [shape]="active ? 'filter-grid-circle' : 'filter-grid'"
           solid
-        ></cds-icon>
+        ></clr-icon>
       </button>
     }
 
@@ -2684,7 +2684,7 @@ i0.ɵɵngDeclareClassMetadata({
     >
       <div class="datagrid-filter-close-wrapper">
         <button type="button" class="close" clrPopoverCloseButton>
-          <cds-icon shape="window-close" [attr.title]="commonStrings.keys.close"></cds-icon>
+          <clr-icon shape="window-close" [attr.title]="commonStrings.keys.close"></clr-icon>
         </button>
       </div>
 
@@ -3632,12 +3632,12 @@ var ClrDatagridColumn = class ClrDatagridColumn extends DatagridFilterRegistrar 
       @if (sortable) {
         <button class="datagrid-column-title" (click)="sort()" type="button" #titleContainer>
           <ng-container *ngTemplateOutlet="columnTitle"></ng-container>
-          <cds-icon
+          <clr-icon
             [shape]="sortDirection ? 'arrow' : 'two-way-arrows'"
             [direction]="sortDirection ? sortDirection : 'left'"
             aria-hidden="true"
             class="sort-icon"
-          ></cds-icon>
+          ></clr-icon>
         </button>
       }
       <!-- I'm really not happy with that select since it's not very scalable -->
@@ -3683,7 +3683,7 @@ var ClrDatagridColumn = class ClrDatagridColumn extends DatagridFilterRegistrar 
           [attr.aria-label]="pinned ? commonStrings.keys.unpinColumn : commonStrings.keys.pinColumn"
           (click)="onPinToggleClick($event)"
         >
-          <cds-icon [size]="'12'" [shape]="pinned ? 'unpin' : 'pin'" solid aria-hidden="true"></cds-icon>
+          <clr-icon [size]="'12'" [shape]="pinned ? 'unpin' : 'pin'" solid aria-hidden="true"></clr-icon>
         </button>
       }
 
@@ -3707,7 +3707,7 @@ var ClrDatagridColumn = class ClrDatagridColumn extends DatagridFilterRegistrar 
 				{
 					kind: "component",
 					type: i2$3.ClrIcon,
-					selector: "clr-icon, cds-icon",
+					selector: "clr-icon",
 					inputs: [
 						"shape",
 						"size",
@@ -3770,12 +3770,12 @@ i0.ɵɵngDeclareClassMetadata({
       @if (sortable) {
         <button class="datagrid-column-title" (click)="sort()" type="button" #titleContainer>
           <ng-container *ngTemplateOutlet="columnTitle"></ng-container>
-          <cds-icon
+          <clr-icon
             [shape]="sortDirection ? 'arrow' : 'two-way-arrows'"
             [direction]="sortDirection ? sortDirection : 'left'"
             aria-hidden="true"
             class="sort-icon"
-          ></cds-icon>
+          ></clr-icon>
         </button>
       }
       <!-- I'm really not happy with that select since it's not very scalable -->
@@ -3821,7 +3821,7 @@ i0.ɵɵngDeclareClassMetadata({
           [attr.aria-label]="pinned ? commonStrings.keys.unpinColumn : commonStrings.keys.pinColumn"
           (click)="onPinToggleClick($event)"
         >
-          <cds-icon [size]="'12'" [shape]="pinned ? 'unpin' : 'pin'" solid aria-hidden="true"></cds-icon>
+          <clr-icon [size]="'12'" [shape]="pinned ? 'unpin' : 'pin'" solid aria-hidden="true"></clr-icon>
         </button>
       }
 
@@ -4236,14 +4236,14 @@ var ClrDatagridTreeToggleButton = class ClrDatagridTreeToggleButton {
     @if (node.loading && node.expanded) {
       <clr-spinner clrSmall>{{ commonStrings.keys.loading }}</clr-spinner>
     } @else {
-      <cds-icon shape="angle" [direction]="node.expanded ? 'down' : 'right'"></cds-icon>
+      <clr-icon shape="angle" [direction]="node.expanded ? 'down' : 'right'"></clr-icon>
     }
   `,
 			isInline: true,
 			dependencies: [{
 				kind: "component",
 				type: i2$3.ClrIcon,
-				selector: "clr-icon, cds-icon",
+				selector: "clr-icon",
 				inputs: [
 					"shape",
 					"size",
@@ -4288,7 +4288,7 @@ i0.ɵɵngDeclareClassMetadata({
     @if (node.loading && node.expanded) {
       <clr-spinner clrSmall>{{ commonStrings.keys.loading }}</clr-spinner>
     } @else {
-      <cds-icon shape="angle" [direction]="node.expanded ? 'down' : 'right'"></cds-icon>
+      <clr-icon shape="angle" [direction]="node.expanded ? 'down' : 'right'"></clr-icon>
     }
   `,
 			host: {
@@ -5263,7 +5263,7 @@ var ClrDatagridRow = class ClrDatagridRow {
 			],
 			usesOnChanges: true,
 			ngImport: i0,
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n@let treeNode = _tree?.node;\n<div\n  role=\"row\"\n  [id]=\"id\"\n  class=\"datagrid-row-master datagrid-row-flex\"\n  (mousedown)=\"clearRanges($event)\"\n  (click)=\"selectRow(!selected, $event)\"\n  [class.datagrid-row-clickable]=\"selection.rowSelectionMode\"\n  [class.datagrid-row-detail-open]=\"detailService.isRowOpen(item)\"\n  [attr.aria-level]=\"treeNode?.level\"\n  [attr.aria-expanded]=\"treeNode?.expandable ? treeNode.expanded : null\"\n  [attr.aria-posinset]=\"treeNode && tree ? tree.posInSet(treeNode) : null\"\n  [attr.aria-setsize]=\"treeNode && tree ? tree.setSize(treeNode) : null\"\n  [attr.aria-busy]=\"(treeNode?.loading && treeNode.expanded) || null\"\n>\n  <div class=\"datagrid-row-sticky\">\n    <!-- Sticky elements here -->\n    <ng-container #stickyCells>\n      @if (selection.selectionType === SELECTION_TYPE.Multi) {\n      <div\n        class=\"datagrid-select datagrid-fixed-column datagrid-cell\"\n        [ngClass]=\"{ 'clr-form-control-disabled': !clrDgSelectable }\"\n        role=\"gridcell\"\n      >\n        <div class=\"clr-checkbox-wrapper\">\n          <input\n            tabindex=\"-1\"\n            type=\"checkbox\"\n            [ngModel]=\"selected\"\n            (ngModelChange)=\"toggle($event)\"\n            [indeterminate]=\"treeIndeterminate\"\n            [id]=\"checkboxId\"\n            [disabled]=\"!clrDgSelectable\"\n            [attr.aria-disabled]=\"clrDgSelectable ? null : true\"\n          />\n          <!-- Usage of class clr-col-null here prevents clr-col-* classes from being added when a datagrid is wrapped inside clrForm -->\n          <label [for]=\"checkboxId\" class=\"clr-control-label clr-col-null\" (click)=\"clearRanges($event)\">\n            <span class=\"clr-sr-only\">{{clrDgRowSelectionLabel || commonStrings.keys.select}}</span>\n          </label>\n        </div>\n      </div>\n      } @if (selection.selectionType === SELECTION_TYPE.Single) {\n      <div\n        class=\"datagrid-select datagrid-fixed-column datagrid-cell\"\n        [ngClass]=\"{ 'clr-form-control-disabled': !clrDgSelectable }\"\n        role=\"gridcell\"\n      >\n        <clr-radio-wrapper>\n          <input\n            tabindex=\"-1\"\n            type=\"radio\"\n            clrRadio\n            clrDgSingleSelectionRadio\n            [clrDgIdentityFn]=\"identifyBy\"\n            [id]=\"radioId\"\n            [name]=\"selection.id + '-radio'\"\n            [value]=\"item\"\n            [ngModel]=\"selection.currentSingle\"\n            (ngModelChange)=\"selection.current = [$event]\"\n            [disabled]=\"!clrDgSelectable\"\n            [attr.aria-disabled]=\"clrDgSelectable ? null : true\"\n          />\n          <label class=\"clr-control-label clr-col-null\" [for]=\"radioId\">\n            <span class=\"clr-sr-only\">{{ clrDgRowSelectionLabel || commonStrings.keys.select }}</span>\n          </label>\n        </clr-radio-wrapper>\n      </div>\n      } @if (rowActionService.hasActionableRow) {\n      <div class=\"datagrid-row-actions datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        <ng-content select=\"clr-dg-action-overflow\"></ng-content>\n      </div>\n      } @if (globalExpandable.hasExpandableRow) {\n      <div class=\"datagrid-expandable-caret datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        @if (expand.expandable) { @if (!expand.loading) {\n        <button\n          tabindex=\"-1\"\n          (click)=\"toggleExpand($event)\"\n          type=\"button\"\n          class=\"datagrid-expandable-caret-button\"\n          [attr.aria-expanded]=\"expand.expanded\"\n          [attr.aria-label]=\"expand.expanded ? clrDgDetailCloseLabel : clrDgDetailOpenLabel\"\n          [attr.aria-controls]=\"expand.hasExpandTemplate && !expand.expanded ? null : expandableId\"\n        >\n          <cds-icon\n            shape=\"angle\"\n            class=\"datagrid-expandable-caret-icon\"\n            [direction]=\"expand.expanded ? 'down' : 'right'\"\n            [attr.title]=\"expand.expanded ? commonStrings.keys.collapse : commonStrings.keys.expand\"\n          ></cds-icon>\n        </button>\n        } @else {\n        <clr-spinner clrSmall>{{ commonStrings.keys.loading }}</clr-spinner>\n        } }\n      </div>\n      } @if (detailService.enabled) {\n      <div class=\"datagrid-detail-caret datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        @if (!detailHidden) {\n        <button\n          tabindex=\"-1\"\n          (click)=\"openDetails($event, detailButton)\"\n          type=\"button\"\n          #detailButton\n          class=\"datagrid-detail-caret-button\"\n          [disabled]=\"detailDisabled\"\n          [class.is-open]=\"detailService.isRowOpen(item)\"\n          [attr.aria-label]=\"detailService.isRowOpen(item) ? clrDgDetailCloseLabel : clrDgDetailOpenLabel\"\n          [attr.aria-expanded]=\"detailService.isRowOpen(item)\"\n          [attr.aria-controls]=\"detailService.id\"\n          aria-haspopup=\"dialog\"\n        >\n          <cds-icon\n            shape=\"angle-double\"\n            [direction]=\"detailService.isRowOpen(item) ? 'left' : 'right'\"\n            class=\"datagrid-detail-caret-icon\"\n            [attr.title]=\"detailService.isRowOpen(item) ? commonStrings.keys.close: commonStrings.keys.open\"\n          ></cds-icon>\n        </button>\n        }\n      </div>\n      }\n    </ng-container>\n  </div>\n  <div\n    class=\"datagrid-row-scrollable\"\n    [ngClass]=\"{'is-replaced': replaced && expanded}\"\n    [clrExpandableAnimation]=\"expandAnimationTrigger\"\n  >\n    <div class=\"datagrid-scrolling-cells\">\n      <div class=\"datagrid-pinned-cells\">\n        <ng-container #pinnedCells></ng-container>\n      </div>\n      <ng-content select=\"clr-dg-cell\"></ng-content>\n      <ng-container #scrollableCells></ng-container>\n    </div>\n\n    @if (!expand.loading) {\n    <ng-template [ngTemplateOutlet]=\"detail\"></ng-template>\n    }\n  </div>\n</div>\n<!--\nWe need the \"project into template\" hacks because we need this in 2 different places\ndepending on whether the details replace the row or not.\n-->\n<ng-template #detail>\n  <ng-content select=\"clr-dg-row-detail\"></ng-content>\n</ng-template>\n\n<ng-container #calculatedCells></ng-container>\n\n<ng-template #fixedCellTemplate>\n  <div class=\"datagrid-fixed-column datagrid-cell\" role=\"gridcell\"></div>\n</ng-template>\n",
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n@let treeNode = _tree?.node;\n<div\n  role=\"row\"\n  [id]=\"id\"\n  class=\"datagrid-row-master datagrid-row-flex\"\n  (mousedown)=\"clearRanges($event)\"\n  (click)=\"selectRow(!selected, $event)\"\n  [class.datagrid-row-clickable]=\"selection.rowSelectionMode\"\n  [class.datagrid-row-detail-open]=\"detailService.isRowOpen(item)\"\n  [attr.aria-level]=\"treeNode?.level\"\n  [attr.aria-expanded]=\"treeNode?.expandable ? treeNode.expanded : null\"\n  [attr.aria-posinset]=\"treeNode && tree ? tree.posInSet(treeNode) : null\"\n  [attr.aria-setsize]=\"treeNode && tree ? tree.setSize(treeNode) : null\"\n  [attr.aria-busy]=\"(treeNode?.loading && treeNode.expanded) || null\"\n>\n  <div class=\"datagrid-row-sticky\">\n    <!-- Sticky elements here -->\n    <ng-container #stickyCells>\n      @if (selection.selectionType === SELECTION_TYPE.Multi) {\n      <div\n        class=\"datagrid-select datagrid-fixed-column datagrid-cell\"\n        [ngClass]=\"{ 'clr-form-control-disabled': !clrDgSelectable }\"\n        role=\"gridcell\"\n      >\n        <div class=\"clr-checkbox-wrapper\">\n          <input\n            tabindex=\"-1\"\n            type=\"checkbox\"\n            [ngModel]=\"selected\"\n            (ngModelChange)=\"toggle($event)\"\n            [indeterminate]=\"treeIndeterminate\"\n            [id]=\"checkboxId\"\n            [disabled]=\"!clrDgSelectable\"\n            [attr.aria-disabled]=\"clrDgSelectable ? null : true\"\n          />\n          <!-- Usage of class clr-col-null here prevents clr-col-* classes from being added when a datagrid is wrapped inside clrForm -->\n          <label [for]=\"checkboxId\" class=\"clr-control-label clr-col-null\" (click)=\"clearRanges($event)\">\n            <span class=\"clr-sr-only\">{{clrDgRowSelectionLabel || commonStrings.keys.select}}</span>\n          </label>\n        </div>\n      </div>\n      } @if (selection.selectionType === SELECTION_TYPE.Single) {\n      <div\n        class=\"datagrid-select datagrid-fixed-column datagrid-cell\"\n        [ngClass]=\"{ 'clr-form-control-disabled': !clrDgSelectable }\"\n        role=\"gridcell\"\n      >\n        <clr-radio-wrapper>\n          <input\n            tabindex=\"-1\"\n            type=\"radio\"\n            clrRadio\n            clrDgSingleSelectionRadio\n            [clrDgIdentityFn]=\"identifyBy\"\n            [id]=\"radioId\"\n            [name]=\"selection.id + '-radio'\"\n            [value]=\"item\"\n            [ngModel]=\"selection.currentSingle\"\n            (ngModelChange)=\"selection.current = [$event]\"\n            [disabled]=\"!clrDgSelectable\"\n            [attr.aria-disabled]=\"clrDgSelectable ? null : true\"\n          />\n          <label class=\"clr-control-label clr-col-null\" [for]=\"radioId\">\n            <span class=\"clr-sr-only\">{{ clrDgRowSelectionLabel || commonStrings.keys.select }}</span>\n          </label>\n        </clr-radio-wrapper>\n      </div>\n      } @if (rowActionService.hasActionableRow) {\n      <div class=\"datagrid-row-actions datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        <ng-content select=\"clr-dg-action-overflow\"></ng-content>\n      </div>\n      } @if (globalExpandable.hasExpandableRow) {\n      <div class=\"datagrid-expandable-caret datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        @if (expand.expandable) { @if (!expand.loading) {\n        <button\n          tabindex=\"-1\"\n          (click)=\"toggleExpand($event)\"\n          type=\"button\"\n          class=\"datagrid-expandable-caret-button\"\n          [attr.aria-expanded]=\"expand.expanded\"\n          [attr.aria-label]=\"expand.expanded ? clrDgDetailCloseLabel : clrDgDetailOpenLabel\"\n          [attr.aria-controls]=\"expand.hasExpandTemplate && !expand.expanded ? null : expandableId\"\n        >\n          <clr-icon\n            shape=\"angle\"\n            class=\"datagrid-expandable-caret-icon\"\n            [direction]=\"expand.expanded ? 'down' : 'right'\"\n            [attr.title]=\"expand.expanded ? commonStrings.keys.collapse : commonStrings.keys.expand\"\n          ></clr-icon>\n        </button>\n        } @else {\n        <clr-spinner clrSmall>{{ commonStrings.keys.loading }}</clr-spinner>\n        } }\n      </div>\n      } @if (detailService.enabled) {\n      <div class=\"datagrid-detail-caret datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        @if (!detailHidden) {\n        <button\n          tabindex=\"-1\"\n          (click)=\"openDetails($event, detailButton)\"\n          type=\"button\"\n          #detailButton\n          class=\"datagrid-detail-caret-button\"\n          [disabled]=\"detailDisabled\"\n          [class.is-open]=\"detailService.isRowOpen(item)\"\n          [attr.aria-label]=\"detailService.isRowOpen(item) ? clrDgDetailCloseLabel : clrDgDetailOpenLabel\"\n          [attr.aria-expanded]=\"detailService.isRowOpen(item)\"\n          [attr.aria-controls]=\"detailService.id\"\n          aria-haspopup=\"dialog\"\n        >\n          <clr-icon\n            shape=\"angle-double\"\n            [direction]=\"detailService.isRowOpen(item) ? 'left' : 'right'\"\n            class=\"datagrid-detail-caret-icon\"\n            [attr.title]=\"detailService.isRowOpen(item) ? commonStrings.keys.close: commonStrings.keys.open\"\n          ></clr-icon>\n        </button>\n        }\n      </div>\n      }\n    </ng-container>\n  </div>\n  <div\n    class=\"datagrid-row-scrollable\"\n    [ngClass]=\"{'is-replaced': replaced && expanded}\"\n    [clrExpandableAnimation]=\"expandAnimationTrigger\"\n  >\n    <div class=\"datagrid-scrolling-cells\">\n      <div class=\"datagrid-pinned-cells\">\n        <ng-container #pinnedCells></ng-container>\n      </div>\n      <ng-content select=\"clr-dg-cell\"></ng-content>\n      <ng-container #scrollableCells></ng-container>\n    </div>\n\n    @if (!expand.loading) {\n    <ng-template [ngTemplateOutlet]=\"detail\"></ng-template>\n    }\n  </div>\n</div>\n<!--\nWe need the \"project into template\" hacks because we need this in 2 different places\ndepending on whether the details replace the row or not.\n-->\n<ng-template #detail>\n  <ng-content select=\"clr-dg-row-detail\"></ng-content>\n</ng-template>\n\n<ng-container #calculatedCells></ng-container>\n\n<ng-template #fixedCellTemplate>\n  <div class=\"datagrid-fixed-column datagrid-cell\" role=\"gridcell\"></div>\n</ng-template>\n",
 			dependencies: [
 				{
 					kind: "directive",
@@ -5284,7 +5284,7 @@ var ClrDatagridRow = class ClrDatagridRow {
 				{
 					kind: "component",
 					type: i2$3.ClrIcon,
-					selector: "clr-icon, cds-icon",
+					selector: "clr-icon",
 					inputs: [
 						"shape",
 						"size",
@@ -5417,7 +5417,7 @@ i0.ɵɵngDeclareClassMetadata({
 			],
 			standalone: false,
 			changeDetection: ChangeDetectionStrategy.Eager,
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n@let treeNode = _tree?.node;\n<div\n  role=\"row\"\n  [id]=\"id\"\n  class=\"datagrid-row-master datagrid-row-flex\"\n  (mousedown)=\"clearRanges($event)\"\n  (click)=\"selectRow(!selected, $event)\"\n  [class.datagrid-row-clickable]=\"selection.rowSelectionMode\"\n  [class.datagrid-row-detail-open]=\"detailService.isRowOpen(item)\"\n  [attr.aria-level]=\"treeNode?.level\"\n  [attr.aria-expanded]=\"treeNode?.expandable ? treeNode.expanded : null\"\n  [attr.aria-posinset]=\"treeNode && tree ? tree.posInSet(treeNode) : null\"\n  [attr.aria-setsize]=\"treeNode && tree ? tree.setSize(treeNode) : null\"\n  [attr.aria-busy]=\"(treeNode?.loading && treeNode.expanded) || null\"\n>\n  <div class=\"datagrid-row-sticky\">\n    <!-- Sticky elements here -->\n    <ng-container #stickyCells>\n      @if (selection.selectionType === SELECTION_TYPE.Multi) {\n      <div\n        class=\"datagrid-select datagrid-fixed-column datagrid-cell\"\n        [ngClass]=\"{ 'clr-form-control-disabled': !clrDgSelectable }\"\n        role=\"gridcell\"\n      >\n        <div class=\"clr-checkbox-wrapper\">\n          <input\n            tabindex=\"-1\"\n            type=\"checkbox\"\n            [ngModel]=\"selected\"\n            (ngModelChange)=\"toggle($event)\"\n            [indeterminate]=\"treeIndeterminate\"\n            [id]=\"checkboxId\"\n            [disabled]=\"!clrDgSelectable\"\n            [attr.aria-disabled]=\"clrDgSelectable ? null : true\"\n          />\n          <!-- Usage of class clr-col-null here prevents clr-col-* classes from being added when a datagrid is wrapped inside clrForm -->\n          <label [for]=\"checkboxId\" class=\"clr-control-label clr-col-null\" (click)=\"clearRanges($event)\">\n            <span class=\"clr-sr-only\">{{clrDgRowSelectionLabel || commonStrings.keys.select}}</span>\n          </label>\n        </div>\n      </div>\n      } @if (selection.selectionType === SELECTION_TYPE.Single) {\n      <div\n        class=\"datagrid-select datagrid-fixed-column datagrid-cell\"\n        [ngClass]=\"{ 'clr-form-control-disabled': !clrDgSelectable }\"\n        role=\"gridcell\"\n      >\n        <clr-radio-wrapper>\n          <input\n            tabindex=\"-1\"\n            type=\"radio\"\n            clrRadio\n            clrDgSingleSelectionRadio\n            [clrDgIdentityFn]=\"identifyBy\"\n            [id]=\"radioId\"\n            [name]=\"selection.id + '-radio'\"\n            [value]=\"item\"\n            [ngModel]=\"selection.currentSingle\"\n            (ngModelChange)=\"selection.current = [$event]\"\n            [disabled]=\"!clrDgSelectable\"\n            [attr.aria-disabled]=\"clrDgSelectable ? null : true\"\n          />\n          <label class=\"clr-control-label clr-col-null\" [for]=\"radioId\">\n            <span class=\"clr-sr-only\">{{ clrDgRowSelectionLabel || commonStrings.keys.select }}</span>\n          </label>\n        </clr-radio-wrapper>\n      </div>\n      } @if (rowActionService.hasActionableRow) {\n      <div class=\"datagrid-row-actions datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        <ng-content select=\"clr-dg-action-overflow\"></ng-content>\n      </div>\n      } @if (globalExpandable.hasExpandableRow) {\n      <div class=\"datagrid-expandable-caret datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        @if (expand.expandable) { @if (!expand.loading) {\n        <button\n          tabindex=\"-1\"\n          (click)=\"toggleExpand($event)\"\n          type=\"button\"\n          class=\"datagrid-expandable-caret-button\"\n          [attr.aria-expanded]=\"expand.expanded\"\n          [attr.aria-label]=\"expand.expanded ? clrDgDetailCloseLabel : clrDgDetailOpenLabel\"\n          [attr.aria-controls]=\"expand.hasExpandTemplate && !expand.expanded ? null : expandableId\"\n        >\n          <cds-icon\n            shape=\"angle\"\n            class=\"datagrid-expandable-caret-icon\"\n            [direction]=\"expand.expanded ? 'down' : 'right'\"\n            [attr.title]=\"expand.expanded ? commonStrings.keys.collapse : commonStrings.keys.expand\"\n          ></cds-icon>\n        </button>\n        } @else {\n        <clr-spinner clrSmall>{{ commonStrings.keys.loading }}</clr-spinner>\n        } }\n      </div>\n      } @if (detailService.enabled) {\n      <div class=\"datagrid-detail-caret datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        @if (!detailHidden) {\n        <button\n          tabindex=\"-1\"\n          (click)=\"openDetails($event, detailButton)\"\n          type=\"button\"\n          #detailButton\n          class=\"datagrid-detail-caret-button\"\n          [disabled]=\"detailDisabled\"\n          [class.is-open]=\"detailService.isRowOpen(item)\"\n          [attr.aria-label]=\"detailService.isRowOpen(item) ? clrDgDetailCloseLabel : clrDgDetailOpenLabel\"\n          [attr.aria-expanded]=\"detailService.isRowOpen(item)\"\n          [attr.aria-controls]=\"detailService.id\"\n          aria-haspopup=\"dialog\"\n        >\n          <cds-icon\n            shape=\"angle-double\"\n            [direction]=\"detailService.isRowOpen(item) ? 'left' : 'right'\"\n            class=\"datagrid-detail-caret-icon\"\n            [attr.title]=\"detailService.isRowOpen(item) ? commonStrings.keys.close: commonStrings.keys.open\"\n          ></cds-icon>\n        </button>\n        }\n      </div>\n      }\n    </ng-container>\n  </div>\n  <div\n    class=\"datagrid-row-scrollable\"\n    [ngClass]=\"{'is-replaced': replaced && expanded}\"\n    [clrExpandableAnimation]=\"expandAnimationTrigger\"\n  >\n    <div class=\"datagrid-scrolling-cells\">\n      <div class=\"datagrid-pinned-cells\">\n        <ng-container #pinnedCells></ng-container>\n      </div>\n      <ng-content select=\"clr-dg-cell\"></ng-content>\n      <ng-container #scrollableCells></ng-container>\n    </div>\n\n    @if (!expand.loading) {\n    <ng-template [ngTemplateOutlet]=\"detail\"></ng-template>\n    }\n  </div>\n</div>\n<!--\nWe need the \"project into template\" hacks because we need this in 2 different places\ndepending on whether the details replace the row or not.\n-->\n<ng-template #detail>\n  <ng-content select=\"clr-dg-row-detail\"></ng-content>\n</ng-template>\n\n<ng-container #calculatedCells></ng-container>\n\n<ng-template #fixedCellTemplate>\n  <div class=\"datagrid-fixed-column datagrid-cell\" role=\"gridcell\"></div>\n</ng-template>\n"
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n@let treeNode = _tree?.node;\n<div\n  role=\"row\"\n  [id]=\"id\"\n  class=\"datagrid-row-master datagrid-row-flex\"\n  (mousedown)=\"clearRanges($event)\"\n  (click)=\"selectRow(!selected, $event)\"\n  [class.datagrid-row-clickable]=\"selection.rowSelectionMode\"\n  [class.datagrid-row-detail-open]=\"detailService.isRowOpen(item)\"\n  [attr.aria-level]=\"treeNode?.level\"\n  [attr.aria-expanded]=\"treeNode?.expandable ? treeNode.expanded : null\"\n  [attr.aria-posinset]=\"treeNode && tree ? tree.posInSet(treeNode) : null\"\n  [attr.aria-setsize]=\"treeNode && tree ? tree.setSize(treeNode) : null\"\n  [attr.aria-busy]=\"(treeNode?.loading && treeNode.expanded) || null\"\n>\n  <div class=\"datagrid-row-sticky\">\n    <!-- Sticky elements here -->\n    <ng-container #stickyCells>\n      @if (selection.selectionType === SELECTION_TYPE.Multi) {\n      <div\n        class=\"datagrid-select datagrid-fixed-column datagrid-cell\"\n        [ngClass]=\"{ 'clr-form-control-disabled': !clrDgSelectable }\"\n        role=\"gridcell\"\n      >\n        <div class=\"clr-checkbox-wrapper\">\n          <input\n            tabindex=\"-1\"\n            type=\"checkbox\"\n            [ngModel]=\"selected\"\n            (ngModelChange)=\"toggle($event)\"\n            [indeterminate]=\"treeIndeterminate\"\n            [id]=\"checkboxId\"\n            [disabled]=\"!clrDgSelectable\"\n            [attr.aria-disabled]=\"clrDgSelectable ? null : true\"\n          />\n          <!-- Usage of class clr-col-null here prevents clr-col-* classes from being added when a datagrid is wrapped inside clrForm -->\n          <label [for]=\"checkboxId\" class=\"clr-control-label clr-col-null\" (click)=\"clearRanges($event)\">\n            <span class=\"clr-sr-only\">{{clrDgRowSelectionLabel || commonStrings.keys.select}}</span>\n          </label>\n        </div>\n      </div>\n      } @if (selection.selectionType === SELECTION_TYPE.Single) {\n      <div\n        class=\"datagrid-select datagrid-fixed-column datagrid-cell\"\n        [ngClass]=\"{ 'clr-form-control-disabled': !clrDgSelectable }\"\n        role=\"gridcell\"\n      >\n        <clr-radio-wrapper>\n          <input\n            tabindex=\"-1\"\n            type=\"radio\"\n            clrRadio\n            clrDgSingleSelectionRadio\n            [clrDgIdentityFn]=\"identifyBy\"\n            [id]=\"radioId\"\n            [name]=\"selection.id + '-radio'\"\n            [value]=\"item\"\n            [ngModel]=\"selection.currentSingle\"\n            (ngModelChange)=\"selection.current = [$event]\"\n            [disabled]=\"!clrDgSelectable\"\n            [attr.aria-disabled]=\"clrDgSelectable ? null : true\"\n          />\n          <label class=\"clr-control-label clr-col-null\" [for]=\"radioId\">\n            <span class=\"clr-sr-only\">{{ clrDgRowSelectionLabel || commonStrings.keys.select }}</span>\n          </label>\n        </clr-radio-wrapper>\n      </div>\n      } @if (rowActionService.hasActionableRow) {\n      <div class=\"datagrid-row-actions datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        <ng-content select=\"clr-dg-action-overflow\"></ng-content>\n      </div>\n      } @if (globalExpandable.hasExpandableRow) {\n      <div class=\"datagrid-expandable-caret datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        @if (expand.expandable) { @if (!expand.loading) {\n        <button\n          tabindex=\"-1\"\n          (click)=\"toggleExpand($event)\"\n          type=\"button\"\n          class=\"datagrid-expandable-caret-button\"\n          [attr.aria-expanded]=\"expand.expanded\"\n          [attr.aria-label]=\"expand.expanded ? clrDgDetailCloseLabel : clrDgDetailOpenLabel\"\n          [attr.aria-controls]=\"expand.hasExpandTemplate && !expand.expanded ? null : expandableId\"\n        >\n          <clr-icon\n            shape=\"angle\"\n            class=\"datagrid-expandable-caret-icon\"\n            [direction]=\"expand.expanded ? 'down' : 'right'\"\n            [attr.title]=\"expand.expanded ? commonStrings.keys.collapse : commonStrings.keys.expand\"\n          ></clr-icon>\n        </button>\n        } @else {\n        <clr-spinner clrSmall>{{ commonStrings.keys.loading }}</clr-spinner>\n        } }\n      </div>\n      } @if (detailService.enabled) {\n      <div class=\"datagrid-detail-caret datagrid-fixed-column datagrid-cell\" role=\"gridcell\">\n        @if (!detailHidden) {\n        <button\n          tabindex=\"-1\"\n          (click)=\"openDetails($event, detailButton)\"\n          type=\"button\"\n          #detailButton\n          class=\"datagrid-detail-caret-button\"\n          [disabled]=\"detailDisabled\"\n          [class.is-open]=\"detailService.isRowOpen(item)\"\n          [attr.aria-label]=\"detailService.isRowOpen(item) ? clrDgDetailCloseLabel : clrDgDetailOpenLabel\"\n          [attr.aria-expanded]=\"detailService.isRowOpen(item)\"\n          [attr.aria-controls]=\"detailService.id\"\n          aria-haspopup=\"dialog\"\n        >\n          <clr-icon\n            shape=\"angle-double\"\n            [direction]=\"detailService.isRowOpen(item) ? 'left' : 'right'\"\n            class=\"datagrid-detail-caret-icon\"\n            [attr.title]=\"detailService.isRowOpen(item) ? commonStrings.keys.close: commonStrings.keys.open\"\n          ></clr-icon>\n        </button>\n        }\n      </div>\n      }\n    </ng-container>\n  </div>\n  <div\n    class=\"datagrid-row-scrollable\"\n    [ngClass]=\"{'is-replaced': replaced && expanded}\"\n    [clrExpandableAnimation]=\"expandAnimationTrigger\"\n  >\n    <div class=\"datagrid-scrolling-cells\">\n      <div class=\"datagrid-pinned-cells\">\n        <ng-container #pinnedCells></ng-container>\n      </div>\n      <ng-content select=\"clr-dg-cell\"></ng-content>\n      <ng-container #scrollableCells></ng-container>\n    </div>\n\n    @if (!expand.loading) {\n    <ng-template [ngTemplateOutlet]=\"detail\"></ng-template>\n    }\n  </div>\n</div>\n<!--\nWe need the \"project into template\" hacks because we need this in 2 different places\ndepending on whether the details replace the row or not.\n-->\n<ng-template #detail>\n  <ng-content select=\"clr-dg-row-detail\"></ng-content>\n</ng-template>\n\n<ng-container #calculatedCells></ng-container>\n\n<ng-template #fixedCellTemplate>\n  <div class=\"datagrid-fixed-column datagrid-cell\" role=\"gridcell\"></div>\n</ng-template>\n"
 		}]
 	}],
 	ctorParameters: () => [
@@ -7087,7 +7087,7 @@ var ClrDatagridActionOverflow = class ClrDatagridActionOverflow {
       clrPopoverOpenCloseButton
       (click)="$event.stopPropagation()"
     >
-      <cds-icon shape="ellipsis-vertical" [attr.title]="buttonLabel || commonStrings.keys.rowActions"></cds-icon>
+      <clr-icon shape="ellipsis-vertical" [attr.title]="buttonLabel || commonStrings.keys.rowActions"></clr-icon>
     </button>
 
     <div
@@ -7118,7 +7118,7 @@ var ClrDatagridActionOverflow = class ClrDatagridActionOverflow {
 				{
 					kind: "component",
 					type: i2$3.ClrIcon,
-					selector: "clr-icon, cds-icon",
+					selector: "clr-icon",
 					inputs: [
 						"shape",
 						"size",
@@ -7197,7 +7197,7 @@ i0.ɵɵngDeclareClassMetadata({
       clrPopoverOpenCloseButton
       (click)="$event.stopPropagation()"
     >
-      <cds-icon shape="ellipsis-vertical" [attr.title]="buttonLabel || commonStrings.keys.rowActions"></cds-icon>
+      <clr-icon shape="ellipsis-vertical" [attr.title]="buttonLabel || commonStrings.keys.rowActions"></clr-icon>
     </button>
 
     <div
@@ -7481,7 +7481,7 @@ var ClrDatagridColumnActions = class ClrDatagridColumnActions extends ClrDropdow
       [class.datagrid-column-actions-filtered]="filterActive"
       [attr.aria-label]="triggerLabel"
     >
-      <cds-icon
+      <clr-icon
         [size]="filterActive ? '16' : '12'"
         [shape]="filterActive ? 'ellipsis-grid-circle' : 'ellipsis-vertical'"
         [status]="filterActive ? 'info' : null"
@@ -7504,7 +7504,7 @@ var ClrDatagridColumnActions = class ClrDatagridColumnActions extends ClrDropdow
           [class.active]="sortOrder === ClrDatagridSortOrder.ASC"
           (click)="sort(false)"
         >
-          <cds-icon shape="arrow" direction="up" aria-hidden="true"></cds-icon>
+          <clr-icon shape="arrow" direction="up" aria-hidden="true"></clr-icon>
           {{ commonStrings.keys.sortColumnAscending }}
         </button>
         <button
@@ -7515,12 +7515,12 @@ var ClrDatagridColumnActions = class ClrDatagridColumnActions extends ClrDropdow
           [class.active]="sortOrder === ClrDatagridSortOrder.DESC"
           (click)="sort(true)"
         >
-          <cds-icon shape="arrow" direction="down" aria-hidden="true"></cds-icon>
+          <clr-icon shape="arrow" direction="down" aria-hidden="true"></clr-icon>
           {{ commonStrings.keys.sortColumnDescending }}
         </button>
         @if (canClearSort) {
           <button type="button" clrDropdownItem (click)="column.clearSort()">
-            <cds-icon shape="times" aria-hidden="true"></cds-icon>
+            <clr-icon shape="times" aria-hidden="true"></clr-icon>
             {{ commonStrings.keys.clearColumnSort }}
           </button>
         }
@@ -7531,13 +7531,13 @@ var ClrDatagridColumnActions = class ClrDatagridColumnActions extends ClrDropdow
           <div class="dropdown-divider" role="separator"></div>
         }
         <button type="button" clrDropdownItem (click)="togglePinned()">
-          <cds-icon
+          <clr-icon
             [shape]="column.pinned ? 'unpin' : 'pin'"
             solid
             size="12"
             class="datagrid-column-actions-pin-icon"
             aria-hidden="true"
-          ></cds-icon>
+          ></clr-icon>
           {{ column.pinned ? commonStrings.keys.unpinColumn : commonStrings.keys.pinColumn }}
         </button>
       }
@@ -7559,7 +7559,7 @@ var ClrDatagridColumnActions = class ClrDatagridColumnActions extends ClrDropdow
           [attr.aria-controls]="filterPopoverId"
           (click)="openFilter($event)"
         >
-          <cds-icon [shape]="filterActive ? 'filter-grid-circle' : 'filter-grid'" solid aria-hidden="true"></cds-icon>
+          <clr-icon [shape]="filterActive ? 'filter-grid-circle' : 'filter-grid'" solid aria-hidden="true"></clr-icon>
           {{ commonStrings.keys.filterColumn }}
         </button>
       }
@@ -7572,7 +7572,7 @@ var ClrDatagridColumnActions = class ClrDatagridColumnActions extends ClrDropdow
 				{
 					kind: "component",
 					type: i2$3.ClrIcon,
-					selector: "clr-icon, cds-icon",
+					selector: "clr-icon",
 					inputs: [
 						"shape",
 						"size",
@@ -7635,7 +7635,7 @@ i0.ɵɵngDeclareClassMetadata({
       [class.datagrid-column-actions-filtered]="filterActive"
       [attr.aria-label]="triggerLabel"
     >
-      <cds-icon
+      <clr-icon
         [size]="filterActive ? '16' : '12'"
         [shape]="filterActive ? 'ellipsis-grid-circle' : 'ellipsis-vertical'"
         [status]="filterActive ? 'info' : null"
@@ -7658,7 +7658,7 @@ i0.ɵɵngDeclareClassMetadata({
           [class.active]="sortOrder === ClrDatagridSortOrder.ASC"
           (click)="sort(false)"
         >
-          <cds-icon shape="arrow" direction="up" aria-hidden="true"></cds-icon>
+          <clr-icon shape="arrow" direction="up" aria-hidden="true"></clr-icon>
           {{ commonStrings.keys.sortColumnAscending }}
         </button>
         <button
@@ -7669,12 +7669,12 @@ i0.ɵɵngDeclareClassMetadata({
           [class.active]="sortOrder === ClrDatagridSortOrder.DESC"
           (click)="sort(true)"
         >
-          <cds-icon shape="arrow" direction="down" aria-hidden="true"></cds-icon>
+          <clr-icon shape="arrow" direction="down" aria-hidden="true"></clr-icon>
           {{ commonStrings.keys.sortColumnDescending }}
         </button>
         @if (canClearSort) {
           <button type="button" clrDropdownItem (click)="column.clearSort()">
-            <cds-icon shape="times" aria-hidden="true"></cds-icon>
+            <clr-icon shape="times" aria-hidden="true"></clr-icon>
             {{ commonStrings.keys.clearColumnSort }}
           </button>
         }
@@ -7685,13 +7685,13 @@ i0.ɵɵngDeclareClassMetadata({
           <div class="dropdown-divider" role="separator"></div>
         }
         <button type="button" clrDropdownItem (click)="togglePinned()">
-          <cds-icon
+          <clr-icon
             [shape]="column.pinned ? 'unpin' : 'pin'"
             solid
             size="12"
             class="datagrid-column-actions-pin-icon"
             aria-hidden="true"
-          ></cds-icon>
+          ></clr-icon>
           {{ column.pinned ? commonStrings.keys.unpinColumn : commonStrings.keys.pinColumn }}
         </button>
       }
@@ -7713,7 +7713,7 @@ i0.ɵɵngDeclareClassMetadata({
           [attr.aria-controls]="filterPopoverId"
           (click)="openFilter($event)"
         >
-          <cds-icon [shape]="filterActive ? 'filter-grid-circle' : 'filter-grid'" solid aria-hidden="true"></cds-icon>
+          <clr-icon [shape]="filterActive ? 'filter-grid-circle' : 'filter-grid'" solid aria-hidden="true"></clr-icon>
           {{ commonStrings.keys.filterColumn }}
         </button>
       }
@@ -8074,7 +8074,7 @@ var ClrDatagridColumnToggle = class ClrDatagridColumnToggle {
           type="button"
           [attr.aria-label]="commonStrings.keys.close"
         >
-          <cds-icon shape="window-close" aria-hidden="true" [attr.title]="commonStrings.keys.close"></cds-icon>
+          <clr-icon shape="window-close" aria-hidden="true" [attr.title]="commonStrings.keys.close"></clr-icon>
           <span class="clr-sr-only">{{ commonStrings.keys.close }}</span>
         </button>
       </div>
@@ -8121,7 +8121,7 @@ var ClrDatagridColumnToggle = class ClrDatagridColumnToggle {
 				{
 					kind: "component",
 					type: i2$3.ClrIcon,
-					selector: "clr-icon, cds-icon",
+					selector: "clr-icon",
 					inputs: [
 						"shape",
 						"size",
@@ -8261,7 +8261,7 @@ i0.ɵɵngDeclareClassMetadata({
           type="button"
           [attr.aria-label]="commonStrings.keys.close"
         >
-          <cds-icon shape="window-close" aria-hidden="true" [attr.title]="commonStrings.keys.close"></cds-icon>
+          <clr-icon shape="window-close" aria-hidden="true" [attr.title]="commonStrings.keys.close"></clr-icon>
           <span class="clr-sr-only">{{ commonStrings.keys.close }}</span>
         </button>
       </div>
@@ -8354,7 +8354,7 @@ var ClrDatagridDetailHeader = class ClrDatagridDetailHeader {
         (click)="detailService.close()"
         [attr.aria-label]="commonStrings.keys.close"
       >
-        <cds-icon shape="times"></cds-icon>
+        <clr-icon shape="times"></clr-icon>
       </button>
     </div>
   `,
@@ -8362,7 +8362,7 @@ var ClrDatagridDetailHeader = class ClrDatagridDetailHeader {
 			dependencies: [{
 				kind: "component",
 				type: i2$3.ClrIcon,
-				selector: "clr-icon, cds-icon",
+				selector: "clr-icon",
 				inputs: [
 					"shape",
 					"size",
@@ -8400,7 +8400,7 @@ i0.ɵɵngDeclareClassMetadata({
         (click)="detailService.close()"
         [attr.aria-label]="commonStrings.keys.close"
       >
-        <cds-icon shape="times"></cds-icon>
+        <clr-icon shape="times"></clr-icon>
       </button>
     </div>
   `,
@@ -9874,7 +9874,7 @@ var ClrDatagridPagination = class ClrDatagridPagination {
             [attr.aria-label]="commonStrings.keys.firstPage"
           >
             <span class="clr-sr-only">{{ commonStrings.keys.firstPage }}</span>
-            <cds-icon shape="step-forward-2" direction="down"></cds-icon>
+            <clr-icon shape="step-forward-2" direction="down"></clr-icon>
           </button>
           <button
             type="button"
@@ -9884,7 +9884,7 @@ var ClrDatagridPagination = class ClrDatagridPagination {
             [attr.aria-label]="commonStrings.keys.previousPage"
           >
             <span class="clr-sr-only">{{ commonStrings.keys.previousPage }}</span>
-            <cds-icon shape="angle" direction="left"></cds-icon>
+            <clr-icon shape="angle" direction="left"></clr-icon>
           </button>
           <div class="pagination-pages">
             @if (!disableCurrentPageInput) {
@@ -9911,7 +9911,7 @@ var ClrDatagridPagination = class ClrDatagridPagination {
             [attr.aria-label]="commonStrings.keys.nextPage"
           >
             <span class="clr-sr-only">{{ commonStrings.keys.nextPage }}</span>
-            <cds-icon shape="angle" direction="right"></cds-icon>
+            <clr-icon shape="angle" direction="right"></clr-icon>
           </button>
           <button
             type="button"
@@ -9921,7 +9921,7 @@ var ClrDatagridPagination = class ClrDatagridPagination {
             [attr.aria-label]="commonStrings.keys.lastPage"
           >
             <span class="clr-sr-only">{{ commonStrings.keys.lastPage }}</span>
-            <cds-icon shape="step-forward-2" direction="up"></cds-icon>
+            <clr-icon shape="step-forward-2" direction="up"></clr-icon>
           </button>
         </div>
       }
@@ -9938,7 +9938,7 @@ var ClrDatagridPagination = class ClrDatagridPagination {
           [attr.aria-label]="commonStrings.keys.previousPage"
         >
           <span class="clr-sr-only">{{ commonStrings.keys.previousPage }}</span>
-          <cds-icon shape="angle" direction="left"></cds-icon>
+          <clr-icon shape="angle" direction="left"></clr-icon>
         </button>
         <span>{{ page.current }}</span>
         <button
@@ -9949,7 +9949,7 @@ var ClrDatagridPagination = class ClrDatagridPagination {
           [attr.aria-label]="commonStrings.keys.nextPage"
         >
           <span class="clr-sr-only">{{ commonStrings.keys.nextPage }}</span>
-          <cds-icon shape="angle" direction="right"></cds-icon>
+          <clr-icon shape="angle" direction="right"></clr-icon>
         </button>
       </div>
     }
@@ -9958,7 +9958,7 @@ var ClrDatagridPagination = class ClrDatagridPagination {
 			dependencies: [{
 				kind: "component",
 				type: i2$3.ClrIcon,
-				selector: "clr-icon, cds-icon",
+				selector: "clr-icon",
 				inputs: [
 					"shape",
 					"size",
@@ -10004,7 +10004,7 @@ i0.ɵɵngDeclareClassMetadata({
             [attr.aria-label]="commonStrings.keys.firstPage"
           >
             <span class="clr-sr-only">{{ commonStrings.keys.firstPage }}</span>
-            <cds-icon shape="step-forward-2" direction="down"></cds-icon>
+            <clr-icon shape="step-forward-2" direction="down"></clr-icon>
           </button>
           <button
             type="button"
@@ -10014,7 +10014,7 @@ i0.ɵɵngDeclareClassMetadata({
             [attr.aria-label]="commonStrings.keys.previousPage"
           >
             <span class="clr-sr-only">{{ commonStrings.keys.previousPage }}</span>
-            <cds-icon shape="angle" direction="left"></cds-icon>
+            <clr-icon shape="angle" direction="left"></clr-icon>
           </button>
           <div class="pagination-pages">
             @if (!disableCurrentPageInput) {
@@ -10041,7 +10041,7 @@ i0.ɵɵngDeclareClassMetadata({
             [attr.aria-label]="commonStrings.keys.nextPage"
           >
             <span class="clr-sr-only">{{ commonStrings.keys.nextPage }}</span>
-            <cds-icon shape="angle" direction="right"></cds-icon>
+            <clr-icon shape="angle" direction="right"></clr-icon>
           </button>
           <button
             type="button"
@@ -10051,7 +10051,7 @@ i0.ɵɵngDeclareClassMetadata({
             [attr.aria-label]="commonStrings.keys.lastPage"
           >
             <span class="clr-sr-only">{{ commonStrings.keys.lastPage }}</span>
-            <cds-icon shape="step-forward-2" direction="up"></cds-icon>
+            <clr-icon shape="step-forward-2" direction="up"></clr-icon>
           </button>
         </div>
       }
@@ -10068,7 +10068,7 @@ i0.ɵɵngDeclareClassMetadata({
           [attr.aria-label]="commonStrings.keys.previousPage"
         >
           <span class="clr-sr-only">{{ commonStrings.keys.previousPage }}</span>
-          <cds-icon shape="angle" direction="left"></cds-icon>
+          <clr-icon shape="angle" direction="left"></clr-icon>
         </button>
         <span>{{ page.current }}</span>
         <button
@@ -10079,7 +10079,7 @@ i0.ɵɵngDeclareClassMetadata({
           [attr.aria-label]="commonStrings.keys.nextPage"
         >
           <span class="clr-sr-only">{{ commonStrings.keys.nextPage }}</span>
-          <cds-icon shape="angle" direction="right"></cds-icon>
+          <clr-icon shape="angle" direction="right"></clr-icon>
         </button>
       </div>
     }

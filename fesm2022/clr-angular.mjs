@@ -6,7 +6,7 @@ import { ClrCardModule } from "@clr/angular/card";
 import { ClrDataModule } from "@clr/angular/data";
 import { ClrEmphasisModule } from "@clr/angular/emphasis";
 import { ClrFormsModule } from "@clr/angular/forms";
-import { ClrIcon, ClrIconModule } from "@clr/angular/icon";
+import { ClrIcon } from "@clr/angular/icon";
 import { ClrLayoutModule } from "@clr/angular/layout";
 import { ClrModalModule, ClrSidePanelModule } from "@clr/angular/modal";
 import { ClrPopoverModule } from "@clr/angular/popover";
@@ -56,7 +56,6 @@ var ClarityModule = class ClarityModule {
 				ClrEmphasisModule,
 				ClrDataModule,
 				ClrIcon,
-				ClrIconModule,
 				ClrModalModule,
 				ClrLoadingModule,
 				ClrConditionalModule,
@@ -87,7 +86,6 @@ var ClarityModule = class ClarityModule {
 				ClrIcon,
 				ClrEmphasisModule,
 				ClrDataModule,
-				ClrIconModule,
 				ClrModalModule,
 				ClrLoadingModule,
 				ClrConditionalModule,
@@ -122,7 +120,6 @@ i0.ɵɵngDeclareClassMetadata({
 				ClrEmphasisModule,
 				ClrDataModule,
 				ClrIcon,
-				ClrIconModule,
 				ClrModalModule,
 				ClrLoadingModule,
 				ClrConditionalModule,

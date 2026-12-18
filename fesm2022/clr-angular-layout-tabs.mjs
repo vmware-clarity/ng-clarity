@@ -773,11 +773,11 @@ var ClrTabs = class ClrTabs {
               (click)="toggleOverflowOnClick()"
               [attr.title]="commonStrings.keys.more"
             >
-              <cds-icon
+              <clr-icon
                 shape="ellipsis-horizontal"
                 [status]="popoverService.open ? 'info' : null"
                 [attr.title]="commonStrings.keys.more"
-              ></cds-icon>
+              ></clr-icon>
             </button>
           </li>
           <!--tab links in overflow menu-->
@@ -815,7 +815,7 @@ var ClrTabs = class ClrTabs {
 				{
 					kind: "component",
 					type: i2.ClrIcon,
-					selector: "clr-icon, cds-icon",
+					selector: "clr-icon",
 					inputs: [
 						"shape",
 						"size",
@@ -891,11 +891,11 @@ i0.ɵɵngDeclareClassMetadata({
               (click)="toggleOverflowOnClick()"
               [attr.title]="commonStrings.keys.more"
             >
-              <cds-icon
+              <clr-icon
                 shape="ellipsis-horizontal"
                 [status]="popoverService.open ? 'info' : null"
                 [attr.title]="commonStrings.keys.more"
-              ></cds-icon>
+              ></clr-icon>
             </button>
           </li>
           <!--tab links in overflow menu-->

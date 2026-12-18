@@ -84,7 +84,7 @@ var ClrNumberInputContainer = class ClrNumberInputContainer extends ClrAbstractC
               (click)="input.stepDown()"
               [disabled]="control?.disabled ?? null"
             >
-              <cds-icon shape="minus" size="sm"></cds-icon>
+              <clr-icon shape="minus" size="sm"></clr-icon>
             </button>
             <div class="clr-number-input-separator"></div>
             <button
@@ -93,7 +93,7 @@ var ClrNumberInputContainer = class ClrNumberInputContainer extends ClrAbstractC
               (click)="input.stepUp()"
               [disabled]="control?.disabled ?? null"
             >
-              <cds-icon shape="plus" size="sm"></cds-icon>
+              <clr-icon shape="plus" size="sm"></clr-icon>
             </button>
           </div>
         </div>
@@ -120,7 +120,7 @@ var ClrNumberInputContainer = class ClrNumberInputContainer extends ClrAbstractC
 				{
 					kind: "component",
 					type: i2.ClrIcon,
-					selector: "clr-icon, cds-icon",
+					selector: "clr-icon",
 					inputs: [
 						"shape",
 						"size",
@@ -169,7 +169,7 @@ i0.ɵɵngDeclareClassMetadata({
               (click)="input.stepDown()"
               [disabled]="control?.disabled ?? null"
             >
-              <cds-icon shape="minus" size="sm"></cds-icon>
+              <clr-icon shape="minus" size="sm"></clr-icon>
             </button>
             <div class="clr-number-input-separator"></div>
             <button
@@ -178,7 +178,7 @@ i0.ɵɵngDeclareClassMetadata({
               (click)="input.stepUp()"
               [disabled]="control?.disabled ?? null"
             >
-              <cds-icon shape="plus" size="sm"></cds-icon>
+              <clr-icon shape="plus" size="sm"></clr-icon>
             </button>
           </div>
         </div>

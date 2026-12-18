@@ -9,6 +9,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.CLARITY_MODULE_TODO = void 0;
 exports.transformV19 = transformV19;
 exports.migrate = migrate;
+const icon_migration_1 = require("./icon-migration");
 const file_visitor_1 = require("../ng-update/utils/file-visitor");
 const regexp_utils_1 = require("../ng-update/utils/regexp-utils");
 exports.CLARITY_MODULE_TODO = "// TODO(@clr/angular v19): ClarityModule is deprecated. Import the modules you use from their entry points instead, e.g. ClrDatagridModule from '@clr/angular/data/datagrid'.";
@@ -39,7 +40,8 @@ function transformV19(text) {
 /**
  * Migrates @clr/angular v18 to v19:
  * - renames `ClrPopoverModuleNext` to `ClrPopoverCommonModule`,
- * - adds a TODO above imports of the deprecated `ClarityModule`.
+ * - adds a TODO above imports of the deprecated `ClarityModule`,
+ * - renames `cds-icon` to `clr-icon` and replaces the removed icon symbols with `ClrIcon`.
  */
 function migrate() {
     return (tree, context) => {
@@ -58,6 +60,7 @@ function migrate() {
             }
         });
         context.logger.info(`  ${updateCount} file(s) updated.`);
+        return (0, icon_migration_1.migrateIcons)()(tree, context);
     };
 }
 //# sourceMappingURL=index.js.map

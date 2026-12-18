@@ -258,7 +258,7 @@ var ClrTimelineStep = class ClrTimelineStep {
     <ng-content select="clr-timeline-step-header"></ng-content>
     <span class="clr-sr-only">{{ stepTitleText }}</span>
     @if (!isProcessing) {
-      <cds-icon [status]="iconStatus" [shape]="iconShape" [attr.aria-label]="iconAriaLabel" role="img"></cds-icon>
+      <clr-icon [status]="iconStatus" [shape]="iconShape" [attr.aria-label]="iconAriaLabel" role="img"></clr-icon>
     } @else {
       <clr-spinner clrMedium [attr.aria-label]="iconAriaLabel"></clr-spinner>
     }
@@ -271,7 +271,7 @@ var ClrTimelineStep = class ClrTimelineStep {
 			dependencies: [{
 				kind: "component",
 				type: i1.ClrIcon,
-				selector: "clr-icon, cds-icon",
+				selector: "clr-icon",
 				inputs: [
 					"shape",
 					"size",
@@ -311,7 +311,7 @@ i0.ɵɵngDeclareClassMetadata({
     <ng-content select="clr-timeline-step-header"></ng-content>
     <span class="clr-sr-only">{{ stepTitleText }}</span>
     @if (!isProcessing) {
-      <cds-icon [status]="iconStatus" [shape]="iconShape" [attr.aria-label]="iconAriaLabel" role="img"></cds-icon>
+      <clr-icon [status]="iconStatus" [shape]="iconShape" [attr.aria-label]="iconAriaLabel" role="img"></clr-icon>
     } @else {
       <clr-spinner clrMedium [attr.aria-label]="iconAriaLabel"></clr-spinner>
     }

@@ -5,6 +5,7 @@ export declare function transformV19(text: string): string;
 /**
  * Migrates @clr/angular v18 to v19:
  * - renames `ClrPopoverModuleNext` to `ClrPopoverCommonModule`,
- * - adds a TODO above imports of the deprecated `ClarityModule`.
+ * - adds a TODO above imports of the deprecated `ClarityModule`,
+ * - renames `cds-icon` to `clr-icon` and replaces the removed icon symbols with `ClrIcon`.
  */
 export declare function migrate(): Rule;

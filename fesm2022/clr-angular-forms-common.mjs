@@ -189,7 +189,7 @@ var ClrControlError = class ClrControlError extends ClrAbstractControl {
 			usesInheritance: true,
 			ngImport: i0,
 			template: `
-    <cds-icon class="clr-validate-icon" shape="error-standard" status="danger" aria-hidden="true"></cds-icon>
+    <clr-icon class="clr-validate-icon" shape="error-standard" status="danger" aria-hidden="true"></clr-icon>
     <span class="clr-subtext">
       <ng-content></ng-content>
     </span>
@@ -198,7 +198,7 @@ var ClrControlError = class ClrControlError extends ClrAbstractControl {
 			dependencies: [{
 				kind: "component",
 				type: i1$1.ClrIcon,
-				selector: "clr-icon, cds-icon",
+				selector: "clr-icon",
 				inputs: [
 					"shape",
 					"size",
@@ -225,7 +225,7 @@ i0.ɵɵngDeclareClassMetadata({
 		args: [{
 			selector: "clr-control-error",
 			template: `
-    <cds-icon class="clr-validate-icon" shape="error-standard" status="danger" aria-hidden="true"></cds-icon>
+    <clr-icon class="clr-validate-icon" shape="error-standard" status="danger" aria-hidden="true"></clr-icon>
     <span class="clr-subtext">
       <ng-content></ng-content>
     </span>
@@ -353,7 +353,7 @@ var ClrControlSuccess = class ClrControlSuccess extends ClrAbstractControl {
 			usesInheritance: true,
 			ngImport: i0,
 			template: `
-    <cds-icon class="clr-validate-icon" shape="success-standard" status="success" aria-hidden="true"></cds-icon>
+    <clr-icon class="clr-validate-icon" shape="success-standard" status="success" aria-hidden="true"></clr-icon>
     <span class="clr-subtext">
       <ng-content></ng-content>
     </span>
@@ -362,7 +362,7 @@ var ClrControlSuccess = class ClrControlSuccess extends ClrAbstractControl {
 			dependencies: [{
 				kind: "component",
 				type: i1$1.ClrIcon,
-				selector: "clr-icon, cds-icon",
+				selector: "clr-icon",
 				inputs: [
 					"shape",
 					"size",
@@ -389,7 +389,7 @@ i0.ɵɵngDeclareClassMetadata({
 		args: [{
 			selector: "clr-control-success",
 			template: `
-    <cds-icon class="clr-validate-icon" shape="success-standard" status="success" aria-hidden="true"></cds-icon>
+    <clr-icon class="clr-validate-icon" shape="success-standard" status="success" aria-hidden="true"></clr-icon>
     <span class="clr-subtext">
       <ng-content></ng-content>
     </span>

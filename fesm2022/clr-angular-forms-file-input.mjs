@@ -107,7 +107,7 @@ var ClrFileSuccess = class ClrFileSuccess {
 			ngImport: i0,
 			template: `
     @if (context.success) {
-      <cds-icon class="clr-validate-icon" shape="success-standard" status="success" aria-hidden="true"></cds-icon>
+      <clr-icon class="clr-validate-icon" shape="success-standard" status="success" aria-hidden="true"></clr-icon>
       <span class="clr-subtext">
         <ng-content></ng-content>
       </span>
@@ -117,7 +117,7 @@ var ClrFileSuccess = class ClrFileSuccess {
 			dependencies: [{
 				kind: "component",
 				type: i1$1.ClrIcon,
-				selector: "clr-icon, cds-icon",
+				selector: "clr-icon",
 				inputs: [
 					"shape",
 					"size",
@@ -145,7 +145,7 @@ i0.ɵɵngDeclareClassMetadata({
 			selector: "clr-file-success",
 			template: `
     @if (context.success) {
-      <cds-icon class="clr-validate-icon" shape="success-standard" status="success" aria-hidden="true"></cds-icon>
+      <clr-icon class="clr-validate-icon" shape="success-standard" status="success" aria-hidden="true"></clr-icon>
       <span class="clr-subtext">
         <ng-content></ng-content>
       </span>
@@ -185,7 +185,7 @@ var ClrFileError = class ClrFileError {
 			} },
 			ngImport: i0,
 			template: `
-    <cds-icon class="clr-validate-icon" shape="error-standard" status="danger" aria-hidden="true"></cds-icon>
+    <clr-icon class="clr-validate-icon" shape="error-standard" status="danger" aria-hidden="true"></clr-icon>
     <span class="clr-subtext">
       <ng-content></ng-content>
     </span>
@@ -194,7 +194,7 @@ var ClrFileError = class ClrFileError {
 			dependencies: [{
 				kind: "component",
 				type: i1$1.ClrIcon,
-				selector: "clr-icon, cds-icon",
+				selector: "clr-icon",
 				inputs: [
 					"shape",
 					"size",
@@ -221,7 +221,7 @@ i0.ɵɵngDeclareClassMetadata({
 		args: [{
 			selector: "clr-file-error",
 			template: `
-    <cds-icon class="clr-validate-icon" shape="error-standard" status="danger" aria-hidden="true"></cds-icon>
+    <clr-icon class="clr-validate-icon" shape="error-standard" status="danger" aria-hidden="true"></clr-icon>
     <span class="clr-subtext">
       <ng-content></ng-content>
     </span>
@@ -381,7 +381,7 @@ var ClrFileList = class ClrFileList {
                 [attr.aria-label]="getClearFileLabel(file.name)"
                 (click)="clearFile(file)"
               >
-                <cds-icon shape="times"></cds-icon>
+                <clr-icon shape="times"></clr-icon>
               </button>
             </span>
           </div>
@@ -417,7 +417,7 @@ var ClrFileList = class ClrFileList {
 				{
 					kind: "component",
 					type: i1$1.ClrIcon,
-					selector: "clr-icon, cds-icon",
+					selector: "clr-icon",
 					inputs: [
 						"shape",
 						"size",
@@ -463,7 +463,7 @@ i0.ɵɵngDeclareClassMetadata({
                 [attr.aria-label]="getClearFileLabel(file.name)"
                 (click)="clearFile(file)"
               >
-                <cds-icon shape="times"></cds-icon>
+                <clr-icon shape="times"></clr-icon>
               </button>
             </span>
           </div>
@@ -678,7 +678,7 @@ var ClrFileInputContainer = class ClrFileInputContainer extends ClrAbstractConta
           [disabled]="disabled"
           (click)="browse()"
         >
-          <cds-icon shape="folder-open"></cds-icon>
+          <clr-icon shape="folder-open"></clr-icon>
           <span class="clr-file-input-browse-button-text">{{ browseButtonText }}</span>
         </button>
         @if (!fileList() && fileInput?.selection?.fileCount) {
@@ -688,7 +688,7 @@ var ClrFileInputContainer = class ClrFileInputContainer extends ClrAbstractConta
             [attr.aria-label]="fileInput?.selection?.clearFilesButtonLabel"
             (click)="clearSelectedFiles()"
           >
-            <cds-icon shape="times" status="neutral"></cds-icon>
+            <clr-icon shape="times" status="neutral"></clr-icon>
           </button>
         }
       </div>
@@ -720,7 +720,7 @@ var ClrFileInputContainer = class ClrFileInputContainer extends ClrAbstractConta
 				{
 					kind: "component",
 					type: i1$1.ClrIcon,
-					selector: "clr-icon, cds-icon",
+					selector: "clr-icon",
 					inputs: [
 						"shape",
 						"size",
@@ -785,7 +785,7 @@ i0.ɵɵngDeclareClassMetadata({
           [disabled]="disabled"
           (click)="browse()"
         >
-          <cds-icon shape="folder-open"></cds-icon>
+          <clr-icon shape="folder-open"></clr-icon>
           <span class="clr-file-input-browse-button-text">{{ browseButtonText }}</span>
         </button>
         @if (!fileList() && fileInput?.selection?.fileCount) {
@@ -795,7 +795,7 @@ i0.ɵɵngDeclareClassMetadata({
             [attr.aria-label]="fileInput?.selection?.clearFilesButtonLabel"
             (click)="clearSelectedFiles()"
           >
-            <cds-icon shape="times" status="neutral"></cds-icon>
+            <clr-icon shape="times" status="neutral"></clr-icon>
           </button>
         }
       </div>

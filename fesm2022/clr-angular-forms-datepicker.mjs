@@ -916,7 +916,7 @@ var ClrMonthpicker = class ClrMonthpicker {
           (click)="previousYear()"
           [attr.aria-label]="commonStrings.keys.datepickerPreviousMonth"
         >
-          <cds-icon shape="angle" direction="left" [attr.title]="commonStrings.keys.datepickerPreviousMonth"></cds-icon>
+          <clr-icon shape="angle" direction="left" [attr.title]="commonStrings.keys.datepickerPreviousMonth"></clr-icon>
         </button>
         <button
           class="calendar-btn switcher"
@@ -924,7 +924,7 @@ var ClrMonthpicker = class ClrMonthpicker {
           (click)="currentYear()"
           [attr.aria-label]="commonStrings.keys.datepickerCurrentMonth"
         >
-          <cds-icon shape="event" [attr.title]="commonStrings.keys.datepickerCurrentMonth"></cds-icon>
+          <clr-icon shape="event" [attr.title]="commonStrings.keys.datepickerCurrentMonth"></clr-icon>
         </button>
         <button
           class="calendar-btn switcher"
@@ -932,7 +932,7 @@ var ClrMonthpicker = class ClrMonthpicker {
           (click)="nextYear()"
           [attr.aria-label]="commonStrings.keys.datepickerNextMonth"
         >
-          <cds-icon shape="angle" direction="right" [attr.title]="commonStrings.keys.datepickerNextMonth"></cds-icon>
+          <clr-icon shape="angle" direction="right" [attr.title]="commonStrings.keys.datepickerNextMonth"></clr-icon>
         </button>
       </div>
     </div>
@@ -959,7 +959,7 @@ var ClrMonthpicker = class ClrMonthpicker {
 			dependencies: [{
 				kind: "component",
 				type: i1$1.ClrIcon,
-				selector: "clr-icon, cds-icon",
+				selector: "clr-icon",
 				inputs: [
 					"shape",
 					"size",
@@ -1005,7 +1005,7 @@ i0.ɵɵngDeclareClassMetadata({
           (click)="previousYear()"
           [attr.aria-label]="commonStrings.keys.datepickerPreviousMonth"
         >
-          <cds-icon shape="angle" direction="left" [attr.title]="commonStrings.keys.datepickerPreviousMonth"></cds-icon>
+          <clr-icon shape="angle" direction="left" [attr.title]="commonStrings.keys.datepickerPreviousMonth"></clr-icon>
         </button>
         <button
           class="calendar-btn switcher"
@@ -1013,7 +1013,7 @@ i0.ɵɵngDeclareClassMetadata({
           (click)="currentYear()"
           [attr.aria-label]="commonStrings.keys.datepickerCurrentMonth"
         >
-          <cds-icon shape="event" [attr.title]="commonStrings.keys.datepickerCurrentMonth"></cds-icon>
+          <clr-icon shape="event" [attr.title]="commonStrings.keys.datepickerCurrentMonth"></clr-icon>
         </button>
         <button
           class="calendar-btn switcher"
@@ -1021,7 +1021,7 @@ i0.ɵɵngDeclareClassMetadata({
           (click)="nextYear()"
           [attr.aria-label]="commonStrings.keys.datepickerNextMonth"
         >
-          <cds-icon shape="angle" direction="right" [attr.title]="commonStrings.keys.datepickerNextMonth"></cds-icon>
+          <clr-icon shape="angle" direction="right" [attr.title]="commonStrings.keys.datepickerNextMonth"></clr-icon>
         </button>
       </div>
     </div>
@@ -1234,11 +1234,11 @@ var ClrYearpicker = class ClrYearpicker {
           (click)="previousDecade()"
           [attr.aria-label]="commonStrings.keys.datepickerPreviousDecade"
         >
-          <cds-icon
+          <clr-icon
             shape="angle"
             direction="left"
             [attr.title]="commonStrings.keys.datepickerPreviousDecade"
-          ></cds-icon>
+          ></clr-icon>
         </button>
         <button
           class="calendar-btn switcher"
@@ -1246,7 +1246,7 @@ var ClrYearpicker = class ClrYearpicker {
           (click)="currentDecade()"
           [attr.aria-label]="commonStrings.keys.datepickerCurrentDecade"
         >
-          <cds-icon shape="event" [attr.title]="commonStrings.keys.datepickerCurrentDecade"></cds-icon>
+          <clr-icon shape="event" [attr.title]="commonStrings.keys.datepickerCurrentDecade"></clr-icon>
         </button>
         <button
           class="calendar-btn switcher"
@@ -1254,7 +1254,7 @@ var ClrYearpicker = class ClrYearpicker {
           (click)="nextDecade()"
           [attr.aria-label]="commonStrings.keys.datepickerNextDecade"
         >
-          <cds-icon shape="angle" direction="right" [attr.title]="commonStrings.keys.datepickerNextDecade"></cds-icon>
+          <clr-icon shape="angle" direction="right" [attr.title]="commonStrings.keys.datepickerNextDecade"></clr-icon>
         </button>
       </div>
     </div>
@@ -1282,7 +1282,7 @@ var ClrYearpicker = class ClrYearpicker {
 			dependencies: [{
 				kind: "component",
 				type: i1$1.ClrIcon,
-				selector: "clr-icon, cds-icon",
+				selector: "clr-icon",
 				inputs: [
 					"shape",
 					"size",
@@ -1322,11 +1322,11 @@ i0.ɵɵngDeclareClassMetadata({
           (click)="previousDecade()"
           [attr.aria-label]="commonStrings.keys.datepickerPreviousDecade"
         >
-          <cds-icon
+          <clr-icon
             shape="angle"
             direction="left"
             [attr.title]="commonStrings.keys.datepickerPreviousDecade"
-          ></cds-icon>
+          ></clr-icon>
         </button>
         <button
           class="calendar-btn switcher"
@@ -1334,7 +1334,7 @@ i0.ɵɵngDeclareClassMetadata({
           (click)="currentDecade()"
           [attr.aria-label]="commonStrings.keys.datepickerCurrentDecade"
         >
-          <cds-icon shape="event" [attr.title]="commonStrings.keys.datepickerCurrentDecade"></cds-icon>
+          <clr-icon shape="event" [attr.title]="commonStrings.keys.datepickerCurrentDecade"></clr-icon>
         </button>
         <button
           class="calendar-btn switcher"
@@ -1342,7 +1342,7 @@ i0.ɵɵngDeclareClassMetadata({
           (click)="nextDecade()"
           [attr.aria-label]="commonStrings.keys.datepickerNextDecade"
         >
-          <cds-icon shape="angle" direction="right" [attr.title]="commonStrings.keys.datepickerNextDecade"></cds-icon>
+          <clr-icon shape="angle" direction="right" [attr.title]="commonStrings.keys.datepickerNextDecade"></clr-icon>
         </button>
       </div>
     </div>
@@ -1872,11 +1872,11 @@ var ClrDaypicker = class ClrDaypicker {
 				properties: { "class.daypicker": "true" }
 			},
 			ngImport: i0,
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<div class=\"clr-sr-only\">{{commonStrings.keys.modalContentStart}}</div>\n<div class=\"calendar-header\">\n  <div class=\"calendar-pickers\">\n    <button\n      class=\"calendar-btn monthpicker-trigger\"\n      type=\"button\"\n      (click)=\"changeToMonthView()\"\n      [attr.aria-label]=\"monthAttrString\"\n      [attr.title]=\"monthAttrString\"\n    >\n      {{calendarMonth}}\n    </button>\n    <button\n      class=\"calendar-btn yearpicker-trigger\"\n      type=\"button\"\n      (click)=\"changeToYearView()\"\n      [attr.aria-label]=\"yearAttrString\"\n      [attr.title]=\"yearAttrString\"\n    >\n      {{calendarYear}}\n    </button>\n  </div>\n  <div class=\"calendar-switchers\">\n    <button\n      class=\"calendar-btn switcher\"\n      type=\"button\"\n      (click)=\"previousMonth()\"\n      [attr.aria-label]=\"commonStrings.keys.datepickerPreviousMonth\"\n    >\n      <cds-icon shape=\"angle\" direction=\"left\" [attr.title]=\"commonStrings.keys.datepickerPreviousMonth\"></cds-icon>\n    </button>\n    <button\n      class=\"calendar-btn switcher\"\n      type=\"button\"\n      (click)=\"currentMonth()\"\n      [attr.aria-label]=\"commonStrings.keys.datepickerCurrentMonth\"\n    >\n      <cds-icon shape=\"event\" [attr.title]=\"commonStrings.keys.datepickerCurrentMonth\"></cds-icon>\n    </button>\n    <button\n      class=\"calendar-btn switcher\"\n      type=\"button\"\n      (click)=\"nextMonth()\"\n      [attr.aria-label]=\"commonStrings.keys.datepickerNextMonth\"\n    >\n      <cds-icon shape=\"angle\" direction=\"right\" [attr.title]=\"commonStrings.keys.datepickerNextMonth\"></cds-icon>\n    </button>\n  </div>\n</div>\n<clr-calendar></clr-calendar>\n<div class=\"clr-sr-only\">{{commonStrings.keys.modalContentEnd}}</div>\n",
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<div class=\"clr-sr-only\">{{commonStrings.keys.modalContentStart}}</div>\n<div class=\"calendar-header\">\n  <div class=\"calendar-pickers\">\n    <button\n      class=\"calendar-btn monthpicker-trigger\"\n      type=\"button\"\n      (click)=\"changeToMonthView()\"\n      [attr.aria-label]=\"monthAttrString\"\n      [attr.title]=\"monthAttrString\"\n    >\n      {{calendarMonth}}\n    </button>\n    <button\n      class=\"calendar-btn yearpicker-trigger\"\n      type=\"button\"\n      (click)=\"changeToYearView()\"\n      [attr.aria-label]=\"yearAttrString\"\n      [attr.title]=\"yearAttrString\"\n    >\n      {{calendarYear}}\n    </button>\n  </div>\n  <div class=\"calendar-switchers\">\n    <button\n      class=\"calendar-btn switcher\"\n      type=\"button\"\n      (click)=\"previousMonth()\"\n      [attr.aria-label]=\"commonStrings.keys.datepickerPreviousMonth\"\n    >\n      <clr-icon shape=\"angle\" direction=\"left\" [attr.title]=\"commonStrings.keys.datepickerPreviousMonth\"></clr-icon>\n    </button>\n    <button\n      class=\"calendar-btn switcher\"\n      type=\"button\"\n      (click)=\"currentMonth()\"\n      [attr.aria-label]=\"commonStrings.keys.datepickerCurrentMonth\"\n    >\n      <clr-icon shape=\"event\" [attr.title]=\"commonStrings.keys.datepickerCurrentMonth\"></clr-icon>\n    </button>\n    <button\n      class=\"calendar-btn switcher\"\n      type=\"button\"\n      (click)=\"nextMonth()\"\n      [attr.aria-label]=\"commonStrings.keys.datepickerNextMonth\"\n    >\n      <clr-icon shape=\"angle\" direction=\"right\" [attr.title]=\"commonStrings.keys.datepickerNextMonth\"></clr-icon>\n    </button>\n  </div>\n</div>\n<clr-calendar></clr-calendar>\n<div class=\"clr-sr-only\">{{commonStrings.keys.modalContentEnd}}</div>\n",
 			dependencies: [{
 				kind: "component",
 				type: i1$1.ClrIcon,
-				selector: "clr-icon, cds-icon",
+				selector: "clr-icon",
 				inputs: [
 					"shape",
 					"size",
@@ -1912,7 +1912,7 @@ i0.ɵɵngDeclareClassMetadata({
 			},
 			standalone: false,
 			changeDetection: ChangeDetectionStrategy.OnPush,
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<div class=\"clr-sr-only\">{{commonStrings.keys.modalContentStart}}</div>\n<div class=\"calendar-header\">\n  <div class=\"calendar-pickers\">\n    <button\n      class=\"calendar-btn monthpicker-trigger\"\n      type=\"button\"\n      (click)=\"changeToMonthView()\"\n      [attr.aria-label]=\"monthAttrString\"\n      [attr.title]=\"monthAttrString\"\n    >\n      {{calendarMonth}}\n    </button>\n    <button\n      class=\"calendar-btn yearpicker-trigger\"\n      type=\"button\"\n      (click)=\"changeToYearView()\"\n      [attr.aria-label]=\"yearAttrString\"\n      [attr.title]=\"yearAttrString\"\n    >\n      {{calendarYear}}\n    </button>\n  </div>\n  <div class=\"calendar-switchers\">\n    <button\n      class=\"calendar-btn switcher\"\n      type=\"button\"\n      (click)=\"previousMonth()\"\n      [attr.aria-label]=\"commonStrings.keys.datepickerPreviousMonth\"\n    >\n      <cds-icon shape=\"angle\" direction=\"left\" [attr.title]=\"commonStrings.keys.datepickerPreviousMonth\"></cds-icon>\n    </button>\n    <button\n      class=\"calendar-btn switcher\"\n      type=\"button\"\n      (click)=\"currentMonth()\"\n      [attr.aria-label]=\"commonStrings.keys.datepickerCurrentMonth\"\n    >\n      <cds-icon shape=\"event\" [attr.title]=\"commonStrings.keys.datepickerCurrentMonth\"></cds-icon>\n    </button>\n    <button\n      class=\"calendar-btn switcher\"\n      type=\"button\"\n      (click)=\"nextMonth()\"\n      [attr.aria-label]=\"commonStrings.keys.datepickerNextMonth\"\n    >\n      <cds-icon shape=\"angle\" direction=\"right\" [attr.title]=\"commonStrings.keys.datepickerNextMonth\"></cds-icon>\n    </button>\n  </div>\n</div>\n<clr-calendar></clr-calendar>\n<div class=\"clr-sr-only\">{{commonStrings.keys.modalContentEnd}}</div>\n"
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<div class=\"clr-sr-only\">{{commonStrings.keys.modalContentStart}}</div>\n<div class=\"calendar-header\">\n  <div class=\"calendar-pickers\">\n    <button\n      class=\"calendar-btn monthpicker-trigger\"\n      type=\"button\"\n      (click)=\"changeToMonthView()\"\n      [attr.aria-label]=\"monthAttrString\"\n      [attr.title]=\"monthAttrString\"\n    >\n      {{calendarMonth}}\n    </button>\n    <button\n      class=\"calendar-btn yearpicker-trigger\"\n      type=\"button\"\n      (click)=\"changeToYearView()\"\n      [attr.aria-label]=\"yearAttrString\"\n      [attr.title]=\"yearAttrString\"\n    >\n      {{calendarYear}}\n    </button>\n  </div>\n  <div class=\"calendar-switchers\">\n    <button\n      class=\"calendar-btn switcher\"\n      type=\"button\"\n      (click)=\"previousMonth()\"\n      [attr.aria-label]=\"commonStrings.keys.datepickerPreviousMonth\"\n    >\n      <clr-icon shape=\"angle\" direction=\"left\" [attr.title]=\"commonStrings.keys.datepickerPreviousMonth\"></clr-icon>\n    </button>\n    <button\n      class=\"calendar-btn switcher\"\n      type=\"button\"\n      (click)=\"currentMonth()\"\n      [attr.aria-label]=\"commonStrings.keys.datepickerCurrentMonth\"\n    >\n      <clr-icon shape=\"event\" [attr.title]=\"commonStrings.keys.datepickerCurrentMonth\"></clr-icon>\n    </button>\n    <button\n      class=\"calendar-btn switcher\"\n      type=\"button\"\n      (click)=\"nextMonth()\"\n      [attr.aria-label]=\"commonStrings.keys.datepickerNextMonth\"\n    >\n      <clr-icon shape=\"angle\" direction=\"right\" [attr.title]=\"commonStrings.keys.datepickerNextMonth\"></clr-icon>\n    </button>\n  </div>\n</div>\n<clr-calendar></clr-calendar>\n<div class=\"clr-sr-only\">{{commonStrings.keys.modalContentEnd}}</div>\n"
 		}]
 	}],
 	ctorParameters: () => [
@@ -2359,7 +2359,7 @@ var ClrDateContainer = class ClrDateContainer extends ClrAbstractContainer {
               class="clr-input-group-icon-action"
               [disabled]="isInputDateDisabled"
             >
-              <cds-icon status="info" shape="calendar"></cds-icon>
+              <clr-icon status="info" shape="calendar"></clr-icon>
             </button>
           }
           <clr-datepicker-view-manager
@@ -2426,7 +2426,7 @@ var ClrDateContainer = class ClrDateContainer extends ClrAbstractContainer {
 				{
 					kind: "component",
 					type: i1$1.ClrIcon,
-					selector: "clr-icon, cds-icon",
+					selector: "clr-icon",
 					inputs: [
 						"shape",
 						"size",
@@ -2488,7 +2488,7 @@ i0.ɵɵngDeclareClassMetadata({
               class="clr-input-group-icon-action"
               [disabled]="isInputDateDisabled"
             >
-              <cds-icon status="info" shape="calendar"></cds-icon>
+              <clr-icon status="info" shape="calendar"></clr-icon>
             </button>
           }
           <clr-datepicker-view-manager

@@ -434,7 +434,7 @@ var ClrNavLevel = class ClrNavLevel {
 		closeButton.setAttribute("hidden", "true");
 		closeButton.className = "clr-nav-close";
 		this.closeIcon = createComponent(ClrIcon, {
-			hostElement: this._document.createElement("cds-icon"),
+			hostElement: this._document.createElement("clr-icon"),
 			environmentInjector: this.environmentInjector,
 			elementInjector: this.injector
 		});

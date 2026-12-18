@@ -247,7 +247,7 @@ var ClrSignpost = class ClrSignpost {
         clrSignpostTrigger
         [attr.aria-label]="signpostTriggerAriaLabel || commonStrings.keys.signpostToggle"
       >
-        <cds-icon shape="info-circle" [attr.title]="commonStrings.keys.info"></cds-icon>
+        <clr-icon shape="info-circle" [attr.title]="commonStrings.keys.info"></clr-icon>
       </button>
     }
 
@@ -257,7 +257,7 @@ var ClrSignpost = class ClrSignpost {
 			dependencies: [{
 				kind: "component",
 				type: i1.ClrIcon,
-				selector: "clr-icon, cds-icon",
+				selector: "clr-icon",
 				inputs: [
 					"shape",
 					"size",
@@ -295,7 +295,7 @@ i0.ɵɵngDeclareClassMetadata({
         clrSignpostTrigger
         [attr.aria-label]="signpostTriggerAriaLabel || commonStrings.keys.signpostToggle"
       >
-        <cds-icon shape="info-circle" [attr.title]="commonStrings.keys.info"></cds-icon>
+        <clr-icon shape="info-circle" [attr.title]="commonStrings.keys.info"></clr-icon>
       </button>
     }
 
@@ -449,7 +449,7 @@ var ClrSignpostContent = class ClrSignpostContent {
           (click)="close()"
           [attr.aria-controls]="signpostContentId"
         >
-          <cds-icon shape="window-close" [attr.title]="commonStrings.keys.close"></cds-icon>
+          <clr-icon shape="window-close" [attr.title]="commonStrings.keys.close"></clr-icon>
         </button>
       </div>
       <div class="signpost-content-body" tabindex="0">
@@ -461,7 +461,7 @@ var ClrSignpostContent = class ClrSignpostContent {
 			dependencies: [{
 				kind: "component",
 				type: i1.ClrIcon,
-				selector: "clr-icon, cds-icon",
+				selector: "clr-icon",
 				inputs: [
 					"shape",
 					"size",
@@ -500,7 +500,7 @@ i0.ɵɵngDeclareClassMetadata({
           (click)="close()"
           [attr.aria-controls]="signpostContentId"
         >
-          <cds-icon shape="window-close" [attr.title]="commonStrings.keys.close"></cds-icon>
+          <clr-icon shape="window-close" [attr.title]="commonStrings.keys.close"></clr-icon>
         </button>
       </div>
       <div class="signpost-content-body" tabindex="0">

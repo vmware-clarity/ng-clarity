@@ -2,9 +2,8 @@
  * Generated bundle index. Do not edit.
  */
 import * as i0 from "@angular/core";
-import { AfterViewInit, ChangeDetectorRef, ElementRef, OnDestroy, OnInit, PipeTransform, Type } from "@angular/core";
+import { ChangeDetectorRef, ElementRef, OnDestroy, OnInit, PipeTransform } from "@angular/core";
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
-import * as i2 from "@angular/common";
 import { Observable } from "rxjs";
 export declare class IconHtmlPipe implements PipeTransform {
   private sanitizer;
@@ -12,23 +11,6 @@ export declare class IconHtmlPipe implements PipeTransform {
   transform(value: string): SafeHtml;
   static ɵfac: i0.ɵɵFactoryDeclaration<IconHtmlPipe, never>;
   static ɵpipe: i0.ɵɵPipeDeclaration<IconHtmlPipe, "iconHtml", true>;
-}
-/** @deprecated since v18 in favor of ClrIcon, remove in v19 */
-export declare class ClrIconCustomTag {
-  static ɵfac: i0.ɵɵFactoryDeclaration<ClrIconCustomTag, never>;
-  static ɵdir: i0.ɵɵDirectiveDeclaration<ClrIconCustomTag, "clr-icon", never, {}, {}, never, never, false, never>;
-}
-/** @deprecated since v18 in favor of ClrIcon, remove in v19 */
-export declare class CdsIconCustomTag {
-  static ɵfac: i0.ɵɵFactoryDeclaration<CdsIconCustomTag, never>;
-  static ɵdir: i0.ɵɵDirectiveDeclaration<CdsIconCustomTag, "cds-icon", never, {}, {}, never, never, false, never>;
-}
-export declare const CLR_ICON_DIRECTIVES: Type<any>[];
-/** @deprecated since v18 in favor of ClrIcon, remove in v19 */
-export declare class ClrIconModule {
-  static ɵfac: i0.ɵɵFactoryDeclaration<ClrIconModule, never>;
-  static ɵmod: i0.ɵɵNgModuleDeclaration<ClrIconModule, [typeof ClrIconCustomTag, typeof CdsIconCustomTag], [typeof i2.CommonModule], [typeof ClrIconCustomTag, typeof CdsIconCustomTag]>;
-  static ɵinj: i0.ɵɵInjectorDeclaration<ClrIconModule>;
 }
 type IconSvgString = string;
 type IconNameString = string;
@@ -54,7 +36,7 @@ export type IconAlias = [NameOfIconToAlias, IconAliases];
 export type Directions = 'up' | 'down' | 'left' | 'right';
 export type Orientations = 'horizontal' | 'vertical';
 export type StatusTypes = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
-export declare class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
+export declare class ClrIcon implements OnInit, OnDestroy {
   el: ElementRef<HTMLElement>;
   private cdr;
   iconSVG: string;
@@ -94,14 +76,12 @@ export declare class ClrIcon implements OnInit, AfterViewInit, OnDestroy {
   get innerOffset(): number | undefined;
   set innerOffset(value: number);
   ngOnInit(): void;
-  ngAfterViewInit(): void;
   ngOnDestroy(): void;
   updateIcon(): void;
   updateIconSize(value: string): void;
   updateInnerOffset(value: number): void;
-  private cleanUpAdoptedStyleSheets;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrIcon, never>;
-  static ɵcmp: i0.ɵɵComponentDeclaration<ClrIcon, "clr-icon, cds-icon", never, {
+  static ɵcmp: i0.ɵɵComponentDeclaration<ClrIcon, "clr-icon", never, {
     "shape": {
       "alias": "shape";
       "required": false;
