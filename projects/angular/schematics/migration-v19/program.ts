@@ -69,11 +69,13 @@ export function createProgram(tree: Tree, rootNames: readonly string[]): ts.Prog
 }
 
 function readCompilerOptions(tree: Tree, readFile: (path: string) => string | undefined): ts.CompilerOptions {
-  if (!tree.exists('/tsconfig.json')) {
+  // Nx workspaces keep the options, including the paths aliases, in tsconfig.base.json.
+  const configPath = ['/tsconfig.json', '/tsconfig.base.json'].find(path => tree.exists(path));
+  if (!configPath) {
     return { ...DEFAULT_OPTIONS };
   }
 
-  const { config, error } = ts.readConfigFile('/tsconfig.json', readFile);
+  const { config, error } = ts.readConfigFile(configPath, readFile);
   if (error || !config) {
     return { ...DEFAULT_OPTIONS };
   }
@@ -89,7 +91,7 @@ function readCompilerOptions(tree: Tree, readFile: (path: string) => string | un
     },
     '/',
     undefined,
-    '/tsconfig.json'
+    configPath
   );
   if (options.moduleResolution === undefined) {
     options.moduleResolution = ts.ModuleResolutionKind.Bundler;

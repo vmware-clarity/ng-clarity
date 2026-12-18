@@ -122,6 +122,36 @@ ${TOGGLE_TODO}
 <div class="settings"></div>`);
     });
 
+    it('should rename the settings class in every kind of v18 header, up to its own closing tag', () => {
+      const result = transformMarkup(`<header class="header-6">
+  <div class="settings"></div>
+</header>
+<header>
+  <div class="settings"></div>
+</header>
+<div class="header">
+  <div class="branding"><div></div></div>
+  <div class="settings"></div>
+</div>
+<clr-header><div class="settings"></div></clr-header>
+<!-- <header> -->
+<div class="settings"></div>`);
+
+      expect(result).toBe(`<header class="header-6">
+  <div class="header-actions"></div>
+</header>
+<header>
+  <div class="header-actions"></div>
+</header>
+<div class="header">
+  <div class="branding"><div></div></div>
+  <div class="header-actions"></div>
+</div>
+<clr-header><div class="header-actions"></div></clr-header>
+<!-- <header> -->
+<div class="settings"></div>`);
+    });
+
     it('should add a TODO above elements with the legacy file input classes', () => {
       const result = transformMarkup(`<div class="clr-file-wrapper">
   <input type="file" class="clr-file" />

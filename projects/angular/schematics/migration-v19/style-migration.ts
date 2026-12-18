@@ -6,7 +6,14 @@
  */
 
 import { applyEdits, TextEdit, todoAboveLine, todoAtStart } from './edits';
-import { cssTodo, FILE_INPUT_CLASS_TEXT, HEADING_TOKEN_TEXT, PROGRESS_FLASH_CLASS_TEXT, TODO_MARKER } from './todos';
+import {
+  cssTodo,
+  FILE_INPUT_CLASS_TEXT,
+  HEADING_TOKEN_TEXT,
+  PROGRESS_FLASH_CLASS_TEXT,
+  SETTINGS_CLASS_TEXT,
+  TODO_MARKER,
+} from './todos';
 
 // The -click interaction tokens and their Sass variables. Their values were the same as the -active ones in the light
 // and dark themes.
@@ -15,6 +22,15 @@ const CLICK_TOKEN_RE =
 
 // Every .sub-nav selector shared its rules with .subnav.
 const SUB_NAV_SELECTOR_RE = /\.sub-nav(?![\w-])/g;
+
+// v18 styled `header .settings, .header .settings` like .header-actions. The markup migration renames the class inside
+// headers, so a selector with a header before .settings is renamed too.
+const HEADER_SELECTOR = '(?<![\\w-])(?:clr-header|header|\\.header)(?![\\w-])';
+const HEADER_SETTINGS_SELECTOR_RE = new RegExp(`(${HEADER_SELECTOR}[^{};,]*?)\\.settings(?![\\w-])`, 'g');
+const HEADER_SELECTOR_RE = new RegExp(HEADER_SELECTOR);
+const SETTINGS_SELECTOR_RE = /\.settings(?![\w-])/;
+
+const BLOCK_COMMENT_RE = /\/\*[\s\S]*?\*\//g;
 
 const HEADING_TOKEN_RE =
   /(?:--|\$)(?:cds-alias-typography-heading-[\w-]+|clr-base-typography-font-size-heading(?![\w-]))/;
@@ -33,6 +49,7 @@ export const STYLE_CANDIDATES: readonly string[] = [
   'typography-heading',
   'font-size-heading',
   'sub-nav',
+  'settings',
   'clr-file',
   'flash',
 ];
@@ -48,26 +65,35 @@ export function usesHeadingToken(text: string): boolean {
 }
 
 /**
- * Migrates a stylesheet: renames the `-click` tokens and `.sub-nav` selectors, and adds a TODO above lines that use a
- * removed heading token, legacy file input class or flash progress bar class.
+ * Migrates a stylesheet: renames the `-click` tokens, `.sub-nav` selectors and `.settings` selectors after a header,
+ * and adds a TODO above lines that use a removed heading token, legacy file input class or flash progress bar class,
+ * and above other `.settings` selectors of a stylesheet that styles headers.
  *
  * @param inline The text is a single-line inline style, so the TODO comments go at its start.
  */
 export function transformStyles(text: string, inline = false): string {
-  text = renameTokens(text).replace(SUB_NAV_SELECTOR_RE, '.subnav');
+  text = renameTokens(text)
+    .replace(SUB_NAV_SELECTOR_RE, '.subnav')
+    .replace(HEADER_SETTINGS_SELECTOR_RE, '$1.header-actions');
+
+  // TODO comments go outside block comments: a TODO inside one would end it early.
+  const masked = text.replace(BLOCK_COMMENT_RE, comment => comment.replace(/[^\n]/g, ' '));
+  const todos = HEADER_SELECTOR_RE.test(masked)
+    ? [...STYLE_TODOS, { regex: SETTINGS_SELECTOR_RE, comment: cssTodo(SETTINGS_CLASS_TEXT) }]
+    : STYLE_TODOS;
 
   const edits: (TextEdit | undefined)[] = [];
   if (inline) {
-    for (const { regex, comment } of STYLE_TODOS) {
-      if (regex.test(text)) {
+    for (const { regex, comment } of todos) {
+      if (regex.test(masked)) {
         edits.push(todoAtStart(text, comment));
       }
     }
   } else {
     let lineStart = 0;
-    for (const line of text.split('\n')) {
+    for (const line of masked.split('\n')) {
       if (!line.includes(TODO_MARKER)) {
-        for (const { regex, comment } of STYLE_TODOS) {
+        for (const { regex, comment } of todos) {
           if (regex.test(line)) {
             edits.push(todoAboveLine(text, lineStart, comment));
           }

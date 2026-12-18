@@ -50,14 +50,19 @@ export function startsLine(text: string, position: number): boolean {
   return /^[ \t]*$/.test(text.slice(lineStartOf(text, position), position));
 }
 
-/** Puts `comment` on its own line above the line that contains `position`, with the indentation of that line. */
+/**
+ * Puts `comment` on its own line above the line that contains `position`, with the indentation and the line ending of
+ * that line.
+ */
 export function todoAboveLine(text: string, position: number, comment: string): TextEdit | undefined {
   const lineStart = lineStartOf(text, position);
   if (todoLinesAbove(text, lineStart).includes(comment)) {
     return undefined;
   }
   const indent = /^[ \t]*/.exec(text.slice(lineStart))?.[0] ?? '';
-  return { start: lineStart, end: lineStart, text: `${indent}${comment}\n` };
+  const lineEnd = text.indexOf('\n', lineStart);
+  const newline = text[lineEnd - 1] === '\r' ? '\r\n' : '\n';
+  return { start: lineStart, end: lineStart, text: `${indent}${comment}${newline}` };
 }
 
 /** Puts `comment` directly before `position`, unless it is already among the TODO comments right before it. */

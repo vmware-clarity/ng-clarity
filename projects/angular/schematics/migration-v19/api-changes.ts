@@ -38,6 +38,8 @@ export const CONSTRUCTOR_CHANGES: Readonly<Record<string, ConstructorChange>> = 
   RecursiveTreeNodeModel: { oldParameterCount: 4, removedIndexes: [3] },
   // Renderer2
   ClrDatagridRow: { oldParameterCount: 13, removedIndexes: [7] },
+  // FiltersProvider
+  ClrDatagridColumnActions: { oldParameterCount: 11, removedIndexes: [6] },
   // The CDK wrappers take no arguments since v18.4.0; before that they took the CDK base class arguments.
   CdkDragModule_CdkDrag: { oldParameterCount: 9, removedIndexes: [0, 1, 2, 3, 4, 5, 6, 7, 8] },
   CdkTrapFocusModule_CdkTrapFocus: { oldParameterCount: 3, removedIndexes: [0, 1, 2] },
@@ -58,6 +60,9 @@ export const REMOVED_LIFECYCLE_METHODS: Readonly<Record<string, readonly string[
   ClrExpandableAnimationDirective: ['ngOnDestroy'],
   ClrDatagridRow: ['ngDoCheck'],
   ClrDatagridColumnToggle: ['ngOnDestroy'],
+  ClrStackBlock: ['ngOnInit'],
+  ClrStackViewLabel: ['ngOnInit'],
+  ClrIcon: ['ngAfterViewInit'],
 };
 
 /** Change detection helpers removed in v19. They need no replacement. */

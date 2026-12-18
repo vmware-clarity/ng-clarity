@@ -59,8 +59,9 @@ export const MARKUP_CANDIDATES: readonly string[] = ['clrFlash', 'toggleNav', 's
  * @param inline The text is a single-line inline template, so TODO comments go directly before the element.
  */
 export function transformMarkup(text: string, inline = false): string {
-  const tags = parseTags(text);
-  const headerRanges = findHeaderRanges(text, tags);
+  const masked = text.replace(COMMENT_RE, comment => ' '.repeat(comment.length));
+  const tags = parseTags(masked);
+  const headerRanges = findHeaderRanges(masked, tags);
   const headerRefs = tags
     .filter(tag => tag.name === 'clr-header')
     .flatMap(tag => tag.attributes.map(attribute => /^(?:#|ref-)([\w$]+)$/.exec(attribute.name)?.[1]))
@@ -92,7 +93,7 @@ export function transformMarkup(text: string, inline = false): string {
       todo(tag, TOGGLE_NAV_TEXT);
     }
 
-    const inHeader = headerRanges.some(([start, end]) => tag.start > start && tag.start < end);
+    const inHeader = headerRanges.some(([start, end]) => tag.start >= start && tag.start < end);
     for (const attribute of tag.attributes) {
       if (attribute.name === 'class' && attribute.value !== undefined) {
         edits.push(...renameClass(attribute, SUB_NAV_CLASS_RE, 'subnav'));
@@ -120,9 +121,8 @@ export function transformMarkup(text: string, inline = false): string {
   return renameTokens(applyEdits(text, edits));
 }
 
-/** The opening tags of the text, outside HTML comments. */
-function parseTags(text: string): Tag[] {
-  const masked = text.replace(COMMENT_RE, comment => ' '.repeat(comment.length));
+/** The opening tags of the text, with its HTML comments masked. */
+function parseTags(masked: string): Tag[] {
   return [...masked.matchAll(TAG_RE)].map(match => {
     const start = match.index;
     const attributesStart = start + 1 + match[1].length;
@@ -142,21 +142,33 @@ function parseTags(text: string): Tag[] {
   });
 }
 
-/** The ranges between `<clr-header>` or `<header class="header">` and their closing tags. */
-function findHeaderRanges(text: string, tags: readonly Tag[]): [number, number][] {
+/**
+ * The ranges between the opening and closing tags of the headers: `clr-header`, `header` and elements with the `header`
+ * class, which v18 styled with `header .settings, .header .settings`.
+ */
+function findHeaderRanges(masked: string, tags: readonly Tag[]): [number, number][] {
   return tags
     .filter(
       tag =>
         tag.name === 'clr-header' ||
-        (tag.name === 'header' &&
-          tag.attributes.some(
-            attribute => attribute.name === 'class' && /(?<![\w-])header(?![\w-])/.test(attribute.value ?? '')
-          ))
+        tag.name === 'header' ||
+        tag.attributes.some(
+          attribute => attribute.name === 'class' && /(?<![\w-])header(?![\w-])/.test(attribute.value ?? '')
+        )
     )
-    .map(tag => {
-      const close = text.indexOf(`</${tag.name}>`, tag.end);
-      return [tag.end, close < 0 ? text.length : close];
-    });
+    .map(tag => [tag.end, closingTagStart(masked, tag)]);
+}
+
+/** The position of the tag that closes `tag`, skipping nested elements with the same name. */
+function closingTagStart(masked: string, tag: Tag): number {
+  let depth = 1;
+  for (const match of masked.slice(tag.end).matchAll(new RegExp(`<(/?)${tag.name}(?![\\w-])`, 'gi'))) {
+    depth += match[1] ? -1 : 1;
+    if (depth === 0) {
+      return tag.end + match.index;
+    }
+  }
+  return masked.length;
 }
 
 /** Removes an attribute and the whitespace before it. */

@@ -26,6 +26,9 @@ export const PROGRESS_FLASH_CLASS_TEXT =
 export const FILE_INPUT_CLASS_TEXT =
   'the legacy file input classes clr-file-wrapper and clr-file were removed. Use clr-file-input-container.';
 
+export const SETTINGS_CLASS_TEXT =
+  'the settings class of the header was renamed to header-actions. Rename it here if this selector styles a header.';
+
 export const HEADING_TOKEN_TEXT = 'the heading typography tokens were removed. Use the headline or title tokens.';
 
 export function removedHelperText(name: string): string {
