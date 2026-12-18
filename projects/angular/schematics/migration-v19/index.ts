@@ -7,7 +7,9 @@
 
 import { Rule, SchematicContext, Tree } from '@angular-devkit/schematics';
 
+import { migrateApi } from './api-migration';
 import { migrateIcons } from './icon-migration';
+import { migrateResources } from './resource-migration';
 import { visitFiles } from '../ng-update/utils/file-visitor';
 import { wordBoundaryRegex } from '../ng-update/utils/regexp-utils';
 
@@ -50,11 +52,24 @@ export function transformV19(text: string): string {
  * Migrates @clr/angular v18 to v19:
  * - renames `ClrPopoverModuleNext` to `ClrPopoverCommonModule`,
  * - adds a TODO above imports of the deprecated `ClarityModule`,
+ * - updates the removed and changed TypeScript APIs (see `migrateApi`),
+ * - updates templates and styles for the removed inputs, classes and tokens (see `migrateResources`),
  * - renames `cds-icon` to `clr-icon` and replaces the removed icon symbols with `ClrIcon`.
  */
 export function migrate(): Rule {
   return (tree: Tree, context: SchematicContext) => {
     context.logger.info('Running @clr/angular v19 migration...');
+
+    // The rules are synchronous, so the tree is up to date for the next rule when one returns.
+    for (const rule of [migrateRenames(), migrateApi(), migrateResources(), migrateIcons()]) {
+      rule(tree, context);
+    }
+  };
+}
+
+function migrateRenames(): Rule {
+  return (tree: Tree, context: SchematicContext) => {
+    context.logger.info('  Migrating ClrPopoverModuleNext and ClarityModule');
 
     let updateCount = 0;
     visitFiles(tree, '**/*.ts', filePath => {
@@ -72,7 +87,5 @@ export function migrate(): Rule {
     });
 
     context.logger.info(`  ${updateCount} file(s) updated.`);
-
-    return migrateIcons()(tree, context);
   };
 }

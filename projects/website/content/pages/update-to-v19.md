@@ -80,6 +80,25 @@ TypeScript files, it:
 - renames `ClrPopoverModuleNext` to `ClrPopoverCommonModule`,
 - adds a TODO comment above the `@clr/angular` import in files that use `ClarityModule`.
 
+It also updates the other changes listed on this page where it can, and adds a `TODO(@clr/angular v19)` comment where
+you need to make the change yourself:
+
+- In subclasses and `new` expressions, it removes the constructor arguments that `ClrAlert`, `ClrDropdown`,
+  `ClrVerticalNavLink`, `ClrRangeContainer`, `ClrExpandableAnimationDirective`, `ClrButtonGroup`, `ClrButton`,
+  `ClrWizard`, `ClrRecursiveForOf`, `RecursiveTreeNodeModel`, `ClrDatagridRow` and the CDK wrappers no longer take.
+  It changes only calls that pass the v18.5 number of arguments.
+- It removes `super.ngOnInit()`, `super.ngOnDestroy()` and the other `super` calls to lifecycle methods that the
+  Clarity base class no longer has.
+- It removes the `*WillyWonka` and `*OompaLoompa` helpers from imports and arrays, and adds a TODO where they are
+  used elsewhere.
+- It adds a TODO above `ClrHeader.toggleNav()` calls, in TypeScript and on `clr-header` template references, and
+  above imports of the removed animation helpers.
+- It removes `clrFlash` and `clrFlashDanger` from `clr-progress-bar`, with a TODO.
+- It renames the `sub-nav` class to `subnav`, the `settings` class inside a header to `header-actions`, and the
+  `-click` interaction tokens and Sass variables to `-active`, which had the same values.
+- It adds a TODO for the legacy file input classes, the `flash` and `flash-danger` progress bar classes and the
+  removed heading typography tokens.
+
 The migration does not change root imports. TypeScript does not report them as deprecated. To find them, add this
 rule to your ESLint config:
 

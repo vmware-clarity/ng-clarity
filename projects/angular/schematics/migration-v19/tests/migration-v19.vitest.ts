@@ -128,6 +128,27 @@ import * as clr from '@clr/angular';`;
       expect(tree.readText('/src/untouched.ts')).toBe(`export const a = 1;`);
     });
 
+    it('should run the API, template and style migrations', () => {
+      const tree = new HostTree();
+      tree.create(
+        '/src/header.ts',
+        `import { ClrHeader } from '@clr/angular';
+export class H extends ClrHeader {
+  ngOnDestroy() {
+    super.ngOnDestroy();
+  }
+}`
+      );
+      tree.create('/src/app.html', `<nav class="sub-nav"></nav>`);
+      tree.create('/src/app.css', `a { color: var(--cds-alias-object-interaction-info-click); }`);
+
+      migrate()(tree, { logger: new logging.NullLogger() } as unknown as SchematicContext);
+
+      expect(tree.readText('/src/header.ts')).not.toContain('super.ngOnDestroy()');
+      expect(tree.readText('/src/app.html')).toBe(`<nav class="subnav"></nav>`);
+      expect(tree.readText('/src/app.css')).toBe(`a { color: var(--cds-alias-object-interaction-info-active); }`);
+    });
+
     it('should be registered in the collection as the 19.0.0 migration', () => {
       const collection = JSON.parse(readFileSync(join(__dirname, '../../collection.json'), 'utf-8'));
 
