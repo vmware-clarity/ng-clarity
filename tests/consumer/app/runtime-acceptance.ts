@@ -100,7 +100,6 @@ export class RuntimeAcceptance {
   completeRequest!: () => void;
   cancellations = 0;
   retainedTreeModel!: ClrTreeNode<Node>['_model'];
-  loadingEmissions = 0;
   @ViewChild(ClrTreeNode) private treeNode!: ClrTreeNode<Node>;
   @ViewChild(ThemeBuilderComponent) private themeBuilder!: ThemeBuilderComponent;
   @ViewChildren(ClrDatagridColumn) private gridColumns!: QueryList<ClrDatagridColumn>;
@@ -126,7 +125,6 @@ export class RuntimeAcceptance {
   };
   destroyTreeRetainingModel() {
     this.retainedTreeModel = this.treeNode._model;
-    this.retainedTreeModel.loading$.subscribe(() => this.loadingEmissions++);
     this.treeMounted.set(false);
   }
   rename(title: string) {

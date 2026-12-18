@@ -148,10 +148,10 @@ for (const mode of modes) {
         expect(await external(page, 'runtimeAcceptance', 'return app.cancellations')).toBe(
           kind === 'observable' ? 1 : 0
         );
-        const before = await external(page, 'runtimeAcceptance', 'return app.loadingEmissions');
+        const before = await external(page, 'runtimeAcceptance', 'return app.retainedTreeModel.loading');
         await external(page, 'runtimeAcceptance', 'app.completeRequest()');
         expect(await external(page, 'runtimeAcceptance', 'return app.retainedTreeModel.children.length')).toBe(0);
-        expect(await external(page, 'runtimeAcceptance', 'return app.loadingEmissions')).toBe(before);
+        expect(await external(page, 'runtimeAcceptance', 'return app.retainedTreeModel.loading')).toBe(before);
         await expect(tree).toHaveCount(0);
       });
     }

@@ -4308,7 +4308,7 @@ export class ClrDestroyService extends Subject<void> implements OnDestroy {
 
 // @public (undocumented)
 export class ClrDropdown implements OnDestroy {
-    constructor(parent: ClrDropdown, popoverService: ClrPopoverService, focusHandler: DropdownFocusHandler, cdr: ChangeDetectorRef, dropdownService: RootDropdownService);
+    constructor(parent: ClrDropdown, popoverService: ClrPopoverService, focusHandler: DropdownFocusHandler, dropdownService: RootDropdownService);
     // (undocumented)
     focusHandler: DropdownFocusHandler;
     // (undocumented)
@@ -4336,7 +4336,7 @@ export class ClrDropdown implements OnDestroy {
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrDropdown, [{
         optional: true;
         skipSelf: true;
-    }, null, null, null, null]>;
+    }, null, null, null]>;
 }
 
 // @public (undocumented)
@@ -6584,15 +6584,12 @@ export class ClrRangeModule {
 }
 
 // @public (undocumented)
-export class ClrRecursiveForOf<T> implements OnChanges, OnDestroy {
+export class ClrRecursiveForOf<T> implements OnChanges {
     // Warning: (ae-forgotten-export) The symbol "TreeFeaturesService" needs to be exported by the entry point clr-angular.d.ts
-    constructor(template: TemplateRef<ClrRecursiveForOfContext<T>>, featuresService: TreeFeaturesService<T>, cdr: ChangeDetectorRef);
-    // (undocumented)
+    constructor(template: TemplateRef<ClrRecursiveForOfContext<T>>, featuresService: TreeFeaturesService<T>);
     getChildren: (node: T) => AsyncArray<T>;
     // (undocumented)
     ngOnChanges(): void;
-    // (undocumented)
-    ngOnDestroy(): void;
     // (undocumented)
     nodes: T | T[];
     // (undocumented)
@@ -6838,14 +6835,17 @@ export class ClrSignpost {
     // (undocumented)
     commonStrings: ClrCommonStringsService;
     set customTrigger(trigger: ClrSignpostTrigger);
-    hideTrigger: boolean;
+    get hideTrigger(): boolean;
+    set hideTrigger(value: boolean);
     // (undocumented)
     openAtPoint(point: ClrPopoverPoint, targetElement?: HTMLElement): void;
     // (undocumented)
     get showDefaultTrigger(): boolean;
     // (undocumented)
-    signpostTriggerAriaLabel?: string | null;
-    useCustomTrigger: boolean;
+    get signpostTriggerAriaLabel(): string | null | undefined;
+    set signpostTriggerAriaLabel(value: string | null | undefined);
+    get useCustomTrigger(): boolean;
+    set useCustomTrigger(value: boolean);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrSignpost, "clr-signpost", never, {
         "signpostTriggerAriaLabel": {
@@ -6886,7 +6886,8 @@ export class ClrSignpostContent implements OnDestroy, AfterViewInit {
     get position(): string | ClrPopoverPosition;
     set position(position: string | ClrPopoverPosition);
     // (undocumented)
-    signpostCloseAriaLabel?: string | null;
+    get signpostCloseAriaLabel(): string | null | undefined;
+    set signpostCloseAriaLabel(value: string | null | undefined);
     // (undocumented)
     signpostContentId: string;
     // (undocumented)
@@ -6933,16 +6934,14 @@ export class ClrSignpostTitle {
 export class ClrSignpostTrigger implements OnDestroy {
     constructor(popoverService: ClrPopoverService, el: ElementRef<HTMLElement>, signpostIdService: SignpostIdService, signpostFocusManager: SignpostFocusManager, document: any, platformId: any);
     // (undocumented)
-    ariaControl?: string;
-    // (undocumented)
-    ariaExpanded: boolean;
-    // (undocumented)
-    isOpen: boolean;
-    // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
     ngOnInit(): void;
     onSignpostTriggerClick(event: Event): void;
+    // (undocumented)
+    protected popoverService: ClrPopoverService;
+    // (undocumented)
+    protected signpostIdService: SignpostIdService;
     // (undocumented)
     static ɵdir: i0.ɵɵDirectiveDeclaration<ClrSignpostTrigger, "[clrSignpostTrigger]", never, {}, {}, never, never, false, never>;
     // (undocumented)
@@ -7765,7 +7764,7 @@ export class ClrTooltip {
 }
 
 // @public (undocumented)
-export class ClrTooltipContent implements OnInit {
+export class ClrTooltipContent implements OnInit, OnDestroy {
     // Warning: (ae-forgotten-export) The symbol "TooltipIdService" needs to be exported by the entry point clr-angular.d.ts
     // Warning: (ae-forgotten-export) The symbol "TooltipMouseService" needs to be exported by the entry point clr-angular.d.ts
     constructor(parentHost: ElementRef<HTMLElement>, tooltipIdService: TooltipIdService, el: ElementRef, renderer: Renderer2, popoverService: ClrPopoverService, tooltipMouseService: TooltipMouseService, popoverContent: ClrPopoverContent);
@@ -7774,6 +7773,8 @@ export class ClrTooltipContent implements OnInit {
     // (undocumented)
     get id(): string;
     set id(value: string);
+    // (undocumented)
+    ngOnDestroy(): void;
     // (undocumented)
     ngOnInit(): void;
     // (undocumented)
@@ -7821,13 +7822,11 @@ export class ClrTooltipModule {
 export class ClrTooltipTrigger {
     constructor(popoverService: ClrPopoverService, tooltipIdService: TooltipIdService, tooltipMouseService: TooltipMouseService, element: ElementRef);
     // (undocumented)
-    ariaDescribedBy?: string;
-    // (undocumented)
     hideTooltip(): void;
     // (undocumented)
-    ngOnDestroy(): void;
-    // (undocumented)
     showTooltip(): void;
+    // (undocumented)
+    protected tooltipIdService: TooltipIdService;
     // (undocumented)
     static ɵdir: i0.ɵɵDirectiveDeclaration<ClrTooltipTrigger, "[clrTooltipTrigger]", never, {}, {}, never, never, false, never>;
     // (undocumented)
@@ -7898,7 +7897,8 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
     // (undocumented)
     isExpandable(): boolean;
     // (undocumented)
-    isModelLoading: boolean;
+    get isModelLoading(): boolean;
+    set isModelLoading(value: boolean);
     // (undocumented)
     isSelectable(): boolean;
     // (undocumented)
@@ -7922,6 +7922,8 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
     set selected(value: ClrSelectedState | boolean);
     // (undocumented)
     selectedChange: EventEmitter<ClrSelectedState>;
+    // (undocumented)
+    _selectedStateChange(state: ClrSelectedState): void;
     // (undocumented)
     _setExpandedInBulk(expanded: boolean): void;
     // (undocumented)
@@ -7955,7 +7957,7 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
     }, {
         "selectedChange": "clrSelectedChange";
         "expandedChange": "clrExpandedChange";
-    }, ["treeNodeLinkList"], ["*", "clr-tree-node", "[clrIfExpanded]"], false, never>;
+    }, ["treeNodeLinks"], ["*", "clr-tree-node", "[clrIfExpanded]"], false, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<ClrTreeNode<any>, [null, {
         optional: true;
@@ -7964,12 +7966,14 @@ export class ClrTreeNode<T> implements OnInit, AfterContentInit, AfterViewInit, 
 }
 
 // @public (undocumented)
-export class ClrTreeNodeLink {
+export class ClrTreeNodeLink implements AfterContentChecked {
     constructor(el: ElementRef<HTMLElement>);
     // (undocumented)
     activate(): void;
     // (undocumented)
     get active(): boolean;
+    // (undocumented)
+    ngAfterContentChecked(): void;
     // (undocumented)
     tabindex: number;
     // (undocumented)
@@ -8149,15 +8153,16 @@ export enum ClrWeekday {
 }
 
 // @public (undocumented)
-export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
-    constructor(platformId: any, commonStrings: ClrCommonStringsService, navService: WizardNavigationService, pageCollection: PageCollectionService, buttonService: ButtonHubService, headerActionService: HeaderActionService, elementRef: ElementRef<HTMLElement>, differs: IterableDiffers);
+export class ClrWizard implements OnDestroy, AfterContentInit {
+    constructor(platformId: any, commonStrings: ClrCommonStringsService, navService: WizardNavigationService, pageCollection: PageCollectionService, buttonService: ButtonHubService, headerActionService: HeaderActionService, elementRef: ElementRef<HTMLElement>);
     // Warning: (ae-forgotten-export) The symbol "ButtonHubService" needs to be exported by the entry point clr-angular.d.ts
     //
     // (undocumented)
     buttonService: ButtonHubService;
     cancel(): void;
     checkAndCancel(): void;
-    closable: boolean;
+    get closable(): boolean;
+    set closable(closable: boolean);
     close(): void;
     // (undocumented)
     protected ClrWizardFooterAlign: typeof ClrWizardFooterAlign;
@@ -8175,7 +8180,8 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     finish(skipChecksAndEmits?: boolean): void;
     // (undocumented)
     get footerAlign(): ClrWizardFooterAlign;
-    _footerAlign: ClrWizardFooterAlign | null;
+    get _footerAlign(): ClrWizardFooterAlign | null;
+    set _footerAlign(align: ClrWizardFooterAlign | null);
     forceFinish(): void;
     get forceForward(): boolean;
     set forceForward(value: boolean);
@@ -8187,9 +8193,12 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     //
     // (undocumented)
     headerActionService: HeaderActionService;
-    hideFooter: boolean;
-    inPage: boolean;
-    inPageFillContentArea: boolean;
+    get hideFooter(): boolean;
+    set hideFooter(hide: boolean);
+    get inPage(): boolean;
+    set inPage(inPage: boolean);
+    get inPageFillContentArea(): boolean;
+    set inPageFillContentArea(fill: boolean);
     // (undocumented)
     get isFirst(): boolean;
     // (undocumented)
@@ -8209,8 +8218,6 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     // (undocumented)
     ngAfterContentInit(): void;
     // (undocumented)
-    ngDoCheck(): void;
-    // (undocumented)
     ngOnDestroy(): void;
     onCancel: EventEmitter<any>;
     onMoveNext: EventEmitter<any>;
@@ -8218,7 +8225,8 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     onReset: EventEmitter<any>;
     open(): void;
     // (undocumented)
-    _open: boolean;
+    get _open(): boolean;
+    set _open(open: boolean);
     _openChanged: EventEmitter<boolean>;
     // Warning: (ae-forgotten-export) The symbol "PageCollectionService" needs to be exported by the entry point clr-angular.d.ts
     //
@@ -8234,14 +8242,18 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     get showFooter(): boolean;
     // (undocumented)
     get showHeader(): boolean;
-    size: string;
-    stepnavAriaLabel: string;
-    stepnavLayout: ClrWizardStepnavLayout;
+    get size(): string;
+    set size(size: string);
+    get stepnavAriaLabel(): string;
+    set stepnavAriaLabel(label: string);
+    get stepnavLayout(): ClrWizardStepnavLayout;
+    set stepnavLayout(layout: ClrWizardStepnavLayout);
     get stopCancel(): boolean;
     set stopCancel(value: boolean);
     // (undocumented)
     get stopModalAnimations(): boolean;
-    _stopModalAnimations: boolean;
+    get _stopModalAnimations(): boolean;
+    set _stopModalAnimations(stop: boolean);
     get stopNavigation(): boolean;
     set stopNavigation(value: boolean);
     get stopNext(): boolean;
@@ -8253,7 +8265,7 @@ export class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
     // (undocumented)
     wizardId: string;
     // (undocumented)
-    protected wizardTitle: ClrWizardTitle;
+    protected readonly wizardTitle: Signal<ClrWizardTitle | undefined>;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrWizard, "clr-wizard", never, {
         "stepnavAriaLabel": {
@@ -8337,11 +8349,13 @@ export class ClrWizardButton {
     // (undocumented)
     click(): void;
     // (undocumented)
-    disabled: boolean;
+    get disabled(): boolean;
+    set disabled(disabled: boolean);
     // (undocumented)
     get _disabledAttribute(): string | null;
     // (undocumented)
-    hidden: boolean;
+    get hidden(): boolean;
+    set hidden(hidden: boolean);
     // (undocumented)
     get isCancel(): boolean;
     // (undocumented)
@@ -8361,7 +8375,8 @@ export class ClrWizardButton {
     // (undocumented)
     navService: WizardNavigationService;
     // (undocumented)
-    type: string;
+    get type(): string;
+    set type(type: string);
     // (undocumented)
     wasClicked: EventEmitter<string>;
     // (undocumented)
@@ -8398,15 +8413,18 @@ export class ClrWizardHeaderAction {
     // (undocumented)
     click(): void;
     // (undocumented)
-    disabled: boolean;
+    get disabled(): boolean;
+    set disabled(disabled: boolean);
     // (undocumented)
     headerActionClicked: EventEmitter<string>;
     // (undocumented)
     get id(): string;
     // (undocumented)
-    _id: string;
+    get _id(): string;
+    set _id(id: string);
     // (undocumented)
-    title: string;
+    get title(): string;
+    set title(title: string);
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrWizardHeaderAction, "clr-wizard-header-action", never, {
         "title": {
@@ -8463,7 +8481,8 @@ export class ClrWizardPage implements OnInit {
     get headerActions(): TemplateRef<any> | undefined;
     _headerActions: ClrWizardPageHeaderActions;
     get id(): string;
-    _id: any;
+    get _id(): any;
+    set _id(value: any);
     makeCurrent(): void;
     get navTitle(): TemplateRef<any>;
     nextButtonClicked: EventEmitter<ClrWizardPage>;
@@ -8495,12 +8514,12 @@ export class ClrWizardPage implements OnInit {
     get title(): TemplateRef<any>;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<ClrWizardPage, "clr-wizard-page", never, {
-        "_id": {
-            "alias": "id";
-            "required": false;
-        };
         "preventDefault": {
             "alias": "clrWizardPagePreventDefault";
+            "required": false;
+        };
+        "_id": {
+            "alias": "id";
             "required": false;
         };
         "nextStepDisabled": {
@@ -8578,7 +8597,8 @@ export class ClrWizardPageNavTitle {
 export class ClrWizardPageTitle {
     constructor(pageTitleTemplateRef: TemplateRef<any>);
     // (undocumented)
-    headingLevel?: HeadingLevel | null;
+    get headingLevel(): HeadingLevel | null | undefined;
+    set headingLevel(value: HeadingLevel | null | undefined);
     // (undocumented)
     pageTitleTemplateRef: TemplateRef<any>;
     // (undocumented)
@@ -8593,12 +8613,11 @@ export class ClrWizardPageTitle {
 }
 
 // @public (undocumented)
-export class ClrWizardStepnav implements AfterViewInit, OnDestroy {
+export class ClrWizardStepnav implements OnDestroy {
     constructor(pageService: PageCollectionService, navService: WizardNavigationService, elementRef: ElementRef<HTMLElement>);
     // (undocumented)
-    label?: string | null;
-    // (undocumented)
-    ngAfterViewInit(): void;
+    get label(): string | null | undefined;
+    set label(value: string | null | undefined);
     // (undocumented)
     ngOnDestroy(): void;
     // (undocumented)
@@ -8608,9 +8627,9 @@ export class ClrWizardStepnav implements AfterViewInit, OnDestroy {
     // (undocumented)
     protected scrollRight(): void;
     // (undocumented)
-    protected showScrollLeftButton: boolean;
+    protected readonly showScrollLeftButton: WritableSignal<boolean>;
     // (undocumented)
-    protected showScrollRightButton: boolean;
+    protected readonly showScrollRightButton: WritableSignal<boolean>;
     // (undocumented)
     protected get stepnavLayout(): ClrWizardStepnavLayout;
     // (undocumented)
@@ -8696,7 +8715,8 @@ export enum ClrWizardStepnavLayout {
 // @public (undocumented)
 export class ClrWizardTitle {
     // (undocumented)
-    headingLevel?: HeadingLevel | null;
+    get headingLevel(): HeadingLevel | null | undefined;
+    set headingLevel(value: HeadingLevel | null | undefined);
     // (undocumented)
     static ɵdir: i0.ɵɵDirectiveDeclaration<ClrWizardTitle, "clr-wizard-title", never, {
         "headingLevel": {
@@ -9393,7 +9413,8 @@ export class DeclarativeTreeNodeModel<T> extends TreeNodeModel<T> {
     // (undocumented)
     _addChild(child: DeclarativeTreeNodeModel<T>): void;
     // (undocumented)
-    children: DeclarativeTreeNodeModel<T>[];
+    get children(): DeclarativeTreeNodeModel<T>[];
+    set children(value: DeclarativeTreeNodeModel<T>[]);
     // (undocumented)
     destroy(): void;
     // (undocumented)
@@ -11025,7 +11046,7 @@ export const radarIconName = "radar";
 
 // @public (undocumented)
 export class RecursiveTreeNodeModel<T> extends TreeNodeModel<T> {
-    constructor(model: T, parent: RecursiveTreeNodeModel<T> | null, getChildren: (node: T) => AsyncArray<T> | undefined, featuresService: TreeFeaturesService<T> | undefined);
+    constructor(model: T, parent: RecursiveTreeNodeModel<T> | null, getChildren: (node: T) => AsyncArray<T> | undefined);
     // (undocumented)
     get children(): RecursiveTreeNodeModel<T>[];
     set children(value: RecursiveTreeNodeModel<T>[]);
@@ -11785,8 +11806,6 @@ export abstract class TreeNodeModel<T> {
     // (undocumented)
     get _loadedChildren(): TreeNodeModel<T>[];
     // (undocumented)
-    loading$: BehaviorSubject<boolean>;
-    // (undocumented)
     get loading(): boolean;
     set loading(isLoading: boolean);
     // (undocumented)
@@ -11798,7 +11817,7 @@ export abstract class TreeNodeModel<T> {
     // (undocumented)
     abstract parent: TreeNodeModel<T> | null;
     // (undocumented)
-    selected: BehaviorSubject<ClrSelectedState>;
+    readonly selected: WritableSignal<ClrSelectedState>;
     // (undocumented)
     _setExpandedRecursive(expanded: boolean): void;
     // (undocumented)
@@ -11809,6 +11828,14 @@ export abstract class TreeNodeModel<T> {
     toggleSelection(propagate: boolean): void;
     // (undocumented)
     _updateSelectionFromChildren(): void;
+}
+
+// @public (undocumented)
+export interface TreeRecursion<T> {
+    // (undocumented)
+    root: RecursiveTreeNodeModel<T>[];
+    // (undocumented)
+    template: TemplateRef<ClrRecursiveForOfContext<T>>;
 }
 
 // @public (undocumented)
