@@ -36,13 +36,13 @@ The datagrid has a customizable responsive action bar component: `appfx-datagrid
 
 ![Action bar](assets/appfx/datagrid/action-bar.png)
 
-#### Datagrid Filters
+#### Filters
 
 The datagrid integrates seamlessly with Advanced Filters, enabling users to create and manage complex filtering queries.
 
 For detailed guidance, refer to the [Advanced Filters Doc] (@clr/addons/datagrid-filters/overview)
 
-![Datagrid Filters example screen](assets/appfx/datagrid-advanced-filter-overview.png)
+![Filters example screen](assets/appfx/datagrid-advanced-filter-overview.png)
 
 #### Datagrid settings persistence
 
@@ -179,7 +179,7 @@ Example of custom column renderer
 @Component({
   selector: 'demo-text-renderer',
   template: `
-    <cds-icon shape="exclamation-circle" class="is-error" size="24"></cds-icon>
+    <clr-icon shape="exclamation-circle" class="is-error" size="24"></clr-icon>
     <span>{{ displayText }} cell custom HTML</span>
   `,
 })
