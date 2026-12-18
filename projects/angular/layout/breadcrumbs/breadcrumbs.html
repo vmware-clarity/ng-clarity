@@ -13,7 +13,7 @@
       class="btn btn-link btn-sm clr-breadcrumb-expand"
       (click)="expand()"
     >
-      <cds-icon shape="ellipsis-horizontal"></cds-icon>
+      <clr-icon shape="ellipsis-horizontal"></clr-icon>
     </button>
   </clr-breadcrumb-item>
   } @for (breadcrumb of items | slice: (isExpanded ? 0 : -max); track breadcrumb; let isLastItem = $last) {

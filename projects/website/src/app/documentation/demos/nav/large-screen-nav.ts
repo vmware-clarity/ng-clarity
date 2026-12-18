@@ -8,13 +8,13 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLinkActive } from '@angular/router';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 
 @Component({
   selector: 'clr-layout-large-screen-nav',
   templateUrl: './large-screen-nav.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrIcon, ClrIconModule, ClrCommonFormsModule, ClrVerticalNavModule, RouterLinkActive],
+  imports: [ClrIcon, ClrCommonFormsModule, ClrVerticalNavModule, RouterLinkActive],
 })
 export class LargeScreenNavDemo {}

@@ -112,7 +112,7 @@ class LoneAlertHost {
 }
 
 function iconShape(element: HTMLElement): string {
-  return element.querySelector('cds-icon.alert-icon')!.getAttribute('shape')!;
+  return element.querySelector('clr-icon.alert-icon')!.getAttribute('shape')!;
 }
 
 describe('ClrAlert (zoneless, OnPush host)', () => {
@@ -482,8 +482,8 @@ describe('ClrAlerts (zoneless, OnPush host)', () => {
     expect(element.querySelector('.alerts-page-up button')!.getAttribute('aria-label')!).toBe(
       'Alerte suivante, 2 sur 2'
     );
-    expect(element.querySelector('.alerts-page-up cds-icon')!.getAttribute('title')!).toBe('Suivant');
-    expect(element.querySelector('cds-icon.alert-icon')!.getAttribute('aria-label')!).toBe('Information');
+    expect(element.querySelector('.alerts-page-up clr-icon')!.getAttribute('title')!).toBe('Suivant');
+    expect(element.querySelector('clr-icon.alert-icon')!.getAttribute('aria-label')!).toBe('Information');
   });
 
   it('stops reporting changes after it is destroyed', () => {

@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClarityIcons, ClrIcon, ClrIconModule, resizeIcon } from '@clr/angular/icon';
+import { ClarityIcons, ClrIcon, resizeIcon } from '@clr/angular/icon';
 import { ClrSidePanelModule } from '@clr/angular/modal';
 
 @Component({
@@ -14,7 +14,7 @@ import { ClrSidePanelModule } from '@clr/angular/modal';
   templateUrl: './side-panel-size-design.demo.html',
   styleUrl: './side-panel-size-design-demo.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrIcon, ClrIconModule, ClrSidePanelModule],
+  imports: [ClrIcon, ClrSidePanelModule],
 })
 export class SidePanelSizeDesignDemo {
   // Booleans to open each example side panel

@@ -301,7 +301,7 @@ describe('ManageFilterComponent', () => {
     expect(trigger.textContent.trim()).toBe(stringProperty.displayName);
     expect(trigger.classList.contains('filter-pill-active')).toBe(false);
     expect(trigger.querySelector('.filter-pill-count')).toBeNull();
-    expect(trigger.querySelector('cds-icon')!.getAttribute('direction')!).toBe('down');
+    expect(trigger.querySelector('clr-icon')!.getAttribute('direction')!).toBe('down');
   });
 
   it('shows the first value and counts all additional selections', () => {

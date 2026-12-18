@@ -9,7 +9,7 @@ import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ClrDatagridModule } from '@clr/angular/data/datagrid';
 import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
-import { ClarityIcons, ClrIcon, ClrIconModule, folderOpenIcon } from '@clr/angular/icon';
+import { ClarityIcons, ClrIcon, folderOpenIcon } from '@clr/angular/icon';
 import { ClrIfExpanded } from '@clr/angular/utils/conditional';
 import { ClrLoadingModule } from '@clr/angular/utils/loading';
 import { map, Observable, tap, timer } from 'rxjs';
@@ -19,7 +19,7 @@ import { map, Observable, tap, timer } from 'rxjs';
   styleUrl: '../tree-view.demo.scss',
   templateUrl: 'tree-data-loading.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrTreeViewModule, ClrIcon, ClrIconModule, ClrLoadingModule, ClrDatagridModule, ClrIfExpanded, AsyncPipe],
+  imports: [ClrTreeViewModule, ClrIcon, ClrLoadingModule, ClrDatagridModule, ClrIfExpanded, AsyncPipe],
 })
 export class TreeDataLoadingDemo {
   apps$: Observable<string[]> | undefined;

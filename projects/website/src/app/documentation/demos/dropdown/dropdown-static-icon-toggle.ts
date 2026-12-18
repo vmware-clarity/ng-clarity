@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
-import { angleIcon, ClarityIcons, ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { angleIcon, ClarityIcons, ClrIcon } from '@clr/angular/icon';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
 
@@ -33,7 +33,7 @@ const EXAMPLE = `
   styleUrl: './dropdown.demo.scss',
   templateUrl: './dropdown-static-icon-toggle.demo.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrIcon, ClrIconModule, ClrCommonFormsModule, StackblitzExampleComponent],
+  imports: [ClrIcon, ClrCommonFormsModule, StackblitzExampleComponent],
 })
 export class DropdownStaticIconToggleDemo {
   example = EXAMPLE;
