@@ -10,7 +10,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ClrComboboxModule } from '@clr/angular/forms/combobox';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 import { ClrPopoverHostDirective, ClrStopEscapePropagationDirective } from '@clr/angular/popover/common';
 import { ClrLoadingModule } from '@clr/angular/utils/loading';
 import { Observable, timer } from 'rxjs';
@@ -105,7 +105,6 @@ const additionalFiles = {
     FormsModule,
     ClrLoadingModule,
     ClrIcon,
-    ClrIconModule,
     StackblitzExampleComponent,
     AsyncPipe,
   ],

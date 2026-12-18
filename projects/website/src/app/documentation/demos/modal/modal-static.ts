@@ -6,7 +6,7 @@
  */
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 import { ClrModalModule } from '@clr/angular/modal';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
@@ -38,7 +38,7 @@ const EXAMPLE = `
   selector: 'clr-modal-static-demo',
   templateUrl: './modal-static.demo.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrIcon, ClrIconModule, ClrModalModule, StackblitzExampleComponent],
+  imports: [ClrIcon, ClrModalModule, StackblitzExampleComponent],
 })
 export class ModalStaticDemo {
   example = EXAMPLE;

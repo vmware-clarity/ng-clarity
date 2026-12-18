@@ -9,7 +9,7 @@ import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ClrDatagridModule } from '@clr/angular/data/datagrid';
 import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 import { ClrIfExpanded } from '@clr/angular/utils/conditional';
 import { ClrLoadingModule } from '@clr/angular/utils/loading';
 import { Observable, timer } from 'rxjs';
@@ -72,7 +72,6 @@ export class ExampleComponent {
     ClrTreeViewModule,
     ClrLoadingModule,
     ClrIcon,
-    ClrIconModule,
     ClrDatagridModule,
     ClrIfExpanded,
     StackblitzExampleComponent,

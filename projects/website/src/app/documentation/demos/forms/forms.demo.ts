@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ClrAlertModule } from '@clr/angular/emphasis/alert';
-import { ClarityIcons, ClrIcon, ClrIconModule, infoCircleIcon } from '@clr/angular/icon';
+import { ClarityIcons, ClrIcon, infoCircleIcon } from '@clr/angular/icon';
 
 import { AiSkillComponent } from '../../../shared/ai-skill/ai-skill.component';
 import { DoDontComponent } from '../../../shared/do-dont/do-dont.component';
@@ -62,7 +62,6 @@ const NgValidateTs = require('!raw-loader!./ng/validate.ts').default;
     StackblitzExampleComponent,
     ClrAlertModule,
     ClrIcon,
-    ClrIconModule,
     StyleDocsComponent,
     AiSkillComponent,
   ],

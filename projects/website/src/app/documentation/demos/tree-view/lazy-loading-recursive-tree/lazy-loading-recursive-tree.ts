@@ -8,7 +8,7 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ClrTreeViewModule } from '@clr/angular/data/tree-view';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 import { of, timer } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -69,7 +69,7 @@ const additionalFiles = {
   styleUrl: '../tree-view.demo.scss',
   templateUrl: './lazy-loading-recursive-tree.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrTreeViewModule, ClrIcon, ClrIconModule, StackblitzExampleComponent, AsyncPipe],
+  imports: [ClrTreeViewModule, ClrIcon, StackblitzExampleComponent, AsyncPipe],
 })
 export class LazyLoadingRecursiveTreeDemo {
   exampleHtml = EXAMPLE_HTML;

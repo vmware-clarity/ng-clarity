@@ -10,7 +10,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ClrCheckboxModule } from '@clr/angular/forms/checkbox';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 
 import { DocTabComponent } from '../../../shared/doc-tabs/doc-tab.component';
 import { DocTabsComponent } from '../../../shared/doc-tabs/doc-tabs.component';
@@ -70,7 +70,6 @@ const UiSuccess = require('raw-loader!./ui/success.html').default;
     ClrCommonFormsModule,
     FormsModule,
     ClrIcon,
-    ClrIconModule,
     ThemedImageComponent,
     RouterLink,
     LinkCardsComponent,

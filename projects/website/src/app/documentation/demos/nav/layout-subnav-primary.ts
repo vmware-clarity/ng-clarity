@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { ClrCommonFormsModule } from '@clr/angular/forms/common';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 import { ClrVerticalNavModule } from '@clr/angular/layout/vertical-nav';
 
 import { StackblitzExampleComponent } from '../../../shared/stackblitz-example/stackblitz-example.component';
@@ -72,7 +72,7 @@ const EXAMPLE = `
   templateUrl: './layout-subnav-primary.html',
   styleUrl: './layout.demo.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrIcon, ClrIconModule, ClrCommonFormsModule, ClrVerticalNavModule, StackblitzExampleComponent],
+  imports: [ClrIcon, ClrCommonFormsModule, ClrVerticalNavModule, StackblitzExampleComponent],
 })
 export class LayoutSubnavPrimaryDemo {
   readonly showCode = input(true);

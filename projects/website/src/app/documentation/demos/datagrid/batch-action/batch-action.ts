@@ -8,7 +8,7 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ClrDatagridModule } from '@clr/angular/data/datagrid';
-import { ClrIcon, ClrIconModule } from '@clr/angular/icon';
+import { ClrIcon } from '@clr/angular/icon';
 import {
   ClrIfOpen,
   ClrPopoverContent,
@@ -198,7 +198,6 @@ export class ExampleComponent {
     ClrPopoverHostDirective,
     ClrDropdownModule,
     ClrIcon,
-    ClrIconModule,
     ClrIfOpen,
     ClrPopoverContent,
     StackblitzExampleComponent,

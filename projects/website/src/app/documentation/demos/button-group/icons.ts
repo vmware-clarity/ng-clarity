@@ -10,7 +10,6 @@ import {
   ClarityIcons,
   cloudIcon,
   ClrIcon,
-  ClrIconModule,
   cogIcon,
   ellipsisHorizontalIcon,
   homeIcon,
@@ -79,7 +78,7 @@ const HTML_EXAMPLE_2 = `
   selector: 'clr-button-group-icons-demo',
   templateUrl: './icons.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrIcon, ClrIconModule, StackblitzExampleComponent],
+  imports: [ClrIcon, StackblitzExampleComponent],
 })
 export class ButtonGroupIconsDemo {
   htmlExample = HTML_EXAMPLE;
