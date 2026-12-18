@@ -2,7 +2,7 @@
  * Generated bundle index. Do not edit.
  */
 import * as i0 from "@angular/core";
-import { AfterContentInit, AfterViewInit, DoCheck, ElementRef, EventEmitter, IterableDiffers, OnDestroy, OnInit, QueryList, TemplateRef } from "@angular/core";
+import { AfterContentInit, ElementRef, EventEmitter, OnDestroy, OnInit, QueryList, TemplateRef } from "@angular/core";
 import { ClrCommonStringsService, HeadingLevel } from "@clr/angular/utils";
 import { Observable, Subscription } from "rxjs";
 import * as i12 from "@angular/common";
@@ -20,13 +20,15 @@ export declare enum ClrWizardStepnavLayout {
 }
 export declare function stepnavLayoutAttribute(value: ClrWizardStepnavLayout | string): ClrWizardStepnavLayout;
 declare class ButtonHubService {
-  buttonsReady: boolean;
+  private readonly _buttonsReady;
   private _previousBtnClicked;
   private _nextBtnClicked;
   private _dangerBtnClicked;
   private _cancelBtnClicked;
   private _finishBtnClicked;
   private _customBtnClicked;
+  get buttonsReady(): boolean;
+  set buttonsReady(value: boolean);
   get previousBtnClicked(): Observable<void>;
   get nextBtnClicked(): Observable<void>;
   get dangerBtnClicked(): Observable<void>;
@@ -57,8 +59,10 @@ export declare class ClrWizardPageNavTitle {
 }
 export declare class ClrWizardPageTitle {
   pageTitleTemplateRef: TemplateRef<any>;
-  headingLevel?: HeadingLevel | null;
+  private readonly _headingLevel;
   constructor(pageTitleTemplateRef: TemplateRef<any>);
+  get headingLevel(): HeadingLevel | null | undefined;
+  set headingLevel(value: HeadingLevel | null | undefined);
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrWizardPageTitle, never>;
   static ɵdir: i0.ɵɵDirectiveDeclaration<ClrWizardPageTitle, "[clrPageTitle]", never, {
     "headingLevel": {
@@ -81,18 +85,6 @@ export declare class ClrWizardPage implements OnInit {
   private navService;
   pageCollection: PageCollectionService;
   buttonService: ButtonHubService;
-  /**
-   * An input value that is used internally to generate the ClrWizardPage ID as
-   * well as the step nav item ID.
-   *
-   * Typed as any because it should be able to accept numbers as well as
-   * strings. Passing an index for wizard whose pages are created with an
-   * ngFor loop is a common use case.
-   *
-   * @memberof WizardPage
-   *
-   */
-  _id: any;
   /**
    * Overrides all actions from the page level, so you can use an alternate function for
    * validation or data-munging with a ClrWizardPage.onCommit (clrWizardPageOnCommit output),
@@ -297,24 +289,25 @@ export declare class ClrWizardPage implements OnInit {
    *
    */
   _headerActions: ClrWizardPageHeaderActions;
+  private readonly pageId;
   /**
    *
    * @memberof WizardPage
    *
    */
-  private _nextStepDisabled;
+  private readonly _nextStepDisabled;
   /**
    *
    * @memberof WizardPage
    *
    */
-  private _previousStepDisabled;
+  private readonly _previousStepDisabled;
   /**
    *
    * @memberof WizardPage
    *
    */
-  private _hasError;
+  private readonly _hasError;
   /**
    *
    * @memberof WizardPage
@@ -332,13 +325,26 @@ export declare class ClrWizardPage implements OnInit {
    * @memberof WizardPage
    *
    */
-  private _complete;
+  private readonly _complete;
   /**
    * Creates an instance of ClrWizardPage.
    *
    * @memberof WizardPage
    */
   constructor(navService: WizardNavigationService, pageCollection: PageCollectionService, buttonService: ButtonHubService);
+  /**
+   * An input value that is used internally to generate the ClrWizardPage ID as
+   * well as the step nav item ID.
+   *
+   * Typed as any because it should be able to accept numbers as well as
+   * strings. Passing an index for wizard whose pages are created with an
+   * ngFor loop is a common use case.
+   *
+   * @memberof WizardPage
+   *
+   */
+  get _id(): any;
+  set _id(value: any);
   /**
    * A property that tells whether or not the wizard should be allowed
    * to move to the next page.
@@ -551,12 +557,12 @@ export declare class ClrWizardPage implements OnInit {
   makeCurrent(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrWizardPage, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ClrWizardPage, "clr-wizard-page", never, {
-    "_id": {
-      "alias": "id";
-      "required": false;
-    };
     "preventDefault": {
       "alias": "clrWizardPagePreventDefault";
+      "required": false;
+    };
+    "_id": {
+      "alias": "id";
       "required": false;
     };
     "nextStepDisabled": {
@@ -617,19 +623,21 @@ export declare class ClrWizardPage implements OnInit {
  *
  */
 declare class PageCollectionService {
-  /**
-   * A reference to the Wizard.pages QueryList.
-   *
-   * Populated when the wizard is created.
-   *
-   * @memberof PageCollectionService
-   */
-  pages: QueryList<ClrWizardPage>;
+  private readonly _pages;
   /**
    *
    * @memberof PageCollectionService
    */
   private _pagesReset;
+  /**
+   * A reference to the Wizard.pages QueryList.
+   *
+   * Populated when the wizard is created, and assigned again by the wizard each time the list changes.
+   *
+   * @memberof PageCollectionService
+   */
+  get pages(): QueryList<ClrWizardPage>;
+  set pages(pages: QueryList<ClrWizardPage>);
   /**
    * Converts the PageCollectionService.pages QueryList to an array and returns it.
    *
@@ -894,31 +902,12 @@ declare class WizardNavigationService implements OnDestroy {
    */
   wizardHasAltNext: boolean;
   /**
-   * A boolean flag shared across the Wizard subcomponents that follows the value
-   * of the Wizard.stopNavigation (clrWizardPreventNavigation) input. When true, all
-   * navigational elements in the wizard are disabled.
-   *
-   * This is intended to freeze the wizard in place. Events are not fired so this is
-   * not a way to implement alternate functionality for navigation.
-   *
    * @memberof WizardNavigationService
    */
-  wizardStopNavigation: boolean;
-  /**
-   * A boolean flag shared with the stepnav items that prevents user clicks on
-   * stepnav items from navigating the wizard.
-   *
-   * @memberof WizardNavigationService
-   */
-  wizardDisableStepnav: boolean;
-  /**
-   * The layout of the wizard stepnav, either 'vertical' or 'horizontal'.
-   */
-  stepnavLayout: ClrWizardStepnavLayout;
-  /**
-   * @memberof WizardNavigationService
-   */
-  private _currentPage;
+  private readonly _currentPage;
+  private readonly _stopNavigation;
+  private readonly _disableStepnav;
+  private readonly _stepnavLayout;
   /**
    *
    * @memberof WizardNavigationService
@@ -949,6 +938,34 @@ declare class WizardNavigationService implements OnDestroy {
    * @memberof WizardNavigationService
    */
   constructor(pageCollection: PageCollectionService, buttonService: ButtonHubService);
+  /**
+   * A boolean flag shared across the Wizard subcomponents that follows the value
+   * of the Wizard.stopNavigation (clrWizardPreventNavigation) input. When true, all
+   * navigational elements in the wizard are disabled.
+   *
+   * This is intended to freeze the wizard in place. Events are not fired so this is
+   * not a way to implement alternate functionality for navigation.
+   *
+   * @memberof WizardNavigationService
+   */
+  get wizardStopNavigation(): boolean;
+  set wizardStopNavigation(value: boolean);
+  /**
+   * A boolean flag shared with the stepnav items that prevents user clicks on
+   * stepnav items from navigating the wizard.
+   *
+   * @memberof WizardNavigationService
+   */
+  get wizardDisableStepnav(): boolean;
+  set wizardDisableStepnav(value: boolean);
+  /**
+   * The layout of the wizard stepnav, either 'vertical' or 'horizontal'. Follows the
+   * Wizard.stepnavLayout (clrWizardStepnavLayout) input.
+   *
+   * @memberof WizardNavigationService
+   */
+  get stepnavLayout(): ClrWizardStepnavLayout;
+  set stepnavLayout(value: ClrWizardStepnavLayout);
   /**
    * An Observable that is predominantly used amongst the subcomponents and services
    * of the wizard. It is recommended that users listen to the ClrWizardPage.onLoad
@@ -991,7 +1008,8 @@ declare class WizardNavigationService implements OnDestroy {
    * event for that page.
    *
    * Note that all of this work is bypassed if the ClrWizardPage object is already
-   * the current page.
+   * the current page. Setting no page, as happens before a wizard has pages, clears
+   * the current page without emitting.
    *
    * @memberof WizardNavigationService
    */
@@ -1150,10 +1168,16 @@ declare class WizardNavigationService implements OnDestroy {
   static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
 export declare class ClrWizardHeaderAction {
-  title: string;
-  _id: string;
-  disabled: boolean;
   headerActionClicked: EventEmitter<string>;
+  private readonly _title;
+  private readonly actionId;
+  private readonly _disabled;
+  get title(): string;
+  set title(title: string);
+  get _id(): string;
+  set _id(id: string);
+  get disabled(): boolean;
+  set disabled(disabled: boolean);
   get id(): string;
   click(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrWizardHeaderAction, never>;
@@ -1176,8 +1200,10 @@ export declare class ClrWizardHeaderAction {
 }
 declare class HeaderActionService {
   navService: WizardNavigationService;
-  wizardHeaderActions: QueryList<ClrWizardHeaderAction>;
+  private readonly headerActions;
   constructor(navService: WizardNavigationService);
+  get wizardHeaderActions(): QueryList<ClrWizardHeaderAction>;
+  set wizardHeaderActions(headerActions: QueryList<ClrWizardHeaderAction>);
   get wizardHasHeaderActions(): boolean;
   get currentPageHasHeaderActions(): boolean;
   get showWizardHeaderActions(): boolean;
@@ -1190,11 +1216,17 @@ export declare const CUSTOM_BUTTON_TYPES: any;
 export declare class ClrWizardButton {
   navService: WizardNavigationService;
   buttonService: ButtonHubService;
-  type: string;
-  disabled: boolean;
-  hidden: boolean;
   wasClicked: EventEmitter<string>;
+  private readonly _type;
+  private readonly _disabled;
+  private readonly _hidden;
   constructor(navService: WizardNavigationService, buttonService: ButtonHubService);
+  get type(): string;
+  set type(type: string);
+  get disabled(): boolean;
+  set disabled(disabled: boolean);
+  get hidden(): boolean;
+  set hidden(hidden: boolean);
   get isCancel(): boolean;
   get isNext(): boolean;
   get isPrevious(): boolean;
@@ -1225,7 +1257,9 @@ export declare class ClrWizardButton {
   }, never, ["*"], false, never>;
 }
 export declare class ClrWizardTitle {
-  headingLevel?: HeadingLevel | null;
+  private readonly _headingLevel;
+  get headingLevel(): HeadingLevel | null | undefined;
+  set headingLevel(value: HeadingLevel | null | undefined);
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrWizardTitle, never>;
   static ɵdir: i0.ɵɵDirectiveDeclaration<ClrWizardTitle, "clr-wizard-title", never, {
     "headingLevel": {
@@ -1234,7 +1268,7 @@ export declare class ClrWizardTitle {
     };
   }, {}, never, never, false, never>;
 }
-export declare class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
+export declare class ClrWizard implements OnDestroy, AfterContentInit {
   private platformId;
   commonStrings: ClrCommonStringsService;
   navService: WizardNavigationService;
@@ -1242,50 +1276,6 @@ export declare class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
   buttonService: ButtonHubService;
   headerActionService: HeaderActionService;
   private elementRef;
-  /**
-   * Set the aria-label for the stepnav section of the wizard. Set using `[clrWizardStepnavAriaLabel]` input.
-   */
-  stepnavAriaLabel: string;
-  /**
-   * Set the wizard stepnav layout to 'vertical' (default) or 'horizontal'. Set using `[clrWizardStepnavLayout]` input.
-   */
-  stepnavLayout: ClrWizardStepnavLayout;
-  /**
-   * Set the modal size of the wizard. Set using `[clrWizardSize]` input.
-   */
-  size: string;
-  /**
-   * Enable "in page" wizard. Set using `[clrWizardInPage]` input.
-   */
-  inPage: boolean;
-  /**
-   * Make an "in page" wizard fill the `.content-area`. Set using `[clrWizardInPageFillContentArea]` input.
-   * If you can't use this option, you will likely need to provide custom CSS to set the wizard's height and margins.
-   */
-  inPageFillContentArea: boolean;
-  /**
-   * Hide the wizard footer entirely. Set using `[clrWizardHideFooter]` input.
-   * Useful when a nested wizard or stepper handles its own navigation.
-   */
-  hideFooter: boolean;
-  /**
-   * Align the footer buttons to 'start' (left) or 'end' (right).
-   * By default, modal wizards align to 'end' and in-page wizards align to 'start'.
-   * Nested wizards inherit the default unless this input is explicitly set.
-   * Set using `[clrWizardFooterAlign]` input.
-   */
-  _footerAlign: ClrWizardFooterAlign | null;
-  /**
-   * Tells the modal part of the wizard whether it should have a close "X"
-   * in the top right corner. Set using `[clrWizardClosable]` input.
-   */
-  closable: boolean;
-  /**
-   * Used to communicate to the underlying modal that animations are not
-   * wanted. Primary use is for the display of static/inline wizards.
-   * Set using `[clrWizardPreventModalAnimation]` input.
-   */
-  _stopModalAnimations: boolean;
   /**
    * Emits when the wizard is opened or closed.
    * Listen via `(clrWizardOpenChange)` event.
@@ -1327,20 +1317,76 @@ export declare class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
   pages: QueryList<ClrWizardPage>;
   wizardButtons: QueryList<ClrWizardButton>;
   headerActions: QueryList<ClrWizardHeaderAction>;
-  _open: boolean;
   wizardId: string;
-  protected wizardTitle: ClrWizardTitle;
+  protected readonly wizardTitle: import("@angular/core").Signal<ClrWizardTitle | undefined>;
   protected ClrWizardFooterAlign: typeof ClrWizardFooterAlign;
   protected ClrWizardStepnavLayout: typeof ClrWizardStepnavLayout;
   private readonly bodyElementRef;
-  private _forceForward;
-  private _stopNext;
-  private _stopCancel;
-  private _stopNavigation;
-  private _disableStepnav;
-  private differ;
+  private readonly opened;
+  private readonly hasWizardButtons;
+  private readonly _stepnavAriaLabel;
+  private readonly _size;
+  private readonly _inPage;
+  private readonly _inPageFillContentArea;
+  private readonly _hideFooter;
+  private readonly footerAlignment;
+  private readonly _closable;
+  private readonly stopAnimations;
   private subscriptions;
-  constructor(platformId: any, commonStrings: ClrCommonStringsService, navService: WizardNavigationService, pageCollection: PageCollectionService, buttonService: ButtonHubService, headerActionService: HeaderActionService, elementRef: ElementRef<HTMLElement>, differs: IterableDiffers);
+  constructor(platformId: any, commonStrings: ClrCommonStringsService, navService: WizardNavigationService, pageCollection: PageCollectionService, buttonService: ButtonHubService, headerActionService: HeaderActionService, elementRef: ElementRef<HTMLElement>);
+  /**
+   * Set the aria-label for the stepnav section of the wizard. Set using `[clrWizardStepnavAriaLabel]` input.
+   */
+  get stepnavAriaLabel(): string;
+  set stepnavAriaLabel(label: string);
+  /**
+   * Set the wizard stepnav layout to 'vertical' (default) or 'horizontal'. Set using `[clrWizardStepnavLayout]` input.
+   */
+  get stepnavLayout(): ClrWizardStepnavLayout;
+  set stepnavLayout(layout: ClrWizardStepnavLayout);
+  /**
+   * Set the modal size of the wizard. Set using `[clrWizardSize]` input.
+   */
+  get size(): string;
+  set size(size: string);
+  /**
+   * Enable "in page" wizard. Set using `[clrWizardInPage]` input.
+   */
+  get inPage(): boolean;
+  set inPage(inPage: boolean);
+  /**
+   * Make an "in page" wizard fill the `.content-area`. Set using `[clrWizardInPageFillContentArea]` input.
+   * If you can't use this option, you will likely need to provide custom CSS to set the wizard's height and margins.
+   */
+  get inPageFillContentArea(): boolean;
+  set inPageFillContentArea(fill: boolean);
+  /**
+   * Hide the wizard footer entirely. Set using `[clrWizardHideFooter]` input.
+   * Useful when a nested wizard or stepper handles its own navigation.
+   */
+  get hideFooter(): boolean;
+  set hideFooter(hide: boolean);
+  /**
+   * Align the footer buttons to 'start' (left) or 'end' (right).
+   * By default, modal wizards align to 'end' and in-page wizards align to 'start'.
+   * Nested wizards inherit the default unless this input is explicitly set.
+   * Set using `[clrWizardFooterAlign]` input.
+   */
+  get _footerAlign(): ClrWizardFooterAlign | null;
+  set _footerAlign(align: ClrWizardFooterAlign | null);
+  /**
+   * Tells the modal part of the wizard whether it should have a close "X"
+   * in the top right corner. Set using `[clrWizardClosable]` input.
+   */
+  get closable(): boolean;
+  set closable(closable: boolean);
+  /**
+   * Used to communicate to the underlying modal that animations are not
+   * wanted. Primary use is for the display of static/inline wizards.
+   * Set using `[clrWizardPreventModalAnimation]` input.
+   */
+  get _stopModalAnimations(): boolean;
+  set _stopModalAnimations(stop: boolean);
   /**
    * Resets page completed states when navigating backwards.
    * Set using `[clrWizardForceForwardNavigation]` input.
@@ -1352,6 +1398,8 @@ export declare class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
    * Set using the `[clrWizardOpen]` input.
    */
   set clrWizardOpen(open: boolean);
+  get _open(): boolean;
+  set _open(open: boolean);
   /**
    * Prevents ClrWizard from moving to the next page or closing itself on finishing.
    * Set using the `[clrWizardPreventDefaultNext]` input. Note that using stopNext
@@ -1399,7 +1447,6 @@ export declare class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
   get footerAlign(): ClrWizardFooterAlign;
   get stopModalAnimations(): boolean;
   ngAfterContentInit(): void;
-  ngDoCheck(): void;
   ngOnDestroy(): void;
   /**
    * Marks Wizard as finished. By default it does not execute event
@@ -1495,7 +1542,6 @@ export declare class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
   private listenForCancelChanges;
   private listenForFinishedChanges;
   private listenForPageChanges;
-  private updateNavOnPageChanges;
   private initializeButtons;
   private emitWizardFinished;
   static ɵfac: i0.ɵɵFactoryDeclaration<ClrWizard, never>;
@@ -1572,25 +1618,27 @@ export declare class ClrWizard implements OnDestroy, AfterContentInit, DoCheck {
   static ngAcceptInputType_stepnavLayout: ClrWizardStepnavLayout | string;
   static ngAcceptInputType__footerAlign: ClrWizardFooterAlign | string;
 }
-export declare class ClrWizardStepnav implements AfterViewInit, OnDestroy {
+export declare class ClrWizardStepnav implements OnDestroy {
   pageService: PageCollectionService;
   private navService;
   private elementRef;
-  label?: string | null;
-  protected showScrollLeftButton: boolean;
-  protected showScrollRightButton: boolean;
+  protected readonly showScrollLeftButton: import("@angular/core").WritableSignal<boolean>;
+  protected readonly showScrollRightButton: import("@angular/core").WritableSignal<boolean>;
   private readonly stepnavItems;
+  private readonly _label;
   private subscription;
   private intersectionObserver;
   private firstItemVisible;
   private lastItemVisible;
-  private readonly changeDetectorRef;
   constructor(pageService: PageCollectionService, navService: WizardNavigationService, elementRef: ElementRef<HTMLElement>);
+  get label(): string | null | undefined;
+  set label(value: string | null | undefined);
   protected get stepnavLayout(): ClrWizardStepnavLayout;
-  ngAfterViewInit(): void;
   ngOnDestroy(): void;
   protected scrollLeft(): void;
   protected scrollRight(): void;
+  private observeScrolling;
+  private stopObservingScrolling;
   private createIntersectionObserver;
   private observeEdgeItems;
   private scroll;

@@ -1,10 +1,10 @@
 import * as i1 from "@angular/common";
 import { CommonModule, isPlatformBrowser } from "@angular/common";
 import * as i0 from "@angular/core";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChild, ContentChildren, Directive, ElementRef, EventEmitter, Inject, Injectable, Input, IterableDiffers, NgModule, Output, PLATFORM_ID, TemplateRef, ViewChild, ViewChildren, inject } from "@angular/core";
+import { ChangeDetectionStrategy, Component, ContentChild, ContentChildren, Directive, ElementRef, EventEmitter, Inject, Injectable, Input, NgModule, Output, PLATFORM_ID, TemplateRef, ViewChild, ViewChildren, afterRenderEffect, contentChild, signal } from "@angular/core";
 import { ClrCommonStringsService, uniqueIdFactory } from "@clr/angular/utils";
-import { filter } from "rxjs/operators";
-import { Subject, debounceTime, startWith, tap } from "rxjs";
+import { filter, startWith } from "rxjs/operators";
+import { Subject, debounceTime, startWith as startWith$1, tap } from "rxjs";
 import * as i2 from "@clr/angular/icon";
 import { ClarityIcons, ClrIcon, angleIcon, dotCircleIcon, errorStandardIcon, successStandardIcon } from "@clr/angular/icon";
 import * as i3 from "@clr/angular/modal";
@@ -32,13 +32,19 @@ function stepnavLayoutAttribute(value) {
 }
 var ButtonHubService = class ButtonHubService {
 	constructor() {
-		this.buttonsReady = false;
+		this._buttonsReady = signal(false, ...ngDevMode ? [{ debugName: "_buttonsReady" }] : /* istanbul ignore next */ []);
 		this._previousBtnClicked = new Subject();
 		this._nextBtnClicked = new Subject();
 		this._dangerBtnClicked = new Subject();
 		this._cancelBtnClicked = new Subject();
 		this._finishBtnClicked = new Subject();
 		this._customBtnClicked = new Subject();
+	}
+	get buttonsReady() {
+		return this._buttonsReady();
+	}
+	set buttonsReady(value) {
+		this._buttonsReady.set(value);
 	}
 	get previousBtnClicked() {
 		return this._previousBtnClicked.asObservable();
@@ -94,7 +100,17 @@ i0.ɵɵngDeclareClassMetadata({
 });
 var PageCollectionService = class PageCollectionService {
 	constructor() {
+		this._pages = signal(void 0, {
+			...ngDevMode ? { debugName: "_pages" } : /* istanbul ignore next */ {},
+			equal: () => false
+		});
 		this._pagesReset = new Subject();
+	}
+	get pages() {
+		return this._pages();
+	}
+	set pages(pages) {
+		this._pages.set(pages);
 	}
 	get pagesAsArray() {
 		return this.pages ? this.pages.toArray() : [];
@@ -120,7 +136,7 @@ var PageCollectionService = class PageCollectionService {
 		return this._pagesReset.asObservable();
 	}
 	getPageById(id) {
-		const foundPages = this.pages.filter((page) => id === page.id);
+		const foundPages = this.pagesAsArray.filter((page) => id === page.id);
 		return this.checkResults(foundPages, id);
 	}
 	getPageByIndex(index) {
@@ -251,9 +267,10 @@ var WizardNavigationService = class WizardNavigationService {
 		this.forceForwardNavigation = false;
 		this.wizardHasAltCancel = false;
 		this.wizardHasAltNext = false;
-		this.wizardStopNavigation = false;
-		this.wizardDisableStepnav = false;
-		this.stepnavLayout = ClrWizardStepnavLayout.VERTICAL;
+		this._currentPage = signal(null, ...ngDevMode ? [{ debugName: "_currentPage" }] : /* istanbul ignore next */ []);
+		this._stopNavigation = signal(false, ...ngDevMode ? [{ debugName: "_stopNavigation" }] : /* istanbul ignore next */ []);
+		this._disableStepnav = signal(false, ...ngDevMode ? [{ debugName: "_disableStepnav" }] : /* istanbul ignore next */ []);
+		this._stepnavLayout = signal(ClrWizardStepnavLayout.VERTICAL, ...ngDevMode ? [{ debugName: "_stepnavLayout" }] : /* istanbul ignore next */ []);
 		this._currentChanged = new Subject();
 		this._movedToNextPage = new Subject();
 		this._wizardFinished = new Subject();
@@ -288,6 +305,24 @@ var WizardNavigationService = class WizardNavigationService {
 			this.setFirstPageCurrent();
 		});
 	}
+	get wizardStopNavigation() {
+		return this._stopNavigation();
+	}
+	set wizardStopNavigation(value) {
+		this._stopNavigation.set(value);
+	}
+	get wizardDisableStepnav() {
+		return this._disableStepnav();
+	}
+	set wizardDisableStepnav(value) {
+		this._disableStepnav.set(value);
+	}
+	get stepnavLayout() {
+		return this._stepnavLayout();
+	}
+	set stepnavLayout(value) {
+		this._stepnavLayout.set(value);
+	}
 	get currentPageChange() {
 		return this._currentChanged.asObservable();
 	}
@@ -302,12 +337,15 @@ var WizardNavigationService = class WizardNavigationService {
 		return this.pageCollection.lastPage === this.currentPage;
 	}
 	get currentPage() {
-		if (!this._currentPage) return null;
-		return this._currentPage;
+		return this._currentPage() || null;
 	}
 	set currentPage(page) {
-		if (this._currentPage !== page && !this.wizardStopNavigation) {
-			this._currentPage = page;
+		if (!page) {
+			this._currentPage.set(null);
+			return;
+		}
+		if (this._currentPage() !== page && !this.wizardStopNavigation) {
+			this._currentPage.set(page);
 			page.onLoad.emit(page.id);
 			this._currentChanged.next(page);
 		}
@@ -472,6 +510,16 @@ i0.ɵɵngDeclareClassMetadata({
 var HeaderActionService = class HeaderActionService {
 	constructor(navService) {
 		this.navService = navService;
+		this.headerActions = signal(void 0, {
+			...ngDevMode ? { debugName: "headerActions" } : /* istanbul ignore next */ {},
+			equal: () => false
+		});
+	}
+	get wizardHeaderActions() {
+		return this.headerActions();
+	}
+	set wizardHeaderActions(headerActions) {
+		this.headerActions.set(headerActions);
 	}
 	get wizardHasHeaderActions() {
 		const wizardHdrActions = this.wizardHeaderActions;
@@ -532,10 +580,28 @@ var ClrWizardButton = class ClrWizardButton {
 	constructor(navService, buttonService) {
 		this.navService = navService;
 		this.buttonService = buttonService;
-		this.type = "";
-		this.disabled = false;
-		this.hidden = false;
 		this.wasClicked = new EventEmitter(false);
+		this._type = signal("", ...ngDevMode ? [{ debugName: "_type" }] : /* istanbul ignore next */ []);
+		this._disabled = signal(false, ...ngDevMode ? [{ debugName: "_disabled" }] : /* istanbul ignore next */ []);
+		this._hidden = signal(false, ...ngDevMode ? [{ debugName: "_hidden" }] : /* istanbul ignore next */ []);
+	}
+	get type() {
+		return this._type();
+	}
+	set type(type) {
+		this._type.set(type);
+	}
+	get disabled() {
+		return this._disabled();
+	}
+	set disabled(disabled) {
+		this._disabled.set(disabled);
+	}
+	get hidden() {
+		return this._hidden();
+	}
+	set hidden(hidden) {
+		this._hidden.set(hidden);
 	}
 	get isCancel() {
 		return this.checkDefaultAndCustomType(this.type, "cancel");
@@ -641,7 +707,7 @@ var ClrWizardButton = class ClrWizardButton {
     </button>
   `,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -678,11 +744,15 @@ i0.ɵɵngDeclareClassMetadata({
 				"[attr.aria-hidden]": "isHidden"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [{ type: WizardNavigationService }, { type: ButtonHubService }],
 	propDecorators: {
+		wasClicked: [{
+			type: Output,
+			args: ["clrWizardButtonClicked"]
+		}],
 		type: [{
 			type: Input,
 			args: ["type"]
@@ -694,20 +764,34 @@ i0.ɵɵngDeclareClassMetadata({
 		hidden: [{
 			type: Input,
 			args: ["clrWizardButtonHidden"]
-		}],
-		wasClicked: [{
-			type: Output,
-			args: ["clrWizardButtonClicked"]
 		}]
 	}
 });
 let wizardHeaderActionIndex = 0;
 var ClrWizardHeaderAction = class ClrWizardHeaderAction {
 	constructor() {
-		this.title = "";
-		this._id = (wizardHeaderActionIndex++).toString();
-		this.disabled = false;
 		this.headerActionClicked = new EventEmitter(false);
+		this._title = signal("", ...ngDevMode ? [{ debugName: "_title" }] : /* istanbul ignore next */ []);
+		this.actionId = signal((wizardHeaderActionIndex++).toString(), ...ngDevMode ? [{ debugName: "actionId" }] : /* istanbul ignore next */ []);
+		this._disabled = signal(false, ...ngDevMode ? [{ debugName: "_disabled" }] : /* istanbul ignore next */ []);
+	}
+	get title() {
+		return this._title();
+	}
+	set title(title) {
+		this._title.set(title);
+	}
+	get _id() {
+		return this.actionId();
+	}
+	set _id(id) {
+		this.actionId.set(id);
+	}
+	get disabled() {
+		return this._disabled();
+	}
+	set disabled(disabled) {
+		this._disabled.set(disabled);
 	}
 	get id() {
 		return `clr-wizard-header-action-${this._id}`;
@@ -754,7 +838,7 @@ var ClrWizardHeaderAction = class ClrWizardHeaderAction {
     </button>
   `,
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -781,10 +865,14 @@ i0.ɵɵngDeclareClassMetadata({
   `,
 			host: { class: "clr-wizard-header-action-wrapper" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	propDecorators: {
+		headerActionClicked: [{
+			type: Output,
+			args: ["actionClicked"]
+		}],
 		title: [{
 			type: Input,
 			args: ["title"]
@@ -796,10 +884,6 @@ i0.ɵɵngDeclareClassMetadata({
 		disabled: [{
 			type: Input,
 			args: ["clrWizardHeaderActionDisabled"]
-		}],
-		headerActionClicked: [{
-			type: Output,
-			args: ["actionClicked"]
 		}]
 	}
 });
@@ -923,6 +1007,13 @@ i0.ɵɵngDeclareClassMetadata({
 var ClrWizardPageTitle = class ClrWizardPageTitle {
 	constructor(pageTitleTemplateRef) {
 		this.pageTitleTemplateRef = pageTitleTemplateRef;
+		this._headingLevel = signal(void 0, ...ngDevMode ? [{ debugName: "_headingLevel" }] : /* istanbul ignore next */ []);
+	}
+	get headingLevel() {
+		return this._headingLevel();
+	}
+	set headingLevel(value) {
+		this._headingLevel.set(value);
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -970,7 +1061,6 @@ var ClrWizardPage = class ClrWizardPage {
 		this.navService = navService;
 		this.pageCollection = pageCollection;
 		this.buttonService = buttonService;
-		this._id = (wizardPageIndex++).toString();
 		this.preventDefault = false;
 		this.nextStepDisabledChange = new EventEmitter();
 		this.previousStepDisabledChange = new EventEmitter();
@@ -984,39 +1074,46 @@ var ClrWizardPage = class ClrWizardPage {
 		this.dangerButtonClicked = new EventEmitter();
 		this.primaryButtonClicked = new EventEmitter();
 		this.customButtonClicked = new EventEmitter();
-		this._nextStepDisabled = false;
-		this._previousStepDisabled = false;
-		this._hasError = false;
+		this.pageId = signal((wizardPageIndex++).toString(), ...ngDevMode ? [{ debugName: "pageId" }] : /* istanbul ignore next */ []);
+		this._nextStepDisabled = signal(false, ...ngDevMode ? [{ debugName: "_nextStepDisabled" }] : /* istanbul ignore next */ []);
+		this._previousStepDisabled = signal(false, ...ngDevMode ? [{ debugName: "_previousStepDisabled" }] : /* istanbul ignore next */ []);
+		this._hasError = signal(false, ...ngDevMode ? [{ debugName: "_hasError" }] : /* istanbul ignore next */ []);
 		this._stopCancel = false;
 		this._stopNext = false;
-		this._complete = false;
+		this._complete = signal(false, ...ngDevMode ? [{ debugName: "_complete" }] : /* istanbul ignore next */ []);
+	}
+	get _id() {
+		return this.pageId();
+	}
+	set _id(value) {
+		const isValidId = (!!value || value === 0) && !(value < 0);
+		this.pageId.set(isValidId ? value : (wizardPageIndex++).toString());
 	}
 	get nextStepDisabled() {
-		return this._nextStepDisabled;
+		return this._nextStepDisabled();
 	}
 	set nextStepDisabled(val) {
 		const valBool = !!val;
-		if (valBool !== this._nextStepDisabled) {
-			this._nextStepDisabled = valBool;
+		if (valBool !== this._nextStepDisabled()) {
+			this._nextStepDisabled.set(valBool);
 			this.nextStepDisabledChange.emit(valBool);
 		}
 	}
 	get previousStepDisabled() {
-		return this._previousStepDisabled;
+		return this._previousStepDisabled();
 	}
 	set previousStepDisabled(val) {
 		const valBool = !!val;
-		if (valBool !== this._previousStepDisabled) {
-			this._previousStepDisabled = valBool;
+		if (valBool !== this._previousStepDisabled()) {
+			this._previousStepDisabled.set(valBool);
 			this.previousStepDisabledChange.emit(valBool);
 		}
 	}
 	get hasError() {
-		return this._hasError;
+		return this._hasError();
 	}
 	set hasError(val) {
-		const valBool = !!val;
-		if (valBool !== this._hasError) this._hasError = valBool;
+		this._hasError.set(!!val);
 	}
 	get stopCancel() {
 		return this._stopCancel;
@@ -1036,17 +1133,16 @@ var ClrWizardPage = class ClrWizardPage {
 		if (valBool !== this._stopNext) this._stopNext = valBool;
 	}
 	get id() {
-		if (!this._id && this._id !== 0 || this._id < 0) this._id = (wizardPageIndex++).toString();
 		return `clr-wizard-page-${this._id}`;
 	}
 	get readyToComplete() {
 		return !this.nextStepDisabled;
 	}
 	get completed() {
-		return this._complete && this.readyToComplete;
+		return this._complete() && this.readyToComplete;
 	}
 	set completed(value) {
-		this._complete = value;
+		this._complete.set(value);
 	}
 	get current() {
 		return this.navService.currentPage === this;
@@ -1118,8 +1214,8 @@ var ClrWizardPage = class ClrWizardPage {
 			isStandalone: false,
 			selector: "clr-wizard-page",
 			inputs: {
-				_id: ["id", "_id"],
 				preventDefault: ["clrWizardPagePreventDefault", "preventDefault"],
+				_id: ["id", "_id"],
 				nextStepDisabled: ["clrWizardPageNextDisabled", "nextStepDisabled"],
 				previousStepDisabled: ["clrWizardPagePreviousDisabled", "previousStepDisabled"],
 				hasError: ["clrWizardPageHasError", "hasError"],
@@ -1177,7 +1273,7 @@ var ClrWizardPage = class ClrWizardPage {
 			ngImport: i0,
 			template: "<ng-content></ng-content>",
 			isInline: true,
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -1199,7 +1295,7 @@ i0.ɵɵngDeclareClassMetadata({
 				"[class.clr-wizard-page]": "true"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -1208,10 +1304,6 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: ButtonHubService }
 	],
 	propDecorators: {
-		_id: [{
-			type: Input,
-			args: ["id"]
-		}],
 		preventDefault: [{
 			type: Input,
 			args: ["clrWizardPagePreventDefault"]
@@ -1289,6 +1381,10 @@ i0.ɵɵngDeclareClassMetadata({
 			type: ContentChild,
 			args: [ClrWizardPageHeaderActions, { static: true }]
 		}],
+		_id: [{
+			type: Input,
+			args: ["id"]
+		}],
 		nextStepDisabled: [{
 			type: Input,
 			args: ["clrWizardPageNextDisabled"]
@@ -1312,6 +1408,15 @@ i0.ɵɵngDeclareClassMetadata({
 	}
 });
 var ClrWizardTitle = class ClrWizardTitle {
+	constructor() {
+		this._headingLevel = signal(void 0, ...ngDevMode ? [{ debugName: "_headingLevel" }] : /* istanbul ignore next */ []);
+	}
+	get headingLevel() {
+		return this._headingLevel();
+	}
+	set headingLevel(value) {
+		this._headingLevel.set(value);
+	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
 			minVersion: "12.0.0",
@@ -1445,7 +1550,7 @@ var ClrWizardStepnavItem = class ClrWizardStepnavItem {
 	}
 	ensureCurrentStepIsScrolledIntoView() {
 		let scrollBehavior = "auto";
-		return this.navService.currentPageChange.pipe(startWith(this.navService.currentPage), debounceTime(1), tap((currentPage) => {
+		return this.navService.currentPageChange.pipe(startWith$1(this.navService.currentPage), debounceTime(1), tap((currentPage) => {
 			if (!this.skipNextScroll && currentPage === this.page) this.elementRef.nativeElement.scrollIntoView({
 				behavior: scrollBehavior,
 				block: "center",
@@ -1549,7 +1654,7 @@ var ClrWizardStepnavItem = class ClrWizardStepnavItem {
 					"innerOffset"
 				]
 			}],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -1605,7 +1710,7 @@ i0.ɵɵngDeclareClassMetadata({
 				"(focusin)": "scrollIntoView()"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -1624,34 +1729,49 @@ var ClrWizardStepnav = class ClrWizardStepnav {
 		this.pageService = pageService;
 		this.navService = navService;
 		this.elementRef = elementRef;
-		this.showScrollLeftButton = false;
-		this.showScrollRightButton = false;
+		this.showScrollLeftButton = signal(false, ...ngDevMode ? [{ debugName: "showScrollLeftButton" }] : /* istanbul ignore next */ []);
+		this.showScrollRightButton = signal(false, ...ngDevMode ? [{ debugName: "showScrollRightButton" }] : /* istanbul ignore next */ []);
+		this._label = signal(void 0, ...ngDevMode ? [{ debugName: "_label" }] : /* istanbul ignore next */ []);
 		this.firstItemVisible = true;
 		this.lastItemVisible = true;
-		this.changeDetectorRef = inject(ChangeDetectorRef);
+		afterRenderEffect(() => {
+			if (this.stepnavLayout === ClrWizardStepnavLayout.HORIZONTAL) this.observeScrolling();
+			else this.stopObservingScrolling();
+		});
+	}
+	get label() {
+		return this._label();
+	}
+	set label(value) {
+		this._label.set(value);
 	}
 	get stepnavLayout() {
 		return this.navService.stepnavLayout;
 	}
-	ngAfterViewInit() {
-		if (this.stepnavLayout === ClrWizardStepnavLayout.HORIZONTAL) {
-			const intersectionObserver = this.createIntersectionObserver();
-			this.intersectionObserver = intersectionObserver;
-			this.stepnavItems.notifyOnChanges();
-			this.subscription = this.stepnavItems.changes.pipe(startWith(void 0)).subscribe(() => {
-				this.observeEdgeItems(intersectionObserver);
-			});
-		}
-	}
 	ngOnDestroy() {
-		this.subscription?.unsubscribe();
-		this.intersectionObserver?.disconnect();
+		this.stopObservingScrolling();
 	}
 	scrollLeft() {
 		this.scroll("left");
 	}
 	scrollRight() {
 		this.scroll("right");
+	}
+	observeScrolling() {
+		if (this.intersectionObserver) return;
+		const intersectionObserver = this.createIntersectionObserver();
+		this.intersectionObserver = intersectionObserver;
+		this.subscription = this.stepnavItems.changes.pipe(startWith$1(void 0)).subscribe(() => {
+			this.observeEdgeItems(intersectionObserver);
+		});
+	}
+	stopObservingScrolling() {
+		this.subscription?.unsubscribe();
+		this.intersectionObserver?.disconnect();
+		this.subscription = void 0;
+		this.intersectionObserver = void 0;
+		this.showScrollLeftButton.set(false);
+		this.showScrollRightButton.set(false);
 	}
 	createIntersectionObserver() {
 		const scrollContainer = this.elementRef.nativeElement.querySelector(".clr-wizard-stepnav-list");
@@ -1663,9 +1783,8 @@ var ClrWizardStepnav = class ClrWizardStepnav {
 				if (isFirst) this.firstItemVisible = entry.isIntersecting;
 				if (isLast) this.lastItemVisible = entry.isIntersecting;
 			}
-			this.showScrollLeftButton = !this.firstItemVisible;
-			this.showScrollRightButton = !this.lastItemVisible;
-			this.changeDetectorRef.markForCheck();
+			this.showScrollLeftButton.set(!this.firstItemVisible);
+			this.showScrollRightButton.set(!this.lastItemVisible);
 		}, {
 			root: scrollContainer,
 			threshold: .99
@@ -1719,7 +1838,7 @@ var ClrWizardStepnav = class ClrWizardStepnav {
 			}],
 			ngImport: i0,
 			template: `
-    @if (showScrollLeftButton && stepnavLayout === 'horizontal') {
+    @if (showScrollLeftButton() && stepnavLayout === 'horizontal') {
       <button
         type="button"
         class="btn btn-sm btn-icon clr-wizard-stepnav-scroll-button-left"
@@ -1733,13 +1852,13 @@ var ClrWizardStepnav = class ClrWizardStepnav {
     <nav
       class="clr-wizard-stepnav-nav"
       [ngClass]="{
-        'clr-wizard-stepnav-nav--with-one-scroll-button': showScrollLeftButton || showScrollRightButton,
-        'clr-wizard-stepnav-nav--with-two-scroll-buttons': showScrollLeftButton && showScrollRightButton,
+        'clr-wizard-stepnav-nav--with-one-scroll-button': showScrollLeftButton() || showScrollRightButton(),
+        'clr-wizard-stepnav-nav--with-two-scroll-buttons': showScrollLeftButton() && showScrollRightButton(),
       }"
       [attr.aria-label]="label"
     >
       <ol class="clr-wizard-stepnav-list">
-        @for (page of pageService.pages; track page; let i = $index) {
+        @for (page of pageService.pagesAsArray; track page; let i = $index) {
           <li clr-wizard-stepnav-item [page]="page" class="clr-wizard-stepnav-item">
             {{ i + 1 }}
           </li>
@@ -1747,7 +1866,7 @@ var ClrWizardStepnav = class ClrWizardStepnav {
       </ol>
     </nav>
 
-    @if (showScrollRightButton && stepnavLayout === 'horizontal') {
+    @if (showScrollRightButton() && stepnavLayout === 'horizontal') {
       <button
         type="button"
         class="btn btn-sm btn-icon clr-wizard-stepnav-scroll-button-right"
@@ -1789,7 +1908,7 @@ var ClrWizardStepnav = class ClrWizardStepnav {
 					inputs: ["page"]
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -1803,7 +1922,7 @@ i0.ɵɵngDeclareClassMetadata({
 		args: [{
 			selector: "clr-wizard-stepnav",
 			template: `
-    @if (showScrollLeftButton && stepnavLayout === 'horizontal') {
+    @if (showScrollLeftButton() && stepnavLayout === 'horizontal') {
       <button
         type="button"
         class="btn btn-sm btn-icon clr-wizard-stepnav-scroll-button-left"
@@ -1817,13 +1936,13 @@ i0.ɵɵngDeclareClassMetadata({
     <nav
       class="clr-wizard-stepnav-nav"
       [ngClass]="{
-        'clr-wizard-stepnav-nav--with-one-scroll-button': showScrollLeftButton || showScrollRightButton,
-        'clr-wizard-stepnav-nav--with-two-scroll-buttons': showScrollLeftButton && showScrollRightButton,
+        'clr-wizard-stepnav-nav--with-one-scroll-button': showScrollLeftButton() || showScrollRightButton(),
+        'clr-wizard-stepnav-nav--with-two-scroll-buttons': showScrollLeftButton() && showScrollRightButton(),
       }"
       [attr.aria-label]="label"
     >
       <ol class="clr-wizard-stepnav-list">
-        @for (page of pageService.pages; track page; let i = $index) {
+        @for (page of pageService.pagesAsArray; track page; let i = $index) {
           <li clr-wizard-stepnav-item [page]="page" class="clr-wizard-stepnav-item">
             {{ i + 1 }}
           </li>
@@ -1831,7 +1950,7 @@ i0.ɵɵngDeclareClassMetadata({
       </ol>
     </nav>
 
-    @if (showScrollRightButton && stepnavLayout === 'horizontal') {
+    @if (showScrollRightButton() && stepnavLayout === 'horizontal') {
       <button
         type="button"
         class="btn btn-sm btn-icon clr-wizard-stepnav-scroll-button-right"
@@ -1844,7 +1963,7 @@ i0.ɵɵngDeclareClassMetadata({
   `,
 			host: { class: "clr-wizard-stepnav" },
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager
+			changeDetection: ChangeDetectionStrategy.OnPush
 		}]
 	}],
 	ctorParameters: () => [
@@ -1853,15 +1972,15 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: ElementRef }
 	],
 	propDecorators: {
-		label: [{ type: Input }],
 		stepnavItems: [{
 			type: ViewChildren,
 			args: [ClrWizardStepnavItem]
-		}]
+		}],
+		label: [{ type: Input }]
 	}
 });
 var ClrWizard = class ClrWizard {
-	constructor(platformId, commonStrings, navService, pageCollection, buttonService, headerActionService, elementRef, differs) {
+	constructor(platformId, commonStrings, navService, pageCollection, buttonService, headerActionService, elementRef) {
 		this.platformId = platformId;
 		this.commonStrings = commonStrings;
 		this.navService = navService;
@@ -1869,15 +1988,6 @@ var ClrWizard = class ClrWizard {
 		this.buttonService = buttonService;
 		this.headerActionService = headerActionService;
 		this.elementRef = elementRef;
-		this.stepnavAriaLabel = this.commonStrings.keys.wizardStepnavAriaLabel;
-		this.stepnavLayout = ClrWizardStepnavLayout.VERTICAL;
-		this.size = "xl";
-		this.inPage = false;
-		this.inPageFillContentArea = false;
-		this.hideFooter = false;
-		this._footerAlign = null;
-		this.closable = true;
-		this._stopModalAnimations = false;
 		this._openChanged = new EventEmitter(false);
 		this.onCancel = new EventEmitter(false);
 		this.wizardFinished = new EventEmitter(false);
@@ -1885,57 +1995,116 @@ var ClrWizard = class ClrWizard {
 		this.currentPageChange = new EventEmitter(false);
 		this.onMoveNext = new EventEmitter(false);
 		this.onMovePrevious = new EventEmitter(false);
-		this._open = false;
 		this.wizardId = uniqueIdFactory();
+		this.wizardTitle = contentChild(ClrWizardTitle, ...ngDevMode ? [{ debugName: "wizardTitle" }] : /* istanbul ignore next */ []);
 		this.ClrWizardFooterAlign = ClrWizardFooterAlign;
 		this.ClrWizardStepnavLayout = ClrWizardStepnavLayout;
-		this._forceForward = false;
-		this._stopNext = false;
-		this._stopCancel = false;
-		this._stopNavigation = false;
-		this._disableStepnav = false;
+		this.opened = signal(false, ...ngDevMode ? [{ debugName: "opened" }] : /* istanbul ignore next */ []);
+		this.hasWizardButtons = signal(false, ...ngDevMode ? [{ debugName: "hasWizardButtons" }] : /* istanbul ignore next */ []);
+		this._stepnavAriaLabel = signal(void 0, ...ngDevMode ? [{ debugName: "_stepnavAriaLabel" }] : /* istanbul ignore next */ []);
+		this._size = signal("xl", ...ngDevMode ? [{ debugName: "_size" }] : /* istanbul ignore next */ []);
+		this._inPage = signal(false, ...ngDevMode ? [{ debugName: "_inPage" }] : /* istanbul ignore next */ []);
+		this._inPageFillContentArea = signal(false, ...ngDevMode ? [{ debugName: "_inPageFillContentArea" }] : /* istanbul ignore next */ []);
+		this._hideFooter = signal(false, ...ngDevMode ? [{ debugName: "_hideFooter" }] : /* istanbul ignore next */ []);
+		this.footerAlignment = signal(null, ...ngDevMode ? [{ debugName: "footerAlignment" }] : /* istanbul ignore next */ []);
+		this._closable = signal(true, ...ngDevMode ? [{ debugName: "_closable" }] : /* istanbul ignore next */ []);
+		this.stopAnimations = signal(false, ...ngDevMode ? [{ debugName: "stopAnimations" }] : /* istanbul ignore next */ []);
 		this.subscriptions = [];
 		this.subscriptions.push(this.listenForNextPageChanges(), this.listenForPreviousPageChanges(), this.listenForCancelChanges(), this.listenForFinishedChanges(), this.listenForPageChanges());
-		this.differ = differs.find([]).create();
+	}
+	get stepnavAriaLabel() {
+		return this._stepnavAriaLabel() ?? this.commonStrings.keys.wizardStepnavAriaLabel;
+	}
+	set stepnavAriaLabel(label) {
+		this._stepnavAriaLabel.set(label);
+	}
+	get stepnavLayout() {
+		return this.navService.stepnavLayout;
+	}
+	set stepnavLayout(layout) {
+		this.navService.stepnavLayout = layout;
+	}
+	get size() {
+		return this._size();
+	}
+	set size(size) {
+		this._size.set(size);
+	}
+	get inPage() {
+		return this._inPage();
+	}
+	set inPage(inPage) {
+		this._inPage.set(inPage);
+	}
+	get inPageFillContentArea() {
+		return this._inPageFillContentArea();
+	}
+	set inPageFillContentArea(fill) {
+		this._inPageFillContentArea.set(fill);
+	}
+	get hideFooter() {
+		return this._hideFooter();
+	}
+	set hideFooter(hide) {
+		this._hideFooter.set(hide);
+	}
+	get _footerAlign() {
+		return this.footerAlignment();
+	}
+	set _footerAlign(align) {
+		this.footerAlignment.set(align);
+	}
+	get closable() {
+		return this._closable();
+	}
+	set closable(closable) {
+		this._closable.set(closable);
+	}
+	get _stopModalAnimations() {
+		return this.stopAnimations();
+	}
+	set _stopModalAnimations(stop) {
+		this.stopAnimations.set(stop);
 	}
 	get forceForward() {
-		return this._forceForward;
+		return this.navService.forceForwardNavigation;
 	}
 	set forceForward(value) {
-		this._forceForward = !!value;
-		this.navService.forceForwardNavigation = value;
+		this.navService.forceForwardNavigation = !!value;
 	}
 	set clrWizardOpen(open) {
 		if (open) this.buttonService.buttonsReady = true;
 		this._open = open;
 	}
+	get _open() {
+		return this.opened();
+	}
+	set _open(open) {
+		this.opened.set(open);
+	}
 	get stopNext() {
-		return this._stopNext;
+		return this.navService.wizardHasAltNext;
 	}
 	set stopNext(value) {
-		this._stopNext = !!value;
-		this.navService.wizardHasAltNext = value;
+		this.navService.wizardHasAltNext = !!value;
 	}
 	get stopCancel() {
-		return this._stopCancel;
+		return this.navService.wizardHasAltCancel;
 	}
 	set stopCancel(value) {
-		this._stopCancel = !!value;
-		this.navService.wizardHasAltCancel = value;
+		this.navService.wizardHasAltCancel = !!value;
 	}
 	get stopNavigation() {
-		return this._stopNavigation;
+		return this.navService.wizardStopNavigation;
 	}
 	set stopNavigation(value) {
-		this._stopNavigation = !!value;
-		this.navService.wizardStopNavigation = value;
+		this.navService.wizardStopNavigation = !!value;
 	}
 	get disableStepnav() {
-		return this._disableStepnav;
+		return this.navService.wizardDisableStepnav;
 	}
 	set disableStepnav(value) {
-		this._disableStepnav = !!value;
-		this.navService.wizardDisableStepnav = value;
+		this.navService.wizardDisableStepnav = !!value;
 	}
 	get currentPage() {
 		return this.navService.currentPage;
@@ -1956,7 +2125,7 @@ var ClrWizard = class ClrWizard {
 		return !!this.navService.currentPage?.pageTitle || this.stepnavLayout === ClrWizardStepnavLayout.VERTICAL && this.headerActionService.displayHeaderActionsWrapper;
 	}
 	get showFooter() {
-		return !this.hideFooter && (this.navService.currentPage?.hasButtons || this.wizardButtons?.length > 0);
+		return !this.hideFooter && (this.navService.currentPage?.hasButtons || this.hasWizardButtons());
 	}
 	get footerAlign() {
 		if (this._footerAlign !== null) return this._footerAlign;
@@ -1966,14 +2135,14 @@ var ClrWizard = class ClrWizard {
 		return this._stopModalAnimations;
 	}
 	ngAfterContentInit() {
-		this.navService.stepnavLayout = this.stepnavLayout;
 		this.pageCollection.pages = this.pages;
-		this.headerActionService.wizardHeaderActions = this.headerActions;
+		this.subscriptions.push(this.pages.changes.subscribe((pages) => {
+			this.pageCollection.pages = pages;
+			this.navService.updateNavigation();
+		}), this.headerActions.changes.pipe(startWith(this.headerActions)).subscribe((headerActions) => this.headerActionService.wizardHeaderActions = headerActions), this.wizardButtons.changes.pipe(startWith(this.wizardButtons)).subscribe((buttons) => this.hasWizardButtons.set(buttons.length > 0)));
 		if (this.inPage) this.open();
+		this.navService.updateNavigation();
 		this.initializeButtons();
-	}
-	ngDoCheck() {
-		this.updateNavOnPageChanges();
 	}
 	ngOnDestroy() {
 		this.subscriptions.forEach((s) => s.unsubscribe());
@@ -2058,13 +2227,6 @@ var ClrWizard = class ClrWizard {
 			this.bodyElementRef?.nativeElement.scrollTo(0, 0);
 		});
 	}
-	updateNavOnPageChanges() {
-		const changes = this.differ.diff(this.pages);
-		if (changes) {
-			changes.forEachAddedItem(() => this.navService.updateNavigation());
-			changes.forEachRemovedItem(() => this.navService.updateNavigation());
-		}
-	}
 	initializeButtons() {
 		if (this._open) this.buttonService.buttonsReady = true;
 	}
@@ -2085,8 +2247,7 @@ var ClrWizard = class ClrWizard {
 				{ token: PageCollectionService },
 				{ token: ButtonHubService },
 				{ token: HeaderActionService },
-				{ token: ElementRef },
-				{ token: IterableDiffers }
+				{ token: ElementRef }
 			],
 			target: i0.ɵɵFactoryTarget.Component
 		});
@@ -2152,7 +2313,8 @@ var ClrWizard = class ClrWizard {
 					propertyName: "wizardTitle",
 					first: true,
 					predicate: ClrWizardTitle,
-					descendants: true
+					descendants: true,
+					isSignal: true
 				},
 				{
 					propertyName: "pages",
@@ -2179,7 +2341,7 @@ var ClrWizard = class ClrWizard {
 				descendants: true
 			}],
 			ngImport: i0,
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<ng-template #coreWizardContent>\n  <div class=\"clr-wizard-content-wrapper\">\n    @if (stepnavLayout === ClrWizardStepnavLayout.HORIZONTAL) {\n    <div class=\"clr-wizard-title-wrapper\">\n      <ng-container [ngTemplateOutlet]=\"wizardTitleTemplate\"></ng-container>\n      <ng-container [ngTemplateOutlet]=\"wizardActionsTemplate\"></ng-container>\n    </div>\n    }\n\n    <div class=\"clr-wizard-stepnav-wrapper\" role=\"region\">\n      @if (stepnavLayout === ClrWizardStepnavLayout.VERTICAL) {\n      <ng-container [ngTemplateOutlet]=\"wizardTitleTemplate\"></ng-container>\n      }\n      <clr-wizard-stepnav [label]=\"stepnavAriaLabel\"></clr-wizard-stepnav>\n    </div>\n\n    <div class=\"clr-wizard-main-content\">\n      @if (showHeader) {\n      <div class=\"clr-wizard-header\">\n        @if (navService.currentPage?.pageTitle) {\n        <div class=\"clr-wizard-page-title-wrapper\" cdkFocusInitial tabindex=\"-1\">\n          <div\n            class=\"clr-wizard-page-title\"\n            role=\"heading\"\n            [attr.aria-level]=\"navService.currentPage?.pageTitle?.headingLevel || 2\"\n          >\n            <span tabindex=\"-1\" #pageTitle class=\"clr-wizard-page-title-text\">\n              <ng-template [ngTemplateOutlet]=\"navService.currentPageTitle\"></ng-template>\n            </span>\n          </div>\n        </div>\n        } @if (stepnavLayout === ClrWizardStepnavLayout.VERTICAL) {\n        <ng-container [ngTemplateOutlet]=\"wizardActionsTemplate\"></ng-container>\n        }\n      </div>\n      }\n\n      <div #body class=\"clr-wizard-body-wrapper\">\n        <div class=\"clr-wizard-body\">\n          <main clr-wizard-pages-wrapper class=\"clr-wizard-content\">\n            <ng-content></ng-content>\n          </main>\n        </div>\n      </div>\n\n      @if (showFooter) {\n      <div class=\"clr-wizard-footer\">\n        <div class=\"clr-wizard-footer-buttons\">\n          <div\n            class=\"clr-wizard-footer-buttons-wrapper\"\n            [ngClass]=\"{'align-start': footerAlign === ClrWizardFooterAlign.START, 'align-end': footerAlign === ClrWizardFooterAlign.END}\"\n          >\n            @if (navService.currentPage?.hasButtons) {\n            <ng-template [ngTemplateOutlet]=\"navService.currentPage.buttons\"></ng-template>\n            } @else {\n            <ng-content select=\"clr-wizard-button\"></ng-content>\n            }\n          </div>\n        </div>\n      </div>\n      }\n    </div>\n  </div>\n</ng-template>\n\n<ng-template #wizardTitleTemplate>\n  <div class=\"clr-wizard-title\" [id]=\"wizardId\" role=\"heading\" [attr.aria-level]=\"wizardTitle?.headingLevel || 1\">\n    <ng-content select=\"clr-wizard-title\"></ng-content>\n  </div>\n</ng-template>\n\n<ng-template #wizardActionsTemplate>\n  @if (headerActionService.displayHeaderActionsWrapper) {\n  <div class=\"clr-wizard-header-actions-wrapper\">\n    @if (headerActionService.showWizardHeaderActions) {\n    <ng-content select=\"clr-wizard-header-action\"></ng-content>\n    } @if (headerActionService.currentPageHasHeaderActions) {\n    <ng-template [ngTemplateOutlet]=\"(navService.currentPage?.headerActions ?? null)\"></ng-template>\n    }\n  </div>\n  } @if (closable && !inPage) {\n  <button type=\"button\" class=\"close\" [attr.aria-label]=\"commonStrings.keys.close\" (click)=\"modalCancel()\">\n    <cds-icon shape=\"window-close\"></cds-icon>\n  </button>\n  }\n</ng-template>\n\n@if (inPage) {\n<ng-container [ngTemplateOutlet]=\"coreWizardContent\"></ng-container>\n} @else {\n<clr-modal\n  [clrModalOpen]=\"_open\"\n  [clrModalSize]=\"size\"\n  [clrModalClosable]=\"closable\"\n  [clrModalStaticBackdrop]=\"true\"\n  [clrModalSkipAnimation]=\"stopModalAnimations\"\n  [clrModalOverrideScrollService]=\"isInline\"\n  [clrModalPreventClose]=\"true\"\n  (clrModalAlternateClose)=\"modalCancel()\"\n  [clrModalLabelledById]=\"wizardId\"\n>\n  <ng-template #clrInternalModalContentTemplate>\n    <ng-container [ngTemplateOutlet]=\"coreWizardContent\"></ng-container>\n  </ng-template>\n</clr-modal>\n}\n",
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<ng-template #coreWizardContent>\n  <div class=\"clr-wizard-content-wrapper\">\n    @if (stepnavLayout === ClrWizardStepnavLayout.HORIZONTAL) {\n    <div class=\"clr-wizard-title-wrapper\">\n      <ng-container [ngTemplateOutlet]=\"wizardTitleTemplate\"></ng-container>\n      <ng-container [ngTemplateOutlet]=\"wizardActionsTemplate\"></ng-container>\n    </div>\n    }\n\n    <div class=\"clr-wizard-stepnav-wrapper\" role=\"region\">\n      @if (stepnavLayout === ClrWizardStepnavLayout.VERTICAL) {\n      <ng-container [ngTemplateOutlet]=\"wizardTitleTemplate\"></ng-container>\n      }\n      <clr-wizard-stepnav [label]=\"stepnavAriaLabel\"></clr-wizard-stepnav>\n    </div>\n\n    <div class=\"clr-wizard-main-content\">\n      @if (showHeader) {\n      <div class=\"clr-wizard-header\">\n        @if (navService.currentPage?.pageTitle) {\n        <div class=\"clr-wizard-page-title-wrapper\" cdkFocusInitial tabindex=\"-1\">\n          <div\n            class=\"clr-wizard-page-title\"\n            role=\"heading\"\n            [attr.aria-level]=\"navService.currentPage?.pageTitle?.headingLevel || 2\"\n          >\n            <span tabindex=\"-1\" #pageTitle class=\"clr-wizard-page-title-text\">\n              <ng-template [ngTemplateOutlet]=\"navService.currentPageTitle\"></ng-template>\n            </span>\n          </div>\n        </div>\n        } @if (stepnavLayout === ClrWizardStepnavLayout.VERTICAL) {\n        <ng-container [ngTemplateOutlet]=\"wizardActionsTemplate\"></ng-container>\n        }\n      </div>\n      }\n\n      <div #body class=\"clr-wizard-body-wrapper\">\n        <div class=\"clr-wizard-body\">\n          <main clr-wizard-pages-wrapper class=\"clr-wizard-content\">\n            <ng-content></ng-content>\n          </main>\n        </div>\n      </div>\n\n      @if (showFooter) {\n      <div class=\"clr-wizard-footer\">\n        <div class=\"clr-wizard-footer-buttons\">\n          <div\n            class=\"clr-wizard-footer-buttons-wrapper\"\n            [ngClass]=\"{'align-start': footerAlign === ClrWizardFooterAlign.START, 'align-end': footerAlign === ClrWizardFooterAlign.END}\"\n          >\n            @if (navService.currentPage?.hasButtons) {\n            <ng-template [ngTemplateOutlet]=\"navService.currentPage.buttons\"></ng-template>\n            } @else {\n            <ng-content select=\"clr-wizard-button\"></ng-content>\n            }\n          </div>\n        </div>\n      </div>\n      }\n    </div>\n  </div>\n</ng-template>\n\n<ng-template #wizardTitleTemplate>\n  <div class=\"clr-wizard-title\" [id]=\"wizardId\" role=\"heading\" [attr.aria-level]=\"wizardTitle()?.headingLevel || 1\">\n    <ng-content select=\"clr-wizard-title\"></ng-content>\n  </div>\n</ng-template>\n\n<ng-template #wizardActionsTemplate>\n  @if (headerActionService.displayHeaderActionsWrapper) {\n  <div class=\"clr-wizard-header-actions-wrapper\">\n    @if (headerActionService.showWizardHeaderActions) {\n    <ng-content select=\"clr-wizard-header-action\"></ng-content>\n    } @if (headerActionService.currentPageHasHeaderActions) {\n    <ng-template [ngTemplateOutlet]=\"(navService.currentPage?.headerActions ?? null)\"></ng-template>\n    }\n  </div>\n  } @if (closable && !inPage) {\n  <button type=\"button\" class=\"close\" [attr.aria-label]=\"commonStrings.keys.close\" (click)=\"modalCancel()\">\n    <cds-icon shape=\"window-close\"></cds-icon>\n  </button>\n  }\n</ng-template>\n\n@if (inPage) {\n<ng-container [ngTemplateOutlet]=\"coreWizardContent\"></ng-container>\n} @else {\n<clr-modal\n  [clrModalOpen]=\"_open\"\n  [clrModalSize]=\"size\"\n  [clrModalClosable]=\"closable\"\n  [clrModalStaticBackdrop]=\"true\"\n  [clrModalSkipAnimation]=\"stopModalAnimations\"\n  [clrModalOverrideScrollService]=\"isInline\"\n  [clrModalPreventClose]=\"true\"\n  (clrModalAlternateClose)=\"modalCancel()\"\n  [clrModalLabelledById]=\"wizardId\"\n>\n  <ng-template #clrInternalModalContentTemplate>\n    <ng-container [ngTemplateOutlet]=\"coreWizardContent\"></ng-container>\n  </ng-template>\n</clr-modal>\n}\n",
 			dependencies: [
 				{
 					kind: "directive",
@@ -2238,7 +2400,7 @@ var ClrWizard = class ClrWizard {
 					inputs: ["label"]
 				}
 			],
-			changeDetection: i0.ChangeDetectionStrategy.Eager
+			changeDetection: i0.ChangeDetectionStrategy.OnPush
 		});
 	}
 };
@@ -2267,8 +2429,8 @@ i0.ɵɵngDeclareClassMetadata({
 				"[class.wizard-horizontal]": "stepnavLayout === ClrWizardStepnavLayout.HORIZONTAL"
 			},
 			standalone: false,
-			changeDetection: ChangeDetectionStrategy.Eager,
-			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<ng-template #coreWizardContent>\n  <div class=\"clr-wizard-content-wrapper\">\n    @if (stepnavLayout === ClrWizardStepnavLayout.HORIZONTAL) {\n    <div class=\"clr-wizard-title-wrapper\">\n      <ng-container [ngTemplateOutlet]=\"wizardTitleTemplate\"></ng-container>\n      <ng-container [ngTemplateOutlet]=\"wizardActionsTemplate\"></ng-container>\n    </div>\n    }\n\n    <div class=\"clr-wizard-stepnav-wrapper\" role=\"region\">\n      @if (stepnavLayout === ClrWizardStepnavLayout.VERTICAL) {\n      <ng-container [ngTemplateOutlet]=\"wizardTitleTemplate\"></ng-container>\n      }\n      <clr-wizard-stepnav [label]=\"stepnavAriaLabel\"></clr-wizard-stepnav>\n    </div>\n\n    <div class=\"clr-wizard-main-content\">\n      @if (showHeader) {\n      <div class=\"clr-wizard-header\">\n        @if (navService.currentPage?.pageTitle) {\n        <div class=\"clr-wizard-page-title-wrapper\" cdkFocusInitial tabindex=\"-1\">\n          <div\n            class=\"clr-wizard-page-title\"\n            role=\"heading\"\n            [attr.aria-level]=\"navService.currentPage?.pageTitle?.headingLevel || 2\"\n          >\n            <span tabindex=\"-1\" #pageTitle class=\"clr-wizard-page-title-text\">\n              <ng-template [ngTemplateOutlet]=\"navService.currentPageTitle\"></ng-template>\n            </span>\n          </div>\n        </div>\n        } @if (stepnavLayout === ClrWizardStepnavLayout.VERTICAL) {\n        <ng-container [ngTemplateOutlet]=\"wizardActionsTemplate\"></ng-container>\n        }\n      </div>\n      }\n\n      <div #body class=\"clr-wizard-body-wrapper\">\n        <div class=\"clr-wizard-body\">\n          <main clr-wizard-pages-wrapper class=\"clr-wizard-content\">\n            <ng-content></ng-content>\n          </main>\n        </div>\n      </div>\n\n      @if (showFooter) {\n      <div class=\"clr-wizard-footer\">\n        <div class=\"clr-wizard-footer-buttons\">\n          <div\n            class=\"clr-wizard-footer-buttons-wrapper\"\n            [ngClass]=\"{'align-start': footerAlign === ClrWizardFooterAlign.START, 'align-end': footerAlign === ClrWizardFooterAlign.END}\"\n          >\n            @if (navService.currentPage?.hasButtons) {\n            <ng-template [ngTemplateOutlet]=\"navService.currentPage.buttons\"></ng-template>\n            } @else {\n            <ng-content select=\"clr-wizard-button\"></ng-content>\n            }\n          </div>\n        </div>\n      </div>\n      }\n    </div>\n  </div>\n</ng-template>\n\n<ng-template #wizardTitleTemplate>\n  <div class=\"clr-wizard-title\" [id]=\"wizardId\" role=\"heading\" [attr.aria-level]=\"wizardTitle?.headingLevel || 1\">\n    <ng-content select=\"clr-wizard-title\"></ng-content>\n  </div>\n</ng-template>\n\n<ng-template #wizardActionsTemplate>\n  @if (headerActionService.displayHeaderActionsWrapper) {\n  <div class=\"clr-wizard-header-actions-wrapper\">\n    @if (headerActionService.showWizardHeaderActions) {\n    <ng-content select=\"clr-wizard-header-action\"></ng-content>\n    } @if (headerActionService.currentPageHasHeaderActions) {\n    <ng-template [ngTemplateOutlet]=\"(navService.currentPage?.headerActions ?? null)\"></ng-template>\n    }\n  </div>\n  } @if (closable && !inPage) {\n  <button type=\"button\" class=\"close\" [attr.aria-label]=\"commonStrings.keys.close\" (click)=\"modalCancel()\">\n    <cds-icon shape=\"window-close\"></cds-icon>\n  </button>\n  }\n</ng-template>\n\n@if (inPage) {\n<ng-container [ngTemplateOutlet]=\"coreWizardContent\"></ng-container>\n} @else {\n<clr-modal\n  [clrModalOpen]=\"_open\"\n  [clrModalSize]=\"size\"\n  [clrModalClosable]=\"closable\"\n  [clrModalStaticBackdrop]=\"true\"\n  [clrModalSkipAnimation]=\"stopModalAnimations\"\n  [clrModalOverrideScrollService]=\"isInline\"\n  [clrModalPreventClose]=\"true\"\n  (clrModalAlternateClose)=\"modalCancel()\"\n  [clrModalLabelledById]=\"wizardId\"\n>\n  <ng-template #clrInternalModalContentTemplate>\n    <ng-container [ngTemplateOutlet]=\"coreWizardContent\"></ng-container>\n  </ng-template>\n</clr-modal>\n}\n"
+			changeDetection: ChangeDetectionStrategy.OnPush,
+			template: "<!--\n  ~ Copyright (c) 2016-2026 Broadcom. All Rights Reserved.\n  ~ The term \"Broadcom\" refers to Broadcom Inc. and/or its subsidiaries.\n  ~ This software is released under MIT license.\n  ~ The full license information can be found in LICENSE in the root directory of this project.\n  -->\n<ng-template #coreWizardContent>\n  <div class=\"clr-wizard-content-wrapper\">\n    @if (stepnavLayout === ClrWizardStepnavLayout.HORIZONTAL) {\n    <div class=\"clr-wizard-title-wrapper\">\n      <ng-container [ngTemplateOutlet]=\"wizardTitleTemplate\"></ng-container>\n      <ng-container [ngTemplateOutlet]=\"wizardActionsTemplate\"></ng-container>\n    </div>\n    }\n\n    <div class=\"clr-wizard-stepnav-wrapper\" role=\"region\">\n      @if (stepnavLayout === ClrWizardStepnavLayout.VERTICAL) {\n      <ng-container [ngTemplateOutlet]=\"wizardTitleTemplate\"></ng-container>\n      }\n      <clr-wizard-stepnav [label]=\"stepnavAriaLabel\"></clr-wizard-stepnav>\n    </div>\n\n    <div class=\"clr-wizard-main-content\">\n      @if (showHeader) {\n      <div class=\"clr-wizard-header\">\n        @if (navService.currentPage?.pageTitle) {\n        <div class=\"clr-wizard-page-title-wrapper\" cdkFocusInitial tabindex=\"-1\">\n          <div\n            class=\"clr-wizard-page-title\"\n            role=\"heading\"\n            [attr.aria-level]=\"navService.currentPage?.pageTitle?.headingLevel || 2\"\n          >\n            <span tabindex=\"-1\" #pageTitle class=\"clr-wizard-page-title-text\">\n              <ng-template [ngTemplateOutlet]=\"navService.currentPageTitle\"></ng-template>\n            </span>\n          </div>\n        </div>\n        } @if (stepnavLayout === ClrWizardStepnavLayout.VERTICAL) {\n        <ng-container [ngTemplateOutlet]=\"wizardActionsTemplate\"></ng-container>\n        }\n      </div>\n      }\n\n      <div #body class=\"clr-wizard-body-wrapper\">\n        <div class=\"clr-wizard-body\">\n          <main clr-wizard-pages-wrapper class=\"clr-wizard-content\">\n            <ng-content></ng-content>\n          </main>\n        </div>\n      </div>\n\n      @if (showFooter) {\n      <div class=\"clr-wizard-footer\">\n        <div class=\"clr-wizard-footer-buttons\">\n          <div\n            class=\"clr-wizard-footer-buttons-wrapper\"\n            [ngClass]=\"{'align-start': footerAlign === ClrWizardFooterAlign.START, 'align-end': footerAlign === ClrWizardFooterAlign.END}\"\n          >\n            @if (navService.currentPage?.hasButtons) {\n            <ng-template [ngTemplateOutlet]=\"navService.currentPage.buttons\"></ng-template>\n            } @else {\n            <ng-content select=\"clr-wizard-button\"></ng-content>\n            }\n          </div>\n        </div>\n      </div>\n      }\n    </div>\n  </div>\n</ng-template>\n\n<ng-template #wizardTitleTemplate>\n  <div class=\"clr-wizard-title\" [id]=\"wizardId\" role=\"heading\" [attr.aria-level]=\"wizardTitle()?.headingLevel || 1\">\n    <ng-content select=\"clr-wizard-title\"></ng-content>\n  </div>\n</ng-template>\n\n<ng-template #wizardActionsTemplate>\n  @if (headerActionService.displayHeaderActionsWrapper) {\n  <div class=\"clr-wizard-header-actions-wrapper\">\n    @if (headerActionService.showWizardHeaderActions) {\n    <ng-content select=\"clr-wizard-header-action\"></ng-content>\n    } @if (headerActionService.currentPageHasHeaderActions) {\n    <ng-template [ngTemplateOutlet]=\"(navService.currentPage?.headerActions ?? null)\"></ng-template>\n    }\n  </div>\n  } @if (closable && !inPage) {\n  <button type=\"button\" class=\"close\" [attr.aria-label]=\"commonStrings.keys.close\" (click)=\"modalCancel()\">\n    <cds-icon shape=\"window-close\"></cds-icon>\n  </button>\n  }\n</ng-template>\n\n@if (inPage) {\n<ng-container [ngTemplateOutlet]=\"coreWizardContent\"></ng-container>\n} @else {\n<clr-modal\n  [clrModalOpen]=\"_open\"\n  [clrModalSize]=\"size\"\n  [clrModalClosable]=\"closable\"\n  [clrModalStaticBackdrop]=\"true\"\n  [clrModalSkipAnimation]=\"stopModalAnimations\"\n  [clrModalOverrideScrollService]=\"isInline\"\n  [clrModalPreventClose]=\"true\"\n  (clrModalAlternateClose)=\"modalCancel()\"\n  [clrModalLabelledById]=\"wizardId\"\n>\n  <ng-template #clrInternalModalContentTemplate>\n    <ng-container [ngTemplateOutlet]=\"coreWizardContent\"></ng-container>\n  </ng-template>\n</clr-modal>\n}\n"
 		}]
 	}],
 	ctorParameters: () => [
@@ -2284,52 +2446,9 @@ i0.ɵɵngDeclareClassMetadata({
 		{ type: PageCollectionService },
 		{ type: ButtonHubService },
 		{ type: HeaderActionService },
-		{ type: ElementRef },
-		{ type: IterableDiffers }
+		{ type: ElementRef }
 	],
 	propDecorators: {
-		stepnavAriaLabel: [{
-			type: Input,
-			args: ["clrWizardStepnavAriaLabel"]
-		}],
-		stepnavLayout: [{
-			type: Input,
-			args: [{
-				alias: "clrWizardStepnavLayout",
-				transform: stepnavLayoutAttribute
-			}]
-		}],
-		size: [{
-			type: Input,
-			args: ["clrWizardSize"]
-		}],
-		inPage: [{
-			type: Input,
-			args: ["clrWizardInPage"]
-		}],
-		inPageFillContentArea: [{
-			type: Input,
-			args: ["clrWizardInPageFillContentArea"]
-		}],
-		hideFooter: [{
-			type: Input,
-			args: ["clrWizardHideFooter"]
-		}],
-		_footerAlign: [{
-			type: Input,
-			args: [{
-				alias: "clrWizardFooterAlign",
-				transform: footerAlignAttribute
-			}]
-		}],
-		closable: [{
-			type: Input,
-			args: ["clrWizardClosable"]
-		}],
-		_stopModalAnimations: [{
-			type: Input,
-			args: ["clrWizardPreventModalAnimation"]
-		}],
 		_openChanged: [{
 			type: Output,
 			args: ["clrWizardOpenChange"]
@@ -2375,12 +2494,54 @@ i0.ɵɵngDeclareClassMetadata({
 			args: [ClrWizardHeaderAction]
 		}],
 		wizardTitle: [{
-			type: ContentChild,
-			args: [ClrWizardTitle]
+			type: i0.ContentChild,
+			args: [i0.forwardRef(() => ClrWizardTitle), { isSignal: true }]
 		}],
 		bodyElementRef: [{
 			type: ViewChild,
 			args: ["body"]
+		}],
+		stepnavAriaLabel: [{
+			type: Input,
+			args: ["clrWizardStepnavAriaLabel"]
+		}],
+		stepnavLayout: [{
+			type: Input,
+			args: [{
+				alias: "clrWizardStepnavLayout",
+				transform: stepnavLayoutAttribute
+			}]
+		}],
+		size: [{
+			type: Input,
+			args: ["clrWizardSize"]
+		}],
+		inPage: [{
+			type: Input,
+			args: ["clrWizardInPage"]
+		}],
+		inPageFillContentArea: [{
+			type: Input,
+			args: ["clrWizardInPageFillContentArea"]
+		}],
+		hideFooter: [{
+			type: Input,
+			args: ["clrWizardHideFooter"]
+		}],
+		_footerAlign: [{
+			type: Input,
+			args: [{
+				alias: "clrWizardFooterAlign",
+				transform: footerAlignAttribute
+			}]
+		}],
+		closable: [{
+			type: Input,
+			args: ["clrWizardClosable"]
+		}],
+		_stopModalAnimations: [{
+			type: Input,
+			args: ["clrWizardPreventModalAnimation"]
 		}],
 		forceForward: [{
 			type: Input,
