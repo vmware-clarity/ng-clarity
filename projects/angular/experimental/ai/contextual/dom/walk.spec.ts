@@ -256,6 +256,29 @@ describe('collectContextTreeWithin', () => {
     expect(json).toContain('Close');
   });
 
+  it('takes no name or description in a redacted region from a title, placeholder, description or error message', () => {
+    const nodes = collect(
+      `<form aria-label="Payment" data-clr-context-redact>
+         <label for="card">Card number</label>
+         <input id="card" required aria-invalid="true" aria-errormessage="err" title="ACC-1 on file" />
+         <div id="err">ACC-2 is not a valid card number</div>
+         <input aria-label="Expiry" placeholder="ACC-3" aria-description="ACC-4" />
+         <input placeholder="ACC-5" />
+         <span title="ACC-6, billing contact">JD</span>
+         <button aria-describedby="help">Pay</button><p id="help">ACC-7</p>
+       </form>`
+    );
+    const json = JSON.stringify(nodes);
+
+    expect(json).not.toContain('ACC-');
+    expect(nodes[0].children?.[0]).toEqual({
+      type: 'textbox',
+      label: 'Card number',
+      state: { invalid: true, required: true, redacted: true },
+    });
+    expect(nodes[0].children?.[1]).toEqual({ type: 'textbox', label: 'Expiry', state: { redacted: true } });
+  });
+
   it('names a link or button in a redacted region only by what an author gave it, never by its content', () => {
     const nodes = collect(
       `<div data-clr-context-redact>
@@ -811,6 +834,22 @@ describe('collectContextTreeWithin, text and frames', () => {
 
       expect(frame.children?.[0].state?.redacted).toBe(true);
       expect(JSON.stringify(frame)).not.toContain('hunter2');
+    });
+
+    it('withholds descriptions and error messages inside a frame in a redacted region', async () => {
+      const region = document.createElement('div');
+      region.setAttribute('data-clr-context-redact', '');
+      container.appendChild(region);
+      await frameWith(
+        `<button aria-describedby="d">Pay</button><p id="d">ACC-1</p>
+         <input aria-label="Card" aria-invalid="true" aria-errormessage="e" /><p id="e">ACC-2 is not valid</p>`,
+        {},
+        region
+      );
+      const [frame] = walkPage(container, budgets()).components;
+
+      expect(JSON.stringify(frame)).not.toContain('ACC-');
+      expect(frame.children?.[1]).toEqual({ type: 'textbox', label: 'Card', state: { invalid: true, redacted: true } });
     });
 
     it('can leave frames out entirely', async () => {

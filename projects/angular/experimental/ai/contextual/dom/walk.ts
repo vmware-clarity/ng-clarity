@@ -338,9 +338,8 @@ function* describeVisible(element: Element, walk: Walk, owner: Element | null): 
     return yield* descend(describeChildren(element, walk, owner));
   }
   const isCustomElement = isCustomElementTag(element);
-  // In a redacted region only an author-given name is used: a name from content is that content.
   const redacted = walk.redactedDepth > 0;
-  const label = accessibleName(element, redacted ? null : role, walk.excludeSelector);
+  const label = accessibleName(element, role, walk.excludeSelector, redacted);
 
   // An annotation on a custom element merges onto what it renders, so it never turns the content into a name.
   if (!role && !label && isCustomElement) {

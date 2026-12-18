@@ -8,12 +8,12 @@
 import { getAriaReferenceIds } from '@angular/cdk/a11y';
 
 import {
-  CONTENT_STATE_KEYS,
   ENUM_ATTRIBUTES,
   FLAG_ATTRIBUTES,
   NUMBER_ATTRIBUTES,
   REDACTED_AUTOCOMPLETE_TOKENS,
   REDACTED_INPUT_TYPES,
+  REDACTED_STATE_KEYS,
   TEXT_ATTRIBUTES,
   TRISTATE_ATTRIBUTES,
   VALUE_STATE_KEYS,
@@ -274,10 +274,20 @@ function withoutOwnStateKeys(node: ClrComponentContext, keys: readonly string[])
   return result;
 }
 
-/** Strips values, collection contents and content labels, and marks the node `redacted: true`. */
+/**
+ * Keeps only the state in {@link REDACTED_STATE_KEYS} (and the reading of a progress bar or meter), drops content
+ * labels, and marks the node `redacted: true`; descendants are reduced the same way.
+ */
 export function redactNode(node: ClrComponentContext): ClrComponentContext {
-  const reduced = withoutContentLabels(withoutStateKeys(withoutValues(node), () => CONTENT_STATE_KEYS));
+  const reduced = withoutContentLabels(mapTree([node], withRedactedState)[0]);
   return { ...reduced, state: { ...reduced.state, redacted: true } };
+}
+
+function withRedactedState(node: ClrComponentContext): ClrComponentContext {
+  const withheld = Object.keys(node.state ?? {}).filter(
+    key => !REDACTED_STATE_KEYS.has(key) && !(key === 'value' && OUTPUT_VALUE_ROLES.has(node.type))
+  );
+  return withoutOwnStateKeys(node, withheld);
 }
 
 function withoutContentLabels(node: ClrComponentContext): ClrComponentContext {

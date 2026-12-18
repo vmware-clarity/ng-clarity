@@ -16,8 +16,10 @@ import { MAX_TEXT_LENGTH } from '../snapshot-options';
 /**
  * The element's accessible name, cut to {@link MAX_TEXT_LENGTH}: a pragmatic subset of the ARIA name computation.
  * Only roles named from contents use their own text, so a region does not take the page's prose.
+ * In a redacted region (`redacted`) only a name an author gave it is used: not its content, `title` or placeholder,
+ * which often carry the record the region withholds.
  */
-export function accessibleName(element: Element, role: string | null, withheld = ''): string {
+export function accessibleName(element: Element, role: string | null, withheld = '', redacted = false): string {
   const referenced = referencedText(element, 'aria-labelledby', withheld);
   if (referenced) {
     return truncate(referenced, MAX_TEXT_LENGTH);
@@ -33,6 +35,9 @@ export function accessibleName(element: Element, role: string | null, withheld =
     return truncate(native, MAX_TEXT_LENGTH);
   }
 
+  if (redacted) {
+    return inputType(element) === 'image' ? 'Submit' : '';
+  }
   // Content names before `title`, as in HTML-AAM; the walk then reports a differing title as a description.
   if (role && NAME_FROM_CONTENTS.has(role)) {
     const unread = MESSAGE_ROLES.has(role)

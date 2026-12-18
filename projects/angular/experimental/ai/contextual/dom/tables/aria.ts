@@ -83,5 +83,23 @@ export const VALUELESS_INPUT_TYPES: ReadonlySet<string> = new Set(['button', 'su
 /** State keys holding what the user entered or chose; withheld together. */
 export const VALUE_STATE_KEYS: readonly string[] = ['value', 'selected', 'checked', 'pressed'];
 
-/** Address keys, dropped in a redacted region: a path can carry the account number or token the region withholds. */
-export const CONTENT_STATE_KEYS: readonly string[] = ['href', 'url'];
+/**
+ * The state a redacted node keeps: what the control is and how it can be used, never what it holds or says. Values,
+ * addresses (a path can carry the account number the region withholds), descriptions and error messages are dropped.
+ */
+export const REDACTED_STATE_KEYS: ReadonlySet<string> = new Set([
+  ...FLAG_ATTRIBUTES,
+  ...ENUM_ATTRIBUTES.map(({ key }) => key),
+  ...NUMBER_ATTRIBUTES,
+  'expanded',
+  'open',
+  'min',
+  'max',
+  'step',
+  'pattern',
+  'maxlength',
+  'focused',
+  'loading',
+  'crossOrigin',
+  'redacted',
+]);
