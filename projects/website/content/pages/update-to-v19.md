@@ -482,7 +482,8 @@ points:
 
 In `@clr/addons/var`, `StepComponent` has been removed: implement `StepModelHolder`, `OnStepActivate` and
 `OnStepValidate` instead. Step models whose `@Out()` property is an `Observable` now throw an error when the step loads,
-where v18 still used them and logged a deprecation warning. Use `Var.from()` instead. This compiles, so check your step models before you release.
+where v18 still used them and logged a deprecation warning. Use `Var.from()` instead. This compiles, so check your step
+models before you release.
 
 The `listItemsCount` input of `appfx-datagrid` has been removed. The export count comes from
 `footerModel.clientSideExportConfig.allItemsCount`, or from `gridItems.length` when that is not set.
