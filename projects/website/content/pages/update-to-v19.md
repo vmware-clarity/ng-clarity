@@ -78,10 +78,16 @@ removed.
 TypeScript files, it:
 
 - renames `ClrPopoverModuleNext` to `ClrPopoverCommonModule`,
-- adds a TODO comment above the `@clr/angular` import in files that use `ClarityModule`.
+- moves named imports and re-exports from the `@clr/angular` root to the entry points that own the symbols, for
+  example `import { ClrModalModule } from '@clr/angular'` becomes
+  `import { ClrModalModule } from '@clr/angular/modal'`. `ClarityModule` stays on the root,
+- adds a TODO comment above `import * as ... from '@clr/angular'`, which it can't split,
+- adds a TODO comment above the `@clr/angular` import in files that use `ClarityModule`,
+- lists the files that still import from the root, for example through `export * from '@clr/angular'` or
+  `import('@clr/angular')`, so that you can update them by hand.
 
-The migration does not change root imports. TypeScript does not report them as deprecated. To find them, add this
-rule to your ESLint config:
+TypeScript does not report root imports as deprecated. To find any that are left, add this rule to your ESLint
+config:
 
 ```js
 'no-restricted-imports': [
@@ -441,6 +447,23 @@ use `@angular/animations` themselves keep it as their own dependency.
 `@clr/addons/testing` no longer imports `NoopAnimationsModule`; it turns Clarity's animations off through the
 `ANIMATION_MODULE_TYPE` token instead. Tests that relied on it to import `NoopAnimationsModule` for their own
 `@angular/animations` animations must import it themselves.
+
+## Workflow loading state (Addons)
+
+The `loading` input of `appfx-wizard`, `appfx-stepper` and `appfx-tabs` now only shows your own loading state. The
+components no longer set it while they load the workflow model, commit or validate a step, or close the wizard. Code
+that read `loading` (for example through `@ViewChild`) to wait for that work reads `isLoading` instead, which covers
+both.
+
+## Workflow component members (Addons)
+
+- `currentZoomLevel` of `WizardComponent` and `TabsComponent` is now read-only. It always follows `ZoomLevelService`.
+- `TabsComponent.ngOnInit` has been removed. Remove `super.ngOnInit()` calls from subclasses.
+- The `TabLinksComponent` constructor no longer takes a `ChangeDetectorRef`. Subclasses call `super(workflowStrings)`.
+- Some fields became accessors: `loading`, `activeStepIndex` and `footerComponentInputs` of `WizardComponent`,
+  `loading`, `activeTabStep` and `errorIconVisibleList` of `TabsComponent`, `loading` of `StepperComponent`,
+  `opened` and `title` of `TabLinksComponent`, and `RelevanceService.loading`. This is source compatible unless a
+  subclass redeclares them as fields.
 
 ## Removed `cds-icon` selector and `ClrIconModule`
 

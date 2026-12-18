@@ -138,6 +138,7 @@ describe('Modal change detection: OnPush host driven by signals', () => {
   let host: SignalHost;
 
   beforeEach(async () => {
+    TestBed.configureTestingModule({ imports: [SignalHost] });
     fixture = TestBed.createComponent(SignalHost);
     fixture.autoDetectChanges();
     host = fixture.componentInstance;
@@ -375,6 +376,7 @@ describe('Modal change detection: Eager host with plain fields (Zone app)', () =
   const tick = () => renderFixture(fixture);
 
   beforeEach(() => {
+    TestBed.configureTestingModule({ imports: [ZoneAppHost] });
     fixture = TestBed.createComponent(ZoneAppHost);
     host = fixture.componentInstance;
     tick();
